@@ -23,10 +23,11 @@ test('static build serves all four screens', async ({ page }) => {
   await page.locator('.leaflet-control-zoom-in').click();
   await expect(page.locator('.map-count')).not.toHaveText(mapCountBefore, { timeout: 15_000 });
 
-  // A marker opens a card that links to the provider.
+  // A marker opens a card that names the provider and links to it.
   await page.locator('path.leaflet-interactive').first().click({ force: true });
   await expect(page.locator('.leaflet-popup-content a')).toBeVisible();
-  await expect(page.locator('.leaflet-popup-content')).toContainText(/GP|Pharmacy|Care|Dentist|Hospital|Clinic|Other/i);
+  await expect(page.locator('.leaflet-popup-content')).toContainText(/Open provider/i);
+  await expect(page.locator('.leaflet-popup-content')).toContainText(/·/);
 
   // Explore: filters, table, paging, row link.
   const nav = page.getByRole('navigation', { name: 'Sections' });
