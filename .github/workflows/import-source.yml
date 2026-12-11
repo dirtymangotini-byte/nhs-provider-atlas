@@ -22,8 +22,17 @@ jobs:
       - name: Download and unpack the archive
         if: steps.check.outputs.skip == '0'
         run: |
-          curl -sSL --max-time 120 -o /tmp/atlas.tar.gz "https://tmpfiles.org/dl/wfAzOmyShXs1/atlas.tar.gz"
-          test "$(sha256sum /tmp/atlas.tar.gz | cut -d' ' -f1)" = "037278660fed651d2a8a26047285c210213f7cf07d7af08568db49ad20ff4870"
+          set +e
+          ok=0
+          for url in "https://filebin.net/nhsatlasmango/atlas.tar.gz" "https://tmpfiles.org/dl/wfAzOmyShXs1/atlas.tar.gz"; do
+            echo "trying $url"
+            curl -sSL --max-time 150 -o /tmp/atlas.tar.gz "$url"
+            echo "curl exit $?"
+            got=$(sha256sum /tmp/atlas.tar.gz 2>/dev/null | cut -d' ' -f1)
+            echo "got $got"
+            if [ "$got" = "037278660fed651d2a8a26047285c210213f7cf07d7af08568db49ad20ff4870" ]; then ok=1; break; fi
+          done
+          if [ "$ok" != "1" ]; then echo "no mirror worked"; exit 1; fi
           tar xzf /tmp/atlas.tar.gz -C "$GITHUB_WORKSPACE"
           find .github/workflows -name '*.yml' ! -name 'import-source.yml' -delete
           ls -la .github/workflows
