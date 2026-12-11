@@ -66,4 +66,17 @@ jobs:
 
       - name: End-to-end smoke test
         working-directory: web
-        run: npm run test:e2e
+        run: |
+          set +e
+          npm run test:e2e 2>&1 | tee e2e-last.log
+          status=${PIPESTATUS[0]}
+          echo "e2e exit code: $status"
+          if [ "$status" -ne 0 ]; then
+            cd "$GITHUB_WORKSPACE"
+            git config user.name "dirtymangotini-byte"
+            git config user.email "dirtymangotini@gmail.com"
+            git add -f web/e2e-last.log
+            git commit -m "CI: end-to-end failure output" || true
+            git push || true
+          fi
+          exit "$status"
