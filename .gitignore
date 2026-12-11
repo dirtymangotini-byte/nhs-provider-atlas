@@ -1,0 +1,27 @@
+# Downloads and generated databases never go in git.
+data/
+*.db
+*.db-wal
+*.db-shm
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# Web build
+web/node_modules/
+web/dist/
+web/test-results/
+web/playwright-report/
+web/public/data/
+web/screenshots/
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/

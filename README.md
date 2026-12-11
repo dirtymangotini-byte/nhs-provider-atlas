@@ -1,2 +1,187 @@
-# nhs-provider-atlas
-NHS England provider atlas: ODS and CQC open data plus 2.3 million published statistics facts in one schema. Python pipeline, FastAPI, React.
+# NHS Provider Atlas
+
+One SQLite database for every health and care provider in England, plus the
+national statistics that describe how well the system is doing. It joins
+**325,225 NHS England providers** (GP practices, dentists, pharmacies, trust
+sites, care homes) with **35,438 Care Quality Commission ratings**, and adds
+**2.3 million facts** from 14 NHS England statistics work areas in one tidy
+schema. A React dashboard shows the map, the directory and an "NHS at a glance"
+national view; a read-only FastAPI service serves the same data.
+
+**Live demo:** `https://<your-github-user>.github.io/<repo-name>/` — the Pages
+workflow deploys a static build from the committed samples. It needs no API and
+no network.
+
+![Atlas](docs/screenshots/atlas.png)
+
+| Explore | Provider |
+| --- | --- |
+| ![Explore](docs/screenshots/explore.png) | ![Provider](docs/screenshots/provider.png) |
+
+| Coverage | NHS at a glance |
+| --- | --- |
+| ![Coverage](docs/screenshots/coverage.png) | ![NHS at a glance](docs/screenshots/at-a-glance.png) |
+
+## What it shows
+
+- **Map** of every provider with a postcode coordinate, coloured by type, with a
+  clickable legend and bounding-box search.
+- **Directory** with search, region, type, sector and rating filters, paging and
+  a page per provider.
+- **Coverage**: counts by type, sector and rating, and the rating mix.
+- **NHS at a glance**: national monthly series, each with a direction against
+  the previous period, a headline number, and the best and worst 10 trusts.
+  - A&E: attendances within 4 hours, and 12-hour waits from decision to admit
+  - RTT: incomplete pathways waiting, and the share within 18 weeks
+  - Cancer: 62-day and 28-day (Faster Diagnosis) standards
+  - Diagnostics: patients waiting, and the share waiting 6+ weeks
+  - Adult critical care occupancy
+  - Elective operations cancelled at the last minute
+
+The report is [`docs/nhs-at-a-glance.md`](docs/nhs-at-a-glance.md). The API serves
+the same payload at `GET /at-a-glance`.
+
+## Architecture
+
+```text
+ODS reports ─────────┐
+CQC register ────────┼──> ingest + join ──> SQLite ──┬──> FastAPI ──> React (live)
+NHS statistics pages ┘        (atlas/)    (providers, │
+                                           ratings,   └──> static JSON ──> React
+                                           facts)                       (GitHub Pages)
+```
+
+- `atlas/` — download, parse, join, geocode, statistics profiles, national
+  analysis, API.
+- `web/` — React 18, Vite, TypeScript, React Router (hash), TanStack Query,
+  Leaflet, Recharts.
+- `data/` — the SQLite file and the raw cache. Both are git-ignored.
+
+## How to run from a fresh clone, offline
+
+Python 3.11 or newer and Node 20 or newer.
+
+```bash
+python -m venv .venv && . .venv/bin/activate
+pip install -e ".[dev]"
+
+# Demo data from the committed samples: no network.
+python -m atlas.ingest --out data/atlas.db --samples
+python -m atlas.geocode --out data/atlas.db --offline
+python scripts/load_stats_samples.py --db data/atlas.db
+python scripts/export_static.py --db data/atlas.db
+
+cd web
+npm ci
+npm run dev          # http://127.0.0.1:5173
+```
+
+For the full dataset, replace the first three commands with:
+
+```bash
+python -m atlas.ingest --out data/atlas.db     # about 2 minutes, 75 MB
+python -m atlas.geocode --out data/atlas.db    # about 5 minutes
+python -m atlas.stats.crawl --db data/atlas.db --max-files 400
+python -m atlas.stats.load --db data/atlas.db
+python -m atlas.stats.analysis --db data/atlas.db \
+    --out docs/nhs-at-a-glance.md \
+    --json web/public/data/at-a-glance.json
+```
+
+## Commands
+
+| Command | What it does |
+| --- | --- |
+| `python -m atlas.ingest --out data/atlas.db [--samples] [--refresh]` | Download, parse, join and write the providers and ratings |
+| `python -m atlas.geocode --out data/atlas.db [--offline]` | Fill `lat`/`lon` from postcodes.io or the committed cache |
+| `python -m atlas.stats.crawl --db data/atlas.db` | Catalogue and download statistics files (cache cap 1 GB) |
+| `python -m atlas.stats.load --db data/atlas.db` | Parse the downloaded files into `facts` |
+| `python -m atlas.stats.analysis --db data/atlas.db --out docs/nhs-at-a-glance.md` | Build the national view and report |
+| `uvicorn atlas.api:app` | Read-only API at `http://127.0.0.1:8000` |
+| `python scripts/export_static.py` | Write `web/public/data/*.json` for the static build |
+| `cd web && npm run dev` | Dashboard with hot reload |
+| `cd web && npm run build` | Type-check and build to `web/dist` |
+
+## Data engineering notes
+
+- **Idempotent loads.** Every upsert is keyed on the CQC location id, then the
+  ODS code. Every facts load is keyed on the natural key
+  `(source_file, sheet, row, metric, dimension, org_code, period_start)`, which is
+  a real unique index. A re-run cannot duplicate a row.
+- **`fact_batch` checksums.** Each load writes a batch row with the file SHA-256,
+  rows read, facts written and result. A file whose checksum is already loaded is
+  skipped; a changed file replaces its earlier facts.
+- **One facts table.** Long and tidy: one value per dataset, period, organisation,
+  metric and dimension. Empty strings stand in for missing keys. Profiles match
+  columns by keyword, not position, so a new edition with reordered columns still
+  loads.
+- **Audit trail.** `source_snapshot`, `stats_page` and `stats_file` record every
+  fetch, every page visited and every file found.
+- **Honest limits of the crawl.** `www.england.nhs.uk` sits behind an AWS WAF
+  browser challenge: a plain HTTP client gets HTTP 202 with an empty body. The
+  data files themselves download normally. Here the page list was captured
+  through a browser and passed with `--catalogue`; the crawler's own HTML walk is
+  the default on a network the WAF does not challenge. The cache cap is 1 GB and
+  only loaded files are cached.
+
+## Tests
+
+```bash
+python -m pytest          # 95 tests: parsers, join, upsert, geocode, stats sheets, profiles, analysis
+cd web && npm test        # 24 tests: filter and paging logic, rating badge, at-a-glance helpers
+cd web && npx tsc -b && npm run build
+```
+
+CI runs pytest, the offline pipeline and the frontend unit tests, build and a
+Playwright smoke test on every push and pull request
+([`.github/workflows/ci.yml`](.github/workflows/ci.yml)). The Pages workflow
+builds and deploys `web/dist` on push to `main`
+([`.github/workflows/pages.yml`](.github/workflows/pages.yml)).
+
+## Known limits
+
+- **14 of 65 statistics work areas have a parser.** The other 51 have no profile
+  yet; their files are catalogued but not loaded.
+- **The page catalogue needs browser capture here** because of the WAF. The data
+  files do not.
+- **2,724 providers have no coordinates** (plus 1,101 in Guernsey, Jersey and the
+  Isle of Man, which the map does not cover).
+- **23,688 rows have no region**, mostly care home groups and independent head
+  offices with no NHS region in ODS.
+- **The demo uses samples.** The static build shows 2,784 providers and a slice
+  of the statistics; the header says so.
+- **Patient safety** loads only its organisation-level table; the other published
+  files have no organisation column.
+- **Two RTT files failed to parse** and stay visible as failed batches.
+
+## Data sources and licences
+
+All data is published under the
+[Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
+
+- [NHS England Organisation Data Service](https://digital.nhs.uk/services/organisation-data-service) —
+  provider lists. *Contains public sector information from the NHS England
+  Organisation Data Service, licensed under the OGL v3.0.*
+- [Care Quality Commission](https://www.cqc.org.uk/about-us/transparency/using-cqc-data) —
+  locations and ratings. *Contains public sector information from the Care
+  Quality Commission, licensed under the OGL v3.0.*
+- [NHS England statistics](https://www.england.nhs.uk/statistics/statistical-work-areas/) —
+  performance data. *Crown copyright, licensed under the OGL v3.0.*
+- [postcodes.io](https://postcodes.io) — postcode coordinates. *Contains OS data
+  © Crown copyright and database right 2025. Contains Royal Mail data © Royal
+  Mail copyright and database right 2025. Contains National Statistics data ©
+  Crown copyright and database right 2025.*
+- Basemap tiles © OpenStreetMap contributors.
+
+The code in this repository is [MIT licensed](LICENSE).
+
+## Repository layout
+
+```text
+atlas/            ingest, geocode, API, stats/ (crawl, schema reader, profiles, analysis)
+web/              React dashboard (src/pages, src/components, src/lib)
+samples/          small committed slices: ODS reports, CQC files, statistics samples
+scripts/          sample builders, static export, statistics sample loader
+docs/             nhs-at-a-glance.md and README screenshots
+tests/            Python tests
+```
