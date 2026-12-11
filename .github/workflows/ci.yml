@@ -4,9 +4,6 @@ on:
   push:
   pull_request:
 
-permissions:
-  contents: write
-
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -69,19 +66,4 @@ jobs:
 
       - name: End-to-end smoke test
         working-directory: web
-        run: |
-          set +e
-          npm run test:e2e 2>&1 | tee e2e-last.log
-          status=${PIPESTATUS[0]}
-          echo "e2e exit code: $status"
-          if [ "$status" -ne 0 ]; then
-            cd "$GITHUB_WORKSPACE"
-            git config user.name "dirtymangotini-byte"
-            git config user.email "dirtymangotini@gmail.com"
-            git add -f web/e2e-last.log
-            tree=$(git write-tree)
-            parent=$(git rev-parse origin/main 2>/dev/null || git rev-parse HEAD)
-            commit=$(git commit-tree "$tree" -p "$parent" -m "CI: end-to-end failure output")
-            git push origin "$commit:refs/heads/main" || echo "log push failed"
-          fi
-          exit "$status"
+        run: npm run test:e2e
