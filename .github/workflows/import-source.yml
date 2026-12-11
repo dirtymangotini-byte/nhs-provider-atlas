@@ -22,7 +22,7 @@ jobs:
       - name: Download and unpack the archive
         if: steps.check.outputs.skip == '0'
         run: |
-          curl -sSL --max-time 180 -o /tmp/atlas.tar.gz "https://tmpfiles.org/dl/1797028014.a4d9de777e7220fe/wPACOPyEnhLm/nhs-atlas-flat.tar.gz"
+          curl -sSL --max-time 120 -o /tmp/atlas.tar.gz "https://tmpfiles.org/dl/wfAzOmyShXs1/atlas.tar.gz"
           test "$(sha256sum /tmp/atlas.tar.gz | cut -d' ' -f1)" = "037278660fed651d2a8a26047285c210213f7cf07d7af08568db49ad20ff4870"
           tar xzf /tmp/atlas.tar.gz -C "$GITHUB_WORKSPACE"
           find .github/workflows -name '*.yml' ! -name 'import-source.yml' -delete
