@@ -1,0 +1,32 @@
+name: readme-link
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Point the README at the live demo
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('README.md')
+          s = p.read_text()
+          s = s.replace('`https://<your-github-user>.github.io/<repo-name>/`', 'https://dirtymangotini-byte.github.io/nhs-provider-atlas/')
+          p.write_text(s)
+          PY
+          git diff --stat
+      - name: Commit
+        run: |
+          git config user.name "dirtymangotini-byte"
+          git config user.email "dirtymangotini@gmail.com"
+          git add README.md
+          git commit -m "README: point at the live demo" || echo "nothing to commit"
+          git push || true
