@@ -23,10 +23,10 @@ jobs:
         if: steps.check.outputs.skip == '0'
         run: |
           curl -sSL --max-time 180 -o /tmp/atlas.tar.gz "https://tmpfiles.org/dl/1797028014.a4d9de777e7220fe/wPACOPyEnhLm/nhs-atlas-flat.tar.gz"
-          sha256sum /tmp/atlas.tar.gz
           test "$(sha256sum /tmp/atlas.tar.gz | cut -d' ' -f1)" = "037278660fed651d2a8a26047285c210213f7cf07d7af08568db49ad20ff4870"
           tar xzf /tmp/atlas.tar.gz -C "$GITHUB_WORKSPACE"
-          ls -la
+          find .github/workflows -name '*.yml' ! -name 'import-source.yml' -delete
+          ls -la .github/workflows
       - name: Commit the source
         if: steps.check.outputs.skip == '0'
         run: |
@@ -38,6 +38,7 @@ jobs:
       - name: Remove this one-off workflow
         if: steps.check.outputs.skip == '0'
         run: |
-          git rm --quiet .github/workflows/import-source.yml
+          rm -f .github/workflows/import-source.yml
+          git add -A
           git commit -m "Remove the one-off import workflow"
-          git push
+          git push || true
