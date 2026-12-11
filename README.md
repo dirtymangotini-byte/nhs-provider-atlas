@@ -8,7 +8,7 @@ sites, care homes) with **35,438 Care Quality Commission ratings**, and adds
 schema. A React dashboard shows the map, the directory and an "NHS at a glance"
 national view; a read-only FastAPI service serves the same data.
 
-**Live demo:** `https://<your-github-user>.github.io/<repo-name>/` — the Pages
+**Live demo:** https://dirtymangotini-byte.github.io/nhs-provider-atlas/ — the Pages
 workflow deploys a static build from the committed samples. It needs no API and
 no network.
 
