@@ -76,7 +76,9 @@ jobs:
             git config user.name "dirtymangotini-byte"
             git config user.email "dirtymangotini@gmail.com"
             git add -f web/e2e-last.log
-            git commit -m "CI: end-to-end failure output" || true
-            git push || true
+            tree=$(git write-tree)
+            parent=$(git rev-parse origin/main 2>/dev/null || git rev-parse HEAD)
+            commit=$(git commit-tree "$tree" -p "$parent" -m "CI: end-to-end failure output")
+            git push origin "$commit:refs/heads/main" || echo "log push failed"
           fi
           exit "$status"
