@@ -1,0 +1,185 @@
+import { useQuery } from '@tanstack/react-query';
+import { Link, useParams } from 'react-router-dom';
+import { fetchSystem } from '../api/client';
+import './SystemDetailPage.css';
+
+function figure(value: number | null | undefined, unit: string): string {
+  if (value === null || value === undefined || Number.isNaN(value)) return '—';
+  if (unit === '%') return `${value.toFixed(1)}%`;
+  if (unit === 'per 1,000') return value.toFixed(1);
+  return new Intl.NumberFormat('en-GB').format(Math.round(value));
+}
+
+export function SystemDetailPage() {
+  const { code = '' } = useParams();
+  const { data, isPending, isError } = useQuery({
+    queryKey: ['system', code],
+    queryFn: () => fetchSystem(code),
+    enabled: Boolean(code),
+    retry: false,
+    staleTime: Infinity,
+  });
+
+  if (isPending) {
+    return (
+      <div className="container page">
+        <p className="eyebrow">Systems</p>
+        <p className="lede">Loading the area…</p>
+      </div>
+    );
+  }
+
+  if (isError || !data) {
+    return (
+      <div className="container page">
+        <p className="eyebrow">Systems</p>
+        <h1 className="display">No ICB or region with this code.</h1>
+        <p className="lede">
+          The code {code || '(none)'} is not in the rollup. Go back to the{' '}
+          <Link to="/systems">system list</Link>.
+        </p>
+      </div>
+    );
+  }
+
+  const kind = data.kind === 'icb' ? 'ICB' : 'Region';
+
+  return (
+    <div className="container page system-page">
+      <Link to="/systems" className="back">
+        ← All ICBs and regions
+      </Link>
+
+      <header className="page-head">
+        <p className="eyebrow">
+          {kind} · {data.trust_count} trusts
+        </p>
+        <h1 className="display">{data.name}</h1>
+        <p className="lede">
+          {data.region ? `${data.region}. ` : ''}
+          Rank {data.ranked} of {data.of} by average monthly pressure. The figures below are the
+          latest month held for each measure.
+        </p>
+      </header>
+
+      <p className="sys-note" role="note">
+        {data.note}
+      </p>
+
+      <section aria-label="Area figures">
+        <div className="chart-title">
+          <h2 className="label">The area in one table</h2>
+          <span className="fine">Best and worst trust behind each figure</span>
+        </div>
+        <div className="table-wrap">
+          <table className="results-table sys-detail-table">
+            <thead>
+              <tr>
+                <th scope="col">Measure</th>
+                <th scope="col">This area</th>
+                <th scope="col">Best trust</th>
+                <th scope="col">Worst trust</th>
+              </tr>
+            </thead>
+            <tbody>
+              {data.measures.map((measure) => (
+                <tr key={measure.key}>
+                  <td className="name-cell">
+                    {measure.label}
+                    <span className="subline">
+                      {measure.trusts_reporting} of {data.trust_count} trusts report it
+                    </span>
+                  </td>
+                  <td className="mono">{figure(measure.value, measure.unit)}</td>
+                  <td>
+                    {measure.best !== undefined && measure.best_code ? (
+                      <Link to={`/trusts/${measure.best_code}`}>
+                        {figure(measure.best, measure.unit)} · {measure.best_name}
+                      </Link>
+                    ) : (
+                      <span className="muted">Not a trust-level figure</span>
+                    )}
+                  </td>
+                  <td>
+                    {measure.worst !== undefined && measure.worst_code ? (
+                      <Link to={`/trusts/${measure.worst_code}`}>
+                        {figure(measure.worst, measure.unit)} · {measure.worst_name}
+                      </Link>
+                    ) : (
+                      <span className="muted">—</span>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section aria-label="Trusts in this area">
+        <div className="chart-title">
+          <h2 className="label">Trusts in this area</h2>
+          <span className="fine">{data.trusts.length} trusts</span>
+        </div>
+        <div className="table-wrap">
+          <table className="results-table sys-detail-table sys-trusts">
+            <thead>
+              <tr>
+                <th scope="col">Trust</th>
+                {data.measures.map((measure) => (
+                  <th scope="col" key={measure.key}>
+                    {measure.label}
+                  </th>
+                ))}
+                <th scope="col">Pressure</th>
+              </tr>
+            </thead>
+            <tbody>
+              {data.trusts.map((trust) => (
+                <tr key={trust.code}>
+                  <td className="name-cell">
+                    <Link to={`/trusts/${trust.code}`}>{trust.name}</Link>
+                    <span className="subline">
+                      {trust.code}
+                      {trust.region ? ` · ${trust.region}` : ''}
+                    </span>
+                  </td>
+                  {data.measures.map((measure) => (
+                    <td className="mono" key={measure.key}>
+                      {figure(trust.measures[measure.key], measure.unit)}
+                    </td>
+                  ))}
+                  <td className="sys-pressure">
+                    {trust.pressure ? (
+                      <Link to="/pressure">
+                        {trust.pressure.score} of {trust.pressure.max}
+                      </Link>
+                    ) : (
+                      'No score'
+                    )}
+                  </td>
+                </tr>
+              ))}
+              {data.trusts.length === 0 && (
+                <tr>
+                  <td colSpan={2 + data.measures.length} className="empty">
+                    No trust in this area holds figures in this build.
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+        <p className="fine">
+          Pressure is our own monthly score, built from published figures. It is not live OPEL. See{' '}
+          <Link to="/pressure">how the score is built</Link>.
+        </p>
+      </section>
+
+      <p className="fine">
+        Period: the latest month held for each measure. Source: NHS England statistics, Open
+        Government Licence v3.0.
+      </p>
+    </div>
+  );
+}

@@ -1,6 +1,6 @@
 import { cleanup, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { Spc } from '../api/types';
+import type { Forecast, Spc } from '../api/types';
 import { SpcChart } from './SpcChart';
 
 const spc: Spc = {
@@ -49,6 +49,31 @@ describe('SpcChart', () => {
   it('names the standard when one exists', () => {
     render(<SpcChart spc={spc} unit="%" label="A&E within 4 hours" />);
     expect(screen.getByText(/dotted teal line is the 92.0% standard/i)).toBeInTheDocument();
+  });
+
+  it("draws the naive projection and last year's range when asked", () => {
+    const forecast: Forecast = {
+      method: 'Three-month average carried forward.',
+      points: [
+        { period: '2026-06', value: 90, low: 86, high: 94 },
+        { period: '2026-07', value: 90, low: 85, high: 95 },
+        { period: '2026-08', value: 90, low: null, high: null },
+      ],
+    };
+    render(
+      <SpcChart spc={spc} unit="%" label="A&E within 4 hours" forecast={forecast} />,
+    );
+    expect(
+      screen.getByText(/Dashed line: our naive projection/i),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/This is not a prediction/i)).toBeInTheDocument();
+    // The limits stay on the chart beside the projection.
+    expect(screen.getByText(/range of normal month-to-month variation/i)).toBeInTheDocument();
+  });
+
+  it('does not mention a projection when there is none', () => {
+    render(<SpcChart spc={spc} unit="%" label="A&E within 4 hours" />);
+    expect(screen.queryByText(/naive projection/i)).not.toBeInTheDocument();
   });
 
   it('says so when only one month is held', () => {

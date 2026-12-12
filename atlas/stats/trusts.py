@@ -13,14 +13,16 @@ Nothing is estimated: a measure the trust does not report is left out.
 
 from __future__ import annotations
 
+import calendar
 import csv
 import json
 import sqlite3
 from collections import defaultdict
+from datetime import date, timedelta
 from pathlib import Path
 from typing import Any, Iterable
 
-from atlas.stats import insight
+from atlas.stats import insight, systems
 from atlas.stats.analysis import _drop_implausible
 
 MONTH = "substr(period_start, 1, 7)"
@@ -34,6 +36,12 @@ DIAG = "diagnostics-waiting-times-and-activity"
 BEDS = "bed-availability-and-occupancy"
 DISCHARGE = "discharge-delays"
 CANCELLED = "cancelled-elective-operations"
+VIRTUAL = "virtual-ward"
+
+DTA_FOUR_HOURS = (
+    "Emergency Admissions / Number of patients spending >4 hours "
+    "from decision to admit to admission"
+)
 
 TWELVE_HOURS = (
     "Emergency Admissions / Number of patients spending >12 hours "
@@ -87,6 +95,48 @@ MEASURES: tuple[dict[str, Any], ...] = (
         "dataset": AE,
         "comparison": "month",
         "comparable": True,
+    },
+    {
+        "key": "ae_conversion",
+        "label": "Emergency admissions per 1,000 A&E attendances",
+        "short": "Admission conversion",
+        "unit": "per 1,000",
+        "higher_is_better": False,
+        "standard": None,
+        "standard_label": None,
+        "dataset": AE,
+        "comparison": "month",
+        "note": (
+            "How many people who came to A&E were admitted. A high conversion with high "
+            "attendance means the front door is under pressure."
+        ),
+    },
+    {
+        "key": "ae_dta_4h",
+        "label": "Waits over 4 hours from decision to admit",
+        "short": "Waiting for a bed",
+        "unit": "patients",
+        "higher_is_better": False,
+        "standard": None,
+        "standard_label": None,
+        "dataset": AE,
+        "comparison": "month",
+        "note": (
+            "Patients who waited more than 4 hours for a bed after the decision to admit. "
+            "This is the wait that the 12-hour measure counts the tail of."
+        ),
+    },
+    {
+        "key": "virtual_ward_occupancy",
+        "label": "Virtual ward occupancy",
+        "short": "Virtual ward use",
+        "unit": "%",
+        "higher_is_better": False,
+        "standard": None,
+        "standard_label": None,
+        "dataset": VIRTUAL,
+        "comparison": "month",
+        "note": "Patients in a virtual ward as a share of the virtual ward capacity reported.",
     },
     {
         "key": "rtt_waiting_list",
@@ -250,6 +300,16 @@ DATASETS: dict[str, dict[str, str]] = {
     CANCELLED: {"label": "Cancelled elective operations", "csv": "cancelled.csv"},
 }
 
+EXTRA_LABELS = {
+    VIRTUAL: "Virtual ward occupancy",
+    "uec-sitrep": "Urgent and emergency care daily situation reports",
+    "ambulance-quality-indicators": "Ambulance quality indicators",
+    "community-health-services-waiting-lists": "Community health services waiting lists",
+    "diagnostic-imaging-dataset": "Diagnostic imaging dataset",
+    "patient-safety": "Patient safety",
+    "serious-mental-illness-smi": "Serious mental illness (SMI)",
+}
+
 MEASURE_BY_KEY = {measure["key"]: measure for measure in MEASURES}
 
 Series = dict[str, Any]
@@ -401,7 +461,24 @@ def build_series(conn: sqlite3.Connection, codes: Iterable[str]) -> Series:
     admissions = _sums(
         conn, AE, "ae_emergency_admissions", "Emergency Admissions / Total Emergency Admissions via A&E"
     )
+    series["ae_conversion"] = _by_period(
+        _ratios(admissions, attendances, scale=1000.0), codes
+    )
+    dta4 = _sums(conn, AE, "ae_emergency_admissions", DTA_FOUR_HOURS)
+    series["ae_dta_4h"] = _by_period(dta4, codes)
+
+    vw_patients = _sums(conn, VIRTUAL, "patients_in_a_virtual_ward_see_notes_1_and_4", "%")
+    vw_capacity = _sums(conn, VIRTUAL, "virtual_ward_capacity_see_note_1", "%")
+    series["virtual_ward_occupancy"] = _by_period(
+        {
+            code: {period: value for period, value in frame.items() if 0 < value <= 150}
+            for code, frame in _ratios(vw_patients, vw_capacity).items()
+        },
+        codes,
+    )
     series["__attendances"] = attendances
+    series["__vw_patients"] = vw_patients
+    series["__vw_capacity"] = vw_capacity
     series["__admissions"] = admissions
     series["__rtt"] = rtt_total
     series["__rtt52"] = rtt52
@@ -454,6 +531,7 @@ def measure_payload(key: str, points: list[tuple[str, float]]) -> dict[str, Any]
         "latest": latest,
         "change": change,
         "direction": _direction(definition, change),
+        "note": definition.get("note"),
         "spc": insight.spc(
             [{"period": period, "value": value} for period, value in values],
             definition["standard"],
@@ -576,8 +654,10 @@ def trust_summaries(
     conn: sqlite3.Connection, names: dict[str, str], series: Series | None = None
 ) -> list[dict[str, Any]]:
     summaries = []
+    mapping = systems.load_mapping().get("trusts", {})
     for code in sorted(names):
         row = _provider_row(conn, code)
+        entry = mapping.get(code, {})
         ae_points = (series or {}).get("ae_4h", {}).get(code) or []
         summaries.append(
             {
@@ -590,6 +670,8 @@ def trust_summaries(
                 "lat": (round(row["lat"], 4) if row and row["lat"] is not None else None),
                 "lon": (round(row["lon"], 4) if row and row["lon"] is not None else None),
                 "region": (row["region"] if row else None),
+                "icb": entry.get("icb"),
+                "icb_name": entry.get("name"),
                 "ae_4h": (round(ae_points[-1][1], 1) if ae_points else None),
             }
         )
@@ -634,6 +716,8 @@ def trust_detail(
     }
     elective_points = series["rtt_waiting_list"].get(code, [])
     week52_points = sorted(series["__rtt52"].get(code, {}).items())
+    mapping = systems.load_mapping().get("trusts", {}).get(code, {})
+    bed_days = series["discharge_delays"].get(code, [])
     detail = {
         "code": code,
         "name": _display_name(code, {code: name}),
@@ -657,6 +741,30 @@ def trust_detail(
         "peers": (bundle or {}).get("peers", {}).get(code),
         "pressure": (bundle or {}).get("pressure_by_code", {}).get(code),
         "brief": brief,
+        "system": {
+            "icb": mapping.get("icb"),
+            "icb_name": mapping.get("name"),
+            "region": (row["region"] if row else None),
+        },
+        "cost": systems.bed_day_cost(bed_days[-1][1] if bed_days else None),
+        "not_held": [
+            {
+                "key": "emergency_share",
+                "label": "Emergency admissions as a share of all admissions",
+                "why": (
+                    "We hold emergency admissions, but not all admissions. Hospital Episode "
+                    "Statistics admitted patient care publishes the total."
+                ),
+            },
+            {
+                "key": "left_without_seen",
+                "label": "Patients who left without being seen",
+                "why": (
+                    "The A&E attendances and emergency admissions work area publishes this "
+                    "count; it is not loaded in this build."
+                ),
+            },
+        ],
     }
     return detail
 
@@ -722,6 +830,69 @@ def dataset_metadata(
             }
         )
     return rows
+
+
+def freshness(conn: sqlite3.Connection, today: date | None = None) -> list[dict[str, Any]]:
+    """Every dataset, its latest month, the usual next release and the lag."""
+    today = today or date.today()
+    rows = []
+    for (dataset,) in conn.execute("SELECT DISTINCT dataset FROM facts ORDER BY dataset"):
+        info = DATASETS.get(
+            dataset,
+            {
+                "label": EXTRA_LABELS.get(
+                    dataset, dataset.replace("-", " ").capitalize()
+                ),
+                "csv": "",
+            },
+        )
+        first, last, months = conn.execute(
+            "SELECT MIN(substr(period_start, 1, 7)), MAX(substr(period_start, 1, 7)),"
+            " COUNT(DISTINCT substr(period_start, 1, 7))"
+            " FROM facts WHERE dataset = ?",
+            (dataset,),
+        ).fetchone()
+        if not last:
+            continue
+        quarterly = dataset == CANCELLED
+        step = 3 if quarterly else 1
+        expected_period = _add_months(last, step)
+        expected = date(int(expected_period[:4]), int(expected_period[5:7]), 1) + timedelta(
+            days=45 if quarterly else 14
+        )
+        year, month = (int(part) for part in last.split("-"))
+        last_day = date(year, month, calendar.monthrange(year, month)[1])
+        days_since = max(0, (today - last_day).days)
+        rows.append(
+            {
+                "key": dataset,
+                "label": info["label"],
+                "latest": last,
+                "first": first,
+                "months": months,
+                "cadence": "Quarterly" if quarterly else "Monthly",
+                "expected_period": expected_period,
+                "expected": expected.isoformat(),
+                "days_since": days_since,
+                "stale": expected < today,
+                "rule": (
+                    "Quarterly releases, about six weeks after the quarter ends"
+                    if quarterly
+                    else "Monthly releases, about two weeks after the month ends"
+                ),
+                "source_url": _page_url(conn, dataset),
+            }
+        )
+    rows.sort(key=lambda row: row["latest"])
+    return rows
+
+
+def _add_months(period: str, step: int) -> str:
+    year, month = (int(part) for part in period.split("-"))
+    month += step
+    year += (month - 1) // 12
+    month = (month - 1) % 12 + 1
+    return f"{year:04d}-{month:02d}"
 
 
 def site_index(
@@ -945,6 +1116,11 @@ def insight_bundle(series: Series, names: dict[str, str]) -> dict[str, Any]:
     flow_series = {
         "attendances": _sum_by_period(series["__attendances"]),
         "admissions": _sum_by_period(series["__admissions"]),
+        "conversion": _ratio_by_period(
+            _sum_by_period(series["__admissions"]),
+            _sum_by_period(series["__attendances"]),
+            scale=1000.0,
+        ),
         "occupancy": _ratio_by_period(
             _sum_by_period(series["__occupied"]), _sum_by_period(series["__beds"])
         ),
@@ -1017,12 +1193,28 @@ def write_public(conn: sqlite3.Connection, out: Path) -> dict[str, Any]:
     series = build_series(conn, names)
     bundle = insight_bundle(series, names)
     index = site_index(conn, latest, names, series)
+    regions = {
+        row[0]: row[1]
+        for row in conn.execute(
+            "SELECT ods_code, region FROM providers WHERE ods_code IS NOT NULL AND region IS NOT NULL"
+        )
+    }
+    system_payload = systems.build_systems(series, names, bundle["pressure_by_code"], regions)
+    system_payload["period"] = latest
+    mapping = systems.load_mapping().get("trusts", {})
+    for row in bundle["pressure"]["trusts"]:
+        entry = mapping.get(row["code"], {})
+        row["icb"] = entry.get("icb")
+        row["icb_name"] = entry.get("name")
+        row["region"] = regions.get(row["code"]) or entry.get("region")
     index.update(
         {
             "funnels": bundle["funnels"],
             "flow": bundle["flow"],
             "pressure": bundle["pressure"],
             "elective": bundle["elective"],
+            "systems": system_payload,
+            "freshness": freshness(conn),
         }
     )
 
@@ -1040,6 +1232,20 @@ def write_public(conn: sqlite3.Connection, out: Path) -> dict[str, Any]:
         (trust_dir / f"{code}.json").write_text(
             json.dumps(detail, separators=(",", ":")), encoding="utf-8"
         )
+    system_dir = data_dir / "systems"
+    system_dir.mkdir(parents=True, exist_ok=True)
+    for stale in system_dir.glob("*.json"):
+        stale.unlink()
+    for area_code in [item["code"] for item in system_payload["icbs"]] + [
+        item["code"] for item in system_payload["regions"]
+    ]:
+        detail = systems.system_detail(
+            series, names, bundle["pressure_by_code"], system_payload, area_code, regions
+        )
+        if detail:
+            (system_dir / f"{area_code}.json").write_text(
+                json.dumps(detail, separators=(",", ":")), encoding="utf-8"
+            )
     (data_dir / "districts.json").write_text(
         json.dumps(districts(conn), separators=(",", ":")), encoding="utf-8"
     )

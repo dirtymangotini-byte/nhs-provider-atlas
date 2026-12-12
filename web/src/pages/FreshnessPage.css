@@ -1,0 +1,73 @@
+.freshness-page {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 3vw, 30px);
+}
+
+.fresh-table-wrap {
+  border-top: 1px solid var(--ink);
+}
+
+.fresh-table td {
+  vertical-align: top;
+}
+
+.fresh-latest {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.fresh-days {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.fresh-source {
+  display: block;
+  font-size: 11px;
+  color: var(--accent);
+  text-decoration: none;
+  margin-top: 2px;
+}
+
+.fresh-source:hover {
+  text-decoration: underline;
+}
+
+.fresh-chip {
+  display: inline-block;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border: 1px solid currentColor;
+  white-space: nowrap;
+}
+
+.fresh-stale {
+  color: var(--accent);
+}
+
+.fresh-current {
+  color: var(--teal);
+}
+
+.fresh-note {
+  max-width: 70ch;
+}
+
+@media (max-width: 720px) {
+  .fresh-optional {
+    display: none;
+  }
+
+  .fresh-table td,
+  .fresh-table th {
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+
+  .fresh-table .subline {
+    font-size: 10.5px;
+  }
+}

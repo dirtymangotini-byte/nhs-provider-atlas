@@ -13,16 +13,29 @@ export function PressurePage() {
   });
   const [query, setQuery] = useState('');
   const [showAll, setShowAll] = useState(false);
+  const [icb, setIcb] = useState('');
+
+  const icbOptions = useMemo(() => {
+    const seen = new Map<string, string>();
+    for (const trust of data?.pressure?.trusts ?? []) {
+      if (trust.icb && trust.icb_name && !seen.has(trust.icb)) seen.set(trust.icb, trust.icb_name);
+    }
+    return [...seen.entries()]
+      .map(([code, name]) => ({ code, name }))
+      .sort((a, b) => a.name.localeCompare(b.name));
+  }, [data]);
 
   const rows = useMemo(() => {
     const needle = query.trim().toLowerCase();
-    const all = data?.pressure?.trusts ?? [];
+    const all = (data?.pressure?.trusts ?? []).filter(
+      (trust) => !icb || trust.icb === icb,
+    );
     if (!needle) return all;
     return all.filter(
       (trust) =>
         trust.name.toLowerCase().includes(needle) || trust.code.toLowerCase().includes(needle),
     );
-  }, [data, query]);
+  }, [data, query, icb]);
 
   if (isPending) {
     return (
@@ -131,7 +144,7 @@ export function PressurePage() {
         <div className="chart-title">
           <h2 className="label">Trusts, most pressure first</h2>
           <span className="fine">
-            {rows.length} of {pressure.trusts.length} trusts
+            Showing {shown.length} of {pressure.trusts.length} trusts
           </span>
         </div>
 
@@ -145,6 +158,19 @@ export function PressurePage() {
               placeholder="Name or code"
             />
           </label>
+          {icbOptions.length > 0 && (
+            <label className="field pressure-icb-field">
+              <span>ICB</span>
+              <select value={icb} onChange={(event) => setIcb(event.target.value)}>
+                <option value="">All ICBs</option>
+                {icbOptions.map((item) => (
+                  <option key={item.code} value={item.code}>
+                    {item.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
           <button type="button" className="pressure-toggle" onClick={() => setShowAll(!showAll)}>
             {showAll ? 'Show top 20' : 'Show all'}
           </button>
@@ -156,6 +182,12 @@ export function PressurePage() {
               <tr>
                 <th scope="col">Rank</th>
                 <th scope="col">Trust</th>
+                <th scope="col" className="pressure-region-col">
+                  Region
+                </th>
+                <th scope="col" className="pressure-icb-col">
+                  ICB
+                </th>
                 <th scope="col">Score</th>
                 <th scope="col" className="pressure-bar-head">
                   Score
@@ -170,6 +202,8 @@ export function PressurePage() {
                     <Link to={`/trusts/${trust.code}`}>{trust.name}</Link>
                     <span className="subline">{trust.code}</span>
                   </td>
+                  <td className="pressure-region-col">{trust.region ?? '—'}</td>
+                  <td className="pressure-icb-col">{trust.icb_name ?? '—'}</td>
                   <td className="mono pressure-score">
                     {trust.score} of {max}
                   </td>
@@ -185,7 +219,7 @@ export function PressurePage() {
               ))}
               {shown.length === 0 && (
                 <tr>
-                  <td colSpan={4} className="empty">
+                  <td colSpan={6} className="empty">
                     No trust matches “{query}”.
                   </td>
                 </tr>

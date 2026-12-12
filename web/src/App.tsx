@@ -7,7 +7,10 @@ import { BriefPage } from './pages/BriefPage';
 import { CoveragePage } from './pages/CoveragePage';
 import { DownloadsPage } from './pages/DownloadsPage';
 import { FlowPage } from './pages/FlowPage';
+import { FreshnessPage } from './pages/FreshnessPage';
 import { PressurePage } from './pages/PressurePage';
+import { SystemDetailPage } from './pages/SystemDetailPage';
+import { SystemsPage } from './pages/SystemsPage';
 import { ExplorePage } from './pages/ExplorePage';
 import { PostcodePage } from './pages/PostcodePage';
 import { ProviderPage } from './pages/ProviderPage';
@@ -41,6 +44,9 @@ export function App() {
         <Route path="trusts/:code/brief" element={<BriefPage />} />
         <Route path="flow" element={<FlowPage />} />
         <Route path="pressure" element={<PressurePage />} />
+        <Route path="systems" element={<SystemsPage />} />
+        <Route path="systems/:code" element={<SystemDetailPage />} />
+        <Route path="freshness" element={<FreshnessPage />} />
         <Route path="standards" element={<StandardsPage />} />
         <Route path="postcode" element={<PostcodePage />} />
         <Route path="downloads" element={<DownloadsPage />} />

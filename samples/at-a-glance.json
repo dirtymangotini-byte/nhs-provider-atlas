@@ -106,6 +106,29 @@
         ],
         "method": "Centre line is the average. The limits are three standard deviations from it, where the standard deviation comes from the average month-to-month change (XmR)."
       },
+      "forecast": {
+        "points": [
+          {
+            "period": "2026-12",
+            "value": 72.91,
+            "low": 73.2,
+            "high": 73.2
+          },
+          {
+            "period": "2027-01",
+            "value": 72.91,
+            "low": 73.02,
+            "high": 73.02
+          },
+          {
+            "period": "2027-02",
+            "value": 72.91,
+            "low": 73.02,
+            "high": 76.19
+          }
+        ],
+        "method": "Naive projection: the average of the last three months, carried forward. The shaded band is the range of last year's values for the same months. This is not a prediction."
+      },
       "key": "ae_4h",
       "label": "A&E: attendances within 4 hours",
       "unit": "%",
@@ -314,6 +337,29 @@
         ],
         "method": "Centre line is the average. The limits are three standard deviations from it, where the standard deviation comes from the average month-to-month change (XmR)."
       },
+      "forecast": {
+        "points": [
+          {
+            "period": "2026-12",
+            "value": 56985.67,
+            "low": 50648.0,
+            "high": 50648.0
+          },
+          {
+            "period": "2027-01",
+            "value": 56985.67,
+            "low": 54649.0,
+            "high": 54649.0
+          },
+          {
+            "period": "2027-02",
+            "value": 56985.67,
+            "low": 46665.0,
+            "high": 54649.0
+          }
+        ],
+        "method": "Naive projection: the average of the last three months, carried forward. The shaded band is the range of last year's values for the same months. This is not a prediction."
+      },
       "key": "ae_12h",
       "label": "A&E: 12-hour waits from decision to admit",
       "unit": "patients",
@@ -465,6 +511,29 @@
           }
         ],
         "method": "Centre line is the average. The limits are three standard deviations from it, where the standard deviation comes from the average month-to-month change (XmR)."
+      },
+      "forecast": {
+        "points": [
+          {
+            "period": "2026-11",
+            "value": 13207329.33,
+            "low": 13463974.0,
+            "high": 13535982.0
+          },
+          {
+            "period": "2026-12",
+            "value": 13207329.33,
+            "low": 13445810.0,
+            "high": 13535982.0
+          },
+          {
+            "period": "2027-01",
+            "value": 13207329.33,
+            "low": 13376416.0,
+            "high": 13535982.0
+          }
+        ],
+        "method": "Naive projection: the average of the last three months, carried forward. The shaded band is the range of last year's values for the same months. This is not a prediction."
       },
       "key": "rtt_waiting_list",
       "label": "RTT: incomplete pathways waiting",
@@ -706,6 +775,29 @@
         ],
         "method": "Centre line is the average. The limits are three standard deviations from it, where the standard deviation comes from the average month-to-month change (XmR)."
       },
+      "forecast": {
+        "points": [
+          {
+            "period": "2026-11",
+            "value": 64.82,
+            "low": 60.5,
+            "high": 60.63
+          },
+          {
+            "period": "2026-12",
+            "value": 64.82,
+            "low": 60.5,
+            "high": 60.63
+          },
+          {
+            "period": "2027-01",
+            "value": 64.82,
+            "low": 60.5,
+            "high": 61.78
+          }
+        ],
+        "method": "Naive projection: the average of the last three months, carried forward. The shaded band is the range of last year's values for the same months. This is not a prediction."
+      },
       "key": "rtt_18_weeks",
       "label": "RTT: pathways within 18 weeks",
       "unit": "%",
@@ -828,6 +920,29 @@
         ],
         "method": "Centre line is the average. The limits are three standard deviations from it, where the standard deviation comes from the average month-to-month change (XmR)."
       },
+      "forecast": {
+        "points": [
+          {
+            "period": "2026-10",
+            "value": 70.94,
+            "low": 69.03,
+            "high": 70.41
+          },
+          {
+            "period": "2026-11",
+            "value": 70.94,
+            "low": 69.03,
+            "high": 72.03
+          },
+          {
+            "period": "2026-12",
+            "value": 70.94,
+            "low": 68.55,
+            "high": 72.03
+          }
+        ],
+        "method": "Naive projection: the average of the last three months, carried forward. The shaded band is the range of last year's values for the same months. This is not a prediction."
+      },
       "key": "cancer_62d",
       "label": "Cancer: 62-day standard",
       "unit": "%",
@@ -941,6 +1056,29 @@
           }
         ],
         "method": "Centre line is the average. The limits are three standard deviations from it, where the standard deviation comes from the average month-to-month change (XmR)."
+      },
+      "forecast": {
+        "points": [
+          {
+            "period": "2026-10",
+            "value": 77.62,
+            "low": 76.04,
+            "high": 76.45
+          },
+          {
+            "period": "2026-11",
+            "value": 77.62,
+            "low": 76.04,
+            "high": 77.4
+          },
+          {
+            "period": "2026-12",
+            "value": 77.62,
+            "low": 72.73,
+            "high": 77.4
+          }
+        ],
+        "method": "Naive projection: the average of the last three months, carried forward. The shaded band is the range of last year's values for the same months. This is not a prediction."
       },
       "key": "cancer_28d",
       "label": "Cancer: 28-day standard",
@@ -1121,6 +1259,29 @@
         ],
         "method": "Centre line is the average. The limits are three standard deviations from it, where the standard deviation comes from the average month-to-month change (XmR)."
       },
+      "forecast": {
+        "points": [
+          {
+            "period": "2026-11",
+            "value": 1822901.67,
+            "low": 1710587.0,
+            "high": 1752383.0
+          },
+          {
+            "period": "2026-12",
+            "value": 1822901.67,
+            "low": 1710587.0,
+            "high": 1776376.0
+          },
+          {
+            "period": "2027-01",
+            "value": 1822901.67,
+            "low": 1710587.0,
+            "high": 1829184.0
+          }
+        ],
+        "method": "Naive projection: the average of the last three months, carried forward. The shaded band is the range of last year's values for the same months. This is not a prediction."
+      },
       "key": "diagnostic_waiting_list",
       "label": "Diagnostics: patients waiting",
       "unit": "patients",
@@ -1261,6 +1422,29 @@
           }
         ],
         "method": "Centre line is the average. The limits are three standard deviations from it, where the standard deviation comes from the average month-to-month change (XmR)."
+      },
+      "forecast": {
+        "points": [
+          {
+            "period": "2026-11",
+            "value": 22.51,
+            "low": 21.32,
+            "high": 24.79
+          },
+          {
+            "period": "2026-12",
+            "value": 22.51,
+            "low": 21.77,
+            "high": 24.79
+          },
+          {
+            "period": "2027-01",
+            "value": 22.51,
+            "low": 20.25,
+            "high": 24.79
+          }
+        ],
+        "method": "Naive projection: the average of the last three months, carried forward. The shaded band is the range of last year's values for the same months. This is not a prediction."
       },
       "key": "diagnostic_6_weeks",
       "label": "Diagnostics: waiting 6+ weeks",
@@ -1436,6 +1620,29 @@
         ],
         "method": "Centre line is the average. The limits are three standard deviations from it, where the standard deviation comes from the average month-to-month change (XmR)."
       },
+      "forecast": {
+        "points": [
+          {
+            "period": "2026-12",
+            "value": 74.79,
+            "low": 75.06,
+            "high": 79.25
+          },
+          {
+            "period": "2027-01",
+            "value": 74.79,
+            "low": 75.4,
+            "high": 79.25
+          },
+          {
+            "period": "2027-02",
+            "value": 74.79,
+            "low": 74.8,
+            "high": 79.25
+          }
+        ],
+        "method": "Naive projection: the average of the last three months, carried forward. The shaded band is the range of last year's values for the same months. This is not a prediction."
+      },
       "key": "critical_care_occupancy",
       "label": "Adult critical care: occupancy",
       "unit": "%",
@@ -1596,6 +1803,29 @@
           }
         ],
         "method": "Centre line is the average. The limits are three standard deviations from it, where the standard deviation comes from the average month-to-month change (XmR)."
+      },
+      "forecast": {
+        "points": [
+          {
+            "period": "2026-08",
+            "value": 21556.67,
+            "low": 20196.0,
+            "high": 20196.0
+          },
+          {
+            "period": "2026-09",
+            "value": 21556.67,
+            "low": 21456.0,
+            "high": 21456.0
+          },
+          {
+            "period": "2026-10",
+            "value": 21556.67,
+            "low": 21456.0,
+            "high": 21456.0
+          }
+        ],
+        "method": "Naive projection: the average of the last three months, carried forward. The shaded band is the range of last year's values for the same months. This is not a prediction."
       },
       "key": "cancelled_operations",
       "label": "Elective operations cancelled at the last minute, per quarter",

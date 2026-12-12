@@ -18,7 +18,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from atlas.stats import insight
+from atlas.stats import insight, systems
 
 MONTH = "substr(period_start, 1, 7)"
 TRUST = "org_level = 'trust'"
@@ -58,6 +58,7 @@ class Measure:
     def as_dict(self) -> dict[str, Any]:
         return {
             "spc": insight.spc(self.series, STANDARD_TARGETS.get(self.key)),
+            "forecast": systems.forecast(self.series),
             "key": self.key,
             "label": self.label,
             "unit": self.unit,

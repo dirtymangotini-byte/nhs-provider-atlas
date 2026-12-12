@@ -17,6 +17,14 @@ const trusts = Array.from({ length: 22 }, (_, index) => ({
   score: 15 - (index % 12),
   max: 20,
   ranked: index + 1,
+  icb: index === 0 ? 'QOP' : index === 1 ? 'QMF' : null,
+  icb_name:
+    index === 0
+      ? 'NHS Greater Manchester Integrated Care Board'
+      : index === 1
+        ? 'NHS North East London Integrated Care Board'
+        : null,
+  region: index < 2 ? 'North West' : null,
 }));
 
 const index: SiteIndex = {
@@ -104,6 +112,20 @@ describe('PressurePage', () => {
     fireEvent.change(within(list).getByRole('searchbox'), { target: { value: 'barts' } });
     expect(list.querySelectorAll('tbody tr')).toHaveLength(1);
     expect(within(list).getByText('Barts Health NHS Trust')).toBeVisible();
+  });
+
+  it('filters by ICB and shows region and ICB columns', async () => {
+    renderPage();
+    const list = await screen.findByLabelText('Trusts by pressure score');
+    expect(
+      within(list).getAllByText('NHS Greater Manchester Integrated Care Board').length,
+    ).toBeGreaterThan(0);
+    expect(within(list).getAllByText('North West').length).toBeGreaterThan(0);
+    fireEvent.change(within(list).getByLabelText('ICB'), { target: { value: 'QOP' } });
+    expect(list.querySelectorAll('tbody tr')).toHaveLength(1);
+    expect(within(list).getByText('Barts Health NHS Trust')).toBeVisible();
+    expect(within(list).queryByText('Example Trust 2')).toBeNull();
+    expect(within(list).getByText(/Showing 1 of 22 trusts/)).toBeVisible();
   });
 
   it('says when a build has no pressure data', async () => {

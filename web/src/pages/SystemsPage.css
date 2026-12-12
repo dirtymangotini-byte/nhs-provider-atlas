@@ -1,0 +1,149 @@
+.systems-page,
+.system-page {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 3vw, 30px);
+}
+
+.systems-page section,
+.system-page section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-top: 1px solid var(--ink);
+  padding-top: 12px;
+}
+
+.sys-note {
+  border: 1px solid var(--accent);
+  border-left-width: 4px;
+  background: rgba(138, 43, 60, 0.05);
+  padding: 12px 16px;
+  font-size: 14px;
+  line-height: 1.45;
+  max-width: 90ch;
+}
+
+.sys-rank {
+  width: 4ch;
+  color: var(--ink-2);
+}
+
+.sys-pressure {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.sys-mobile {
+  display: none;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--ink-2);
+  margin-top: 4px;
+}
+
+.sys-picker {
+  max-width: 420px;
+}
+
+.sys-spreads {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px 22px;
+}
+
+.sys-spread-card {
+  border-bottom: 1px solid var(--rule);
+  padding: 8px 0 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sys-spread-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.sys-spread-head h3 {
+  font-size: 13px;
+  font-weight: 600;
+  margin: 0;
+  line-height: 1.35;
+}
+
+.sys-spread-head .mono {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.sys-bar {
+  position: relative;
+  height: 10px;
+  background: rgba(26, 28, 27, 0.08);
+}
+
+.sys-bar-range {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: rgba(138, 43, 60, 0.45);
+}
+
+.sys-bar-marker {
+  position: absolute;
+  top: -3px;
+  width: 3px;
+  height: 16px;
+  margin-left: -1px;
+  background: var(--ink);
+}
+
+.sys-spread-line {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.sys-unmapped {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+}
+
+.sys-trusts td,
+.sys-trusts th {
+  vertical-align: top;
+}
+
+@media (max-width: 900px) {
+  .sys-table .sys-measure {
+    display: none;
+  }
+
+  .sys-mobile {
+    display: block;
+  }
+
+  .sys-spreads {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .sys-note {
+    font-size: 13px;
+    padding: 10px 12px;
+  }
+
+  .sys-table td,
+  .sys-table th {
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+}

@@ -624,6 +624,18 @@ FLOW_STAGES: tuple[dict[str, Any], ...] = (
         "standard": None,
     },
     {
+        "key": "conversion",
+        "label": "Admissions per 1,000 A&E attendances",
+        "short": "Conversion",
+        "unit": "per 1,000",
+        "note": (
+            "How many people who came to A&E were admitted. High conversion with high "
+            "attendance means the front door is under pressure."
+        ),
+        "source": "Derived from NHS England A&E attendances and emergency admissions",
+        "standard": None,
+    },
+    {
         "key": "occupancy",
         "label": "General and acute bed occupancy",
         "short": "In a bed",
@@ -666,6 +678,7 @@ def flow_block(period: str, values: dict[str, float | None]) -> tuple[str | None
     scores = {
         "attendances": 0,
         "admissions": 0,
+        "conversion": 0,
         "occupancy": score_rule(_rule("beds_occupancy"), values.get("occupancy")),
         "delayed": score_rule(_rule("delayed_share"), values.get("delayed")),
         "twelve_hours": 0,
@@ -756,7 +769,11 @@ def flow_insight(series: dict[str, dict[str, float]]) -> dict[str, Any]:
                 "source": stage["source"],
                 "standard": stage["standard"],
                 "values": {
-                    period: (round(value, 1) if stage["unit"] in ("%",) else round(value))
+                    period: (
+                        round(value, 1)
+                        if stage["unit"] in ("%", "per 1,000")
+                        else round(value)
+                    )
                     for period, value in sorted(values.items())
                 },
             }

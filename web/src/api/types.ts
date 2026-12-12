@@ -95,6 +95,7 @@ export type GlanceMeasure = {
   direction: string;
   period: string | null;
   spc?: Spc | null;
+  forecast?: Forecast | null;
 };
 
 export type GlanceTrust = {
@@ -180,6 +181,8 @@ export type MoverGroup = {
 };
 
 export type TrustSummary = {
+  icb?: string | null;
+  icb_name?: string | null;
   code: string;
   name: string;
   rating: string | null;
@@ -207,6 +210,8 @@ export type SiteIndex = {
   flow?: Flow;
   pressure?: Pressure;
   elective?: Elective;
+  systems?: Systems;
+  freshness?: FreshnessRow[];
 };
 
 export type TrustPoint = [string, number];
@@ -222,6 +227,7 @@ export type TrustMeasure = {
   latest: number | null;
   change: number | null;
   direction: 'improving' | 'worsening' | 'flat' | 'no comparison';
+  note?: string | null;
   spc?: Spc | null;
 };
 
@@ -259,6 +265,9 @@ export type TrustDetail = {
   peers?: Peers;
   pressure?: TrustPressure;
   brief?: Brief;
+  system?: { icb: string | null; icb_name: string | null; region: string | null };
+  cost?: CostEstimate | null;
+  not_held?: { key: string; label: string; why: string }[];
 };
 
 /* ---------- Insight: SPC, funnels, flow, pressure, peers ---------- */
@@ -353,7 +362,16 @@ export type Pressure = {
   note: string;
   rules: PressureRule[];
   not_scored?: { label: string; why: string }[];
-  trusts: { code: string; name: string; score: number; max: number; ranked: number }[];
+  trusts: {
+    code: string;
+    name: string;
+    score: number;
+    max: number;
+    ranked: number;
+    icb?: string | null;
+    icb_name?: string | null;
+    region?: string | null;
+  }[];
 };
 
 export type FlowStage = {
@@ -433,6 +451,132 @@ export type Brief = {
   movers: BriefMover[];
   period: string | null;
   note: string;
+};
+
+export type ForecastPoint = {
+  period: string;
+  value: number;
+  low: number | null;
+  high: number | null;
+};
+
+export type Forecast = {
+  points: ForecastPoint[];
+  method: string;
+};
+
+export type CostEstimate = {
+  bed_days: number;
+  rate: number;
+  cost: number;
+  source: string;
+  note: string;
+  nao?: NaoContext;
+};
+
+export type SystemMeasure = {
+  key: string;
+  label: string;
+  unit: string;
+  higher_is_better: boolean;
+  value: number | null;
+  trusts_reporting: number;
+  best?: number;
+  best_code?: string;
+  best_name?: string;
+  worst?: number;
+  worst_code?: string;
+  worst_name?: string;
+};
+
+export type SystemSummary = {
+  code: string;
+  name: string;
+  region?: string | null;
+  trust_count: number;
+  measures: SystemMeasure[];
+  pressure: number | null;
+  pressure_max: number;
+  ranked: number;
+};
+
+export type DelayedCost = {
+  period: string | null;
+  bed_days: number;
+  cost: number;
+  rate: number;
+  source: string;
+  note: string;
+  nao: NaoContext;
+};
+
+export type NaoContext = {
+  bed_days: number;
+  share_of_bed_days: number;
+  period: string;
+  cost: number;
+  cost_period: string;
+  april_cost: number;
+  source: string;
+  url: string;
+  note: string;
+};
+
+export type OversightRow = {
+  id: string;
+  measure: string | null;
+  label: string;
+  official: string;
+  level: string;
+};
+
+export type Systems = {
+  period: string | null;
+  icbs: SystemSummary[];
+  regions: SystemSummary[];
+  unmapped: { code: string; name: string; why: string }[];
+  mapping_source: string;
+  mapping_fetched: string;
+  note: string;
+  nao: NaoContext;
+  cost_per_bed_day: number;
+  cost_source: string;
+  oversight: OversightRow[];
+  oversight_source: string;
+  oversight_url: string;
+  no_oversight: string[];
+  delayed?: DelayedCost;
+};
+
+export type SystemTrust = {
+  code: string;
+  name: string;
+  region: string | null;
+  icb: string | null;
+  measures: Record<string, number | null>;
+  pressure: TrustPressure | null;
+};
+
+export type SystemDetail = SystemSummary & {
+  kind: 'icb' | 'region';
+  of: number;
+  trusts: SystemTrust[];
+  note: string;
+};
+
+export type FreshnessRow = {
+  key: string;
+  label: string;
+  latest: string;
+  first: string;
+  months: number;
+  cadence: string;
+  expected_period: string;
+  expected: string;
+  days_since: number;
+  stale: boolean;
+  rule: string;
+  source_url: string;
 };
 
 export type Districts = {

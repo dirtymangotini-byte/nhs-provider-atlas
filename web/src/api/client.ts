@@ -9,6 +9,7 @@ import type {
   ProviderPage,
   ProviderQuery,
   SiteIndex,
+  SystemDetail,
   TrustDetail,
   TrustMeasure,
 } from './types';
@@ -110,6 +111,10 @@ export async function fetchSiteIndex(): Promise<SiteIndex> {
   return getJson<SiteIndex>(`${PUBLIC_BASE}index.json`);
 }
 
+export async function fetchSystem(code: string): Promise<SystemDetail> {
+  return getJson<SystemDetail>(`${PUBLIC_BASE}systems/${encodeURIComponent(code)}.json`);
+}
+
 export async function fetchTrust(code: string): Promise<TrustDetail> {
   return getJson<TrustDetail>(`${PUBLIC_BASE}trusts/${encodeURIComponent(code)}.json`);
 }
@@ -127,6 +132,7 @@ export type {
   ProviderPage,
   ProviderQuery,
   SiteIndex,
+  SystemDetail,
   TrustDetail,
   TrustMeasure,
   Districts,

@@ -140,3 +140,33 @@
     display: none;
   }
 }
+
+.std-filter {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px 20px;
+  flex-wrap: wrap;
+}
+
+.std-filter .field {
+  flex: 0 1 320px;
+  max-width: 100%;
+}
+
+.std-oversight {
+  border-top: 1px solid var(--ink);
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+@media (max-width: 720px) {
+  .std-icb {
+    display: none;
+  }
+
+  .std-filter .field {
+    flex: 1 1 100%;
+  }
+}

@@ -44,9 +44,15 @@ function MeasureChart({ measure }: { measure: GlanceMeasure }) {
         {periodLabel(measure.period)} · {measure.direction}
         {measure.change !== null && ` (${formatChange(measure.change, measure.unit)})`}
       </p>
-      <div className="glance-chart">
+      <div className="glance-chart" style={measure.spc ? { height: 'auto' } : undefined}>
         {measure.spc ? (
-          <SpcChart spc={measure.spc} unit={measure.unit} label={measure.label} height={170} />
+          <SpcChart
+            spc={measure.spc}
+            unit={measure.unit}
+            label={measure.label}
+            height={190}
+            forecast={measure.forecast}
+          />
         ) : measure.series.length > 1 ? (
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={measure.series} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
@@ -112,6 +118,7 @@ export function AtAGlancePage() {
   );
   const funnel = index?.funnels?.find((item) => item.key === funnelKey);
   const elective = index?.elective;
+  const delayed = index?.systems?.delayed;
 
   if (isPending) {
     return (
@@ -204,6 +211,39 @@ export function AtAGlancePage() {
           </div>
           <p className="fine">
             {elective.basis} Source: NHS England referral to treatment waiting times.
+          </p>
+        </section>
+      )}
+
+      {delayed && (
+        <section className="glance-elective" aria-label="Delayed discharge cost">
+          <div className="chart-title">
+            <h2 className="label">Delayed discharge: bed days and money</h2>
+            <span className="fine">{periodLabel(delayed.period)} · estimate</span>
+          </div>
+          <div className="glance-elective-grid">
+            <div className="glance-stat">
+              <span className="k">Bed days lost</span>
+              <span className="v">{delayed.bed_days.toLocaleString('en-GB')}</span>
+              <span className="glance-meta">published monthly</span>
+            </div>
+            <div className="glance-stat">
+              <span className="k">Cost per bed day</span>
+              <span className="v">£{delayed.rate.toLocaleString('en-GB')}</span>
+              <span className="glance-meta">stated assumption</span>
+            </div>
+            <div className="glance-stat">
+              <span className="k">Implied cost</span>
+              <span className="v">£{delayed.cost.toLocaleString('en-GB')}</span>
+              <span className="glance-meta">estimate, not an accounting figure</span>
+            </div>
+          </div>
+          <p className="fine">{delayed.source}</p>
+          <p className="fine">
+            {delayed.nao.note}{' '}
+            <a href={delayed.nao.url} target="_blank" rel="noreferrer">
+              Read the NAO report ↗
+            </a>
           </p>
         </section>
       )}

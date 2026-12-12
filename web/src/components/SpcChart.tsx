@@ -1,15 +1,16 @@
 import { useMemo } from 'react';
 import {
+  Area,
   CartesianGrid,
+  ComposedChart,
   Line,
-  LineChart,
   ReferenceLine,
   ResponsiveContainer,
   Tooltip,
   XAxis,
   YAxis,
 } from 'recharts';
-import type { Spc } from '../api/types';
+import type { Forecast, Spc } from '../api/types';
 import { formatFigure, periodLabel } from '../lib/trusts';
 import './InsightCharts.css';
 
@@ -18,6 +19,7 @@ type Props = {
   unit: string;
   label: string;
   height?: number;
+  forecast?: Forecast | null;
 };
 
 const FLAG_WORDS: Record<string, string> = {
@@ -27,16 +29,41 @@ const FLAG_WORDS: Record<string, string> = {
   two_of_three: 'two of three points well beyond the average',
 };
 
-export function SpcChart({ spc, unit, label, height = 220 }: Props) {
-  const data = useMemo(
-    () =>
-      spc.points.map((point) => ({
+type Row = {
+  period: string;
+  value: number | null;
+  projection: number | null;
+  band?: [number, number];
+  low?: number | null;
+  high?: number | null;
+  flags: string[];
+};
+
+export function SpcChart({ spc, unit, label, height = 220, forecast = null }: Props) {
+  const data = useMemo<Row[]>(() => {
+    const history: Row[] = spc.points.map((point) => ({
+      period: point.period,
+      value: point.value,
+      projection: null,
+      flags: point.flags,
+    }));
+    if (!forecast) return history;
+    return [
+      ...history,
+      ...forecast.points.map((point) => ({
         period: point.period,
-        value: point.value,
-        flags: point.flags,
+        value: null,
+        projection: point.value,
+        band:
+          point.low !== null && point.high !== null
+            ? ([point.low, point.high] as [number, number])
+            : undefined,
+        low: point.low,
+        high: point.high,
+        flags: [],
       })),
-    [spc.points],
-  );
+    ];
+  }, [spc.points, forecast]);
 
   if (spc.points.length < 2) {
     return <p className="fine">Only one month is held, so there is no line to draw.</p>;
@@ -61,7 +88,7 @@ export function SpcChart({ spc, unit, label, height = 220 }: Props) {
     <div className="insight-spc">
       <div className="insight-chart" style={{ height }}>
         <ResponsiveContainer width="100%" height="100%">
-          <LineChart
+          <ComposedChart
             data={data}
             margin={{ top: 14, right: 12, bottom: 0, left: 0 }}
             role="img"
@@ -87,17 +114,35 @@ export function SpcChart({ spc, unit, label, height = 220 }: Props) {
             <Tooltip
               content={({ active, payload, label: when }) => {
                 if (!active || !payload || payload.length === 0) return null;
-                const point = payload[0].payload as { value: number; flags: string[] };
+                const point = payload[0].payload as Row;
                 const words = (point.flags ?? []).map((flag) => FLAG_WORDS[flag] ?? flag);
+                const shown = point.value ?? point.projection;
+                if (shown === null || shown === undefined) return null;
                 return (
                   <div className="insight-tooltip">
-                    <p className="insight-tooltip-head">{periodLabel(String(when))}</p>
-                    <p>{formatFigure(point.value, unit)}</p>
+                    <p className="insight-tooltip-head">
+                      {periodLabel(String(when))}
+                      {point.projection !== null ? ' · projection' : ''}
+                    </p>
+                    <p>{formatFigure(shown, unit)}</p>
+                    {point.projection !== null && (
+                      <p className="fine">Naive projection, not a prediction.</p>
+                    )}
                     {words.length > 0 && <p className="fine">{words.join('; ')}</p>}
                   </div>
                 );
               }}
             />
+            {forecast && (
+              <Area
+                dataKey="band"
+                stroke="none"
+                fill="#8a2b3c"
+                fillOpacity={0.1}
+                isAnimationActive={false}
+                connectNulls={false}
+              />
+            )}
             <ReferenceLine
               y={spc.centre}
               stroke="rgba(26,28,27,0.55)"
@@ -141,7 +186,41 @@ export function SpcChart({ spc, unit, label, height = 220 }: Props) {
               activeDot={{ r: 3 }}
               isAnimationActive={false}
             />
-          </LineChart>
+            {forecast && (
+              <>
+                <Line
+                  type="monotone"
+                  dataKey="projection"
+                  stroke="#8a2b3c"
+                  strokeWidth={1.4}
+                  strokeDasharray="5 4"
+                  dot={false}
+                  isAnimationActive={false}
+                  connectNulls
+                />
+                <Line
+                  type="monotone"
+                  dataKey="low"
+                  stroke="rgba(138,43,60,0.45)"
+                  strokeDasharray="2 3"
+                  strokeWidth={1}
+                  dot={false}
+                  isAnimationActive={false}
+                  connectNulls
+                />
+                <Line
+                  type="monotone"
+                  dataKey="high"
+                  stroke="rgba(138,43,60,0.45)"
+                  strokeDasharray="2 3"
+                  strokeWidth={1}
+                  dot={false}
+                  isAnimationActive={false}
+                  connectNulls
+                />
+              </>
+            )}
+          </ComposedChart>
         </ResponsiveContainer>
       </div>
 
@@ -152,6 +231,12 @@ export function SpcChart({ spc, unit, label, height = 220 }: Props) {
       {target !== null && (
         <p className="fine insight-target">
           The dotted teal line is the {formatFigure(target, unit)} standard.
+        </p>
+      )}
+      {forecast && (
+        <p className="fine insight-projection">
+          Dashed line: our naive projection — the last three months averaged forward. Shaded band:
+          last year&apos;s values for the same months. This is not a prediction.
         </p>
       )}
 

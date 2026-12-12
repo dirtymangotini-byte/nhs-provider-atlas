@@ -1,0 +1,67 @@
+.system-page {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 3vw, 30px);
+}
+
+.system-page section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-top: 1px solid var(--ink);
+  padding-top: 12px;
+}
+
+.system-page .sys-note {
+  border: 1px solid var(--accent);
+  border-left-width: 4px;
+  background: rgba(138, 43, 60, 0.05);
+  padding: 12px 16px;
+  font-size: 14px;
+  line-height: 1.45;
+  max-width: 90ch;
+}
+
+.sys-detail-table td,
+.sys-detail-table th {
+  vertical-align: top;
+}
+
+.sys-detail-table .mono {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.sys-detail-table .name-cell a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+.sys-trusts th,
+.sys-trusts td {
+  white-space: nowrap;
+}
+
+.sys-trusts .name-cell {
+  white-space: normal;
+  min-width: 220px;
+}
+
+.sys-trusts .sys-pressure {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 720px) {
+  .sys-detail-table .mono {
+    font-size: 12px;
+  }
+
+  .sys-trusts .name-cell {
+    min-width: 180px;
+  }
+
+  .system-page .sys-note {
+    font-size: 13px;
+    padding: 10px 12px;
+  }
+}

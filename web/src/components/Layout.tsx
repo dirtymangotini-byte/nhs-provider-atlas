@@ -27,9 +27,11 @@ export function Layout() {
           <NavLink to="/at-a-glance">At a glance</NavLink>
           <NavLink to="/flow">Flow</NavLink>
           <NavLink to="/pressure">Pressure</NavLink>
+          <NavLink to="/systems">Systems</NavLink>
           <NavLink to="/standards">Standards</NavLink>
           <NavLink to="/postcode">Postcode</NavLink>
           <NavLink to="/downloads">Downloads</NavLink>
+          <NavLink to="/freshness">Freshness</NavLink>
           <NavLink to="/api">API</NavLink>
         </nav>
         {mode === 'static' && (

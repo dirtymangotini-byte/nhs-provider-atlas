@@ -155,7 +155,8 @@ def test_flow_chain_holds_a_month_for_each_stage() -> None:
     )
     assert flow["period"] == "2026-11"
     assert [month["period"] for month in flow["months"]] == ["2026-10", "2026-11"]
-    assert len(flow["stages"]) == 6
+    assert len(flow["stages"]) == 7
+    assert [stage["key"] for stage in flow["stages"]][2] == "conversion"
     assert flow["note"].endswith("not live data.")
 
 

@@ -1,4 +1,5 @@
 import { useQueries, useQuery } from '@tanstack/react-query';
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { fetchSiteIndex, fetchTrust } from '../api/client';
 import type { StandardRule, TrustDetail } from '../api/types';
@@ -14,10 +15,12 @@ function RankTable({
   rows,
   rule,
   caption,
+  icbNames,
 }: {
   rows: RankedRow[];
   rule: StandardRule;
   caption: string;
+  icbNames: Map<string, string>;
 }) {
   if (rows.length === 0) {
     return <p className="fine">No trust figures for this standard yet.</p>;
@@ -30,6 +33,9 @@ function RankTable({
           <thead>
             <tr>
               <th scope="col">Trust</th>
+              <th scope="col" className="std-icb">
+                ICB
+              </th>
               <th scope="col">{rule.unit === '%' ? 'Value' : rule.unit}</th>
               <th scope="col">Gap</th>
             </tr>
@@ -40,6 +46,7 @@ function RankTable({
                 <td className="name-cell">
                   <Link to={`/trusts/${row.code}`}>{row.name}</Link>
                 </td>
+                <td className="std-icb">{icbNames.get(row.code) ?? '—'}</td>
                 <td className="std-value">
                   {row.value.toFixed(1)}
                   {rule.unit === '%' ? '%' : ` ${rule.unit}`}
@@ -58,7 +65,7 @@ function RankTable({
   );
 }
 
-function MoverList({ rule, movers }: { rule: StandardRule; movers: { up: Array<{ code: string; name: string; value: number; change: number }>; down: Array<{ code: string; name: string; value: number; change: number }> } | undefined }) {
+function MoverList({ rule, movers, icbNames }: { rule: StandardRule; icbNames: Map<string, string>; movers: { up: Array<{ code: string; name: string; value: number; change: number }>; down: Array<{ code: string; name: string; value: number; change: number }> } | undefined }) {
   if (!movers) return null;
   const rows = [
     ...movers.up.map((item) => ({ ...item, direction: 'up' as const })),
@@ -73,6 +80,9 @@ function MoverList({ rule, movers }: { rule: StandardRule; movers: { up: Array<{
           <thead>
             <tr>
               <th scope="col">Trust</th>
+              <th scope="col" className="std-icb">
+                ICB
+              </th>
               <th scope="col">Now</th>
               <th scope="col">Change</th>
             </tr>
@@ -83,6 +93,7 @@ function MoverList({ rule, movers }: { rule: StandardRule; movers: { up: Array<{
                 <td className="name-cell">
                   <Link to={`/trusts/${row.code}`}>{row.name}</Link>
                 </td>
+                <td className="std-icb">{icbNames.get(row.code) ?? '—'}</td>
                 <td className="std-value">
                   {row.value.toFixed(1)}
                   {rule.unit === '%' ? '%' : ` ${rule.unit}`}
@@ -100,8 +111,24 @@ function MoverList({ rule, movers }: { rule: StandardRule; movers: { up: Array<{
   );
 }
 
+type TrustWithIcb = { code: string; icb?: string | null; icb_name?: string | null };
+
 export function StandardsPage() {
   const index = useQuery({ queryKey: ['site-index'], queryFn: fetchSiteIndex, staleTime: Infinity });
+  const [icb, setIcb] = useState('');
+  const systems = index.data?.systems;
+  const trustsWithIcb = (index.data?.trusts ?? []) as TrustWithIcb[];
+  const icbNames = useMemo(
+    () => new Map(trustsWithIcb.map((trust) => [trust.code, trust.icb_name ?? '—'])),
+    [trustsWithIcb],
+  );
+  const selectedCodes = useMemo(() => {
+    const all = new Set(trustsWithIcb.map((trust) => trust.code));
+    if (!icb) return all;
+    return new Set(
+      trustsWithIcb.filter((trust) => trust.icb === icb).map((trust) => trust.code),
+    );
+  }, [trustsWithIcb, icb]);
   const codes = index.data?.trusts.map((trust) => trust.code) ?? [];
   const details = useQueries({
     queries: codes.map((code) => ({
@@ -119,6 +146,15 @@ export function StandardsPage() {
   const settled = codes.length > 0 && details.every((query) => !query.isPending);
   const failed = details.filter((query) => query.isError).length;
   const ready = Boolean(index.data) && settled && rules.length > 0;
+
+  const moversFor = (rule: StandardRule) => {
+    const group = index.data?.movers.find((item) => item.key === rule.measure);
+    if (!group) return undefined;
+    return {
+      up: group.up.filter((item) => selectedCodes.has(item.code)),
+      down: group.down.filter((item) => selectedCodes.has(item.code)),
+    };
+  };
 
   return (
     <div className="container page standards-page">
@@ -145,6 +181,26 @@ export function StandardsPage() {
             </div>
           ))}
         </section>
+      )}
+
+      {systems && systems.icbs.length > 0 && (
+        <div className="std-filter">
+          <label className="field">
+            <span>ICB</span>
+            <select value={icb} onChange={(event) => setIcb(event.target.value)}>
+              <option value="">All ICBs</option>
+              {systems.icbs.map((item) => (
+                <option key={item.code} value={item.code}>
+                  {item.name}
+                </option>
+              ))}
+            </select>
+          </label>
+          <span className="fine">
+            {selectedCodes.size} of {trustsWithIcb.length} trusts
+            {icb ? ` in ${systems.icbs.find((item) => item.code === icb)?.name ?? 'this ICB'}` : ''}
+          </span>
+        </div>
       )}
 
       <p className="fine std-skipped">
@@ -177,7 +233,8 @@ export function StandardsPage() {
               const value = valueOf(detail, rule.measure);
               return value === null ? null : { code: detail.code, name: detail.name, value };
             })
-            .filter((row): row is { code: string; name: string; value: number } => row !== null);
+            .filter((row): row is { code: string; name: string; value: number } => row !== null)
+            .filter((row) => selectedCodes.has(row.code));
           const ranked = rankByGap(rows, rule.threshold);
           const { best, worst } = ends(ranked, 10);
           const share = Math.round(metShare(rows, rule.threshold) * 100);
@@ -192,16 +249,69 @@ export function StandardsPage() {
               </div>
               <p className="std-basis">{rule.basis}</p>
               <div className="std-tables">
-                <RankTable rows={best} rule={rule} caption="Closest to the standard" />
-                <RankTable rows={worst} rule={rule} caption="Furthest below the standard" />
+                <RankTable
+                  rows={best}
+                  rule={rule}
+                  caption="Closest to the standard"
+                  icbNames={icbNames}
+                />
+                <RankTable
+                  rows={worst}
+                  rule={rule}
+                  caption="Furthest below the standard"
+                  icbNames={icbNames}
+                />
               </div>
               <MoverList
                 rule={rule}
-                movers={index.data?.movers.find((group) => group.key === rule.measure)}
+                icbNames={icbNames}
+                movers={moversFor(rule)}
               />
             </section>
           );
         })}
+
+      <section className="std-oversight" aria-label="Oversight Framework mapping">
+        <h2 className="std-title">Oversight Framework mapping</h2>
+        {systems ? (
+          <>
+            <div className="table-wrap">
+              <table className="results-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Metric id</th>
+                    <th scope="col">Our measure</th>
+                    <th scope="col">Official measure</th>
+                    <th scope="col">Level</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {systems.oversight.map((row) => (
+                    <tr key={row.id}>
+                      <td className="mono">{row.id}</td>
+                      <td className="name-cell">{row.label}</td>
+                      <td>{row.official}</td>
+                      <td>{row.level}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="fine">
+              Source:{' '}
+              <a href={systems.oversight_url} target="_blank" rel="noreferrer">
+                {systems.oversight_source}
+              </a>
+              . A dash means we show no measure for that id.
+            </p>
+            <p className="fine">
+              These measures have no Oversight Framework id: {systems.no_oversight.join('; ')}.
+            </p>
+          </>
+        ) : (
+          <p className="fine">This build does not hold the Oversight Framework mapping.</p>
+        )}
+      </section>
 
       <p className="fine std-foot">
         Gap is measured in percentage points against the NHS standard named above each table.

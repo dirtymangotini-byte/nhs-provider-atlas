@@ -83,3 +83,47 @@
     font-size: 19px;
   }
 }
+
+.trust-system {
+  margin: 4px 0 0;
+}
+
+.cost-chip {
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border: 1px solid #8a2b3c;
+  color: #8a2b3c;
+  padding: 2px 7px;
+}
+
+.cost-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 18px;
+  padding: 10px 0;
+}
+
+.cost-grid .trust-latest {
+  margin: 4px 0 0;
+}
+
+.trust-not-held {
+  margin-top: 22px;
+}
+
+.trust-figure.is-not-held {
+  color: #7d7f75;
+  border-top-style: dashed;
+}
+
+.trust-figure.is-not-held .label {
+  color: #7d7f75;
+}
+
+@media (max-width: 520px) {
+  .cost-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+}

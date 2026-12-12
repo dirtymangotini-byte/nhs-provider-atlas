@@ -21,6 +21,13 @@ import {
 } from '../lib/trusts';
 import './TrustPage.css';
 
+function regionSlug(region: string): string {
+  return `region-${region
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')}`;
+}
+
 function TrustMap({ lat, lon, name }: { lat: number; lon: number; name: string }) {
   const container = useRef<HTMLDivElement | null>(null);
 
@@ -76,6 +83,7 @@ function MeasureCard({ measure }: { measure: TrustMeasure }) {
       ) : (
         <TrustTrend values={measure.values} unit={measure.unit} label={measure.label} />
       )}
+      {measure.note && <p className="fine trust-note">{measure.note}</p>}
       <p className="fine trust-range">{range}</p>
     </section>
   );
@@ -126,6 +134,24 @@ export function TrustPage() {
         {typeLabel(data.type)} · {data.region ?? 'England'}
       </p>
       <h1 className="display">{data.name}</h1>
+
+      <p className="fine trust-system">
+        {data.system?.icb && data.system.icb_name ? (
+          <>
+            ICB:{' '}
+            <Link to={`/systems/${data.system.icb}`}>{data.system.icb_name}</Link>
+          </>
+        ) : (
+          'No ICB in the ODS mapping'
+        )}
+        {data.system?.region && (
+          <>
+            {' '}
+            · Region:{' '}
+            <Link to={`/systems/${regionSlug(data.system.region)}`}>{data.system.region}</Link>
+          </>
+        )}
+      </p>
 
       <p className="trust-actions">
         <Link className="button-link" to={`/trusts/${data.code}/brief`}>
@@ -263,6 +289,42 @@ export function TrustPage() {
         </section>
       )}
 
+      {data.cost && (
+        <section className="trust-standards" aria-label="Cost of delayed discharge">
+          <div className="chart-title">
+            <h2 className="label">Cost of delayed discharge</h2>
+            <span className="cost-chip">Estimate</span>
+          </div>
+          <div className="cost-grid">
+            <div>
+              <span className="label">Bed days lost</span>
+              <p className="trust-latest">{data.cost.bed_days.toLocaleString('en-GB')}</p>
+            </div>
+            <div>
+              <span className="label">Cost per bed day</span>
+              <p className="trust-latest">× £{data.cost.rate.toLocaleString('en-GB')}</p>
+            </div>
+            <div>
+              <span className="label">Implied cost</span>
+              <p className="trust-latest">£{data.cost.cost.toLocaleString('en-GB')}</p>
+            </div>
+          </div>
+          <p className="fine">{data.cost.source}</p>
+          <p className="fine">{data.cost.note}</p>
+          {data.cost.nao && (
+            <p className="fine">
+              For context, the {data.cost.nao.source} reports{' '}
+              {data.cost.nao.bed_days.toLocaleString('en-GB')} bed days lost in April 2026,{' '}
+              {data.cost.nao.share_of_bed_days}% of all bed days, and about £2 billion of delay
+              cost from {data.cost.nao.cost_period}.{' '}
+              <a href={data.cost.nao.url} target="_blank" rel="noreferrer">
+                Read the report ↗
+              </a>
+            </p>
+          )}
+        </section>
+      )}
+
       {data.peers && data.peers.rows.length > 0 && (
         <section className="trust-standards" aria-label="Peers">
           <div className="chart-title">
@@ -396,6 +458,19 @@ export function TrustPage() {
           <div className="trust-figures">
             {data.measures.map((measure) => (
               <MeasureCard key={measure.key} measure={measure} />
+            ))}
+          </div>
+        )}
+        {data.not_held && data.not_held.length > 0 && (
+          <div className="trust-figures trust-not-held">
+            {data.not_held.map((item) => (
+              <section className="trust-figure is-not-held" key={item.key} aria-label={item.label}>
+                <div className="trust-figure-head">
+                  <h3 className="label">{item.label}</h3>
+                  <span className="glance-chip flat">Not held</span>
+                </div>
+                <p className="fine trust-note">{item.why}</p>
+              </section>
             ))}
           </div>
         )}

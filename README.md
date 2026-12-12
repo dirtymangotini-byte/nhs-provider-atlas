@@ -57,6 +57,13 @@ the same payload at `GET /at-a-glance`.
   falls back to a saved postcode-district table when that call fails.
 - **Downloads** (`#/downloads`): every dataset the site uses, with source URL,
   licence, period range and a CSV of the figures the site holds.
+- **Systems** (`#/systems`): every measure rolled up to integrated care board
+  (ICB) and region, ranked by the monthly pressure score, with the best and
+  worst trust inside each area so the average does not hide the spread.
+  `#/systems/<code>` lists the trusts in one ICB or region.
+- **Freshness** (`#/freshness`): every dataset, the latest month it holds, the
+  usual release rule, the expected next date and days since the latest month
+  ended, oldest first.
 - **API** (`#/api`): the JSON files the static site serves, with example
   responses, and a plain statement that no API is hosted here.
 
@@ -98,6 +105,31 @@ written into the same committed JSON files; the browser only draws them.
 - **Elective backlog** (`#/at-a-glance`, trust pages): the waiting list, the
   share waiting over 52 weeks, and the straight-line time to clear at the
   current rate, labelled as an estimate.
+
+### System level, money and freshness
+
+- **ICB and region rollups**: trusts are mapped to their ICB with the NHS
+  England Organisation Data Service trust reference file. 139 of 143 trusts
+  have an ICB; the 4 independent providers are named on the systems page. Ratios
+  are weighted by their denominator (attendances, beds, discharges, RTT
+  pathways) so a small trust does not swing an ICB. Community health waits are
+  published nationally in this build, not by trust or ICB, so they are not
+  rolled up and the page says so.
+- **Volume measures**: admissions per 1,000 A&E attendances (conversion) and
+  waits over 4 hours from decision to admit are now on every trust page and in
+  the flow chain. Emergency admissions as a share of all admissions is not held:
+  the trust page shows a greyed card and names the series that would supply it.
+  The same applies to patients who left without being seen.
+- **Delayed discharge cost**: published bed days lost to delay multiplied by
+  £562 a bed day, the NHS England estimate used by the NAO. The page labels it
+  an estimate and shows the NAO context: 408,350 bed days lost in April 2026,
+  14.7% of all bed days, and about £2 billion from August 2025 to April 2026.
+- **Projection**: each national SPC chart carries a dashed three-month rolling
+  average forward, with last year's range shaded behind it. It is labelled a
+  naive projection, not a prediction.
+- **Oversight Framework mapping** on the standards page: OF0013, OF0014,
+  OF0023, OF0003 and OF0017 against our measures, with the measures that have
+  no framework id listed plainly.
 
 All of these read committed files under `samples/public/`. They are written by
 `scripts/export_public.py` from the full database at build time, so the site has
@@ -199,8 +231,9 @@ cd web && npx tsc -b && npm run build
 ```
 
 The Playwright smoke test visits the atlas, explore, provider, coverage, trust
-index, one trust page, standards, postcode, downloads and API pages, and the
-flow, pressure and printable brief screens.
+index, one trust page, standards, postcode, downloads and API pages, the flow,
+pressure and printable brief screens, systems, freshness and the trust cost and
+not-held cards.
 
 CI runs pytest, the offline pipeline and the frontend unit tests, build and a
 Playwright smoke test on every push and pull request
@@ -242,6 +275,24 @@ builds and deploys `web/dist` on push to `main`
   estimate wherever it appears.
 - **RTT per 1,000 residents is still left out.** The site holds no population by
   trust, so the standards page says why rather than invent a denominator.
+- **4 trusts have no ICB in the ODS mapping.** They are independent providers
+  (Tetbury Hospital, First Community Health and Care, Sirona Care and Health,
+  DHU Health Care). They appear in the region view and are listed on the
+  systems page rather than assigned to an ICB by guesswork.
+- **Community health waits are national only.** The published file in this build
+  has no trust or ICB rows, so the systems page does not roll it up.
+- **Emergency admissions as a share of all admissions is not computable.** We
+  hold emergency admissions, not all admissions; the trust page names Hospital
+  Episode Statistics admitted patient care as the series that would supply it.
+- **Patients who left without being seen is not in this build.** The A&E work
+  area publishes the count, but it is not loaded; the trust page greys the
+  measure and says so.
+- **The delayed discharge cost is an estimate.** It uses £562 a bed day (NHS
+  England's 2025/26 estimate, used by the NAO) and the published bed days, not
+  a trust's accounting ledger.
+- **The projection is naive.** It carries the last three-month average forward
+  and shades last year's range; it takes no account of winter pressure, strikes
+  or policy changes.
 
 ## Data sources and licences
 
