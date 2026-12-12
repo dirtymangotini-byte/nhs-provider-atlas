@@ -4,7 +4,7 @@ test('rank every trust, and keep the sort in the address', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'Rank every trust' })).toBeVisible();
   const table = page.locator('.rank-table');
-  await expect(table.locator('tbody tr')).toHaveCount(143);
+  await expect(table.locator('tbody tr')).toHaveCount(202);
   await expect(table.locator('tbody tr').first().locator('.rank-number')).toHaveText('1');
   await expect(table.locator('tbody tr').first().locator('.rank-pressure')).toHaveText('16');
 
@@ -115,7 +115,7 @@ test('see who is struggling, the standards, and how England compares', async ({ 
 test('the homepage works on a 390px phone', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  await expect(page.locator('.rank-table tbody tr')).toHaveCount(143);
+  await expect(page.locator('.rank-table tbody tr')).toHaveCount(202);
 
   const grid = await page.locator('.journey-grid').evaluate(
     (element) => getComputedStyle(element).gridTemplateColumns,
@@ -146,7 +146,7 @@ test('the homepage works on a 390px phone', async ({ page }) => {
 
 test('the ranking header stays sticky on a desktop', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('.rank-table tbody tr')).toHaveCount(143);
+  await expect(page.locator('.rank-table tbody tr')).toHaveCount(202);
   const position = await page
     .locator('.rank-table thead th')
     .first()

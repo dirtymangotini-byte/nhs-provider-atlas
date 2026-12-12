@@ -252,8 +252,8 @@ HELD_NOF = {
 
 MISSING_REASONS = {
     "ambulance_cat2": (
-        "The current Category 2 series is ingested for the 11 ambulance trusts, "
-        "but those trusts are outside the 143 acute A&E trusts used for scoring. "
+        "The current Category 2 series is ingested for the 10 ambulance providers, "
+        "but those providers are outside the 118 acute providers used for scoring. "
         "The measure is not averaged into an acute trust score."
     ),
     "ambulance_999": (
@@ -680,7 +680,7 @@ def _attach_data(
         if len(values) < 5:
             held = False
             held_reason = (
-                f"Joined for only {len(values)} of the 143 trusts. That is too thin "
+                f"Joined for only {len(values)} of the 202 providers. That is too thin "
                 "for a trust score or a domain average."
             )
         elif latest < "2025-10":

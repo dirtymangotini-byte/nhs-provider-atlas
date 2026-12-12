@@ -180,7 +180,7 @@ export function HubPage() {
             <div>
               <h2 id="journey-rank">Rank every trust</h2>
               <p>
-                All {index?.trust_count ?? 143} trusts in one table, ordered by pressure by default
+                All {index?.trust_count ?? 202} providers in one table, ordered by pressure by default
                 or by any measure we hold.
               </p>
             </div>

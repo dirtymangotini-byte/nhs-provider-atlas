@@ -74,7 +74,7 @@ test('the homepage starts with the journeys and the national figures', async ({ 
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'What do you want to do?' })).toBeVisible();
   await expect(page.locator('.journey')).toHaveCount(7);
-  await expect(page.locator('.rank-table tbody tr')).toHaveCount(143);
+  await expect(page.locator('.rank-table tbody tr')).toHaveCount(202);
   await expect(page.locator('.hub-stat')).toHaveCount(5);
   await expect(page.locator('.scope-bar')).toBeVisible();
 });
@@ -87,8 +87,11 @@ test('static build serves the trust, standards, postcode, downloads and API page
 
   // Trust index, then one trust page with its figures and its map.
   await nav.getByRole('link', { name: 'Trusts' }).click();
-  await expect(page.getByRole('heading', { name: 'Every NHS trust in the atlas' })).toBeVisible();
-  const firstTrust = page.locator('table tbody tr td a').first();
+  await expect(page.getByRole('heading', { name: 'Every NHS provider in the atlas' })).toBeVisible();
+  const firstTrust = page
+    .locator('table tbody tr td a')
+    .filter({ hasText: 'Barts Health NHS Trust' })
+    .first();
   await expect(firstTrust).toBeVisible({ timeout: 15_000 });
   await firstTrust.click();
   await expect(page.locator('h1.display')).toBeVisible({ timeout: 15_000 });
