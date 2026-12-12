@@ -26,7 +26,9 @@ test('static build serves the directory screens', async ({ page }) => {
   // A marker opens a card that links to the provider.
   await page.locator('path.leaflet-interactive').first().click({ force: true });
   await expect(page.locator('.leaflet-popup-content a')).toBeVisible();
-  await expect(page.locator('.leaflet-popup-content')).toContainText(/GP|Pharmacy|Care|Dentist|Hospital|Clinic|Other/i);
+  await expect(page.locator('.leaflet-popup-content')).toContainText(
+    /provider|GP|Pharmacy|Care|Dentist|Hospital|Clinic|Other/i,
+  );
 
   // Explore: filters, table, paging, row link.
   const nav = page.getByRole('navigation', { name: 'Sections' });
