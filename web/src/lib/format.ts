@@ -122,7 +122,9 @@ export function formatNumber(value: number): string {
 
 export function formatDate(value: string | null | undefined): string | null {
   if (!value) return null;
-  const date = new Date(value);
+  // Date-only values are calendar dates, not instants. Parse them at local noon so
+  // a reader west of UTC does not see the day before.
+  const date = new Date(/^\d{4}-\d{2}-\d{2}$/.test(value) ? `${value}T12:00:00` : value);
   if (Number.isNaN(date.getTime())) return value;
   return new Intl.DateTimeFormat('en-GB', {
     day: 'numeric',
