@@ -1,8 +1,9 @@
 import { useQuery } from '@tanstack/react-query';
 import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { fetchSiteIndex } from '../api/client';
 import type { TrustSummary } from '../api/types';
+import { TrustPage } from './TrustPage';
 import { MoverTable } from '../components/MoverTable';
 import { RatingBadge } from '../components/RatingBadge';
 import { typeLabel } from '../lib/format';
@@ -13,6 +14,8 @@ import './TrustsPage.css';
 type IndexTrust = TrustSummary & { ae_4h?: number | null };
 
 export function TrustsPage() {
+  const [searchParams] = useSearchParams();
+  const trustScope = searchParams.get('trust');
   const { data, isPending, isError } = useQuery({
     queryKey: ['site-index'],
     queryFn: fetchSiteIndex,
@@ -28,6 +31,8 @@ export function TrustsPage() {
     [trusts, query, region],
   );
   const hasAe = trusts.some((trust) => typeof trust.ae_4h === 'number');
+
+  if (trustScope) return <TrustPage code={trustScope} />;
 
   if (isPending) {
     return (

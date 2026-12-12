@@ -1,19 +1,25 @@
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { fetchDirectoryIndex, loadDirectoryRegion } from '../api/client';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { fetchDirectoryIndex, fetchParents, loadDirectoryRegion } from '../api/client';
 import type { ProviderQuery } from '../api/types';
 import { RatingBadge } from '../components/RatingBadge';
 import { pageProviders } from '../lib/filters';
 import { formatNumber, typeLabel } from '../lib/format';
+import { regionForName, resolveRegion } from '../lib/scope';
 import { useDebouncedValue } from '../lib/useDebounced';
 
 const PAGE_SIZE = 25;
 
 export function ExplorePage() {
-  const [search, setSearch] = useState('');
+  const [params, setParams] = useSearchParams();
+  const regionParam = params.get('region');
+  const resolvedRegion = resolveRegion(regionParam);
+  const region = resolvedRegion?.slug ?? '';
+  const regionValue = resolvedRegion?.code ?? '';
+  const trustCode = (params.get('trust') ?? '').toUpperCase();
+  const [search, setSearch] = useState(params.get('q') ?? '');
   const q = useDebouncedValue(search, 300);
-  const [region, setRegion] = useState('');
   const [type, setType] = useState('');
   const [sector, setSector] = useState('');
   const [rating, setRating] = useState('');
@@ -28,12 +34,35 @@ export function ExplorePage() {
     enabled: Boolean(region),
     staleTime: Infinity,
   });
+  const { data: parents, isPending: loadingParents } = useQuery({
+    queryKey: ['provider-parents'],
+    queryFn: fetchParents,
+    enabled: Boolean(trustCode),
+    staleTime: Infinity,
+  });
+
+  useEffect(() => {
+    setParams(
+      (previous) => {
+        const next = new URLSearchParams(previous);
+        if (q) next.set('q', q);
+        else next.delete('q');
+        return next;
+      },
+      { replace: true },
+    );
+  }, [q, setParams]);
 
   useEffect(() => {
     setPageIndex(0);
-  }, [q, region, type, sector, rating, includeClosed]);
+  }, [q, region, trustCode, type, sector, rating, includeClosed]);
 
   const regionInfo = index?.regions.find((item) => item.slug === region);
+  const providers = useMemo(() => {
+    const all = (loaded ?? []).map((detail) => detail.provider);
+    if (!trustCode || !parents) return all;
+    return all.filter((provider) => parents[String(provider.id)]?.[0] === trustCode);
+  }, [loaded, parents, trustCode]);
   const query: ProviderQuery = {
     q: q || undefined,
     type: type || undefined,
@@ -45,15 +74,33 @@ export function ExplorePage() {
   };
 
   const page = useMemo(
-    () => pageProviders((loaded ?? []).map((detail) => detail.provider), query),
+    () => pageProviders(providers, query),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [loaded, q, type, sector, rating, includeClosed, pageIndex],
+    [providers, q, type, sector, rating, includeClosed, pageIndex],
   );
   const total = page.total;
   const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
   const from = total === 0 ? 0 : pageIndex * PAGE_SIZE + 1;
   const to = Math.min(total, (pageIndex + 1) * PAGE_SIZE);
   const regionBytes = regionInfo?.files.reduce((sum, file) => sum + file.bytes, 0) ?? 0;
+  const waitingForTrust = Boolean(trustCode) && loadingParents;
+
+  const setParam = (key: string, value: string) => {
+    const next = new URLSearchParams(params);
+    if (value) next.set(key, value);
+    else next.delete(key);
+    setParams(next, { replace: false });
+  };
+
+  const clearFilters = () => {
+    setSearch('');
+    setType('');
+    setSector('');
+    setRating('');
+    setIncludeClosed(false);
+    setPageIndex(0);
+    setParams(new URLSearchParams(), { replace: false });
+  };
 
   return (
     <div className="container page">
@@ -67,24 +114,45 @@ export function ExplorePage() {
         </p>
       </header>
 
+      {trustCode && (
+        <p className="explore-trust" role="status">
+          Providers recorded under <strong>{trustCode}</strong>{' '}
+          <button
+            type="button"
+            className="link-button"
+            onClick={() => {
+              const next = new URLSearchParams(params);
+              next.delete('trust');
+              setParams(next);
+            }}
+          >
+            Remove trust filter
+          </button>
+        </p>
+      )}
+
       <div className="explore">
         <aside className="rail" aria-label="Filters">
           <div className="field">
             <label htmlFor="region">Region</label>
             <select
               id="region"
-              value={region}
+              value={regionValue}
               onChange={(event) => {
-                setRegion(event.target.value);
+                setParam('region', event.target.value);
                 setPageIndex(0);
               }}
             >
               <option value="">Choose a region…</option>
-              {index?.regions.map((item) => (
-                <option key={item.slug} value={item.slug}>
-                  {item.name} ({formatNumber(item.count)})
-                </option>
-              ))}
+              {index?.regions.map((item) => {
+                const code = regionForName(item.name)?.code;
+                if (!code) return null;
+                return (
+                  <option key={item.slug} value={code}>
+                    {item.name} ({formatNumber(item.count)})
+                  </option>
+                );
+              })}
             </select>
           </div>
 
@@ -162,19 +230,8 @@ export function ExplorePage() {
             Include closed and inactive
           </label>
 
-          {(search || region || type || sector || rating || includeClosed) && (
-            <button
-              type="button"
-              className="link-button"
-              onClick={() => {
-                setSearch('');
-                setRegion('');
-                setType('');
-                setSector('');
-                setRating('');
-                setIncludeClosed(false);
-              }}
-            >
+          {(search || regionParam || trustCode || type || sector || rating || includeClosed) && (
+            <button type="button" className="link-button" onClick={clearFilters}>
               Clear filters
             </button>
           )}
@@ -191,10 +248,17 @@ export function ExplorePage() {
         <section className="results" aria-label="Results">
           {!region ? (
             <div className="empty">
-              <p>
-                Choose a region to load its providers. The directory is split by region and
-                service type so the page opens fast on a phone.
-              </p>
+              {trustCode ? (
+                <p>
+                  Choose the region that holds {trustCode} to see its providers. The directory
+                  loads one region at a time.
+                </p>
+              ) : (
+                <p>
+                  Choose a region to load its providers. The directory is split by region and
+                  service type so the page opens fast on a phone.
+                </p>
+              )}
             </div>
           ) : (
             <>
@@ -202,7 +266,9 @@ export function ExplorePage() {
                 <span className="label">
                   {loadingRegion && !loaded
                     ? 'Loading…'
-                    : `${formatNumber(total)} providers`}
+                    : waitingForTrust
+                      ? 'Filtering by trust…'
+                      : `${formatNumber(total)} providers`}
                 </span>
                 <span className="range">
                   {total > 0
@@ -230,11 +296,11 @@ export function ExplorePage() {
                     {page.items.map((provider) => (
                       <tr
                         key={provider.id}
-                        onClick={() => navigate(`/providers/${provider.id}`)}
+                        onClick={() => navigate(`/providers?provider=${provider.id}`)}
                         className="row-link"
                       >
                         <td className="name-cell">
-                          <Link to={`/providers/${provider.id}`}>{provider.name}</Link>
+                          <Link to={`/providers?provider=${provider.id}`}>{provider.name}</Link>
                           <span className="subline">{provider.postcode}</span>
                         </td>
                         <td>{typeLabel(provider.type)}</td>
@@ -249,8 +315,12 @@ export function ExplorePage() {
                     ))}
                   </tbody>
                 </table>
-                {!loadingRegion && page.items.length === 0 && (
-                  <p className="empty">No providers match these filters.</p>
+                {!loadingRegion && !waitingForTrust && page.items.length === 0 && (
+                  <p className="empty">
+                    {trustCode
+                      ? `No providers in this region are recorded under ${trustCode}.`
+                      : 'No providers match these filters.'}
+                  </p>
                 )}
               </div>
 

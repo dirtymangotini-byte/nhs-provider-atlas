@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { Link, useParams } from 'react-router-dom';
 import { fetchSystem } from '../api/client';
+import { regionForName } from '../lib/scope';
 import './SystemDetailPage.css';
 
 function signed(value: number | null | undefined, unit: string): string {
@@ -18,8 +19,9 @@ function figure(value: number | null | undefined, unit: string): string {
   return new Intl.NumberFormat('en-GB').format(Math.round(value));
 }
 
-export function SystemDetailPage() {
-  const { code = '' } = useParams();
+export function SystemDetailPage({ code: given }: { code?: string } = {}) {
+  const params = useParams();
+  const code = given ?? params.code ?? '';
   const { data, isPending, isError } = useQuery({
     queryKey: ['system', code],
     queryFn: () => fetchSystem(code),
@@ -54,7 +56,7 @@ export function SystemDetailPage() {
 
   return (
     <div className="container page system-page">
-      <Link to="/systems" className="back">
+      <Link to="/systems?scope=national" className="back">
         ← All ICBs and regions
       </Link>
 
@@ -73,6 +75,21 @@ export function SystemDetailPage() {
       <p className="sys-note" role="note">
         {data.note}
       </p>
+
+      <nav className="trust-related" aria-label="Related pages">
+        {data.region && regionForName(data.region) && (
+          <Link to={`/systems?region=${regionForName(data.region)?.code}`}>
+            Its region: {data.region}
+          </Link>
+        )}
+        <Link to={`/pressure?${data.kind === 'icb' ? `icb=${data.code}` : `region=${regionForName(data.region)?.code ?? data.code}`}`}>
+          Pressure league
+        </Link>
+        <Link to={`/at-a-glance?${data.kind === 'icb' ? `icb=${data.code}` : `region=${regionForName(data.region)?.code ?? data.code}`}`}>
+          Its figures at a glance
+        </Link>
+        <Link to={`/systems?scope=national`}>All ICBs and regions</Link>
+      </nav>
 
       <section aria-label="Area figures">
         <div className="chart-title">
@@ -161,6 +178,43 @@ export function SystemDetailPage() {
         </p>
       </section>
 
+      {(() => {
+        const scored = data.trusts
+          .filter((trust) => trust.pressure)
+          .sort((a, b) => (b.pressure?.score ?? 0) - (a.pressure?.score ?? 0));
+        if (scored.length === 0) return null;
+        const worst = scored[0];
+        const best = scored[scored.length - 1];
+        return (
+          <section aria-label="Pressure extremes">
+            <div className="chart-title">
+              <h2 className="label">Most and least pressure in this area</h2>
+              <span className="fine">Monthly pressure score, not live OPEL</span>
+            </div>
+            <div className="related-figures">
+              <div>
+                <span className="label">Most pressure</span>
+                <p>
+                  <Link to={`/trusts?trust=${worst.code}`}>{worst.name}</Link>
+                </p>
+                <span className="fine">
+                  {worst.pressure?.score} of {worst.pressure?.max}
+                </span>
+              </div>
+              <div>
+                <span className="label">Least pressure</span>
+                <p>
+                  <Link to={`/trusts?trust=${best.code}`}>{best.name}</Link>
+                </p>
+                <span className="fine">
+                  {best.pressure?.score} of {best.pressure?.max}
+                </span>
+              </div>
+            </div>
+          </section>
+        );
+      })()}
+
       <section aria-label="Trusts in this area">
         <div className="chart-title">
           <h2 className="label">Trusts in this area</h2>
@@ -183,7 +237,7 @@ export function SystemDetailPage() {
               {data.trusts.map((trust) => (
                 <tr key={trust.code}>
                   <td className="name-cell">
-                    <Link to={`/trusts/${trust.code}`}>{trust.name}</Link>
+                    <Link to={`/trusts?trust=${trust.code}`}>{trust.name}</Link>
                     <span className="subline">
                       {trust.code}
                       {trust.region ? ` · ${trust.region}` : ''}
@@ -196,7 +250,7 @@ export function SystemDetailPage() {
                   ))}
                   <td className="sys-pressure">
                     {trust.pressure ? (
-                      <Link to="/pressure">
+                      <Link to={`/pressure?trust=${trust.code}`}>
                         {trust.pressure.score} of {trust.pressure.max}
                       </Link>
                     ) : (

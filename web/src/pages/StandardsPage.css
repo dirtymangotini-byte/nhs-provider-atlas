@@ -186,3 +186,30 @@
     font-size: 11px;
   }
 }
+
+.std-scope-note {
+  border-left: 3px solid var(--accent, #8a2b3c);
+  padding: 8px 0 8px 12px;
+  margin: 14px 0 4px;
+  font-size: 13px;
+}
+
+.std-scope-note p {
+  margin: 0;
+}
+
+.std-scope-row td {
+  background: rgba(138, 43, 60, 0.08);
+}
+
+.std-scope-row td:first-child {
+  box-shadow: inset 3px 0 0 var(--accent, #8a2b3c);
+}
+
+.std-scope-entry {
+  margin: 18px 0 8px;
+}
+
+.std-scope-entry .std-title {
+  margin-bottom: 8px;
+}

@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { useMemo, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import {
   CartesianGrid,
   Line,
@@ -12,13 +12,22 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { fetchGlance, fetchSiteIndex } from '../api/client';
-import type { GlanceMeasure, Scatter as ScatterData, ScatterPair } from '../api/types';
+import { fetchGlance, fetchSiteIndex, fetchSystem, fetchTrust } from '../api/client';
+import type {
+  GlanceMeasure,
+  Scatter as ScatterData,
+  ScatterPair,
+  SiteIndex,
+  SystemDetail,
+  SystemMeasure,
+  TrustDetail,
+} from '../api/types';
 import { FunnelPlot } from '../components/FunnelPlot';
 import { SpcChart } from '../components/SpcChart';
 import { filterTrusts, formatChange, formatMeasure } from '../lib/glance';
 import { clearEstimate } from '../lib/insight';
-import { formatFigure } from '../lib/trusts';
+import { formatFigure, gapText, periodLabel as longPeriodLabel } from '../lib/trusts';
+import { readScope, resolveRegion } from '../lib/scope';
 import './AtAGlancePage.css';
 
 type TrendMeasure = GlanceMeasure & { year_ago?: number | null; yoy?: number | null };
@@ -211,6 +220,307 @@ function MeasureChart({ measure }: { measure: GlanceMeasure }) {
   );
 }
 
+function systemCodeForRegion(regionParam: string | null, index: SiteIndex | undefined): string | null {
+  const region = resolveRegion(regionParam);
+  if (!region) return null;
+  return (
+    index?.systems?.regions.find((item) => item.name === region.name)?.code ??
+    `region-${region.slug}`
+  );
+}
+
+function monthValueFromTrust(measure: TrustDetail['measures'][number], month: string | null): number | null {
+  if (!month) return measure.latest;
+  return measure.values.find(([period]) => period === month)?.[1] ?? null;
+}
+
+function ScopedSystem({ data, month }: { data: SystemDetail; month: string | null }) {
+  const kind = data.kind === 'icb' ? 'ICB' : 'Region';
+  const region = resolveRegion(data.region ?? null);
+  const pressureLink = data.kind === 'icb' ? `/pressure?icb=${data.code}` : `/pressure?region=${region?.code ?? ''}`;
+  const areaLink = data.kind === 'icb' ? `/systems?icb=${data.code}` : `/systems?region=${region?.code ?? ''}`;
+
+  return (
+    <div className="container page glance-page">
+      <header className="page-head">
+        <p className="eyebrow">{kind} · scoped picture</p>
+        <h1 className="display">{data.name}</h1>
+        <p className="lede">
+          {data.region ? `${data.region}. ` : ''}
+          The figures below are the {kind.toLowerCase()} rollup for the latest month held for each
+          measure, with the best and worst trust behind each one.
+        </p>
+      </header>
+
+      <p className="fine">
+        <Link to="/at-a-glance?scope=national">← Back to the national picture</Link>
+      </p>
+
+      {month && (
+        <p className="fine" role="note">
+          Showing {longPeriodLabel(month)}. The {kind.toLowerCase()} rollup holds the latest month
+          only, so the month in the address does not change these figures.
+        </p>
+      )}
+
+      <section className="glance-headline" aria-label="Headline numbers">
+        <div className="glance-stat">
+          <span className="k">Pressure score</span>
+          <span className="v">
+            {data.pressure === null ? '—' : `${data.pressure.toFixed(1)} of ${data.pressure_max}`}
+          </span>
+          <span className="glance-meta">
+            Rank {data.ranked} of {data.of} {kind === 'ICB' ? 'ICBs' : 'regions'}
+          </span>
+        </div>
+        {data.measures.slice(0, 4).map((measure) => (
+          <div className="glance-stat" key={measure.key}>
+            <span className="k">{measure.label}</span>
+            <span className="v">{formatFigure(measure.value, measure.unit)}</span>
+            <span className="glance-meta">
+              {measure.period ? longPeriodLabel(measure.period) : 'latest month held'}
+            </span>
+          </div>
+        ))}
+      </section>
+
+      <section className="glance-trusts" aria-label={`${kind} measures`}>
+        <div className="chart-title">
+          <h2 className="label">The {kind.toLowerCase()} in one table</h2>
+          <span className="fine">Each figure with the best and worst trust</span>
+        </div>
+        <div className="table-wrap">
+          <table className="results-table">
+            <thead>
+              <tr>
+                <th scope="col">Measure</th>
+                <th scope="col">This {kind.toLowerCase()}</th>
+                <th scope="col">Best trust</th>
+                <th scope="col">Worst trust</th>
+              </tr>
+            </thead>
+            <tbody>
+              {data.measures.map((measure) => (
+                <tr key={measure.key}>
+                  <td className="name-cell">{measure.label}</td>
+                  <td>{formatFigure(measure.value, measure.unit)}</td>
+                  <td>
+                    {measure.best_code ? (
+                      <Link to={`/trusts?trust=${measure.best_code}`}>
+                        {formatFigure(measure.best ?? null, measure.unit)} · {measure.best_name}
+                      </Link>
+                    ) : (
+                      '—'
+                    )}
+                  </td>
+                  <td>
+                    {measure.worst_code ? (
+                      <Link to={`/trusts?trust=${measure.worst_code}`}>
+                        {formatFigure(measure.worst ?? null, measure.unit)} · {measure.worst_name}
+                      </Link>
+                    ) : (
+                      '—'
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section className="glance-trusts" aria-label="Change in the latest month">
+        <div className="chart-title">
+          <h2 className="label">Change in the latest month</h2>
+          <span className="fine">Against the month before and last year</span>
+        </div>
+        <div className="table-wrap">
+          <table className="results-table">
+            <thead>
+              <tr>
+                <th scope="col">Measure</th>
+                <th scope="col">Latest</th>
+                <th scope="col">Previous</th>
+                <th scope="col">Change</th>
+                <th scope="col">Same month last year</th>
+                <th scope="col">Year on year</th>
+              </tr>
+            </thead>
+            <tbody>
+              {data.measures.map((measure: SystemMeasure) => (
+                <tr key={measure.key}>
+                  <td className="name-cell">{measure.label}</td>
+                  <td>{formatFigure(measure.value, measure.unit)}</td>
+                  <td>{formatFigure(measure.previous ?? null, measure.unit)}</td>
+                  <td>{formatFigure(measure.change ?? null, measure.unit)}</td>
+                  <td>{formatFigure(measure.year_ago ?? null, measure.unit)}</td>
+                  <td>{formatFigure(measure.yoy ?? null, measure.unit)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section className="glance-trusts" aria-label="Related links">
+        <h2 className="label">Related</h2>
+        <ul className="scope-related">
+          {region && (
+            <li>
+              <Link to={`/systems?region=${region.code}`}>{region.name} region</Link>
+            </li>
+          )}
+          {data.kind === 'icb' && (
+            <li>
+              <Link to={`/systems?icb=${data.code}`}>The trusts in this ICB</Link>
+            </li>
+          )}
+          <li>
+            <Link to={pressureLink}>Pressure score for this area</Link>
+          </li>
+          <li>
+            <Link to={areaLink}>The area in the systems rollup</Link>
+          </li>
+        </ul>
+      </section>
+    </div>
+  );
+}
+
+function ScopedTrust({ data, month }: { data: TrustDetail; month: string | null }) {
+  return (
+    <div className="container page glance-page">
+      <header className="page-head">
+        <p className="eyebrow">Trust · scoped picture</p>
+        <h1 className="display">{data.name}</h1>
+        <p className="lede">
+          {data.region ?? 'England'}. The latest month held for each measure, its standard gaps, and
+          its monthly pressure score.
+        </p>
+      </header>
+
+      <p className="fine">
+        <Link to="/at-a-glance?scope=national">← Back to the national picture</Link>
+        {' · '}
+        <Link to={`/trusts?trust=${data.code}`}>Open the full trust page</Link>
+      </p>
+
+      {month && (
+        <p className="fine" role="note">
+          Showing {longPeriodLabel(month)} where the trust holds that month.
+        </p>
+      )}
+
+      <section className="glance-headline" aria-label="Trust headline">
+        <div className="glance-stat">
+          <span className="k">Pressure score</span>
+          <span className="v">
+            {data.pressure ? `${data.pressure.score} of ${data.pressure.max}` : '—'}
+          </span>
+          <span className="glance-meta">{data.pressure?.band ?? 'no score'}</span>
+        </div>
+        {data.measures.slice(0, 4).map((measure) => (
+          <div className="glance-stat" key={measure.key}>
+            <span className="k">{measure.label}</span>
+            <span className="v">
+              {formatFigure(monthValueFromTrust(measure, month), measure.unit)}
+            </span>
+            <span className="glance-meta">{measure.direction}</span>
+          </div>
+        ))}
+      </section>
+
+      {data.standards.length > 0 && (
+        <section className="glance-trusts" aria-label="Standards">
+          <div className="chart-title">
+            <h2 className="label">Standards</h2>
+            <span className="fine">Gap in the latest month</span>
+          </div>
+          <div className="table-wrap">
+            <table className="results-table">
+              <thead>
+                <tr>
+                  <th scope="col">Standard</th>
+                  <th scope="col">This trust</th>
+                  <th scope="col">Gap</th>
+                </tr>
+              </thead>
+              <tbody>
+                {data.standards.map((standard) => (
+                  <tr key={standard.key}>
+                    <td className="name-cell">{standard.label}</td>
+                    <td>{formatFigure(standard.value, standard.unit)}</td>
+                    <td>
+                      {gapText(standard.gap, standard.threshold, standard.unit)}{' '}
+                      <span className={`glance-chip ${standard.met ? 'good' : 'bad'}`}>
+                        {standard.met ? 'met' : 'not met'}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
+
+      <section className="glance-trusts" aria-label="Every measure">
+        <div className="chart-title">
+          <h2 className="label">Every figure we hold</h2>
+          <span className="fine">{data.measures.length} measures</span>
+        </div>
+        <div className="table-wrap">
+          <table className="results-table">
+            <thead>
+              <tr>
+                <th scope="col">Measure</th>
+                <th scope="col">Latest</th>
+                <th scope="col">Change</th>
+              </tr>
+            </thead>
+            <tbody>
+              {data.measures.map((measure) => (
+                <tr key={measure.key}>
+                  <td className="name-cell">{measure.label}</td>
+                  <td>{formatFigure(monthValueFromTrust(measure, month), measure.unit)}</td>
+                  <td>{formatFigure(measure.change, measure.unit)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section className="glance-trusts" aria-label="Related links">
+        <h2 className="label">Related</h2>
+        <ul className="scope-related">
+          <li>
+            <Link to={`/trusts?trust=${data.code}`}>Open the full trust page</Link>
+          </li>
+          <li>
+            <Link to={`/pressure?trust=${data.code}`}>Pressure score for this trust</Link>
+          </li>
+          <li>
+            <Link to={`/standards?trust=${data.code}`}>Standards entry</Link>
+          </li>
+          {data.system?.icb && (
+            <li>
+              <Link to={`/systems?icb=${data.system.icb}`}>{data.system.icb_name}</Link>
+            </li>
+          )}
+          {data.system?.region && (
+            <li>
+              <Link to={`/systems?region=${resolveRegion(data.system.region)?.code ?? ''}`}>
+                {data.system.region} region
+              </Link>
+            </li>
+          )}
+        </ul>
+      </section>
+    </div>
+  );
+}
+
 export function AtAGlancePage() {
   const { data, isPending, isError } = useQuery({ queryKey: ['glance'], queryFn: fetchGlance });
   const { data: index } = useQuery({
@@ -221,6 +531,36 @@ export function AtAGlancePage() {
   const [query, setQuery] = useState('');
   const [funnelKey, setFunnelKey] = useState('ae_4h');
   const navigate = useNavigate();
+  const [params] = useSearchParams();
+  const scope = readScope(params);
+  const scopedSystemCode =
+    scope.kind === 'icb'
+      ? scope.code
+      : scope.kind === 'region'
+        ? systemCodeForRegion(scope.code, index)
+        : null;
+  const {
+    data: scopedSystem,
+    isPending: systemPending,
+    isError: systemError,
+  } = useQuery({
+    queryKey: ['at-a-glance-system', scopedSystemCode],
+    queryFn: () => fetchSystem(scopedSystemCode as string),
+    enabled: Boolean(scopedSystemCode),
+    retry: false,
+    staleTime: Infinity,
+  });
+  const {
+    data: scopedTrust,
+    isPending: trustPending,
+    isError: trustError,
+  } = useQuery({
+    queryKey: ['at-a-glance-trust', scope.code],
+    queryFn: () => fetchTrust(scope.code as string),
+    enabled: scope.kind === 'trust',
+    retry: false,
+    staleTime: Infinity,
+  });
 
   const trusts = useMemo(
     () => filterTrusts(data?.trusts?.all ?? [], query),
@@ -229,6 +569,53 @@ export function AtAGlancePage() {
   const funnel = index?.funnels?.find((item) => item.key === funnelKey);
   const elective = index?.elective;
   const delayed = index?.systems?.delayed;
+
+  if (scope.kind === 'icb' || scope.kind === 'region') {
+    if (systemPending) {
+      return (
+        <div className="container page">
+          <p className="eyebrow">Scoped picture</p>
+          <p className="lede">Loading the area…</p>
+        </div>
+      );
+    }
+    if (systemError || !scopedSystem) {
+      return (
+        <div className="container page">
+          <p className="eyebrow">Scoped picture</p>
+          <h1 className="display">No area with this code.</h1>
+          <p className="lede">
+            {scope.code ?? 'The code'} is not in the rollup. Return to the{' '}
+            <Link to="/at-a-glance?scope=national">national picture</Link>.
+          </p>
+        </div>
+      );
+    }
+    return <ScopedSystem data={scopedSystem} month={scope.month} />;
+  }
+
+  if (scope.kind === 'trust') {
+    if (trustPending) {
+      return (
+        <div className="container page">
+          <p className="eyebrow">Scoped picture</p>
+          <p className="lede">Loading the trust…</p>
+        </div>
+      );
+    }
+    if (trustError || !scopedTrust) {
+      return (
+        <div className="container page">
+          <p className="eyebrow">Scoped picture</p>
+          <h1 className="display">No trust with this code.</h1>
+          <p className="lede">
+            Return to the <Link to="/at-a-glance?scope=national">national picture</Link>.
+          </p>
+        </div>
+      );
+    }
+    return <ScopedTrust data={scopedTrust} month={scope.month} />;
+  }
 
   if (isPending) {
     return (

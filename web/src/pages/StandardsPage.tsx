@@ -1,8 +1,9 @@
 import { useQueries, useQuery } from '@tanstack/react-query';
 import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { fetchSiteIndex, fetchTrust } from '../api/client';
 import type { StandardRule, TargetPath, TrustDetail } from '../api/types';
+import { readScope } from '../lib/scope';
 import { ends, gapLabel, metShare, monthLabel, rankByGap, type RankedRow } from '../lib/standards';
 import './StandardsPage.css';
 
@@ -30,11 +31,13 @@ function RankTable({
   rule,
   caption,
   icbNames,
+  highlight,
 }: {
   rows: PathRankedRow[];
   rule: StandardRule;
   caption: string;
   icbNames: Map<string, string>;
+  highlight: string;
 }) {
   if (rows.length === 0) {
     return <p className="fine">No trust figures for this standard yet.</p>;
@@ -62,9 +65,9 @@ function RankTable({
           </thead>
           <tbody>
             {rows.map((row) => (
-              <tr key={row.code}>
+              <tr key={row.code} className={row.code === highlight ? 'std-scope-row' : undefined}>
                 <td className="name-cell">
-                  <Link to={`/trusts/${row.code}`}>{row.name}</Link>
+                  <Link to={`/trusts?trust=${row.code}`}>{row.name}</Link>
                 </td>
                 <td className="std-icb">{icbNames.get(row.code) ?? '—'}</td>
                 <td className="std-value">
@@ -87,7 +90,7 @@ function RankTable({
   );
 }
 
-function MoverList({ rule, movers, icbNames }: { rule: StandardRule; icbNames: Map<string, string>; movers: { up: Array<{ code: string; name: string; value: number; change: number }>; down: Array<{ code: string; name: string; value: number; change: number }> } | undefined }) {
+function MoverList({ rule, movers, icbNames, highlight }: { rule: StandardRule; icbNames: Map<string, string>; highlight: string; movers: { up: Array<{ code: string; name: string; value: number; change: number }>; down: Array<{ code: string; name: string; value: number; change: number }> } | undefined }) {
   if (!movers) return null;
   const rows = [
     ...movers.up.map((item) => ({ ...item, direction: 'up' as const })),
@@ -111,9 +114,12 @@ function MoverList({ rule, movers, icbNames }: { rule: StandardRule; icbNames: M
           </thead>
           <tbody>
             {rows.map((row) => (
-              <tr key={`${row.direction}-${row.code}`}>
+              <tr
+                key={`${row.direction}-${row.code}`}
+                className={row.code === highlight ? 'std-scope-row' : undefined}
+              >
                 <td className="name-cell">
-                  <Link to={`/trusts/${row.code}`}>{row.name}</Link>
+                  <Link to={`/trusts?trust=${row.code}`}>{row.name}</Link>
                 </td>
                 <td className="std-icb">{icbNames.get(row.code) ?? '—'}</td>
                 <td className="std-value">
@@ -136,6 +142,9 @@ function MoverList({ rule, movers, icbNames }: { rule: StandardRule; icbNames: M
 type TrustWithIcb = { code: string; icb?: string | null; icb_name?: string | null };
 
 export function StandardsPage() {
+  const [params] = useSearchParams();
+  const scope = readScope(params);
+  const scopedTrust = scope.kind === 'trust' ? (scope.code ?? '') : '';
   const index = useQuery({ queryKey: ['site-index'], queryFn: fetchSiteIndex, staleTime: Infinity });
   const [icb, setIcb] = useState('');
   const systems = index.data?.systems;
@@ -189,6 +198,63 @@ export function StandardsPage() {
           standard.
         </p>
       </header>
+
+      {scopedTrust && (
+        <div className="std-scope-note" role="status">
+          <p>
+            Showing every trust so you can compare. Rows for{' '}
+            <strong>
+              {index.data?.trusts.find((trust) => trust.code === scopedTrust)?.name ?? scopedTrust}
+            </strong>{' '}
+            are highlighted in each table.{' '}
+            <Link to={`/trusts?trust=${scopedTrust}`}>Open the trust page →</Link>
+          </p>
+        </div>
+      )}
+
+      {scopedTrust && ready && (
+        <section className="std-scope-entry" aria-label="This trust against the standards">
+          <h2 className="std-title">This trust against each standard</h2>
+          <div className="table-wrap">
+            <table className="results-table">
+              <thead>
+                <tr>
+                  <th scope="col">Standard</th>
+                  <th scope="col">This trust</th>
+                  <th scope="col">Target</th>
+                  <th scope="col">Gap</th>
+                </tr>
+              </thead>
+              <tbody>
+                {rules.map((rule) => {
+                  const standard = loaded
+                    .find((detail) => detail.code === scopedTrust)
+                    ?.standards.find((item) => item.key === rule.key);
+                  return (
+                    <tr key={rule.key}>
+                      <td className="name-cell">{rule.label}</td>
+                      <td>
+                        {standard
+                          ? `${standard.value.toFixed(1)}${rule.unit === '%' ? '%' : ` ${rule.unit}`}`
+                          : 'No figure'}
+                      </td>
+                      <td>
+                        {rule.threshold}
+                        {rule.unit === '%' ? '%' : ` ${rule.unit}`}
+                      </td>
+                      <td className={standard && standard.gap < 0 ? 'std-gap below' : 'std-gap above'}>
+                        {standard
+                          ? `${standard.gap > 0 ? '+' : ''}${standard.gap.toFixed(1)} pts`
+                          : '—'}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
 
       {rules.length > 0 && (
         <section className="std-rules" aria-label="The standards used">
@@ -292,12 +358,14 @@ export function StandardsPage() {
                   rule={rule}
                   caption="Closest to the standard"
                   icbNames={icbNames}
+                  highlight={scopedTrust}
                 />
                 <RankTable
                   rows={worst}
                   rule={rule}
                   caption="Furthest below the standard"
                   icbNames={icbNames}
+                  highlight={scopedTrust}
                 />
               </div>
               <p className="fine std-path-note">
@@ -309,6 +377,7 @@ export function StandardsPage() {
               <MoverList
                 rule={rule}
                 icbNames={icbNames}
+                highlight={scopedTrust}
                 movers={moversFor(rule)}
               />
             </section>

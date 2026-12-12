@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { fetchDistricts, fetchSiteIndex, fetchTrust } from '../api/client';
 import type { TrustDetail, TrustMeasure } from '../api/types';
 import { RatingBadge } from '../components/RatingBadge';
@@ -82,7 +82,7 @@ function TrustHit({
     <article className="pc-card">
       <div className="pc-card-head">
         <h3 className="pc-name">
-          <Link to={`/trusts/${code}`}>{name}</Link>
+          <Link to={`/trusts?trust=${code}`}>{name}</Link>
         </h3>
         <span className="pc-dist">{formatDistance(km)}</span>
       </div>
@@ -113,7 +113,8 @@ function TrustHit({
 }
 
 export function PostcodePage() {
-  const [text, setText] = useState('');
+  const [params, setParams] = useSearchParams();
+  const [text, setText] = useState(params.get('postcode') ?? '');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<{
@@ -124,13 +125,13 @@ export function PostcodePage() {
 
   const index = useQuery({ queryKey: ['site-index'], queryFn: fetchSiteIndex, staleTime: Infinity });
   const districts = useQuery({ queryKey: ['districts'], queryFn: fetchDistricts, staleTime: Infinity });
+  const autoRan = useRef<string | null>(null);
 
-  async function submit(event: FormEvent) {
-    event.preventDefault();
+  async function runSearch(raw: string) {
     setError(null);
     setResult(null);
 
-    const postcode = parsePostcode(text);
+    const postcode = parsePostcode(raw);
     if (!postcode) {
       setError('That does not look like a UK postcode. Try a full one, such as SW1A 1AA.');
       return;
@@ -175,6 +176,27 @@ export function PostcodePage() {
     }
     setResult({ postcode, place, trusts: hits });
   }
+
+  function submit(event: FormEvent) {
+    event.preventDefault();
+    const next = new URLSearchParams(params);
+    const value = text.trim();
+    if (value) next.set('postcode', value);
+    else next.delete('postcode');
+    autoRan.current = value;
+    setParams(next, { replace: true });
+    void runSearch(text);
+  }
+
+  useEffect(() => {
+    const value = params.get('postcode');
+    if (!value || !index.data || autoRan.current === value) return;
+    autoRan.current = value;
+    setText(value);
+    void runSearch(value);
+    // runSearch is stable enough for this one-shot URL replay.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [index.data, params]);
 
   return (
     <div className="container page">

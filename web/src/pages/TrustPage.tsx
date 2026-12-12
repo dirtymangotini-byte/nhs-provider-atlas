@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import L from 'leaflet';
 import { useEffect, useRef } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { fetchTrust } from '../api/client';
 import type { TargetPath, TrustMeasure } from '../api/types';
 import { OccupancyBand } from '../components/OccupancyBand';
@@ -9,6 +9,7 @@ import { RatingBadge } from '../components/RatingBadge';
 import { SpcChart } from '../components/SpcChart';
 import { TrustTrend } from '../components/TrustTrend';
 import { statusLabel, typeLabel } from '../lib/format';
+import { regionForName, scopeSearch } from '../lib/scope';
 import { clearEstimate } from '../lib/insight';
 import {
   comparableNote,
@@ -21,11 +22,14 @@ import {
 } from '../lib/trusts';
 import './TrustPage.css';
 
-function regionSlug(region: string): string {
-  return `region-${region
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '')}`;
+function regionCode(region: string): string {
+  return (
+    regionForName(region)?.code ??
+    region
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '')
+  );
 }
 
 function TrustMap({ lat, lon, name }: { lat: number; lon: number; name: string }) {
@@ -112,9 +116,10 @@ function MeasureCard({ measure }: { measure: TrustMeasure }) {
   );
 }
 
-export function TrustPage() {
+export function TrustPage({ code: given }: { code?: string } = {}) {
   const params = useParams();
-  const code = (params.code ?? '').toUpperCase();
+  const [searchParams] = useSearchParams();
+  const code = (given ?? params.code ?? searchParams.get('trust') ?? '').toUpperCase();
   const { data, isPending, isError } = useQuery({
     queryKey: ['trust', code],
     queryFn: () => fetchTrust(code),
@@ -163,7 +168,7 @@ export function TrustPage() {
         {data.system?.icb && data.system.icb_name ? (
           <>
             ICB:{' '}
-            <Link to={`/systems/${data.system.icb}`}>{data.system.icb_name}</Link>
+            <Link to={`/systems?icb=${data.system.icb}`}>{data.system.icb_name}</Link>
           </>
         ) : (
           'No ICB in the ODS mapping'
@@ -172,10 +177,36 @@ export function TrustPage() {
           <>
             {' '}
             · Region:{' '}
-            <Link to={`/systems/${regionSlug(data.system.region)}`}>{data.system.region}</Link>
+            <Link to={`/systems?region=${regionCode(data.system.region)}`}>{data.system.region}</Link>
           </>
         )}
       </p>
+
+      <nav className="trust-related" aria-label="Related pages">
+        <Link to={`/at-a-glance?${scopeSearch({ kind: 'trust', code: data.code, month: null })}`}>
+          Figures for this trust
+        </Link>
+        <Link to={`/pressure?${scopeSearch({ kind: 'trust', code: data.code, month: null })}`}>
+          Pressure league
+        </Link>
+        <Link to={`/standards?trust=${data.code}`}>Its standards entry</Link>
+        {data.system?.region && (
+          <Link
+            to={`/explore?${scopeSearch({
+              kind: 'region',
+              code: regionCode(data.system.region),
+              month: null,
+            })}&trust=${data.code}`}
+          >
+            Its providers in the directory
+          </Link>
+        )}
+        {data.system?.region && regionForName(data.system.region) && (
+          <Link to={`/systems?region=${regionCode(data.system.region)}`}>
+            Its region: {data.system.region}
+          </Link>
+        )}
+      </nav>
 
       <p className="trust-actions">
         <Link className="button-link" to={`/trusts/${data.code}/brief`}>

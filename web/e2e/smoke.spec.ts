@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test('static build serves the directory screens', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/atlas');
 
   // Atlas: headline, map, legend, credit.
   await expect(page.getByRole('heading', { name: /Every health and care provider/ })).toBeVisible();
@@ -50,7 +50,7 @@ test('static build serves the directory screens', async ({ page }) => {
   await page.locator('.results-table tbody tr').first().click();
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   await expect(page.locator('.panel-head').getByText('CQC rating')).toBeVisible();
-  await expect(page.getByRole('link', { name: /Back to results/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: /Back to/ })).toBeVisible();
   await expect(page.locator('.meta')).toContainText(/status/i);
 
   // Coverage: charts and the rating mix.
@@ -60,6 +60,14 @@ test('static build serves the directory screens', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Rating mix' })).toBeVisible();
   await expect(page.locator('.rating-mix .mix-segment').first()).toBeVisible();
   await expect(page.locator('.recharts-surface').first()).toBeVisible();
+});
+
+test('the hub has three doors and the national figures', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('heading', { name: /Every provider, every area/ })).toBeVisible();
+  await expect(page.locator('.hub-door')).toHaveCount(3);
+  await expect(page.locator('.hub-stat')).toHaveCount(5);
+  await expect(page.locator('.scope-bar')).toBeVisible();
 });
 
 test('static build serves the trust, standards, postcode, downloads and API pages', async ({

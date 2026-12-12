@@ -145,11 +145,9 @@ describe('TrustPage insight additions', () => {
     renderPage();
     expect(
       await screen.findByRole('link', { name: 'NHS Greater Manchester Integrated Care Board' }),
-    ).toHaveAttribute('href', '/systems/QOP');
-    expect(screen.getByRole('link', { name: 'North West' })).toHaveAttribute(
-      'href',
-      '/systems/region-north-west',
-    );
+    ).toHaveAttribute('href', '/systems?icb=QOP');
+    const regionLinks = screen.getAllByRole('link', { name: /North West/ });
+    expect(regionLinks.some((link) => link.getAttribute('href') === '/systems?region=NW')).toBe(true);
   });
 
   it('shows the reason conversion matters under the chart', async () => {

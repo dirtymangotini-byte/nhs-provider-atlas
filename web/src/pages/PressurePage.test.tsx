@@ -92,7 +92,7 @@ describe('PressurePage', () => {
 
     const list = screen.getByLabelText('Trusts by pressure score');
     const first = within(list).getByRole('link', { name: 'Barts Health NHS Trust' });
-    expect(first).toHaveAttribute('href', '/trusts/R01');
+    expect(first).toHaveAttribute('href', '/trusts?trust=R01');
     const row = first.closest('tr');
     expect(row).not.toBeNull();
     expect(within(row as HTMLElement).getByText('15 of 20')).toBeVisible();
@@ -125,7 +125,7 @@ describe('PressurePage', () => {
     expect(list.querySelectorAll('tbody tr')).toHaveLength(1);
     expect(within(list).getByText('Barts Health NHS Trust')).toBeVisible();
     expect(within(list).queryByText('Example Trust 2')).toBeNull();
-    expect(within(list).getByText(/Showing 1 of 22 trusts/)).toBeVisible();
+    expect(within(list).getByText(/Showing 1 of 1 trust/)).toBeVisible();
   });
 
   it('says when a build has no pressure data', async () => {

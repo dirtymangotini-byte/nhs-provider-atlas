@@ -4,7 +4,13 @@ import { expect, test } from '@playwright/test';
 // trust and one example ICB.
 const PHONE_ROUTES = [
   '/',
+  '/atlas',
   '/explore',
+  '/at-a-glance?icb=QPM',
+  '/pressure?region=LDN',
+  '/flow?trust=R0A&month=2026-06',
+  '/trusts?trust=R0A',
+  '/systems?icb=QPM',
   '/coverage',
   '/providers/1',
   '/at-a-glance',
@@ -54,9 +60,7 @@ test('a loaded directory region fits a 390px phone', async ({ page }) => {
   test.setTimeout(120_000);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/#/explore');
-  await expect(
-    page.getByLabel('Region', { exact: true }).locator('option[value="north-west"]'),
-  ).toHaveCount(1);
+  await expect(page.getByLabel('Region', { exact: true }).locator('option[value="north-west"]')).toHaveCount(1);
   await page.getByLabel('Region', { exact: true }).selectOption('north-west');
   await expect(page.locator('.results-table tbody tr').first()).toBeVisible({ timeout: 60_000 });
   const overflow = await page.evaluate(() => ({

@@ -1,6 +1,41 @@
 import { useQuery } from '@tanstack/react-query';
-import { NavLink, Outlet } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { NavLink, Outlet, useLocation, useSearchParams } from 'react-router-dom';
 import { fetchMeta, mode } from '../api/client';
+import { readScope, withScope } from '../lib/scope';
+import { ScopeBar } from './ScopeBar';
+
+const NAV_GROUPS = [
+  {
+    title: 'Picture',
+    links: [
+      ['At a glance', '/at-a-glance'],
+      ['Flow', '/flow'],
+      ['Pressure', '/pressure'],
+      ['Watch', '/watch'],
+      ['Systems', '/systems'],
+    ],
+  },
+  {
+    title: 'Reference',
+    links: [
+      ['Standards', '/standards'],
+      ['International', '/international'],
+      ['Postcode', '/postcode'],
+      ['Coverage', '/coverage'],
+      ['Downloads', '/downloads'],
+      ['Freshness', '/freshness'],
+      ['API', '/api'],
+    ],
+  },
+  {
+    title: 'Directory',
+    links: [
+      ['Explore', '/explore'],
+      ['Trusts', '/trusts'],
+    ],
+  },
+] as const;
 
 export function Layout() {
   const { data: meta } = useQuery({
@@ -9,39 +44,56 @@ export function Layout() {
     enabled: mode === 'static',
     staleTime: Infinity,
   });
+  const [params] = useSearchParams();
+  const scope = readScope(params);
+  const { pathname } = useLocation();
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
 
   return (
     <div className="app">
       <header className="site-header">
-        <NavLink to="/" className="brand">
+        <NavLink to={withScope('/', scope)} className="brand">
           <span className="name">Provider Atlas</span>
           <span className="sub">Health and care in England</span>
         </NavLink>
-        <nav className="nav" aria-label="Sections">
-          <NavLink to="/" end>
-            Atlas
-          </NavLink>
-          <NavLink to="/explore">Explore</NavLink>
-          <NavLink to="/coverage">Coverage</NavLink>
-          <NavLink to="/trusts">Trusts</NavLink>
-          <NavLink to="/at-a-glance">At a glance</NavLink>
-          <NavLink to="/flow">Flow</NavLink>
-          <NavLink to="/pressure">Pressure</NavLink>
-          <NavLink to="/systems">Systems</NavLink>
-          <NavLink to="/watch">Watch</NavLink>
-          <NavLink to="/international">International</NavLink>
-          <NavLink to="/standards">Standards</NavLink>
-          <NavLink to="/postcode">Postcode</NavLink>
-          <NavLink to="/downloads">Downloads</NavLink>
-          <NavLink to="/freshness">Freshness</NavLink>
-          <NavLink to="/api">API</NavLink>
+
+        <button
+          type="button"
+          className="nav-toggle"
+          aria-expanded={menuOpen}
+          aria-controls="site-nav"
+          onClick={() => setMenuOpen((value) => !value)}
+        >
+          {menuOpen ? 'Close menu' : 'Menu'}
+        </button>
+
+        <nav id="site-nav" className={`nav${menuOpen ? ' is-open' : ''}`} aria-label="Sections">
+          {NAV_GROUPS.map((group) => (
+            <div className="nav-group" key={group.title}>
+              <span className="nav-title">{group.title}</span>
+              <div className="nav-links">
+                {group.links.map(([label, path]) => (
+                  <NavLink key={path} to={withScope(path, scope)}>
+                    {label}
+                  </NavLink>
+                ))}
+              </div>
+            </div>
+          ))}
         </nav>
+
         {mode === 'static' && (
           <span className="sample-chip" title={meta?.note}>
             Provider directory{meta ? ` · ${meta.providers.toLocaleString('en-GB')}` : ''}
           </span>
         )}
       </header>
+
+      <ScopeBar />
 
       <main>
         <Outlet />

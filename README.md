@@ -53,6 +53,37 @@ How England compares · `#/standards` Standards · `#/postcode` Postcode ·
 The report is [`docs/nhs-at-a-glance.md`](docs/nhs-at-a-glance.md). The API serves
 the same payload at `GET /at-a-glance`.
 
+### Scope and the address bar
+
+The site opens on a hub with three doors: the national picture, an area, or a
+provider. A sticky scope bar under the header shows where you are as a
+breadcrumb (England › region › ICB › trust › provider), holds one search box
+for providers, trusts, ICBs and regions, and a scope switcher. The scope is in
+the web address, so a copied URL returns the same view:
+
+| Scope | Address |
+| --- | --- |
+| National | `#/at-a-glance?scope=national` |
+| Region | `#/pressure?region=LDN` |
+| ICB | `#/at-a-glance?icb=QPM` |
+| Trust | `#/flow?trust=R0A` |
+| Provider | `#/providers?provider=263320` |
+| Month | `#/flow?trust=R0A&month=2026-06` |
+
+Region codes are EOE, LDN, MID, NEY, NW, SEE and SW. The switcher keeps the
+current page; Reset clears the scope back to national. Moving between pages
+keeps the scope.
+
+The scope bar does not load the 84 MB directory. It loads one small search
+bucket from `data/search/<letter>.json` when a reader types, and
+`data/directory/parents.json` for a provider's parent trust and ICB. Those
+files come from `python scripts/export_scope_data.py`.
+
+What a scope cannot show yet: the flow chain and the national trend charts are
+England-wide, the pressure score is the latest published month, and the ICB and
+region rollups hold the latest month only. A provider's parent trust comes from
+the ODS trust-site report; independent providers have none.
+
 ### Trust pages, standards and downloads
 
 - **Trusts** (`#/trusts`): all 143 trusts with published figures, searchable by

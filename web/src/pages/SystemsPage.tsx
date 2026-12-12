@@ -1,6 +1,8 @@
 import { useQuery } from '@tanstack/react-query';
 import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
+import { SystemDetailPage } from './SystemDetailPage';
+import { resolveRegion } from '../lib/scope';
 import { fetchSiteIndex } from '../api/client';
 import type { SystemMeasure, SystemSummary } from '../api/types';
 import { periodLabel } from '../lib/trusts';
@@ -48,8 +50,8 @@ function SpreadCard({
   return (
     <article className="sys-spread-card" aria-label={`${area.name} spread`}>
       <div className="sys-spread-head">
-        <h3>
-          <Link to={`/systems/${area.code}`}>{area.name}</Link>
+                  <h3>
+          <Link to={`/systems?icb=${area.code}`}>{area.name}</Link>
         </h3>
         <span className="mono">{figure(measure.value, measure.unit)}</span>
       </div>
@@ -78,6 +80,9 @@ export function SystemsPage() {
     staleTime: Infinity,
   });
   const [measureKey, setMeasureKey] = useState('ae_4h');
+  const [searchParams] = useSearchParams();
+  const scopedIcb = searchParams.get('icb');
+  const scopedRegion = resolveRegion(searchParams.get('region'));
 
   const systems = data?.systems;
   const keys = systems?.icbs[0]?.measures ?? [];
@@ -95,6 +100,9 @@ export function SystemsPage() {
     const high = Math.max(...values);
     return high === low ? { low: low - 1, high: high + 1 } : { low, high };
   }, [chosen, systems]);
+
+  if (scopedIcb) return <SystemDetailPage code={scopedIcb.toUpperCase()} />;
+  if (scopedRegion) return <SystemDetailPage code={`region-${scopedRegion.slug}`} />;
 
   if (isPending) {
     return (
@@ -179,7 +187,7 @@ export function SystemsPage() {
                   <tr key={area.code}>
                     <td className="mono sys-rank">{area.ranked}</td>
                     <td className="name-cell">
-                      <Link to={`/systems/${area.code}`}>{area.name}</Link>
+                      <Link to={`/systems?icb=${area.code}`}>{area.name}</Link>
                       <span className="subline">{area.code}</span>
                       <span className="sys-mobile">
                         {area.measures
@@ -278,7 +286,7 @@ export function SystemsPage() {
                 <tr key={area.code}>
                   <td className="mono sys-rank">{area.ranked}</td>
                   <td className="name-cell">
-                    <Link to={`/systems/${area.code}`}>{area.name}</Link>
+                    <Link to={`/systems?region=${area.code}`}>{area.name}</Link>
                     <span className="sys-mobile">
                       {area.measures
                         .filter((measure) => measure.value !== null)

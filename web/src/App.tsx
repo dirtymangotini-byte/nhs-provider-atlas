@@ -8,6 +8,7 @@ import { CoveragePage } from './pages/CoveragePage';
 import { DownloadsPage } from './pages/DownloadsPage';
 import { FlowPage } from './pages/FlowPage';
 import { FreshnessPage } from './pages/FreshnessPage';
+import { HubPage } from './pages/HubPage';
 import { WatchPage } from './pages/WatchPage';
 import { InternationalPage } from './pages/InternationalPage';
 import { PressurePage } from './pages/PressurePage';
@@ -26,7 +27,7 @@ function NotFound() {
       <p className="eyebrow">404</p>
       <h1 className="display">This page is not on the map.</h1>
       <p className="lede">
-        Return to the <Link to="/">atlas</Link> or search in <Link to="/explore">Explore</Link>.
+        Return to the <Link to="/">hub</Link> or search in <Link to="/explore">Explore</Link>.
       </p>
     </div>
   );
@@ -36,8 +37,10 @@ export function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
-        <Route index element={<AtlasPage />} />
+        <Route index element={<HubPage />} />
+        <Route path="atlas" element={<AtlasPage />} />
         <Route path="explore" element={<ExplorePage />} />
+        <Route path="providers" element={<ProviderPage />} />
         <Route path="providers/:id" element={<ProviderPage />} />
         <Route path="coverage" element={<CoveragePage />} />
         <Route path="at-a-glance" element={<AtAGlancePage />} />

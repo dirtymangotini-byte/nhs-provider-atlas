@@ -96,6 +96,16 @@ export type DirectoryIndex = {
   largest_file_bytes: number;
 };
 
+/** [id, name, postcode, region, type, parent trust code] */
+export type ScopeSearchRow = [
+  number,
+  string,
+  string | null,
+  string | null,
+  string,
+  string | null,
+];
+
 export type DirectoryFile = {
   fields: string[];
   rows: (string | number | null | Rating)[][];

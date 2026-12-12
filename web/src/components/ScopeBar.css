@@ -1,0 +1,219 @@
+.scope-bar {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  background: var(--paper, #f4efe3);
+  border-bottom: 1px solid var(--ink, #1a1c1b);
+}
+
+.scope-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 7px var(--gutter) 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 22px;
+  flex-wrap: wrap;
+}
+
+.scope-crumbs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3px 7px;
+  font-size: 12px;
+  min-width: 0;
+}
+
+.scope-crumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.scope-crumb a {
+  color: var(--ink-2, #55584f);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.scope-crumb a:hover {
+  color: var(--ink, #1a1c1b);
+  border-bottom-color: currentColor;
+}
+
+.scope-sep {
+  color: var(--ink-2, #55584f);
+}
+
+.scope-here {
+  font-weight: 600;
+  color: var(--ink, #1a1c1b);
+  max-width: 22rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.scope-reset {
+  border: 1px solid var(--rule, rgba(26, 28, 27, 0.25));
+  background: none;
+  color: var(--ink-2, #55584f);
+  font: inherit;
+  font-size: 11px;
+  padding: 2px 7px;
+  cursor: pointer;
+}
+
+.scope-reset:hover {
+  color: var(--ink, #1a1c1b);
+  border-color: currentColor;
+}
+
+.scope-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1 1 380px;
+  justify-content: flex-end;
+}
+
+.scope-search {
+  position: relative;
+  flex: 1 1 260px;
+  max-width: 420px;
+}
+
+.scope-search input {
+  width: 100%;
+  border: 1px solid var(--rule, rgba(26, 28, 27, 0.28));
+  background: var(--paper, #f4efe3);
+  color: var(--ink, #1a1c1b);
+  font: inherit;
+  font-size: 12px;
+  padding: 5px 8px;
+}
+
+.scope-search input:focus {
+  outline: 2px solid var(--accent, #8a2b3c);
+  outline-offset: 1px;
+}
+
+.scope-switch {
+  border: 1px solid var(--rule, rgba(26, 28, 27, 0.28));
+  background: var(--paper, #f4efe3);
+  color: var(--ink, #1a1c1b);
+  font: inherit;
+  font-size: 11px;
+  padding: 5px 6px;
+  max-width: 190px;
+}
+
+.scope-results {
+  position: absolute;
+  top: calc(100% + 3px);
+  left: 0;
+  right: 0;
+  background: var(--paper, #f4efe3);
+  border: 1px solid var(--ink, #1a1c1b);
+  z-index: 950;
+  max-height: 60vh;
+  overflow-y: auto;
+  box-shadow: 0 8px 18px rgba(26, 28, 27, 0.12);
+}
+
+.scope-hit {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 7px 9px;
+  border: 0;
+  border-bottom: 1px solid var(--rule, rgba(26, 28, 27, 0.14));
+  background: none;
+  color: var(--ink, #1a1c1b);
+  font: inherit;
+  cursor: pointer;
+}
+
+.scope-hit:hover,
+.scope-hit:focus {
+  background: rgba(138, 43, 60, 0.08);
+}
+
+.scope-hit-label {
+  display: block;
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.scope-hit-sub {
+  display: block;
+  font-size: 10.5px;
+  color: var(--ink-2, #55584f);
+  text-transform: capitalize;
+}
+
+.scope-none {
+  padding: 8px 9px;
+  font-size: 11px;
+  color: var(--ink-2, #55584f);
+}
+
+.scope-under {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 var(--gutter) 5px;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 10px;
+  color: var(--ink-2, #55584f);
+}
+
+.scope-hub {
+  color: var(--ink-2, #55584f);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 720px) {
+  .scope-inner {
+    padding-top: 6px;
+    padding-bottom: 5px;
+  }
+
+  .scope-tools {
+    flex: 1 1 100%;
+    justify-content: stretch;
+  }
+
+  .scope-search {
+    max-width: none;
+  }
+
+  .scope-switch {
+    max-width: 44%;
+  }
+
+  .scope-here {
+    max-width: 12rem;
+  }
+
+  .scope-under {
+    display: none;
+  }
+}

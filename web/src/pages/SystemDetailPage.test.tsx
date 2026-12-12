@@ -87,8 +87,8 @@ describe('SystemDetailPage', () => {
       await screen.findByRole('heading', { name: 'NHS Greater Manchester Integrated Care Board' }),
     ).toBeTruthy();
     expect(screen.getByText(/Rank 1 of 36/)).toBeTruthy();
-    expect(screen.getByRole('link', { name: 'Alpha Trust' })).toBeTruthy();
-    expect(screen.getByRole('link', { name: 'Beta Trust' })).toBeTruthy();
+    expect(screen.getAllByRole('link', { name: 'Alpha Trust' }).length).toBeGreaterThan(0);
+    expect(screen.getAllByRole('link', { name: 'Beta Trust' }).length).toBeGreaterThan(0);
     expect(screen.getByRole('link', { name: '10 of 16' })).toBeTruthy();
     expect(screen.getByText(/of 2 trusts report it/)).toBeTruthy();
   });

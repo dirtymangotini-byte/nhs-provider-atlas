@@ -1,8 +1,9 @@
 import { useQuery } from '@tanstack/react-query';
-import { useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { fetchSiteIndex } from '../api/client';
 import type { FlowStage } from '../api/types';
 import { periodLabel } from '../lib/trusts';
+import { readScope, resolveRegion, withScope } from '../lib/scope';
 import './FlowPage.css';
 
 function formatValue(value: number | null | undefined, unit: string): string {
@@ -64,7 +65,12 @@ export function FlowPage() {
     queryFn: fetchSiteIndex,
     staleTime: Infinity,
   });
-  const [chosen, setChosen] = useState<number | null>(null);
+  const [params, setParams] = useSearchParams();
+  const scope = readScope(params);
+  const region = scope.kind === 'region' ? resolveRegion(scope.code) : null;
+  const trust = scope.kind === 'trust' ? data?.trusts.find((item) => item.code === scope.code) : null;
+  const icb = scope.kind === 'icb' ? data?.systems?.icbs.find((item) => item.code === scope.code) : null;
+  const scopeName = trust?.name ?? icb?.name ?? region?.name ?? null;
 
   if (isPending) {
     return (
@@ -92,8 +98,7 @@ export function FlowPage() {
         <p className="eyebrow">Patient flow</p>
         <h1 className="display">The flow chain is not in this build.</h1>
         <p className="lede">
-          This build does not hold the flow data. Rebuild the export with
-          {' '}
+          This build does not hold the flow data. Rebuild the export with{' '}
           <code>python scripts/export_public.py</code> to add it.
         </p>
       </div>
@@ -101,15 +106,23 @@ export function FlowPage() {
   }
 
   const last = flow.months.length - 1;
-  const index = Math.min(Math.max(chosen ?? last, 0), last);
+  const chosen = scope.month ? flow.months.findIndex((month) => month.period === scope.month) : -1;
+  const index = chosen >= 0 ? chosen : last;
   const month = flow.months[index];
   const previousPeriod = index > 0 ? flow.months[index - 1].period : null;
   const blockStage = flow.stages.find((stage) => stage.key === month.block) ?? null;
 
+  const setMonth = (period: string | null) => {
+    const next = new URLSearchParams(params);
+    if (period) next.set('month', period);
+    else next.delete('month');
+    setParams(next);
+  };
+
   return (
     <div className="container page flow-page">
       <header className="page-head">
-        <p className="eyebrow">Patient flow</p>
+        <p className="eyebrow">Patient flow{scopeName ? ` · ${scopeName}` : ''}</p>
         <h1 className="display">Where the flow is stuck.</h1>
         <p className="lede">
           One month, read left to right in the order a patient moves through the system. Each stage
@@ -117,6 +130,19 @@ export function FlowPage() {
           live data.
         </p>
       </header>
+
+      {scope.kind !== 'national' && (
+        <p className="fine flow-scope-note" role="note">
+          Scope: {scopeName ?? 'the selected area'}. This flow chain is England-wide; trust-level
+          flow is not held.{' '}
+          {trust && (
+            <>
+              <Link to={withScope('/trusts', scope)}>See what is held for {trust.name}</Link>.{' '}
+            </>
+          )}
+          <Link to={withScope('/pressure', scope)}>See the pressure table for this scope</Link>.
+        </p>
+      )}
 
       <div className="flow-controls">
         <label className="field" htmlFor="flow-month">
@@ -129,14 +155,14 @@ export function FlowPage() {
             step={1}
             value={index}
             aria-valuetext={periodLabel(month.period)}
-            onChange={(event) => setChosen(Number(event.target.value))}
+            onChange={(event) => setMonth(flow.months[Number(event.target.value)]?.period ?? null)}
           />
         </label>
         <span className="flow-month-name">{periodLabel(month.period)}</span>
         <button
           type="button"
           className="flow-latest"
-          onClick={() => setChosen(null)}
+          onClick={() => setMonth(null)}
           disabled={index === last}
         >
           Latest
@@ -169,7 +195,7 @@ export function FlowPage() {
       <p className="fine flow-explain">
         The arrows compare one month with the month before. They show direction, not proof of a
         change in the underlying service. The thresholds behind the block are set out on the{' '}
-        <a href="#/pressure">pressure page</a>.
+        <Link to={withScope('/pressure', scope)}>pressure page</Link>.
       </p>
 
       <section className="flow-sources" aria-label="Sources">

@@ -11,6 +11,7 @@ import type {
   ProviderPage,
   ProviderQuery,
   Rating,
+  ScopeSearchRow,
   SiteIndex,
   SystemDetail,
   TrustDetail,
@@ -148,6 +149,27 @@ export async function fetchProvider(id: number): Promise<ProviderDetail> {
     throw error;
   }
   return detail;
+}
+
+const searchCache = new Map<string, Promise<ScopeSearchRow[]>>();
+
+/** One small file per first letter. Only a search loads one. */
+export function fetchProviderSearch(bucket: string): Promise<ScopeSearchRow[]> {
+  const cached = searchCache.get(bucket);
+  if (cached) return cached;
+  const promise = getJson<{ rows: ScopeSearchRow[] }>(`${DATA_BASE}search/${bucket}.json`).then(
+    (payload) => payload.rows,
+  );
+  searchCache.set(bucket, promise);
+  return promise;
+}
+
+let parentsPromise: Promise<Record<string, [string, string]>> | null = null;
+
+/** Provider id -> [parent NHS trust code, ICB code], where ODS gives them. */
+export function fetchParents(): Promise<Record<string, [string, string]>> {
+  parentsPromise ??= getJson<Record<string, [string, string]>>(`${DIRECTORY_BASE}parents.json`);
+  return parentsPromise;
 }
 
 export async function fetchCoverage(): Promise<Coverage> {

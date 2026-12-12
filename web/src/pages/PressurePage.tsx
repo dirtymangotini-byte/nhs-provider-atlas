@@ -1,8 +1,9 @@
 import { useQuery } from '@tanstack/react-query';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { fetchSiteIndex } from '../api/client';
 import { periodLabel } from '../lib/trusts';
+import { resolveRegion, useScope, withScope } from '../lib/scope';
 import './PressurePage.css';
 
 export function PressurePage() {
@@ -13,7 +14,13 @@ export function PressurePage() {
   });
   const [query, setQuery] = useState('');
   const [showAll, setShowAll] = useState(false);
-  const [icb, setIcb] = useState('');
+  const { scope, reset } = useScope();
+  const region = scope.kind === 'region' ? resolveRegion(scope.code) : null;
+  const [icb, setIcb] = useState(scope.kind === 'icb' ? (scope.code ?? '') : '');
+
+  useEffect(() => {
+    setIcb(scope.kind === 'icb' ? (scope.code ?? '') : '');
+  }, [scope.kind, scope.code]);
 
   const icbOptions = useMemo(() => {
     const seen = new Map<string, string>();
@@ -25,17 +32,25 @@ export function PressurePage() {
       .sort((a, b) => a.name.localeCompare(b.name));
   }, [data]);
 
+  const scopedIcbName = useMemo(
+    () => icbOptions.find((item) => item.code === icb)?.name ?? null,
+    [icbOptions, icb],
+  );
+
   const rows = useMemo(() => {
     const needle = query.trim().toLowerCase();
-    const all = (data?.pressure?.trusts ?? []).filter(
-      (trust) => !icb || trust.icb === icb,
-    );
+    const all = (data?.pressure?.trusts ?? []).filter((trust) => {
+      if (scope.kind === 'trust') return trust.code === scope.code;
+      if (scope.kind === 'icb') return trust.icb === scope.code;
+      if (region) return trust.region === region.name;
+      return !icb || trust.icb === icb;
+    });
     if (!needle) return all;
     return all.filter(
       (trust) =>
         trust.name.toLowerCase().includes(needle) || trust.code.toLowerCase().includes(needle),
     );
-  }, [data, query, icb]);
+  }, [data, query, icb, scope.kind, scope.code, region]);
 
   if (isPending) {
     return (
@@ -71,13 +86,22 @@ export function PressurePage() {
   }
 
   const max = pressure.trusts[0]?.max ?? pressure.rules.reduce((sum, rule) => sum + rule.points, 0);
-  const shown = showAll ? rows : rows.slice(0, 20);
+  const shown = scope.kind !== 'national' || showAll ? rows : rows.slice(0, 20);
+  const areaName =
+    scope.kind === 'trust'
+      ? (rows[0]?.name ?? scope.code)
+      : region?.name ?? scopedIcbName ?? null;
+  const monthMismatch = scope.month !== null && pressure.period !== null && scope.month !== pressure.period;
 
   return (
     <div className="container page pressure-page">
       <header className="page-head">
-        <p className="eyebrow">Pressure</p>
-        <h1 className="display">A monthly pressure score, trust by trust.</h1>
+        <p className="eyebrow">Pressure{areaName ? ` · ${areaName}` : ''}</p>
+        <h1 className="display">
+          {areaName
+            ? `${areaName}: the pressure league table.`
+            : 'A monthly pressure score, trust by trust.'}
+        </h1>
         <p className="lede">
           {pressure.rules.length} published monthly measures, each scored 0 to 4 against a stated
           threshold. The scores add up to a total out of {max}. A higher total means more pressure
@@ -85,15 +109,31 @@ export function PressurePage() {
         </p>
       </header>
 
+      {scope.kind !== 'national' && (
+        <p className="fine pressure-scope-note">
+          Filtered to {areaName ?? 'the current scope'}.{' '}
+          <button type="button" className="link-button" onClick={reset}>
+            Reset to England
+          </button>
+        </p>
+      )}
+
       <p className="pressure-note" role="note">
         {pressure.note}
       </p>
       <p className="fine">
         {pressure.period ? `Month: ${periodLabel(pressure.period)}. ` : ''}
         The rules below are ours, not NHS England&apos;s. See the{' '}
-        <Link to="/standards">standards page</Link> for the national targets behind the first two
-        measures.
+        <Link to={withScope('/standards', scope)}>standards page</Link> for the national targets behind
+        the first two measures.
       </p>
+
+      {monthMismatch && (
+        <p className="fine pressure-scope-note" role="status">
+          The pressure score is published for the latest month only. Month {scope.month} cannot be
+          applied to this table.
+        </p>
+      )}
 
       {pressure.not_scored && pressure.not_scored.length > 0 && (
         <p className="fine">
@@ -142,9 +182,11 @@ export function PressurePage() {
 
       <section className="pressure-list" aria-label="Trusts by pressure score">
         <div className="chart-title">
-          <h2 className="label">Trusts, most pressure first</h2>
+          <h2 className="label">
+            {areaName ? `${areaName}: trusts by pressure score` : 'Trusts, most pressure first'}
+          </h2>
           <span className="fine">
-            Showing {shown.length} of {pressure.trusts.length} trusts
+            Showing {shown.length} of {rows.length} {rows.length === 1 ? 'trust' : 'trusts'}
           </span>
         </div>
 
@@ -158,7 +200,7 @@ export function PressurePage() {
               placeholder="Name or code"
             />
           </label>
-          {icbOptions.length > 0 && (
+          {scope.kind === 'national' && icbOptions.length > 0 && (
             <label className="field pressure-icb-field">
               <span>ICB</span>
               <select value={icb} onChange={(event) => setIcb(event.target.value)}>
@@ -171,9 +213,11 @@ export function PressurePage() {
               </select>
             </label>
           )}
-          <button type="button" className="pressure-toggle" onClick={() => setShowAll(!showAll)}>
-            {showAll ? 'Show top 20' : 'Show all'}
-          </button>
+          {scope.kind === 'national' && (
+            <button type="button" className="pressure-toggle" onClick={() => setShowAll(!showAll)}>
+              {showAll ? 'Show top 20' : 'Show all'}
+            </button>
+          )}
         </div>
 
         <div className="table-wrap">
@@ -199,7 +243,9 @@ export function PressurePage() {
                 <tr key={trust.code}>
                   <td className="mono pressure-rank">{trust.ranked}</td>
                   <td className="name-cell">
-                    <Link to={`/trusts/${trust.code}`}>{trust.name}</Link>
+                    <Link to={withScope('/trusts', { ...scope, kind: 'trust', code: trust.code })}>
+                      {trust.name}
+                    </Link>
                     <span className="subline">{trust.code}</span>
                   </td>
                   <td className="pressure-region-col">{trust.region ?? '—'}</td>
@@ -227,10 +273,17 @@ export function PressurePage() {
             </tbody>
           </table>
         </div>
-        {!showAll && rows.length > 20 && (
+        {scope.kind === 'national' && !showAll && rows.length > 20 && (
           <p className="fine">
             Showing the 20 trusts with the most pressure. Use “Show all” or the search box to find a
             trust further down the list.
+          </p>
+        )}
+        {scope.kind === 'trust' && shown[0] && (
+          <p className="fine">
+            This is the trust&apos;s row in the England table. Rank {shown[0].ranked} of{' '}
+            {pressure.trusts.length}.{' '}
+            <Link to={withScope('/trusts', scope)}>See every figure for this trust</Link>.
           </p>
         )}
       </section>

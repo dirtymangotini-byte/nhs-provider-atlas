@@ -1,9 +1,10 @@
 import { useQuery } from '@tanstack/react-query';
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { fetchSiteIndex } from '../api/client';
 import type { WatchMeasure, WatchTrust } from '../api/types';
 import { monthLabel } from '../lib/standards';
+import { resolveRegion, useScope, withScope } from '../lib/scope';
 import './WatchPage.css';
 
 function figure(value: number, unit: string): string {
@@ -16,7 +17,7 @@ function measureLine(item: WatchMeasure): string {
   return item.line;
 }
 
-function WatchCard({ trust }: { trust: WatchTrust }) {
+function WatchCard({ trust, scope }: { trust: WatchTrust; scope: ReturnType<typeof useScope>['scope'] }) {
   return (
     <article className="watch-card" aria-label={`${trust.name} watch card`}>
       <div className="watch-rank" aria-hidden="true">
@@ -24,7 +25,9 @@ function WatchCard({ trust }: { trust: WatchTrust }) {
       </div>
       <div className="watch-body">
         <h2 className="watch-name">
-          <Link to={`/trusts/${trust.code}`}>{trust.name}</Link>
+          <Link to={withScope('/trusts', { ...scope, kind: 'trust', code: trust.code })}>
+            {trust.name}
+          </Link>
         </h2>
         <p className="watch-meta">
           {trust.region ?? 'No region in the provider record'}
@@ -66,8 +69,9 @@ export function WatchPage() {
     queryFn: fetchSiteIndex,
     staleTime: Infinity,
   });
-  const [region, setRegion] = useState('all');
-  const [icb, setIcb] = useState('all');
+  const { scope, setScope, reset } = useScope();
+  const region = scope.kind === 'region' ? resolveRegion(scope.code) : null;
+  const trustCode = scope.kind === 'trust' ? scope.code : null;
 
   const watch = data?.watch;
   const trusts = useMemo(() => watch?.trusts ?? [], [watch]);
@@ -81,7 +85,7 @@ export function WatchPage() {
   );
 
   const icbs = useMemo(() => {
-    const pool = region === 'all' ? trusts : trusts.filter((trust) => trust.region === region);
+    const pool = region ? trusts.filter((trust) => trust.region === region.name) : trusts;
     const seen = new Map<string, string>();
     for (const trust of pool) {
       if (trust.icb && trust.icb_name) seen.set(trust.icb, trust.icb_name);
@@ -120,21 +124,43 @@ export function WatchPage() {
     );
   }
 
+  const scopedName =
+    trustCode
+      ? (trusts.find((trust) => trust.code === trustCode)?.name ?? trustCode)
+      : region?.name ??
+        (scope.kind === 'icb'
+          ? (icbs.find(([code]) => code === scope.code)?.[1] ?? scope.code)
+          : null);
+
   const shown = trusts
-    .filter((trust) => region === 'all' || trust.region === region)
-    .filter((trust) => icb === 'all' || trust.icb === icb)
+    .filter((trust) => (trustCode ? trust.code === trustCode : true))
+    .filter((trust) => (region ? trust.region === region.name : true))
+    .filter((trust) =>
+      scope.kind === 'icb' ? trust.icb === scope.code : true,
+    )
     .slice(0, 20);
 
   const chooseRegion = (value: string) => {
-    setRegion(value);
-    setIcb('all');
+    if (!value) setScope('national', null);
+    else setScope('region', value);
+  };
+
+  const chooseIcb = (value: string) => {
+    if (!value) {
+      if (region) setScope('region', region.code);
+      else setScope('national', null);
+    } else {
+      setScope('icb', value);
+    }
   };
 
   return (
     <div className="container page watch-page">
       <header className="page-head">
-        <p className="eyebrow">Watch list</p>
-        <h1 className="display">The Monday watch list.</h1>
+        <p className="eyebrow">Watch list{scopedName ? ` · ${scopedName}` : ''}</p>
+        <h1 className="display">
+          {scopedName ? `${scopedName}: the watch list.` : 'The Monday watch list.'}
+        </h1>
         <p className="lede">
           Every trust is counted against the national figure for the same month. The count is how
           many of our measures are worse, not a score. It is our own monthly comparison, built from
@@ -142,26 +168,49 @@ export function WatchPage() {
         </p>
       </header>
 
+      {scope.kind !== 'national' && (
+        <p className="fine watch-scope-note">
+          Filtered to {scopedName ?? 'the current scope'}.{' '}
+          <button type="button" className="link-button" onClick={reset}>
+            Reset to England
+          </button>
+        </p>
+      )}
+
+      {scope.month && watch.period && scope.month !== watch.period && (
+        <p className="fine watch-scope-note" role="status">
+          The watch list is published for the latest month only. Month {scope.month} cannot be
+          applied here.
+        </p>
+      )}
+
       <div className="watch-filters" aria-label="Filter the watch list">
         <label>
           <span className="label">Region</span>
           <select
             aria-label="Region"
-            value={region}
+            value={region?.code ?? ''}
             onChange={(event) => chooseRegion(event.target.value)}
           >
-            <option value="all">All regions</option>
-            {regions.map((value) => (
-              <option value={value} key={value}>
-                {value}
-              </option>
-            ))}
+            <option value="">All regions</option>
+            {regions.map((value) => {
+              const canonical = resolveRegion(value);
+              return (
+                <option value={canonical?.code ?? value} key={value}>
+                  {value}
+                </option>
+              );
+            })}
           </select>
         </label>
         <label>
           <span className="label">ICB</span>
-          <select aria-label="ICB" value={icb} onChange={(event) => setIcb(event.target.value)}>
-            <option value="all">All ICBs</option>
+          <select
+            aria-label="ICB"
+            value={scope.kind === 'icb' ? (scope.code ?? '') : ''}
+            onChange={(event) => chooseIcb(event.target.value)}
+          >
+            <option value="">All ICBs</option>
             {icbs.map(([code, name]) => (
               <option value={code} key={code}>
                 {name}
@@ -171,7 +220,7 @@ export function WatchPage() {
         </label>
         <p className="watch-match" role="status">
           {shown.length} {shown.length === 1 ? 'trust' : 'trusts'} shown
-          {region !== 'all' || icb !== 'all' ? ' after filtering' : ', top 20 by count'}
+          {scope.kind !== 'national' ? ' after filtering' : ', top 20 by count'}
         </p>
       </div>
 
@@ -181,11 +230,11 @@ export function WatchPage() {
       </p>
 
       {shown.length === 0 ? (
-        <p className="lede">No trust matches both filters. Choose another region or ICB.</p>
+        <p className="lede">No trust matches these filters. Choose another region or ICB.</p>
       ) : (
         <div className="watch-grid">
           {shown.map((trust) => (
-            <WatchCard trust={trust} key={trust.code} />
+            <WatchCard trust={trust} key={trust.code} scope={scope} />
           ))}
         </div>
       )}

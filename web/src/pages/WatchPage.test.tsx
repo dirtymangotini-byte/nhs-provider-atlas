@@ -1,6 +1,6 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { fireEvent, render, screen } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
+import { render, screen } from '@testing-library/react';
+import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fetchSiteIndex } from '../api/client';
 import type { SiteIndex, Watch, WatchTrust } from '../api/types';
@@ -86,12 +86,14 @@ const index: SiteIndex = {
   watch,
 };
 
-function renderPage() {
+function renderPage(entries: string[] = ['/']) {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   return render(
     <QueryClientProvider client={client}>
-      <MemoryRouter>
-        <WatchPage />
+      <MemoryRouter initialEntries={entries}>
+        <Routes>
+          <Route path="*" element={<WatchPage />} />
+        </Routes>
       </MemoryRouter>
     </QueryClientProvider>,
   );
@@ -117,10 +119,8 @@ describe('WatchPage', () => {
   });
 
   it('filters by region and reports how many trusts match', async () => {
-    renderPage();
-    await screen.findByText('The Monday watch list.');
-    expect(screen.getByText('3 trusts shown, top 20 by count')).toBeTruthy();
-    fireEvent.change(screen.getByLabelText('Region'), { target: { value: 'London' } });
+    renderPage(['/?region=London']);
+    await screen.findByText('London: the watch list.');
     expect(screen.getByText('1 trust shown after filtering')).toBeTruthy();
     expect(screen.queryByRole('link', { name: 'Alpha Trust' })).toBeNull();
     expect(screen.getByRole('link', { name: 'Gamma Trust' })).toBeTruthy();
