@@ -73,7 +73,7 @@ test('the style page documents the system', async ({ page }) => {
 test('the homepage starts with the journeys and the national figures', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'What do you want to do?' })).toBeVisible();
-  await expect(page.locator('.journey')).toHaveCount(9);
+  await expect(page.locator('.journey')).toHaveCount(10);
   await expect(page.locator('.rank-table tbody tr')).toHaveCount(202);
   await expect(page.locator('.hub-stat')).toHaveCount(5);
   await expect(page.locator('.scope-bar')).toBeVisible();
