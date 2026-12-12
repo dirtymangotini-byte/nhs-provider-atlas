@@ -71,7 +71,7 @@ test('find a provider by name, then open the directory', async ({ page }) => {
   await expect(page).toHaveURL(/\/providers\?provider=22/);
 
   await page.goto('/#/');
-  await page.getByRole('link', { name: /Browse the full directory/ }).click();
+  await page.getByRole('button', { name: 'Browse matching providers' }).click();
   await expect(page).toHaveURL(/\/explore/);
   await expect(page.getByRole('heading', { name: 'Find a provider' })).toBeVisible();
 });
