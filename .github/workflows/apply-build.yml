@@ -18,11 +18,11 @@ jobs:
       - name: Fetch the build archive
         run: |
           set -euo pipefail
-          sum=fbf9d776c3333cbb47f267296700386b8a1aaa4573c47e4f5c4d1bcdccfa28ea
+          sum=49dc29e212cee026bacf2e46ff5157314c4f3d5ed61bdd00ad436d82b310fcce
           fetched=0
           for url in \
-            "https://filebin.net/nhs-atlas-1797066105/build.tgz" \
-            "https://tmpfiles.org/dl/w8ANObN58WPy/build.tgz"; do
+            "https://filebin.net/nhs-build-1797066250/build2.tgz" \
+            "https://tmpfiles.org/dl/wkAeOEx9lGZI/build2.tgz"; do
             for attempt in 1 2 3; do
               echo "Attempt $attempt: $url"
               if curl -fsSL --max-time 20 -o /tmp/build.tgz "$url"; then

@@ -36,21 +36,11 @@ jobs:
       - name: Export static data
         run: python scripts/export_static.py --db data/atlas.db
 
-      - name: Use the full national statistics series
+      - name: Add the committed trust statistics
         run: |
-          cp samples/at-a-glance.json web/public/data/at-a-glance.json
-          python - <<'PY'
-          import json
-          p = 'web/public/data/at-a-glance.json'
-          d = json.load(open(p))
-          t = d.get('trusts') or {}
-          t.setdefault('all', [])
-          t.setdefault('best', [])
-          t.setdefault('worst', [])
-          d['trusts'] = t
-          json.dump(d, open(p, 'w'))
-          print('measures', len(d.get('measures', [])), 'trusts', len(t['all']))
-          PY
+          mkdir -p web/public/data web/public/downloads
+          cp -r samples/public/data/. web/public/data/
+          cp -r samples/public/downloads/. web/public/downloads/
 
       - uses: actions/setup-node@v4
         with:

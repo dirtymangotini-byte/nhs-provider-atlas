@@ -42,6 +42,12 @@ jobs:
       - name: Export static API responses
         run: python scripts/export_static.py
 
+      - name: Add the committed trust statistics
+        run: |
+          mkdir -p web/public/data web/public/downloads
+          cp -r samples/public/data/. web/public/data/
+          cp -r samples/public/downloads/. web/public/downloads/
+
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
