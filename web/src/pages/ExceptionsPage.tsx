@@ -33,6 +33,11 @@ function ExceptionCard({ row, held = false }: { row: ExceptionRow; held?: boolea
           <span className={`rule-chip ${row.agreement === 'agree' ? 'is-agree' : 'is-disagree'}`}>
             {row.rule_count} of 3 rules · {row.agreement}
           </span>
+          {row.bh_survives !== undefined && (
+            <span className={`gate-chip ${row.bh_survives ? 'is-ready' : 'is-advisory'}`}>
+              {row.bh_survives ? 'Survives BH' : 'Not after BH'}
+            </span>
+          )}
         </div>
 
         <h3 className="exception-trust">
@@ -50,6 +55,11 @@ function ExceptionCard({ row, held = false }: { row: ExceptionRow; held?: boolea
             <dt>Expected range</dt>
             <dd>{rangeText(row)}</dd>
             <span>MDC limits · {row.unit}</span>
+          </div>
+          <div>
+            <dt>Behind the gap</dt>
+            <dd>{row.materiality?.text ?? 'Not available'}</dd>
+            <span>{row.materiality?.formula ? 'Arithmetic volume' : 'No volume held'}</span>
           </div>
           <div>
             <dt>SD from mean</dt>
@@ -339,10 +349,35 @@ export function ExceptionsPage() {
             Showing {formatNumber(queue.shown)} of {formatNumber(queue.ranked_total)}
           </span>
         </div>
+        {data.multiple_testing && (
+          <div className="exception-correction">
+            <div>
+              <span className="label">Tests run</span>
+              <b>{formatNumber(data.multiple_testing.tests)}</b>
+            </div>
+            <div>
+              <span className="label">p ≤ 0.05 before</span>
+              <b>{formatNumber(data.multiple_testing.uncorrected_flags)}</b>
+            </div>
+            <div>
+              <span className="label">Survive BH</span>
+              <b>{formatNumber(data.multiple_testing.corrected_flags)}</b>
+            </div>
+            <div>
+              <span className="label">Lost to BH</span>
+              <b className="is-signal">{formatNumber(data.multiple_testing.lost_flags)}</b>
+            </div>
+            <p className="fine">
+              Benjamini-Hochberg at q ≤ {data.multiple_testing.q_threshold}.{' '}
+              {data.multiple_testing.description}
+            </p>
+          </div>
+        )}
         <p className="exception-method">
-          Sorted by absolute standard deviations from the centre, then by how many rules agree.
-          This is a reading order on published figures, not a new composite score. Each row opens
-          the existing signal page or the gate and drill-down.
+          Sorted by the volume behind the gap, then by absolute standard deviations from the centre,
+          then by how many rules agree. {data.materiality?.rule} This is a reading order on
+          published figures, not a new composite score. Each row opens the existing signal page or
+          the gate and drill-down.
         </p>
 
         {queue.ranked.length === 0 ? (

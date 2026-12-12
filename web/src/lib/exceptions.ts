@@ -2,8 +2,10 @@ import type { ExceptionRow, ExceptionsPayload, ExceptionScope } from '../api/typ
 
 export type ExceptionTier = 'national' | 'icb' | 'trust';
 
-/** Furthest from the mean first, then the most rule agreement; no composite score. */
+/** Largest operational volume first, then the furthest from the mean; no composite score. */
 export function compareExceptions(a: ExceptionRow, b: ExceptionRow): number {
+  const volume = (b.materiality?.volume_affected ?? 0) - (a.materiality?.volume_affected ?? 0);
+  if (volume !== 0) return volume;
   const magnitude = Math.abs(b.magnitude) - Math.abs(a.magnitude);
   if (magnitude !== 0) return magnitude;
   if (b.rule_count !== a.rule_count) return b.rule_count - a.rule_count;

@@ -784,3 +784,35 @@
     justify-self: start;
   }
 }
+
+.exception-correction {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 14px 0;
+  padding: 14px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--paper-2);
+}
+
+.exception-correction b {
+  display: block;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.exception-correction p {
+  grid-column: 1 / -1;
+  margin: 4px 0 0;
+}
+
+.exception-correction .is-signal {
+  color: var(--signal);
+}
+
+@media (max-width: 720px) {
+  .exception-correction {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

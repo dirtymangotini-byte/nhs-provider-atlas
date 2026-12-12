@@ -1017,7 +1017,10 @@ export type FunnelPoint = {
   denominator: number;
   outside: 0 | 1 | 2;
   z?: number;
-  bands?: Record<'spiegelhalter' | 'winsorised', string>;
+  bands?: Record<'spiegelhalter' | 'winsorised' | 'poisson' | 'quasi' | 'random', string>;
+  p_value?: number;
+  q_value?: number;
+  bh_survives?: boolean;
   estimator_sensitive?: boolean;
   provider_type?: string | null;
   provider_type_label?: string | null;
@@ -1051,7 +1054,12 @@ export type Funnel = {
   outside_95?: number;
   outside_998?: number;
   estimator_sensitive?: number;
-  dispersion?: Record<'spiegelhalter' | 'winsorised', number>;
+  dispersion?: Record<'spiegelhalter' | 'winsorised' | 'poisson' | 'quasi' | 'random_tau', number>;
+  dispersion_models?: { key: 'poisson' | 'quasi' | 'random'; label: string; description: string }[];
+  default_dispersion?: 'poisson' | 'quasi' | 'random';
+  model_counts?: Record<'poisson' | 'quasi' | 'random', { outside_2sd: number; outside_3sd: number }>;
+  multiple_testing?: MultipleTesting;
+  empty_note?: string | null;
   estimators?: FunnelEstimator[];
   rank_bands?: { seed: number | null; replicates: number | null };
   spread_note?: string | null;
@@ -1116,6 +1124,16 @@ export type SignalMeasure = {
   gaps: { after: string; before: string; months_missing: number }[];
   caveat: string;
   note: string;
+  latest_test?: {
+    method: string;
+    tests: number;
+    q_threshold: number;
+    p_value: number;
+    q_value: number;
+    survives: boolean;
+    uncorrected_flags: number;
+    corrected_flags: number;
+  };
 };
 
 export type TrustSignals = {
@@ -1147,6 +1165,26 @@ export type SignalIndexMeasure = {
   caveat: string;
 };
 
+export type MultipleTesting = {
+  method: string;
+  description?: string;
+  tests: number;
+  q_threshold: number;
+  uncorrected_flags: number;
+  corrected_flags: number;
+  lost_flags: number;
+};
+
+export type SiteSuppression = {
+  threshold: number;
+  rule: string;
+  status: string;
+  measured_sites: number;
+  suppressed_sites: number;
+  shown_sites: number;
+  note: string;
+};
+
 export type SignalIndex = {
   generated: string;
   seed: number;
@@ -1159,6 +1197,9 @@ export type SignalIndex = {
   measures: SignalIndexMeasure[];
   estimator_sensitive: number;
   estimator_sensitive_trusts: number;
+  multiple_testing?: MultipleTesting;
+  site_suppression?: SiteSuppression;
+  dispersion_models?: { key: 'poisson' | 'quasi' | 'random'; label: string; description: string }[];
 };
 
 export type BriefRow = {
@@ -1619,6 +1660,17 @@ export type ExceptionRow = {
   agreement: 'agree' | 'disagree';
   direction: 'above' | 'below';
   magnitude: number;
+  p_value?: number | null;
+  q_value?: number | null;
+  bh_survives?: boolean;
+  materiality?: {
+    gap: number;
+    denominator: number | null;
+    volume_affected: number;
+    volume_unit: string;
+    text: string;
+    formula: string;
+  };
   gate: ExceptionGate;
   signal_url: string;
   detail_url: string;
@@ -1663,6 +1715,8 @@ export type ExceptionsPayload = {
   thresholds: ExceptionThreshold[];
   caveats: ExceptionCaveat[];
   sources: Record<string, string>;
+  multiple_testing?: MultipleTesting;
+  materiality?: { rule: string; ranking: string; score: string };
   summary: {
     trusts: number;
     measures: number;
@@ -1677,6 +1731,8 @@ export type ExceptionsPayload = {
       below_95: number;
     };
     trusts_with_exceptions: number;
+    uncorrected_flags?: number;
+    corrected_flags?: number;
     held_by: { check: string; count: number }[];
   };
   defaults: { tier: string; region: string | null; icb: string; trust: string };
@@ -1714,6 +1770,8 @@ export type ExceptionTrustDetail = {
   caveats: ExceptionCaveat[];
   sources: Record<string, string>;
   method: string;
+  multiple_testing?: MultipleTesting;
+  materiality?: { rule: string; ranking: string; score: string };
 };
 
 export type DiagnosisGroup = {
@@ -1787,14 +1845,44 @@ export type CouplingSummary = {
     withheld: number;
     trusts: number;
     months: number;
+    lead_clear?: boolean;
   };
   withheld: { key: string; title: string; reason: string }[];
+};
+
+export type CouplingLeadTest = {
+  question: string;
+  x_key: string;
+  x_label: string;
+  x_unit: string;
+  y_key: string;
+  y_label: string;
+  y_unit: string;
+  lags_tested: number[];
+  method: string;
+  correction: { method: string; q_threshold: number; tests: number };
+  result: string;
+  clear: boolean;
+  warning: string;
+  tests: {
+    lag: number;
+    months: number;
+    median_trusts: number;
+    median_r: number | null;
+    min_r: number | null;
+    max_r: number | null;
+    p_value: number | null;
+    q_value: number;
+    survives: boolean;
+  }[];
 };
 
 export type CouplingPayload = {
   generated: string;
   method: string;
   caveat: string;
+  ecological_warning?: string;
+  lead_test?: CouplingLeadTest;
   min_trusts: number;
   min_common_months: number;
   trusts: number;
@@ -1857,6 +1945,20 @@ export type EscalationTrust = {
   icb: string;
   icb_name: string;
   outcomes: Record<string, EscalationOutcome>;
+  indicators?: { measured: number; total: number; missing: number };
+};
+
+export type CeilingWarning = {
+  key: string;
+  label: string;
+  unit: string;
+  standard: number | null;
+  higher_is_better: boolean;
+  status: 'at_ceiling' | 'near_ceiling' | 'separates' | 'not_available';
+  n: number;
+  pass_share: number | null;
+  test: string;
+  warning: string;
 };
 
 export type EscalationCausalLimit = {
@@ -1875,6 +1977,10 @@ export type EscalationPayload = {
   formula: string;
   outcomes: EscalationDefinition[];
   causal_limits: EscalationCausalLimit[];
+  multiple_testing?: MultipleTesting | null;
+  ceiling_test?: string;
+  ceiling_warnings?: CeilingWarning[];
+  indicator_coverage?: { total: number; measured_trusts: number; note: string };
   medians: Record<
     string,
     Record<
@@ -1888,7 +1994,14 @@ export type EscalationPayload = {
   >;
   trusts: Record<string, EscalationTrust>;
   defaults: { trust: string; outcome: string };
-  summary: { trusts: number; outcomes: number; with_data: number };
+  summary: {
+    trusts: number;
+    outcomes: number;
+    with_data: number;
+    ceiling_warnings?: number;
+    corrected_flags?: number | null;
+    uncorrected_flags?: number | null;
+  };
   sources: Record<string, string>;
 };
 

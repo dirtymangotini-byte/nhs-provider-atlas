@@ -343,3 +343,11 @@
     margin-right: -4px;
   }
 }
+
+.coupling-lead {
+  margin: 20px 0;
+  padding: 16px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--paper-2);
+}

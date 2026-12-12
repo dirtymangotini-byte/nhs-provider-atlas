@@ -299,6 +299,70 @@ export function CouplingPage() {
         {data.min_common_months} common months is withheld and its count is shown.
       </p>
 
+      {data.lead_test && (
+        <section className="coupling-lead" aria-label="Lagged lead test">
+          <div className="chart-title">
+            <h2 className="label">Does diagnostics lead the elective position?</h2>
+            <span className="fine">Lags {data.lead_test.lags_tested.join(' and ')} months</span>
+          </div>
+          <p>{data.lead_test.question}</p>
+          <div className="coupling-readout">
+            <div>
+              <span className="label">Result</span>
+              <b>{data.lead_test.result}</b>
+              <span className="fine">Median monthly cross-sectional r</span>
+            </div>
+            <div>
+              <span className="label">Correction</span>
+              <b>{data.lead_test.correction.method}</b>
+              <span className="fine">
+                {data.lead_test.correction.tests} tests · q ≤ {data.lead_test.correction.q_threshold}
+              </span>
+            </div>
+          </div>
+          <div className="table-wrap">
+            <table className="results-table">
+              <thead>
+                <tr>
+                  <th scope="col">Lag</th>
+                  <th scope="col">Median r</th>
+                  <th scope="col">Range</th>
+                  <th scope="col">Months</th>
+                  <th scope="col">Median trusts</th>
+                  <th scope="col">q</th>
+                  <th scope="col">Survives</th>
+                </tr>
+              </thead>
+              <tbody>
+                {data.lead_test.tests.map((test) => (
+                  <tr key={test.lag}>
+                    <th scope="row">+{test.lag} months</th>
+                    <td>{test.median_r === null ? '—' : test.median_r.toFixed(3)}</td>
+                    <td>
+                      {test.min_r === null || test.max_r === null
+                        ? '—'
+                        : `${test.min_r.toFixed(2)} to ${test.max_r.toFixed(2)}`}
+                    </td>
+                    <td>{test.months}</td>
+                    <td>{test.median_trusts}</td>
+                    <td>{test.q_value.toFixed(3)}</td>
+                    <td>{test.survives ? 'Yes' : 'No'}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="fine">{data.lead_test.method}</p>
+          {!data.lead_test.clear && (
+            <p className="coupling-method">
+              <strong>No clear lead found.</strong> The data do not show the expected negative
+              association after the correction. This does not prove that no lead exists; it says
+              this build cannot show one.
+            </p>
+          )}
+        </section>
+      )}
+
       {groups.map(([group, pairs]) => (
         <section className="coupling-group" key={group} aria-label={group}>
           <div className="chart-title">
@@ -322,6 +386,10 @@ export function CouplingPage() {
           runs. Elective backlog and emergency demand feed each other. A trust with a long waiting
           list may also have high emergency demand because both reflect the same capacity problem.
           The figure is association only.
+        </p>
+        <p>
+          <strong>Ecological fallacy.</strong> {data.ecological_warning ??
+            'A relationship between trust-level averages does not mean that an individual patient has the same risk.'}
         </p>
         <p className="fine">
           A withheld pair is not a finding. It means the public months do not overlap enough to

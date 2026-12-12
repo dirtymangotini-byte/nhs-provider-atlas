@@ -127,6 +127,11 @@ export function CatchmentsPage() {
           file to give acute trusts a population denominator. Rates per 1,000 people use the
           all-flow population. The core population is shown beside it, never instead of it.
         </p>
+        <p className="fine">
+          <strong>Ecological fallacy:</strong> a relationship between a trust population and a
+          trust rate does not mean that an individual patient has the same risk. Area and trust
+          averages hide differences between people.
+        </p>
       </header>
 
       <section className="catchment-summary" aria-label="Catchment summary">

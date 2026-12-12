@@ -15,6 +15,7 @@ import { formatFigure } from '../lib/trusts';
 import './InsightCharts.css';
 
 type Estimator = 'spiegelhalter' | 'winsorised';
+type DispersionModel = 'poisson' | 'quasi' | 'random';
 
 type Props = {
   funnel: Funnel;
@@ -22,6 +23,7 @@ type Props = {
   onPick?: (code: string) => void;
   height?: number;
   estimator?: Estimator;
+  model?: DispersionModel;
 };
 
 const Z2 = 2;
@@ -39,32 +41,40 @@ function spread(average: number, denominator: number, unit: string): number {
   return (1000 * Math.sqrt(lambda)) / denominator;
 }
 
-function limitPoints(funnel: Funnel, z: number, direction: 1 | -1, phi = 1) {
+function limitPoints(
+  funnel: Funnel,
+  z: number,
+  direction: 1 | -1,
+  model: DispersionModel,
+  phiOverride?: number,
+) {
   const sizes = funnel.points.map((point) => point.denominator).filter((size) => size > 0);
   if (sizes.length === 0) return [];
   const low = Math.min(...sizes);
   const high = Math.max(...sizes);
   const steps = 40;
+  const phi = phiOverride ?? (model === 'poisson' ? 1 : funnel.dispersion?.quasi ?? 1);
+  const tau = model === 'random' ? funnel.dispersion?.random_tau ?? 0 : 0;
   const rows: { denominator: number; limit: number }[] = [];
   for (let index = 0; index <= steps; index += 1) {
     // Log-spaced, because trust sizes span more than one order of magnitude.
     const fraction = index / steps;
     const denominator = low * Math.pow(high / low, fraction);
-    const raw =
-      funnel.average +
-      direction * z * Math.sqrt(phi) * spread(funnel.average, denominator, funnel.unit);
+    const base = spread(funnel.average, denominator, funnel.unit);
+    const width = model === 'random' ? Math.sqrt(base * base + tau * tau) : Math.sqrt(phi) * base;
+    const raw = funnel.average + direction * z * width;
     const limit = funnel.unit === '%' ? Math.min(100, Math.max(0, raw)) : Math.max(0, raw);
     rows.push({ denominator: Math.round(denominator), limit });
   }
   return rows;
 }
 
-function bandFor(point: FunnelPoint, estimator: Estimator): string {
-  return point.bands?.[estimator] ?? (point.outside === 2 ? 'beyond 3 SD' : point.outside === 1 ? 'between 2 and 3 SD' : 'inside 2 SD');
+function bandFor(point: FunnelPoint, key: string): string {
+  return point.bands?.[key as keyof NonNullable<FunnelPoint['bands']>] ?? (point.outside === 2 ? 'beyond 3 SD' : point.outside === 1 ? 'between 2 and 3 SD' : 'inside 2 SD');
 }
 
-function tooltipText(point: FunnelPoint, estimator: Estimator): string {
-  const band = bandFor(point, estimator);
+function tooltipText(point: FunnelPoint, key: string): string {
+  const band = bandFor(point, key);
   if (band.startsWith('beyond')) return 'outside the 3 SD limit';
   if (band.startsWith('between')) return 'outside the 2 SD limit';
   return 'inside the limits';
@@ -76,22 +86,30 @@ export function FunnelPlot({
   onPick,
   height = 300,
   estimator = 'spiegelhalter',
+  model,
 }: Props) {
-  const phi = funnel.dispersion?.[estimator] ?? 1;
-  const upper = useMemo(() => limitPoints(funnel, Z3, 1, phi), [funnel, phi]);
-  const lower = useMemo(() => limitPoints(funnel, Z3, -1, phi), [funnel, phi]);
-  const upper2 = useMemo(() => limitPoints(funnel, Z2, 1, phi), [funnel, phi]);
-  const lower2 = useMemo(() => limitPoints(funnel, Z2, -1, phi), [funnel, phi]);
+  const activeModel: DispersionModel = model ?? 'quasi';
+  const bandKey = model ?? (estimator === 'winsorised' ? 'winsorised' : 'quasi');
+  const phi = funnel.dispersion?.quasi ?? 1;
+  const linePhi = model
+    ? undefined
+    : estimator === 'winsorised'
+      ? funnel.dispersion?.winsorised ?? 1
+      : funnel.dispersion?.spiegelhalter ?? 1;
+  const upper = useMemo(() => limitPoints(funnel, Z3, 1, activeModel, linePhi), [funnel, activeModel, linePhi]);
+  const lower = useMemo(() => limitPoints(funnel, Z3, -1, activeModel, linePhi), [funnel, activeModel, linePhi]);
+  const upper2 = useMemo(() => limitPoints(funnel, Z2, 1, activeModel, linePhi), [funnel, activeModel, linePhi]);
+  const lower2 = useMemo(() => limitPoints(funnel, Z2, -1, activeModel, linePhi), [funnel, activeModel, linePhi]);
 
   if (funnel.points.length < 5) {
     return <p className="fine">Fewer than five trusts have a figure, so a funnel plot is not drawn.</p>;
   }
 
   const outside = funnel.points
-    .filter((point) => bandFor(point, estimator) !== 'inside 2 SD')
+    .filter((point) => bandFor(point, bandKey) !== 'inside 2 SD')
     .sort((a, b) => {
-      const aBand = bandFor(a, estimator).startsWith('beyond') ? 2 : 1;
-      const bBand = bandFor(b, estimator).startsWith('beyond') ? 2 : 1;
+      const aBand = bandFor(a, bandKey).startsWith('beyond') ? 2 : 1;
+      const bBand = bandFor(b, bandKey).startsWith('beyond') ? 2 : 1;
       return bBand - aBand || b.value - a.value;
     });
 
@@ -99,7 +117,7 @@ export function FunnelPlot({
     const { cx, cy, payload } = props;
     if (cx === undefined || cy === undefined || !payload) return <g />;
     const isHighlight = highlight === payload.code;
-    const band = bandFor(payload, estimator);
+    const band = bandFor(payload, bandKey);
     const severity = band.startsWith('beyond') ? 2 : band.startsWith('between') ? 1 : 0;
     const fill = severity === 2 ? CHART.signalDeep : severity === 1 ? CHART.signal : CHART.soft;
     return (
@@ -166,7 +184,7 @@ export function FunnelPlot({
                     <p>{formatFigure(point.value, funnel.unit)}</p>
                     <p className="fine">
                       Size {new Intl.NumberFormat('en-GB').format(point.denominator)} ·{' '}
-                      {tooltipText(point, estimator)}
+                      {tooltipText(point, bandKey)}
                     </p>
                     {point.rank !== undefined && (
                       <p className="fine">
@@ -251,8 +269,10 @@ export function FunnelPlot({
       <p className="fine insight-note">
         Each dot is a trust. The curve is the range expected from chance and overdispersion at
         that size. Dashed lines are the 2 SD and 3 SD limits. Dots outside are worth a look, not
-        proof. Method: {funnel.estimators?.find((item) => item.key === estimator)?.label ?? estimator}{' '}
-        (phi {phi.toFixed(2)}).
+        proof. Method: {funnel.dispersion_models?.find((item) => item.key === activeModel)?.label ?? activeModel}{' '}
+        {activeModel === 'random'
+          ? `(between-trust SD ${(funnel.dispersion?.random_tau ?? 0).toFixed(2)}).`
+          : `(phi ${phi.toFixed(2)}).`}
       </p>
       <p className="fine insight-key funnel-limit-key">
         <span className="funnel-limit-line three" aria-hidden="true" /> 3 SD limit ·{' '}
@@ -274,7 +294,7 @@ export function FunnelPlot({
                   <span>{point.name}</span>
                   <span className="mono">
                     {formatFigure(point.value, funnel.unit)} ·{' '}
-                    {bandFor(point, estimator)}
+                    {bandFor(point, bandKey)}
                   </span>
                 </button>
                             </li>

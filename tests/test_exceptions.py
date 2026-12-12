@@ -120,6 +120,20 @@ def test_queue_ranks_ready_rows_and_keeps_held_rows_out():
     assert queue["exceptions_total"] == 3
 
 
+def test_queue_ranks_by_materiality_volume_before_magnitude():
+    def with_volume(name, magnitude, volume):
+        item = row(name, magnitude)
+        item["materiality"] = {"volume_affected": volume}
+        return item
+
+    rows = [
+        with_volume("Far but small", 9.0, 10.0),
+        with_volume("Near but large", 2.0, 500.0),
+    ]
+    queue = exceptions.queue_for(rows, scopes(), "national", None)
+    assert [item["name"] for item in queue["ranked"]] == ["Near but large", "Far but small"]
+
+
 def test_tier_scope_filters_and_counts_the_trusts_in_scope():
     rows = [row("A", 3.0), row("B", 2.0, code="R1F")]
     taxonomy = scopes()

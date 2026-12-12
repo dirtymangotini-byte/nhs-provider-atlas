@@ -126,6 +126,12 @@ def test_funnel_adjusts_for_overdispersion_and_labels_estimators() -> None:
     assert "outside_3sd" in plot
     assert plot["dispersion"]["spiegelhalter"] != plot["dispersion"]["winsorised"]
     assert plot["estimator_sensitive"] > 0
+    assert set(plot["model_counts"]) == {"poisson", "quasi", "random"}
+    assert plot["model_counts"]["poisson"]["outside_2sd"] >= plot["model_counts"]["quasi"]["outside_2sd"]
+    assert plot["default_dispersion"] == "quasi"
+    assert plot["multiple_testing"]["tests"] == len(plot["points"])
+    assert plot["multiple_testing"]["corrected_flags"] <= plot["multiple_testing"]["uncorrected_flags"]
+    assert all("quasi" in point["bands"] for point in plot["points"])
     assert sum(point["estimator_sensitive"] for point in plot["points"]) == plot["estimator_sensitive"]
     changed = [
         point

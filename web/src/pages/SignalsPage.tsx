@@ -6,7 +6,7 @@ import { FunnelPlot } from '../components/FunnelPlot';
 import { formatFigure } from '../lib/trusts';
 import './SignalsPage.css';
 
-type Estimator = 'spiegelhalter' | 'winsorised';
+type DispersionModel = 'poisson' | 'quasi' | 'random';
 
 const RULE_ORDER = ['mdc', 'anhoj', 'ihi'] as const;
 
@@ -24,7 +24,7 @@ export function SignalsPage() {
     queryFn: fetchSiteIndex,
     staleTime: Infinity,
   });
-  const [estimator, setEstimator] = useState<Estimator>('spiegelhalter');
+  const [model, setModel] = useState<DispersionModel>('quasi');
   const key = params.get('measure') ?? 'ae_4h';
   const measure = index?.measures.find((item) => item.key === key) ?? index?.measures[0];
   const funnel = site?.funnels?.find((item) => item.key === measure?.key);
@@ -83,6 +83,37 @@ export function SignalsPage() {
           review, not to decide who is failing.
         </p>
       </section>
+
+      {index.multiple_testing && (
+        <section className="signal-block signal-correction" aria-label="Multiple testing correction">
+          <div className="chart-title">
+            <h2 className="label">Corrected and uncorrected flags</h2>
+            <span className="fine">Benjamini-Hochberg · q ≤ {index.multiple_testing.q_threshold}</span>
+          </div>
+          <div className="signal-totals">
+            <div>
+              <span className="signal-total">{index.multiple_testing.tests}</span>
+              <span className="label">tests run</span>
+            </div>
+            <div>
+              <span className="signal-total">{index.multiple_testing.uncorrected_flags}</span>
+              <span className="label">flags before correction</span>
+            </div>
+            <div>
+              <span className="signal-total">{index.multiple_testing.corrected_flags}</span>
+              <span className="label">flags that survive</span>
+            </div>
+            <div>
+              <span className="signal-total is-signal">{index.multiple_testing.lost_flags}</span>
+              <span className="label">flags lost</span>
+            </div>
+          </div>
+          <p className="fine">
+            {index.multiple_testing.description ??
+              'The correction lowers the chance that a flag is a false discovery when many trusts are tested at once.'}
+          </p>
+        </section>
+      )}
 
       <section className="signal-totals" aria-label="Signals by rule set">
         <div>
@@ -182,15 +213,15 @@ export function SignalsPage() {
                 ))}
               </select>
             </label>
-            <div className="signal-toggle" role="group" aria-label="Overdispersion estimator">
-              <span className="label">Estimator</span>
-              {index.estimators.map((item) => (
+            <div className="signal-toggle" role="group" aria-label="Dispersion model">
+              <span className="label">Dispersion</span>
+              {(funnel?.dispersion_models ?? index.dispersion_models ?? []).map((item) => (
                 <button
                   key={item.key}
                   type="button"
-                  className={estimator === item.key ? 'is-active' : ''}
-                  aria-pressed={estimator === item.key}
-                  onClick={() => setEstimator(item.key as Estimator)}
+                  className={model === item.key ? 'is-active' : ''}
+                  aria-pressed={model === item.key}
+                  onClick={() => setModel(item.key)}
                 >
                   {item.label}
                 </button>
@@ -203,7 +234,7 @@ export function SignalsPage() {
               <div className="signal-funnel">
                 <FunnelPlot
                   funnel={funnel}
-                  estimator={estimator}
+                  model={model}
                   height={330}
                   onPick={(code) => navigate(`/signals/${code}/${measure.key}`)}
                 />
@@ -216,11 +247,40 @@ export function SignalsPage() {
                   : ''}
               </p>
               <p className="fine">
-                Spread (phi): Spiegelhalter {funnel.dispersion?.spiegelhalter?.toFixed(2) ?? '—'},
-                winsorised {funnel.dispersion?.winsorised?.toFixed(2) ?? '—'}. The limits widen
-                when trusts differ by more than chance. A trust outside them is worth a review, not
-                proof of poor care.
+                {funnel.dispersion_models?.find((item) => item.key === model)?.description ??
+                  'The limits widen when trusts differ by more than chance.'}{' '}
+                Quasi-Poisson is the default because it uses one dispersion factor and is stable
+                with few trusts. A trust outside the limit is worth a review, not proof of poor care.
               </p>
+              {funnel.empty_note && <p className="signal-warning">{funnel.empty_note}</p>}
+              {funnel.model_counts && (
+                <div className="table-wrap">
+                  <table className="results-table signal-table">
+                    <caption className="fine">
+                      Flags change with the dispersion model. The tests run and the correction
+                      are shown below.
+                    </caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Dispersion</th>
+                        <th scope="col">Outside 2 SD</th>
+                        <th scope="col">Outside 3 SD</th>
+                        <th scope="col">Default</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {(funnel.dispersion_models ?? []).map((item) => (
+                        <tr key={item.key}>
+                          <th scope="row">{item.label}</th>
+                          <td>{funnel.model_counts?.[item.key]?.outside_2sd ?? 0}</td>
+                          <td>{funnel.model_counts?.[item.key]?.outside_3sd ?? 0}</td>
+                          <td>{item.key === 'quasi' ? 'Yes' : '—'}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
               <p className="fine">
                 Rank bands use a fixed-seed bootstrap: seed {index.seed}, {index.replicates}{' '}
                 resamples. The band is the 2.5% to 97.5% range of the trust&apos;s rank.
@@ -284,6 +344,18 @@ export function SignalsPage() {
               </p>
             </div>
           )}
+        </section>
+      )}
+
+      {index.site_suppression && (
+        <section className="signal-block" aria-label="Site-level suppression">
+          <h2 className="label">Site-level suppression</h2>
+          <p>{index.site_suppression.rule}</p>
+          <p className="fine">
+            Threshold: denominator below {index.site_suppression.threshold}. Sites measured:{' '}
+            {index.site_suppression.measured_sites}. Sites suppressed:{' '}
+            {index.site_suppression.suppressed_sites}. {index.site_suppression.note}
+          </p>
         </section>
       )}
 

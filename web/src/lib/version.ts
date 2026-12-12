@@ -33,8 +33,12 @@ export const CHANGELOG: ChangelogEntry[] = [
     text: 'Population health and flow: weighted IMD 2019 catchments, Core20PLUS5 where published, diagnostic and community standards, NCTR and handover concentration, corridor care, and a four-stage flow chain.',
   },
   {
-    version: APP_VERSION.replace(/\.0$/, ''),
+    version: '1.9',
     text: 'Local care capacity: GP practices, care homes, beds and community sites counted inside every acute core catchment, a sortable comparator, and a two-sided test of the back-door label against local capacity.',
+  },
+  {
+    version: APP_VERSION.replace(/\.0$/, ''),
+    text: 'Statistical hardening: Benjamini-Hochberg correction, materiality ranking, three funnel dispersion models, site suppression policy, indicator counts and ceiling warnings, and a lagged DM01-to-RTT lead test.',
   },
 ];
 

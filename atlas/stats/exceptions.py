@@ -19,7 +19,7 @@ from datetime import date
 from pathlib import Path
 from typing import Any, Iterable
 
-from atlas.stats import catchments, signals
+from atlas.stats import catchments, robustness, signals
 
 MIN_MATCH_RATE = 95.0
 REPORTING_MONTHS = 12
@@ -358,16 +358,49 @@ def gate_for(
 
 
 def rank_key(row: dict[str, Any]) -> tuple[Any, ...]:
-    """Furthest from the centre first, then the most rule agreement.
+    """Largest operational volume first, then the furthest from the centre.
 
     This is a sort order on published figures, not a composite score.
     """
+    material = row.get("materiality") or {}
+    volume = float(material.get("volume_affected") or 0.0)
     return (
+        -volume,
         -abs(float(row.get("magnitude") or 0.0)),
         -int(row.get("rule_count") or 0),
         row.get("name", ""),
         row.get("label", ""),
     )
+
+
+def _latest_test(measure: dict[str, Any]) -> tuple[str, float] | None:
+    """One p-value for a trust-measure latest point, whether it is worse or not."""
+    if not measure.get("available") or not measure.get("points"):
+        return None
+    points = measure["points"]
+    latest = points[-1]
+    methods = measure.get("methods", {})
+    centre = measure.get("centre")
+    if centre is None:
+        centre = (methods.get("mdc") or {}).get("centre")
+    if centre is None:
+        return None
+    z_values: list[float] = []
+    for rule in RULES:
+        limit = _latest_limits(methods.get(rule) or {}, latest["period"])
+        if not limit:
+            continue
+        z_value = standard_deviations(
+            float(latest["value"]), float(centre), limit.get("lcl"), limit.get("ucl")
+        )
+        if z_value is not None:
+            z_values.append(abs(z_value))
+    if not z_values:
+        return None
+    p_value = robustness.two_sided_p(max(z_values))
+    if p_value is None:
+        return None
+    return f"{measure['key']}:{latest['period']}", p_value
 
 
 def queue_for(
@@ -553,6 +586,7 @@ def _row_for(
         catchment,
         estimator_sensitive,
     )
+    p_value = robustness.two_sided_p(magnitude)
     return {
         "id": f"{trust['code']}:{measure['key']}",
         "code": trust["code"],
@@ -577,6 +611,13 @@ def _row_for(
         "agreement": "agree" if rule_count == 3 else "disagree",
         "direction": "below" if float(latest["value"]) < float(centre) else "above",
         "magnitude": round(magnitude, 2),
+        "p_value": p_value,
+        "materiality": robustness.materiality(
+            float(latest["value"]),
+            float(centre),
+            latest.get("denominator"),
+            measure.get("unit", ""),
+        ),
         "gate": gate,
         "signal_url": f"/signals/{trust['code']}/{measure['key']}",
         "detail_url": f"/exceptions/{trust['code']}/{measure['key']}",
@@ -667,6 +708,8 @@ def build_payload(public_dir: Path) -> dict[str, Any]:
     measure_index = {row["key"]: row for row in signal_index.get("measures", [])}
 
     rows: list[dict[str, Any]] = []
+    test_ids: list[str] = []
+    test_p: list[float] = []
     for path in sorted((public_dir / "signals").glob("*.json")):
         if path.name == "index.json":
             continue
@@ -676,6 +719,10 @@ def build_payload(public_dir: Path) -> dict[str, Any]:
         if not trust:
             continue
         for measure in payload.get("measures", []):
+            test = _latest_test(measure)
+            if test:
+                test_ids.append(f"{code}:{measure['key']}")
+                test_p.append(test[1])
             row = _row_for(
                 trust,
                 measure,
@@ -686,9 +733,18 @@ def build_payload(public_dir: Path) -> dict[str, Any]:
             if row:
                 rows.append(row)
 
+    correction = robustness.benjamini_hochberg(test_p)
+    q_by_test = dict(zip(test_ids, correction["q_values"]))
+    for row in rows:
+        q_value = q_by_test.get(row["id"])
+        row["q_value"] = q_value
+        row["bh_survives"] = bool(q_value is not None and q_value <= correction["q_threshold"])
+
     rows.sort(key=rank_key)
     scopes = _scopes(trust_meta, rows)
     held_total = sum(1 for row in rows if row["gate"]["status"] == "held")
+    uncorrected = sum(1 for row in rows if (row.get("p_value") or 1.0) <= 0.05)
+    corrected = sum(1 for row in rows if row.get("bh_survives"))
     default_icb = max(scopes["icbs"], key=lambda item: (item["trusts"], item["name"]))
     default_trust = max(scopes["trusts"], key=lambda item: (item["exceptions"], item["name"]))
     return {
@@ -696,9 +752,25 @@ def build_payload(public_dir: Path) -> dict[str, Any]:
         "method": (
             "Latest published point per trust and measure. A row is current when at "
             "least one of the three stage 2 rule sets flags that point in the worse "
-            "direction. Ranked by absolute standard deviations from the centre, then "
-            "by the number of rules that agree. This is a reading order, not a score."
+            "direction. Ranked by the arithmetic volume behind the gap, then by absolute "
+            "standard deviations from the centre and by the number of rules that agree. "
+            "This is a reading order, not a score. The p-values and Benjamini-Hochberg "
+            "q-values are published beside every row."
         ),
+        "multiple_testing": {
+            "method": "Benjamini-Hochberg",
+            "description": robustness.BH_METHOD,
+            "tests": correction["tests"],
+            "q_threshold": correction["q_threshold"],
+            "uncorrected_flags": uncorrected,
+            "corrected_flags": corrected,
+            "lost_flags": uncorrected - corrected,
+        },
+        "materiality": {
+            "rule": robustness.MATERIALITY_RULE,
+            "ranking": "volume_affected descending, then absolute standard deviations, then rule agreement",
+            "score": "No composite score. The volume is computed from the published value, centre and denominator.",
+        },
         "thresholds": [dict(item) for item in THRESHOLDS],
         "caveats": [dict(item) for item in CAVEATS],
         "sources": {
@@ -730,6 +802,8 @@ def build_payload(public_dir: Path) -> dict[str, Any]:
                 "below_95": catchment_payload["summary"]["below_95"],
             },
             "trusts_with_exceptions": len({row["code"] for row in rows}),
+            "uncorrected_flags": uncorrected,
+            "corrected_flags": corrected,
             "held_by": [
                 {"check": check, "count": count}
                 for check, count in Counter(
@@ -807,6 +881,8 @@ def write_payload(public_dir: Path) -> dict[str, Any]:
         "caveats": payload["caveats"],
         "sources": payload["sources"],
         "method": payload["method"],
+        "multiple_testing": payload["multiple_testing"],
+        "materiality": payload["materiality"],
     }
     for code, rows in sorted(by_code.items()):
         trust = {

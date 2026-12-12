@@ -72,6 +72,28 @@ const signalIndex = {
     },
   ],
   estimator_sensitive: 4,
+  multiple_testing: {
+    method: 'Benjamini-Hochberg',
+    tests: 1171,
+    q_threshold: 0.05,
+    uncorrected_flags: 55,
+    corrected_flags: 5,
+    lost_flags: 50,
+  },
+  site_suppression: {
+    threshold: 30,
+    rule: 'A site-level measure is suppressed before display when its denominator is below 30.',
+    status: 'no_site_measure',
+    measured_sites: 0,
+    suppressed_sites: 0,
+    shown_sites: 0,
+    note: 'No site-level outcome indicator is held in this build.',
+  },
+  dispersion_models: [
+    { key: 'poisson', label: 'Poisson', description: 'No extra spread.' },
+    { key: 'quasi', label: 'Quasi-Poisson', description: 'One dispersion factor.' },
+    { key: 'random', label: 'Random effects', description: 'Between-trust variance.' },
+  ],
 } as unknown as SignalIndex;
 
 const site = {
@@ -112,7 +134,26 @@ const site = {
           rank_stability: 'stable',
         },
       ],
-      dispersion: { spiegelhalter: 2.4, winsorised: 1.8 },
+      dispersion: { spiegelhalter: 2.4, winsorised: 1.8, poisson: 1, quasi: 2.4, random_tau: 1.2 },
+      dispersion_models: [
+        { key: 'poisson', label: 'Poisson', description: 'No extra spread.' },
+        { key: 'quasi', label: 'Quasi-Poisson', description: 'One dispersion factor.' },
+        { key: 'random', label: 'Random effects', description: 'Between-trust variance.' },
+      ],
+      model_counts: {
+        poisson: { outside_2sd: 109, outside_3sd: 105 },
+        quasi: { outside_2sd: 4, outside_3sd: 1 },
+        random: { outside_2sd: 6, outside_3sd: 0 },
+      },
+      default_dispersion: 'quasi',
+      multiple_testing: {
+        method: 'Benjamini-Hochberg',
+        tests: 118,
+        q_threshold: 0.05,
+        uncorrected_flags: 5,
+        corrected_flags: 0,
+        lost_flags: 5,
+      },
       estimators: [],
       denominator_label: 'A&E attendances in the month',
       note: '',
@@ -155,5 +196,13 @@ describe('SignalsPage', () => {
     expect(await screen.findByText('14–28')).toBeInTheDocument();
     expect(screen.getByText('Sensitive')).toBeInTheDocument();
     expect(screen.getByText('moderate')).toBeInTheDocument();
+  });
+
+  it('publishes the correction, the dispersion models and the site suppression rule', async () => {
+    renderPage();
+    expect(await screen.findByText(/flags that survive/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/Quasi-Poisson/i).length).toBeGreaterThan(0);
+    expect(screen.getByText(/Site-level suppression/i)).toBeInTheDocument();
+    expect(screen.getByText(/Sites suppressed:/i)).toBeInTheDocument();
   });
 });

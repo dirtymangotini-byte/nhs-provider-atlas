@@ -12,14 +12,20 @@ every chart, and a pair with too few common months is named and withheld.
 from __future__ import annotations
 
 import json
+import math
 import statistics
 from collections import defaultdict
 from pathlib import Path
 from typing import Any, Iterable
 
+from atlas.stats import robustness
+
 MIN_TRUSTS = 8
 MIN_COMMON_MONTHS = 6
 LAGS = (0, 1, 2, 3)
+LEAD_LAGS = (2, 3)
+LEAD_X_KEY = "diagnostics_6_weeks"
+LEAD_Y_KEY = "rtt_18_weeks"
 
 AE_SOURCE = "https://www.england.nhs.uk/statistics/statistical-work-areas/ae-waiting-times-and-activity/"
 RTT_SOURCE = "https://www.england.nhs.uk/statistics/statistical-work-areas/rtt-waiting-times/"
@@ -195,6 +201,12 @@ CAVEAT = (
     "general pattern is a question, not a cause."
 )
 
+ECOLOGICAL_WARNING = (
+    "Ecological fallacy: a relationship between trust-level averages does not "
+    "mean that an individual patient has the same risk. Trust figures hide "
+    "differences between patients, sites and pathways."
+)
+
 WITHHELD_NOTE = (
     "No chart is drawn for a pair with fewer than 6 common months or fewer than "
     "8 trusts in one month. The count is shown instead."
@@ -339,14 +351,126 @@ def pair_result(
     }
 
 
+def _monthly_r(
+    x_values: dict[str, dict[str, float]],
+    y_values: dict[str, dict[str, float]],
+    lag: int,
+) -> list[dict[str, Any]]:
+    by_period = lag_points(x_values, y_values, lag)
+    rows = []
+    for period, points in sorted(by_period.items()):
+        if len(points) < MIN_TRUSTS:
+            continue
+        xs = [float(point["x"]) for point in points]
+        ys = [float(point["y"]) for point in points]
+        if len(set(xs)) < 2 or len(set(ys)) < 2:
+            continue
+        try:
+            r = statistics.correlation(xs, ys)
+        except statistics.StatisticsError:
+            continue
+        rows.append({"period": period, "outcome_period": add_months(period, lag), "n": len(points), "r": round(r, 3)})
+    return rows
+
+
+def lead_test(
+    series: dict[str, dict[str, dict[str, float]]], names: dict[str, str]
+) -> dict[str, Any]:
+    """Does the DM01 six-week breach rate lead the RTT 18-week position?"""
+    x_values = series.get(LEAD_X_KEY, {})
+    y_values = series.get(LEAD_Y_KEY, {})
+    breach = {
+        code: {period: 100.0 - float(value) for period, value in frame.items()}
+        for code, frame in x_values.items()
+    }
+    tests = []
+    for lag in LEAD_LAGS:
+        rows = _monthly_r(breach, y_values, lag)
+        r_values = [row["r"] for row in rows]
+        median_r = statistics.median(r_values) if r_values else None
+        median_n = round(statistics.median([row["n"] for row in rows])) if rows else 0
+        z = None
+        p_value = None
+        if median_r is not None and len(rows) >= 3 and median_n > 3:
+            clipped = max(-0.999, min(0.999, median_r))
+            z = math.atanh(clipped) * math.sqrt(max(1, len(rows) - 3))
+            p_value = robustness.two_sided_p(z)
+        tests.append(
+            {
+                "lag": lag,
+                "lags_tested": list(LEAD_LAGS),
+                "months": len(rows),
+                "median_trusts": median_n,
+                "median_r": round(median_r, 3) if median_r is not None else None,
+                "min_r": round(min(r_values), 3) if r_values else None,
+                "max_r": round(max(r_values), 3) if r_values else None,
+                "p_value": p_value,
+                "monthly": rows,
+            }
+        )
+    correction = robustness.benjamini_hochberg([test["p_value"] for test in tests])
+    for test, q_value, survives in zip(tests, correction["q_values"], correction["survives"]):
+        test["q_value"] = round(q_value, 6)
+        test["survives"] = bool(survives)
+    clear = [
+        test
+        for test in tests
+        if test["survives"] and test["median_r"] is not None and test["median_r"] <= -0.2
+    ]
+    if clear:
+        best = min(clear, key=lambda test: test["median_r"])
+        result = (
+            f"A lead is present at {best['lag']} months: median monthly r = {best['median_r']}, "
+            f"q = {best['q_value']:.3f}, median {best['median_trusts']} trusts across "
+            f"{best['months']} months."
+        )
+    else:
+        result = "No clear lead found."
+    return {
+        "question": (
+            "Does a higher DM01 six-week diagnostic breach rate in month t predict a "
+            "lower RTT 18-week position 2 to 3 months later?"
+        ),
+        "x_key": LEAD_X_KEY,
+        "x_label": "DM01 six-week diagnostic breach rate",
+        "x_unit": "%",
+        "y_key": LEAD_Y_KEY,
+        "y_label": "RTT 18-week position",
+        "y_unit": "%",
+        "lags_tested": list(LEAD_LAGS),
+        "method": (
+            "For each month, Pearson's r across trusts between the DM01 breach rate "
+            "at month t and the RTT 18-week position at month t+lag. The published "
+            "figure is the median monthly r, with the range and the median trust count. "
+            "A lag needs at least 8 trusts and 3 months. Benjamini-Hochberg corrects the "
+            "two lags at q = 0.05. A lead is called clear only when q survives and the "
+            "median r is at most -0.2."
+        ),
+        "correction": {
+            "method": "Benjamini-Hochberg",
+            "q_threshold": correction["q_threshold"],
+            "tests": correction["tests"],
+        },
+        "result": result,
+        "clear": bool(clear),
+        "tests": tests,
+        "source": DIAG_SOURCE,
+        "source_label": "NHS England diagnostics waiting times and activity; RTT waiting times",
+        "warning": ECOLOGICAL_WARNING,
+    }
+
+
 def build_payload(public_dir: Path) -> dict[str, Any]:
     series, names = load_series(public_dir)
     pairs = [pair_result(pair, series, names) for pair in PAIRS]
+    lead = lead_test(series, names)
     shown = [pair for pair in pairs if not pair["withheld"]]
     return {
         "generated": None,
         "method": NOTE,
         "caveat": CAVEAT,
+        "ecological_warning": ECOLOGICAL_WARNING,
+        "lead_test": lead,
         "min_trusts": MIN_TRUSTS,
         "min_common_months": MIN_COMMON_MONTHS,
         "trusts": len(names),
@@ -357,6 +481,7 @@ def build_payload(public_dir: Path) -> dict[str, Any]:
             "withheld": len(pairs) - len(shown),
             "trusts": len(names),
             "months": max((pair["common_months"] for pair in pairs), default=0),
+            "lead_clear": lead["clear"],
         },
         "sources": {
             "ae": AE_SOURCE,
@@ -402,7 +527,9 @@ def write_payload(public_dir: Path) -> dict[str, Any]:
 
 __all__ = [
     "CAVEAT",
+    "ECOLOGICAL_WARNING",
     "LAGS",
+    "LEAD_LAGS",
     "MIN_COMMON_MONTHS",
     "MIN_TRUSTS",
     "NOTE",
@@ -410,6 +537,7 @@ __all__ = [
     "add_months",
     "build_payload",
     "lag_points",
+    "lead_test",
     "load_series",
     "pair_result",
     "pearson",

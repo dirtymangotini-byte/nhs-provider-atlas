@@ -148,6 +148,10 @@ function CapacityView({
           core catchment. The counts are published data. A provider inside a catchment is not
           capacity reserved for that trust&apos;s patients.
         </p>
+        <p className="fine">
+          <strong>Ecological fallacy:</strong> a rate for a trust population is not the risk for
+          one patient. Trust averages hide differences between people, sites and pathways.
+        </p>
       </header>
 
       <section className="capacity-summary" aria-label="Counted providers">

@@ -23,6 +23,8 @@ from datetime import date
 from pathlib import Path
 from typing import Any, Iterable
 
+from atlas.stats import insight, robustness
+
 BOOTSTRAP_SEED = 20260212
 BOOTSTRAP_REPLICATES = 300
 MIN_POINTS = 6
@@ -848,6 +850,18 @@ def signal_summary(
         for point in funnel.get("points", [])
         if point.get("estimator_sensitive")
     }
+    correction_tests = sum(
+        (funnel.get("multiple_testing") or {}).get("tests", 0)
+        for funnel in funnel_by_key.values()
+    )
+    uncorrected = sum(
+        (funnel.get("multiple_testing") or {}).get("uncorrected_flags", 0)
+        for funnel in funnel_by_key.values()
+    )
+    corrected = sum(
+        (funnel.get("multiple_testing") or {}).get("corrected_flags", 0)
+        for funnel in funnel_by_key.values()
+    )
     return {
         "generated": date.today().isoformat(),
         "seed": BOOTSTRAP_SEED,
@@ -862,7 +876,65 @@ def signal_summary(
             (funnel or {}).get("estimator_sensitive", 0) for funnel in funnel_by_key.values()
         ),
         "estimator_sensitive_trusts": len(sensitive_codes),
+        "multiple_testing": {
+            "method": "Benjamini-Hochberg",
+            "description": robustness.BH_METHOD,
+            "tests": correction_tests,
+            "q_threshold": robustness.Q_THRESHOLD,
+            "uncorrected_flags": uncorrected,
+            "corrected_flags": corrected,
+            "lost_flags": uncorrected - corrected,
+        },
+        "site_suppression": robustness.suppression_policy(),
+        "dispersion_models": [dict(item) for item in insight.DISPERSION_MODELS.values()],
     }
+
+
+def _latest_spc_test(measure: dict[str, Any]) -> float | None:
+    """Two-sided p-value for the latest point of one SPC chart."""
+    if not measure.get("available") or not measure.get("points"):
+        return None
+    latest = measure["points"][-1]
+    method = (measure.get("methods") or {}).get("mdc") or {}
+    limit = next(
+        (row for row in method.get("limits", []) if row.get("period") == latest["period"]),
+        None,
+    )
+    centre = method.get("centre")
+    if not limit or centre is None:
+        return None
+    value = float(latest["value"])
+    if value >= float(centre) and limit.get("ucl") is not None and limit["ucl"] > centre:
+        z = 3.0 * (value - float(centre)) / (limit["ucl"] - float(centre))
+    elif value < float(centre) and limit.get("lcl") is not None and centre > limit["lcl"]:
+        z = -3.0 * (float(centre) - value) / (float(centre) - limit["lcl"])
+    else:
+        z = 0.0
+    return robustness.two_sided_p(z)
+
+
+def attach_latest_correction(trust_data: dict[str, dict[str, Any]]) -> None:
+    """Apply BH within each measure across trusts' latest SPC points."""
+    by_key: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for payload in trust_data.values():
+        for measure in payload.get("measures", []):
+            p_value = _latest_spc_test(measure)
+            if p_value is not None:
+                by_key[measure["key"]].append({"measure": measure, "p": p_value})
+    for rows in by_key.values():
+        correction = robustness.benjamini_hochberg([row["p"] for row in rows])
+        uncorrected = sum(1 for row in rows if row["p"] <= 0.05)
+        for row, q_value, survives in zip(rows, correction["q_values"], correction["survives"]):
+            row["measure"]["latest_test"] = {
+                "method": "Benjamini-Hochberg",
+                "tests": correction["tests"],
+                "q_threshold": correction["q_threshold"],
+                "p_value": round(row["p"], 6),
+                "q_value": round(q_value, 6),
+                "survives": bool(survives),
+                "uncorrected_flags": uncorrected,
+                "corrected_flags": correction["survive"],
+            }
 
 
 def write_signals(
@@ -874,6 +946,7 @@ def write_signals(
 ) -> dict[str, Any]:
     """Write ``signals/index.json`` and one file per trust."""
     trust_data = trust_signals(series, names, definitions)
+    attach_latest_correction(trust_data)
     by_key = {funnel["key"]: funnel for funnel in funnels}
     summary = signal_summary(trust_data, by_key)
     target = data_dir / "signals"

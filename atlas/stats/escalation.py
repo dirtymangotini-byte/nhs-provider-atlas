@@ -18,6 +18,8 @@ from datetime import date
 from pathlib import Path
 from typing import Any, Iterable
 
+from atlas.stats import robustness
+
 AE_SOURCE = "https://www.england.nhs.uk/statistics/statistical-work-areas/ae-waiting-times-and-activity/"
 RTT_SOURCE = "https://www.england.nhs.uk/statistics/statistical-work-areas/rtt-waiting-times/"
 DIAG_SOURCE = "https://www.england.nhs.uk/statistics/statistical-work-areas/diagnostics-waiting-times-and-activity/"
@@ -339,8 +341,83 @@ def driver_medians(
     return out
 
 
+def _indicator_context(
+    public_dir: Path, trusts: dict[str, dict[str, Any]]
+) -> tuple[dict[str, dict[str, Any]], list[dict[str, Any]], list[str]]:
+    """Measured indicator count per trust, ceiling checks and the missing list."""
+    index_path = public_dir / "signals" / "index.json"
+    if not index_path.exists():
+        return {}, [], []
+    index = json.loads(index_path.read_text(encoding="utf-8"))
+    total = len(index.get("measures", []))
+    available: dict[str, int] = {code: 0 for code in trusts}
+    values: dict[str, list[float]] = defaultdict(list)
+    definitions: dict[str, dict[str, Any]] = {}
+    for path in sorted((public_dir / "signals").glob("*.json")):
+        if path.name == "index.json":
+            continue
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        code = payload.get("code")
+        if code not in trusts:
+            continue
+        for measure in payload.get("measures", []):
+            if not measure.get("available") or not measure.get("points"):
+                continue
+            available[code] += 1
+            key = measure["key"]
+            definitions.setdefault(
+                key,
+                {
+                    "key": key,
+                    "label": measure.get("label", key),
+                    "unit": measure.get("unit", ""),
+                    "standard": measure.get("standard"),
+                    "higher_is_better": measure.get("higher_is_better"),
+                },
+            )
+            values[key].append(float(measure["points"][-1]["value"]))
+    coverage = {
+        code: {
+            "measured": count,
+            "total": total,
+            "missing": max(0, total - count),
+        }
+        for code, count in available.items()
+    }
+    warnings = []
+    for key, definition in definitions.items():
+        test = robustness.ceiling_test(
+            values.get(key, []), definition.get("standard"), bool(definition.get("higher_is_better"))
+        )
+        if test["status"] in ("at_ceiling", "near_ceiling"):
+            warnings.append(
+                {
+                    **definition,
+                    **test,
+                    "warning": (
+                        "This indicator is at or near its ceiling. Almost every trust "
+                        "meets the standard, so it cannot separate trusts. It is not used "
+                        "to rank them."
+                    ),
+                }
+            )
+    return coverage, warnings, sorted(definitions)
+
+
+def _correction_context(public_dir: Path) -> dict[str, Any] | None:
+    path = public_dir / "exceptions.json"
+    if not path.exists():
+        return None
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    return payload.get("multiple_testing")
+
+
 def build_payload(public_dir: Path) -> dict[str, Any]:
     series, trusts = load_series(public_dir)
+    indicator_coverage, ceiling_warnings, ceiling_indicators = _indicator_context(
+        public_dir, trusts
+    )
+    correction = _correction_context(public_dir)
     medians = {
         outcome["driver"]: driver_medians(
             outcome["driver"], series, trusts, outcome["driver_unit"]
@@ -377,7 +454,13 @@ def build_payload(public_dir: Path) -> dict[str, Any]:
                 "points": points,
                 "review": review_checks(outcome),
             }
-        trust_rows[code] = {**meta, "outcomes": outcomes}
+        trust_rows[code] = {
+            **meta,
+            "outcomes": outcomes,
+            "indicators": indicator_coverage.get(
+                code, {"measured": 0, "total": len(ceiling_indicators), "missing": len(ceiling_indicators)}
+            ),
+        }
 
     with_points = [
         (code, sum(len(row["outcomes"][o["key"]]["points"]) for o in OUTCOMES))
@@ -399,6 +482,22 @@ def build_payload(public_dir: Path) -> dict[str, Any]:
             for outcome in OUTCOMES
         ],
         "causal_limits": list(CAUSAL_LIMITS),
+        "multiple_testing": correction,
+        "ceiling_test": (
+            "At ceiling when at least 90% of measured trusts meet the published "
+            "standard. Near ceiling when 75% to 90% meet it. At or near ceiling, the "
+            "indicator cannot separate trusts and is not used to rank them."
+        ),
+        "ceiling_warnings": ceiling_warnings,
+        "indicator_coverage": {
+            "total": len(ceiling_indicators),
+            "measured_trusts": sum(1 for item in indicator_coverage.values() if item["measured"]),
+            "note": (
+                "The count is the number of signal measures with a charted latest point "
+                "for the trust, out of all signal measures in this build. A missing "
+                "measure is named as missing, not filled."
+            ),
+        },
         "medians": medians,
         "trusts": trust_rows,
         "defaults": {
@@ -409,6 +508,9 @@ def build_payload(public_dir: Path) -> dict[str, Any]:
             "trusts": len(trust_rows),
             "outcomes": len(OUTCOMES),
             "with_data": sum(1 for _, count in with_points if count),
+            "ceiling_warnings": len(ceiling_warnings),
+            "corrected_flags": (correction or {}).get("corrected_flags"),
+            "uncorrected_flags": (correction or {}).get("uncorrected_flags"),
         },
         "sources": {
             "ae": AE_SOURCE,

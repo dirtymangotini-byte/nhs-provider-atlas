@@ -191,6 +191,23 @@ export function TrustSignalPage() {
             )}
           </section>
 
+          {chart.latest_test && (
+            <section className="signal-answer" aria-label="Multiple testing correction">
+              <h2>Is the latest point a false discovery?</h2>
+              <p>
+                The latest point has p = {chart.latest_test.p_value.toFixed(4)} and
+                Benjamini-Hochberg q = {chart.latest_test.q_value.toFixed(4)} across{' '}
+                {chart.latest_test.tests} trusts on this measure. It{' '}
+                {chart.latest_test.survives ? 'survives' : 'does not survive'} the 5% correction.
+              </p>
+              <p className="fine">
+                Before correction {chart.latest_test.uncorrected_flags} trusts had a latest point
+                at p ≤ 0.05. After correction {chart.latest_test.corrected_flags} remain. This
+                correction is about repeated testing, not about the size of the local problem.
+              </p>
+            </section>
+          )}
+
           <section className="signal-method-box" aria-label="Method">
             <h2 className="label">{chosenRule.label} method</h2>
             <p>{chosenRule.label === 'Anhoj' ? 'Anhoj rules: a long run or too few centre-line crossings.' : chosenRule.label === 'IHI' ? 'IHI rules: 3 sigma, 2 of 3, 4 of 5, an 8-point run and a 6-point trend.' : 'Making Data Count: 3 sigma, 2 of 3 beyond 2 sigma, a 7-point run and a 7-point trend.'}</p>

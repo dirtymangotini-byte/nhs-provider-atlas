@@ -50,6 +50,34 @@ def test_pair_result_uses_the_latest_month_with_enough_trusts():
     assert latest["r"] == 1.0
 
 
+def test_lead_test_publishes_lags_sample_and_correction():
+    series = {
+        coupling.LEAD_X_KEY: {},
+        coupling.LEAD_Y_KEY: {},
+    }
+    for index in range(10):
+        code = f"R{index:02d}"
+        x = 20 + index
+        series[coupling.LEAD_X_KEY][code] = {
+            "2026-01": 100 - x,
+            "2026-02": 100 - x,
+            "2026-03": 100 - x,
+            "2026-04": 100 - x,
+        }
+        series[coupling.LEAD_Y_KEY][code] = {
+            "2026-03": 95 - index,
+            "2026-04": 95 - index,
+            "2026-05": 95 - index,
+            "2026-06": 95 - index,
+        }
+    result = coupling.lead_test(series, {f"R{index:02d}": f"Trust {index}" for index in range(10)})
+    assert result["lags_tested"] == [2, 3]
+    assert result["correction"]["method"] == "Benjamini-Hochberg"
+    assert result["correction"]["tests"] == 2
+    assert all(test["median_trusts"] >= 8 for test in result["tests"])
+    assert all("q_value" in test for test in result["tests"])
+
+
 def test_pair_result_withholds_a_pair_with_two_common_months():
     pair = coupling.PAIRS[0]
     series = {pair["x_key"]: {}, pair["y_key"]: {}}

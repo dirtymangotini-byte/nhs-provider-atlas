@@ -281,6 +281,82 @@ export function EscalationPage() {
         </label>
       </section>
 
+      {trust.indicators && (
+        <section className="escalation-indicators" aria-label="Indicator coverage">
+          <div className="chart-title">
+            <h2 className="label">Indicators measured for this trust</h2>
+            <span className="fine">
+              {trust.indicators.measured} of {trust.indicators.total}
+            </span>
+          </div>
+          <p>
+            <b>{trust.indicators.measured} of {trust.indicators.total}</b> indicators have a
+            charted latest point for this trust. {trust.indicators.missing} are missing and named
+            as missing in the signal files. No missing indicator is filled.
+          </p>
+          {data.indicator_coverage && <p className="fine">{data.indicator_coverage.note}</p>}
+        </section>
+      )}
+
+      {data.multiple_testing && (
+        <section className="escalation-indicators" aria-label="Multiple testing correction">
+          <div className="chart-title">
+            <h2 className="label">Flags before and after correction</h2>
+            <span className="fine">Benjamini-Hochberg · q ≤ {data.multiple_testing.q_threshold}</span>
+          </div>
+          <div className="escalation-scenarios">
+            <article className="escalation-scenario">
+              <span className="label">Tests</span>
+              <b>{data.multiple_testing.tests}</b>
+              <span className="fine">trust-measure latest points</span>
+            </article>
+            <article className="escalation-scenario">
+              <span className="label">Flags before</span>
+              <b>{data.multiple_testing.uncorrected_flags}</b>
+              <span className="fine">uncorrected</span>
+            </article>
+            <article className="escalation-scenario">
+              <span className="label">Flags that survive</span>
+              <b>{data.multiple_testing.corrected_flags}</b>
+              <span className="fine">after correction</span>
+            </article>
+            <article className="escalation-scenario">
+              <span className="label">Flags lost</span>
+              <b>{data.multiple_testing.lost_flags}</b>
+              <span className="fine">not a corrected flag</span>
+            </article>
+          </div>
+          <p className="fine">{data.multiple_testing.description}</p>
+        </section>
+      )}
+
+      {data.ceiling_warnings && data.ceiling_warnings.length > 0 && (
+        <section className="escalation-indicators" aria-label="Ceiling warnings">
+          <div className="chart-title">
+            <h2 className="label">Indicators at or near a ceiling</h2>
+            <span className="fine">They cannot separate trusts</span>
+          </div>
+          <ul className="escalation-ceiling-list">
+            {data.ceiling_warnings.map((warning) => (
+              <li key={warning.key}>
+                <b>{warning.label}</b>: {warning.pass_share === null
+                  ? 'not available'
+                  : `${Math.round(warning.pass_share * 100)}%`} of {warning.n} measured trusts
+                meet the standard. {warning.warning}
+              </li>
+            ))}
+          </ul>
+          {data.ceiling_test && <p className="fine">{data.ceiling_test}</p>}
+        </section>
+      )}
+
+      {data.ceiling_warnings && data.ceiling_warnings.length === 0 && data.ceiling_test && (
+        <section className="escalation-indicators" aria-label="Ceiling check">
+          <h2 className="label">Ceiling check</h2>
+          <p>No measured indicator is at or near its ceiling in this build. {data.ceiling_test}</p>
+        </section>
+      )}
+
       <section className="escalation-panel" aria-label="Arithmetic what-if">
         <div className="chart-title">
           <h2 className="label">The what-if</h2>

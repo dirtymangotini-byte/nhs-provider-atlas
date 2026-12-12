@@ -18,6 +18,8 @@ import random
 import statistics
 from typing import Any, Iterable
 
+from atlas.stats import robustness
+
 # Making Data Count (NHS England) uses an XmR chart for a single series: the
 # centre line is the mean and the limits sit three standard deviations away,
 # where sigma comes from the average month-to-month change.
@@ -127,6 +129,31 @@ FUNNEL_NOTE = (
 FUNNEL_SEED = 20260212
 FUNNEL_REPLICATES = 300
 WINSOR_MULTIPLIER = 1.4735
+DEFAULT_DISPERSION = "quasi"
+DISPERSION_MODELS = {
+    "poisson": {
+        "key": "poisson",
+        "label": "Poisson",
+        "description": "No extra spread. The limits use the binomial or Poisson variance only.",
+    },
+    "quasi": {
+        "key": "quasi",
+        "label": "Quasi-Poisson",
+        "description": (
+            "One dispersion factor from the Pearson residuals. The limits widen by "
+            "its square root. This is the default because it is stable with few trusts "
+            "and keeps the mean-variance link."
+        ),
+    },
+    "random": {
+        "key": "random",
+        "label": "Random effects",
+        "description": (
+            "Adds a between-trust variance to the within-trust variance. The limits "
+            "widen more at large sizes than a single dispersion factor."
+        ),
+    },
+}
 FUNNEL_METHODS = {
     "spiegelhalter": {
         "label": "Spiegelhalter",
@@ -667,9 +694,11 @@ def funnel(
     average = average / total_denominator
     out = []
     standardised = []
+    within_variances: list[float] = []
     for point in usable:
         value = float(point["value"])
         sd = _funnel_sd(average, unit, float(point["denominator"]))
+        within_variances.append(sd * sd)
         z = (value - average) / sd if sd > 0 else 0.0
         standardised.append(z)
         out.append(
@@ -688,12 +717,29 @@ def funnel(
         if standardised
         else 1.0
     )
-    dispersion = {"spiegelhalter": round(phi, 3), "winsorised": round(winsorised, 3)}
+    values = [float(point["value"]) for point in usable]
+    mean_within = statistics.fmean(within_variances) if within_variances else 0.0
+    tau2 = max(0.0, statistics.pvariance(values) - mean_within) if len(values) > 1 else 0.0
+    random_tau = math.sqrt(tau2)
+    dispersion = {
+        "spiegelhalter": round(phi, 3),
+        "winsorised": round(winsorised, 3),
+        "poisson": 1.0,
+        "quasi": round(phi, 3),
+        "random_tau": round(random_tau, 4),
+    }
     rank_data = _rank_bands(usable, unit, higher_is_better, key)
     ranks = rank_data.get("ranks", {})
 
-    def band(z: float, phi_value: float) -> str:
-        adjusted = abs(z) / math.sqrt(phi_value)
+    def band(z: float, model: str, variance: float = 0.0) -> str:
+        if model == "poisson":
+            adjusted = abs(z)
+        elif model == "random":
+            adjusted = abs(z) * math.sqrt(variance / (variance + tau2)) if variance + tau2 > 0 else abs(z)
+        elif model == "winsorised":
+            adjusted = abs(z) / math.sqrt(winsorised)
+        else:
+            adjusted = abs(z) / math.sqrt(phi)
         side = "better" if (z > 0) == higher_is_better else "worse"
         if adjusted > 3:
             return f"beyond 3 SD {side}"
@@ -701,13 +747,39 @@ def funnel(
             return f"between 2 and 3 SD {side}"
         return "inside 2 SD"
 
-    for row, z in zip(out, standardised):
-        bands = {name: band(z, value) for name, value in dispersion.items()}
+    model_counts: dict[str, dict[str, int]] = {
+        "poisson": {"outside_2sd": 0, "outside_3sd": 0},
+        "quasi": {"outside_2sd": 0, "outside_3sd": 0},
+        "random": {"outside_2sd": 0, "outside_3sd": 0},
+    }
+    for row, z, variance in zip(out, standardised, within_variances):
+        bands = {
+            "spiegelhalter": band(z, "quasi"),
+            "winsorised": band(z, "winsorised"),
+            "poisson": band(z, "poisson"),
+            "quasi": band(z, "quasi"),
+            "random": band(z, "random", variance),
+        }
         row["bands"] = bands
-        row["outside"] = 2 if bands["spiegelhalter"].startswith("beyond") else 1 if bands["spiegelhalter"].startswith("between") else 0
+        row["outside"] = 2 if bands["quasi"].startswith("beyond") else 1 if bands["quasi"].startswith("between") else 0
         row["estimator_sensitive"] = bands["spiegelhalter"] != bands["winsorised"]
         row.update(ranks.get(row["code"], {}))
+        adjusted_z = abs(z) / math.sqrt(phi) if phi > 0 else abs(z)
+        p_value = 2 * (1 - 0.5 * math.erfc(-adjusted_z / math.sqrt(2)))
+        row["p_value"] = round(min(1.0, max(0.0, p_value)), 6)
+        for model in model_counts:
+            if bands[model].startswith("beyond"):
+                model_counts[model]["outside_3sd"] += 1
+                model_counts[model]["outside_2sd"] += 1
+            elif bands[model].startswith("between"):
+                model_counts[model]["outside_2sd"] += 1
 
+    test = robustness.benjamini_hochberg([point.get("p_value") for point in out])
+    for point, q_value, survives in zip(out, test["q_values"], test["survives"]):
+        point["q_value"] = round(q_value, 6)
+        point["bh_survives"] = bool(survives)
+
+    uncorrected = sum(1 for point in out if (point.get("p_value") or 1.0) <= 0.05)
     outside_2sd = sum(1 for point in out if point["outside"] >= 1)
     outside_3sd = sum(1 for point in out if point["outside"] == 2)
     sensitive = sum(1 for point in out if point["estimator_sensitive"])
@@ -719,6 +791,13 @@ def funnel(
         )
     elif outside_3sd:
         spread_note = f"{outside_3sd} of {len(out)} trusts sit outside the 3 SD limit."
+    empty_note = None
+    if out and model_counts["quasi"]["outside_2sd"] == 0:
+        empty_note = (
+            "Under Quasi-Poisson, no trust falls outside the 2 SD limit. The adjusted "
+            "funnel is wider than the raw variation. That is not evidence that every "
+            "trust is the same; it means this measure cannot separate them here."
+        )
     return {
         "key": key,
         "label": label,
@@ -733,6 +812,19 @@ def funnel(
         "outside_998": outside_3sd,
         "estimator_sensitive": sensitive,
         "dispersion": dispersion,
+        "dispersion_models": [dict(item) for item in DISPERSION_MODELS.values()],
+        "default_dispersion": DEFAULT_DISPERSION,
+        "model_counts": model_counts,
+        "multiple_testing": {
+            "method": "Benjamini-Hochberg",
+            "description": robustness.BH_METHOD,
+            "tests": test["tests"],
+            "q_threshold": test["q_threshold"],
+            "uncorrected_flags": uncorrected,
+            "corrected_flags": test["survive"],
+            "lost_flags": uncorrected - test["survive"],
+        },
+        "empty_note": empty_note,
         "estimators": [dict(item) for item in FUNNEL_METHODS.values()],
         "rank_bands": {
             "seed": rank_data.get("seed"),

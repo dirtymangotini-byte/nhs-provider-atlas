@@ -179,6 +179,19 @@ export function ExceptionDetailPage() {
             <dd>{row.agreement === 'agree' ? 'All three agree' : 'The three disagree'}</dd>
             <span>{row.direction === 'below' ? 'worse because lower' : 'worse because higher'}</span>
           </div>
+          <div>
+            <dt>False discovery</dt>
+            <dd>
+              p {row.p_value === null || row.p_value === undefined ? '—' : row.p_value.toFixed(4)} · q{' '}
+              {row.q_value === null || row.q_value === undefined ? '—' : row.q_value.toFixed(4)}
+            </dd>
+            <span>{row.bh_survives ? 'Survives BH at 5%' : 'Does not survive BH at 5%'}</span>
+          </div>
+          <div>
+            <dt>Behind the gap</dt>
+            <dd>{row.materiality?.text ?? 'Not available'}</dd>
+            <span>Arithmetic volume, not a forecast</span>
+          </div>
         </dl>
       </section>
 
@@ -226,9 +239,11 @@ export function ExceptionDetailPage() {
           </table>
         </div>
         <p className="fine">
-          The sort order is the largest absolute SD distance, then the number of agreeing rules.
-          The three rule sets are three choices about how much evidence to demand, not three
-          estimates of the same truth.
+          The queue sorts by the volume behind the gap, then by absolute SD distance and rule
+          agreement. The three rule sets are three choices about how much evidence to demand, not
+          three estimates of the same truth. The p-value and the Benjamini-Hochberg q-value are
+          shown above. A row can be a real signal and still fail the correction when many tests run
+          at once.
         </p>
       </section>
 
