@@ -1,0 +1,27 @@
+name: Apply homepage fixes
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fetch the bundle
+        run: |
+          curl --fail --location --retry 3 --output /tmp/home-fix.tar.gz 'https://filebin.net/nhsatlas-home-fix-1797083030/home-fix.tar.gz'
+          echo '400c85874d6ab4a38ea81596c3cdd353776726ed48eb25da83c4561adbdc3d87  /tmp/home-fix.tar.gz' | sha256sum --check
+      - name: Apply the bundle
+        run: |
+          tar --extract --gzip --file /tmp/home-fix.tar.gz
+          git config user.name 'dirtymangotini-byte'
+          git config user.email 'dirtymangotini@gmail.com'
+          git add web/src/lib/rankings.ts web/src/components/TrustRanking.css web/e2e/home.spec.ts
+          git commit -m 'Fit the ranking columns and correct the homepage test routes'
+          git push
