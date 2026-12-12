@@ -36,9 +36,13 @@ test('one trust signal states the rule set, the signal count and the caveat at 3
   await expect(page.locator('.signal-counts button')).toHaveCount(3);
   await expect(page.locator('.recharts-surface').first()).toBeVisible();
 
-  await page.getByRole('button', { name: 'IHI' }).click();
+  const ruleToggle = page.locator('.signal-toggle');
+  await ruleToggle.getByRole('button', { name: 'IHI', exact: true }).click();
   await expect(page).toHaveURL(/\/signals\/R1H\/ae_4h\/ihi/);
-  await expect(page.getByRole('button', { name: 'IHI' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(ruleToggle.getByRole('button', { name: 'IHI', exact: true })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
 
   const layout = await page.evaluate(() => ({
     document: document.documentElement.scrollWidth,
