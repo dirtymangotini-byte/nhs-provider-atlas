@@ -29,9 +29,9 @@ export function AtlasPage() {
     staleTime: Infinity,
   });
 
-  const points = useMemo(() => {
+  const inView = useMemo(() => {
     const box = parseBbox(debouncedBbox);
-    const inView = (loaded ?? [])
+    return (loaded ?? [])
       .map((detail) => detail.provider)
       .filter((provider) => provider.lat !== null && provider.lon !== null)
       .filter((provider) => {
@@ -43,17 +43,24 @@ export function AtlasPage() {
           provider.lon! <= box.maxLon
         );
       });
-    return inView.slice(0, MAP_LIMIT);
   }, [loaded, debouncedBbox]);
 
+  // Draw an even sample, not the first N rows, so every type shows on the map.
+  const points = useMemo(() => {
+    if (inView.length <= MAP_LIMIT) return inView;
+    const step = inView.length / MAP_LIMIT;
+    return Array.from({ length: MAP_LIMIT }, (_, index) => inView[Math.floor(index * step)]);
+  }, [inView]);
+
+  // The legend counts everything in view, not only the dots that fit on the map.
   const counts = useMemo(() => {
     const tally = new Map<string, number>();
-    for (const provider of points) {
+    for (const provider of inView) {
       const group = groupFor(provider.type);
       tally.set(group.id, (tally.get(group.id) ?? 0) + 1);
     }
     return tally;
-  }, [points]);
+  }, [inView]);
 
   const toggle = (groupId: string) => {
     setHidden((previous) => {
