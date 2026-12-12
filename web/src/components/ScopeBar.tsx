@@ -251,7 +251,7 @@ export function ScopeBar() {
                 if (event.key === 'Escape') setOpen(false);
                 if (event.key === 'Enter' && hits[0]) pick(hits[0]);
               }}
-              placeholder="Search name or postcode"
+              placeholder="Name or postcode"
               autoComplete="off"
             />
             {open && text.trim().length >= 2 && (
