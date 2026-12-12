@@ -1,0 +1,27 @@
+name: Apply provider filters
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fetch the bundle
+        run: |
+          curl --fail --location --retry 3 --output /tmp/home-provider.tar.gz 'https://filebin.net/nhsatlas-provider-1797083080/home-provider.tar.gz'
+          echo 'd97497712bbb43a5cc350bcb04fb516f404deac6b2c7dcfaa27395e0612c2108  /tmp/home-provider.tar.gz' | sha256sum --check
+      - name: Apply the bundle
+        run: |
+          tar --extract --gzip --file /tmp/home-provider.tar.gz
+          git config user.name 'dirtymangotini-byte'
+          git config user.email 'dirtymangotini@gmail.com'
+          git add web/src/pages/HubPage.tsx web/src/pages/HubPage.css web/src/pages/ExplorePage.tsx web/e2e/home.spec.ts
+          git commit -m 'Let readers find providers by region, type and CQC rating'
+          git push
