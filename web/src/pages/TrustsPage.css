@@ -20,6 +20,10 @@
   color: var(--accent);
 }
 
+.site-count-unit {
+  display: none;
+}
+
 .trusts-filter {
   display: flex;
   flex-wrap: wrap;
@@ -101,6 +105,11 @@
 }
 
 @media (max-width: 720px) {
+  .site-count-unit {
+    color: var(--ink-3);
+    font-size: 11px;
+  }
+
   .trusts-filter .field {
     max-width: none;
   }

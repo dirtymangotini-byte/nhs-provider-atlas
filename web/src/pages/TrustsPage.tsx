@@ -152,7 +152,10 @@ export function TrustsPage() {
                 <td>
                   <RatingBadge rating={trust.rating} />
                 </td>
-                <td className="num">{(trust.site_count ?? 0).toLocaleString('en-GB')}</td>
+                <td className="num">
+                  {(trust.site_count ?? 0).toLocaleString('en-GB')}
+                  <span className="site-count-unit"> sites</span>
+                </td>
                 {hasAe && (
                   <td>
                     {typeof trust.ae_4h === 'number' ? `${trust.ae_4h.toFixed(1)}%` : '—'}
