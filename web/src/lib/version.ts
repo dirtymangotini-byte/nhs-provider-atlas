@@ -1,0 +1,32 @@
+export const APP_VERSION = __APP_VERSION__;
+export const APP_COMMIT = __APP_COMMIT__;
+export const APP_BUILD_DATE = __APP_BUILD_DATE__;
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+export type ChangelogEntry = {
+  version: string;
+  text: string;
+};
+
+const EARLIER_RELEASES: ChangelogEntry[] = [
+  { version: '1.0', text: 'The first published atlas.' },
+  { version: '1.1', text: 'Scoring and standards.' },
+  { version: '1.2', text: 'Signals and funnels.' },
+  { version: '1.3', text: 'More work areas.' },
+  { version: '1.4', text: 'Population denominators.' },
+];
+
+export const CHANGELOG: ChangelogEntry[] = [
+  ...EARLIER_RELEASES,
+  {
+    version: APP_VERSION.replace(/\.0$/, ''),
+    text: 'The five-step diagnostic workflow.',
+  },
+];
+
+export function buildDateLabel(iso: string): string {
+  const [year, month, day] = iso.split('-').map(Number);
+  if (!year || !month || !day || !MONTHS[month - 1]) return iso;
+  return `${day} ${MONTHS[month - 1]} ${year}`;
+}

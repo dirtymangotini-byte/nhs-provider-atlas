@@ -218,10 +218,18 @@ svg {
   border-bottom-color: var(--accent);
 }
 
-.sample-chip {
+.header-meta {
   grid-column: 3;
   grid-row: 1;
-  align-self: start;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.sample-chip {
   font-size: 9.5px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -1354,7 +1362,7 @@ main {
 
 @media (max-width: 1100px) {
   .site-header {
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) auto auto;
   }
 
   .sample-chip {
@@ -1418,11 +1426,24 @@ main {
     font-size: 26px;
   }
 
+  .brand .sub {
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    white-space: nowrap;
+  }
+
   .nav-toggle {
     display: inline-block;
     grid-column: 2;
     grid-row: 1;
     justify-self: end;
+  }
+
+  .header-meta {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+    gap: 8px;
   }
 
   .nav {

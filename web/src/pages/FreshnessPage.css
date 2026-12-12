@@ -4,6 +4,25 @@
   gap: clamp(24px, 3.5vw, 38px);
 }
 
+.fresh-version {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.fresh-version .mono {
+  font-size: 12px;
+  color: var(--ink);
+}
+
+.fresh-version-note {
+  margin-left: auto;
+}
+
 .fresh-table-wrap {
   border-top: 1px solid var(--ink);
 }
@@ -58,5 +77,14 @@
 
   .fresh-table .subline {
     font-size: 11px;
+  }
+
+  .fresh-version {
+    gap: 3px 8px;
+  }
+
+  .fresh-version-note {
+    flex-basis: 100%;
+    margin-left: 0;
   }
 }

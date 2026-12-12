@@ -5,6 +5,7 @@ import { fetchMeta, mode } from '../api/client';
 import { rememberArea } from '../lib/lastArea';
 import { readScope, withScope } from '../lib/scope';
 import { ScopeBar } from './ScopeBar';
+import { VersionBadge } from './VersionBadge';
 
 const NAV_GROUPS = [
   {
@@ -100,11 +101,14 @@ export function Layout() {
           ))}
         </nav>
 
-        {mode === 'static' && (
-          <span className="sample-chip" title={meta?.note}>
-            Provider directory{meta ? ` · ${meta.providers.toLocaleString('en-GB')}` : ''}
-          </span>
-        )}
+        <div className="header-meta">
+          {mode === 'static' && (
+            <span className="sample-chip" title={meta?.note}>
+              Provider directory{meta ? ` · ${meta.providers.toLocaleString('en-GB')}` : ''}
+            </span>
+          )}
+          <VersionBadge />
+        </div>
       </header>
 
       <ScopeBar />

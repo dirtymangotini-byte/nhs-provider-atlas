@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { fetchSiteIndex } from '../api/client';
 import type { FreshnessRow } from '../api/types';
 import { monthLabel } from '../lib/standards';
+import { APP_BUILD_DATE, APP_COMMIT, APP_VERSION, buildDateLabel } from '../lib/version';
 import './FreshnessPage.css';
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -105,6 +106,17 @@ export function FreshnessPage() {
           publisher.
         </p>
       </header>
+
+      <div className="fresh-version">
+        <span className="label">App version</span>
+        <b className="mono">v{APP_VERSION}</b>
+        <span className="fine">
+          Commit {APP_COMMIT} · built {buildDateLabel(APP_BUILD_DATE)}
+        </span>
+        <span className="fine fresh-version-note">
+          Data update times are in the table below.
+        </span>
+      </div>
 
       {rows.length === 0 ? (
         <p className="lede">
