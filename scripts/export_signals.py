@@ -87,6 +87,45 @@ def refresh_funnels(funnels: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return refreshed
 
 
+def add_missing_funnel(
+    funnels: list[dict[str, Any]],
+    series: dict[str, Any],
+    names: dict[str, str],
+    key: str,
+    denominator_key: str,
+) -> None:
+    """Add a funnel that the committed index does not hold yet."""
+    if any(funnel["key"] == key for funnel in funnels):
+        return
+    definition = trusts.MEASURE_BY_KEY[key]
+    points = []
+    for code in sorted(names):
+        value = trusts.latest_value(series, key, code)
+        denominator = trusts.latest_value(series, denominator_key, code)
+        if value is None or not denominator:
+            continue
+        points.append(
+            {
+                "code": code,
+                "name": names.get(code, code),
+                "value": value,
+                "denominator": denominator,
+            }
+        )
+    if not points:
+        return
+    funnels.append(
+        insight.funnel(
+            key,
+            definition["label"],
+            definition["unit"],
+            definition["higher_is_better"],
+            points,
+            trusts.DENOMINATOR_LABELS.get(denominator_key, "size"),
+        )
+    )
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--db", default=None)
@@ -98,6 +137,7 @@ def main() -> None:
     if public_dir:
         series, names, funnels = series_from_public(public_dir)
         funnels = refresh_funnels(funnels)
+        add_missing_funnel(funnels, series, names, "ae_conversion", "__attendances")
         latest = "public files"
     elif args.db:
         conn = sqlite3.connect(args.db)
