@@ -1,0 +1,41 @@
+name: Apply NOF public-reader fix
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'Apply NOF public-reader fix')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Apply the public-reader patch
+        run: git apply public.patch
+
+      - name: Install and test
+        run: |
+          pip install -e ".[dev]"
+          python -m pytest tests/test_nof.py -q
+          python scripts/export_nof.py --public samples/public/data --out /tmp/nof-check
+
+      - name: Commit and remove the patch
+        run: |
+          rm -f public.patch
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add atlas/stats/nof.py scripts/export_nof.py public.patch
+          git commit -m "Build the NOF layer from the committed trust files"
+          git push origin HEAD:main
