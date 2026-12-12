@@ -5,7 +5,7 @@ test('flow, pressure and a printable brief are on the static build', async ({ pa
   const nav = page.getByRole('navigation', { name: 'Sections' });
 
   // Flow: the six stages in patient time order, the block sentence and the slider.
-  await nav.getByRole('link', { name: 'Flow' }).click();
+  await nav.getByRole('link', { name: 'Flow', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Where the flow is stuck.' })).toBeVisible();
   for (const label of [
     'A&E attendances',
