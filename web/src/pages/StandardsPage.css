@@ -132,7 +132,7 @@
   font-size: 12px;
 }
 
-.std-table th {
+.std-table .results-table thead th {
   white-space: normal;
   overflow-wrap: anywhere;
   vertical-align: bottom;

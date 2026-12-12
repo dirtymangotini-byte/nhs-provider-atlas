@@ -42,7 +42,7 @@
   table-layout: fixed;
 }
 
-.sys-trusts th {
+.results-table.sys-trusts thead th {
   white-space: normal;
   overflow-wrap: anywhere;
   vertical-align: bottom;
