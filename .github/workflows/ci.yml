@@ -91,4 +91,10 @@ jobs:
 
       - name: End-to-end smoke test
         working-directory: web
-        run: npm run test:e2e
+        run: |
+          set -o pipefail
+          npm run test:e2e 2>&1 | tee /tmp/e2e.log
+
+      - name: Show end-to-end failures
+        if: failure()
+        run: tail -120 /tmp/e2e.log | sed 's/^/::error::/'
