@@ -1,0 +1,27 @@
+name: Apply homepage test fix
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fetch the bundle
+        run: |
+          curl --fail --location --retry 3 --output /tmp/home-test-fix.tar.gz 'https://filebin.net/nhsatlas-test-fix-1797083040/home-test-fix.tar.gz'
+          echo 'bf0b01a104802b77a7085c133b1f68675cb989009bb505ea0b1dda6e23970779  /tmp/home-test-fix.tar.gz' | sha256sum --check
+      - name: Apply the bundle
+        run: |
+          tar --extract --gzip --file /tmp/home-test-fix.tar.gz
+          git config user.name 'dirtymangotini-byte'
+          git config user.email 'dirtymangotini@gmail.com'
+          git add web/e2e/home.spec.ts
+          git commit -m 'Scope the homepage trust result to the search list'
+          git push
