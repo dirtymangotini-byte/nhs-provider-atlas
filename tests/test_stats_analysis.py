@@ -157,6 +157,72 @@ def test_critical_care_averages_trusts(conn: sqlite3.Connection) -> None:
     assert analysis.critical_care_occupancy(conn).latest == 85.0
 
 
+def test_critical_care_drops_values_that_are_not_rates(conn: sqlite3.Connection) -> None:
+    # One edition publishes fractions, another percentages.
+    _fact(
+        conn,
+        "bed-availability-and-occupancy",
+        "adult_critical_care_occupancy_rate",
+        "All Type",
+        0.8,
+        "2026-01",
+        org_code="RAA",
+        org_name="RAA",
+    )
+    _fact(
+        conn,
+        "bed-availability-and-occupancy",
+        "adult_critical_care_occupancy_rate",
+        "All Type",
+        82,
+        "2026-01",
+        org_code="RBB",
+        org_name="RBB",
+    )
+    # A changed column: a count, not a rate.
+    _fact(
+        conn,
+        "bed-availability-and-occupancy",
+        "adult_critical_care_occupancy_rate",
+        "All Type",
+        2462.83,
+        "2026-02",
+        org_code="RAA",
+        org_name="RAA",
+    )
+    measure = analysis.critical_care_occupancy(conn)
+    assert [point["period"] for point in measure.series] == ["2026-01"]
+    assert measure.latest == 81.0
+
+
+def test_twelve_hour_waits_drop_a_repeated_cumulative_total(conn: sqlite3.Connection) -> None:
+    for period, value in (
+        ("2026-01", 50000),
+        ("2026-02", 51000),
+        ("2026-03", 49000),
+        ("2026-04", 338118),
+        ("2026-05", 52000),
+        ("2026-06", 50500),
+    ):
+        _fact(
+            conn,
+            "ae-waiting-times-and-activity",
+            "ae_emergency_admissions",
+            "Emergency Admissions / Number of patients spending >12 hours from decision to admit to admission",
+            value,
+            period,
+        )
+    measure = analysis.ae_twelve_hours(conn)
+    assert [point["period"] for point in measure.series] == [
+        "2026-01",
+        "2026-02",
+        "2026-03",
+        "2026-05",
+        "2026-06",
+    ]
+    assert measure.latest == 50500
+
+
 def test_cancelled_operations_sum(conn: sqlite3.Connection) -> None:
     for code, value in (("RAA", 10), ("RBB", 15)):
         _fact(
