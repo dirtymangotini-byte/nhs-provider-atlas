@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { HashRouter } from 'react-router-dom';
 import 'leaflet/dist/leaflet.css';
+import './styles/tokens.css';
 import './styles.css';
 import { App } from './App';
 

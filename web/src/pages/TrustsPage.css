@@ -1,13 +1,13 @@
 .trusts-index .page-head {
-  margin-bottom: 22px;
+  margin-bottom: var(--space-5);
 }
 
 .trusts-filter {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
-  gap: 14px 24px;
-  padding-bottom: 14px;
+  gap: 14px 26px;
+  padding-bottom: var(--space-4);
 }
 
 .trusts-filter .field {
@@ -17,19 +17,19 @@
 
 .trusts-filter .range {
   margin-left: auto;
-  padding-bottom: 7px;
+  padding-bottom: 8px;
 }
 
 .movers {
   border-top: 1px solid var(--ink);
-  padding-top: 12px;
-  margin-top: 30px;
+  padding-top: var(--space-3);
+  margin-top: var(--space-6);
 }
 
 .mover-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px 32px;
+  gap: 24px 40px;
 }
 
 .mover-column h3 {
@@ -47,9 +47,9 @@
   display: flex;
   justify-content: space-between;
   gap: 10px;
-  padding: 7px 0;
-  border-bottom: 1px solid var(--rule);
-  font-size: 13px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--rule-soft);
+  font-size: 13.5px;
 }
 
 .mover-list a {
@@ -58,27 +58,26 @@
 }
 
 .mover-list a:hover {
+  color: var(--accent);
   text-decoration: underline;
-  text-decoration-color: var(--accent);
 }
 
 .mover-change {
-  font-variant-numeric: tabular-nums;
   white-space: nowrap;
-  color: var(--ink-2);
+  color: var(--ink-3);
 }
 
 .mover-list.up .mover-change {
-  color: var(--teal);
+  color: var(--accent);
 }
 
 .mover-list.down .mover-change {
-  color: var(--accent);
+  color: var(--signal);
 }
 
 .mover-value {
   display: block;
-  font-size: 10.5px;
+  font-size: 11px;
   color: var(--ink-3);
   text-align: right;
 }

@@ -26,6 +26,7 @@ const NAV_GROUPS = [
       ['Downloads', '/downloads'],
       ['Freshness', '/freshness'],
       ['API', '/api'],
+      ['Style', '/style'],
     ],
   },
   {

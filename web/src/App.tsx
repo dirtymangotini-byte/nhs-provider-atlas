@@ -18,6 +18,7 @@ import { ExplorePage } from './pages/ExplorePage';
 import { PostcodePage } from './pages/PostcodePage';
 import { ProviderPage } from './pages/ProviderPage';
 import { StandardsPage } from './pages/StandardsPage';
+import { StylePage } from './pages/StylePage';
 import { TrustPage } from './pages/TrustPage';
 import { TrustsPage } from './pages/TrustsPage';
 
@@ -58,6 +59,7 @@ export function App() {
         <Route path="postcode" element={<PostcodePage />} />
         <Route path="downloads" element={<DownloadsPage />} />
         <Route path="api" element={<ApiPage />} />
+        <Route path="style" element={<StylePage />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

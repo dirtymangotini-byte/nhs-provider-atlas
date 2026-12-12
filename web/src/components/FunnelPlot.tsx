@@ -1,6 +1,5 @@
 import { useMemo } from 'react';
 import {
-  CartesianGrid,
   ComposedChart,
   Line,
   ReferenceLine,
@@ -11,6 +10,7 @@ import {
   YAxis,
 } from 'recharts';
 import type { Funnel, FunnelPoint } from '../api/types';
+import { CHART } from '../lib/chartColors';
 import { formatFigure } from '../lib/trusts';
 import './InsightCharts.css';
 
@@ -78,15 +78,15 @@ export function FunnelPlot({ funnel, highlight, onPick, height = 300 }: Props) {
     const { cx, cy, payload } = props;
     if (cx === undefined || cy === undefined || !payload) return <g />;
     const isHighlight = highlight === payload.code;
-    const fill = payload.outside === 2 ? '#8a2b3c' : payload.outside === 1 ? '#b07a2a' : '#9a9c93';
+    const fill = payload.outside === 2 ? CHART.signalDeep : payload.outside === 1 ? CHART.signal : CHART.soft;
     return (
       <circle
         cx={cx}
         cy={cy}
         r={isHighlight ? 6 : payload.outside > 0 ? 4 : 2.6}
-        fill={isHighlight ? '#8a2b3c' : fill}
+        fill={isHighlight ? CHART.accent : fill}
         fillOpacity={isHighlight ? 1 : 0.85}
-        stroke={isHighlight ? '#f4efe3' : 'none'}
+        stroke={isHighlight ? CHART.paper : 'none'}
         strokeWidth={1.4}
         className={`insight-dot insight-dot-${payload.outside}`}
         onClick={() => onPick?.(payload.code)}
@@ -104,7 +104,6 @@ export function FunnelPlot({ funnel, highlight, onPick, height = 300 }: Props) {
             role="img"
             aria-label={`${funnel.label} funnel plot`}
           >
-            <CartesianGrid stroke="rgba(26,28,27,0.10)" vertical={false} />
             <XAxis
               dataKey="denominator"
               type="number"
@@ -113,21 +112,21 @@ export function FunnelPlot({ funnel, highlight, onPick, height = 300 }: Props) {
               allowDataOverflow
               tickLine={false}
               axisLine={false}
-              tick={{ fontSize: 10, fill: '#7d7f75' }}
+              tick={{ fontSize: 10, fill: CHART.axis }}
               tickFormatter={(value: number) => new Intl.NumberFormat('en-GB').format(Math.round(value))}
               label={{
                 value: funnel.denominator_label,
                 position: 'insideBottom',
                 offset: -2,
                 fontSize: 10,
-                fill: '#7d7f75',
+                fill: CHART.axis,
               }}
             />
             <YAxis
               width={56}
               tickLine={false}
               axisLine={false}
-              tick={{ fontSize: 10, fill: '#7d7f75' }}
+              tick={{ fontSize: 10, fill: CHART.axis }}
               domain={funnel.unit === '%' ? [0, 100] : ['auto', 'auto']}
               tickFormatter={(value: number) => formatFigure(value, funnel.unit)}
             />
@@ -152,13 +151,13 @@ export function FunnelPlot({ funnel, highlight, onPick, height = 300 }: Props) {
             />
             <ReferenceLine
               y={funnel.average}
-              stroke="rgba(26,28,27,0.55)"
+              stroke={CHART.axis}
               strokeWidth={1}
               label={{
                 value: 'national average',
                 position: 'insideTopLeft',
                 fontSize: 10,
-                fill: '#7d7f75',
+                fill: CHART.axis,
               }}
             />
             <Line
@@ -166,7 +165,7 @@ export function FunnelPlot({ funnel, highlight, onPick, height = 300 }: Props) {
               dataKey="limit"
               type="monotone"
               dot={false}
-              stroke="#8a2b3c"
+              stroke={CHART.strong}
               strokeDasharray="3 4"
               strokeWidth={1}
               isAnimationActive={false}
@@ -177,7 +176,7 @@ export function FunnelPlot({ funnel, highlight, onPick, height = 300 }: Props) {
               dataKey="limit"
               type="monotone"
               dot={false}
-              stroke="#8a2b3c"
+              stroke={CHART.strong}
               strokeDasharray="3 4"
               strokeWidth={1}
               isAnimationActive={false}
@@ -188,7 +187,7 @@ export function FunnelPlot({ funnel, highlight, onPick, height = 300 }: Props) {
               dataKey="limit"
               type="monotone"
               dot={false}
-              stroke="rgba(26,28,27,0.5)"
+              stroke={CHART.soft}
               strokeDasharray="2 4"
               strokeWidth={1}
               isAnimationActive={false}
@@ -199,7 +198,7 @@ export function FunnelPlot({ funnel, highlight, onPick, height = 300 }: Props) {
               dataKey="limit"
               type="monotone"
               dot={false}
-              stroke="rgba(26,28,27,0.5)"
+              stroke={CHART.soft}
               strokeDasharray="2 4"
               strokeWidth={1}
               isAnimationActive={false}

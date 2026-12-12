@@ -8,6 +8,7 @@ import {
   YAxis,
 } from 'recharts';
 import type { TrustPoint } from '../api/types';
+import { CHART } from '../lib/chartColors';
 import { formatFigure, periodLabel } from '../lib/trusts';
 
 type Props = {
@@ -28,20 +29,20 @@ export function TrustTrend({ values, unit, label }: Props) {
     <div className="trust-trend">
       <ResponsiveContainer width="100%" height="100%">
         <LineChart data={data} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
-          <CartesianGrid stroke="rgba(26,28,27,0.10)" vertical={false} />
+          <CartesianGrid stroke={CHART.grid} vertical={false} />
           <XAxis
             dataKey="period"
             tickFormatter={periodLabel}
             tickLine={false}
             axisLine={false}
-            tick={{ fontSize: 10, fill: '#7d7f75' }}
+            tick={{ fontSize: 10, fill: CHART.axis }}
             minTickGap={24}
           />
           <YAxis
             width={54}
             tickLine={false}
             axisLine={false}
-            tick={{ fontSize: 10, fill: '#7d7f75' }}
+            tick={{ fontSize: 10, fill: CHART.axis }}
             domain={['auto', 'auto']}
             tickFormatter={(value: number) => formatFigure(value, unit)}
           />
@@ -49,8 +50,8 @@ export function TrustTrend({ values, unit, label }: Props) {
             formatter={(value: number) => [formatFigure(value, unit), label]}
             labelFormatter={periodLabel}
             contentStyle={{
-              background: '#f4efe3',
-              border: '1px solid rgba(26,28,27,0.42)',
+              background: CHART.paper,
+              border: '1px solid var(--ink)',
               borderRadius: 0,
               fontSize: 12,
             }}
@@ -58,8 +59,8 @@ export function TrustTrend({ values, unit, label }: Props) {
           <Line
             type="monotone"
             dataKey="value"
-            stroke="#8a2b3c"
-            strokeWidth={1.6}
+            stroke={CHART.accent}
+            strokeWidth={1.8}
             dot={false}
             isAnimationActive={false}
           />

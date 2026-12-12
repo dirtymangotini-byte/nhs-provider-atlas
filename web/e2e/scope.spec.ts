@@ -64,6 +64,7 @@ test('the scope bar is on every page and reset keeps the page', async ({ page })
     '/downloads',
     '/freshness',
     '/api',
+    '/style',
   ];
   for (const route of routes) {
     await page.goto(`/#${route}`);

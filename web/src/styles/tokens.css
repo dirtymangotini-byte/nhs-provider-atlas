@@ -1,0 +1,85 @@
+/* Provider Atlas design tokens.
+   Change the look of the whole site from this file. */
+
+:root {
+  /* Colour */
+  --paper: #faf8f4;
+  --paper-deep: #f2eee6;
+  --paper-raised: #f7f3ec;
+  --ink: #14130f;
+  --ink-2: #4b463c;
+  --ink-3: #6b655a;
+  --accent: #14503c;
+  --accent-deep: #0d382a;
+  --accent-soft: #e6eee9;
+  --signal: #9c3512;
+  --signal-deep: #7a2810;
+  --signal-soft: #f5e6df;
+  --rule: #d9d2c5;
+  --rule-soft: #e7e1d6;
+  --rule-strong: #b9b0a0;
+  --focus: #14503c;
+
+  /* Chart palette: one source for every chart and map. */
+  --chart-accent: #14503c;
+  --chart-strong: #2f6a53;
+  --chart-mid: #5c8a75;
+  --chart-soft: #93b2a1;
+  --chart-pale: #c2d3c8;
+  --chart-mist: #dde8e1;
+  --chart-signal: #9c3512;
+  --chart-signal-deep: #7a2810;
+  --chart-muted: #c9c2b4;
+  --chart-axis: #6b655a;
+  --chart-grid: #e5dfd4;
+
+  /* Type */
+  --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-base: 16.5px;
+  --text-lg: 19px;
+  --text-xl: 24px;
+  --text-2xl: 30px;
+  --text-display: clamp(34px, 4.4vw, 42px);
+  --leading-tight: 1.02;
+  --leading-head: 1.12;
+  --leading-body: 1.62;
+  --tracking-label: 0.13em;
+
+  /* Space */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 40px;
+  --space-8: 56px;
+  --space-9: 72px;
+  --space-10: 96px;
+
+  /* Layout */
+  --gutter: clamp(20px, 3.6vw, 56px);
+  --content: 1240px;
+  --wide: 1320px;
+  --measure: 68ch;
+
+  /* Borders, radii, motion */
+  --border: 1px solid var(--rule);
+  --border-soft: 1px solid var(--rule-soft);
+  --border-strong: 1px solid var(--ink);
+  --radius: 0;
+  --radius-pill: 0;
+  --shadow: none;
+  --transition: 120ms ease;
+  --sticky-rule-top: 82px;
+}
+
+@media (max-width: 720px) {
+  :root {
+    --sticky-rule-top: 118px;
+  }
+}

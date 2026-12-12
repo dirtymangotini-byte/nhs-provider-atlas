@@ -11,6 +11,7 @@ import {
   YAxis,
 } from 'recharts';
 import type { Forecast, Spc } from '../api/types';
+import { CHART } from '../lib/chartColors';
 import { formatFigure, periodLabel } from '../lib/trusts';
 import './InsightCharts.css';
 
@@ -76,10 +77,10 @@ export function SpcChart({ spc, unit, label, height = 220, forecast = null }: Pr
     if (cx === undefined || cy === undefined) return <g />;
     const flags = payload?.flags ?? [];
     if (flags.includes('beyond')) {
-      return <circle cx={cx} cy={cy} r={3.6} fill="#8a2b3c" stroke="#f4efe3" strokeWidth={1} />;
+      return <circle cx={cx} cy={cy} r={3.6} fill={CHART.signal} stroke={CHART.paper} strokeWidth={1} />;
     }
     if (flags.length > 0) {
-      return <circle cx={cx} cy={cy} r={3.4} fill="none" stroke="#1f6f6b" strokeWidth={1.6} />;
+      return <circle cx={cx} cy={cy} r={3.4} fill="none" stroke={CHART.accent} strokeWidth={1.6} />;
     }
     return <g />;
   };
@@ -94,20 +95,20 @@ export function SpcChart({ spc, unit, label, height = 220, forecast = null }: Pr
             role="img"
             aria-label={`${label} control chart`}
           >
-            <CartesianGrid stroke="rgba(26,28,27,0.10)" vertical={false} />
+            <CartesianGrid stroke={CHART.grid} vertical={false} />
             <XAxis
               dataKey="period"
               tickFormatter={periodLabel}
               tickLine={false}
               axisLine={false}
-              tick={{ fontSize: 10, fill: '#7d7f75' }}
+              tick={{ fontSize: 10, fill: CHART.axis }}
               minTickGap={24}
             />
             <YAxis
               width={54}
               tickLine={false}
               axisLine={false}
-              tick={{ fontSize: 10, fill: '#7d7f75' }}
+              tick={{ fontSize: 10, fill: CHART.axis }}
               domain={['auto', 'auto']}
               tickFormatter={(value: number) => formatFigure(value, unit)}
             />
@@ -137,51 +138,51 @@ export function SpcChart({ spc, unit, label, height = 220, forecast = null }: Pr
               <Area
                 dataKey="band"
                 stroke="none"
-                fill="#8a2b3c"
-                fillOpacity={0.1}
+                fill={CHART.accent}
+                fillOpacity={0.08}
                 isAnimationActive={false}
                 connectNulls={false}
               />
             )}
             <ReferenceLine
               y={spc.centre}
-              stroke="rgba(26,28,27,0.55)"
+              stroke={CHART.axis}
               strokeWidth={1}
-              label={{ value: 'mean', position: 'insideTopRight', fontSize: 10, fill: '#7d7f75' }}
+              label={{ value: 'mean', position: 'insideTopRight', fontSize: 10, fill: CHART.axis }}
             />
             <ReferenceLine
               y={spc.ucl}
-              stroke="rgba(26,28,27,0.55)"
+              stroke={CHART.axis}
               strokeDasharray="4 4"
               ifOverflow="extendDomain"
-              label={{ value: 'upper limit', position: 'insideTopRight', fontSize: 10, fill: '#7d7f75' }}
+              label={{ value: 'upper limit', position: 'insideTopRight', fontSize: 10, fill: CHART.axis }}
             />
             <ReferenceLine
               y={spc.lcl}
-              stroke="rgba(26,28,27,0.55)"
+              stroke={CHART.axis}
               strokeDasharray="4 4"
               ifOverflow="extendDomain"
-              label={{ value: 'lower limit', position: 'insideBottomRight', fontSize: 10, fill: '#7d7f75' }}
+              label={{ value: 'lower limit', position: 'insideBottomRight', fontSize: 10, fill: CHART.axis }}
             />
             {target !== null && (
               <ReferenceLine
                 y={target}
-                stroke="#1f6f6b"
+                stroke={CHART.strong}
                 strokeDasharray="2 3"
                 ifOverflow="extendDomain"
                 label={{
                   value: `standard ${formatFigure(target, unit)}`,
                   position: 'insideBottomLeft',
                   fontSize: 10,
-                  fill: '#1f6f6b',
+                  fill: CHART.strong,
                 }}
               />
             )}
             <Line
               type="monotone"
               dataKey="value"
-              stroke="#8a2b3c"
-              strokeWidth={1.6}
+              stroke={CHART.accent}
+              strokeWidth={1.8}
               dot={dot}
               activeDot={{ r: 3 }}
               isAnimationActive={false}
@@ -191,7 +192,7 @@ export function SpcChart({ spc, unit, label, height = 220, forecast = null }: Pr
                 <Line
                   type="monotone"
                   dataKey="projection"
-                  stroke="#8a2b3c"
+                  stroke={CHART.strong}
                   strokeWidth={1.4}
                   strokeDasharray="5 4"
                   dot={false}
@@ -201,7 +202,7 @@ export function SpcChart({ spc, unit, label, height = 220, forecast = null }: Pr
                 <Line
                   type="monotone"
                   dataKey="low"
-                  stroke="rgba(138,43,60,0.45)"
+                  stroke={CHART.soft}
                   strokeDasharray="2 3"
                   strokeWidth={1}
                   dot={false}
@@ -211,7 +212,7 @@ export function SpcChart({ spc, unit, label, height = 220, forecast = null }: Pr
                 <Line
                   type="monotone"
                   dataKey="high"
-                  stroke="rgba(138,43,60,0.45)"
+                  stroke={CHART.soft}
                   strokeDasharray="2 3"
                   strokeWidth={1}
                   dot={false}

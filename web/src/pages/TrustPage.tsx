@@ -51,7 +51,7 @@ function TrustMap({ lat, lon, name }: { lat: number; lon: number; name: string }
     L.circleMarker([lat, lon], {
       radius: 9,
       weight: 0,
-      fillColor: '#8a2b3c',
+      fillColor: 'var(--accent)',
       fillOpacity: 0.9,
     })
       .addTo(map)

@@ -23,6 +23,7 @@ import type {
   TrustDetail,
 } from '../api/types';
 import { FunnelPlot } from '../components/FunnelPlot';
+import { CHART } from '../lib/chartColors';
 import { SpcChart } from '../components/SpcChart';
 import { filterTrusts, formatChange, formatMeasure } from '../lib/glance';
 import { clearEstimate } from '../lib/insight';
@@ -70,20 +71,19 @@ function ScatterCard({ pair }: { pair: ScatterPair }) {
       <div className="glance-scatter-chart">
         <ResponsiveContainer width="100%" height="100%">
           <ScatterChart margin={{ top: 8, right: 16, bottom: 28, left: 8 }}>
-            <CartesianGrid stroke="rgba(26,28,27,0.10)" />
             <XAxis
               type="number"
               dataKey="x"
               name={pair.x_label}
               tickLine={false}
               axisLine={false}
-              tick={{ fontSize: 10, fill: '#7d7f75' }}
+              tick={{ fontSize: 10, fill: CHART.axis }}
               domain={['auto', 'auto']}
               label={{
                 value: pair.x_label,
                 position: 'insideBottom',
                 offset: -14,
-                style: { fontSize: 11, fill: '#55584f' },
+                style: { fontSize: 11, fill: CHART.axis },
               }}
             />
             <YAxis
@@ -93,17 +93,17 @@ function ScatterCard({ pair }: { pair: ScatterPair }) {
               width={46}
               tickLine={false}
               axisLine={false}
-              tick={{ fontSize: 10, fill: '#7d7f75' }}
+              tick={{ fontSize: 10, fill: CHART.axis }}
               domain={['auto', 'auto']}
               label={{
                 value: pair.y_label,
                 angle: -90,
                 position: 'insideLeft',
-                style: { fontSize: 11, fill: '#55584f', textAnchor: 'middle' },
+                style: { fontSize: 11, fill: CHART.axis, textAnchor: 'middle' },
               }}
             />
             <Tooltip
-              cursor={{ stroke: 'rgba(26,28,27,0.35)', strokeDasharray: '3 3' }}
+              cursor={{ stroke: CHART.axis, strokeDasharray: '3 3' }}
               content={({ active, payload }) => {
                 if (!active || !payload || payload.length === 0) return null;
                 const point = payload[0].payload as { name: string; x: number; y: number };
@@ -120,7 +120,7 @@ function ScatterCard({ pair }: { pair: ScatterPair }) {
                 );
               }}
             />
-            <Scatter data={pair.points} fill="#8a2b3c" fillOpacity={0.62} isAnimationActive={false} />
+            <Scatter data={pair.points} fill={CHART.accent} fillOpacity={0.55} isAnimationActive={false} />
           </ScatterChart>
         </ResponsiveContainer>
       </div>
@@ -175,20 +175,20 @@ function MeasureChart({ measure }: { measure: GlanceMeasure }) {
         ) : measure.series.length > 1 ? (
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={measure.series} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
-              <CartesianGrid stroke="rgba(26,28,27,0.10)" vertical={false} />
+              <CartesianGrid stroke={CHART.grid} vertical={false} />
               <XAxis
                 dataKey="period"
                 tickFormatter={periodLabel}
                 tickLine={false}
                 axisLine={false}
-                tick={{ fontSize: 10, fill: '#7d7f75' }}
+                tick={{ fontSize: 10, fill: CHART.axis }}
                 minTickGap={24}
               />
               <YAxis
                 width={48}
                 tickLine={false}
                 axisLine={false}
-                tick={{ fontSize: 10, fill: '#7d7f75' }}
+                tick={{ fontSize: 10, fill: CHART.axis }}
                 domain={['auto', 'auto']}
                 tickFormatter={(value: number) => formatMeasure(value, measure.unit)}
               />
@@ -196,8 +196,8 @@ function MeasureChart({ measure }: { measure: GlanceMeasure }) {
                 formatter={(value: number) => [formatMeasure(value, measure.unit), measure.label]}
                 labelFormatter={periodLabel}
                 contentStyle={{
-                  background: '#f4efe3',
-                  border: '1px solid rgba(26,28,27,0.42)',
+                  background: CHART.paper,
+                  border: '1px solid var(--ink)',
                   borderRadius: 0,
                   fontSize: 12,
                 }}
@@ -205,8 +205,8 @@ function MeasureChart({ measure }: { measure: GlanceMeasure }) {
               <Line
                 type="monotone"
                 dataKey="value"
-                stroke="#8a2b3c"
-                strokeWidth={1.6}
+                stroke={CHART.accent}
+                strokeWidth={1.8}
                 dot={false}
                 isAnimationActive={false}
               />

@@ -27,6 +27,7 @@ const PHONE_ROUTES = [
   '/downloads',
   '/freshness',
   '/api',
+  '/style',
 ];
 
 test('no page overflows a 390px phone', async ({ page }) => {

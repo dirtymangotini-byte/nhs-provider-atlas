@@ -1,3 +1,5 @@
+import { CHART, chartTone } from './chartColors';
+
 const TYPE_LABELS: Record<string, string> = {
   gp: 'GP (individual)',
   gp_practice: 'GP practice',
@@ -45,31 +47,31 @@ export type TypeGroup = {
 };
 
 export const TYPE_GROUPS: TypeGroup[] = [
-  { id: 'gp', label: 'GP practices', colour: '#1f6f6b', types: ['gp_practice', 'gp'] },
-  { id: 'pharmacy', label: 'Pharmacies', colour: '#b07a2a', types: ['pharmacy'] },
-  { id: 'dentist', label: 'Dentists', colour: '#7a4e7e', types: ['dentist'] },
+  { id: 'gp', label: 'GP practices', colour: chartTone(0), types: ['gp_practice', 'gp'] },
+  { id: 'pharmacy', label: 'Pharmacies', colour: chartTone(1), types: ['pharmacy'] },
+  { id: 'dentist', label: 'Dentists', colour: chartTone(2), types: ['dentist'] },
   {
     id: 'care',
     label: 'Care homes',
-    colour: '#5d6b3a',
+    colour: chartTone(3),
     types: ['care_home', 'care_home_operator'],
   },
   {
     id: 'homecare',
     label: 'Home care',
-    colour: '#8a8f3c',
+    colour: chartTone(4),
     types: ['home_care', 'supported_living'],
   },
   {
     id: 'hospital',
     label: 'Hospitals & trusts',
-    colour: '#8a2b3c',
+    colour: CHART.accent,
     types: ['hospital', 'hospice', 'nhs_trust', 'nhs_site'],
   },
   {
     id: 'independent',
     label: 'Independent clinics',
-    colour: '#3c5a7a',
+    colour: chartTone(2),
     types: [
       'independent_provider',
       'independent_site',
@@ -83,7 +85,7 @@ export const TYPE_GROUPS: TypeGroup[] = [
   {
     id: 'other',
     label: 'Other',
-    colour: '#6b6b66',
+    colour: CHART.muted,
     types: ['ambulance', 'prison_health', 'remote_service', 'blood_and_transplant', 'other'],
   },
 ];
@@ -107,11 +109,11 @@ export function ratingTone(rating: string | null | undefined): RatingTone {
 }
 
 export const RATING_COLOURS: Record<RatingTone, string> = {
-  outstanding: '#1f6f6b',
-  good: '#5d6b3a',
-  improvement: '#b07a2a',
-  inadequate: '#8a2b3c',
-  none: '#8d8a80',
+  outstanding: CHART.accent,
+  good: CHART.strong,
+  improvement: CHART.signal,
+  inadequate: CHART.signalDeep,
+  none: CHART.muted,
 };
 
 export function formatNumber(value: number): string {

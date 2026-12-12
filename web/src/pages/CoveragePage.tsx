@@ -9,6 +9,7 @@ import {
   YAxis,
 } from 'recharts';
 import { fetchCoverage } from '../api/client';
+import { CHART, chartTone } from '../lib/chartColors';
 import { formatNumber, groupFor, RATING_COLOURS, ratingTone, typeLabel } from '../lib/format';
 import './CoveragePage.css';
 
@@ -52,7 +53,11 @@ export function CoveragePage() {
   const typeRows = allTypes.slice(0, 12);
 
   const sectorRows = Object.entries(coverage.by_sector)
-    .map(([name, value]) => ({ name, value, colour: name === 'NHS' ? '#8a2b3c' : name === 'Social care' ? '#5d6b3a' : '#3c5a7a' }))
+    .map(([name, value], index) => ({
+      name,
+      value,
+      colour: name === 'NHS' ? CHART.accent : chartTone(index + 1),
+    }))
     .sort((a, b) => b.value - a.value);
 
   const known = MIX_ORDER.map((name) => ({
@@ -117,14 +122,14 @@ export function CoveragePage() {
                 width={150}
                 tickLine={false}
                 axisLine={false}
-                tick={{ fontSize: 11, fill: '#1a1c1b' }}
+                tick={{ fontSize: 11, fill: CHART.ink }}
               />
               <Bar dataKey="value" barSize={14} isAnimationActive={false}>
                 <LabelList
                   dataKey="value"
                   position="right"
                   formatter={(value: number) => formatNumber(value)}
-                  style={{ fontSize: 11, fill: '#4a4d49' }}
+                  style={{ fontSize: 11, fill: CHART.axis }}
                 />
                 {typeRows.map((row) => (
                   <Cell key={row.name} fill={row.colour} />
@@ -175,14 +180,14 @@ export function CoveragePage() {
                 width={110}
                 tickLine={false}
                 axisLine={false}
-                tick={{ fontSize: 11, fill: '#1a1c1b' }}
+                tick={{ fontSize: 11, fill: CHART.ink }}
               />
               <Bar dataKey="value" barSize={18} isAnimationActive={false}>
                 <LabelList
                   dataKey="value"
                   position="right"
                   formatter={(value: number) => formatNumber(value)}
-                  style={{ fontSize: 11, fill: '#4a4d49' }}
+                  style={{ fontSize: 11, fill: CHART.axis }}
                 />
                 {sectorRows.map((row) => (
                   <Cell key={row.name} fill={row.colour} />
@@ -204,7 +209,7 @@ export function CoveragePage() {
             return (
               <div
                 key={segment.name}
-                className="mix-segment"
+                className={`mix-segment${segment.colour === RATING_COLOURS.none ? ' is-light' : ''}`}
                 style={{ width: `${share}%`, background: segment.colour }}
                 title={`${segment.name}: ${formatNumber(segment.value)}`}
               >

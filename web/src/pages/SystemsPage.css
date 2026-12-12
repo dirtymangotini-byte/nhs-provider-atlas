@@ -2,43 +2,44 @@
 .system-page {
   display: flex;
   flex-direction: column;
-  gap: clamp(20px, 3vw, 30px);
+  gap: clamp(24px, 3.5vw, 38px);
 }
 
 .systems-page section,
 .system-page section {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--space-3);
   border-top: 1px solid var(--ink);
-  padding-top: 12px;
+  padding-top: var(--space-3);
 }
 
 .sys-note {
-  border: 1px solid var(--accent);
-  border-left-width: 4px;
-  background: rgba(138, 43, 60, 0.05);
-  padding: 12px 16px;
-  font-size: 14px;
-  line-height: 1.45;
+  border: 0;
+  border-top: 1px solid var(--signal);
+  border-bottom: 1px solid var(--rule);
+  border-left: 3px solid var(--signal);
+  background: transparent;
+  padding: var(--space-3) var(--space-4);
+  font-size: 15px;
+  line-height: 1.55;
   max-width: 90ch;
 }
 
 .sys-rank {
   width: 4ch;
-  color: var(--ink-2);
+  color: var(--ink-3);
 }
 
 .sys-pressure {
   white-space: nowrap;
-  font-variant-numeric: tabular-nums;
 }
 
 .sys-mobile {
   display: none;
-  font-size: 11px;
+  font-size: 11.5px;
   line-height: 1.4;
-  color: var(--ink-2);
+  color: var(--ink-3);
   margin-top: 4px;
 }
 
@@ -49,15 +50,15 @@
 .sys-spreads {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 12px 22px;
+  gap: 16px 26px;
 }
 
 .sys-spread-card {
   border-bottom: 1px solid var(--rule);
-  padding: 8px 0 10px;
+  padding: 10px 0 12px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 7px;
 }
 
 .sys-spread-head {
@@ -68,7 +69,8 @@
 }
 
 .sys-spread-head h3 {
-  font-size: 13px;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
   font-weight: 600;
   margin: 0;
   line-height: 1.35;
@@ -76,30 +78,31 @@
 
 .sys-spread-head .mono {
   font-size: 13px;
-  font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
 .sys-bar {
   position: relative;
-  height: 10px;
-  background: rgba(26, 28, 27, 0.08);
+  height: 8px;
+  background: var(--paper-deep);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
 }
 
 .sys-bar-range {
   position: absolute;
   top: 0;
   bottom: 0;
-  background: rgba(138, 43, 60, 0.45);
+  background: var(--chart-pale);
 }
 
 .sys-bar-marker {
   position: absolute;
-  top: -3px;
-  width: 3px;
+  top: -4px;
+  width: 2px;
   height: 16px;
   margin-left: -1px;
-  background: var(--ink);
+  background: var(--accent);
 }
 
 .sys-spread-line {
@@ -112,15 +115,12 @@
   padding-left: 18px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  font-size: 13px;
+  gap: 5px;
+  font-size: 13.5px;
 }
 
 .sys-trusts td,
-.sys-trusts th {
-  vertical-align: top;
-}
-
+.sys-trusts th,
 .sys-trend-table td,
 .sys-trend-table th {
   vertical-align: top;
@@ -128,7 +128,6 @@
 
 .sys-trend-table .mono {
   white-space: nowrap;
-  font-variant-numeric: tabular-nums;
 }
 
 .sys-trend-table .name-cell {
@@ -152,7 +151,7 @@
 
 @media (max-width: 520px) {
   .sys-note {
-    font-size: 13px;
+    font-size: 14px;
     padding: 10px 12px;
   }
 

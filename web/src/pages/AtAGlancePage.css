@@ -1,7 +1,5 @@
-/* Extra blocks on the national page: trend table and trust scatters. */
-
 .glance-trend {
-  margin: 2rem 0;
+  margin: var(--space-6) 0;
 }
 
 .glance-trend-table td,
@@ -15,13 +13,13 @@
 }
 
 .glance-scatter {
-  margin: 2.5rem 0;
+  margin: var(--space-7) 0;
 }
 
 .glance-scatter-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.5rem;
+  gap: var(--space-5);
 }
 
 @media (min-width: 900px) {
@@ -31,32 +29,35 @@
 }
 
 .glance-scatter-card {
-  border: 1px solid rgba(26, 28, 27, 0.22);
-  background: #f7f2e6;
-  padding: 0.9rem 0.9rem 1rem;
+  border: 0;
+  border-top: 1px solid var(--rule);
+  background: transparent;
+  padding: var(--space-3) 0 0;
 }
 
 .glance-scatter-chart {
   height: 320px;
-  margin: 0.4rem 0 0.6rem;
+  margin: 6px 0 8px;
 }
 
 .glance-scatter-card h2 {
-  font-size: 1rem;
+  font-family: var(--font-sans);
+  font-size: 10.5px;
 }
 
 .glance-scatter-tip {
-  background: #f4efe3;
-  border: 1px solid rgba(26, 28, 27, 0.42);
-  padding: 0.45rem 0.6rem;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  padding: 8px 10px;
   font-size: 12px;
   display: grid;
-  gap: 0.15rem;
+  gap: 2px;
   max-width: 16rem;
+  box-shadow: none;
 }
 
 .glance-scatter-tip strong {
-  font-size: 12px;
+  font-size: 12.5px;
 }
 
 @media (max-width: 520px) {
@@ -67,7 +68,7 @@
 
 .scope-related {
   list-style: none;
-  margin: 10px 0 0;
+  margin: 12px 0 0;
   padding: 0;
   display: flex;
   flex-wrap: wrap;
@@ -76,5 +77,5 @@
 }
 
 .scope-related a {
-  color: var(--accent, #8a2b3c);
+  color: var(--accent);
 }

@@ -1,12 +1,12 @@
 .downloads-page {
   display: flex;
   flex-direction: column;
-  gap: clamp(26px, 3.6vw, 42px);
+  gap: clamp(32px, 4vw, 48px);
 }
 
 .download-block {
   border-top: 1px solid var(--ink);
-  padding-top: 12px;
+  padding-top: var(--space-3);
 }
 
 .downloads-table td {
@@ -14,17 +14,12 @@
 }
 
 .downloads-table .num {
-  font-variant-numeric: tabular-nums;
+  text-align: right;
   white-space: nowrap;
 }
 
 .download-link {
-  display: inline-block;
-  font-size: 10px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  text-decoration: none;
-  border-bottom: 1px solid var(--accent);
+  font-size: 10.5px;
   white-space: nowrap;
 }
 
@@ -43,10 +38,10 @@
 .file-list li {
   display: grid;
   grid-template-columns: minmax(220px, 300px) minmax(0, 1fr);
-  gap: 4px 18px;
-  padding: 9px 0;
-  border-bottom: 1px solid var(--rule);
-  font-size: 12.5px;
+  gap: 4px 20px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rule-soft);
+  font-size: 13px;
   color: var(--ink-2);
 }
 
@@ -66,7 +61,7 @@
   max-width: 76ch;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 9px;
 }
 
 .directory-download p {

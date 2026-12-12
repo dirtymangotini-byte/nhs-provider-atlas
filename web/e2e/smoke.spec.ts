@@ -62,6 +62,14 @@ test('static build serves the directory screens', async ({ page }) => {
   await expect(page.locator('.recharts-surface').first()).toBeVisible();
 });
 
+test('the style page documents the system', async ({ page }) => {
+  await page.goto('/#/style');
+  await expect(page.getByRole('heading', { name: 'The style system' })).toBeVisible();
+  await expect(page.locator('.swatches li')).toHaveCount(8);
+  await expect(page.locator('.chart-ramp li')).toHaveCount(8);
+  await expect(page.getByRole('heading', { name: 'Type scale' })).toBeVisible();
+});
+
 test('the hub has three doors and the national figures', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { name: /Every provider, every area/ })).toBeVisible();

@@ -1,10 +1,8 @@
-/* Shared styling for the SPC and funnel charts. */
-
 .insight-spc,
 .insight-funnel {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 7px;
 }
 
 .insight-chart {
@@ -19,12 +17,13 @@
 
 .insight-tooltip {
   background: var(--paper);
-  border: 1px solid var(--rule-strong);
-  padding: 6px 8px;
+  border: 1px solid var(--ink);
+  padding: 8px 10px;
   font-size: 12px;
   display: flex;
   flex-direction: column;
   gap: 2px;
+  box-shadow: none;
 }
 
 .insight-tooltip-head {
@@ -37,15 +36,15 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 3px;
-  font-size: 12px;
-  line-height: 1.4;
+  gap: 4px;
+  font-size: 12.5px;
+  line-height: 1.45;
 }
 
 .insight-flags li {
   display: flex;
   align-items: baseline;
-  gap: 6px;
+  gap: 7px;
 }
 
 .insight-mark {
@@ -53,18 +52,18 @@
   height: 7px;
   border-radius: 50%;
   flex: 0 0 auto;
-  background: var(--teal);
+  background: var(--chart-accent);
   transform: translateY(-1px);
 }
 
 .insight-mark-beyond {
-  background: var(--accent);
+  background: var(--chart-signal);
 }
 
 .insight-key {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
   flex-wrap: wrap;
 }
 
@@ -76,20 +75,20 @@
 }
 
 .insight-key-dot.insight-dot-0 {
-  background: #9a9c93;
+  background: var(--chart-soft);
 }
 
 .insight-key-dot.insight-dot-1 {
-  background: #b07a2a;
+  background: var(--chart-signal);
 }
 
 .insight-key-dot.insight-dot-2 {
-  background: var(--accent);
+  background: var(--chart-signal-deep);
 }
 
 .insight-outside {
   border-top: 1px solid var(--rule);
-  padding-top: 8px;
+  padding-top: 9px;
 }
 
 .insight-outside ul {
@@ -104,15 +103,16 @@
   align-items: baseline;
   gap: 10px;
   width: 100%;
-  padding: 5px 0;
+  padding: 7px 0;
   border: 0;
-  border-bottom: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule-soft);
   background: none;
   color: var(--ink);
   font: inherit;
-  font-size: 12px;
+  font-size: 12.5px;
   text-align: left;
   cursor: pointer;
+  transition: color var(--transition);
 }
 
 .insight-outside-row:hover {
@@ -121,10 +121,10 @@
 
 @media (max-width: 720px) {
   .insight-note {
-    font-size: 11px;
+    font-size: 11.5px;
   }
 
   .insight-outside-row {
-    font-size: 11px;
+    font-size: 12px;
   }
 }
