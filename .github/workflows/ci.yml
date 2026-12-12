@@ -91,10 +91,24 @@ jobs:
 
       - name: End-to-end smoke test
         working-directory: web
-        run: |
-          set -o pipefail
-          npm run test:e2e 2>&1 | tee /tmp/e2e.log
+        run: npx playwright test --reporter=json > /tmp/e2e.json
 
       - name: Show end-to-end failures
         if: failure()
-        run: tail -120 /tmp/e2e.log | sed 's/^/::error::/'
+        run: |
+          python - <<'PY'
+          import json
+          data = json.load(open('/tmp/e2e.json'))
+          def walk(suites):
+              for suite in suites:
+                  for spec in suite.get('specs', []):
+                      if spec.get('ok', True):
+                          continue
+                      for test in spec.get('tests', []):
+                          for result in test.get('results', []):
+                              message = (result.get('error') or {}).get('message', 'failed')
+                              line = f"{spec.get('title')}: {message}".replace('\n', ' ')
+                              print('::error::' + line[:900])
+                  walk(suite.get('suites', []))
+          walk(data.get('suites', []))
+          PY
