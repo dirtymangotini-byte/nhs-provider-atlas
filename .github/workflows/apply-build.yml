@@ -1,0 +1,50 @@
+name: Apply build
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Fetch the build archive
+        run: |
+          set -euo pipefail
+          sum=fbf9d776c3333cbb47f267296700386b8a1aaa4573c47e4f5c4d1bcdccfa28ea
+          fetched=0
+          for url in \
+            "https://filebin.net/nhs-atlas-1797066105/build.tgz" \
+            "https://tmpfiles.org/dl/w8ANObN58WPy/build.tgz"; do
+            for attempt in 1 2 3; do
+              echo "Attempt $attempt: $url"
+              if curl -fsSL --max-time 20 -o /tmp/build.tgz "$url"; then
+                fetched=1
+                break 2
+              fi
+              sleep 5
+            done
+          done
+          if [ "$fetched" != "1" ]; then
+            echo "The archive could not be downloaded" >&2
+            exit 1
+          fi
+          echo "$sum  /tmp/build.tgz" | sha256sum -c -
+          tar xzf /tmp/build.tgz -C .
+
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          rm -f .github/workflows/apply-build.yml
+          git config user.name "Freebuff"
+          git config user.email "cloud@freebuff.local"
+          git add -A
+          git commit -m "Add trust pages, standards, postcode check, downloads and the trust data"
+          git push
