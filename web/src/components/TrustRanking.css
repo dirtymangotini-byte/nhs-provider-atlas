@@ -222,7 +222,7 @@
 
   .rank-table.results-table thead th {
     position: sticky;
-    top: var(--sticky-rule-top);
+    top: 74px;
     z-index: 3;
   }
 
