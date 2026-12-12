@@ -1,0 +1,55 @@
+.coverage-refreshed {
+  margin: 0.4rem 0 0;
+  font-size: 0.82rem;
+  color: #6c6e62;
+}
+
+.coverage-unrated {
+  border: 1px solid #e4ddcb;
+  border-left: 3px solid #8a2b3c;
+  background: #fffdf7;
+  padding: 0.9rem 1rem;
+  margin: 1.4rem 0 1.8rem;
+  max-width: 72ch;
+}
+
+.coverage-unrated h2 {
+  margin: 0 0 0.4rem;
+}
+
+.coverage-unrated p {
+  margin: 0 0 0.45rem;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.coverage-unrated p:last-child {
+  margin-bottom: 0;
+}
+
+.coverage-type-title {
+  margin-top: 1.4rem;
+}
+
+.coverage-type-table th[scope='row'] {
+  font-weight: 450;
+  text-align: left;
+}
+
+.coverage-type-table td.num,
+.coverage-type-table th.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.coverage-mix-note {
+  margin-top: 0.55rem;
+  max-width: 62ch;
+}
+
+@media (max-width: 640px) {
+  .coverage-unrated {
+    padding: 0.8rem;
+  }
+}

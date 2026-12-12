@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { fetchSiteIndex, publicDataUrl } from '../api/client';
+import { fetchDirectoryIndex, fetchSiteIndex, publicDataUrl } from '../api/client';
 import type { DatasetMeta } from '../api/types';
 import { formatNumber } from '../lib/format';
 import './DownloadsPage.css';
@@ -36,7 +36,7 @@ const STATIC_FILES: { path: string; label: string; note: string }[] = [
   { path: 'data/trusts/RCF.json', label: 'One trust', note: 'Every figure the site holds for that trust, by month.' },
   { path: 'data/districts.json', label: 'Postcode districts', note: 'Fallback coordinates for the postcode check.' },
   { path: 'data/at-a-glance.json', label: 'NHS at a glance', note: 'National monthly series and the A&E trust table.' },
-  { path: 'data/providers.json', label: 'Provider directory', note: 'The demo slice of providers used by Explore.' },
+  { path: 'data/directory/index.json', label: 'Directory index', note: 'Totals, regions, provider types and the file list for the full directory.' },
   { path: 'data/coverage.json', label: 'Coverage totals', note: 'Counts by type, sector and CQC rating.' },
 ];
 
@@ -47,6 +47,10 @@ function downloadHref(dataset: DatasetMeta): string {
 
 export function DownloadsPage() {
   const { data, isPending, isError } = useQuery({ queryKey: ['site-index'], queryFn: fetchSiteIndex });
+  const { data: directory } = useQuery({
+    queryKey: ['directory-index'],
+    queryFn: fetchDirectoryIndex,
+  });
 
   if (isPending) {
     return (
@@ -79,6 +83,39 @@ export function DownloadsPage() {
           work areas.
         </p>
       </header>
+
+      <section className="download-block" aria-label="Provider directory">
+        <div className="chart-title">
+          <h2 className="label">Provider directory</h2>
+          <span className="fine">
+            {directory ? `${formatNumber(directory.total)} providers` : 'Full directory'}
+            {directory ? ` · refreshed ${directory.generated}` : ''}
+          </span>
+        </div>
+        <div className="directory-download">
+          <p>
+            This CSV is the <strong>full provider directory</strong>, not a sample: every NHS
+            England Organisation Data Service record and CQC rating the site holds. It has{' '}
+            <b>{directory ? formatNumber(directory.total) : '—'}</b> rows.
+          </p>
+          <p>
+            <a className="download-link" href={`${import.meta.env.BASE_URL}downloads/providers.csv`} download>
+              Download the full directory CSV
+            </a>
+          </p>
+          <p className="fine">
+            Open Government Licence v3.0. Sources: NHS England Organisation Data Service and the
+            Care Quality Commission.{' '}
+            {directory
+              ? `${formatNumber(directory.unrated)} providers have no overall CQC rating. ${directory.unrated_note}`
+              : ''}
+          </p>
+          <p className="fine">
+            The JSON is split by region and provider type, so Explore and the map load one region
+            at a time instead of the whole country. The index describes every file.
+          </p>
+        </div>
+      </section>
 
       <section className="download-block" aria-label="Datasets">
         <div className="chart-title">

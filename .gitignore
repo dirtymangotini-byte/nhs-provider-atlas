@@ -1,12 +1,12 @@
 # Downloads and generated databases never go in git.
 data/
+!samples/public/data/
+!samples/public/data/**
+!samples/public/downloads/
+!samples/public/downloads/**
 *.db
 *.db-wal
 *.db-shm
-
-# The exported trust statistics are committed build output, not a cache.
-!samples/public/data/
-!samples/public/data/**
 
 # Python
 .venv/

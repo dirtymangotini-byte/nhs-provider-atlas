@@ -10,8 +10,22 @@ import {
 } from 'recharts';
 import { fetchCoverage } from '../api/client';
 import { formatNumber, groupFor, RATING_COLOURS, ratingTone, typeLabel } from '../lib/format';
+import './CoveragePage.css';
 
 const MIX_ORDER = ['Outstanding', 'Good', 'Requires improvement', 'Inadequate'];
+
+/** "2026-12-12" becomes "12 December 2026". */
+function longDate(iso: string | undefined): string | null {
+  if (!iso) return null;
+  const [year, month, day] = iso.split('-').map(Number);
+  if (!year || !month || !day) return null;
+  return new Date(Date.UTC(year, month - 1, day)).toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+}
 
 export function CoveragePage() {
   const { data: coverage } = useQuery({ queryKey: ['coverage'], queryFn: fetchCoverage });
@@ -25,14 +39,17 @@ export function CoveragePage() {
     );
   }
 
-  const typeRows = Object.entries(coverage.by_type)
+  const allTypes = Object.entries(coverage.by_type)
     .map(([type, value]) => ({
+      type,
       name: typeLabel(type),
       value,
       colour: groupFor(type).colour,
+      share: coverage.providers ? (value / coverage.providers) * 100 : 0,
     }))
-    .sort((a, b) => b.value - a.value)
-    .slice(0, 12);
+    .sort((a, b) => b.value - a.value);
+
+  const typeRows = allTypes.slice(0, 12);
 
   const sectorRows = Object.entries(coverage.by_sector)
     .map(([name, value]) => ({ name, value, colour: name === 'NHS' ? '#8a2b3c' : name === 'Social care' ? '#5d6b3a' : '#3c5a7a' }))
@@ -50,6 +67,10 @@ export function CoveragePage() {
 
   const mix = [...known, ...(otherValue > 0 ? [{ name: 'Other or not rated', value: otherValue, colour: RATING_COLOURS.none }] : [])];
   const mixTotal = mix.reduce((sum, segment) => sum + segment.value, 0);
+  const unrated = coverage.unrated_providers ?? coverage.providers - coverage.rated_providers;
+  const recordsWithoutOverall =
+    coverage.rating_records !== undefined ? coverage.rating_records - coverage.rated_providers : 0;
+  const refreshed = longDate(coverage.refreshed);
 
   return (
     <div className="container page coverage-page">
@@ -57,15 +78,34 @@ export function CoveragePage() {
         <p className="eyebrow">Coverage</p>
         <h1 className="display">The shape of the atlas</h1>
         <p className="lede">
-          {formatNumber(coverage.providers)} providers in England, {formatNumber(coverage.with_location)} of
-          them with a map location. {formatNumber(coverage.rated_providers)} carry a CQC rating.
+          {formatNumber(coverage.providers)} providers in England,{' '}
+          {formatNumber(coverage.open_providers)} of them open, and{' '}
+          {formatNumber(coverage.with_location)} with a map location.{' '}
+          {formatNumber(coverage.rated_providers)} carry a CQC overall rating.
         </p>
+        {refreshed && (
+          <p className="coverage-refreshed">Directory refreshed {refreshed}.</p>
+        )}
       </header>
+
+      <section className="coverage-unrated" aria-label="Providers without a rating">
+        <h2 className="label">{formatNumber(unrated)} providers have no CQC overall rating</h2>
+        <p>
+          {coverage.unrated_note ??
+            'CQC publishes ratings for the services it regulates; many ODS-only records are not rated.'}
+        </p>
+        {recordsWithoutOverall > 0 && (
+          <p className="fine">
+            {formatNumber(recordsWithoutOverall)} CQC records have no overall rating yet, so they are
+            included in the unrated count.
+          </p>
+        )}
+      </section>
 
       <section className="chart-block" aria-label="Providers by type">
         <div className="chart-title">
           <h2 className="label">Providers by type</h2>
-          <span className="fine">Top 12 of {Object.keys(coverage.by_type).length} types</span>
+          <span className="fine">Top 12 of {allTypes.length} types</span>
         </div>
         <div className="chart">
           <ResponsiveContainer width="100%" height="100%">
@@ -92,6 +132,31 @@ export function CoveragePage() {
               </Bar>
             </BarChart>
           </ResponsiveContainer>
+        </div>
+
+        <div className="chart-title coverage-type-title">
+          <h2 className="label">Every type, with its share</h2>
+          <span className="fine">All {allTypes.length} types</span>
+        </div>
+        <div className="table-wrap">
+          <table className="results-table coverage-type-table">
+            <thead>
+              <tr>
+                <th scope="col">Type</th>
+                <th scope="col">Providers</th>
+                <th scope="col">Share of all providers</th>
+              </tr>
+            </thead>
+            <tbody>
+              {allTypes.map((row) => (
+                <tr key={row.type}>
+                  <th scope="row">{row.name}</th>
+                  <td className="num">{formatNumber(row.value)}</td>
+                  <td className="num">{row.share.toFixed(1)}%</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </section>
 
@@ -131,7 +196,7 @@ export function CoveragePage() {
       <section className="chart-block" aria-label="Rating mix">
         <div className="chart-title">
           <h2 className="label">Rating mix</h2>
-          <span className="fine">{formatNumber(mixTotal)} ratings</span>
+          <span className="fine">{formatNumber(mixTotal)} published overall ratings</span>
         </div>
         <div className="rating-mix" role="img" aria-label={mix.map((segment) => `${segment.name}: ${segment.value}`).join(', ')}>
           {mix.map((segment) => {
@@ -157,6 +222,9 @@ export function CoveragePage() {
             </li>
           ))}
         </ul>
+        <p className="fine coverage-mix-note">
+          Counts published overall ratings, not all {formatNumber(coverage.providers)} providers.
+        </p>
       </section>
 
       <section className="chart-block" aria-label="Geographic coverage">

@@ -3,14 +3,14 @@
 One SQLite database for every health and care provider in England, plus the
 national statistics that describe how well the system is doing. It joins
 **325,225 NHS England providers** (GP practices, dentists, pharmacies, trust
-sites, care homes) with **35,438 Care Quality Commission ratings**, and adds
+sites, care homes) with **35,086 Care Quality Commission overall ratings**, and adds
 **2.3 million facts** from 14 NHS England statistics work areas in one tidy
 schema. A React dashboard shows the map, the directory and an "NHS at a glance"
 national view; a read-only FastAPI service serves the same data.
 
-**Live demo:** https://dirtymangotini-byte.github.io/nhs-provider-atlas/ — the
-Pages workflow deploys a static build from the committed samples. It needs no
-API and no network.
+**Live site:** https://dirtymangotini-byte.github.io/nhs-provider-atlas/ — the
+Pages workflow deploys the full provider directory and the committed statistics
+files. It needs no API and no network.
 
 ![Atlas](docs/screenshots/atlas.png)
 
@@ -35,9 +35,11 @@ How England compares · `#/standards` Standards · `#/postcode` Postcode ·
 `#/downloads` Downloads · `#/freshness` Freshness · `#/api` API.
 
 - **Map** of every provider with a postcode coordinate, coloured by type, with a
-  clickable legend and bounding-box search.
-- **Directory** with search, region, type, sector and rating filters, paging and
-  a page per provider.
+  clickable legend and bounding-box search. Choose a region to load it; the map
+  draws up to 500 dots from the loaded region.
+- **Directory** with search, type, sector and rating filters, paging and a page
+  per provider. Choose a region first: each region's JSON loads only when asked
+  for, so the page opens fast.
 - **Coverage**: counts by type, sector and rating, and the rating mix.
 - **NHS at a glance**: national monthly series, each with a direction against
   the previous period, a headline number, and the best and worst 10 trusts.
@@ -191,7 +193,7 @@ Python 3.11 or newer and Node 20 or newer.
 python -m venv .venv && . .venv/bin/activate
 pip install -e ".[dev]"
 
-# Demo data from the committed samples: no network.
+# Sample statistics from the committed files: no network.
 python -m atlas.ingest --out data/atlas.db --samples
 python -m atlas.geocode --out data/atlas.db --offline
 python scripts/load_stats_samples.py --db data/atlas.db
@@ -287,13 +289,18 @@ builds and deploys `web/dist` on push to `main`
   so the series and its change now compare quarters, not two Aprils.
 - **The page catalogue needs browser capture here** because of the WAF. The data
   files do not.
-- **2,724 providers have no coordinates** (plus 1,101 in Guernsey, Jersey and the
+- **3,825 providers have no coordinates** (plus 1,101 in Guernsey, Jersey and the
   Isle of Man, which the map does not cover).
 - **23,688 rows have no region**, mostly care home groups and independent head
   offices with no NHS region in ODS.
-- **The demo directory uses samples.** The static build shows 2,784 providers;
-  the header says so. The trust pages use the full trust export committed under
-  `samples/public/`.
+- **The provider directory is full, not a sample.** The static build holds all
+  325,225 ODS and CQC records. It is split into one JSON file per region and
+  provider type (84 MB in total, largest file 4.1 MB) plus a 49.6 MB CSV. The
+  page loads one region at a time, so it opens fast on a phone.
+- **290,139 providers have no CQC overall rating.** CQC rates the services it
+  regulates; most ODS-only entries (GP practices, pharmacies, dentists and
+  independent sites) have no overall rating. 352 CQC records also have no
+  overall rating yet. The coverage page states this.
 - **Patient safety** loads only its organisation-level table; the other published
   files have no organisation column.
 - **Two RTT files failed to parse** and stay visible as failed batches.
@@ -334,9 +341,12 @@ builds and deploys `web/dist` on push to `main`
 
 ## What this is and is not
 
-- **It is** a directory of every health and care provider in England, joined to
-  the published monthly statistics we hold, with the month and source shown next
-  to each figure.
+- **It is** the full directory of health and care providers in England (325,225
+  records from ODS and CQC), joined to the published monthly statistics we hold,
+  with the month and source shown next to each figure.
+- **The directory is split on purpose.** One JSON file per region and provider
+  type, plus lookup files for a direct provider page. The page loads one region
+  at a time; it does not download all 84 MB of directory JSON or the 49.6 MB CSV.
 - **It is not a live operational system.** The figures are monthly publications,
   not a daily feed. The freshness page shows how old each dataset is.
 - **The pressure score is ours.** It is a monthly approximation from four

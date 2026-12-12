@@ -10,7 +10,7 @@ type JsonExampleProps = {
   lines?: number;
 };
 
-/** Load one real file on demand and show a slice of it. */
+/** Load one real file on demand and show part of it. */
 function JsonExample({ path, label, pick, lines = 24 }: JsonExampleProps) {
   const [text, setText] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -101,9 +101,23 @@ const STATIC_FILES: { path: string; holds: string; pick?: (data: unknown) => unk
     },
   },
   {
-    path: 'providers.json',
-    holds: 'The demo slice of the provider directory that Explore reads.',
-    pick: (data) => (Array.isArray(data) ? data.slice(0, 1) : data),
+    path: 'directory/index.json',
+    holds:
+      'The full directory index: totals, refresh date, regions, provider types and the file list. Each region and type is a separate file.',
+    pick: (data) => {
+      const index = data as {
+        total?: number;
+        generated?: string;
+        regions?: { name?: string; count?: number }[];
+        types?: { type?: string; count?: number }[];
+      };
+      return {
+        total: index.total,
+        generated: index.generated,
+        regions: index.regions?.slice(0, 2),
+        types: index.types?.slice(0, 3),
+      };
+    },
   },
   {
     path: 'coverage.json',
@@ -113,16 +127,16 @@ const STATIC_FILES: { path: string; holds: string; pick?: (data: unknown) => unk
 
 const ENDPOINTS: { call: string; what: string; file: string; pick?: (data: unknown) => unknown }[] = [
   {
-    call: 'GET /providers?q=leeds&limit=2',
-    what: 'A page of providers, filtered the same way as Explore.',
-    file: 'providers.json',
-    pick: (data) => (Array.isArray(data) ? { items: data.slice(0, 2), total: data.length, limit: 2, offset: 0 } : data),
-  },
-  {
-    call: 'GET /providers/1',
-    what: 'One provider with its CQC rating.',
-    file: 'providers.json',
-    pick: (data) => (Array.isArray(data) ? data.find((item) => (item as { provider?: { id?: number } }).provider?.id === 1) : data),
+    call: 'GET /directory',
+    what: 'The index for the split provider directory.',
+    file: 'directory/index.json',
+    pick: (data) => {
+      const index = data as {
+        total?: number;
+        regions?: { name?: string; count?: number }[];
+      };
+      return { total: index.total, regions: index.regions?.slice(0, 2) };
+    },
   },
   { call: 'GET /coverage', what: 'The provider totals on the coverage page.', file: 'coverage.json' },
   { call: 'GET /filters', what: 'The values in the Explore filter controls.', file: 'filters.json' },
@@ -192,6 +206,11 @@ export function ApiPage() {
             </tbody>
           </table>
         </div>
+        <p className="fine">
+          The provider directory is split into one file per region and provider type, and lookup
+          files map a provider id to its file. The full directory is 325,225 rows, so loading it in
+          one file would be slow on a phone.
+        </p>
         <p className="fine">
           The CSV downloads on the <a href="#/downloads">downloads page</a> hold the same rows in a
           table.

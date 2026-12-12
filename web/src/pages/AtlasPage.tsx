@@ -1,27 +1,51 @@
-import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { fetchCoverage, fetchProviders, mapQuery } from '../api/client';
+import { fetchCoverage, fetchDirectoryIndex, loadDirectoryRegion } from '../api/client';
 import { HeadlineStrip } from '../components/HeadlineStrip';
 import { Legend } from '../components/Legend';
 import { MapView } from '../components/MapView';
 import { formatNumber, groupFor } from '../lib/format';
+import { parseBbox } from '../lib/filters';
 import { useDebouncedValue } from '../lib/useDebounced';
+
+const MAP_LIMIT = 500;
 
 export function AtlasPage() {
   const [bbox, setBbox] = useState('');
   const debouncedBbox = useDebouncedValue(bbox, 400);
+  const [region, setRegion] = useState('');
   const [hidden, setHidden] = useState<Set<string>>(new Set());
 
   const { data: coverage } = useQuery({ queryKey: ['coverage'], queryFn: fetchCoverage });
-  const { data: page, isPending, isError } = useQuery({
-    queryKey: ['map', debouncedBbox],
-    queryFn: () => fetchProviders(mapQuery(debouncedBbox)),
-    enabled: debouncedBbox.length > 0,
-    placeholderData: keepPreviousData,
+  const { data: directory } = useQuery({
+    queryKey: ['directory-index'],
+    queryFn: fetchDirectoryIndex,
+  });
+  const { data: loaded, isPending } = useQuery({
+    queryKey: ['directory-region', region],
+    queryFn: () => loadDirectoryRegion(region),
+    enabled: Boolean(region),
+    staleTime: Infinity,
   });
 
-  const points = page?.items ?? [];
+  const points = useMemo(() => {
+    const box = parseBbox(debouncedBbox);
+    const inView = (loaded ?? [])
+      .map((detail) => detail.provider)
+      .filter((provider) => provider.lat !== null && provider.lon !== null)
+      .filter((provider) => {
+        if (!box) return true;
+        return (
+          provider.lat! >= box.minLat &&
+          provider.lat! <= box.maxLat &&
+          provider.lon! >= box.minLon &&
+          provider.lon! <= box.maxLon
+        );
+      });
+    return inView.slice(0, MAP_LIMIT);
+  }, [loaded, debouncedBbox]);
+
   const counts = useMemo(() => {
     const tally = new Map<string, number>();
     for (const provider of points) {
@@ -51,17 +75,37 @@ export function AtlasPage() {
           <Link to="/explore">Explore</Link>, or read the shape of the country in{' '}
           <Link to="/coverage">Coverage</Link>.
         </p>
+        <div className="field atlas-region">
+          <label htmlFor="atlas-region">Region to load</label>
+          <select
+            id="atlas-region"
+            value={region}
+            onChange={(event) => {
+              setRegion(event.target.value);
+              setBbox('');
+            }}
+          >
+            <option value="">Choose a region…</option>
+            {directory?.regions.map((item) => (
+              <option key={item.slug} value={item.slug}>
+                {item.name} ({formatNumber(item.count)})
+              </option>
+            ))}
+          </select>
+        </div>
       </section>
 
       <section className="map-section" aria-label="Map of providers">
         <div className="container map-caption">
           <span className="label">Providers in view</span>
           <span className="map-count">
-            {isPending && !page
-              ? 'Loading…'
-              : page
-                ? `${formatNumber(page.items.length)} of ${formatNumber(page.total)}`
-                : '—'}
+            {!region
+              ? '—'
+              : isPending && !loaded
+                ? 'Loading…'
+                : loaded
+                  ? `${formatNumber(points.length)} of ${formatNumber(loaded.length)} loaded`
+                  : '—'}
           </span>
         </div>
         <div className="map-frame">
@@ -70,9 +114,9 @@ export function AtlasPage() {
         </div>
         <div className="container map-foot">
           <p>
-            {isError
-              ? 'The map could not load providers. Check the API or the static data files.'
-              : 'Move or zoom the map to load providers in the current view. Up to 500 dots are drawn at once.'}
+            {!region
+              ? 'Choose a region to load its providers. The directory is split by region and service type so it opens fast on a phone.'
+              : `Up to ${MAP_LIMIT} dots are drawn from the loaded region. Move or zoom the map to change what is in view.`}
           </p>
           <p className="fine">
             Dots are individual ODS organisations and CQC locations with a postcode coordinate.

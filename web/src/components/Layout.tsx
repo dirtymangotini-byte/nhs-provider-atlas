@@ -38,7 +38,7 @@ export function Layout() {
         </nav>
         {mode === 'static' && (
           <span className="sample-chip" title={meta?.note}>
-            Demo directory{meta ? ` · ${meta.providers.toLocaleString('en-GB')}` : ''}
+            Provider directory{meta ? ` · ${meta.providers.toLocaleString('en-GB')}` : ''}
           </span>
         )}
       </header>

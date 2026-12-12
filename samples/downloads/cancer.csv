@@ -1,0 +1,1239 @@
+trust_code,trust_name,period,measure,label,value,unit
+R0A,Manchester University NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,66.9,%
+R0A,Manchester University NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,64.0,%
+R0A,Manchester University NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,66.0,%
+R0A,Manchester University NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,73.2,%
+R0A,Manchester University NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,70.1,%
+R0A,Manchester University NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,73.8,%
+R0A,Manchester University NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,76.5,%
+R0A,Manchester University NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,73.1,%
+R0A,Manchester University NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,77.1,%
+R0A,Manchester University NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,71.8,%
+R0B,South Tyneside And Sunderland NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,74.9,%
+R0B,South Tyneside And Sunderland NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,73.8,%
+R0B,South Tyneside And Sunderland NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,78.5,%
+R0B,South Tyneside And Sunderland NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,79.3,%
+R0B,South Tyneside And Sunderland NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,78.9,%
+R0B,South Tyneside And Sunderland NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,77.1,%
+R0B,South Tyneside And Sunderland NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,75.4,%
+R0B,South Tyneside And Sunderland NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,74.0,%
+R0B,South Tyneside And Sunderland NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,81.9,%
+R0B,South Tyneside And Sunderland NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,70.6,%
+R0D,University Hospitals Dorset NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,69.7,%
+R0D,University Hospitals Dorset NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,73.1,%
+R0D,University Hospitals Dorset NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,72.4,%
+R0D,University Hospitals Dorset NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,75.8,%
+R0D,University Hospitals Dorset NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,63.6,%
+R0D,University Hospitals Dorset NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,67.7,%
+R0D,University Hospitals Dorset NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,71.3,%
+R0D,University Hospitals Dorset NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,66.7,%
+R0D,University Hospitals Dorset NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,70.1,%
+R0D,University Hospitals Dorset NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,69.0,%
+R1D,Shropshire Community Health NHS Trust,2026-04,cancer_62d,Cancer 62-day standard,100.0,%
+R1F,Isle Of Wight NHS Trust,2025-04,cancer_62d,Cancer 62-day standard,70.4,%
+R1F,Isle Of Wight NHS Trust,2025-10,cancer_62d,Cancer 62-day standard,70.2,%
+R1F,Isle Of Wight NHS Trust,2025-11,cancer_62d,Cancer 62-day standard,71.2,%
+R1F,Isle Of Wight NHS Trust,2025-12,cancer_62d,Cancer 62-day standard,68.3,%
+R1F,Isle Of Wight NHS Trust,2026-01,cancer_62d,Cancer 62-day standard,68.2,%
+R1F,Isle Of Wight NHS Trust,2026-02,cancer_62d,Cancer 62-day standard,61.7,%
+R1F,Isle Of Wight NHS Trust,2026-03,cancer_62d,Cancer 62-day standard,72.0,%
+R1F,Isle Of Wight NHS Trust,2026-04,cancer_62d,Cancer 62-day standard,70.3,%
+R1F,Isle Of Wight NHS Trust,2026-08,cancer_62d,Cancer 62-day standard,70.5,%
+R1F,Isle Of Wight NHS Trust,2026-09,cancer_62d,Cancer 62-day standard,66.4,%
+R1H,Barts Health NHS Trust,2025-04,cancer_62d,Cancer 62-day standard,77.9,%
+R1H,Barts Health NHS Trust,2025-10,cancer_62d,Cancer 62-day standard,79.1,%
+R1H,Barts Health NHS Trust,2025-11,cancer_62d,Cancer 62-day standard,80.4,%
+R1H,Barts Health NHS Trust,2025-12,cancer_62d,Cancer 62-day standard,82.1,%
+R1H,Barts Health NHS Trust,2026-01,cancer_62d,Cancer 62-day standard,80.4,%
+R1H,Barts Health NHS Trust,2026-02,cancer_62d,Cancer 62-day standard,80.3,%
+R1H,Barts Health NHS Trust,2026-03,cancer_62d,Cancer 62-day standard,84.1,%
+R1H,Barts Health NHS Trust,2026-04,cancer_62d,Cancer 62-day standard,80.8,%
+R1H,Barts Health NHS Trust,2026-08,cancer_62d,Cancer 62-day standard,80.8,%
+R1H,Barts Health NHS Trust,2026-09,cancer_62d,Cancer 62-day standard,81.8,%
+R1K,London North West University Healthcare NHS Trust,2025-04,cancer_62d,Cancer 62-day standard,81.5,%
+R1K,London North West University Healthcare NHS Trust,2025-10,cancer_62d,Cancer 62-day standard,82.6,%
+R1K,London North West University Healthcare NHS Trust,2025-11,cancer_62d,Cancer 62-day standard,86.4,%
+R1K,London North West University Healthcare NHS Trust,2025-12,cancer_62d,Cancer 62-day standard,86.6,%
+R1K,London North West University Healthcare NHS Trust,2026-01,cancer_62d,Cancer 62-day standard,73.9,%
+R1K,London North West University Healthcare NHS Trust,2026-02,cancer_62d,Cancer 62-day standard,74.4,%
+R1K,London North West University Healthcare NHS Trust,2026-03,cancer_62d,Cancer 62-day standard,81.8,%
+R1K,London North West University Healthcare NHS Trust,2026-04,cancer_62d,Cancer 62-day standard,83.1,%
+R1K,London North West University Healthcare NHS Trust,2026-08,cancer_62d,Cancer 62-day standard,86.5,%
+R1K,London North West University Healthcare NHS Trust,2026-09,cancer_62d,Cancer 62-day standard,81.1,%
+RA2,Royal Surrey NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,80.6,%
+RA2,Royal Surrey NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,83.4,%
+RA2,Royal Surrey NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,82.4,%
+RA2,Royal Surrey NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,82.9,%
+RA2,Royal Surrey NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,80.3,%
+RA2,Royal Surrey NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,82.3,%
+RA2,Royal Surrey NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,84.5,%
+RA2,Royal Surrey NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,80.0,%
+RA2,Royal Surrey NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,88.9,%
+RA2,Royal Surrey NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,77.3,%
+RA7,Bristol NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,75.7,%
+RA7,Bristol NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,77.2,%
+RA7,Bristol NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,76.8,%
+RA7,Bristol NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,76.7,%
+RA7,Bristol NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,73.3,%
+RA7,Bristol NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,72.5,%
+RA7,Bristol NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,72.7,%
+RA7,Bristol NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,73.5,%
+RA7,Bristol NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,75.0,%
+RA7,Bristol NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,72.9,%
+RA9,Torbay And South Devon NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,67.4,%
+RA9,Torbay And South Devon NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,69.8,%
+RA9,Torbay And South Devon NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,70.5,%
+RA9,Torbay And South Devon NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,79.7,%
+RA9,Torbay And South Devon NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,75.2,%
+RA9,Torbay And South Devon NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,68.1,%
+RA9,Torbay And South Devon NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,60.0,%
+RA9,Torbay And South Devon NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,59.6,%
+RA9,Torbay And South Devon NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,70.0,%
+RA9,Torbay And South Devon NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,63.7,%
+RAE,Bradford Teaching Hospitals NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,72.8,%
+RAE,Bradford Teaching Hospitals NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,72.3,%
+RAE,Bradford Teaching Hospitals NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,74.0,%
+RAE,Bradford Teaching Hospitals NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,76.4,%
+RAE,Bradford Teaching Hospitals NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,69.3,%
+RAE,Bradford Teaching Hospitals NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,67.3,%
+RAE,Bradford Teaching Hospitals NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,78.8,%
+RAE,Bradford Teaching Hospitals NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,73.6,%
+RAE,Bradford Teaching Hospitals NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,74.1,%
+RAE,Bradford Teaching Hospitals NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,74.5,%
+RAJ,Mid And South Essex NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,47.9,%
+RAJ,Mid And South Essex NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,47.6,%
+RAJ,Mid And South Essex NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,53.1,%
+RAJ,Mid And South Essex NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,50.4,%
+RAJ,Mid And South Essex NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,47.3,%
+RAJ,Mid And South Essex NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,53.3,%
+RAJ,Mid And South Essex NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,54.3,%
+RAJ,Mid And South Essex NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,50.6,%
+RAJ,Mid And South Essex NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,55.1,%
+RAJ,Mid And South Essex NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,49.5,%
+RAL,Royal Free London NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,72.4,%
+RAL,Royal Free London NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,78.5,%
+RAL,Royal Free London NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,76.8,%
+RAL,Royal Free London NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,80.2,%
+RAL,Royal Free London NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,84.8,%
+RAL,Royal Free London NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,81.4,%
+RAL,Royal Free London NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,84.9,%
+RAL,Royal Free London NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,82.0,%
+RAL,Royal Free London NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,86.0,%
+RAL,Royal Free London NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,85.4,%
+RAS,The Hillingdon Hospitals NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,69.4,%
+RAS,The Hillingdon Hospitals NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,76.7,%
+RAS,The Hillingdon Hospitals NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,71.1,%
+RAS,The Hillingdon Hospitals NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,66.2,%
+RAS,The Hillingdon Hospitals NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,66.7,%
+RAS,The Hillingdon Hospitals NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,70.5,%
+RAS,The Hillingdon Hospitals NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,72.0,%
+RAS,The Hillingdon Hospitals NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,78.4,%
+RAS,The Hillingdon Hospitals NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,75.5,%
+RAS,The Hillingdon Hospitals NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,83.4,%
+RAT,North East London NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,0.0,%
+RAX,Kingston And Richmond NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,80.4,%
+RAX,Kingston And Richmond NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,77.5,%
+RAX,Kingston And Richmond NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,81.9,%
+RAX,Kingston And Richmond NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,79.5,%
+RAX,Kingston And Richmond NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,86.2,%
+RAX,Kingston And Richmond NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,75.9,%
+RAX,Kingston And Richmond NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,85.1,%
+RAX,Kingston And Richmond NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,78.7,%
+RAX,Kingston And Richmond NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,77.2,%
+RAX,Kingston And Richmond NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,79.7,%
+RBD,Dorset County Hospital NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,71.4,%
+RBD,Dorset County Hospital NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,72.6,%
+RBD,Dorset County Hospital NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,66.2,%
+RBD,Dorset County Hospital NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,76.3,%
+RBD,Dorset County Hospital NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,72.8,%
+RBD,Dorset County Hospital NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,76.4,%
+RBD,Dorset County Hospital NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,73.7,%
+RBD,Dorset County Hospital NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,68.5,%
+RBD,Dorset County Hospital NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,77.6,%
+RBD,Dorset County Hospital NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,72.0,%
+RBK,Walsall Healthcare NHS Trust,2025-04,cancer_62d,Cancer 62-day standard,76.7,%
+RBK,Walsall Healthcare NHS Trust,2025-10,cancer_62d,Cancer 62-day standard,71.3,%
+RBK,Walsall Healthcare NHS Trust,2025-11,cancer_62d,Cancer 62-day standard,72.1,%
+RBK,Walsall Healthcare NHS Trust,2025-12,cancer_62d,Cancer 62-day standard,74.1,%
+RBK,Walsall Healthcare NHS Trust,2026-01,cancer_62d,Cancer 62-day standard,63.6,%
+RBK,Walsall Healthcare NHS Trust,2026-02,cancer_62d,Cancer 62-day standard,77.3,%
+RBK,Walsall Healthcare NHS Trust,2026-03,cancer_62d,Cancer 62-day standard,80.6,%
+RBK,Walsall Healthcare NHS Trust,2026-04,cancer_62d,Cancer 62-day standard,77.4,%
+RBK,Walsall Healthcare NHS Trust,2026-08,cancer_62d,Cancer 62-day standard,77.0,%
+RBK,Walsall Healthcare NHS Trust,2026-09,cancer_62d,Cancer 62-day standard,74.3,%
+RBL,Wirral University Teaching Hospital NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,74.5,%
+RBL,Wirral University Teaching Hospital NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,73.3,%
+RBL,Wirral University Teaching Hospital NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,72.5,%
+RBL,Wirral University Teaching Hospital NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,70.2,%
+RBL,Wirral University Teaching Hospital NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,70.9,%
+RBL,Wirral University Teaching Hospital NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,74.5,%
+RBL,Wirral University Teaching Hospital NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,75.4,%
+RBL,Wirral University Teaching Hospital NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,77.6,%
+RBL,Wirral University Teaching Hospital NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,78.2,%
+RBL,Wirral University Teaching Hospital NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,77.2,%
+RBN,Mersey And West Lancashire Teaching Hospitals NHS Trust,2025-04,cancer_62d,Cancer 62-day standard,79.3,%
+RBN,Mersey And West Lancashire Teaching Hospitals NHS Trust,2025-10,cancer_62d,Cancer 62-day standard,75.6,%
+RBN,Mersey And West Lancashire Teaching Hospitals NHS Trust,2025-11,cancer_62d,Cancer 62-day standard,78.3,%
+RBN,Mersey And West Lancashire Teaching Hospitals NHS Trust,2025-12,cancer_62d,Cancer 62-day standard,80.5,%
+RBN,Mersey And West Lancashire Teaching Hospitals NHS Trust,2026-01,cancer_62d,Cancer 62-day standard,78.3,%
+RBN,Mersey And West Lancashire Teaching Hospitals NHS Trust,2026-02,cancer_62d,Cancer 62-day standard,80.3,%
+RBN,Mersey And West Lancashire Teaching Hospitals NHS Trust,2026-03,cancer_62d,Cancer 62-day standard,85.8,%
+RBN,Mersey And West Lancashire Teaching Hospitals NHS Trust,2026-04,cancer_62d,Cancer 62-day standard,78.1,%
+RBN,Mersey And West Lancashire Teaching Hospitals NHS Trust,2026-08,cancer_62d,Cancer 62-day standard,80.7,%
+RBN,Mersey And West Lancashire Teaching Hospitals NHS Trust,2026-09,cancer_62d,Cancer 62-day standard,72.9,%
+RBS,Alder Hey Children's NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,100.0,%
+RBS,Alder Hey Children's NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,100.0,%
+RBS,Alder Hey Children's NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,100.0,%
+RBS,Alder Hey Children's NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,100.0,%
+RBS,Alder Hey Children's NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,100.0,%
+RBS,Alder Hey Children's NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,100.0,%
+RBS,Alder Hey Children's NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,100.0,%
+RBS,Alder Hey Children's NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,100.0,%
+RBS,Alder Hey Children's NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,100.0,%
+RBT,Mid Cheshire Hospitals NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,66.9,%
+RBT,Mid Cheshire Hospitals NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,54.5,%
+RBT,Mid Cheshire Hospitals NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,56.0,%
+RBT,Mid Cheshire Hospitals NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,71.4,%
+RBT,Mid Cheshire Hospitals NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,61.6,%
+RBT,Mid Cheshire Hospitals NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,62.2,%
+RBT,Mid Cheshire Hospitals NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,75.6,%
+RBT,Mid Cheshire Hospitals NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,72.0,%
+RBT,Mid Cheshire Hospitals NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,73.7,%
+RBT,Mid Cheshire Hospitals NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,72.5,%
+RC9,Bedfordshire Hospitals NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,69.6,%
+RC9,Bedfordshire Hospitals NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,70.7,%
+RC9,Bedfordshire Hospitals NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,69.7,%
+RC9,Bedfordshire Hospitals NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,71.2,%
+RC9,Bedfordshire Hospitals NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,64.8,%
+RC9,Bedfordshire Hospitals NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,65.7,%
+RC9,Bedfordshire Hospitals NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,69.2,%
+RC9,Bedfordshire Hospitals NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,63.7,%
+RC9,Bedfordshire Hospitals NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,61.4,%
+RC9,Bedfordshire Hospitals NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,64.9,%
+RCB,York And Scarborough Teaching Hospitals NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,66.6,%
+RCB,York And Scarborough Teaching Hospitals NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,63.3,%
+RCB,York And Scarborough Teaching Hospitals NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,66.5,%
+RCB,York And Scarborough Teaching Hospitals NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,62.6,%
+RCB,York And Scarborough Teaching Hospitals NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,66.0,%
+RCB,York And Scarborough Teaching Hospitals NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,70.9,%
+RCB,York And Scarborough Teaching Hospitals NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,72.4,%
+RCB,York And Scarborough Teaching Hospitals NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,71.5,%
+RCB,York And Scarborough Teaching Hospitals NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,71.8,%
+RCB,York And Scarborough Teaching Hospitals NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,69.1,%
+RCD,Harrogate And District NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,80.8,%
+RCD,Harrogate And District NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,76.9,%
+RCD,Harrogate And District NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,79.8,%
+RCD,Harrogate And District NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,82.6,%
+RCD,Harrogate And District NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,84.8,%
+RCD,Harrogate And District NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,81.0,%
+RCD,Harrogate And District NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,84.3,%
+RCD,Harrogate And District NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,82.0,%
+RCD,Harrogate And District NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,80.3,%
+RCD,Harrogate And District NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,83.9,%
+RCF,Airedale NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,78.5,%
+RCF,Airedale NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,82.4,%
+RCF,Airedale NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,74.5,%
+RCF,Airedale NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,65.7,%
+RCF,Airedale NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,79.7,%
+RCF,Airedale NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,72.2,%
+RCF,Airedale NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,81.5,%
+RCF,Airedale NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,83.0,%
+RCF,Airedale NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,89.0,%
+RCF,Airedale NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,81.3,%
+RCU,Sheffield Children's NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,94.9,%
+RCU,Sheffield Children's NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,100.0,%
+RCU,Sheffield Children's NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,100.0,%
+RCU,Sheffield Children's NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,100.0,%
+RCU,Sheffield Children's NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,100.0,%
+RCU,Sheffield Children's NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,100.0,%
+RCU,Sheffield Children's NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,100.0,%
+RCU,Sheffield Children's NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,97.1,%
+RCU,Sheffield Children's NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,50.0,%
+RCU,Sheffield Children's NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,100.0,%
+RCX,"The Queen Elizabeth Hospital, King's Lynn, NHS Foundation Trust",2025-04,cancer_62d,Cancer 62-day standard,55.0,%
+RCX,"The Queen Elizabeth Hospital, King's Lynn, NHS Foundation Trust",2025-10,cancer_62d,Cancer 62-day standard,62.7,%
+RCX,"The Queen Elizabeth Hospital, King's Lynn, NHS Foundation Trust",2025-11,cancer_62d,Cancer 62-day standard,57.6,%
+RCX,"The Queen Elizabeth Hospital, King's Lynn, NHS Foundation Trust",2025-12,cancer_62d,Cancer 62-day standard,58.8,%
+RCX,"The Queen Elizabeth Hospital, King's Lynn, NHS Foundation Trust",2026-01,cancer_62d,Cancer 62-day standard,57.1,%
+RCX,"The Queen Elizabeth Hospital, King's Lynn, NHS Foundation Trust",2026-02,cancer_62d,Cancer 62-day standard,55.4,%
+RCX,"The Queen Elizabeth Hospital, King's Lynn, NHS Foundation Trust",2026-03,cancer_62d,Cancer 62-day standard,58.2,%
+RCX,"The Queen Elizabeth Hospital, King's Lynn, NHS Foundation Trust",2026-04,cancer_62d,Cancer 62-day standard,56.8,%
+RCX,"The Queen Elizabeth Hospital, King's Lynn, NHS Foundation Trust",2026-08,cancer_62d,Cancer 62-day standard,65.0,%
+RCX,"The Queen Elizabeth Hospital, King's Lynn, NHS Foundation Trust",2026-09,cancer_62d,Cancer 62-day standard,63.7,%
+RD1,Royal United Hospitals Bath NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,64.9,%
+RD1,Royal United Hospitals Bath NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,64.5,%
+RD1,Royal United Hospitals Bath NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,55.8,%
+RD1,Royal United Hospitals Bath NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,65.8,%
+RD1,Royal United Hospitals Bath NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,57.5,%
+RD1,Royal United Hospitals Bath NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,61.3,%
+RD1,Royal United Hospitals Bath NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,68.9,%
+RD1,Royal United Hospitals Bath NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,68.1,%
+RD1,Royal United Hospitals Bath NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,69.9,%
+RD1,Royal United Hospitals Bath NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,59.3,%
+RD8,Milton Keynes University Hospital NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,66.2,%
+RD8,Milton Keynes University Hospital NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,61.4,%
+RD8,Milton Keynes University Hospital NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,65.1,%
+RD8,Milton Keynes University Hospital NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,69.6,%
+RD8,Milton Keynes University Hospital NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,62.1,%
+RD8,Milton Keynes University Hospital NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,65.7,%
+RD8,Milton Keynes University Hospital NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,65.3,%
+RD8,Milton Keynes University Hospital NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,62.2,%
+RD8,Milton Keynes University Hospital NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,60.2,%
+RD8,Milton Keynes University Hospital NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,68.5,%
+RDE,East Suffolk And North Essex NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,67.3,%
+RDE,East Suffolk And North Essex NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,59.6,%
+RDE,East Suffolk And North Essex NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,64.7,%
+RDE,East Suffolk And North Essex NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,71.7,%
+RDE,East Suffolk And North Essex NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,67.6,%
+RDE,East Suffolk And North Essex NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,63.3,%
+RDE,East Suffolk And North Essex NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,65.8,%
+RDE,East Suffolk And North Essex NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,67.3,%
+RDE,East Suffolk And North Essex NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,64.7,%
+RDE,East Suffolk And North Essex NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,69.7,%
+RDR,Sussex Community NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,25.0,%
+RDR,Sussex Community NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,0.0,%
+RDU,Frimley Health NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,79.7,%
+RDU,Frimley Health NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,78.6,%
+RDU,Frimley Health NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,77.3,%
+RDU,Frimley Health NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,82.8,%
+RDU,Frimley Health NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,83.7,%
+RDU,Frimley Health NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,85.5,%
+RDU,Frimley Health NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,82.7,%
+RDU,Frimley Health NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,81.7,%
+RDU,Frimley Health NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,84.7,%
+RDU,Frimley Health NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,86.3,%
+REF,Royal Cornwall Hospitals NHS Trust,2025-04,cancer_62d,Cancer 62-day standard,80.8,%
+REF,Royal Cornwall Hospitals NHS Trust,2025-10,cancer_62d,Cancer 62-day standard,82.4,%
+REF,Royal Cornwall Hospitals NHS Trust,2025-11,cancer_62d,Cancer 62-day standard,80.4,%
+REF,Royal Cornwall Hospitals NHS Trust,2025-12,cancer_62d,Cancer 62-day standard,83.1,%
+REF,Royal Cornwall Hospitals NHS Trust,2026-01,cancer_62d,Cancer 62-day standard,73.7,%
+REF,Royal Cornwall Hospitals NHS Trust,2026-02,cancer_62d,Cancer 62-day standard,74.6,%
+REF,Royal Cornwall Hospitals NHS Trust,2026-03,cancer_62d,Cancer 62-day standard,75.7,%
+REF,Royal Cornwall Hospitals NHS Trust,2026-04,cancer_62d,Cancer 62-day standard,78.6,%
+REF,Royal Cornwall Hospitals NHS Trust,2026-08,cancer_62d,Cancer 62-day standard,78.7,%
+REF,Royal Cornwall Hospitals NHS Trust,2026-09,cancer_62d,Cancer 62-day standard,78.6,%
+REM,Liverpool University Hospitals NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,72.8,%
+REM,Liverpool University Hospitals NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,75.8,%
+REM,Liverpool University Hospitals NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,73.2,%
+REM,Liverpool University Hospitals NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,74.0,%
+REM,Liverpool University Hospitals NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,66.2,%
+REM,Liverpool University Hospitals NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,69.4,%
+REM,Liverpool University Hospitals NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,76.8,%
+REM,Liverpool University Hospitals NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,71.8,%
+REM,Liverpool University Hospitals NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,73.6,%
+REM,Liverpool University Hospitals NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,70.3,%
+REP,Liverpool Women's NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,48.7,%
+REP,Liverpool Women's NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,55.6,%
+REP,Liverpool Women's NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,62.3,%
+REP,Liverpool Women's NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,53.6,%
+REP,Liverpool Women's NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,40.0,%
+REP,Liverpool Women's NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,62.7,%
+REP,Liverpool Women's NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,65.1,%
+REP,Liverpool Women's NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,61.8,%
+REP,Liverpool Women's NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,68.4,%
+REP,Liverpool Women's NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,60.0,%
+RF4,"Barking, Havering And Redbridge University Hospitals NHS Trust",2025-04,cancer_62d,Cancer 62-day standard,71.3,%
+RF4,"Barking, Havering And Redbridge University Hospitals NHS Trust",2025-10,cancer_62d,Cancer 62-day standard,74.4,%
+RF4,"Barking, Havering And Redbridge University Hospitals NHS Trust",2025-11,cancer_62d,Cancer 62-day standard,70.8,%
+RF4,"Barking, Havering And Redbridge University Hospitals NHS Trust",2025-12,cancer_62d,Cancer 62-day standard,69.0,%
+RF4,"Barking, Havering And Redbridge University Hospitals NHS Trust",2026-01,cancer_62d,Cancer 62-day standard,61.1,%
+RF4,"Barking, Havering And Redbridge University Hospitals NHS Trust",2026-02,cancer_62d,Cancer 62-day standard,63.9,%
+RF4,"Barking, Havering And Redbridge University Hospitals NHS Trust",2026-03,cancer_62d,Cancer 62-day standard,66.8,%
+RF4,"Barking, Havering And Redbridge University Hospitals NHS Trust",2026-04,cancer_62d,Cancer 62-day standard,72.1,%
+RF4,"Barking, Havering And Redbridge University Hospitals NHS Trust",2026-08,cancer_62d,Cancer 62-day standard,74.2,%
+RF4,"Barking, Havering And Redbridge University Hospitals NHS Trust",2026-09,cancer_62d,Cancer 62-day standard,76.2,%
+RFF,Barnsley Hospital NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,73.1,%
+RFF,Barnsley Hospital NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,77.8,%
+RFF,Barnsley Hospital NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,76.1,%
+RFF,Barnsley Hospital NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,75.8,%
+RFF,Barnsley Hospital NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,72.6,%
+RFF,Barnsley Hospital NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,74.1,%
+RFF,Barnsley Hospital NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,64.8,%
+RFF,Barnsley Hospital NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,70.9,%
+RFF,Barnsley Hospital NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,68.4,%
+RFF,Barnsley Hospital NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,78.6,%
+RFR,The Rotherham NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,74.3,%
+RFR,The Rotherham NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,72.2,%
+RFR,The Rotherham NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,80.9,%
+RFR,The Rotherham NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,74.1,%
+RFR,The Rotherham NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,75.8,%
+RFR,The Rotherham NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,74.3,%
+RFR,The Rotherham NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,81.2,%
+RFR,The Rotherham NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,74.1,%
+RFR,The Rotherham NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,76.6,%
+RFR,The Rotherham NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,76.9,%
+RFS,Chesterfield Royal Hospital NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,69.4,%
+RFS,Chesterfield Royal Hospital NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,59.7,%
+RFS,Chesterfield Royal Hospital NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,63.7,%
+RFS,Chesterfield Royal Hospital NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,69.9,%
+RFS,Chesterfield Royal Hospital NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,68.5,%
+RFS,Chesterfield Royal Hospital NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,67.9,%
+RFS,Chesterfield Royal Hospital NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,72.7,%
+RFS,Chesterfield Royal Hospital NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,69.3,%
+RFS,Chesterfield Royal Hospital NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,64.4,%
+RFS,Chesterfield Royal Hospital NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,61.5,%
+RGN,North West Anglia NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,71.4,%
+RGN,North West Anglia NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,75.2,%
+RGN,North West Anglia NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,77.1,%
+RGN,North West Anglia NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,73.9,%
+RGN,North West Anglia NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,63.5,%
+RGN,North West Anglia NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,69.5,%
+RGN,North West Anglia NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,68.6,%
+RGN,North West Anglia NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,69.6,%
+RGN,North West Anglia NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,73.4,%
+RGN,North West Anglia NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,70.4,%
+RGP,James Paget University Hospitals NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,68.9,%
+RGP,James Paget University Hospitals NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,66.1,%
+RGP,James Paget University Hospitals NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,69.1,%
+RGP,James Paget University Hospitals NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,77.0,%
+RGP,James Paget University Hospitals NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,67.5,%
+RGP,James Paget University Hospitals NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,71.0,%
+RGP,James Paget University Hospitals NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,73.7,%
+RGP,James Paget University Hospitals NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,67.6,%
+RGP,James Paget University Hospitals NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,65.6,%
+RGP,James Paget University Hospitals NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,72.8,%
+RGR,West Suffolk NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,79.8,%
+RGR,West Suffolk NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,82.5,%
+RGR,West Suffolk NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,87.9,%
+RGR,West Suffolk NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,83.3,%
+RGR,West Suffolk NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,77.0,%
+RGR,West Suffolk NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,83.2,%
+RGR,West Suffolk NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,82.7,%
+RGR,West Suffolk NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,77.2,%
+RGR,West Suffolk NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,78.7,%
+RGR,West Suffolk NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,78.3,%
+RGT,Cambridge University Hospitals NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,71.0,%
+RGT,Cambridge University Hospitals NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,68.9,%
+RGT,Cambridge University Hospitals NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,74.4,%
+RGT,Cambridge University Hospitals NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,74.1,%
+RGT,Cambridge University Hospitals NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,65.6,%
+RGT,Cambridge University Hospitals NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,68.4,%
+RGT,Cambridge University Hospitals NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,72.8,%
+RGT,Cambridge University Hospitals NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,74.1,%
+RGT,Cambridge University Hospitals NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,75.1,%
+RGT,Cambridge University Hospitals NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,79.2,%
+RH5,Somerset NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,71.8,%
+RH5,Somerset NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,69.7,%
+RH5,Somerset NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,76.2,%
+RH5,Somerset NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,76.1,%
+RH5,Somerset NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,73.5,%
+RH5,Somerset NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,73.0,%
+RH5,Somerset NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,77.9,%
+RH5,Somerset NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,71.5,%
+RH5,Somerset NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,77.8,%
+RH5,Somerset NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,70.5,%
+RH8,Royal Devon University Healthcare NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,74.9,%
+RH8,Royal Devon University Healthcare NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,72.7,%
+RH8,Royal Devon University Healthcare NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,78.7,%
+RH8,Royal Devon University Healthcare NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,83.9,%
+RH8,Royal Devon University Healthcare NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,70.9,%
+RH8,Royal Devon University Healthcare NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,70.5,%
+RH8,Royal Devon University Healthcare NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,70.8,%
+RH8,Royal Devon University Healthcare NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,69.0,%
+RH8,Royal Devon University Healthcare NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,71.7,%
+RH8,Royal Devon University Healthcare NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,69.3,%
+RHM,University Hospital Southampton NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,75.5,%
+RHM,University Hospital Southampton NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,74.0,%
+RHM,University Hospital Southampton NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,75.8,%
+RHM,University Hospital Southampton NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,73.3,%
+RHM,University Hospital Southampton NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,76.9,%
+RHM,University Hospital Southampton NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,75.4,%
+RHM,University Hospital Southampton NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,79.3,%
+RHM,University Hospital Southampton NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,75.7,%
+RHM,University Hospital Southampton NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,78.3,%
+RHM,University Hospital Southampton NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,76.2,%
+RHQ,Sheffield Teaching Hospitals NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,49.8,%
+RHQ,Sheffield Teaching Hospitals NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,42.6,%
+RHQ,Sheffield Teaching Hospitals NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,48.5,%
+RHQ,Sheffield Teaching Hospitals NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,50.9,%
+RHQ,Sheffield Teaching Hospitals NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,47.7,%
+RHQ,Sheffield Teaching Hospitals NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,46.7,%
+RHQ,Sheffield Teaching Hospitals NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,57.5,%
+RHQ,Sheffield Teaching Hospitals NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,51.3,%
+RHQ,Sheffield Teaching Hospitals NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,52.1,%
+RHQ,Sheffield Teaching Hospitals NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,48.1,%
+RHU,Portsmouth Hospitals University NHS Trust,2025-04,cancer_62d,Cancer 62-day standard,71.1,%
+RHU,Portsmouth Hospitals University NHS Trust,2025-10,cancer_62d,Cancer 62-day standard,72.2,%
+RHU,Portsmouth Hospitals University NHS Trust,2025-11,cancer_62d,Cancer 62-day standard,73.8,%
+RHU,Portsmouth Hospitals University NHS Trust,2025-12,cancer_62d,Cancer 62-day standard,73.4,%
+RHU,Portsmouth Hospitals University NHS Trust,2026-01,cancer_62d,Cancer 62-day standard,68.3,%
+RHU,Portsmouth Hospitals University NHS Trust,2026-02,cancer_62d,Cancer 62-day standard,65.7,%
+RHU,Portsmouth Hospitals University NHS Trust,2026-03,cancer_62d,Cancer 62-day standard,72.3,%
+RHU,Portsmouth Hospitals University NHS Trust,2026-04,cancer_62d,Cancer 62-day standard,73.3,%
+RHU,Portsmouth Hospitals University NHS Trust,2026-08,cancer_62d,Cancer 62-day standard,73.8,%
+RHU,Portsmouth Hospitals University NHS Trust,2026-09,cancer_62d,Cancer 62-day standard,76.5,%
+RHW,Royal Berkshire NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,75.1,%
+RHW,Royal Berkshire NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,74.3,%
+RHW,Royal Berkshire NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,74.8,%
+RHW,Royal Berkshire NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,79.3,%
+RHW,Royal Berkshire NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,76.6,%
+RHW,Royal Berkshire NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,78.8,%
+RHW,Royal Berkshire NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,78.9,%
+RHW,Royal Berkshire NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,78.6,%
+RHW,Royal Berkshire NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,79.5,%
+RHW,Royal Berkshire NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,75.5,%
+RJ1,Guy's And St Thomas' NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,56.8,%
+RJ1,Guy's And St Thomas' NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,50.7,%
+RJ1,Guy's And St Thomas' NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,54.7,%
+RJ1,Guy's And St Thomas' NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,63.4,%
+RJ1,Guy's And St Thomas' NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,57.4,%
+RJ1,Guy's And St Thomas' NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,53.5,%
+RJ1,Guy's And St Thomas' NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,64.6,%
+RJ1,Guy's And St Thomas' NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,65.3,%
+RJ1,Guy's And St Thomas' NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,65.8,%
+RJ1,Guy's And St Thomas' NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,66.4,%
+RJ2,Lewisham And Greenwich NHS Trust,2025-04,cancer_62d,Cancer 62-day standard,66.3,%
+RJ2,Lewisham And Greenwich NHS Trust,2025-10,cancer_62d,Cancer 62-day standard,67.8,%
+RJ2,Lewisham And Greenwich NHS Trust,2025-11,cancer_62d,Cancer 62-day standard,65.6,%
+RJ2,Lewisham And Greenwich NHS Trust,2025-12,cancer_62d,Cancer 62-day standard,69.8,%
+RJ2,Lewisham And Greenwich NHS Trust,2026-01,cancer_62d,Cancer 62-day standard,55.5,%
+RJ2,Lewisham And Greenwich NHS Trust,2026-02,cancer_62d,Cancer 62-day standard,60.0,%
+RJ2,Lewisham And Greenwich NHS Trust,2026-03,cancer_62d,Cancer 62-day standard,74.8,%
+RJ2,Lewisham And Greenwich NHS Trust,2026-04,cancer_62d,Cancer 62-day standard,67.4,%
+RJ2,Lewisham And Greenwich NHS Trust,2026-08,cancer_62d,Cancer 62-day standard,71.5,%
+RJ2,Lewisham And Greenwich NHS Trust,2026-09,cancer_62d,Cancer 62-day standard,66.5,%
+RJ6,Croydon Health Services NHS Trust,2025-04,cancer_62d,Cancer 62-day standard,73.5,%
+RJ6,Croydon Health Services NHS Trust,2025-10,cancer_62d,Cancer 62-day standard,68.2,%
+RJ6,Croydon Health Services NHS Trust,2025-11,cancer_62d,Cancer 62-day standard,75.0,%
+RJ6,Croydon Health Services NHS Trust,2025-12,cancer_62d,Cancer 62-day standard,80.7,%
+RJ6,Croydon Health Services NHS Trust,2026-01,cancer_62d,Cancer 62-day standard,69.7,%
+RJ6,Croydon Health Services NHS Trust,2026-02,cancer_62d,Cancer 62-day standard,76.1,%
+RJ6,Croydon Health Services NHS Trust,2026-03,cancer_62d,Cancer 62-day standard,78.9,%
+RJ6,Croydon Health Services NHS Trust,2026-04,cancer_62d,Cancer 62-day standard,75.6,%
+RJ6,Croydon Health Services NHS Trust,2026-08,cancer_62d,Cancer 62-day standard,75.1,%
+RJ6,Croydon Health Services NHS Trust,2026-09,cancer_62d,Cancer 62-day standard,85.5,%
+RJ7,St George's University Hospitals NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,73.9,%
+RJ7,St George's University Hospitals NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,68.3,%
+RJ7,St George's University Hospitals NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,70.0,%
+RJ7,St George's University Hospitals NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,74.3,%
+RJ7,St George's University Hospitals NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,70.8,%
+RJ7,St George's University Hospitals NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,72.4,%
+RJ7,St George's University Hospitals NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,77.3,%
+RJ7,St George's University Hospitals NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,77.2,%
+RJ7,St George's University Hospitals NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,77.6,%
+RJ7,St George's University Hospitals NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,76.6,%
+RJC,South Warwickshire University NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,61.4,%
+RJC,South Warwickshire University NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,58.1,%
+RJC,South Warwickshire University NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,64.8,%
+RJC,South Warwickshire University NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,61.7,%
+RJC,South Warwickshire University NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,68.4,%
+RJC,South Warwickshire University NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,70.0,%
+RJC,South Warwickshire University NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,62.7,%
+RJC,South Warwickshire University NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,66.5,%
+RJC,South Warwickshire University NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,66.8,%
+RJC,South Warwickshire University NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,61.0,%
+RJE,University Hospitals Of North Midlands NHS Trust,2025-04,cancer_62d,Cancer 62-day standard,65.0,%
+RJE,University Hospitals Of North Midlands NHS Trust,2025-10,cancer_62d,Cancer 62-day standard,59.4,%
+RJE,University Hospitals Of North Midlands NHS Trust,2025-11,cancer_62d,Cancer 62-day standard,58.4,%
+RJE,University Hospitals Of North Midlands NHS Trust,2025-12,cancer_62d,Cancer 62-day standard,68.1,%
+RJE,University Hospitals Of North Midlands NHS Trust,2026-01,cancer_62d,Cancer 62-day standard,63.0,%
+RJE,University Hospitals Of North Midlands NHS Trust,2026-02,cancer_62d,Cancer 62-day standard,64.5,%
+RJE,University Hospitals Of North Midlands NHS Trust,2026-03,cancer_62d,Cancer 62-day standard,73.3,%
+RJE,University Hospitals Of North Midlands NHS Trust,2026-04,cancer_62d,Cancer 62-day standard,67.4,%
+RJE,University Hospitals Of North Midlands NHS Trust,2026-08,cancer_62d,Cancer 62-day standard,72.9,%
+RJE,University Hospitals Of North Midlands NHS Trust,2026-09,cancer_62d,Cancer 62-day standard,65.8,%
+RJL,Northern Lincolnshire And Goole NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,62.8,%
+RJL,Northern Lincolnshire And Goole NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,67.0,%
+RJL,Northern Lincolnshire And Goole NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,69.8,%
+RJL,Northern Lincolnshire And Goole NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,65.7,%
+RJL,Northern Lincolnshire And Goole NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,62.3,%
+RJL,Northern Lincolnshire And Goole NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,63.8,%
+RJL,Northern Lincolnshire And Goole NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,74.4,%
+RJL,Northern Lincolnshire And Goole NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,62.2,%
+RJL,Northern Lincolnshire And Goole NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,59.9,%
+RJL,Northern Lincolnshire And Goole NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,62.2,%
+RJN,East Cheshire NHS Trust,2025-04,cancer_62d,Cancer 62-day standard,69.5,%
+RJN,East Cheshire NHS Trust,2025-10,cancer_62d,Cancer 62-day standard,65.0,%
+RJN,East Cheshire NHS Trust,2025-11,cancer_62d,Cancer 62-day standard,72.8,%
+RJN,East Cheshire NHS Trust,2025-12,cancer_62d,Cancer 62-day standard,73.8,%
+RJN,East Cheshire NHS Trust,2026-01,cancer_62d,Cancer 62-day standard,71.5,%
+RJN,East Cheshire NHS Trust,2026-02,cancer_62d,Cancer 62-day standard,74.5,%
+RJN,East Cheshire NHS Trust,2026-03,cancer_62d,Cancer 62-day standard,72.7,%
+RJN,East Cheshire NHS Trust,2026-04,cancer_62d,Cancer 62-day standard,61.0,%
+RJN,East Cheshire NHS Trust,2026-08,cancer_62d,Cancer 62-day standard,59.2,%
+RJN,East Cheshire NHS Trust,2026-09,cancer_62d,Cancer 62-day standard,63.6,%
+RJR,Countess Of Chester Hospital NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,76.7,%
+RJR,Countess Of Chester Hospital NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,72.9,%
+RJR,Countess Of Chester Hospital NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,81.7,%
+RJR,Countess Of Chester Hospital NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,76.5,%
+RJR,Countess Of Chester Hospital NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,72.8,%
+RJR,Countess Of Chester Hospital NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,76.6,%
+RJR,Countess Of Chester Hospital NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,84.9,%
+RJR,Countess Of Chester Hospital NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,82.8,%
+RJR,Countess Of Chester Hospital NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,83.8,%
+RJR,Countess Of Chester Hospital NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,80.7,%
+RJZ,King's College Hospital NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,64.4,%
+RJZ,King's College Hospital NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,57.3,%
+RJZ,King's College Hospital NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,61.0,%
+RJZ,King's College Hospital NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,65.7,%
+RJZ,King's College Hospital NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,62.8,%
+RJZ,King's College Hospital NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,63.7,%
+RJZ,King's College Hospital NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,73.2,%
+RJZ,King's College Hospital NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,69.0,%
+RJZ,King's College Hospital NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,72.2,%
+RJZ,King's College Hospital NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,67.1,%
+RK5,Sherwood Forest Hospitals NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,66.9,%
+RK5,Sherwood Forest Hospitals NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,65.6,%
+RK5,Sherwood Forest Hospitals NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,75.4,%
+RK5,Sherwood Forest Hospitals NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,63.4,%
+RK5,Sherwood Forest Hospitals NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,68.8,%
+RK5,Sherwood Forest Hospitals NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,66.3,%
+RK5,Sherwood Forest Hospitals NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,69.5,%
+RK5,Sherwood Forest Hospitals NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,65.9,%
+RK5,Sherwood Forest Hospitals NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,66.8,%
+RK5,Sherwood Forest Hospitals NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,64.4,%
+RK9,University Hospitals Plymouth NHS Trust,2025-04,cancer_62d,Cancer 62-day standard,63.0,%
+RK9,University Hospitals Plymouth NHS Trust,2025-10,cancer_62d,Cancer 62-day standard,58.7,%
+RK9,University Hospitals Plymouth NHS Trust,2025-11,cancer_62d,Cancer 62-day standard,63.7,%
+RK9,University Hospitals Plymouth NHS Trust,2025-12,cancer_62d,Cancer 62-day standard,58.9,%
+RK9,University Hospitals Plymouth NHS Trust,2026-01,cancer_62d,Cancer 62-day standard,60.4,%
+RK9,University Hospitals Plymouth NHS Trust,2026-02,cancer_62d,Cancer 62-day standard,61.5,%
+RK9,University Hospitals Plymouth NHS Trust,2026-03,cancer_62d,Cancer 62-day standard,71.4,%
+RK9,University Hospitals Plymouth NHS Trust,2026-04,cancer_62d,Cancer 62-day standard,67.2,%
+RK9,University Hospitals Plymouth NHS Trust,2026-08,cancer_62d,Cancer 62-day standard,70.6,%
+RK9,University Hospitals Plymouth NHS Trust,2026-09,cancer_62d,Cancer 62-day standard,67.9,%
+RKB,University Hospitals Coventry And Warwickshire NHS Trust,2025-04,cancer_62d,Cancer 62-day standard,69.1,%
+RKB,University Hospitals Coventry And Warwickshire NHS Trust,2025-10,cancer_62d,Cancer 62-day standard,64.6,%
+RKB,University Hospitals Coventry And Warwickshire NHS Trust,2025-11,cancer_62d,Cancer 62-day standard,73.1,%
+RKB,University Hospitals Coventry And Warwickshire NHS Trust,2025-12,cancer_62d,Cancer 62-day standard,73.3,%
+RKB,University Hospitals Coventry And Warwickshire NHS Trust,2026-01,cancer_62d,Cancer 62-day standard,73.3,%
+RKB,University Hospitals Coventry And Warwickshire NHS Trust,2026-02,cancer_62d,Cancer 62-day standard,72.9,%
+RKB,University Hospitals Coventry And Warwickshire NHS Trust,2026-03,cancer_62d,Cancer 62-day standard,76.1,%
+RKB,University Hospitals Coventry And Warwickshire NHS Trust,2026-04,cancer_62d,Cancer 62-day standard,74.2,%
+RKB,University Hospitals Coventry And Warwickshire NHS Trust,2026-08,cancer_62d,Cancer 62-day standard,77.5,%
+RKB,University Hospitals Coventry And Warwickshire NHS Trust,2026-09,cancer_62d,Cancer 62-day standard,74.6,%
+RKE,Whittington Health NHS Trust,2025-04,cancer_62d,Cancer 62-day standard,81.0,%
+RKE,Whittington Health NHS Trust,2025-10,cancer_62d,Cancer 62-day standard,73.0,%
+RKE,Whittington Health NHS Trust,2025-11,cancer_62d,Cancer 62-day standard,84.1,%
+RKE,Whittington Health NHS Trust,2025-12,cancer_62d,Cancer 62-day standard,86.0,%
+RKE,Whittington Health NHS Trust,2026-01,cancer_62d,Cancer 62-day standard,74.8,%
+RKE,Whittington Health NHS Trust,2026-02,cancer_62d,Cancer 62-day standard,78.2,%
+RKE,Whittington Health NHS Trust,2026-03,cancer_62d,Cancer 62-day standard,82.9,%
+RKE,Whittington Health NHS Trust,2026-04,cancer_62d,Cancer 62-day standard,81.4,%
+RKE,Whittington Health NHS Trust,2026-08,cancer_62d,Cancer 62-day standard,84.0,%
+RKE,Whittington Health NHS Trust,2026-09,cancer_62d,Cancer 62-day standard,78.2,%
+RL4,The Royal Wolverhampton NHS Trust,2025-04,cancer_62d,Cancer 62-day standard,70.0,%
+RL4,The Royal Wolverhampton NHS Trust,2025-10,cancer_62d,Cancer 62-day standard,71.4,%
+RL4,The Royal Wolverhampton NHS Trust,2025-11,cancer_62d,Cancer 62-day standard,71.9,%
+RL4,The Royal Wolverhampton NHS Trust,2025-12,cancer_62d,Cancer 62-day standard,73.1,%
+RL4,The Royal Wolverhampton NHS Trust,2026-01,cancer_62d,Cancer 62-day standard,71.5,%
+RL4,The Royal Wolverhampton NHS Trust,2026-02,cancer_62d,Cancer 62-day standard,72.5,%
+RL4,The Royal Wolverhampton NHS Trust,2026-03,cancer_62d,Cancer 62-day standard,72.8,%
+RL4,The Royal Wolverhampton NHS Trust,2026-04,cancer_62d,Cancer 62-day standard,73.8,%
+RL4,The Royal Wolverhampton NHS Trust,2026-08,cancer_62d,Cancer 62-day standard,75.6,%
+RL4,The Royal Wolverhampton NHS Trust,2026-09,cancer_62d,Cancer 62-day standard,76.6,%
+RLQ,Wye Valley NHS Trust,2025-04,cancer_62d,Cancer 62-day standard,77.1,%
+RLQ,Wye Valley NHS Trust,2025-10,cancer_62d,Cancer 62-day standard,75.5,%
+RLQ,Wye Valley NHS Trust,2025-11,cancer_62d,Cancer 62-day standard,81.8,%
+RLQ,Wye Valley NHS Trust,2025-12,cancer_62d,Cancer 62-day standard,89.3,%
+RLQ,Wye Valley NHS Trust,2026-01,cancer_62d,Cancer 62-day standard,81.7,%
+RLQ,Wye Valley NHS Trust,2026-02,cancer_62d,Cancer 62-day standard,76.8,%
+RLQ,Wye Valley NHS Trust,2026-03,cancer_62d,Cancer 62-day standard,89.0,%
+RLQ,Wye Valley NHS Trust,2026-04,cancer_62d,Cancer 62-day standard,80.9,%
+RLQ,Wye Valley NHS Trust,2026-08,cancer_62d,Cancer 62-day standard,80.6,%
+RLQ,Wye Valley NHS Trust,2026-09,cancer_62d,Cancer 62-day standard,77.3,%
+RLT,George Eliot Hospital NHS Trust,2025-04,cancer_62d,Cancer 62-day standard,66.2,%
+RLT,George Eliot Hospital NHS Trust,2025-10,cancer_62d,Cancer 62-day standard,73.7,%
+RLT,George Eliot Hospital NHS Trust,2025-11,cancer_62d,Cancer 62-day standard,65.5,%
+RLT,George Eliot Hospital NHS Trust,2025-12,cancer_62d,Cancer 62-day standard,62.1,%
+RLT,George Eliot Hospital NHS Trust,2026-01,cancer_62d,Cancer 62-day standard,61.7,%
+RLT,George Eliot Hospital NHS Trust,2026-02,cancer_62d,Cancer 62-day standard,58.3,%
+RLT,George Eliot Hospital NHS Trust,2026-03,cancer_62d,Cancer 62-day standard,83.1,%
+RLT,George Eliot Hospital NHS Trust,2026-04,cancer_62d,Cancer 62-day standard,66.9,%
+RLT,George Eliot Hospital NHS Trust,2026-08,cancer_62d,Cancer 62-day standard,63.6,%
+RLT,George Eliot Hospital NHS Trust,2026-09,cancer_62d,Cancer 62-day standard,64.4,%
+RM1,Norfolk And Norwich University Hospitals NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,61.0,%
+RM1,Norfolk And Norwich University Hospitals NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,63.6,%
+RM1,Norfolk And Norwich University Hospitals NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,65.4,%
+RM1,Norfolk And Norwich University Hospitals NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,67.3,%
+RM1,Norfolk And Norwich University Hospitals NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,64.9,%
+RM1,Norfolk And Norwich University Hospitals NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,61.3,%
+RM1,Norfolk And Norwich University Hospitals NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,68.8,%
+RM1,Norfolk And Norwich University Hospitals NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,67.3,%
+RM1,Norfolk And Norwich University Hospitals NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,72.4,%
+RM1,Norfolk And Norwich University Hospitals NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,67.2,%
+RM3,Northern Care Alliance NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,74.9,%
+RM3,Northern Care Alliance NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,72.5,%
+RM3,Northern Care Alliance NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,78.6,%
+RM3,Northern Care Alliance NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,75.3,%
+RM3,Northern Care Alliance NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,75.8,%
+RM3,Northern Care Alliance NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,73.7,%
+RM3,Northern Care Alliance NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,79.8,%
+RM3,Northern Care Alliance NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,73.4,%
+RM3,Northern Care Alliance NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,68.5,%
+RM3,Northern Care Alliance NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,67.3,%
+RMC,Bolton NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,81.7,%
+RMC,Bolton NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,80.0,%
+RMC,Bolton NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,83.2,%
+RMC,Bolton NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,85.5,%
+RMC,Bolton NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,79.3,%
+RMC,Bolton NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,67.5,%
+RMC,Bolton NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,80.5,%
+RMC,Bolton NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,74.0,%
+RMC,Bolton NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,73.8,%
+RMC,Bolton NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,67.5,%
+RMP,Tameside And Glossop Integrated Care NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,80.0,%
+RMP,Tameside And Glossop Integrated Care NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,78.7,%
+RMP,Tameside And Glossop Integrated Care NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,76.8,%
+RMP,Tameside And Glossop Integrated Care NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,78.3,%
+RMP,Tameside And Glossop Integrated Care NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,79.0,%
+RMP,Tameside And Glossop Integrated Care NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,83.8,%
+RMP,Tameside And Glossop Integrated Care NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,83.3,%
+RMP,Tameside And Glossop Integrated Care NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,77.8,%
+RMP,Tameside And Glossop Integrated Care NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,79.7,%
+RMP,Tameside And Glossop Integrated Care NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,75.8,%
+RN3,Great Western Hospitals NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,68.3,%
+RN3,Great Western Hospitals NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,68.9,%
+RN3,Great Western Hospitals NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,66.5,%
+RN3,Great Western Hospitals NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,71.4,%
+RN3,Great Western Hospitals NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,63.6,%
+RN3,Great Western Hospitals NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,61.6,%
+RN3,Great Western Hospitals NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,71.1,%
+RN3,Great Western Hospitals NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,62.3,%
+RN3,Great Western Hospitals NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,64.4,%
+RN3,Great Western Hospitals NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,58.0,%
+RN5,Hampshire Hospitals NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,68.1,%
+RN5,Hampshire Hospitals NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,61.1,%
+RN5,Hampshire Hospitals NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,61.9,%
+RN5,Hampshire Hospitals NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,68.4,%
+RN5,Hampshire Hospitals NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,62.8,%
+RN5,Hampshire Hospitals NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,71.3,%
+RN5,Hampshire Hospitals NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,73.5,%
+RN5,Hampshire Hospitals NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,74.7,%
+RN5,Hampshire Hospitals NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,74.3,%
+RN5,Hampshire Hospitals NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,73.6,%
+RN7,Dartford And Gravesham NHS Trust,2025-04,cancer_62d,Cancer 62-day standard,65.4,%
+RN7,Dartford And Gravesham NHS Trust,2025-10,cancer_62d,Cancer 62-day standard,56.4,%
+RN7,Dartford And Gravesham NHS Trust,2025-11,cancer_62d,Cancer 62-day standard,60.3,%
+RN7,Dartford And Gravesham NHS Trust,2025-12,cancer_62d,Cancer 62-day standard,69.3,%
+RN7,Dartford And Gravesham NHS Trust,2026-01,cancer_62d,Cancer 62-day standard,66.5,%
+RN7,Dartford And Gravesham NHS Trust,2026-02,cancer_62d,Cancer 62-day standard,66.3,%
+RN7,Dartford And Gravesham NHS Trust,2026-03,cancer_62d,Cancer 62-day standard,74.1,%
+RN7,Dartford And Gravesham NHS Trust,2026-04,cancer_62d,Cancer 62-day standard,67.3,%
+RN7,Dartford And Gravesham NHS Trust,2026-08,cancer_62d,Cancer 62-day standard,65.0,%
+RN7,Dartford And Gravesham NHS Trust,2026-09,cancer_62d,Cancer 62-day standard,66.8,%
+RNA,The Dudley Group NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,77.1,%
+RNA,The Dudley Group NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,77.1,%
+RNA,The Dudley Group NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,75.0,%
+RNA,The Dudley Group NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,77.6,%
+RNA,The Dudley Group NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,73.7,%
+RNA,The Dudley Group NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,71.9,%
+RNA,The Dudley Group NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,78.6,%
+RNA,The Dudley Group NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,74.8,%
+RNA,The Dudley Group NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,73.4,%
+RNA,The Dudley Group NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,77.9,%
+RNN,North Cumbria Integrated Care NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,58.7,%
+RNN,North Cumbria Integrated Care NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,53.0,%
+RNN,North Cumbria Integrated Care NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,52.6,%
+RNN,North Cumbria Integrated Care NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,67.8,%
+RNN,North Cumbria Integrated Care NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,64.1,%
+RNN,North Cumbria Integrated Care NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,61.2,%
+RNN,North Cumbria Integrated Care NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,65.0,%
+RNN,North Cumbria Integrated Care NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,70.4,%
+RNN,North Cumbria Integrated Care NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,77.8,%
+RNN,North Cumbria Integrated Care NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,80.4,%
+RNQ,Kettering General Hospital NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,66.6,%
+RNQ,Kettering General Hospital NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,63.4,%
+RNQ,Kettering General Hospital NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,71.4,%
+RNQ,Kettering General Hospital NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,59.1,%
+RNQ,Kettering General Hospital NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,54.2,%
+RNQ,Kettering General Hospital NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,62.9,%
+RNQ,Kettering General Hospital NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,69.3,%
+RNQ,Kettering General Hospital NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,66.3,%
+RNQ,Kettering General Hospital NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,77.6,%
+RNQ,Kettering General Hospital NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,71.1,%
+RNS,Northampton General Hospital NHS Trust,2025-04,cancer_62d,Cancer 62-day standard,62.9,%
+RNS,Northampton General Hospital NHS Trust,2025-10,cancer_62d,Cancer 62-day standard,57.5,%
+RNS,Northampton General Hospital NHS Trust,2025-11,cancer_62d,Cancer 62-day standard,59.8,%
+RNS,Northampton General Hospital NHS Trust,2025-12,cancer_62d,Cancer 62-day standard,63.0,%
+RNS,Northampton General Hospital NHS Trust,2026-01,cancer_62d,Cancer 62-day standard,58.5,%
+RNS,Northampton General Hospital NHS Trust,2026-02,cancer_62d,Cancer 62-day standard,58.7,%
+RNS,Northampton General Hospital NHS Trust,2026-03,cancer_62d,Cancer 62-day standard,66.3,%
+RNS,Northampton General Hospital NHS Trust,2026-04,cancer_62d,Cancer 62-day standard,64.5,%
+RNS,Northampton General Hospital NHS Trust,2026-08,cancer_62d,Cancer 62-day standard,63.4,%
+RNS,Northampton General Hospital NHS Trust,2026-09,cancer_62d,Cancer 62-day standard,62.0,%
+RNZ,Salisbury NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,64.4,%
+RNZ,Salisbury NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,64.8,%
+RNZ,Salisbury NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,69.4,%
+RNZ,Salisbury NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,64.5,%
+RNZ,Salisbury NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,58.2,%
+RNZ,Salisbury NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,61.5,%
+RNZ,Salisbury NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,60.9,%
+RNZ,Salisbury NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,69.5,%
+RNZ,Salisbury NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,73.1,%
+RNZ,Salisbury NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,68.4,%
+RP5,Doncaster And Bassetlaw Teaching Hospitals NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,72.1,%
+RP5,Doncaster And Bassetlaw Teaching Hospitals NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,69.8,%
+RP5,Doncaster And Bassetlaw Teaching Hospitals NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,70.3,%
+RP5,Doncaster And Bassetlaw Teaching Hospitals NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,72.2,%
+RP5,Doncaster And Bassetlaw Teaching Hospitals NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,76.3,%
+RP5,Doncaster And Bassetlaw Teaching Hospitals NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,74.1,%
+RP5,Doncaster And Bassetlaw Teaching Hospitals NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,79.0,%
+RP5,Doncaster And Bassetlaw Teaching Hospitals NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,75.8,%
+RP5,Doncaster And Bassetlaw Teaching Hospitals NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,75.1,%
+RP5,Doncaster And Bassetlaw Teaching Hospitals NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,77.7,%
+RP6,Moorfields Eye Hospital NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,98.5,%
+RP6,Moorfields Eye Hospital NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,100.0,%
+RP6,Moorfields Eye Hospital NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,100.0,%
+RP6,Moorfields Eye Hospital NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,100.0,%
+RP6,Moorfields Eye Hospital NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,100.0,%
+RP6,Moorfields Eye Hospital NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,97.1,%
+RP6,Moorfields Eye Hospital NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,100.0,%
+RP6,Moorfields Eye Hospital NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,87.3,%
+RP6,Moorfields Eye Hospital NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,81.8,%
+RP6,Moorfields Eye Hospital NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,75.0,%
+RPA,Medway NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,71.8,%
+RPA,Medway NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,75.9,%
+RPA,Medway NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,82.1,%
+RPA,Medway NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,74.0,%
+RPA,Medway NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,81.0,%
+RPA,Medway NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,73.8,%
+RPA,Medway NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,80.5,%
+RPA,Medway NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,79.1,%
+RPA,Medway NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,70.8,%
+RPA,Medway NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,74.5,%
+RPC,Queen Victoria Hospital NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,76.8,%
+RPC,Queen Victoria Hospital NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,72.4,%
+RPC,Queen Victoria Hospital NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,65.8,%
+RPC,Queen Victoria Hospital NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,73.1,%
+RPC,Queen Victoria Hospital NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,75.0,%
+RPC,Queen Victoria Hospital NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,88.4,%
+RPC,Queen Victoria Hospital NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,81.5,%
+RPC,Queen Victoria Hospital NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,74.4,%
+RPC,Queen Victoria Hospital NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,75.0,%
+RPC,Queen Victoria Hospital NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,73.0,%
+RQ3,Birmingham Women's And Children's NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,71.8,%
+RQ3,Birmingham Women's And Children's NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,50.0,%
+RQ3,Birmingham Women's And Children's NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,73.1,%
+RQ3,Birmingham Women's And Children's NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,61.1,%
+RQ3,Birmingham Women's And Children's NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,70.6,%
+RQ3,Birmingham Women's And Children's NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,60.0,%
+RQ3,Birmingham Women's And Children's NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,90.0,%
+RQ3,Birmingham Women's And Children's NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,85.1,%
+RQ3,Birmingham Women's And Children's NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,100.0,%
+RQ3,Birmingham Women's And Children's NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,75.0,%
+RQM,Chelsea And Westminster Hospital NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,79.7,%
+RQM,Chelsea And Westminster Hospital NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,80.6,%
+RQM,Chelsea And Westminster Hospital NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,83.0,%
+RQM,Chelsea And Westminster Hospital NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,86.9,%
+RQM,Chelsea And Westminster Hospital NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,79.8,%
+RQM,Chelsea And Westminster Hospital NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,83.2,%
+RQM,Chelsea And Westminster Hospital NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,82.2,%
+RQM,Chelsea And Westminster Hospital NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,89.0,%
+RQM,Chelsea And Westminster Hospital NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,90.6,%
+RQM,Chelsea And Westminster Hospital NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,87.7,%
+RQW,The Princess Alexandra Hospital NHS Trust,2025-04,cancer_62d,Cancer 62-day standard,59.3,%
+RQW,The Princess Alexandra Hospital NHS Trust,2025-10,cancer_62d,Cancer 62-day standard,67.4,%
+RQW,The Princess Alexandra Hospital NHS Trust,2025-11,cancer_62d,Cancer 62-day standard,65.2,%
+RQW,The Princess Alexandra Hospital NHS Trust,2025-12,cancer_62d,Cancer 62-day standard,67.5,%
+RQW,The Princess Alexandra Hospital NHS Trust,2026-01,cancer_62d,Cancer 62-day standard,63.6,%
+RQW,The Princess Alexandra Hospital NHS Trust,2026-02,cancer_62d,Cancer 62-day standard,59.9,%
+RQW,The Princess Alexandra Hospital NHS Trust,2026-03,cancer_62d,Cancer 62-day standard,62.7,%
+RQW,The Princess Alexandra Hospital NHS Trust,2026-04,cancer_62d,Cancer 62-day standard,61.8,%
+RQW,The Princess Alexandra Hospital NHS Trust,2026-08,cancer_62d,Cancer 62-day standard,61.2,%
+RQW,The Princess Alexandra Hospital NHS Trust,2026-09,cancer_62d,Cancer 62-day standard,64.8,%
+RQX,Homerton Healthcare NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,85.8,%
+RQX,Homerton Healthcare NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,88.1,%
+RQX,Homerton Healthcare NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,89.0,%
+RQX,Homerton Healthcare NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,87.1,%
+RQX,Homerton Healthcare NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,88.9,%
+RQX,Homerton Healthcare NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,84.8,%
+RQX,Homerton Healthcare NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,85.3,%
+RQX,Homerton Healthcare NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,88.7,%
+RQX,Homerton Healthcare NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,88.8,%
+RQX,Homerton Healthcare NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,92.1,%
+RR7,Gateshead Health NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,68.7,%
+RR7,Gateshead Health NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,73.1,%
+RR7,Gateshead Health NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,68.4,%
+RR7,Gateshead Health NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,61.6,%
+RR7,Gateshead Health NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,53.6,%
+RR7,Gateshead Health NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,63.7,%
+RR7,Gateshead Health NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,65.9,%
+RR7,Gateshead Health NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,61.2,%
+RR7,Gateshead Health NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,59.6,%
+RR7,Gateshead Health NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,68.6,%
+RR8,Leeds Teaching Hospitals NHS Trust,2025-04,cancer_62d,Cancer 62-day standard,64.0,%
+RR8,Leeds Teaching Hospitals NHS Trust,2025-10,cancer_62d,Cancer 62-day standard,62.0,%
+RR8,Leeds Teaching Hospitals NHS Trust,2025-11,cancer_62d,Cancer 62-day standard,66.8,%
+RR8,Leeds Teaching Hospitals NHS Trust,2025-12,cancer_62d,Cancer 62-day standard,68.2,%
+RR8,Leeds Teaching Hospitals NHS Trust,2026-01,cancer_62d,Cancer 62-day standard,64.1,%
+RR8,Leeds Teaching Hospitals NHS Trust,2026-02,cancer_62d,Cancer 62-day standard,66.5,%
+RR8,Leeds Teaching Hospitals NHS Trust,2026-03,cancer_62d,Cancer 62-day standard,71.1,%
+RR8,Leeds Teaching Hospitals NHS Trust,2026-04,cancer_62d,Cancer 62-day standard,70.2,%
+RR8,Leeds Teaching Hospitals NHS Trust,2026-08,cancer_62d,Cancer 62-day standard,72.1,%
+RR8,Leeds Teaching Hospitals NHS Trust,2026-09,cancer_62d,Cancer 62-day standard,74.0,%
+RRF,"Wrightington, Wigan And Leigh Teaching Hospitals NHS Foundation Trust",2025-04,cancer_62d,Cancer 62-day standard,70.9,%
+RRF,"Wrightington, Wigan And Leigh Teaching Hospitals NHS Foundation Trust",2025-10,cancer_62d,Cancer 62-day standard,72.1,%
+RRF,"Wrightington, Wigan And Leigh Teaching Hospitals NHS Foundation Trust",2025-11,cancer_62d,Cancer 62-day standard,66.9,%
+RRF,"Wrightington, Wigan And Leigh Teaching Hospitals NHS Foundation Trust",2025-12,cancer_62d,Cancer 62-day standard,68.7,%
+RRF,"Wrightington, Wigan And Leigh Teaching Hospitals NHS Foundation Trust",2026-01,cancer_62d,Cancer 62-day standard,61.8,%
+RRF,"Wrightington, Wigan And Leigh Teaching Hospitals NHS Foundation Trust",2026-02,cancer_62d,Cancer 62-day standard,66.3,%
+RRF,"Wrightington, Wigan And Leigh Teaching Hospitals NHS Foundation Trust",2026-03,cancer_62d,Cancer 62-day standard,79.2,%
+RRF,"Wrightington, Wigan And Leigh Teaching Hospitals NHS Foundation Trust",2026-04,cancer_62d,Cancer 62-day standard,75.3,%
+RRF,"Wrightington, Wigan And Leigh Teaching Hospitals NHS Foundation Trust",2026-08,cancer_62d,Cancer 62-day standard,77.7,%
+RRF,"Wrightington, Wigan And Leigh Teaching Hospitals NHS Foundation Trust",2026-09,cancer_62d,Cancer 62-day standard,81.6,%
+RRK,University Hospitals Birmingham NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,63.0,%
+RRK,University Hospitals Birmingham NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,63.2,%
+RRK,University Hospitals Birmingham NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,64.5,%
+RRK,University Hospitals Birmingham NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,68.4,%
+RRK,University Hospitals Birmingham NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,63.6,%
+RRK,University Hospitals Birmingham NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,67.3,%
+RRK,University Hospitals Birmingham NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,72.2,%
+RRK,University Hospitals Birmingham NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,69.5,%
+RRK,University Hospitals Birmingham NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,71.0,%
+RRK,University Hospitals Birmingham NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,70.2,%
+RRV,University College London Hospitals NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,76.7,%
+RRV,University College London Hospitals NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,78.4,%
+RRV,University College London Hospitals NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,79.9,%
+RRV,University College London Hospitals NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,76.9,%
+RRV,University College London Hospitals NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,75.7,%
+RRV,University College London Hospitals NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,77.6,%
+RRV,University College London Hospitals NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,81.8,%
+RRV,University College London Hospitals NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,77.9,%
+RRV,University College London Hospitals NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,77.4,%
+RRV,University College London Hospitals NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,79.8,%
+RTD,The Newcastle Upon Tyne Hospitals NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,69.3,%
+RTD,The Newcastle Upon Tyne Hospitals NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,71.6,%
+RTD,The Newcastle Upon Tyne Hospitals NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,71.1,%
+RTD,The Newcastle Upon Tyne Hospitals NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,72.9,%
+RTD,The Newcastle Upon Tyne Hospitals NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,66.1,%
+RTD,The Newcastle Upon Tyne Hospitals NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,68.6,%
+RTD,The Newcastle Upon Tyne Hospitals NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,63.9,%
+RTD,The Newcastle Upon Tyne Hospitals NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,65.3,%
+RTD,The Newcastle Upon Tyne Hospitals NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,67.8,%
+RTD,The Newcastle Upon Tyne Hospitals NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,61.5,%
+RTE,Gloucestershire Hospitals NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,74.9,%
+RTE,Gloucestershire Hospitals NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,77.3,%
+RTE,Gloucestershire Hospitals NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,78.4,%
+RTE,Gloucestershire Hospitals NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,80.4,%
+RTE,Gloucestershire Hospitals NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,78.3,%
+RTE,Gloucestershire Hospitals NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,75.4,%
+RTE,Gloucestershire Hospitals NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,71.0,%
+RTE,Gloucestershire Hospitals NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,70.5,%
+RTE,Gloucestershire Hospitals NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,65.5,%
+RTE,Gloucestershire Hospitals NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,69.8,%
+RTF,Northumbria Healthcare NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,83.2,%
+RTF,Northumbria Healthcare NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,82.7,%
+RTF,Northumbria Healthcare NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,85.8,%
+RTF,Northumbria Healthcare NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,84.4,%
+RTF,Northumbria Healthcare NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,85.2,%
+RTF,Northumbria Healthcare NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,83.9,%
+RTF,Northumbria Healthcare NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,85.4,%
+RTF,Northumbria Healthcare NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,80.7,%
+RTF,Northumbria Healthcare NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,80.1,%
+RTF,Northumbria Healthcare NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,74.9,%
+RTG,University Hospitals Of Derby And Burton NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,66.4,%
+RTG,University Hospitals Of Derby And Burton NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,66.3,%
+RTG,University Hospitals Of Derby And Burton NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,64.2,%
+RTG,University Hospitals Of Derby And Burton NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,65.0,%
+RTG,University Hospitals Of Derby And Burton NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,63.1,%
+RTG,University Hospitals Of Derby And Burton NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,58.2,%
+RTG,University Hospitals Of Derby And Burton NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,66.7,%
+RTG,University Hospitals Of Derby And Burton NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,60.5,%
+RTG,University Hospitals Of Derby And Burton NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,62.5,%
+RTG,University Hospitals Of Derby And Burton NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,66.1,%
+RTH,Oxford University Hospitals NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,60.3,%
+RTH,Oxford University Hospitals NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,63.5,%
+RTH,Oxford University Hospitals NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,63.6,%
+RTH,Oxford University Hospitals NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,67.6,%
+RTH,Oxford University Hospitals NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,66.5,%
+RTH,Oxford University Hospitals NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,57.1,%
+RTH,Oxford University Hospitals NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,56.8,%
+RTH,Oxford University Hospitals NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,62.9,%
+RTH,Oxford University Hospitals NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,66.2,%
+RTH,Oxford University Hospitals NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,56.8,%
+RTK,Ashford And St Peter's Hospitals NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,83.7,%
+RTK,Ashford And St Peter's Hospitals NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,87.1,%
+RTK,Ashford And St Peter's Hospitals NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,83.3,%
+RTK,Ashford And St Peter's Hospitals NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,85.5,%
+RTK,Ashford And St Peter's Hospitals NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,81.3,%
+RTK,Ashford And St Peter's Hospitals NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,82.6,%
+RTK,Ashford And St Peter's Hospitals NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,82.6,%
+RTK,Ashford And St Peter's Hospitals NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,81.2,%
+RTK,Ashford And St Peter's Hospitals NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,82.3,%
+RTK,Ashford And St Peter's Hospitals NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,87.7,%
+RTP,Surrey And Sussex Healthcare NHS Trust,2025-04,cancer_62d,Cancer 62-day standard,77.2,%
+RTP,Surrey And Sussex Healthcare NHS Trust,2025-10,cancer_62d,Cancer 62-day standard,82.9,%
+RTP,Surrey And Sussex Healthcare NHS Trust,2025-11,cancer_62d,Cancer 62-day standard,78.4,%
+RTP,Surrey And Sussex Healthcare NHS Trust,2025-12,cancer_62d,Cancer 62-day standard,71.8,%
+RTP,Surrey And Sussex Healthcare NHS Trust,2026-01,cancer_62d,Cancer 62-day standard,75.3,%
+RTP,Surrey And Sussex Healthcare NHS Trust,2026-02,cancer_62d,Cancer 62-day standard,73.1,%
+RTP,Surrey And Sussex Healthcare NHS Trust,2026-03,cancer_62d,Cancer 62-day standard,70.8,%
+RTP,Surrey And Sussex Healthcare NHS Trust,2026-04,cancer_62d,Cancer 62-day standard,70.0,%
+RTP,Surrey And Sussex Healthcare NHS Trust,2026-08,cancer_62d,Cancer 62-day standard,69.7,%
+RTP,Surrey And Sussex Healthcare NHS Trust,2026-09,cancer_62d,Cancer 62-day standard,69.7,%
+RTQ,Gloucestershire Health And Care NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,100.0,%
+RTQ,Gloucestershire Health And Care NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,100.0,%
+RTR,South Tees Hospitals NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,67.8,%
+RTR,South Tees Hospitals NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,65.9,%
+RTR,South Tees Hospitals NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,72.0,%
+RTR,South Tees Hospitals NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,70.4,%
+RTR,South Tees Hospitals NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,69.8,%
+RTR,South Tees Hospitals NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,73.1,%
+RTR,South Tees Hospitals NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,70.6,%
+RTR,South Tees Hospitals NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,67.5,%
+RTR,South Tees Hospitals NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,65.7,%
+RTR,South Tees Hospitals NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,69.2,%
+RTX,University Hospitals Of Morecambe Bay NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,68.5,%
+RTX,University Hospitals Of Morecambe Bay NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,70.1,%
+RTX,University Hospitals Of Morecambe Bay NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,72.8,%
+RTX,University Hospitals Of Morecambe Bay NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,77.9,%
+RTX,University Hospitals Of Morecambe Bay NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,60.7,%
+RTX,University Hospitals Of Morecambe Bay NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,66.0,%
+RTX,University Hospitals Of Morecambe Bay NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,69.2,%
+RTX,University Hospitals Of Morecambe Bay NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,68.8,%
+RTX,University Hospitals Of Morecambe Bay NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,72.8,%
+RTX,University Hospitals Of Morecambe Bay NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,71.7,%
+RV9,Humber Teaching NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,0.0,%
+RVR,Epsom And St Helier University Hospitals NHS Trust,2025-04,cancer_62d,Cancer 62-day standard,82.5,%
+RVR,Epsom And St Helier University Hospitals NHS Trust,2025-10,cancer_62d,Cancer 62-day standard,80.2,%
+RVR,Epsom And St Helier University Hospitals NHS Trust,2025-11,cancer_62d,Cancer 62-day standard,81.1,%
+RVR,Epsom And St Helier University Hospitals NHS Trust,2025-12,cancer_62d,Cancer 62-day standard,86.2,%
+RVR,Epsom And St Helier University Hospitals NHS Trust,2026-01,cancer_62d,Cancer 62-day standard,82.7,%
+RVR,Epsom And St Helier University Hospitals NHS Trust,2026-02,cancer_62d,Cancer 62-day standard,81.0,%
+RVR,Epsom And St Helier University Hospitals NHS Trust,2026-03,cancer_62d,Cancer 62-day standard,86.4,%
+RVR,Epsom And St Helier University Hospitals NHS Trust,2026-04,cancer_62d,Cancer 62-day standard,86.9,%
+RVR,Epsom And St Helier University Hospitals NHS Trust,2026-08,cancer_62d,Cancer 62-day standard,88.9,%
+RVR,Epsom And St Helier University Hospitals NHS Trust,2026-09,cancer_62d,Cancer 62-day standard,85.5,%
+RVV,East Kent Hospitals University NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,71.8,%
+RVV,East Kent Hospitals University NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,73.1,%
+RVV,East Kent Hospitals University NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,67.9,%
+RVV,East Kent Hospitals University NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,70.7,%
+RVV,East Kent Hospitals University NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,64.1,%
+RVV,East Kent Hospitals University NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,66.1,%
+RVV,East Kent Hospitals University NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,70.9,%
+RVV,East Kent Hospitals University NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,68.1,%
+RVV,East Kent Hospitals University NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,67.2,%
+RVV,East Kent Hospitals University NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,65.5,%
+RVW,North Tees And Hartlepool NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,58.8,%
+RVW,North Tees And Hartlepool NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,62.3,%
+RVW,North Tees And Hartlepool NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,64.0,%
+RVW,North Tees And Hartlepool NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,63.4,%
+RVW,North Tees And Hartlepool NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,54.5,%
+RVW,North Tees And Hartlepool NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,53.1,%
+RVW,North Tees And Hartlepool NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,67.1,%
+RVW,North Tees And Hartlepool NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,57.8,%
+RVW,North Tees And Hartlepool NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,62.9,%
+RVW,North Tees And Hartlepool NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,59.2,%
+RWA,Hull University Teaching Hospitals NHS Trust,2025-04,cancer_62d,Cancer 62-day standard,53.1,%
+RWA,Hull University Teaching Hospitals NHS Trust,2025-10,cancer_62d,Cancer 62-day standard,57.2,%
+RWA,Hull University Teaching Hospitals NHS Trust,2025-11,cancer_62d,Cancer 62-day standard,58.0,%
+RWA,Hull University Teaching Hospitals NHS Trust,2025-12,cancer_62d,Cancer 62-day standard,53.8,%
+RWA,Hull University Teaching Hospitals NHS Trust,2026-01,cancer_62d,Cancer 62-day standard,52.6,%
+RWA,Hull University Teaching Hospitals NHS Trust,2026-02,cancer_62d,Cancer 62-day standard,52.5,%
+RWA,Hull University Teaching Hospitals NHS Trust,2026-03,cancer_62d,Cancer 62-day standard,56.5,%
+RWA,Hull University Teaching Hospitals NHS Trust,2026-04,cancer_62d,Cancer 62-day standard,53.2,%
+RWA,Hull University Teaching Hospitals NHS Trust,2026-08,cancer_62d,Cancer 62-day standard,51.7,%
+RWA,Hull University Teaching Hospitals NHS Trust,2026-09,cancer_62d,Cancer 62-day standard,55.4,%
+RWD,United Lincolnshire Teaching Hospitals NHS Trust,2025-04,cancer_62d,Cancer 62-day standard,64.7,%
+RWD,United Lincolnshire Teaching Hospitals NHS Trust,2025-10,cancer_62d,Cancer 62-day standard,67.4,%
+RWD,United Lincolnshire Teaching Hospitals NHS Trust,2025-11,cancer_62d,Cancer 62-day standard,69.5,%
+RWD,United Lincolnshire Teaching Hospitals NHS Trust,2025-12,cancer_62d,Cancer 62-day standard,63.6,%
+RWD,United Lincolnshire Teaching Hospitals NHS Trust,2026-01,cancer_62d,Cancer 62-day standard,63.6,%
+RWD,United Lincolnshire Teaching Hospitals NHS Trust,2026-02,cancer_62d,Cancer 62-day standard,58.6,%
+RWD,United Lincolnshire Teaching Hospitals NHS Trust,2026-03,cancer_62d,Cancer 62-day standard,64.4,%
+RWD,United Lincolnshire Teaching Hospitals NHS Trust,2026-04,cancer_62d,Cancer 62-day standard,61.1,%
+RWD,United Lincolnshire Teaching Hospitals NHS Trust,2026-08,cancer_62d,Cancer 62-day standard,59.7,%
+RWD,United Lincolnshire Teaching Hospitals NHS Trust,2026-09,cancer_62d,Cancer 62-day standard,63.2,%
+RWE,University Hospitals Of Leicester NHS Trust,2025-04,cancer_62d,Cancer 62-day standard,55.4,%
+RWE,University Hospitals Of Leicester NHS Trust,2025-10,cancer_62d,Cancer 62-day standard,55.3,%
+RWE,University Hospitals Of Leicester NHS Trust,2025-11,cancer_62d,Cancer 62-day standard,55.8,%
+RWE,University Hospitals Of Leicester NHS Trust,2025-12,cancer_62d,Cancer 62-day standard,56.2,%
+RWE,University Hospitals Of Leicester NHS Trust,2026-01,cancer_62d,Cancer 62-day standard,53.8,%
+RWE,University Hospitals Of Leicester NHS Trust,2026-02,cancer_62d,Cancer 62-day standard,52.8,%
+RWE,University Hospitals Of Leicester NHS Trust,2026-03,cancer_62d,Cancer 62-day standard,63.8,%
+RWE,University Hospitals Of Leicester NHS Trust,2026-04,cancer_62d,Cancer 62-day standard,58.7,%
+RWE,University Hospitals Of Leicester NHS Trust,2026-08,cancer_62d,Cancer 62-day standard,57.7,%
+RWE,University Hospitals Of Leicester NHS Trust,2026-09,cancer_62d,Cancer 62-day standard,51.0,%
+RWF,Maidstone And Tunbridge Wells NHS Trust,2025-04,cancer_62d,Cancer 62-day standard,86.2,%
+RWF,Maidstone And Tunbridge Wells NHS Trust,2025-10,cancer_62d,Cancer 62-day standard,80.6,%
+RWF,Maidstone And Tunbridge Wells NHS Trust,2025-11,cancer_62d,Cancer 62-day standard,85.7,%
+RWF,Maidstone And Tunbridge Wells NHS Trust,2025-12,cancer_62d,Cancer 62-day standard,90.1,%
+RWF,Maidstone And Tunbridge Wells NHS Trust,2026-01,cancer_62d,Cancer 62-day standard,86.2,%
+RWF,Maidstone And Tunbridge Wells NHS Trust,2026-02,cancer_62d,Cancer 62-day standard,85.0,%
+RWF,Maidstone And Tunbridge Wells NHS Trust,2026-03,cancer_62d,Cancer 62-day standard,87.8,%
+RWF,Maidstone And Tunbridge Wells NHS Trust,2026-04,cancer_62d,Cancer 62-day standard,85.7,%
+RWF,Maidstone And Tunbridge Wells NHS Trust,2026-08,cancer_62d,Cancer 62-day standard,83.8,%
+RWF,Maidstone And Tunbridge Wells NHS Trust,2026-09,cancer_62d,Cancer 62-day standard,85.6,%
+RWG,West Hertfordshire Teaching Hospitals NHS Trust,2025-04,cancer_62d,Cancer 62-day standard,78.3,%
+RWG,West Hertfordshire Teaching Hospitals NHS Trust,2025-10,cancer_62d,Cancer 62-day standard,75.6,%
+RWG,West Hertfordshire Teaching Hospitals NHS Trust,2025-11,cancer_62d,Cancer 62-day standard,83.6,%
+RWG,West Hertfordshire Teaching Hospitals NHS Trust,2025-12,cancer_62d,Cancer 62-day standard,78.8,%
+RWG,West Hertfordshire Teaching Hospitals NHS Trust,2026-01,cancer_62d,Cancer 62-day standard,75.9,%
+RWG,West Hertfordshire Teaching Hospitals NHS Trust,2026-02,cancer_62d,Cancer 62-day standard,76.1,%
+RWG,West Hertfordshire Teaching Hospitals NHS Trust,2026-03,cancer_62d,Cancer 62-day standard,79.1,%
+RWG,West Hertfordshire Teaching Hospitals NHS Trust,2026-04,cancer_62d,Cancer 62-day standard,81.9,%
+RWG,West Hertfordshire Teaching Hospitals NHS Trust,2026-08,cancer_62d,Cancer 62-day standard,80.6,%
+RWG,West Hertfordshire Teaching Hospitals NHS Trust,2026-09,cancer_62d,Cancer 62-day standard,84.8,%
+RWH,East And North Hertfordshire Teaching NHS Trust,2025-04,cancer_62d,Cancer 62-day standard,84.8,%
+RWH,East And North Hertfordshire Teaching NHS Trust,2025-10,cancer_62d,Cancer 62-day standard,85.7,%
+RWH,East And North Hertfordshire Teaching NHS Trust,2025-11,cancer_62d,Cancer 62-day standard,86.9,%
+RWH,East And North Hertfordshire Teaching NHS Trust,2025-12,cancer_62d,Cancer 62-day standard,86.0,%
+RWH,East And North Hertfordshire Teaching NHS Trust,2026-01,cancer_62d,Cancer 62-day standard,85.0,%
+RWH,East And North Hertfordshire Teaching NHS Trust,2026-02,cancer_62d,Cancer 62-day standard,82.0,%
+RWH,East And North Hertfordshire Teaching NHS Trust,2026-03,cancer_62d,Cancer 62-day standard,83.1,%
+RWH,East And North Hertfordshire Teaching NHS Trust,2026-04,cancer_62d,Cancer 62-day standard,80.5,%
+RWH,East And North Hertfordshire Teaching NHS Trust,2026-08,cancer_62d,Cancer 62-day standard,79.5,%
+RWH,East And North Hertfordshire Teaching NHS Trust,2026-09,cancer_62d,Cancer 62-day standard,77.3,%
+RWJ,Stockport NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,74.8,%
+RWJ,Stockport NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,83.7,%
+RWJ,Stockport NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,77.9,%
+RWJ,Stockport NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,79.8,%
+RWJ,Stockport NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,79.9,%
+RWJ,Stockport NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,79.7,%
+RWJ,Stockport NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,75.9,%
+RWJ,Stockport NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,77.1,%
+RWJ,Stockport NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,76.5,%
+RWJ,Stockport NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,79.1,%
+RWP,Worcestershire Acute Hospitals NHS Trust,2025-04,cancer_62d,Cancer 62-day standard,59.8,%
+RWP,Worcestershire Acute Hospitals NHS Trust,2025-10,cancer_62d,Cancer 62-day standard,60.2,%
+RWP,Worcestershire Acute Hospitals NHS Trust,2025-11,cancer_62d,Cancer 62-day standard,61.2,%
+RWP,Worcestershire Acute Hospitals NHS Trust,2025-12,cancer_62d,Cancer 62-day standard,66.5,%
+RWP,Worcestershire Acute Hospitals NHS Trust,2026-01,cancer_62d,Cancer 62-day standard,58.4,%
+RWP,Worcestershire Acute Hospitals NHS Trust,2026-02,cancer_62d,Cancer 62-day standard,57.4,%
+RWP,Worcestershire Acute Hospitals NHS Trust,2026-03,cancer_62d,Cancer 62-day standard,57.3,%
+RWP,Worcestershire Acute Hospitals NHS Trust,2026-04,cancer_62d,Cancer 62-day standard,53.8,%
+RWP,Worcestershire Acute Hospitals NHS Trust,2026-08,cancer_62d,Cancer 62-day standard,55.7,%
+RWP,Worcestershire Acute Hospitals NHS Trust,2026-09,cancer_62d,Cancer 62-day standard,60.9,%
+RWW,North Cheshire And Mersey NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,80.7,%
+RWW,North Cheshire And Mersey NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,84.8,%
+RWW,North Cheshire And Mersey NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,83.4,%
+RWW,North Cheshire And Mersey NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,80.2,%
+RWW,North Cheshire And Mersey NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,84.3,%
+RWW,North Cheshire And Mersey NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,79.3,%
+RWW,North Cheshire And Mersey NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,81.6,%
+RWW,North Cheshire And Mersey NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,81.3,%
+RWW,North Cheshire And Mersey NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,79.5,%
+RWW,North Cheshire And Mersey NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,84.3,%
+RWY,Calderdale And Huddersfield NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,89.5,%
+RWY,Calderdale And Huddersfield NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,90.4,%
+RWY,Calderdale And Huddersfield NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,89.7,%
+RWY,Calderdale And Huddersfield NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,94.2,%
+RWY,Calderdale And Huddersfield NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,90.9,%
+RWY,Calderdale And Huddersfield NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,87.9,%
+RWY,Calderdale And Huddersfield NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,92.6,%
+RWY,Calderdale And Huddersfield NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,89.2,%
+RWY,Calderdale And Huddersfield NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,89.2,%
+RWY,Calderdale And Huddersfield NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,89.2,%
+RX1,Nottingham University Hospitals NHS Trust,2025-04,cancer_62d,Cancer 62-day standard,61.6,%
+RX1,Nottingham University Hospitals NHS Trust,2025-10,cancer_62d,Cancer 62-day standard,65.3,%
+RX1,Nottingham University Hospitals NHS Trust,2025-11,cancer_62d,Cancer 62-day standard,57.5,%
+RX1,Nottingham University Hospitals NHS Trust,2025-12,cancer_62d,Cancer 62-day standard,61.4,%
+RX1,Nottingham University Hospitals NHS Trust,2026-01,cancer_62d,Cancer 62-day standard,61.9,%
+RX1,Nottingham University Hospitals NHS Trust,2026-02,cancer_62d,Cancer 62-day standard,63.8,%
+RX1,Nottingham University Hospitals NHS Trust,2026-03,cancer_62d,Cancer 62-day standard,65.0,%
+RX1,Nottingham University Hospitals NHS Trust,2026-04,cancer_62d,Cancer 62-day standard,66.2,%
+RX1,Nottingham University Hospitals NHS Trust,2026-08,cancer_62d,Cancer 62-day standard,67.2,%
+RX1,Nottingham University Hospitals NHS Trust,2026-09,cancer_62d,Cancer 62-day standard,66.7,%
+RXC,East Sussex Healthcare NHS Trust,2025-04,cancer_62d,Cancer 62-day standard,74.0,%
+RXC,East Sussex Healthcare NHS Trust,2025-10,cancer_62d,Cancer 62-day standard,79.5,%
+RXC,East Sussex Healthcare NHS Trust,2025-11,cancer_62d,Cancer 62-day standard,76.1,%
+RXC,East Sussex Healthcare NHS Trust,2025-12,cancer_62d,Cancer 62-day standard,78.1,%
+RXC,East Sussex Healthcare NHS Trust,2026-01,cancer_62d,Cancer 62-day standard,74.3,%
+RXC,East Sussex Healthcare NHS Trust,2026-02,cancer_62d,Cancer 62-day standard,72.1,%
+RXC,East Sussex Healthcare NHS Trust,2026-03,cancer_62d,Cancer 62-day standard,73.7,%
+RXC,East Sussex Healthcare NHS Trust,2026-04,cancer_62d,Cancer 62-day standard,67.6,%
+RXC,East Sussex Healthcare NHS Trust,2026-08,cancer_62d,Cancer 62-day standard,68.4,%
+RXC,East Sussex Healthcare NHS Trust,2026-09,cancer_62d,Cancer 62-day standard,72.5,%
+RXF,Mid Yorkshire Teaching NHS Trust,2025-04,cancer_62d,Cancer 62-day standard,78.4,%
+RXF,Mid Yorkshire Teaching NHS Trust,2025-10,cancer_62d,Cancer 62-day standard,78.7,%
+RXF,Mid Yorkshire Teaching NHS Trust,2025-11,cancer_62d,Cancer 62-day standard,82.3,%
+RXF,Mid Yorkshire Teaching NHS Trust,2025-12,cancer_62d,Cancer 62-day standard,83.3,%
+RXF,Mid Yorkshire Teaching NHS Trust,2026-01,cancer_62d,Cancer 62-day standard,79.7,%
+RXF,Mid Yorkshire Teaching NHS Trust,2026-02,cancer_62d,Cancer 62-day standard,76.4,%
+RXF,Mid Yorkshire Teaching NHS Trust,2026-03,cancer_62d,Cancer 62-day standard,83.0,%
+RXF,Mid Yorkshire Teaching NHS Trust,2026-04,cancer_62d,Cancer 62-day standard,83.4,%
+RXF,Mid Yorkshire Teaching NHS Trust,2026-08,cancer_62d,Cancer 62-day standard,82.3,%
+RXF,Mid Yorkshire Teaching NHS Trust,2026-09,cancer_62d,Cancer 62-day standard,83.6,%
+RXK,Sandwell And West Birmingham Hospitals NHS Trust,2025-04,cancer_62d,Cancer 62-day standard,71.8,%
+RXK,Sandwell And West Birmingham Hospitals NHS Trust,2025-10,cancer_62d,Cancer 62-day standard,70.2,%
+RXK,Sandwell And West Birmingham Hospitals NHS Trust,2025-11,cancer_62d,Cancer 62-day standard,72.3,%
+RXK,Sandwell And West Birmingham Hospitals NHS Trust,2025-12,cancer_62d,Cancer 62-day standard,73.3,%
+RXK,Sandwell And West Birmingham Hospitals NHS Trust,2026-01,cancer_62d,Cancer 62-day standard,69.6,%
+RXK,Sandwell And West Birmingham Hospitals NHS Trust,2026-02,cancer_62d,Cancer 62-day standard,69.7,%
+RXK,Sandwell And West Birmingham Hospitals NHS Trust,2026-03,cancer_62d,Cancer 62-day standard,74.7,%
+RXK,Sandwell And West Birmingham Hospitals NHS Trust,2026-04,cancer_62d,Cancer 62-day standard,67.0,%
+RXK,Sandwell And West Birmingham Hospitals NHS Trust,2026-08,cancer_62d,Cancer 62-day standard,64.7,%
+RXK,Sandwell And West Birmingham Hospitals NHS Trust,2026-09,cancer_62d,Cancer 62-day standard,68.0,%
+RXL,Blackpool Teaching Hospitals NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,60.7,%
+RXL,Blackpool Teaching Hospitals NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,58.4,%
+RXL,Blackpool Teaching Hospitals NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,62.7,%
+RXL,Blackpool Teaching Hospitals NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,68.9,%
+RXL,Blackpool Teaching Hospitals NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,59.9,%
+RXL,Blackpool Teaching Hospitals NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,58.5,%
+RXL,Blackpool Teaching Hospitals NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,61.5,%
+RXL,Blackpool Teaching Hospitals NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,59.8,%
+RXL,Blackpool Teaching Hospitals NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,52.8,%
+RXL,Blackpool Teaching Hospitals NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,62.2,%
+RXN,Lancashire Teaching Hospitals NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,63.3,%
+RXN,Lancashire Teaching Hospitals NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,62.9,%
+RXN,Lancashire Teaching Hospitals NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,59.1,%
+RXN,Lancashire Teaching Hospitals NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,63.8,%
+RXN,Lancashire Teaching Hospitals NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,65.1,%
+RXN,Lancashire Teaching Hospitals NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,65.1,%
+RXN,Lancashire Teaching Hospitals NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,76.6,%
+RXN,Lancashire Teaching Hospitals NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,71.3,%
+RXN,Lancashire Teaching Hospitals NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,73.0,%
+RXN,Lancashire Teaching Hospitals NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,73.5,%
+RXP,County Durham And Darlington NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,71.8,%
+RXP,County Durham And Darlington NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,66.5,%
+RXP,County Durham And Darlington NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,66.7,%
+RXP,County Durham And Darlington NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,71.6,%
+RXP,County Durham And Darlington NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,69.4,%
+RXP,County Durham And Darlington NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,79.2,%
+RXP,County Durham And Darlington NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,68.6,%
+RXP,County Durham And Darlington NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,70.1,%
+RXP,County Durham And Darlington NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,74.4,%
+RXP,County Durham And Darlington NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,65.5,%
+RXQ,Buckinghamshire Healthcare NHS Trust,2025-04,cancer_62d,Cancer 62-day standard,66.0,%
+RXQ,Buckinghamshire Healthcare NHS Trust,2025-10,cancer_62d,Cancer 62-day standard,68.9,%
+RXQ,Buckinghamshire Healthcare NHS Trust,2025-11,cancer_62d,Cancer 62-day standard,65.5,%
+RXQ,Buckinghamshire Healthcare NHS Trust,2025-12,cancer_62d,Cancer 62-day standard,72.4,%
+RXQ,Buckinghamshire Healthcare NHS Trust,2026-01,cancer_62d,Cancer 62-day standard,69.9,%
+RXQ,Buckinghamshire Healthcare NHS Trust,2026-02,cancer_62d,Cancer 62-day standard,60.8,%
+RXQ,Buckinghamshire Healthcare NHS Trust,2026-03,cancer_62d,Cancer 62-day standard,71.6,%
+RXQ,Buckinghamshire Healthcare NHS Trust,2026-04,cancer_62d,Cancer 62-day standard,62.4,%
+RXQ,Buckinghamshire Healthcare NHS Trust,2026-08,cancer_62d,Cancer 62-day standard,61.9,%
+RXQ,Buckinghamshire Healthcare NHS Trust,2026-09,cancer_62d,Cancer 62-day standard,65.3,%
+RXR,East Lancashire Hospitals NHS Trust,2025-04,cancer_62d,Cancer 62-day standard,72.9,%
+RXR,East Lancashire Hospitals NHS Trust,2025-10,cancer_62d,Cancer 62-day standard,72.6,%
+RXR,East Lancashire Hospitals NHS Trust,2025-11,cancer_62d,Cancer 62-day standard,73.9,%
+RXR,East Lancashire Hospitals NHS Trust,2025-12,cancer_62d,Cancer 62-day standard,75.8,%
+RXR,East Lancashire Hospitals NHS Trust,2026-01,cancer_62d,Cancer 62-day standard,71.9,%
+RXR,East Lancashire Hospitals NHS Trust,2026-02,cancer_62d,Cancer 62-day standard,66.2,%
+RXR,East Lancashire Hospitals NHS Trust,2026-03,cancer_62d,Cancer 62-day standard,71.4,%
+RXR,East Lancashire Hospitals NHS Trust,2026-04,cancer_62d,Cancer 62-day standard,72.2,%
+RXR,East Lancashire Hospitals NHS Trust,2026-08,cancer_62d,Cancer 62-day standard,75.4,%
+RXR,East Lancashire Hospitals NHS Trust,2026-09,cancer_62d,Cancer 62-day standard,71.8,%
+RXW,The Shrewsbury And Telford Hospital NHS Trust,2025-04,cancer_62d,Cancer 62-day standard,67.9,%
+RXW,The Shrewsbury And Telford Hospital NHS Trust,2025-10,cancer_62d,Cancer 62-day standard,71.5,%
+RXW,The Shrewsbury And Telford Hospital NHS Trust,2025-11,cancer_62d,Cancer 62-day standard,70.3,%
+RXW,The Shrewsbury And Telford Hospital NHS Trust,2025-12,cancer_62d,Cancer 62-day standard,70.2,%
+RXW,The Shrewsbury And Telford Hospital NHS Trust,2026-01,cancer_62d,Cancer 62-day standard,68.4,%
+RXW,The Shrewsbury And Telford Hospital NHS Trust,2026-02,cancer_62d,Cancer 62-day standard,75.1,%
+RXW,The Shrewsbury And Telford Hospital NHS Trust,2026-03,cancer_62d,Cancer 62-day standard,74.7,%
+RXW,The Shrewsbury And Telford Hospital NHS Trust,2026-04,cancer_62d,Cancer 62-day standard,74.5,%
+RXW,The Shrewsbury And Telford Hospital NHS Trust,2026-08,cancer_62d,Cancer 62-day standard,76.7,%
+RXW,The Shrewsbury And Telford Hospital NHS Trust,2026-09,cancer_62d,Cancer 62-day standard,75.2,%
+RYJ,Imperial College Healthcare NHS Trust,2025-04,cancer_62d,Cancer 62-day standard,71.7,%
+RYJ,Imperial College Healthcare NHS Trust,2025-10,cancer_62d,Cancer 62-day standard,72.2,%
+RYJ,Imperial College Healthcare NHS Trust,2025-11,cancer_62d,Cancer 62-day standard,71.8,%
+RYJ,Imperial College Healthcare NHS Trust,2025-12,cancer_62d,Cancer 62-day standard,70.6,%
+RYJ,Imperial College Healthcare NHS Trust,2026-01,cancer_62d,Cancer 62-day standard,71.8,%
+RYJ,Imperial College Healthcare NHS Trust,2026-02,cancer_62d,Cancer 62-day standard,70.5,%
+RYJ,Imperial College Healthcare NHS Trust,2026-03,cancer_62d,Cancer 62-day standard,75.4,%
+RYJ,Imperial College Healthcare NHS Trust,2026-04,cancer_62d,Cancer 62-day standard,67.7,%
+RYJ,Imperial College Healthcare NHS Trust,2026-08,cancer_62d,Cancer 62-day standard,66.8,%
+RYJ,Imperial College Healthcare NHS Trust,2026-09,cancer_62d,Cancer 62-day standard,67.5,%
+RYR,University Hospitals Sussex NHS Foundation Trust,2025-04,cancer_62d,Cancer 62-day standard,63.7,%
+RYR,University Hospitals Sussex NHS Foundation Trust,2025-10,cancer_62d,Cancer 62-day standard,61.7,%
+RYR,University Hospitals Sussex NHS Foundation Trust,2025-11,cancer_62d,Cancer 62-day standard,66.8,%
+RYR,University Hospitals Sussex NHS Foundation Trust,2025-12,cancer_62d,Cancer 62-day standard,69.9,%
+RYR,University Hospitals Sussex NHS Foundation Trust,2026-01,cancer_62d,Cancer 62-day standard,63.1,%
+RYR,University Hospitals Sussex NHS Foundation Trust,2026-02,cancer_62d,Cancer 62-day standard,63.0,%
+RYR,University Hospitals Sussex NHS Foundation Trust,2026-03,cancer_62d,Cancer 62-day standard,72.3,%
+RYR,University Hospitals Sussex NHS Foundation Trust,2026-04,cancer_62d,Cancer 62-day standard,64.6,%
+RYR,University Hospitals Sussex NHS Foundation Trust,2026-08,cancer_62d,Cancer 62-day standard,66.3,%
+RYR,University Hospitals Sussex NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,62.8,%
+RYX,Central London Community Healthcare NHS Trust,2025-04,cancer_62d,Cancer 62-day standard,0.0,%
+RYX,Central London Community Healthcare NHS Trust,2026-04,cancer_62d,Cancer 62-day standard,100.0,%

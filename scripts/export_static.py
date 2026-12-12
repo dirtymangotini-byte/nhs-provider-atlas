@@ -187,35 +187,26 @@ def main() -> int:
         f"{PROVIDER_SELECT} ORDER BY p.name COLLATE NOCASE, p.id LIMIT ?", (args.limit,)
     ).fetchall()
 
-    details = []
-    for row in rows:
-        rating = conn.execute(
-            "SELECT * FROM ratings WHERE provider_id = ?", (row["id"],)
-        ).fetchone()
-        details.append(
-            {
-                "provider": provider_dict(row),
-                "rating": rating_dict(rating) if rating else None,
-            }
-        )
-
     coverage = coverage_dict(conn)
     filters = filters_dict(conn)
     meta = {
-        "source": "Static sample build",
-        "generated_from": "sample database",
-        "providers": len(details),
+        "source": "NHS England Organisation Data Service and Care Quality Commission",
+        "generated_from": "directory",
+        "providers": coverage["providers"],
         "note": (
-            "A slice of the atlas for the offline build. "
-            "Run the ingest for the full 325,000 providers."
+            f"Provider directory: {coverage['providers']:,} providers. "
+            "The full directory is split by region and provider type."
         ),
     }
     conn.close()
 
     glance = glance_dict(db_path)
 
+    stale_providers = out_dir / "providers.json"
+    if stale_providers.exists():
+        stale_providers.unlink()
+
     for name, payload in (
-        ("providers.json", details),
         ("coverage.json", coverage),
         ("filters.json", filters),
         ("meta.json", meta),
@@ -225,7 +216,7 @@ def main() -> int:
         target.write_text(json.dumps(payload, separators=(",", ":")), encoding="utf-8")
         print(f"{target.relative_to(PROJECT_ROOT)}  {target.stat().st_size / 1024:.0f} KB")
 
-    print(f"Exported {len(details):,} providers")
+    print(f"Exported coverage for {coverage['providers']:,} providers")
     return 0
 
 

@@ -6,6 +6,7 @@ const PHONE_ROUTES = [
   '/',
   '/explore',
   '/coverage',
+  '/providers/1',
   '/at-a-glance',
   '/trusts',
   '/trusts/R0A',
@@ -47,6 +48,21 @@ test('no page overflows a 390px phone', async ({ page }) => {
   }
 
   expect(failures, `Horizontal overflow at 390x844:\n${failures.join('\n')}`).toEqual([]);
+});
+
+test('a loaded directory region fits a 390px phone', async ({ page }) => {
+  test.setTimeout(120_000);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/#/explore');
+  await page.getByLabel('Region', { exact: true }).selectOption('north-west');
+  await expect(page.locator('.results-table tbody tr').first()).toBeVisible({ timeout: 60_000 });
+  const overflow = await page.evaluate(() => ({
+    document: document.documentElement.scrollWidth,
+    body: document.body.scrollWidth,
+    allowed: window.innerWidth + 1,
+  }));
+  expect(overflow.document).toBeLessThanOrEqual(overflow.allowed);
+  expect(overflow.body).toBeLessThanOrEqual(overflow.allowed);
 });
 
 test('the brief uses the print stylesheet and fits A4', async ({ page }) => {

@@ -8,6 +8,25 @@ import { DownloadsPage, periodLabel, periodRange } from './DownloadsPage';
 
 vi.mock('../api/client', () => ({
   fetchSiteIndex: vi.fn(),
+  fetchDirectoryIndex: vi.fn().mockResolvedValue({
+    generated: '2026-12-12',
+    total: 325225,
+    open: 275674,
+    with_location: 321400,
+    rated: 35086,
+    unrated: 290139,
+    rating_records: 35438,
+    unrated_note: 'CQC publishes an overall rating for the services it regulates.',
+    regions: [],
+    types: [],
+    sectors: [],
+    ratings: [],
+    note: 'Full provider directory.',
+    source: 'ODS and CQC',
+    licence: 'Open Government Licence v3.0',
+    bytes: 84200000,
+    largest_file_bytes: 4070000,
+  }),
   publicDataUrl: (path: string) => `/data/${path}`,
 }));
 

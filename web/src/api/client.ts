@@ -1,5 +1,7 @@
 import type {
   Coverage,
+  DirectoryFile,
+  DirectoryIndex,
   Districts,
   Filters,
   Glance,
@@ -8,12 +10,12 @@ import type {
   ProviderDetail,
   ProviderPage,
   ProviderQuery,
+  Rating,
   SiteIndex,
   SystemDetail,
   TrustDetail,
   TrustMeasure,
 } from './types';
-import { pageProviders } from '../lib/filters';
 
 /**
  * Live mode: VITE_API_URL, or localhost:8000 during `npm run dev`.
@@ -43,36 +45,109 @@ function toSearch(query: ProviderQuery): string {
   return params.toString();
 }
 
-let staticDetails: Promise<ProviderDetail[]> | null = null;
+const DIRECTORY_BASE = `${DATA_BASE}directory/`;
+let directoryIndexPromise: Promise<DirectoryIndex> | null = null;
+const regionCache = new Map<string, Promise<ProviderDetail[]>>();
+const loadedProviders = new Map<number, ProviderDetail>();
 
-function loadStaticDetails(): Promise<ProviderDetail[]> {
-  staticDetails ??= getJson<ProviderDetail[]>(`${DATA_BASE}providers.json`);
-  return staticDetails;
+/** The small index behind the full directory: totals, regions and files. */
+export function fetchDirectoryIndex(): Promise<DirectoryIndex> {
+  directoryIndexPromise ??= getJson<DirectoryIndex>(`${DIRECTORY_BASE}index.json`);
+  return directoryIndexPromise;
+}
+
+function parseDirectoryFile(file: DirectoryFile): ProviderDetail[] {
+  const position = new Map(file.fields.map((field, index) => [field, index]));
+  const cell = (row: (string | number | null | unknown)[], field: string) =>
+    row[position.get(field) ?? -1];
+  const details = file.rows.map((row) => {
+    const id = Number(cell(row, 'id'));
+    const provider = {
+      id,
+      ods_code: (cell(row, 'ods_code') as string | null) ?? null,
+      cqc_location_id: (cell(row, 'cqc_location_id') as string | null) ?? null,
+      name: String(cell(row, 'name') ?? ''),
+      type: String(cell(row, 'type') ?? ''),
+      sector: String(cell(row, 'sector') ?? ''),
+      record_kind: (String(cell(row, 'record_kind') ?? 'organisation') as Provider['record_kind']),
+      address1: (cell(row, 'address1') as string | null) ?? null,
+      address2: (cell(row, 'address2') as string | null) ?? null,
+      address3: (cell(row, 'address3') as string | null) ?? null,
+      town: (cell(row, 'town') as string | null) ?? null,
+      postcode: (cell(row, 'postcode') as string | null) ?? null,
+      lat: cell(row, 'lat') === null ? null : Number(cell(row, 'lat')),
+      lon: cell(row, 'lon') === null ? null : Number(cell(row, 'lon')),
+      region: (cell(row, 'region') as string | null) ?? null,
+      status: String(cell(row, 'status') ?? 'active'),
+      sources: String(cell(row, 'sources') ?? '').split(',').filter(Boolean),
+      rating: (cell(row, 'rating') as string | null) ?? null,
+    } as Provider;
+    const raw = cell(row, 'rating_detail');
+    const rating = raw
+      ? ({
+          ...(raw as Omit<Rating, 'cqc_location_id'>),
+          cqc_location_id: provider.cqc_location_id,
+        } as Rating)
+      : null;
+    const detail = { provider, rating };
+    loadedProviders.set(id, detail);
+    return detail;
+  });
+  return details;
+}
+
+async function loadDirectoryType(path: string): Promise<ProviderDetail[]> {
+  const file = await getJson<DirectoryFile>(`${DATA_BASE}${path}`);
+  return parseDirectoryFile(file);
+}
+
+/** Load one region: its provider type files, in parallel. */
+export function loadDirectoryRegion(slug: string): Promise<ProviderDetail[]> {
+  const cached = regionCache.get(slug);
+  if (cached) return cached;
+  const promise = (async () => {
+    const index = await fetchDirectoryIndex();
+    const region = index.regions.find((item) => item.slug === slug);
+    if (!region) throw new Error('Region not found');
+    const files = await Promise.all(region.files.map((file) => loadDirectoryType(file.path)));
+    return files.flat();
+  })();
+  regionCache.set(slug, promise);
+  return promise;
 }
 
 export async function fetchProviders(query: ProviderQuery): Promise<ProviderPage> {
   if (mode === 'live') {
     return getJson<ProviderPage>(`${API_URL}/providers?${toSearch(query)}`);
   }
-  const details = await loadStaticDetails();
-  return pageProviders(
-    details.map((detail) => detail.provider),
-    query,
-  );
+  throw new Error('The static build loads one region at a time. Choose a region.');
 }
 
 export async function fetchProvider(id: number): Promise<ProviderDetail> {
   if (mode === 'live') {
     return getJson<ProviderDetail>(`${API_URL}/providers/${id}`);
   }
-  const details = await loadStaticDetails();
-  const found = details.find((detail) => detail.provider.id === id);
+  const already = loadedProviders.get(id);
+  if (already) return already;
+  const bucket = String(id % 256).padStart(3, '0');
+  const lookup = await getJson<Record<string, [string, string]>>(
+    `${DIRECTORY_BASE}lookup/${bucket}.json`,
+  );
+  const found = lookup[String(id)];
   if (!found) {
     const error = new Error('Provider not found');
     (error as Error & { status?: number }).status = 404;
     throw error;
   }
-  return found;
+  const [region, type] = found;
+  await loadDirectoryType(`directory/${region}/${type}.json`);
+  const detail = loadedProviders.get(id);
+  if (!detail) {
+    const error = new Error('Provider not found');
+    (error as Error & { status?: number }).status = 404;
+    throw error;
+  }
+  return detail;
 }
 
 export async function fetchCoverage(): Promise<Coverage> {

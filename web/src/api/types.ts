@@ -52,9 +52,53 @@ export type Coverage = {
   open_providers: number;
   with_location: number;
   rated_providers: number;
+  unrated_providers?: number;
+  rating_records?: number;
+  refreshed?: string;
   by_type: Record<string, number>;
   by_sector: Record<string, number>;
   by_rating: Record<string, number>;
+  unrated_note?: string;
+};
+
+export type DirectoryFileRef = {
+  type: string;
+  slug: string;
+  count: number;
+  bytes: number;
+  path: string;
+};
+
+export type DirectoryRegion = {
+  name: string;
+  slug: string;
+  count: number;
+  files: DirectoryFileRef[];
+};
+
+export type DirectoryIndex = {
+  generated: string;
+  total: number;
+  open: number;
+  with_location: number;
+  rated: number;
+  unrated: number;
+  rating_records: number;
+  unrated_note: string;
+  regions: DirectoryRegion[];
+  types: { type: string; count: number }[];
+  sectors: { sector: string; count: number }[];
+  ratings: { rating: string; count: number }[];
+  note: string;
+  source: string;
+  licence: string;
+  bytes: number;
+  largest_file_bytes: number;
+};
+
+export type DirectoryFile = {
+  fields: string[];
+  rows: (string | number | null | Rating)[][];
 };
 
 export type Filters = {
@@ -668,6 +712,7 @@ export type Districts = {
 };
 
 export type Meta = {
+  generated?: string;
   source: string;
   generated_from: string;
   providers: number;
