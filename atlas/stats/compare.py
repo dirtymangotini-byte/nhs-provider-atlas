@@ -201,6 +201,7 @@ def scatter(series: Series, names: dict[str, str], latest: str | None) -> dict[s
             "x_label": "General and acute bed occupancy (%)",
             "y_key": "ae_12h_per_1000",
             "y_label": "12-hour waits per 1,000 A&E attendances",
+            "y_phrase": "12-hour waits per 1,000 A&E attendances",
         },
         {
             "key": "occupancy_delayed",
@@ -209,6 +210,7 @@ def scatter(series: Series, names: dict[str, str], latest: str | None) -> dict[s
             "x_label": "General and acute bed occupancy (%)",
             "y_key": "delayed_share",
             "y_label": "Patients discharged late (%)",
+            "y_phrase": "late discharges",
         },
     ]
     out = []
@@ -238,7 +240,7 @@ def scatter(series: Series, names: dict[str, str], latest: str | None) -> dict[s
             direction = "higher" if r > 0 else "lower"
             sentence = (
                 f"The pattern is {strength}: trusts with {direction} occupancy tend to have "
-                f"{'higher' if r > 0 else 'lower'} {pair['y_label']} "
+                f"{'higher' if r > 0 else 'lower'} {pair.get('y_phrase') or pair['y_label']} "
                 f"(r = {r:.2f}, {len(points)} trusts). A scatter like this does not prove cause."
             )
         out.append(
