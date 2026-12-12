@@ -39,6 +39,9 @@ jobs:
       - name: Export the NOF registry and trust scores
         run: python scripts/export_nof.py --public samples/public/data --out samples/public
 
+      - name: Build the signal charts from the committed trust files
+        run: python scripts/export_signals.py --public samples/public/data --out samples/public/data
+
       - name: Add the committed trust statistics
         run: |
           mkdir -p web/public/data web/public/downloads
