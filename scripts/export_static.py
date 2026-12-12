@@ -143,7 +143,9 @@ def glance_dict(db_path: Path) -> dict:
             conn.close()
     except sqlite3.Error:
         return empty
-    if data["measures"]:
+    # A database with the facts table but no loaded statistics gives every
+    # measure an empty series. The committed view is the better fallback then.
+    if data["measures"] and any(measure.get("series") for measure in data["measures"]):
         return data
     if SAMPLE_GLANCE.exists():
         return json.loads(SAMPLE_GLANCE.read_text(encoding="utf-8"))
