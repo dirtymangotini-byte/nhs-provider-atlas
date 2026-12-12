@@ -14,10 +14,12 @@ import type {
   ProviderQuery,
   Rating,
   ScopeSearchRow,
+  SignalIndex,
   SiteIndex,
   SystemDetail,
   TrustDetail,
   TrustMeasure,
+  TrustSignals,
 } from './types';
 
 /**
@@ -226,6 +228,14 @@ export async function fetchTrustDomains(code: string): Promise<NoFTrust> {
   return getJson<NoFTrust>(`${PUBLIC_BASE}nof/${encodeURIComponent(code.toUpperCase())}.json`);
 }
 
+export async function fetchSignalIndex(): Promise<SignalIndex> {
+  return getJson<SignalIndex>(`${PUBLIC_BASE}signals/index.json`);
+}
+
+export async function fetchTrustSignals(code: string): Promise<TrustSignals> {
+  return getJson<TrustSignals>(`${PUBLIC_BASE}signals/${encodeURIComponent(code.toUpperCase())}.json`);
+}
+
 export async function fetchDistricts(): Promise<Districts> {
   return getJson<Districts>(`${PUBLIC_BASE}districts.json`);
 }
@@ -240,9 +250,11 @@ export type {
   NoFIndex,
   NoFTrust,
   ProviderQuery,
+  SignalIndex,
   SiteIndex,
   SystemDetail,
   TrustDetail,
   TrustMeasure,
+  TrustSignals,
   Districts,
 };

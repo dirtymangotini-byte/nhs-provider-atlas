@@ -530,6 +530,7 @@ export function AtAGlancePage() {
   });
   const [query, setQuery] = useState('');
   const [funnelKey, setFunnelKey] = useState('ae_4h');
+  const [estimator, setEstimator] = useState<'spiegelhalter' | 'winsorised'>('spiegelhalter');
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const scope = readScope(params);
@@ -807,21 +808,43 @@ export function AtAGlancePage() {
             <h2 className="label">Compare trusts at a glance</h2>
             <span className="fine">Size on the horizontal axis</span>
           </div>
-          <label className="field">
-            <span>Measure</span>
-            <select value={funnelKey} onChange={(event) => setFunnelKey(event.target.value)}>
-              {index.funnels.map((item) => (
-                <option key={item.key} value={item.key}>
-                  {item.label}
-                </option>
-              ))}
-            </select>
-          </label>
+          <div className="signal-controls">
+            <label className="field">
+              <span>Measure</span>
+              <select value={funnelKey} onChange={(event) => setFunnelKey(event.target.value)}>
+                {index.funnels.map((item) => (
+                  <option key={item.key} value={item.key}>
+                    {item.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <div className="signal-toggle" role="group" aria-label="Overdispersion estimator">
+              <span className="label">Estimator</span>
+              <button
+                type="button"
+                className={estimator === 'spiegelhalter' ? 'is-active' : ''}
+                aria-pressed={estimator === 'spiegelhalter'}
+                onClick={() => setEstimator('spiegelhalter')}
+              >
+                Spiegelhalter
+              </button>
+              <button
+                type="button"
+                className={estimator === 'winsorised' ? 'is-active' : ''}
+                aria-pressed={estimator === 'winsorised'}
+                onClick={() => setEstimator('winsorised')}
+              >
+                Winsorised phi
+              </button>
+            </div>
+          </div>
           {funnel && (
             <>
               <div className="funnel-chart">
                 <FunnelPlot
                   funnel={funnel}
+                  estimator={estimator}
                   height={340}
                   onPick={(code) => navigate(`/trusts/${code}`)}
                 />
@@ -831,7 +854,8 @@ export function AtAGlancePage() {
                 {funnel.points.length} trusts. Horizontal axis: {funnel.denominator_label}.
               </p>
               <p className="fine">
-                {funnel.note} Each dot is a trust; click one to open its page.
+                {funnel.note} Each dot is a trust; click one to open its page.{' '}
+                <Link to="/signals">See the rank bands and rule-set sensitivity →</Link>
               </p>
             </>
           )}

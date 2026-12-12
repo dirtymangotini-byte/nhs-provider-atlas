@@ -477,6 +477,7 @@ def build_series(conn: sqlite3.Connection, codes: Iterable[str]) -> Series:
         codes,
     )
     series["__attendances"] = attendances
+    series["__discharged"] = discharged
     series["__vw_patients"] = vw_patients
     series["__vw_capacity"] = vw_capacity
     series["__admissions"] = admissions
@@ -1279,6 +1280,29 @@ def write_public(
     trust_dir.mkdir(parents=True, exist_ok=True)
     for stale in trust_dir.glob("*.json"):
         stale.unlink()
+
+    from atlas.stats import signals
+
+    signal_info = signals.write_signals(
+        data_dir, series, names, MEASURE_BY_KEY, bundle["funnels"]
+    )
+    index["signals"] = {
+        "measures": signal_info["measures"],
+        "charted_trusts": signal_info["charted_trusts"],
+        "signals": signal_info["signals"],
+        "estimator_sensitive": sum(
+            funnel.get("estimator_sensitive", 0) for funnel in bundle["funnels"]
+        ),
+        "estimator_sensitive_trusts": len(
+            {
+                point["code"]
+                for funnel in bundle["funnels"]
+                for point in funnel.get("points", [])
+                if point.get("estimator_sensitive")
+            }
+        ),
+        "page": "signals/index.json",
+    }
 
     (data_dir / "index.json").write_text(
         json.dumps(index, separators=(",", ":")), encoding="utf-8"

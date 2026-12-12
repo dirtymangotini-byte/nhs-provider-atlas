@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
+import { Link } from 'react-router-dom';
 import { fetchNoFIndex } from '../api/client';
 import type { NoFMetric, NoFRule } from '../api/types';
 import { axisLabel, groupByDomain } from '../lib/nof';
@@ -91,6 +92,11 @@ export function OntologyPage() {
         This is a triage and hypothesis tool, not proof. It shows where a credible anomaly sits,
         whether it is likely a data artefact, and which mechanism needs simulation or case-record
         review. Observational NHS data is confounded, so a score never proves cause.
+      </p>
+
+      <p className="fine">
+        <Link to="/signals">Open the signal explorer →</Link> The separate statistical layer
+        tests whether a figure moved more than expected, and whether its rank is stable.
       </p>
 
       <section className="nof-counts" aria-label="Registry coverage">

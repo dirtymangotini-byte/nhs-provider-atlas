@@ -115,6 +115,11 @@ export function TrustDomainsPage() {
         case-record review or a simulation of the mechanism, not a claim that the trust caused harm.
       </p>
 
+      <p className="fine">
+        <Link to={`/signals/${data.code}/ae_4h`}>Open the trust&apos;s signal charts →</Link> See
+        whether a measure moved more than expected, and whether its rank is stable.
+      </p>
+
       <section className="nof-block" aria-label="What could move the segment">
         <h2>What could move the segment</h2>
         {data.could_move.length === 0 ? (

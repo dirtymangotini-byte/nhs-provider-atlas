@@ -83,10 +83,10 @@ def test_funnel_average_is_weighted_by_size() -> None:
     ]
     plot = insight.funnel("ae_4h", "A&E", "%", True, points, "attendances")
     assert plot["average"] == 84.05
-    # The small trust is far outside the 99.8% limit; the big one is not.
-    outside = {point["code"]: point["outside"] for point in plot["points"]}
-    assert outside["BBB"] == 2
-    assert outside["AAA"] == 0
+    # Two trusts carry almost all the between-trust spread, so the
+    # overdispersion adjustment widens the limits rather than flagging one.
+    assert plot["dispersion"]["spiegelhalter"] > 1
+    assert {point["code"] for point in plot["points"]} == {"AAA", "BBB"}
 
 
 def test_funnel_needs_a_denominator() -> None:

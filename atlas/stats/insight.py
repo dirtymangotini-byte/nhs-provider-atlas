@@ -13,6 +13,8 @@ straight-line time to clear the waiting list, which is labelled as such.
 
 from __future__ import annotations
 
+import math
+import random
 import statistics
 from typing import Any, Iterable
 
@@ -121,6 +123,120 @@ FUNNEL_NOTE = (
     "The curve is the range you would expect from chance alone at that size, around the national "
     "average. A dot outside the limits is worth a look, not proof that the trust is worse."
 )
+
+FUNNEL_SEED = 20260212
+FUNNEL_REPLICATES = 300
+WINSOR_MULTIPLIER = 1.4735
+FUNNEL_METHODS = {
+    "spiegelhalter": {
+        "label": "Spiegelhalter",
+        "description": (
+            "Overdispersion is the mean squared standardised distance from the average. "
+            "The limits widen by its square root."
+        ),
+        "source": "https://yhteistyotilat.fi/wiki08/download/attachments/111691684/spiegelhalter_2012_a.pdf?api=v2&modificationDate=1323456618929&version=1",
+    },
+    "winsorised": {
+        "label": "Winsorised phi",
+        "description": (
+            "The same estimate with each squared distance capped at 9, then multiplied by "
+            "1.4735 to correct the cap."
+        ),
+        "multiplier": WINSOR_MULTIPLIER,
+        "source": "https://yhteistyotilat.fi/wiki08/download/attachments/111691684/spiegelhalter_2012_a.pdf?api=v2&modificationDate=1323456618929&version=1",
+    },
+}
+
+
+def _seed_for(key: str) -> int:
+    # One published seed for every measure, so the rank bands can be reproduced.
+    return FUNNEL_SEED
+
+
+def _simulate_value(value: float, denominator: float, unit: str, rng: random.Random) -> float:
+    """One parametric bootstrap draw from the binomial or Poisson model."""
+    if denominator <= 0:
+        return value
+    if unit == "%":
+        proportion = min(max(value / 100.0, 0.0), 1.0)
+        count = _binomial_draw(int(round(denominator)), proportion, rng)
+        return 100.0 * count / denominator
+    if unit.startswith("per 1,000"):
+        mean = max(value, 0.0) * denominator / 1000.0
+        count = _poisson_draw(mean, rng)
+        return 1000.0 * count / denominator
+    mean = max(value, 0.0)
+    return float(_poisson_draw(mean, rng))
+
+
+def _binomial_draw(n: int, probability: float, rng: random.Random) -> int:
+    """Binomial draw. Normal approximation only where n is large."""
+    if n <= 0:
+        return 0
+    if n < 40:
+        return sum(1 for _ in range(n) if rng.random() < probability)
+    mean = n * probability
+    sd = (n * probability * (1 - probability)) ** 0.5
+    return min(n, max(0, int(round(rng.gauss(mean, sd)))))
+
+
+def _poisson_draw(mean: float, rng: random.Random) -> int:
+    """Poisson draw. Knuth for small means, normal approximation for large."""
+    if mean <= 0:
+        return 0
+    if mean < 30:
+        limit = 2.718281828459045 ** (-mean)
+        product = 1.0
+        count = 0
+        while product > limit:
+            count += 1
+            product *= rng.random()
+        return count - 1
+    return max(0, int(round(rng.gauss(mean, mean**0.5))))
+
+
+def _rank_rows(
+    rows: list[dict[str, Any]], higher_is_better: bool
+) -> list[dict[str, Any]]:
+    ordered = sorted(rows, key=lambda row: ((-row["value"] if higher_is_better else row["value"]), row["code"]))
+    for rank, row in enumerate(ordered, start=1):
+        row["rank"] = rank
+    return ordered
+
+
+def _rank_bands(
+    points: list[dict[str, Any]], unit: str, higher_is_better: bool, key: str
+) -> dict[str, Any]:
+    """Bootstrap the trust rank from the binomial or Poisson model."""
+    if len(points) < 2:
+        return {}
+    rng = random.Random(_seed_for(key))
+    observed = _rank_rows([dict(point) for point in points], higher_is_better)
+    draws: dict[str, list[int]] = {point["code"]: [] for point in points}
+    for _ in range(FUNNEL_REPLICATES):
+        simulated = []
+        for point in points:
+            value = _simulate_value(
+                float(point["value"]), float(point["denominator"]), unit, rng
+            )
+            simulated.append({**point, "value": value})
+        ranked = _rank_rows(simulated, higher_is_better)
+        for rank, row in enumerate(ranked, start=1):
+            draws[row["code"]].append(rank)
+    out = {}
+    for point in points:
+        ranks = sorted(draws[point["code"]])
+        low = ranks[max(0, int(0.025 * len(ranks)) - 1)]
+        high = ranks[min(len(ranks) - 1, int(0.975 * len(ranks)))]
+        width = high - low
+        stability = "stable" if width <= 5 else "moderate" if width <= 15 else "wide"
+        out[point["code"]] = {
+            "rank": next(row["rank"] for row in observed if row["code"] == point["code"]),
+            "rank_low": low,
+            "rank_high": high,
+            "rank_stability": stability,
+        }
+    return {"ranks": out, "seed": _seed_for(key), "replicates": FUNNEL_REPLICATES}
 
 
 # --------------------------------------------------------------------------
@@ -539,45 +655,78 @@ def funnel(
     average = sum(float(point["value"]) * float(point["denominator"]) for point in usable)
     average = average / total_denominator
     out = []
+    standardised = []
     for point in usable:
         value = float(point["value"])
         sd = _funnel_sd(average, unit, float(point["denominator"]))
-        outside = 0
-        if sd > 0:
-            spread = abs(value - average)
-            if spread > 3.09 * sd:
-                outside = 2
-            elif spread > 1.96 * sd:
-                outside = 1
+        z = (value - average) / sd if sd > 0 else 0.0
+        standardised.append(z)
         out.append(
             {
                 "code": point["code"],
                 "name": point["name"],
                 "value": round(value, 1),
                 "denominator": round(float(point["denominator"])),
-                "outside": outside,
+                "z": round(z, 3),
             }
         )
-    outside_95 = sum(1 for point in out if point["outside"] >= 1)
-    outside_998 = sum(1 for point in out if point["outside"] == 2)
+
+    phi = max(1.0, sum(value * value for value in standardised) / len(standardised)) if standardised else 1.0
+    winsorised = (
+        max(1.0, sum(min(value * value, 9.0) for value in standardised) / len(standardised) * WINSOR_MULTIPLIER)
+        if standardised
+        else 1.0
+    )
+    dispersion = {"spiegelhalter": round(phi, 3), "winsorised": round(winsorised, 3)}
+    rank_data = _rank_bands(usable, unit, higher_is_better, key)
+    ranks = rank_data.get("ranks", {})
+
+    def band(z: float, phi_value: float) -> str:
+        adjusted = abs(z) / math.sqrt(phi_value)
+        side = "better" if (z > 0) == higher_is_better else "worse"
+        if adjusted > 3:
+            return f"beyond 3 SD {side}"
+        if adjusted > 2:
+            return f"between 2 and 3 SD {side}"
+        return "inside 2 SD"
+
+    for row, z in zip(out, standardised):
+        bands = {name: band(z, value) for name, value in dispersion.items()}
+        row["bands"] = bands
+        row["outside"] = 2 if bands["spiegelhalter"].startswith("beyond") else 1 if bands["spiegelhalter"].startswith("between") else 0
+        row["estimator_sensitive"] = bands["spiegelhalter"] != bands["winsorised"]
+        row.update(ranks.get(row["code"], {}))
+
+    outside_2sd = sum(1 for point in out if point["outside"] >= 1)
+    outside_3sd = sum(1 for point in out if point["outside"] == 2)
+    sensitive = sum(1 for point in out if point["estimator_sensitive"])
     spread_note = None
-    if out and outside_998 > 0.8 * len(out):
+    if out and outside_3sd > 0.8 * len(out):
         spread_note = (
-            f"{outside_998} of {len(out)} trusts sit outside the 99.8% limit. "
+            f"{outside_3sd} of {len(out)} trusts sit outside the 3 SD limit. "
             "The gap between trusts is much wider than chance alone."
         )
-    elif outside_998:
-        spread_note = f"{outside_998} of {len(out)} trusts sit outside the 99.8% limit."
+    elif outside_3sd:
+        spread_note = f"{outside_3sd} of {len(out)} trusts sit outside the 3 SD limit."
     return {
         "key": key,
         "label": label,
         "unit": unit,
         "higher_is_better": higher_is_better,
         "average": round(average, 2),
-        "z": [1.96, 3.09],
+        "z": [2, 3],
         "points": out,
-        "outside_95": outside_95,
-        "outside_998": outside_998,
+        "outside_2sd": outside_2sd,
+        "outside_3sd": outside_3sd,
+        "outside_95": outside_2sd,
+        "outside_998": outside_3sd,
+        "estimator_sensitive": sensitive,
+        "dispersion": dispersion,
+        "estimators": [dict(item) for item in FUNNEL_METHODS.values()],
+        "rank_bands": {
+            "seed": rank_data.get("seed"),
+            "replicates": rank_data.get("replicates"),
+        },
         "spread_note": spread_note,
         "denominator_label": denominator_label,
         "note": FUNNEL_NOTE,

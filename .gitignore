@@ -31,3 +31,6 @@ web/screenshots/
 .DS_Store
 .idea/
 .vscode/
+
+# Signal output is generated at build time from the committed trust files.
+samples/public/data/signals/

@@ -18,9 +18,11 @@ import { SystemsPage } from './pages/SystemsPage';
 import { ExplorePage } from './pages/ExplorePage';
 import { PostcodePage } from './pages/PostcodePage';
 import { ProviderPage } from './pages/ProviderPage';
+import { SignalsPage } from './pages/SignalsPage';
 import { StandardsPage } from './pages/StandardsPage';
 import { StylePage } from './pages/StylePage';
 import { TrustDomainsPage } from './pages/TrustDomainsPage';
+import { TrustSignalPage } from './pages/TrustSignalPage';
 import { TrustPage } from './pages/TrustPage';
 import { TrustsPage } from './pages/TrustsPage';
 
@@ -52,6 +54,8 @@ export function App() {
         <Route path="trusts/:code" element={<TrustPage />} />
         <Route path="trusts/:code/domains" element={<TrustDomainsPage />} />
         <Route path="metrics" element={<OntologyPage />} />
+        <Route path="signals" element={<SignalsPage />} />
+        <Route path="signals/:code/:measure/:rule?" element={<TrustSignalPage />} />
         <Route path="trusts/:code/brief" element={<BriefPage />} />
         <Route path="flow" element={<FlowPage />} />
         <Route path="pressure" element={<PressurePage />} />

@@ -1,0 +1,365 @@
+.signals-page .display {
+  max-width: 22ch;
+}
+
+.signal-caveats {
+  border-left: 4px solid var(--signal);
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  padding: 14px 0 14px 16px;
+  margin: var(--space-5) 0 var(--space-4);
+  max-width: 76ch;
+}
+
+.signal-caveats p {
+  margin: 0;
+}
+
+.signal-totals {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  margin: var(--space-4) 0;
+}
+
+.signal-totals > div {
+  padding: var(--space-3) var(--space-3) var(--space-3) 0;
+  border-right: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  min-width: 0;
+}
+
+.signal-totals > div:nth-child(2n) {
+  border-right: 0;
+  padding-left: var(--space-3);
+}
+
+.signal-totals > div:nth-child(n + 3) {
+  border-bottom: 0;
+}
+
+.signal-total {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: clamp(30px, 6vw, 46px);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.signal-totals .label,
+.signal-totals .fine {
+  display: block;
+}
+
+.signal-totals .label {
+  margin-top: 5px;
+  line-height: 1.25;
+}
+
+.signal-totals .fine {
+  margin-top: 3px;
+  line-height: 1.25;
+}
+
+.signal-tradeoff {
+  max-width: 76ch;
+  border-left: 3px solid var(--accent);
+  padding-left: 14px;
+  margin: 0 0 var(--space-5);
+}
+
+.signal-block {
+  border-top: 1px solid var(--ink);
+  padding-top: var(--space-3);
+  margin-top: clamp(34px, 5vw, 56px);
+}
+
+.signal-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 22px;
+  align-items: flex-end;
+  margin: var(--space-3) 0 var(--space-3);
+}
+
+.signal-toggle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.signal-toggle .label {
+  margin-right: 6px;
+}
+
+.signal-toggle button,
+.signal-counts button {
+  font: inherit;
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--ink);
+  padding: 7px 10px;
+  cursor: pointer;
+}
+
+.signal-toggle button.is-active {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--paper);
+}
+
+.signal-funnel {
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  padding: var(--space-2) 0;
+  margin-bottom: var(--space-2);
+}
+
+.funnel-limit-line {
+  display: inline-block;
+  width: 26px;
+  vertical-align: middle;
+  margin-right: 4px;
+  border-top: 1px dashed var(--chart-axis);
+}
+
+.funnel-limit-line.three {
+  border-top-color: var(--chart-strong);
+  border-top-width: 2px;
+}
+
+.signal-rank-wrap {
+  margin-top: var(--space-4);
+}
+
+.signal-rank-table td,
+.signal-rank-table th {
+  white-space: nowrap;
+}
+
+.signal-rank-table .name-cell {
+  white-space: normal;
+  min-width: 170px;
+}
+
+.signal-stability {
+  display: inline-block;
+  border: 1px solid var(--rule);
+  padding: 1px 6px;
+  font-size: 12px;
+  text-transform: capitalize;
+}
+
+.signal-stability.stable {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.signal-stability.wide {
+  border-color: var(--signal);
+  color: var(--signal);
+}
+
+.signal-sensitive {
+  color: var(--signal-deep);
+  font-weight: 600;
+}
+
+.signal-methods {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  margin-top: var(--space-3);
+}
+
+.signal-methods article {
+  border-top: 1px solid var(--rule);
+  padding: 14px 0;
+}
+
+.signal-methods h3 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: var(--text-lg);
+  margin: 0 0 4px;
+}
+
+.signal-methods p {
+  margin: 0 0 5px;
+  max-width: 62ch;
+}
+
+.signal-methods a {
+  font-size: 13px;
+}
+
+.signal-counts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  margin: var(--space-4) 0;
+}
+
+.signal-counts button {
+  border: 0;
+  border-right: 1px solid var(--rule);
+  padding: 12px 8px;
+  text-align: left;
+  min-width: 0;
+}
+
+.signal-counts button:last-child {
+  border-right: 0;
+}
+
+.signal-counts button.is-active {
+  background: var(--accent-soft);
+  box-shadow: inset 0 -3px 0 var(--accent);
+}
+
+.signal-count-number {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: clamp(28px, 7vw, 40px);
+  line-height: 1;
+}
+
+.signal-counts .label {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  line-height: 1.25;
+}
+
+.signal-counts .fine {
+  display: block;
+  margin-top: 3px;
+  font-size: 11px;
+  line-height: 1.25;
+}
+
+.signal-chart-block {
+  margin-top: var(--space-3);
+}
+
+.signal-chart {
+  min-width: 0;
+}
+
+.signal-chart-note,
+.signal-chart-range {
+  max-width: 72ch;
+}
+
+.signal-answer {
+  border-top: 1px solid var(--ink);
+  padding-top: var(--space-3);
+  margin-top: var(--space-4);
+  max-width: 76ch;
+}
+
+.signal-answer h2,
+.signal-caveat-box h2,
+.signal-method-box h2,
+.signal-unavailable-box h2 {
+  font-family: var(--font-serif);
+  font-size: var(--text-xl);
+  font-weight: 400;
+  margin: 0 0 8px;
+}
+
+.signal-answer-head {
+  font-size: 18px;
+  line-height: 1.45;
+  margin: 0 0 10px;
+}
+
+.signal-answer ul {
+  padding-left: 20px;
+  margin: 10px 0 0;
+}
+
+.signal-answer li {
+  margin-bottom: 5px;
+}
+
+.signal-caveat-box {
+  background: var(--accent-soft);
+  border-top: 2px solid var(--accent);
+  padding: 14px;
+  margin-top: var(--space-4);
+  max-width: 76ch;
+}
+
+.signal-caveat-box p:last-child {
+  margin-bottom: 0;
+}
+
+.signal-method-box {
+  border-top: 1px solid var(--rule);
+  padding-top: 14px;
+  margin-top: var(--space-4);
+  max-width: 76ch;
+}
+
+.signal-unavailable-box {
+  border-top: 2px solid var(--signal);
+  padding-top: var(--space-3);
+  margin-top: var(--space-3);
+  max-width: 76ch;
+}
+
+.signal-other {
+  border-top: 1px solid var(--ink);
+  padding-top: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+.signal-other ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.signal-other li {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  border-bottom: 1px solid var(--rule);
+  padding: 8px 0;
+}
+
+.signal-other li .fine {
+  text-align: right;
+}
+
+@media (min-width: 720px) {
+  .signal-totals {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .signal-totals > div,
+  .signal-totals > div:nth-child(2n),
+  .signal-totals > div:nth-child(n + 3) {
+    border-bottom: 0;
+    border-right: 1px solid var(--rule);
+    padding: var(--space-3) var(--space-3) var(--space-3) 0;
+  }
+
+  .signal-totals > div + div {
+    padding-left: var(--space-3);
+  }
+
+  .signal-totals > div:last-child {
+    border-right: 0;
+  }
+
+  .signal-methods {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 24px;
+  }
+}

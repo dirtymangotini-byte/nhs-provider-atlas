@@ -523,6 +523,21 @@ export type FunnelPoint = {
   value: number;
   denominator: number;
   outside: 0 | 1 | 2;
+  z?: number;
+  bands?: Record<'spiegelhalter' | 'winsorised', string>;
+  estimator_sensitive?: boolean;
+  rank?: number;
+  rank_low?: number;
+  rank_high?: number;
+  rank_stability?: 'stable' | 'moderate' | 'wide';
+};
+
+export type FunnelEstimator = {
+  key: string;
+  label: string;
+  description: string;
+  multiplier?: number;
+  source: string;
 };
 
 export type Funnel = {
@@ -533,11 +548,116 @@ export type Funnel = {
   average: number;
   z: number[];
   points: FunnelPoint[];
+  outside_2sd?: number;
+  outside_3sd?: number;
   outside_95?: number;
   outside_998?: number;
+  estimator_sensitive?: number;
+  dispersion?: Record<'spiegelhalter' | 'winsorised', number>;
+  estimators?: FunnelEstimator[];
+  rank_bands?: { seed: number | null; replicates: number | null };
   spread_note?: string | null;
   denominator_label: string;
   note: string;
+};
+
+/* ---------- Stage 2: signal charts ---------- */
+
+export type SignalRuleSet = {
+  key: 'mdc' | 'anhoj' | 'ihi';
+  label: string;
+  short: string;
+  description: string;
+  screening: number;
+  source: string;
+  source_label: string;
+};
+
+export type SignalEstimator = FunnelEstimator & {
+  key: 'spiegelhalter' | 'winsorised';
+};
+
+export type SignalFlag = {
+  index: number;
+  period: string;
+  kind: string;
+  text: string;
+  rule: string;
+};
+
+export type SignalMethod = {
+  label: string;
+  description: string;
+  source: string;
+  centre: number;
+  sigma_z: number;
+  screened: number;
+  limits: { period: string; ucl: number; lcl: number }[];
+  flags: SignalFlag[];
+  signal_count: number;
+  signal_events: number;
+};
+
+export type SignalMeasure = {
+  key: string;
+  label: string;
+  unit: string;
+  higher_is_better: boolean;
+  standard: number | null;
+  method: string | null;
+  method_label?: string;
+  available: boolean;
+  why_not: string | null;
+  centre?: number;
+  sigma?: number;
+  sigma_z?: number;
+  screened?: number;
+  points: { period: string; value: number; denominator: number | null }[];
+  methods: Record<'mdc' | 'anhoj' | 'ihi', SignalMethod>;
+  signal_counts: Record<string, number>;
+  gaps: { after: string; before: string; months_missing: number }[];
+  caveat: string;
+  note: string;
+};
+
+export type TrustSignals = {
+  code: string;
+  name: string;
+  generated: string;
+  measures: SignalMeasure[];
+  note: string;
+};
+
+export type SignalIndexMeasure = {
+  key: string;
+  label: string;
+  unit: string;
+  method: string | null;
+  denominator_label: string;
+  has_denominator: boolean;
+  charted_trusts: number;
+  no_data_trusts: number;
+  too_few_trusts: number;
+  gapped_trusts: number;
+  signal_counts: Record<'mdc' | 'anhoj' | 'ihi', number>;
+  estimator_sensitive: number;
+  funnel_trusts: number;
+  source: string;
+  caveat: string;
+};
+
+export type SignalIndex = {
+  generated: string;
+  seed: number;
+  replicates: number;
+  min_points: number;
+  note: string;
+  caveat: string;
+  rule_sets: SignalRuleSet[];
+  estimators: SignalEstimator[];
+  measures: SignalIndexMeasure[];
+  estimator_sensitive: number;
+  estimator_sensitive_trusts: number;
 };
 
 export type BriefRow = {

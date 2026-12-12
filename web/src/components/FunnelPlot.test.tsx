@@ -35,7 +35,8 @@ afterEach(cleanup);
 describe('FunnelPlot', () => {
   it('explains what the curve means', () => {
     render(<FunnelPlot funnel={funnel} />);
-    expect(screen.getByText(/range you would expect from chance alone/i)).toBeInTheDocument();
+    expect(screen.getByText(/range expected from chance and overdispersion/i)).toBeInTheDocument();
+    expect(screen.getByText(/2 SD and 3 SD limits/i)).toBeInTheDocument();
   });
 
   it('lists trusts outside the limits and marks the most extreme', () => {
@@ -43,7 +44,7 @@ describe('FunnelPlot', () => {
     expect(screen.getByText('Worth a look (2)')).toBeInTheDocument();
     expect(screen.getByText('C Trust')).toBeInTheDocument();
     expect(screen.getByText('E Trust')).toBeInTheDocument();
-    expect(screen.getAllByText(/99\.8%/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/outside 3 SD/).length).toBeGreaterThan(0);
   });
 
   it('calls onPick with the trust code', () => {

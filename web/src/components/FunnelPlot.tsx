@@ -14,15 +14,18 @@ import { CHART } from '../lib/chartColors';
 import { formatFigure } from '../lib/trusts';
 import './InsightCharts.css';
 
+type Estimator = 'spiegelhalter' | 'winsorised';
+
 type Props = {
   funnel: Funnel;
   highlight?: string | null;
   onPick?: (code: string) => void;
   height?: number;
+  estimator?: Estimator;
 };
 
-const Z95 = 1.96;
-const Z998 = 3.09;
+const Z2 = 2;
+const Z3 = 3;
 
 /** One standard deviation at a given trust size, in the measure's own unit. */
 function spread(average: number, denominator: number, unit: string): number {
@@ -36,7 +39,7 @@ function spread(average: number, denominator: number, unit: string): number {
   return (1000 * Math.sqrt(lambda)) / denominator;
 }
 
-function limitPoints(funnel: Funnel, z: number, direction: 1 | -1) {
+function limitPoints(funnel: Funnel, z: number, direction: 1 | -1, phi = 1) {
   const sizes = funnel.points.map((point) => point.denominator).filter((size) => size > 0);
   if (sizes.length === 0) return [];
   const low = Math.min(...sizes);
@@ -47,48 +50,68 @@ function limitPoints(funnel: Funnel, z: number, direction: 1 | -1) {
     // Log-spaced, because trust sizes span more than one order of magnitude.
     const fraction = index / steps;
     const denominator = low * Math.pow(high / low, fraction);
-    const raw = funnel.average + direction * z * spread(funnel.average, denominator, funnel.unit);
+    const raw =
+      funnel.average +
+      direction * z * Math.sqrt(phi) * spread(funnel.average, denominator, funnel.unit);
     const limit = funnel.unit === '%' ? Math.min(100, Math.max(0, raw)) : Math.max(0, raw);
     rows.push({ denominator: Math.round(denominator), limit });
   }
   return rows;
 }
 
-function tooltipText(point: FunnelPoint): string {
-  if (point.outside === 2) return 'outside the 99.8% limit';
-  if (point.outside === 1) return 'outside the 95% limit';
+function bandFor(point: FunnelPoint, estimator: Estimator): string {
+  return point.bands?.[estimator] ?? (point.outside === 2 ? 'beyond 3 SD' : point.outside === 1 ? 'between 2 and 3 SD' : 'inside 2 SD');
+}
+
+function tooltipText(point: FunnelPoint, estimator: Estimator): string {
+  const band = bandFor(point, estimator);
+  if (band.startsWith('beyond')) return 'outside the 3 SD limit';
+  if (band.startsWith('between')) return 'outside the 2 SD limit';
   return 'inside the limits';
 }
 
-export function FunnelPlot({ funnel, highlight, onPick, height = 300 }: Props) {
-  const upper = useMemo(() => limitPoints(funnel, Z998, 1), [funnel]);
-  const lower = useMemo(() => limitPoints(funnel, Z998, -1), [funnel]);
-  const upper95 = useMemo(() => limitPoints(funnel, Z95, 1), [funnel]);
-  const lower95 = useMemo(() => limitPoints(funnel, Z95, -1), [funnel]);
+export function FunnelPlot({
+  funnel,
+  highlight,
+  onPick,
+  height = 300,
+  estimator = 'spiegelhalter',
+}: Props) {
+  const phi = funnel.dispersion?.[estimator] ?? 1;
+  const upper = useMemo(() => limitPoints(funnel, Z3, 1, phi), [funnel, phi]);
+  const lower = useMemo(() => limitPoints(funnel, Z3, -1, phi), [funnel, phi]);
+  const upper2 = useMemo(() => limitPoints(funnel, Z2, 1, phi), [funnel, phi]);
+  const lower2 = useMemo(() => limitPoints(funnel, Z2, -1, phi), [funnel, phi]);
 
   if (funnel.points.length < 5) {
     return <p className="fine">Fewer than five trusts have a figure, so a funnel plot is not drawn.</p>;
   }
 
   const outside = funnel.points
-    .filter((point) => point.outside > 0)
-    .sort((a, b) => b.outside - a.outside || b.value - a.value);
+    .filter((point) => bandFor(point, estimator) !== 'inside 2 SD')
+    .sort((a, b) => {
+      const aBand = bandFor(a, estimator).startsWith('beyond') ? 2 : 1;
+      const bBand = bandFor(b, estimator).startsWith('beyond') ? 2 : 1;
+      return bBand - aBand || b.value - a.value;
+    });
 
   const dot = (props: { cx?: number; cy?: number; payload?: FunnelPoint }) => {
     const { cx, cy, payload } = props;
     if (cx === undefined || cy === undefined || !payload) return <g />;
     const isHighlight = highlight === payload.code;
-    const fill = payload.outside === 2 ? CHART.signalDeep : payload.outside === 1 ? CHART.signal : CHART.soft;
+    const band = bandFor(payload, estimator);
+    const severity = band.startsWith('beyond') ? 2 : band.startsWith('between') ? 1 : 0;
+    const fill = severity === 2 ? CHART.signalDeep : severity === 1 ? CHART.signal : CHART.soft;
     return (
       <circle
         cx={cx}
         cy={cy}
-        r={isHighlight ? 6 : payload.outside > 0 ? 4 : 2.6}
+        r={isHighlight ? 6 : severity > 0 ? 4 : 2.6}
         fill={isHighlight ? CHART.accent : fill}
         fillOpacity={isHighlight ? 1 : 0.85}
         stroke={isHighlight ? CHART.paper : 'none'}
         strokeWidth={1.4}
-        className={`insight-dot insight-dot-${payload.outside}`}
+        className={`insight-dot insight-dot-${severity}`}
         onClick={() => onPick?.(payload.code)}
         style={{ cursor: onPick ? 'pointer' : 'default' }}
       />
@@ -143,8 +166,19 @@ export function FunnelPlot({ funnel, highlight, onPick, height = 300 }: Props) {
                     <p>{formatFigure(point.value, funnel.unit)}</p>
                     <p className="fine">
                       Size {new Intl.NumberFormat('en-GB').format(point.denominator)} ·{' '}
-                      {tooltipText(point)}
+                      {tooltipText(point, estimator)}
                     </p>
+                    {point.rank !== undefined && (
+                      <p className="fine">
+                        Rank {point.rank} of {funnel.points.length}
+                        {point.rank_low !== undefined && point.rank_high !== undefined
+                          ? ` (range ${point.rank_low} to ${point.rank_high})`
+                          : ''}
+                      </p>
+                    )}
+                    {point.estimator_sensitive && (
+                      <p className="fine signal-sensitive">Estimator-sensitive: the band changes with the method.</p>
+                    )}
                   </div>
                 );
               }}
@@ -169,7 +203,7 @@ export function FunnelPlot({ funnel, highlight, onPick, height = 300 }: Props) {
               strokeDasharray="3 4"
               strokeWidth={1}
               isAnimationActive={false}
-              name="99.8% limit"
+              name="3 SD limit"
             />
             <Line
               data={lower}
@@ -180,10 +214,10 @@ export function FunnelPlot({ funnel, highlight, onPick, height = 300 }: Props) {
               strokeDasharray="3 4"
               strokeWidth={1}
               isAnimationActive={false}
-              name="99.8% limit"
+              name="3 SD limit"
             />
             <Line
-              data={upper95}
+              data={upper2}
               dataKey="limit"
               type="monotone"
               dot={false}
@@ -191,10 +225,10 @@ export function FunnelPlot({ funnel, highlight, onPick, height = 300 }: Props) {
               strokeDasharray="2 4"
               strokeWidth={1}
               isAnimationActive={false}
-              name="95% limit"
+              name="2 SD limit"
             />
             <Line
-              data={lower95}
+              data={lower2}
               dataKey="limit"
               type="monotone"
               dot={false}
@@ -202,7 +236,7 @@ export function FunnelPlot({ funnel, highlight, onPick, height = 300 }: Props) {
               strokeDasharray="2 4"
               strokeWidth={1}
               isAnimationActive={false}
-              name="95% limit"
+              name="2 SD limit"
             />
             <Scatter
               data={funnel.points}
@@ -215,13 +249,19 @@ export function FunnelPlot({ funnel, highlight, onPick, height = 300 }: Props) {
       </div>
 
       <p className="fine insight-note">
-        Each dot is a trust. The curve is the range you would expect from chance alone at that
-        size. Dots outside are worth a look, not proof.
+        Each dot is a trust. The curve is the range expected from chance and overdispersion at
+        that size. Dashed lines are the 2 SD and 3 SD limits. Dots outside are worth a look, not
+        proof. Method: {funnel.estimators?.find((item) => item.key === estimator)?.label ?? estimator}{' '}
+        (phi {phi.toFixed(2)}).
+      </p>
+      <p className="fine insight-key funnel-limit-key">
+        <span className="funnel-limit-line three" aria-hidden="true" /> 3 SD limit ·{' '}
+        <span className="funnel-limit-line two" aria-hidden="true" /> 2 SD limit
       </p>
       <p className="fine insight-key">
         <span className="insight-key-dot insight-dot-0" aria-hidden="true" /> inside the limits ·{' '}
-        <span className="insight-key-dot insight-dot-1" aria-hidden="true" /> outside 95% ·{' '}
-        <span className="insight-key-dot insight-dot-2" aria-hidden="true" /> outside 99.8%
+        <span className="insight-key-dot insight-dot-1" aria-hidden="true" /> outside 2 SD ·{' '}
+        <span className="insight-key-dot insight-dot-2" aria-hidden="true" /> outside 3 SD
       </p>
 
       {outside.length > 0 && (
@@ -234,7 +274,7 @@ export function FunnelPlot({ funnel, highlight, onPick, height = 300 }: Props) {
                   <span>{point.name}</span>
                   <span className="mono">
                     {formatFigure(point.value, funnel.unit)} ·{' '}
-                    {point.outside === 2 ? '99.8%' : '95%'}
+                    {bandFor(point, estimator)}
                   </span>
                 </button>
                             </li>
