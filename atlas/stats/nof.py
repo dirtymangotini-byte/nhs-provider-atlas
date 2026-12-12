@@ -78,7 +78,7 @@ DOMAINS: tuple[dict[str, str], ...] = (
 
 RULES: dict[str, dict[str, Any]] = {
     "target_spread": {
-        "label": "Target and spread",
+        "label": "National standard",
         "description": (
             "Meeting the national standard scores 1.00. A trust below it scores "
             "2.00 to 4.00 by its distance from the standard."
@@ -93,7 +93,7 @@ RULES: dict[str, dict[str, Any]] = {
         "source_url": METHOD_URL,
     },
     "floor_spread": {
-        "label": "Floor and spread",
+        "label": "Inverted floor",
         "description": (
             "A value below the floor scores 4.00. Values above the floor scale "
             "from 3.00 down to 1.00."
@@ -102,7 +102,7 @@ RULES: dict[str, dict[str, Any]] = {
         "source_url": METHOD_URL,
     },
     "even_spread": {
-        "label": "Even spread",
+        "label": "Scaled rank",
         "description": (
             "No absolute standard is held. Trusts are ranked from 1.00 to 4.00. "
             "The score is relative to the trusts in this atlas."
