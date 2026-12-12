@@ -42,7 +42,7 @@ jobs:
       - name: Export static API responses
         run: python scripts/export_static.py
 
-      - name: Add the committed trust statistics
+      - name: Add the committed directory and statistics
         run: |
           mkdir -p web/public/data web/public/downloads
           cp -r samples/public/data/. web/public/data/
