@@ -20,6 +20,7 @@ const NAV_GROUPS = [
       ['Finance', '/finance'],
       ['Workforce', '/workforce'],
       ['Flow', '/flow'],
+      ['Flow chain', '/flowchain'],
       ['Pressure', '/pressure'],
       ['Catchments', '/catchments'],
       ['Watch', '/watch'],

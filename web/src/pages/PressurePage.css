@@ -150,3 +150,14 @@
     display: none;
   }
 }
+
+.pressure-systems {
+  margin: var(--space-5) 0;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--rule);
+}
+
+.pressure-systems p {
+  max-width: 75ch;
+  line-height: 1.55;
+}

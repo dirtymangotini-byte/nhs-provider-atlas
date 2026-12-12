@@ -25,8 +25,12 @@ export const CHANGELOG: ChangelogEntry[] = [
     text: 'Entity, scope and boundary integrity: 202 typed providers, type-safe peers, 36 statutory ICBs and a boundary crosswalk.',
   },
   {
-    version: APP_VERSION.replace(/\.0$/, ''),
+    version: '1.7',
     text: 'Finance and workforce: published plan and variance, the deficit override, staffing, sickness and activity per person.',
+  },
+  {
+    version: APP_VERSION.replace(/\.0$/, ''),
+    text: 'Population health and flow: weighted IMD 2019 catchments, Core20PLUS5 where published, diagnostic and community standards, NCTR and handover concentration, corridor care, and a four-stage flow chain.',
   },
 ];
 

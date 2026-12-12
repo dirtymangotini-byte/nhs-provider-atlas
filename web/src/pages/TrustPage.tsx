@@ -173,12 +173,24 @@ function CatchmentPanel({ catchment }: { catchment: TrustCatchment }) {
           </dd>
         </div>
         <div>
-          <dt>IMD score</dt>
-          <dd>{catchment.imd ? catchment.imd.score.toFixed(1) : 'Not available'}</dd>
+          <dt>IMD 2019 score</dt>
+          <dd>
+            {catchment.deprivation ? catchment.deprivation.score.toFixed(1) : 'Not available'}
+          </dd>
         </div>
         <div>
-          <dt>IMD rank</dt>
-          <dd>{catchment.imd ? catchment.imd.rank : 'Not available'}</dd>
+          <dt>Rank</dt>
+          <dd>
+            {catchment.deprivation
+              ? `${catchment.deprivation.rank} of ${catchment.deprivation.of}`
+              : 'Not available'}
+          </dd>
+        </div>
+        <div>
+          <dt>In most deprived 20%</dt>
+          <dd>
+            {catchment.deprivation ? `${catchment.deprivation.share_20.toFixed(1)}%` : 'Not available'}
+          </dd>
         </div>
         <div>
           <dt>MSOAs in catchment</dt>
@@ -218,8 +230,10 @@ function CatchmentPanel({ catchment }: { catchment: TrustCatchment }) {
         </div>
       )}
       <p className="fine">
-        IMD decile is not published at trust level, so it is not shown. The file gives a
-        catchment score and rank. <Link to="/catchments">Read the method and limits</Link>.
+        The score weights published LSOA IMD 2019 scores by population inside each core catchment
+        MSOA. It is a derived aggregate, not an official trust-level IMD file. Quintiles are not
+        shown because no published MSOA-level quintile boundary exists for a trust catchment.{' '}
+        <Link to="/catchments">Read the method and limits</Link>.
       </p>
     </section>
   );
@@ -473,6 +487,25 @@ export function TrustPage({ code: given }: { code?: string } = {}) {
 
       {data.catchment && <CatchmentPanel catchment={data.catchment} />}
 
+      {data.core20_preterm && (
+        <section className="trust-standards" aria-label="Core20PLUS5 pre-term births">
+          <div className="chart-title">
+            <h2 className="label">Core20PLUS5: pre-term births</h2>
+            <span className="fine">{periodLabel(data.core20_preterm.period)}</span>
+          </div>
+          <p>
+            <b>{data.core20_preterm.rate_per_1000.toFixed(0)}</b> pre-term births per 1,000 births,
+            from {data.core20_preterm.numerator.toLocaleString('en-GB')} pre-term births in{' '}
+            {data.core20_preterm.denominator.toLocaleString('en-GB')} births.
+          </p>
+          <p className="fine">
+            Source: NHS England Digital, Maternity Services Monthly Statistics, final August 2026
+            (CQIMPreterm). The remaining Core20PLUS5 elements are not published at trust level;{' '}
+            <Link to="/catchments">the catchment page names the level where each is published</Link>.
+          </p>
+        </section>
+      )}
+
       {data.occupancy && (
         <section className="trust-standards" aria-label="Bed occupancy">
           <div className="chart-title">
@@ -645,6 +678,45 @@ export function TrustPage({ code: given }: { code?: string } = {}) {
               </tbody>
             </table>
           </div>
+        </section>
+      )}
+
+      {data.flow_chain && (
+        <section className="trust-standards" aria-label="Flow chain">
+          <div className="chart-title">
+            <h2 className="label">Flow chain</h2>
+            <span className="fine">Four stages, one reading</span>
+          </div>
+          <p>
+            {data.flow_chain.status === 'incomplete' ? (
+              <>
+                Not labelled in the flow chain: no{' '}
+                {data.flow_chain.missing
+                  ?.map((item) =>
+                    item === 'ae_12h'
+                      ? '12-hour waits'
+                      : item === 'nctr'
+                        ? 'NCTR bed days'
+                        : item === 'occupancy'
+                          ? 'bed occupancy'
+                          : 'handover time',
+                  )
+                  .join(', no ')}{' '}
+                is published for this trust.
+              </>
+            ) : (
+              <>
+                In {periodLabel(data.flow_chain.period)} the first breach is{' '}
+                <b>
+                  {data.flow_chain.first_breach
+                    ? data.flow_chain.first_breach.replace('ae_12h', '12-hour waits').replace('nctr', 'NCTR bed days').replace('handover', 'handover').replace('occupancy', 'bed occupancy')
+                    : 'none'}
+                </b>
+                , so the reading is <b>{data.flow_chain.label}</b>.
+              </>
+            )}{' '}
+            <Link to={`/flowchain?trust=${data.code}`}>See the four stages and the rule →</Link>
+          </p>
         </section>
       )}
 

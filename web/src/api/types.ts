@@ -252,6 +252,24 @@ export type StandardRule = {
   threshold: number;
   unit: string;
   basis: string;
+  category?: string;
+  england?: number | null;
+  period?: string | null;
+  higher_is_better?: boolean;
+};
+
+export type AdditionalStandard = {
+  key: string;
+  label: string;
+  unit: string;
+  threshold: number | null;
+  threshold_text: string;
+  peer_group: string;
+  period: string;
+  england: number | null;
+  higher_is_better: boolean;
+  source: string;
+  rows: { code: string; name: string; value: number; period: string }[];
 };
 
 export type DatasetMeta = {
@@ -344,6 +362,7 @@ export type SiteIndex = {
   last_period: string;
   measures: SiteMeasure[];
   standards: StandardRule[];
+  standard_additions?: AdditionalStandard[];
   sites?: SiteSummary;
   coverage: { parsed_areas: number; total_areas: number; note: string };
   datasets: DatasetMeta[];
@@ -518,6 +537,15 @@ export type CatchmentMeta = {
   published: string;
   updated: string;
   notes: string;
+  imd?: {
+    imd_source: string;
+    imd_file: string;
+    imd_release: string;
+    lookup_source: string;
+    ons_source: string;
+    method?: string;
+    profile_count?: number;
+  };
 };
 
 export type CatchmentSummary = {
@@ -529,6 +557,21 @@ export type CatchmentSummary = {
   core_trusts: number;
   msoa_match_rate: number | null;
   tertiary: number;
+  deprivation_profiles?: number;
+  deprivation_of?: number;
+};
+
+export type DeprivationProfile = {
+  score: number;
+  rank: number;
+  of: number;
+  share_20: number;
+  population: number;
+  msoa: number;
+  provider_type: string;
+  provider_type_label: string;
+  type_median: number;
+  vs_type: number;
 };
 
 export type TrustCatchment = {
@@ -546,6 +589,7 @@ export type TrustCatchment = {
   match_rate?: number | null;
   below_95?: boolean;
   imd?: { score: number; rank: number } | null;
+  deprivation?: DeprivationProfile | null;
   ethnicity?: CatchmentEthnicity | null;
   core_ethnicity?: CatchmentEthnicity | null;
 };
@@ -553,6 +597,7 @@ export type TrustCatchment = {
 export type CatchmentTrust = TrustCatchment & {
   code: string;
   name: string;
+  provider_type?: string | null;
 };
 
 export type Catchments = {
@@ -598,8 +643,129 @@ export type TrustDetail = {
   site_summary?: { count: number; cqc_matched: number };
   site_source?: TrustSiteSource;
   catchment?: TrustCatchment;
+  flow_chain?: FlowChainTrust | null;
+  core20_preterm?: Core20PretermValue | null;
   not_held?: { key: string; label: string; why: string }[];
   finance?: FinanceTrust | null;
+};
+
+export type FlowChainStage =
+  | 'handover'
+  | 'ae_12h'
+  | 'occupancy'
+  | 'nctr';
+
+export type FlowChainTrust = {
+  code: string;
+  name: string;
+  provider_type: string;
+  provider_type_label: string;
+  period?: string;
+  status: 'ok' | 'incomplete';
+  missing?: FlowChainStage[];
+  raw: {
+    handover_hours: number | null;
+    handovers: number | null;
+    ae_12h: number | null;
+    attendances: number | null;
+    occupancy: number | null;
+    nctr_bed_days: number | null;
+    beds_occupied: number | null;
+  };
+  rate?: Record<FlowChainStage, number>;
+  deltas?: Record<FlowChainStage, number>;
+  breaches?: FlowChainStage[];
+  first_breach?: FlowChainStage | null;
+  label: 'front-door pressure' | 'back-door block' | 'whole-path' | 'no breach' | 'incomplete';
+};
+
+export type FlowChain = {
+  meta: {
+    period: string;
+    period_label: string;
+    rule: string;
+    not_score: string;
+    missing_note: string;
+    medians: Record<string, Record<FlowChainStage, number>>;
+    counts: Record<string, number>;
+    universe: number;
+  };
+  trusts: FlowChainTrust[];
+};
+
+export type Core20PretermValue = {
+  rate_per_1000: number;
+  numerator: number;
+  denominator: number;
+  period: string;
+  name: string;
+};
+
+export type PopulationFlow = {
+  meta: { version: string; built: string; imd: Record<string, unknown> };
+  deprivation: Record<string, DeprivationProfile>;
+  flowchain: FlowChain;
+  core20: {
+    preterm: {
+      available: boolean;
+      level: string;
+      period: string;
+      source: string;
+      source_url: string;
+      values: Record<string, Core20PretermValue>;
+      england_rate_per_1000: number;
+      england_numerator: number;
+      england_denominator: number;
+    };
+    elements: {
+      key: string;
+      label: string;
+      available: boolean;
+      level: string;
+      why: string;
+    }[];
+  };
+  standards: {
+    dm01: {
+      key: string;
+      label: string;
+      unit: string;
+      threshold: number;
+      threshold_text: string;
+      period: string;
+      england: number | null;
+      category: string;
+      tests: string[];
+      rows: { code: string; name: string; value: number; period: string }[];
+    };
+    additional: AdditionalStandard[];
+  };
+  nctr: {
+    period: string;
+    rows: { code: string; name: string; bed_days: number; share_occupied: number; beds_occupied: number }[];
+    england: { bed_days: number; share_occupied: number; beds_occupied: number };
+    source: string;
+    note: string;
+  };
+  handover: {
+    period: string;
+    concentration: {
+      total_hours: number;
+      trusts: number;
+      top10_hours: number;
+      top10_share: number;
+      half_trusts: number;
+      half_share_of_trusts: number;
+      top: { code: string; name: string; hours: number; handovers: number }[];
+    };
+    source: string;
+  };
+  corridor: {
+    period: string;
+    rows: { code: string; name: string; ed: number | null; beds: number | null }[];
+    source: string;
+    temporary: string;
+  };
 };
 
 /* ---------- Insight: SPC, funnels, flow, pressure, peers ---------- */

@@ -6,7 +6,11 @@ import type { SiteIndex, TrustDetail } from '../api/types';
 import { fetchSiteIndex, fetchTrust } from '../api/client';
 import { StandardsPage } from './StandardsPage';
 
-vi.mock('../api/client', () => ({ fetchSiteIndex: vi.fn(), fetchTrust: vi.fn() }));
+vi.mock('../api/client', () => ({
+  fetchSiteIndex: vi.fn(),
+  fetchTrust: vi.fn(),
+  fetchPopulationFlow: vi.fn(),
+}));
 
 const index = {
   generated: '2026-12-12',

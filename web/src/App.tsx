@@ -8,6 +8,7 @@ import { CatchmentsPage } from './pages/CatchmentsPage';
 import { CouplingPage } from './pages/CouplingPage';
 import { CoveragePage } from './pages/CoveragePage';
 import { DownloadsPage } from './pages/DownloadsPage';
+import { FlowChainPage } from './pages/FlowChainPage';
 import { FlowPage } from './pages/FlowPage';
 import { FreshnessPage } from './pages/FreshnessPage';
 import { HubPage } from './pages/HubPage';
@@ -71,6 +72,7 @@ export function App() {
         <Route path="workforce" element={<WorkforcePage />} />
         <Route path="trusts/:code/brief" element={<BriefPage />} />
         <Route path="flow" element={<FlowPage />} />
+        <Route path="flowchain" element={<FlowChainPage />} />
         <Route path="pressure" element={<PressurePage />} />
         <Route path="catchments" element={<CatchmentsPage />} />
         <Route path="systems" element={<SystemsPage />} />

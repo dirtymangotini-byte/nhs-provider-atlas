@@ -37,8 +37,8 @@ NWL_HSMR_SOURCE = (
     "public--20012026.pdf?rev=d0818fc3245f4d0ea62cf20c2b2402af"
 )
 IMD_METHOD_SOURCE = (
-    "https://assets.publishing.service.gov.uk/media/68ff59c80f801e57b5bef907/"
-    "ID_2025_Technical_Report.pdf"
+    "https://www.gov.uk/government/publications/"
+    "english-indices-of-deprivation-2019-technical-report"
 )
 
 OUTCOMES: tuple[dict[str, Any], ...] = (
@@ -142,11 +142,13 @@ CAUSAL_LIMITS: tuple[dict[str, Any], ...] = (
     {
         "key": "imd",
         "text": (
-            "IMD contains a health domain at 13.5 per cent, so modelling health "
-            "against deprivation is circular."
+            "Deprivation is a descriptive characteristic of an area. Any relationship "
+            "between deprivation and waits or outcomes is ecological and not causal. "
+            "This page does not state an IMD domain weighting; the published 2019 "
+            "technical report states the method."
         ),
         "source": IMD_METHOD_SOURCE,
-        "source_label": "English Indices of Deprivation 2025, technical report",
+        "source_label": "English Indices of Deprivation 2019, technical report",
     },
 )
 

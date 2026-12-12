@@ -209,3 +209,26 @@
     font-size: 11px;
   }
 }
+
+.std-dm01-tests {
+  margin: var(--space-3) 0;
+  border-top: 1px solid var(--rule);
+  padding-top: 8px;
+}
+
+.std-dm01-tests summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.std-dm01-tests ul {
+  columns: 2;
+  gap: 24px;
+  padding-left: 20px;
+}
+
+@media (max-width: 640px) {
+  .std-dm01-tests ul {
+    columns: 1;
+  }
+}

@@ -15,22 +15,23 @@ function round1(value: number): number {
   return value < 0 ? -rounded : rounded;
 }
 
-/** A gap in the same unit as the standard: percentage points for a share. */
-export function gapToStandard(value: number, threshold: number): number {
-  return round1(value - threshold);
+/** A gap in the same unit as the standard, signed so negative is always worse. */
+export function gapToStandard(value: number, threshold: number, higherIsBetter = true): number {
+  return round1(higherIsBetter ? value - threshold : threshold - value);
 }
 
-export function meetsStandard(value: number, threshold: number): boolean {
-  return value + 1e-9 >= threshold;
+export function meetsStandard(value: number, threshold: number, higherIsBetter = true): boolean {
+  return higherIsBetter ? value + 1e-9 >= threshold : value - 1e-9 <= threshold;
 }
 
 /** Best first: the smallest gap. Ties keep the alphabet so the order is stable. */
 export function rankByGap(
   rows: Array<{ code: string; name: string; value: number }>,
   threshold: number,
+  higherIsBetter = true,
 ): RankedRow[] {
   return rows
-    .map((row) => ({ ...row, gap: gapToStandard(row.value, threshold) }))
+    .map((row) => ({ ...row, gap: gapToStandard(row.value, threshold, higherIsBetter) }))
     .sort((a, b) => b.gap - a.gap || a.name.localeCompare(b.name));
 }
 
@@ -70,7 +71,13 @@ export function monthLabel(period: string | null | undefined): string {
 }
 
 /** Which share of trusts meets the standard. */
-export function metShare(rows: Array<{ value: number }>, threshold: number): number {
+export function metShare(
+  rows: Array<{ value: number }>,
+  threshold: number,
+  higherIsBetter = true,
+): number {
   if (rows.length === 0) return 0;
-  return rows.filter((row) => meetsStandard(row.value, threshold)).length / rows.length;
+  return (
+    rows.filter((row) => meetsStandard(row.value, threshold, higherIsBetter)).length / rows.length
+  );
 }

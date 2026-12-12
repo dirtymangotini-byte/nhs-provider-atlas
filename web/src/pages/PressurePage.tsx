@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { fetchSiteIndex } from '../api/client';
+import { fetchPopulationFlow, fetchSiteIndex } from '../api/client';
 import { periodLabel } from '../lib/trusts';
 import { resolveRegion, useScope, withScope } from '../lib/scope';
 import './PressurePage.css';
@@ -10,6 +10,11 @@ export function PressurePage() {
   const { data, isPending, isError } = useQuery({
     queryKey: ['site-index'],
     queryFn: fetchSiteIndex,
+    staleTime: Infinity,
+  });
+  const population = useQuery({
+    queryKey: ['population-flow'],
+    queryFn: fetchPopulationFlow,
     staleTime: Infinity,
   });
   const [query, setQuery] = useState('');
@@ -125,7 +130,8 @@ export function PressurePage() {
         {pressure.period ? `Month: ${periodLabel(pressure.period)}. ` : ''}
         The rules below are ours, not NHS England&apos;s. See the{' '}
         <Link to={withScope('/standards', scope)}>standards page</Link> for the national targets behind
-        the first two measures.
+        the first two measures, and the{' '}
+        <Link to={withScope('/flowchain', scope)}>flow chain</Link> for the four-stage reading order.
       </p>
 
       {monthMismatch && (
@@ -289,6 +295,141 @@ export function PressurePage() {
           </p>
         )}
       </section>
+
+      {population.data && (
+        <>
+          <section className="pressure-systems" aria-label="NCTR bed days">
+            <div className="chart-title">
+              <h2 className="label">NCTR bed days</h2>
+              <span className="fine">{periodLabel(population.data.nctr.period)} · published</span>
+            </div>
+            <p>
+              England had <b>{population.data.nctr.england.bed_days.toLocaleString('en-GB')}</b>{' '}
+              NCTR bed days in the month, <b>{population.data.nctr.england.share_occupied}%</b> of
+              occupied general and acute bed days. This is the No Criteria to Reside
+              delayed-discharge measure, not the discontinued total delayed transfers of care
+              series.
+            </p>
+            <p className="fine">
+              {population.data.nctr.note} The share uses average occupied beds multiplied by the
+              days in the month as the denominator, so it is arithmetic on published counts. Source:{' '}
+              {population.data.nctr.source}.
+            </p>
+            <div className="table-wrap">
+              <table className="results-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Trust</th>
+                    <th scope="col">NCTR bed days</th>
+                    <th scope="col">Share of occupied beds</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {population.data.nctr.rows.slice(0, 12).map((row) => (
+                    <tr key={row.code}>
+                      <td className="name-cell">
+                        <Link to={withScope('/trusts', { ...scope, kind: 'trust', code: row.code })}>
+                          {row.name}
+                        </Link>
+                      </td>
+                      <td className="mono">{row.bed_days.toLocaleString('en-GB')}</td>
+                      <td>{row.share_occupied.toFixed(1)}%</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section className="pressure-systems" aria-label="Ambulance handover concentration">
+            <div className="chart-title">
+              <h2 className="label">Ambulance handover time lost</h2>
+              <span className="fine">
+                {periodLabel(population.data.handover.period)} · beyond 30 minutes
+              </span>
+            </div>
+            <p>
+              The {population.data.handover.concentration.trusts} receiving trusts published{' '}
+              <b>{population.data.handover.concentration.total_hours.toLocaleString('en-GB')}</b>{' '}
+              hours lost beyond 30 minutes. The top ten held{' '}
+              <b>{population.data.handover.concentration.top10_hours.toLocaleString('en-GB')}</b>{' '}
+              hours, <b>{population.data.handover.concentration.top10_share}%</b> of the total.{' '}
+              <b>{population.data.handover.concentration.half_trusts}</b> trusts —{' '}
+              {population.data.handover.concentration.half_share_of_trusts}% of the{' '}
+              {population.data.handover.concentration.trusts} — account for half of the England
+              total. That is a computed share of the published figures, not the unverified claim
+              about thirteen trusts.
+            </p>
+            <p className="fine">
+              Arithmetic: top ten hours ÷ all trust hours ={' '}
+              {population.data.handover.concentration.top10_share}%. Cumulative hours reach half
+              the total at trust {population.data.handover.concentration.half_trusts} of{' '}
+              {population.data.handover.concentration.trusts} ({population.data.handover.concentration.half_share_of_trusts}%).
+              Source: {population.data.handover.source}.
+            </p>
+            <div className="table-wrap">
+              <table className="results-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Receiving trust</th>
+                    <th scope="col">Hours lost</th>
+                    <th scope="col">Handovers</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {population.data.handover.concentration.top.map((row) => (
+                    <tr key={row.code}>
+                      <td className="name-cell">{row.name}</td>
+                      <td className="mono">{row.hours.toLocaleString('en-GB')}</td>
+                      <td>{row.handovers.toLocaleString('en-GB')}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section className="pressure-systems" aria-label="Corridor care">
+            <div className="chart-title">
+              <h2 className="label">Corridor care</h2>
+              <span className="fine">{periodLabel(population.data.corridor.period)} · experimental</span>
+            </div>
+            <p>
+              NHS England publishes a trust-level experimental series for patients cared for in
+              corridors. The England monthly average was <b>2,718</b> patients in emergency
+              departments in October 2026. This is a new, immature collection and should be read as
+              a baseline, not a stable count.
+            </p>
+            <p className="fine">{population.data.corridor.temporary}</p>
+            <div className="table-wrap">
+              <table className="results-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Trust</th>
+                    <th scope="col">Average in ED</th>
+                    <th scope="col">Average in a corridor bed</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {[...population.data.corridor.rows]
+                    .sort((a, b) => (b.ed ?? 0) - (a.ed ?? 0))
+                    .slice(0, 12)
+                    .map((row) => (
+                      <tr key={row.code}>
+                        <td className="name-cell">{row.name}</td>
+                        <td className="mono">{row.ed === null ? 'Not published' : row.ed.toLocaleString('en-GB')}</td>
+                        <td className="mono">
+                          {row.beds === null ? 'Not published' : row.beds.toLocaleString('en-GB')}
+                        </td>
+                      </tr>
+                    ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="fine">Source: {population.data.corridor.source}.</p>
+          </section>
+        </>
+      )}
 
       <p className="fine pressure-foot">
         Monthly published figures only. A trust can look calm here and still be under pressure on the

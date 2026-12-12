@@ -18,6 +18,7 @@ import type {
   Meta,
   NoFIndex,
   NoFTrust,
+  PopulationFlow,
   Provider,
   ProviderDetail,
   ProviderPage,
@@ -237,6 +238,10 @@ export async function fetchSystem(code: string): Promise<SystemDetail> {
 
 export async function fetchTrust(code: string): Promise<TrustDetail> {
   return getJson<TrustDetail>(`${PUBLIC_BASE}trusts/${encodeURIComponent(code)}.json`);
+}
+
+export async function fetchPopulationFlow(): Promise<PopulationFlow> {
+  return getJson<PopulationFlow>(`${PUBLIC_BASE}population-flow.json`);
 }
 
 export async function fetchNoFIndex(): Promise<NoFIndex> {

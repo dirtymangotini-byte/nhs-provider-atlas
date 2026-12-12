@@ -1,7 +1,7 @@
 import { useQueries, useQuery } from '@tanstack/react-query';
 import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { fetchSiteIndex, fetchTrust } from '../api/client';
+import { fetchPopulationFlow, fetchSiteIndex, fetchTrust } from '../api/client';
 import type { StandardRule, TargetPath, TrustDetail } from '../api/types';
 import { readScope } from '../lib/scope';
 import { ends, gapLabel, metShare, monthLabel, rankByGap, type RankedRow } from '../lib/standards';
@@ -146,6 +146,11 @@ export function StandardsPage() {
   const scope = readScope(params);
   const scopedTrust = scope.kind === 'trust' ? (scope.code ?? '') : '';
   const index = useQuery({ queryKey: ['site-index'], queryFn: fetchSiteIndex, staleTime: Infinity });
+  const population = useQuery({
+    queryKey: ['population-flow'],
+    queryFn: fetchPopulationFlow,
+    staleTime: Infinity,
+  });
   const [icb, setIcb] = useState('');
   const systems = index.data?.systems;
   const trustsWithIcb = (index.data?.trusts ?? []) as TrustWithIcb[];
@@ -336,19 +341,23 @@ export function StandardsPage() {
                 row !== null,
             )
             .filter((row) => selectedCodes.has(row.code));
-          const ranked = rankByGap(rows, rule.threshold) as PathRankedRow[];
+          const ranked = rankByGap(rows, rule.threshold, rule.higher_is_better ?? true) as PathRankedRow[];
           const { best, worst } = ends(ranked, 10) as {
             best: PathRankedRow[];
             worst: PathRankedRow[];
           };
-          const share = Math.round(metShare(rows, rule.threshold) * 100);
+          const share = Math.round(metShare(rows, rule.threshold, rule.higher_is_better ?? true) * 100);
           return (
             <section className="std-section" key={rule.key} aria-label={rule.label}>
               <div className="std-section-head">
                 <h2 className="std-title">{rule.label}</h2>
                 <p className="fine">
+                  {rule.category ? `${rule.category} · ` : ''}
                   {rows.length} trusts with a figure · {share}% meet the standard ·{' '}
-                  {monthLabel(index.data?.last_period)}
+                  {monthLabel(rule.period ?? index.data?.last_period)} · England{' '}
+                  {rule.england !== null && rule.england !== undefined
+                    ? `${rule.england.toFixed(1)}${rule.unit === '%' ? '%' : ` ${rule.unit}`}`
+                    : 'not held in this build'}
                 </p>
               </div>
               <p className="std-basis">{rule.basis}</p>
@@ -374,6 +383,32 @@ export function StandardsPage() {
                 worsening line gives no month count: &ldquo;no improvement&rdquo; or &ldquo;getting
                 worse&rdquo; is a valid answer. A dash means the trust has no path for this measure.
               </p>
+              {rule.key === 'diagnostics_6_weeks' && population.data && (
+                <details className="std-dm01-tests">
+                  <summary>The 15 diagnostic tests in DM01</summary>
+                  <ul>
+                    {population.data.standards.dm01.tests.map((test) => (
+                      <li key={test}>{test}</li>
+                    ))}
+                  </ul>
+                  <p className="fine">
+                    {population.data.standards.dm01.threshold_text} Source:{' '}
+                    <a
+                      href="https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/05/DM01-Guidance-v9.pdf"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      DM01 guidance v9
+                    </a>
+                    .
+                  </p>
+                  <p className="fine">
+                    This diagnostic standard applies to trusts that submit a DM01 diagnostic
+                    waiting list. Community, mental health and ambulance providers do not submit
+                    one, so the standard is not applied to them.
+                  </p>
+                </details>
+              )}
               <MoverList
                 rule={rule}
                 icbNames={icbNames}
@@ -383,6 +418,63 @@ export function StandardsPage() {
             </section>
           );
         })}
+
+      {(index.data?.standard_additions ?? []).map((standard) => (
+        <section className="std-section" key={standard.key} aria-label={standard.label}>
+          <div className="std-section-head">
+            <h2 className="std-title">{standard.label}</h2>
+            <p className="fine">
+              {standard.peer_group} · {standard.rows.length} trusts ·{' '}
+              {monthLabel(standard.period)} · England{' '}
+              {standard.england !== null ? `${standard.england.toFixed(1)}%` : 'not held'}
+            </p>
+          </div>
+          <p className="std-basis">
+            <b>Published threshold:</b> {standard.threshold_text}{' '}
+            {standard.threshold !== null && <>({standard.threshold}%)</>} This standard is compared
+            only inside its own peer group. Source: {standard.source}.
+          </p>
+          <p className="fine">
+            {standard.key === 'rtt_52'
+              ? 'This is an acute RTT standard. Community, mental health and ambulance providers have no RTT pathway series, so it does not apply to them; they are not shown as blank rows.'
+              : 'This is a community health services standard. Acute RTT waits are not merged into it; providers outside the community collection are not shown as blank rows.'}
+          </p>
+          <div className="table-wrap">
+            <table className="results-table">
+              <thead>
+                <tr>
+                  <th scope="col">Trust</th>
+                  <th scope="col">Value</th>
+                  <th scope="col">Against England</th>
+                  <th scope="col">Month</th>
+                </tr>
+              </thead>
+              <tbody>
+                {standard.rows.map((row) => {
+                  const diff = standard.england === null ? null : row.value - standard.england;
+                  return (
+                    <tr key={row.code}>
+                      <td className="name-cell">
+                        <Link to={`/trusts?trust=${row.code}`}>{row.name}</Link>
+                      </td>
+                      <td className="std-value">{row.value.toFixed(1)}%</td>
+                      <td className={diff === null ? undefined : diff > 0 ? 'std-gap above' : 'std-gap below'}>
+                        {diff === null ? '—' : `${diff > 0 ? '+' : ''}${diff.toFixed(1)} pts`}
+                      </td>
+                      <td>{monthLabel(row.period ?? standard.period)}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          <p className="fine">
+            No current national numerical threshold is replaced with a made-up one. Where the
+            threshold is blank, the official ambition is stated in words and no pass or fail is
+            claimed.
+          </p>
+        </section>
+      ))}
 
       <section className="std-oversight" aria-label="Oversight Framework mapping">
         <h2 className="std-title">Oversight Framework mapping</h2>

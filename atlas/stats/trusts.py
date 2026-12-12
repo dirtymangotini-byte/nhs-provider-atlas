@@ -632,6 +632,8 @@ STANDARDS: tuple[dict[str, Any], ...] = (
         "threshold": 92.0,
         "unit": "%",
         "basis": "NHS standard: 92% of A&E patients seen within 4 hours of arrival.",
+        "england": 72.12,
+        "period": "2026-11-01",
     },
     {
         "key": "rtt_18_weeks",
@@ -640,6 +642,8 @@ STANDARDS: tuple[dict[str, Any], ...] = (
         "threshold": 92.0,
         "unit": "%",
         "basis": "NHS standard: 92% of incomplete RTT pathways within 18 weeks.",
+        "england": 64.94,
+        "period": "2026-10-01",
     },
     {
         "key": "cancer_62d",
@@ -648,6 +652,8 @@ STANDARDS: tuple[dict[str, Any], ...] = (
         "threshold": 85.0,
         "unit": "%",
         "basis": "NHS standard: 85% of patients treated within 62 days of an urgent referral.",
+        "england": 70.52,
+        "period": "2026-09-01",
     },
     {
         "key": "cancer_28_day",
@@ -656,6 +662,8 @@ STANDARDS: tuple[dict[str, Any], ...] = (
         "threshold": 75.0,
         "unit": "%",
         "basis": "NHS standard: 75% of patients told cancer is ruled out or diagnosed within 28 days.",
+        "england": 76.37,
+        "period": "2026-09-01",
     },
     {
         "key": "tt_reliable_recovery",
@@ -664,6 +672,20 @@ STANDARDS: tuple[dict[str, Any], ...] = (
         "threshold": 50.0,
         "unit": "%",
         "basis": "NHS Talking Therapies manual: 50% reliable recovery target.",
+        "england": 47.3,
+        "period": "2026-10-01",
+    },
+    {
+        "key": "diagnostics_6_weeks",
+        "label": "Patients waiting 6+ weeks for a diagnostic test",
+        "measure": "diagnostics_6_weeks",
+        "threshold": 1.0,
+        "unit": "%",
+        "basis": "DM01 diagnostic standard: less than 1% of patients on the diagnostic waiting list should wait 6 weeks or more. This is a diagnostic standard, not an acute access target.",
+        "category": "Diagnostic standard",
+        "england": 20.41,
+        "period": "2026-10-01",
+        "higher_is_better": False,
     },
 )
 
@@ -1092,17 +1114,23 @@ def trust_standards(measures: list[dict[str, Any]]) -> list[dict[str, Any]]:
         if not measure or measure["latest"] is None:
             continue
         value = measure["latest"]
-        gap = round(value - rule["threshold"], 1)
+        higher_is_better = rule.get("higher_is_better", True)
+        gap = round(
+            value - rule["threshold"] if higher_is_better else rule["threshold"] - value,
+            1,
+        )
         rows.append(
             {
                 "key": rule["key"],
                 "label": rule["label"],
                 "basis": rule["basis"],
+                "category": rule.get("category"),
                 "value": value,
                 "threshold": rule["threshold"],
                 "gap": gap,
                 "unit": rule["unit"],
                 "met": gap >= 0,
+                "higher_is_better": higher_is_better,
                 "path": measure.get("path"),
             }
         )

@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
-import { fetchCatchments } from '../api/client';
+import { fetchCatchments, fetchPopulationFlow } from '../api/client';
 import type { CatchmentTrust } from '../api/types';
 import { formatNumber } from '../lib/format';
 import './CatchmentsPage.css';
@@ -76,6 +76,11 @@ export function CatchmentsPage() {
     queryFn: fetchCatchments,
     staleTime: Infinity,
   });
+  const population = useQuery({
+    queryKey: ['population-flow'],
+    queryFn: fetchPopulationFlow,
+    staleTime: Infinity,
+  });
 
   if (isPending) {
     return (
@@ -102,7 +107,14 @@ export function CatchmentsPage() {
   const { meta, summary, trusts } = data;
   const available = trusts.filter((trust) => trust.available && trust.meaningful);
   const notAvailable = trusts.filter((trust) => !trust.available);
-  const equity = available.filter((trust) => trust.ethnicity);
+  const equity = available.filter((trust) => trust.deprivation || trust.ethnicity);
+  const preterm = population.data?.core20.preterm;
+  const pretermReady = Boolean(preterm?.period && preterm?.source);
+  const pretermRows = pretermReady && preterm
+    ? Object.entries(preterm.values)
+        .map(([code, value]) => ({ code, ...value }))
+        .sort((a, b) => b.rate_per_1000 - a.rate_per_1000)
+    : [];
 
   return (
     <div className="container page catchments-page">
@@ -137,9 +149,12 @@ export function CatchmentsPage() {
           </span>
         </div>
         <div className="catchment-stat">
-          <span className="label">Below the 95% flag</span>
-          <b>{summary.below_95}</b>
-          <span className="fine">trusts flagged for a low match rate</span>
+          <span className="label">Deprivation profiles</span>
+          <b>{summary.deprivation_profiles ?? 0}</b>
+          <span className="fine">
+            core catchments with a weighted IMD 2019 profile
+            {summary.deprivation_of ? ` of ${summary.deprivation_of} meaningful catchments` : ''}
+          </span>
         </div>
       </section>
 
@@ -184,6 +199,46 @@ export function CatchmentsPage() {
         </p>
       </section>
 
+      <section className="catchment-method" aria-label="Deprivation method">
+        <div className="chart-title">
+          <h2 className="label">Deprivation, weighted by the catchment</h2>
+          <span className="fine">English Indices of Deprivation 2019</span>
+        </div>
+        <p>
+          The 2019 indices are published at LSOA level, not at MSOA level. We take each LSOA&apos;s
+          published IMD score and population, average the scores inside each MSOA using that
+          population, and then weight each core catchment MSOA by its ONS mid-2022 population. The
+          result is a catchment score, a rank among the {summary.deprivation_profiles ?? 0} core
+          catchments, and the share of the catchment population in the 20% most deprived areas
+          nationally. The 20% share uses the published LSOA deciles 1 and 2.
+        </p>
+        <p className="fine">
+          This is a derived aggregate of published LSOA data. It is not an official MSOA or
+          trust-level IMD file. Catchment quintiles are not shown: there is no published
+          MSOA-level quintile boundary for a trust catchment, and a boundary we chose ourselves
+          would look more precise than the data. The published 20% cut is shown instead.
+        </p>
+        <p className="fine catchment-source-line">
+          Source:{' '}
+          <a href={meta.imd?.imd_source} target="_blank" rel="noreferrer">
+            English Indices of Deprivation 2019
+          </a>{' '}
+          (release {meta.imd?.imd_release};{' '}
+          <a href={meta.imd?.imd_file} target="_blank" rel="noreferrer">
+            File 7, LSOA scores and population
+          </a>
+          ). MSOA geography from the{' '}
+          <a href={meta.imd?.lookup_source} target="_blank" rel="noreferrer">
+            ONS Open Geography Portal
+          </a>
+          . Population from the{' '}
+          <a href={meta.imd?.ons_source} target="_blank" rel="noreferrer">
+            ONS mid-2022 MSOA estimates
+          </a>
+          . Licensed under the Open Government Licence v3.0.
+        </p>
+      </section>
+
       <section className="catchment-table-block" aria-label="All trusts">
         <div className="chart-title">
           <h2 className="label">All flow and core side by side</h2>
@@ -222,10 +277,10 @@ export function CatchmentsPage() {
           <span className="fine">Where the public file gives a trust-level split</span>
         </div>
         <p>
-          OHID publishes the catchment population by broad ethnic group and an Index of Multiple
-          Deprivation score and rank for each trust. We show both. The file does not publish a
-          population split by IMD decile, so we do not make one. A trust-level decile would be an
-          invented figure.
+          Deprivation is compared only inside provider type. The type median is the median weighted
+          score of the core catchments in the same provider type, so an acute teaching trust is
+          not set against a community trust. Ethnicity is the published broad-group split of the
+          all-flow catchment.
         </p>
         {equity.length === 0 ? (
           <p className="muted">No trust-level equity split is available.</p>
@@ -235,8 +290,11 @@ export function CatchmentsPage() {
               <thead>
                 <tr>
                   <th scope="col">Trust</th>
-                  <th scope="col">IMD score</th>
-                  <th scope="col">IMD rank</th>
+                  <th scope="col">IMD 2019 score</th>
+                  <th scope="col">Rank</th>
+                  <th scope="col">In most deprived 20%</th>
+                  <th scope="col">Type median</th>
+                  <th scope="col">Vs type</th>
                   {GROUPS.map((group) => (
                     <th scope="col" key={group.key}>
                       {group.label}
@@ -251,11 +309,24 @@ export function CatchmentsPage() {
                       <Link to={`/trusts/${trust.code}`}>{trust.name}</Link>
                       <span className="mono">{trust.code}</span>
                     </th>
-                    <td className="num" data-label="IMD score">
-                      {trust.imd ? trust.imd.score.toFixed(1) : 'Not available'}
+                    <td className="num" data-label="IMD 2019 score">
+                      {trust.deprivation ? trust.deprivation.score.toFixed(1) : 'Not available'}
                     </td>
-                    <td className="num" data-label="IMD rank">
-                      {trust.imd ? trust.imd.rank : 'Not available'}
+                    <td className="num" data-label="Rank">
+                      {trust.deprivation
+                        ? `${trust.deprivation.rank} of ${trust.deprivation.of}`
+                        : 'Not available'}
+                    </td>
+                    <td className="num" data-label="In most deprived 20%">
+                      {trust.deprivation ? `${trust.deprivation.share_20.toFixed(1)}%` : 'Not available'}
+                    </td>
+                    <td className="num" data-label="Type median">
+                      {trust.deprivation ? trust.deprivation.type_median.toFixed(1) : 'Not available'}
+                    </td>
+                    <td className="num" data-label="Vs type">
+                      {trust.deprivation
+                        ? `${trust.deprivation.vs_type > 0 ? '+' : ''}${trust.deprivation.vs_type.toFixed(1)}`
+                        : 'Not available'}
                     </td>
                     {GROUPS.map((group) => (
                       <td className="num" key={group.key} data-label={group.label}>
@@ -272,9 +343,98 @@ export function CatchmentsPage() {
         )}
         <p className="fine">
           Ethnicity is the share of the trust&apos;s all-flow catchment. Percentages may not sum to
-          100 because of rounding and because the published groups are broad. IMD rank is the
-          trust&apos;s rank in the published catchment file, not a national rank of trusts.
+          100 because of rounding and because the published groups are broad. The IMD rank is a
+          rank among the {summary.deprivation_profiles ?? 0} core catchments with a profile, not a
+          rank of every neighbourhood in England. A positive vs-type figure means a more deprived
+          catchment than the median of the same provider type. Quintiles are not shown; read the
+          method above.
         </p>
+      </section>
+
+      <section className="catchment-equity" aria-label="Core20PLUS5">
+        <div className="chart-title">
+          <h2 className="label">Core20PLUS5, only where published</h2>
+          <span className="fine">One element at trust level</span>
+        </div>
+        <p>
+          The atlas builds a Core20PLUS5 element only when a real series is published at the level
+          we hold, with a period and a source. Pre-term birth is published per trust. The other
+          elements are not published at trust level, so we say where they are published and add no
+          proxy or derived stand-in.
+        </p>
+        {pretermReady && preterm ? (
+          <>
+            <div className="chart-title">
+              <h3 className="label">Pre-term births, per trust</h3>
+              <span className="fine">
+                {preterm.period} · {preterm.england_rate_per_1000} per 1,000 births in England
+              </span>
+            </div>
+            <p className="fine">
+              Published rate per 1,000 births, with the published numerator and denominator.{' '}
+              <a href={preterm.source_url} target="_blank" rel="noreferrer">
+                {preterm.source}
+              </a>
+              .
+            </p>
+            <div className="table-wrap">
+              <table className="results-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Trust</th>
+                    <th scope="col">Rate per 1,000</th>
+                    <th scope="col">Pre-term births</th>
+                    <th scope="col">Births</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {pretermRows.slice(0, 12).map((row) => (
+                    <tr key={row.code}>
+                      <th scope="row" className="catchment-name">
+                        <Link to={`/trusts/${row.code}`}>{row.name}</Link>
+                        <span className="mono">{row.code}</span>
+                      </th>
+                      <td className="num">{row.rate_per_1000.toFixed(0)}</td>
+                      <td className="num">{row.numerator.toLocaleString('en-GB')}</td>
+                      <td className="num">{row.denominator.toLocaleString('en-GB')}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="fine">
+              Showing the 12 highest published rates. The trust page shows its own figure. A high
+              rate is not a judgement about care; the published data quality statement applies.
+            </p>
+          </>
+        ) : (
+          <p className="fine">
+            The pre-term birth series is not shown: no published trust series with both a period
+            and a source is held in this build.
+          </p>
+        )}
+        <div className="table-wrap">
+          <table className="results-table">
+            <thead>
+              <tr>
+                <th scope="col">Element</th>
+                <th scope="col">Built here?</th>
+                <th scope="col">Level published</th>
+                <th scope="col">Why not at trust level</th>
+              </tr>
+            </thead>
+            <tbody>
+              {(population.data?.core20.elements ?? []).map((element) => (
+                <tr key={element.key}>
+                  <td className="name-cell">{element.label}</td>
+                  <td>{element.available ? 'Yes' : 'No'}</td>
+                  <td>{element.level}</td>
+                  <td>{element.why}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <section className="catchment-limits" aria-label="What cannot be computed">
@@ -292,8 +452,9 @@ export function CatchmentsPage() {
             had no usable residence. The page can show the MSOA join rate, not the missing people.
           </li>
           <li>
-            <b>A population by IMD decile.</b> The file gives a catchment IMD score and rank, not
-            a decile split. We will not infer one from the score.
+            <b>Catchment quintiles.</b> We compute a weighted score and rank, but no published
+            quintile boundary exists for a trust catchment. We show the published 20% cut and do
+            not invent a quintile.
           </li>
           <li>
             <b>A denominator for {summary.not_available} trusts.</b> They are community, mental

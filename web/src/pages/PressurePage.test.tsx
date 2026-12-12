@@ -6,7 +6,7 @@ import type { SiteIndex } from '../api/types';
 import { fetchSiteIndex } from '../api/client';
 import { PressurePage } from './PressurePage';
 
-vi.mock('../api/client', () => ({ fetchSiteIndex: vi.fn() }));
+vi.mock('../api/client', () => ({ fetchSiteIndex: vi.fn(), fetchPopulationFlow: vi.fn() }));
 
 const NOTE =
   'This is our own approximation from published monthly data. It is not the live daily OPEL score.';
