@@ -4,6 +4,10 @@ data/
 *.db-wal
 *.db-shm
 
+# The exported trust statistics are committed build output, not a cache.
+!samples/public/data/
+!samples/public/data/**
+
 # Python
 .venv/
 __pycache__/
