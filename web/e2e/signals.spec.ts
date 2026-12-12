@@ -6,7 +6,8 @@ test('the signal explorer separates SPC rules and rank bands at 390px', async ({
   await expect(page.getByRole('heading', { name: 'A bad number is not always a signal.' })).toBeVisible();
   await expect(page.getByText(/SPC detects change. It does not explain it./i)).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Signals by measure and rule set' })).toBeVisible();
-  await expect(page.locator('.signal-total')).toHaveCount(4);
+  await expect(page.locator('.signal-totals[aria-label="Signals by rule set"] .signal-total')).toHaveCount(4);
+  await expect(page.locator('.signal-correction .signal-total')).toHaveCount(4);
   await expect(page.getByRole('heading', { name: /trust comparison/ })).toBeVisible();
   await expect(page.locator('.signal-rank-table tbody tr').first()).toBeVisible();
   await expect(page.getByText(/Not a fixed league-table position/i)).toBeVisible();
