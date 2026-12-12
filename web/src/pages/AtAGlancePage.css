@@ -1,0 +1,66 @@
+/* Extra blocks on the national page: trend table and trust scatters. */
+
+.glance-trend {
+  margin: 2rem 0;
+}
+
+.glance-trend-table td,
+.glance-trend-table th {
+  white-space: nowrap;
+}
+
+.glance-trend-table td:first-child {
+  white-space: normal;
+  min-width: 14rem;
+}
+
+.glance-scatter {
+  margin: 2.5rem 0;
+}
+
+.glance-scatter-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 900px) {
+  .glance-scatter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.glance-scatter-card {
+  border: 1px solid rgba(26, 28, 27, 0.22);
+  background: #f7f2e6;
+  padding: 0.9rem 0.9rem 1rem;
+}
+
+.glance-scatter-chart {
+  height: 320px;
+  margin: 0.4rem 0 0.6rem;
+}
+
+.glance-scatter-card h2 {
+  font-size: 1rem;
+}
+
+.glance-scatter-tip {
+  background: #f4efe3;
+  border: 1px solid rgba(26, 28, 27, 0.42);
+  padding: 0.45rem 0.6rem;
+  font-size: 12px;
+  display: grid;
+  gap: 0.15rem;
+  max-width: 16rem;
+}
+
+.glance-scatter-tip strong {
+  font-size: 12px;
+}
+
+@media (max-width: 520px) {
+  .glance-scatter-chart {
+    height: 280px;
+  }
+}

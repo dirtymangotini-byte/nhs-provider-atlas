@@ -512,14 +512,29 @@ def _direction(measure: dict[str, Any], change: float | None) -> str:
 
 
 def measure_payload(key: str, points: list[tuple[str, float]]) -> dict[str, Any]:
-    """One TrustMeasure: values, latest, change and direction."""
+    """One TrustMeasure: values, latest, change, last year and path to standard."""
     definition = MEASURE_BY_KEY[key]
     values = [[period, _round(definition, value)] for period, value in points]
     latest = values[-1][1] if values else None
+    previous = values[-2][1] if len(values) > 1 else None
     change = None
     if len(values) > 1 and definition.get("comparison") == "month":
         moved = values[-1][1] - values[-2][1]
         change = round(moved, 1) if definition["unit"] in ("%", "per 1,000") else round(moved)
+    year_ago = None
+    if values and definition.get("comparison") == "month":
+        wanted = _add_months(values[-1][0], -12)
+        year_ago = next((value for period, value in reversed(values) if period == wanted), None)
+    yoy = None
+    if latest is not None and year_ago is not None:
+        yoy = round(latest - year_ago, 1) if definition["unit"] in ("%", "per 1,000") else round(latest - year_ago)
+    from atlas.stats import compare
+
+    path = compare.target_path(
+        [(period, float(value)) for period, value in points],
+        definition["standard"],
+        definition["higher_is_better"],
+    )
     payload = {
         "key": key,
         "label": definition["label"],
@@ -527,11 +542,16 @@ def measure_payload(key: str, points: list[tuple[str, float]]) -> dict[str, Any]
         "unit": definition["unit"],
         "higher_is_better": definition["higher_is_better"],
         "standard": definition["standard"],
+        "standard_label": definition.get("standard_label"),
         "values": values,
         "latest": latest,
+        "previous": previous,
         "change": change,
+        "year_ago": year_ago,
+        "yoy": yoy,
         "direction": _direction(definition, change),
         "note": definition.get("note"),
+        "path": path,
         "spc": insight.spc(
             [{"period": period, "value": value} for period, value in values],
             definition["standard"],
@@ -560,6 +580,7 @@ def trust_standards(measures: list[dict[str, Any]]) -> list[dict[str, Any]]:
                 "gap": gap,
                 "unit": rule["unit"],
                 "met": gap >= 0,
+                "path": measure.get("path"),
             }
         )
     return rows
@@ -760,8 +781,10 @@ def trust_detail(
                 "key": "left_without_seen",
                 "label": "Patients who left without being seen",
                 "why": (
-                    "The A&E attendances and emergency admissions work area publishes this "
-                    "count; it is not loaded in this build."
+                    "The monthly A&E provider table we hold has no such column. NHS England "
+                    "Digital's 'Provisional Accident and Emergency Quality Indicators for "
+                    "England, October 2026, by provider' publishes it at provider level as "
+                    "the share who left before being seen for treatment (5.9% nationally)."
                 ),
             },
         ],
@@ -1207,6 +1230,12 @@ def write_public(conn: sqlite3.Connection, out: Path) -> dict[str, Any]:
         row["icb"] = entry.get("icb")
         row["icb_name"] = entry.get("name")
         row["region"] = regions.get(row["code"]) or entry.get("region")
+    from atlas.stats import compare
+
+    system_payload["england"] = systems.area_measures(series, sorted(names), names)
+    national = compare.national_values(series, sorted(names))
+    watch = compare.watch_list(series, names, regions, {"trusts": mapping}, national, bundle)
+    scatter = compare.scatter(series, names, latest)
     index.update(
         {
             "funnels": bundle["funnels"],
@@ -1215,6 +1244,8 @@ def write_public(conn: sqlite3.Connection, out: Path) -> dict[str, Any]:
             "elective": bundle["elective"],
             "systems": system_payload,
             "freshness": freshness(conn),
+            "watch": watch,
+            "scatter": scatter,
         }
     )
 

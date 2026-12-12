@@ -92,6 +92,8 @@ export type GlanceMeasure = {
   latest: number | null;
   previous: number | null;
   change: number | null;
+  year_ago?: number | null;
+  yoy?: number | null;
   direction: string;
   period: string | null;
   spc?: Spc | null;
@@ -212,9 +214,24 @@ export type SiteIndex = {
   elective?: Elective;
   systems?: Systems;
   freshness?: FreshnessRow[];
+  watch?: Watch;
+  scatter?: Scatter;
 };
 
 export type TrustPoint = [string, number];
+
+export type TargetPath = {
+  period: string;
+  value: number;
+  standard: number;
+  need: number;
+  rate: number | null;
+  months: number | null;
+  months_text: string | null;
+  monthly_needed: number;
+  status: 'met' | 'improving' | 'no improvement' | 'getting worse' | 'not enough months';
+  method: string;
+};
 
 export type TrustMeasure = {
   key: string;
@@ -223,11 +240,16 @@ export type TrustMeasure = {
   unit: string;
   higher_is_better: boolean;
   standard: number | null;
+  standard_label?: string | null;
   values: TrustPoint[];
   latest: number | null;
+  previous?: number | null;
   change: number | null;
+  year_ago?: number | null;
+  yoy?: number | null;
   direction: 'improving' | 'worsening' | 'flat' | 'no comparison';
   note?: string | null;
+  path?: TargetPath | null;
   spc?: Spc | null;
 };
 
@@ -240,6 +262,7 @@ export type TrustStandard = {
   gap: number;
   unit: string;
   met: boolean;
+  path?: TargetPath | null;
 };
 
 export type TrustDetail = {
@@ -480,6 +503,11 @@ export type SystemMeasure = {
   unit: string;
   higher_is_better: boolean;
   value: number | null;
+  period?: string | null;
+  previous?: number | null;
+  change?: number | null;
+  year_ago?: number | null;
+  yoy?: number | null;
   trusts_reporting: number;
   best?: number;
   best_code?: string;
@@ -546,6 +574,62 @@ export type Systems = {
   oversight_url: string;
   no_oversight: string[];
   delayed?: DelayedCost;
+  england?: SystemMeasure[];
+};
+
+export type WatchMeasure = {
+  key: string;
+  label: string;
+  short: string;
+  unit: string;
+  higher_is_better: boolean;
+  value: number;
+  national: number;
+  period: string | null;
+  gap: number;
+  line: string;
+};
+
+export type WatchTrust = {
+  code: string;
+  name: string;
+  region: string | null;
+  icb: string | null;
+  icb_name: string | null;
+  worse: number;
+  compared: number;
+  pressure: number | null;
+  ranked: number;
+  worst: WatchMeasure[];
+};
+
+export type Watch = {
+  period: string | null;
+  measures: Omit<WatchMeasure, 'value' | 'national' | 'gap' | 'line' | 'period'>[];
+  trusts: WatchTrust[];
+  top: WatchTrust[];
+  note: string;
+};
+
+export type ScatterPoint = { code: string; name: string; x: number; y: number };
+
+export type ScatterPair = {
+  key: string;
+  title: string;
+  x_key: string;
+  x_label: string;
+  y_key: string;
+  y_label: string;
+  points: ScatterPoint[];
+  r: number | null;
+  strength: 'strong' | 'moderate' | 'weak' | null;
+  sentence: string;
+};
+
+export type Scatter = {
+  period: string | null;
+  pairs: ScatterPair[];
+  note: string;
 };
 
 export type SystemTrust = {

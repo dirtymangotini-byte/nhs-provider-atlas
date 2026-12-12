@@ -8,9 +8,9 @@ sites, care homes) with **35,438 Care Quality Commission ratings**, and adds
 schema. A React dashboard shows the map, the directory and an "NHS at a glance"
 national view; a read-only FastAPI service serves the same data.
 
-**Live demo:** `https://<your-github-user>.github.io/<repo-name>/` — the Pages
-workflow deploys a static build from the committed samples. It needs no API and
-no network.
+**Live demo:** https://dirtymangotini-byte.github.io/nhs-provider-atlas/ — the
+Pages workflow deploys a static build from the committed samples. It needs no
+API and no network.
 
 ![Atlas](docs/screenshots/atlas.png)
 
@@ -23,6 +23,16 @@ no network.
 | ![Coverage](docs/screenshots/coverage.png) | ![NHS at a glance](docs/screenshots/at-a-glance.png) |
 
 ## What it shows
+
+Every page in the static build:
+
+`#/` Atlas map · `#/explore` Explore · `#/providers/<id>` one provider ·
+`#/coverage` Coverage · `#/at-a-glance` NHS at a glance · `#/trusts` Trusts ·
+`#/trusts/<code>` one trust · `#/trusts/<code>/brief` printable brief ·
+`#/flow` Flow · `#/pressure` Pressure · `#/systems` Systems ·
+`#/systems/<code>` one ICB or region · `#/watch` Watch · `#/standards`
+Standards · `#/postcode` Postcode · `#/downloads` Downloads · `#/freshness`
+Freshness · `#/api` API.
 
 - **Map** of every provider with a postcode coordinate, coloured by type, with a
   clickable legend and bounding-box search.
@@ -61,6 +71,9 @@ the same payload at `GET /at-a-glance`.
   (ICB) and region, ranked by the monthly pressure score, with the best and
   worst trust inside each area so the average does not hide the spread.
   `#/systems/<code>` lists the trusts in one ICB or region.
+- **Watch** (`#/watch`): every trust ranked by how many of our measures are
+  worse than the national figure for the same month, the top 20 as cards with
+  the worst two named, filterable by region and ICB.
 - **Freshness** (`#/freshness`): every dataset, the latest month it holds, the
   usual release rule, the expected next date and days since the latest month
   ended, oldest first.
@@ -84,11 +97,11 @@ written into the same committed JSON files; the browser only draws them.
   average and 95% and 99.8% limits from the binomial or Poisson spread at each
   size. A dot outside the limits is worth a look, not proof. The page says how
   many trusts sit outside and whether the gap is wider than chance.
-- **Flow** (`#/flow`): six stages in patient time order (attendances,
-  admissions, occupancy, late discharges, 12-hour waits, cancelled operations),
-  a month slider, and the stage that looks like the block in a sentence. Where
-  a source has no figure for a month (cancelled operations are quarterly), the
-  page says so instead of filling the gap.
+- **Flow** (`#/flow`): seven stages in patient time order (attendances,
+  admissions, conversion, occupancy, late discharges, 12-hour waits, cancelled
+  operations), a month slider, and the stage that looks like the block in a
+  sentence. Where a source has no figure for a month (cancelled operations are
+  quarterly), the page says so instead of filling the gap.
 - **Occupancy bands** (trust pages): 85% (RCEM), 90% (NICE NG94) and 92% (NHS
   England planning guidance), shaded, with the count of months above 92% in the
   last 12 and who sets each threshold.
@@ -117,7 +130,9 @@ written into the same committed JSON files; the browser only draws them.
   rolled up and the page says so.
 - **Volume measures**: admissions per 1,000 A&E attendances (conversion) and
   waits over 4 hours from decision to admit are now on every trust page and in
-  the flow chain. Emergency admissions as a share of all admissions is not held:
+  the flow chain. The wait for a bed is the MSitAE "Number of patients spending
+  >4 hours from decision to admit to admission" column in the monthly A&E
+  provider workbook; the 12-hour count comes from the same table. Emergency admissions as a share of all admissions is not held:
   the trust page shows a greyed card and names the series that would supply it.
   The same applies to patients who left without being seen.
 - **Delayed discharge cost**: published bed days lost to delay multiplied by
@@ -130,6 +145,18 @@ written into the same committed JSON files; the browser only draws them.
 - **Oversight Framework mapping** on the standards page: OF0013, OF0014,
   OF0023, OF0003 and OF0017 against our measures, with the measures that have
   no framework id listed plainly.
+- **Watch list**: trusts ranked by the count of measures worse than the national
+  figure for the same month. It counts, it does not score; only like-for-like
+  measures are used and the page says so.
+- **Scatter** on the at-a-glance page: occupancy against 12-hour waits per 1,000
+  and against late discharge share, one dot per trust, with Pearson's r and a
+  sentence that says a scatter does not prove cause.
+- **Path to the standard**: on trust pages and the standards page, months to the
+  standard at the last six months' straight-line rate, and the monthly change
+  needed to reach it in 12 months. Flat or worsening lines get no month count,
+  because that is a valid answer. Labelled arithmetic, not a forecast.
+- **Trend tables** on the at-a-glance and systems pages, in the same shape as
+  the brief: latest, previous, change, same month last year, year on year.
 
 All of these read committed files under `samples/public/`. They are written by
 `scripts/export_public.py` from the full database at build time, so the site has
@@ -233,7 +260,9 @@ cd web && npx tsc -b && npm run build
 The Playwright smoke test visits the atlas, explore, provider, coverage, trust
 index, one trust page, standards, postcode, downloads and API pages, the flow,
 pressure and printable brief screens, systems, freshness and the trust cost and
-not-held cards.
+not-held cards. A second spec sets a 390x844 phone viewport and checks every page
+for horizontal overflow, then emulates print on a brief page and asserts the
+print rules apply.
 
 CI runs pytest, the offline pipeline and the frontend unit tests, build and a
 Playwright smoke test on every push and pull request
@@ -284,15 +313,39 @@ builds and deploys `web/dist` on push to `main`
 - **Emergency admissions as a share of all admissions is not computable.** We
   hold emergency admissions, not all admissions; the trust page names Hospital
   Episode Statistics admitted patient care as the series that would supply it.
-- **Patients who left without being seen is not in this build.** The A&E work
-  area publishes the count, but it is not loaded; the trust page greys the
-  measure and says so.
+- **Patients who left without being seen is not in the files we hold.** The
+  monthly MSitAE provider table (Provider Level Data sheet, October 2026 A&E by
+  provider workbook) has 27 columns and none counts people who left before
+  being seen. NHS England Digital's *Provisional Accident and Emergency Quality
+  Indicators for England, October 2026, by provider* publishes it at provider
+  level as the share who left before being seen for treatment (5.9% nationally).
+  The trust page greys the measure and names that file.
 - **The delayed discharge cost is an estimate.** It uses £562 a bed day (NHS
   England's 2025/26 estimate, used by the NAO) and the published bed days, not
   a trust's accounting ledger.
 - **The projection is naive.** It carries the last three-month average forward
   and shades last year's range; it takes no account of winter pressure, strikes
   or policy changes.
+
+## What this is and is not
+
+- **It is** a directory of every health and care provider in England, joined to
+  the published monthly statistics we hold, with the month and source shown next
+  to each figure.
+- **It is not a live operational system.** The figures are monthly publications,
+  not a daily feed. The freshness page shows how old each dataset is.
+- **The pressure score is ours.** It is a monthly approximation from four
+  published measures, out of 16, with the bands printed on the page. It is not
+  NHS England's live OPEL (Operational Pressures Escalation Level) and must not
+  be read as one.
+- **It is not a forecast.** The projection is a naive three-month average. The
+  path to a standard and the elective time to clear are straight-line
+  arithmetic. Neither accounts for winter, strikes or policy changes.
+- **It is not a causal model.** The scatters show a pattern between trusts; they
+  do not show that one thing causes the other.
+- **It is not complete.** 14 of 65 statistics work areas are loaded. Measures
+  that cannot be computed from the files we hold are shown greyed with the file
+  that would supply them, not filled in.
 
 ## Data sources and licences
 

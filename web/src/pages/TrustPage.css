@@ -127,3 +127,41 @@
     gap: 12px;
   }
 }
+
+.trust-path .path-caveat {
+  margin: 0 0 14px;
+  max-width: 70ch;
+}
+
+.path-list {
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--line, #d9d6cc);
+}
+
+.path-row {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line, #d9d6cc);
+}
+
+.path-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.path-head .label {
+  margin: 0;
+}
+
+.path-now {
+  margin: 4px 0 6px;
+  font-weight: 600;
+}
+
+.path-line {
+  margin: 2px 0;
+  max-width: 70ch;
+}

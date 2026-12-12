@@ -205,20 +205,50 @@ SYSTEM_MEASURES: tuple[dict[str, Any], ...] = (
 def area_measures(
     series: dict[str, Any], codes: list[str], names: dict[str, str]
 ) -> list[dict[str, Any]]:
+    from atlas.stats import compare
+
     rows = []
     for spec in SYSTEM_MEASURES:
+        period = compare.latest_period(series, spec["key"], codes)
         if spec["weight"]:
-            value = weighted(series, spec["key"], spec["weight"], codes)
+            value = compare.weighted_at(series, spec["key"], spec["weight"], codes, period)
         else:
-            total = [latest(series, spec["key"], code) for code in codes]
-            usable = [item for item in total if item is not None]
-            value = sum(usable) if usable else None
+            value = compare.sum_at(series, spec["key"], codes, period)
+        previous = year_ago = None
+        if period:
+            if spec["weight"]:
+                previous = compare.weighted_at(
+                    series, spec["key"], spec["weight"], codes, compare.add_months(period, -1)
+                )
+                year_ago = compare.weighted_at(
+                    series, spec["key"], spec["weight"], codes, compare.add_months(period, -12)
+                )
+            else:
+                previous = compare.sum_at(
+                    series, spec["key"], codes, compare.add_months(period, -1)
+                )
+                year_ago = compare.sum_at(
+                    series, spec["key"], codes, compare.add_months(period, -12)
+                )
         row = {
             "key": spec["key"],
             "label": spec["label"],
             "unit": spec["unit"],
             "higher_is_better": spec["higher_is_better"],
             "value": round(value, 1) if value is not None else None,
+            "period": period,
+            "previous": round(previous, 1) if previous is not None else None,
+            "change": (
+                round(value - previous, 1)
+                if value is not None and previous is not None
+                else None
+            ),
+            "year_ago": round(year_ago, 1) if year_ago is not None else None,
+            "yoy": (
+                round(value - year_ago, 1)
+                if value is not None and year_ago is not None
+                else None
+            ),
             "trusts_reporting": sum(
                 1 for code in codes if latest(series, spec["key"], code) is not None
             ),

@@ -3,7 +3,7 @@ import L from 'leaflet';
 import { useEffect, useRef } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { fetchTrust } from '../api/client';
-import type { TrustMeasure } from '../api/types';
+import type { TargetPath, TrustMeasure } from '../api/types';
 import { OccupancyBand } from '../components/OccupancyBand';
 import { RatingBadge } from '../components/RatingBadge';
 import { SpcChart } from '../components/SpcChart';
@@ -58,6 +58,29 @@ function TrustMap({ lat, lon, name }: { lat: number; lon: number; name: string }
   }, [lat, lon, name]);
 
   return <div ref={container} className="map" role="application" aria-label={`Map of ${name}`} />;
+}
+
+function pathSentence(path: TargetPath): string {
+  switch (path.status) {
+    case 'met':
+      return 'Met in the latest month. The latest figure is at or better than the standard.';
+    case 'improving':
+      return path.months_text
+        ? `At the last six months' pace, about ${path.months_text}.`
+        : 'Improving, but the pace is too slow to give a month count.';
+    case 'no improvement':
+      return 'No improvement over the last six months, so there is no month count at this rate.';
+    case 'getting worse':
+      return 'Getting worse over the last six months, so there is no month count. This is a valid answer.';
+    default:
+      return 'Not enough months to give a rate.';
+  }
+}
+
+function neededSentence(path: TargetPath, unit: string): string {
+  if (path.status === 'met') return 'Already met, so no further change is needed.';
+  const amount = unit === '%' ? 'percentage points' : unit;
+  return `Needed to reach it within 12 months: ${path.monthly_needed.toFixed(1)} ${amount} a month.`;
 }
 
 function MeasureCard({ measure }: { measure: TrustMeasure }) {
@@ -123,6 +146,7 @@ export function TrustPage() {
   }
 
   const located = data.lat !== null && data.lon !== null;
+  const pathMeasures = data.measures.filter((measure) => measure.path);
 
   return (
     <div className="container page trust-page">
@@ -444,6 +468,41 @@ export function TrustPage() {
           </div>
         )}
       </section>
+
+      {pathMeasures.length > 0 && (
+        <section className="trust-standards trust-path" aria-label="Path to the standard">
+          <div className="chart-title">
+            <h2 className="label">Path to the standard</h2>
+            <span className="fine">Straight line, not a forecast</span>
+          </div>
+          <p className="fine path-caveat">
+            This is a straight-line calculation on the last six months. It is not a forecast.
+            &ldquo;No improvement&rdquo; or &ldquo;getting worse&rdquo; is a valid answer, and no month
+            count is given when the line is flat or moving away.
+          </p>
+          <div className="path-list">
+            {pathMeasures.map((measure) => {
+              const path = measure.path as TargetPath;
+              return (
+                <article className="path-row" key={measure.key} aria-label={`Path for ${measure.label}`}>
+                  <div className="path-head">
+                    <h3 className="label">{measure.label}</h3>
+                    <span className={`glance-chip ${path.status === 'met' ? 'good' : 'bad'}`}>
+                      {path.status === 'met' ? 'met' : 'not met'}
+                    </span>
+                  </div>
+                  <p className="path-now">
+                    {formatFigure(path.value, measure.unit)} now, against a standard of{' '}
+                    {formatFigure(path.standard, measure.unit)}.
+                  </p>
+                  <p className="path-line">{pathSentence(path)}</p>
+                  <p className="path-line">{neededSentence(path, measure.unit)}</p>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      )}
 
       <section className="trust-measures" aria-label="Every figure we hold">
         <div className="chart-title">

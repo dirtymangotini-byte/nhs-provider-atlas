@@ -170,3 +170,19 @@
     flex: 1 1 100%;
   }
 }
+
+.std-path {
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.std-path-note {
+  max-width: 80ch;
+  margin: 8px 0 0;
+}
+
+@media (max-width: 720px) {
+  .std-path {
+    font-size: 11px;
+  }
+}

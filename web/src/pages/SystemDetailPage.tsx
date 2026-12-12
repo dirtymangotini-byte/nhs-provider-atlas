@@ -3,6 +3,14 @@ import { Link, useParams } from 'react-router-dom';
 import { fetchSystem } from '../api/client';
 import './SystemDetailPage.css';
 
+function signed(value: number | null | undefined, unit: string): string {
+  if (value === null || value === undefined || Number.isNaN(value)) return '—';
+  const sign = value > 0 ? '+' : '';
+  if (unit === '%') return `${sign}${value.toFixed(1)}%`;
+  if (unit === 'per 1,000') return `${sign}${value.toFixed(1)}`;
+  return `${sign}${new Intl.NumberFormat('en-GB').format(Math.round(value))}`;
+}
+
 function figure(value: number | null | undefined, unit: string): string {
   if (value === null || value === undefined || Number.isNaN(value)) return '—';
   if (unit === '%') return `${value.toFixed(1)}%`;
@@ -114,6 +122,43 @@ export function SystemDetailPage() {
             </tbody>
           </table>
         </div>
+      </section>
+
+      <section aria-label="Change in the latest month">
+        <div className="chart-title">
+          <h2 className="label">Change in the latest month</h2>
+          <span className="fine">Against the month before and the same month last year</span>
+        </div>
+        <div className="table-wrap">
+          <table className="results-table sys-trend-table">
+            <thead>
+              <tr>
+                <th scope="col">Measure</th>
+                <th scope="col">Latest</th>
+                <th scope="col">Previous</th>
+                <th scope="col">Change</th>
+                <th scope="col">Same month last year</th>
+                <th scope="col">Year on year</th>
+              </tr>
+            </thead>
+            <tbody>
+              {data.measures.map((measure) => (
+                <tr key={measure.key}>
+                  <td className="name-cell">{measure.label}</td>
+                  <td className="mono">{figure(measure.value, measure.unit)}</td>
+                  <td className="mono">{figure(measure.previous, measure.unit)}</td>
+                  <td className="mono">{signed(measure.change, measure.unit)}</td>
+                  <td className="mono">{figure(measure.year_ago, measure.unit)}</td>
+                  <td className="mono">{signed(measure.yoy, measure.unit)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="fine">
+          Same month last year is the same calendar month. A dash means the data does not hold that
+          month. Change compares the latest month with the month before.
+        </p>
       </section>
 
       <section aria-label="Trusts in this area">

@@ -56,6 +56,17 @@ class Measure:
         return "improving" if better else "worsening"
 
     def as_dict(self) -> dict[str, Any]:
+        period = self.series[-1]["period"] if self.series else None
+        year_ago = None
+        if period:
+            wanted = _shift_month(period, -12)
+            year_ago = next(
+                (point["value"] for point in reversed(self.series[:-1]) if point["period"] == wanted),
+                None,
+            )
+        yoy = None
+        if self.latest is not None and year_ago is not None:
+            yoy = round(self.latest - year_ago, 4)
         return {
             "spc": insight.spc(self.series, STANDARD_TARGETS.get(self.key)),
             "forecast": systems.forecast(self.series),
@@ -67,9 +78,19 @@ class Measure:
             "latest": self.latest,
             "previous": self.previous,
             "change": self.change,
+            "year_ago": year_ago,
+            "yoy": yoy,
             "direction": self.direction,
-            "period": self.series[-1]["period"] if self.series else None,
+            "period": period,
         }
+
+
+def _shift_month(period: str, step: int) -> str:
+    year, month = (int(part) for part in period.split("-"))
+    month += step
+    year += (month - 1) // 12
+    month = (month - 1) % 12 + 1
+    return f"{year:04d}-{month:02d}"
 
 
 def _rows(conn: sqlite3.Connection, sql: str, params: tuple[Any, ...] = ()) -> list[sqlite3.Row]:

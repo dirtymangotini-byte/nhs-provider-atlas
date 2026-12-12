@@ -51,6 +51,21 @@
   font-variant-numeric: tabular-nums;
 }
 
+.sys-trend-table td,
+.sys-trend-table th {
+  vertical-align: top;
+}
+
+.sys-trend-table .mono {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.sys-trend-table .name-cell {
+  white-space: normal;
+  min-width: 0;
+}
+
 @media (max-width: 720px) {
   .sys-detail-table .mono {
     font-size: 12px;

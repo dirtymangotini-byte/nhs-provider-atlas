@@ -2,9 +2,23 @@ import { useQueries, useQuery } from '@tanstack/react-query';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { fetchSiteIndex, fetchTrust } from '../api/client';
-import type { StandardRule, TrustDetail } from '../api/types';
+import type { StandardRule, TargetPath, TrustDetail } from '../api/types';
 import { ends, gapLabel, metShare, monthLabel, rankByGap, type RankedRow } from '../lib/standards';
 import './StandardsPage.css';
+
+type PathRankedRow = RankedRow & { path?: TargetPath | null };
+
+function pathMonths(path: TargetPath | null | undefined): string {
+  if (!path) return '—';
+  if (path.status === 'met') return 'met';
+  return path.months_text ?? 'no month count';
+}
+
+function pathNeeded(path: TargetPath | null | undefined, unit: string): string {
+  if (!path) return '—';
+  if (path.status === 'met') return 'met';
+  return `${path.monthly_needed.toFixed(1)}${unit === '%' ? ' pts' : ` ${unit}`}`;
+}
 
 function valueOf(detail: TrustDetail, key: string): number | null {
   const measure = [...detail.measures, ...detail.comparable].find((item) => item.key === key);
@@ -17,7 +31,7 @@ function RankTable({
   caption,
   icbNames,
 }: {
-  rows: RankedRow[];
+  rows: PathRankedRow[];
   rule: StandardRule;
   caption: string;
   icbNames: Map<string, string>;
@@ -38,6 +52,12 @@ function RankTable({
               </th>
               <th scope="col">{rule.unit === '%' ? 'Value' : rule.unit}</th>
               <th scope="col">Gap</th>
+              <th scope="col" className="std-path">
+                Months at current rate
+              </th>
+              <th scope="col" className="std-path">
+                Monthly change for 12 months
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -56,6 +76,8 @@ function RankTable({
                   {row.gap.toFixed(1)} pts
                   <span className="fine std-gap-words"> · {gapLabel(row.gap, rule.unit)}</span>
                 </td>
+                <td className="std-path">{pathMonths(row.path)}</td>
+                <td className="std-path">{pathNeeded(row.path, rule.unit)}</td>
               </tr>
             ))}
           </tbody>
@@ -231,12 +253,28 @@ export function StandardsPage() {
           const rows = loaded
             .map((detail) => {
               const value = valueOf(detail, rule.measure);
-              return value === null ? null : { code: detail.code, name: detail.name, value };
+              if (value === null) return null;
+              const measure = [...detail.measures, ...detail.comparable].find(
+                (item) => item.key === rule.measure,
+              );
+              const standard = detail.standards.find((item) => item.key === rule.key);
+              return {
+                code: detail.code,
+                name: detail.name,
+                value,
+                path: measure?.path ?? standard?.path ?? null,
+              };
             })
-            .filter((row): row is { code: string; name: string; value: number } => row !== null)
+            .filter(
+              (row): row is { code: string; name: string; value: number; path: TargetPath | null } =>
+                row !== null,
+            )
             .filter((row) => selectedCodes.has(row.code));
-          const ranked = rankByGap(rows, rule.threshold);
-          const { best, worst } = ends(ranked, 10);
+          const ranked = rankByGap(rows, rule.threshold) as PathRankedRow[];
+          const { best, worst } = ends(ranked, 10) as {
+            best: PathRankedRow[];
+            worst: PathRankedRow[];
+          };
           const share = Math.round(metShare(rows, rule.threshold) * 100);
           return (
             <section className="std-section" key={rule.key} aria-label={rule.label}>
@@ -262,6 +300,12 @@ export function StandardsPage() {
                   icbNames={icbNames}
                 />
               </div>
+              <p className="fine std-path-note">
+                Months at the current rate and the monthly change needed for 12 months are a
+                straight-line calculation on the last six months, not a forecast. A flat or
+                worsening line gives no month count: &ldquo;no improvement&rdquo; or &ldquo;getting
+                worse&rdquo; is a valid answer. A dash means the trust has no path for this measure.
+              </p>
               <MoverList
                 rule={rule}
                 icbNames={icbNames}

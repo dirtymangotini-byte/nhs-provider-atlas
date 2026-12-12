@@ -13,6 +13,14 @@ function figure(value: number | null | undefined, unit: string): string {
   return new Intl.NumberFormat('en-GB').format(Math.round(value));
 }
 
+function signed(value: number | null | undefined, unit: string): string {
+  if (value === null || value === undefined || Number.isNaN(value)) return '—';
+  const sign = value > 0 ? '+' : '';
+  if (unit === '%') return `${sign}${value.toFixed(1)}%`;
+  if (unit === 'per 1,000') return `${sign}${value.toFixed(1)}`;
+  return `${sign}${new Intl.NumberFormat('en-GB').format(Math.round(value))}`;
+}
+
 function pressureText(area: SystemSummary): string {
   if (area.pressure === null) return 'No score';
   return `${area.pressure.toFixed(1)} of ${area.pressure_max}`;
@@ -293,6 +301,54 @@ export function SystemsPage() {
             </tbody>
           </table>
         </div>
+      </section>
+
+      <section aria-label="All trusts latest month and last year">
+        <div className="chart-title">
+          <h2 className="label">All trusts: latest month against the month before and last year</h2>
+          <span className="fine">{systems.england?.length ?? 0} measures</span>
+        </div>
+        <div className="table-wrap">
+          <table className="results-table sys-trend-table">
+            <thead>
+              <tr>
+                <th scope="col">Measure</th>
+                <th scope="col">Latest</th>
+                <th scope="col">Previous</th>
+                <th scope="col">Change</th>
+                <th scope="col">Same month last year</th>
+                <th scope="col">Year on year</th>
+              </tr>
+            </thead>
+            <tbody>
+              {(systems.england ?? []).map((measure) => (
+                <tr key={measure.key}>
+                  <td className="name-cell">
+                    {measure.label}
+                    <span className="subline">{measure.trusts_reporting} trusts report it</span>
+                  </td>
+                  <td className="mono">{figure(measure.value, measure.unit)}</td>
+                  <td className="mono">{figure(measure.previous, measure.unit)}</td>
+                  <td className="mono">{signed(measure.change, measure.unit)}</td>
+                  <td className="mono">{figure(measure.year_ago, measure.unit)}</td>
+                  <td className="mono">{signed(measure.yoy, measure.unit)}</td>
+                </tr>
+              ))}
+              {(systems.england?.length ?? 0) === 0 && (
+                <tr>
+                  <td colSpan={6} className="empty">
+                    This build does not hold enough months to compare the latest month with last
+                    year.
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+        <p className="fine">
+          Same month last year is the same calendar month. A dash means the data does not hold that
+          month.
+        </p>
       </section>
 
       {systems.unmapped.length > 0 && (

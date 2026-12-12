@@ -6,17 +6,22 @@ import {
   Line,
   LineChart,
   ResponsiveContainer,
+  Scatter,
+  ScatterChart,
   Tooltip,
   XAxis,
   YAxis,
 } from 'recharts';
 import { fetchGlance, fetchSiteIndex } from '../api/client';
-import type { GlanceMeasure } from '../api/types';
+import type { GlanceMeasure, Scatter as ScatterData, ScatterPair } from '../api/types';
 import { FunnelPlot } from '../components/FunnelPlot';
 import { SpcChart } from '../components/SpcChart';
 import { filterTrusts, formatChange, formatMeasure } from '../lib/glance';
 import { clearEstimate } from '../lib/insight';
 import { formatFigure } from '../lib/trusts';
+import './AtAGlancePage.css';
+
+type TrendMeasure = GlanceMeasure & { year_ago?: number | null; yoy?: number | null };
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
@@ -31,6 +36,111 @@ function directionTone(direction: string): string {
   if (direction === 'improving') return 'good';
   if (direction === 'worsening') return 'bad';
   return 'flat';
+}
+
+function trendFigure(value: number | null | undefined, unit: string): string {
+  if (value === null || value === undefined) return '—';
+  if (unit === '%' || unit === 'per 1,000') return value.toFixed(1);
+  return new Intl.NumberFormat('en-GB').format(Math.round(value));
+}
+
+function trendChange(value: number | null | undefined, unit: string): string {
+  if (value === null || value === undefined) return '—';
+  const formatted = trendFigure(Math.abs(value), unit);
+  const sign = value > 0 ? '+' : value < 0 ? '−' : '±';
+  return `${sign}${formatted}`;
+}
+
+function ScatterCard({ pair }: { pair: ScatterPair }) {
+  return (
+    <section className="glance-scatter-card" aria-label={pair.title}>
+      <div className="chart-title">
+        <h2 className="label">{pair.title}</h2>
+        <span className="fine">{pair.points.length} trusts</span>
+      </div>
+      <div className="glance-scatter-chart">
+        <ResponsiveContainer width="100%" height="100%">
+          <ScatterChart margin={{ top: 8, right: 16, bottom: 28, left: 8 }}>
+            <CartesianGrid stroke="rgba(26,28,27,0.10)" />
+            <XAxis
+              type="number"
+              dataKey="x"
+              name={pair.x_label}
+              tickLine={false}
+              axisLine={false}
+              tick={{ fontSize: 10, fill: '#7d7f75' }}
+              domain={['auto', 'auto']}
+              label={{
+                value: pair.x_label,
+                position: 'insideBottom',
+                offset: -14,
+                style: { fontSize: 11, fill: '#55584f' },
+              }}
+            />
+            <YAxis
+              type="number"
+              dataKey="y"
+              name={pair.y_label}
+              width={46}
+              tickLine={false}
+              axisLine={false}
+              tick={{ fontSize: 10, fill: '#7d7f75' }}
+              domain={['auto', 'auto']}
+              label={{
+                value: pair.y_label,
+                angle: -90,
+                position: 'insideLeft',
+                style: { fontSize: 11, fill: '#55584f', textAnchor: 'middle' },
+              }}
+            />
+            <Tooltip
+              cursor={{ stroke: 'rgba(26,28,27,0.35)', strokeDasharray: '3 3' }}
+              content={({ active, payload }) => {
+                if (!active || !payload || payload.length === 0) return null;
+                const point = payload[0].payload as { name: string; x: number; y: number };
+                return (
+                  <div className="glance-scatter-tip">
+                    <strong>{point.name}</strong>
+                    <span>
+                      {pair.x_label}: {point.x.toFixed(1)}
+                    </span>
+                    <span>
+                      {pair.y_label}: {point.y.toFixed(1)}
+                    </span>
+                  </div>
+                );
+              }}
+            />
+            <Scatter data={pair.points} fill="#8a2b3c" fillOpacity={0.62} isAnimationActive={false} />
+          </ScatterChart>
+        </ResponsiveContainer>
+      </div>
+      <p className="fine">{pair.sentence}</p>
+    </section>
+  );
+}
+
+function ScatterSection({ scatter }: { scatter: ScatterData | undefined }) {
+  return (
+    <section className="glance-scatter" aria-label="Occupancy and flow by trust">
+      <div className="chart-title">
+        <h2 className="label">Occupancy and flow, trust by trust</h2>
+        <span className="fine">One dot per trust</span>
+      </div>
+      {!scatter || scatter.pairs.length === 0 ? (
+        <p className="fine">The trust scatter is not in this build.</p>
+      ) : (
+        <>
+          <div className="glance-scatter-grid">
+            {scatter.pairs.map((pair) => (
+              <ScatterCard key={pair.key} pair={pair} />
+            ))}
+          </div>
+          <p className="fine">{scatter.note}</p>
+        </>
+      )}
+    </section>
+  );
 }
 
 function MeasureChart({ measure }: { measure: GlanceMeasure }) {
@@ -113,7 +223,7 @@ export function AtAGlancePage() {
   const navigate = useNavigate();
 
   const trusts = useMemo(
-    () => filterTrusts(data?.trusts.all ?? [], query),
+    () => filterTrusts(data?.trusts?.all ?? [], query),
     [data, query],
   );
   const funnel = index?.funnels?.find((item) => item.key === funnelKey);
@@ -169,6 +279,52 @@ export function AtAGlancePage() {
           </div>
         ))}
       </section>
+
+      <section className="glance-trend" aria-label="Latest month, the month before, and last year">
+        <div className="chart-title">
+          <h2 className="label">Latest month, the month before, and last year</h2>
+          <span className="fine">Each measure on its own latest month</span>
+        </div>
+        <div className="table-wrap">
+          <table className="results-table glance-trend-table">
+            <thead>
+              <tr>
+                <th>Measure</th>
+                <th>Latest</th>
+                <th>Previous</th>
+                <th>Change</th>
+                <th>Same month last year</th>
+                <th>Year on year</th>
+              </tr>
+            </thead>
+            <tbody>
+              {data.measures.map((raw) => {
+                const measure = raw as TrendMeasure;
+                return (
+                  <tr key={measure.key}>
+                    <td className="name-cell">{measure.label}</td>
+                    <td>
+                      {trendFigure(measure.latest, measure.unit)}
+                      <span className="fine"> {periodLabel(measure.period)}</span>
+                    </td>
+                    <td>{trendFigure(measure.previous, measure.unit)}</td>
+                    <td>{trendChange(measure.change, measure.unit)}</td>
+                    <td>{trendFigure(measure.year_ago, measure.unit)}</td>
+                    <td>{trendChange(measure.yoy, measure.unit)}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+        <p className="fine">
+          Last year is the same calendar month. A dash means the series does not hold that month.
+          Change compares the latest month with the month before. Shown once per measure, not for
+          every chart.
+        </p>
+      </section>
+
+      <ScatterSection scatter={index?.scatter} />
 
       {elective && (
         <section className="glance-elective" aria-label="Elective backlog">
