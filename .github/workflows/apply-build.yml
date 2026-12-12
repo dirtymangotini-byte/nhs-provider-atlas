@@ -1,0 +1,55 @@
+name: Apply build
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Fetch the data archive
+        run: |
+          set -euo pipefail
+          sum=7911ddfe661114549aa7d69f7c7b174a88ccd5e86431b35dc501d29aa4360f50
+          fetched=0
+          for url in \
+            "https://filebin.net/nhs-data-1797066342/data.tgz" \
+            "https://tmpfiles.org/dl/wAAVOcxLKgkE/build3.tgz"; do
+            for attempt in 1 2 3; do
+              echo "Attempt $attempt: $url"
+              if curl -fsSL --max-time 20 -o /tmp/data.tgz "$url"; then
+                fetched=1
+                break 2
+              fi
+              sleep 5
+            done
+          done
+          if [ "$fetched" != "1" ]; then
+            echo "The archive could not be downloaded" >&2
+            exit 1
+          fi
+          echo "$sum  /tmp/data.tgz" | sha256sum -c -
+          tar xzf /tmp/data.tgz -C .
+
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git ls-files samples/public/data | head -3
+          git config user.name "Freebuff"
+          git config user.email "cloud@freebuff.local"
+          git add -A
+          git commit -m "Add the exported trust pages, standards and postcode data"
+          git push
+
+      - name: Remove this workflow
+        if: always()
+        run: |
+          echo "The workflow is deleted from main by the API after the run."
