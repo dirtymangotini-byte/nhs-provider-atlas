@@ -3,8 +3,11 @@ import { Layout } from './components/Layout';
 import { ApiPage } from './pages/ApiPage';
 import { AtAGlancePage } from './pages/AtAGlancePage';
 import { AtlasPage } from './pages/AtlasPage';
+import { BriefPage } from './pages/BriefPage';
 import { CoveragePage } from './pages/CoveragePage';
 import { DownloadsPage } from './pages/DownloadsPage';
+import { FlowPage } from './pages/FlowPage';
+import { PressurePage } from './pages/PressurePage';
 import { ExplorePage } from './pages/ExplorePage';
 import { PostcodePage } from './pages/PostcodePage';
 import { ProviderPage } from './pages/ProviderPage';
@@ -35,6 +38,9 @@ export function App() {
         <Route path="at-a-glance" element={<AtAGlancePage />} />
         <Route path="trusts" element={<TrustsPage />} />
         <Route path="trusts/:code" element={<TrustPage />} />
+        <Route path="trusts/:code/brief" element={<BriefPage />} />
+        <Route path="flow" element={<FlowPage />} />
+        <Route path="pressure" element={<PressurePage />} />
         <Route path="standards" element={<StandardsPage />} />
         <Route path="postcode" element={<PostcodePage />} />
         <Route path="downloads" element={<DownloadsPage />} />

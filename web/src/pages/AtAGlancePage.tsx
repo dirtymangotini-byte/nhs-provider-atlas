@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { useMemo, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import {
   CartesianGrid,
   Line,
@@ -9,9 +10,13 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { fetchGlance } from '../api/client';
+import { fetchGlance, fetchSiteIndex } from '../api/client';
 import type { GlanceMeasure } from '../api/types';
+import { FunnelPlot } from '../components/FunnelPlot';
+import { SpcChart } from '../components/SpcChart';
 import { filterTrusts, formatChange, formatMeasure } from '../lib/glance';
+import { clearEstimate } from '../lib/insight';
+import { formatFigure } from '../lib/trusts';
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
@@ -40,7 +45,9 @@ function MeasureChart({ measure }: { measure: GlanceMeasure }) {
         {measure.change !== null && ` (${formatChange(measure.change, measure.unit)})`}
       </p>
       <div className="glance-chart">
-        {measure.series.length > 1 ? (
+        {measure.spc ? (
+          <SpcChart spc={measure.spc} unit={measure.unit} label={measure.label} height={170} />
+        ) : measure.series.length > 1 ? (
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={measure.series} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
               <CartesianGrid stroke="rgba(26,28,27,0.10)" vertical={false} />
@@ -90,12 +97,21 @@ function MeasureChart({ measure }: { measure: GlanceMeasure }) {
 
 export function AtAGlancePage() {
   const { data, isPending, isError } = useQuery({ queryKey: ['glance'], queryFn: fetchGlance });
+  const { data: index } = useQuery({
+    queryKey: ['site-index'],
+    queryFn: fetchSiteIndex,
+    staleTime: Infinity,
+  });
   const [query, setQuery] = useState('');
+  const [funnelKey, setFunnelKey] = useState('ae_4h');
+  const navigate = useNavigate();
 
   const trusts = useMemo(
     () => filterTrusts(data?.trusts.all ?? [], query),
     [data, query],
   );
+  const funnel = index?.funnels?.find((item) => item.key === funnelKey);
+  const elective = index?.elective;
 
   if (isPending) {
     return (
@@ -126,8 +142,9 @@ export function AtAGlancePage() {
         <h1 className="display">The national picture, month by month.</h1>
         <p className="lede">
           A&amp;E waits, referral-to-treatment lists, cancer standards, diagnostics, critical care
-          and cancelled operations, built from the NHS England statistics work areas. Each figure
-          is the latest month loaded; the direction compares it with the month before.
+          and cancelled operations, built from the NHS England statistics work areas. Each chart is
+          an SPC chart: the centre line is the average and the dashed limits are the range of normal
+          variation. A point outside them is a real change.
         </p>
       </header>
 
@@ -146,11 +163,93 @@ export function AtAGlancePage() {
         ))}
       </section>
 
+      {elective && (
+        <section className="glance-elective" aria-label="Elective backlog">
+          <div className="chart-title">
+            <h2 className="label">Elective backlog</h2>
+            <span className="fine">Referral to treatment, {periodLabel(elective.period)}</span>
+          </div>
+          <div className="glance-elective-grid">
+            <div className="glance-stat">
+              <span className="k">Waiting list</span>
+              <span className="v">
+                {elective.waiting !== null ? elective.waiting.toLocaleString('en-GB') : '—'}
+              </span>
+              <span className="glance-meta">pathways waiting</span>
+            </div>
+            <div className="glance-stat">
+              <span className="k">Waiting over 52 weeks</span>
+              <span className="v">
+                {elective.week52_share !== null ? `${elective.week52_share}%` : '—'}
+              </span>
+              <span className="glance-meta">
+                {elective.week52_count !== null
+                  ? `${elective.week52_count.toLocaleString('en-GB')} pathways`
+                  : 'no figure held'}
+              </span>
+            </div>
+            <div className="glance-stat">
+              <span className="k">Time to clear at the current rate</span>
+              <span className="v">
+                {elective.time_to_clear_months !== null
+                  ? clearEstimate(elective.time_to_clear_months)
+                  : 'Not computable'}
+              </span>
+              <span className="glance-meta">
+                {elective.reduction_per_month !== null && elective.reduction_per_month > 0
+                  ? `waiting list falls ${elective.reduction_per_month.toLocaleString('en-GB')} a month`
+                  : 'the waiting list is not falling'}
+              </span>
+            </div>
+          </div>
+          <p className="fine">
+            {elective.basis} Source: NHS England referral to treatment waiting times.
+          </p>
+        </section>
+      )}
+
       <section className="glance-grid" aria-label="Measures over time">
         {data.measures.map((measure) => (
           <MeasureChart key={measure.key} measure={measure} />
         ))}
       </section>
+
+      {index?.funnels && index.funnels.length > 0 && (
+        <section className="glance-trusts" aria-label="Funnel plot">
+          <div className="chart-title">
+            <h2 className="label">Compare trusts at a glance</h2>
+            <span className="fine">Size on the horizontal axis</span>
+          </div>
+          <label className="field">
+            <span>Measure</span>
+            <select value={funnelKey} onChange={(event) => setFunnelKey(event.target.value)}>
+              {index.funnels.map((item) => (
+                <option key={item.key} value={item.key}>
+                  {item.label}
+                </option>
+              ))}
+            </select>
+          </label>
+          {funnel && (
+            <>
+              <div className="funnel-chart">
+                <FunnelPlot
+                  funnel={funnel}
+                  height={340}
+                  onPick={(code) => navigate(`/trusts/${code}`)}
+                />
+              </div>
+              <p className="fine">
+                National average {formatFigure(funnel.average, funnel.unit)} across{' '}
+                {funnel.points.length} trusts. Horizontal axis: {funnel.denominator_label}.
+              </p>
+              <p className="fine">
+                {funnel.note} Each dot is a trust; click one to open its page.
+              </p>
+            </>
+          )}
+        </section>
+      )}
 
       <section className="glance-trusts" aria-label="A&E performance by trust">
         <div className="chart-title">
@@ -184,7 +283,9 @@ export function AtAGlancePage() {
             <tbody>
               {trusts.map((trust) => (
                 <tr key={trust.org_code}>
-                  <td className="name-cell">{trust.org_name}</td>
+                  <td className="name-cell">
+                    <Link to={`/trusts/${trust.org_code}`}>{trust.org_name}</Link>
+                  </td>
                   <td className="mono">{trust.org_code}</td>
                   <td>{formatMeasure(trust.value, '%')}</td>
                   <td>{formatMeasure(trust.attendances, 'count')}</td>
@@ -200,6 +301,10 @@ export function AtAGlancePage() {
             </tbody>
           </table>
         </div>
+        <p className="fine">
+          The funnel plot above is the fairer comparison: it shows which trusts sit outside the
+          range you would expect from their size alone.
+        </p>
       </section>
 
       <section className="glance-coverage" aria-label="Data loaded">

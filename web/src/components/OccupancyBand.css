@@ -1,0 +1,116 @@
+.occ {
+  display: grid;
+  gap: 8px;
+  padding: 14px 0 4px;
+}
+
+.occ-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.occ-value {
+  font-family: var(--serif, Georgia, serif);
+  font-size: 30px;
+  line-height: 1;
+}
+
+.occ-chip {
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border: 1px solid currentColor;
+}
+
+.occ-low {
+  color: #2f6b4f;
+}
+
+.occ-watch {
+  color: #8a6410;
+}
+
+.occ-high,
+.occ-full {
+  color: #8a2b3c;
+}
+
+.occ-track {
+  position: relative;
+  height: 12px;
+  width: 100%;
+  background: #e6dfcf;
+  overflow: hidden;
+}
+
+.occ-zone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+
+.occ-zone-low {
+  left: 0;
+  width: 42.857%;
+  background: rgba(47, 107, 79, 0.22);
+}
+
+.occ-zone-watch {
+  left: 42.857%;
+  width: 20%;
+  background: rgba(176, 122, 42, 0.3);
+}
+
+.occ-zone-high {
+  left: 62.857%;
+  right: 0;
+  background: rgba(138, 43, 60, 0.32);
+}
+
+.occ-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(26, 28, 27, 0.55);
+}
+
+.occ-line-100 {
+  background: #1a1c1b;
+}
+
+.occ-marker {
+  position: absolute;
+  top: -3px;
+  width: 3px;
+  height: 18px;
+  margin-left: -1px;
+  background: #1a1c1b;
+}
+
+.occ-scale {
+  display: flex;
+  justify-content: space-between;
+  font-variant-numeric: tabular-nums;
+  margin-top: -4px;
+}
+
+.occ-thresholds {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 3px;
+}
+
+.occ-compact .occ-value {
+  font-size: 22px;
+}
+
+@media (max-width: 520px) {
+  .occ-value {
+    font-size: 26px;
+  }
+}

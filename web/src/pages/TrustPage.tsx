@@ -4,9 +4,12 @@ import { useEffect, useRef } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { fetchTrust } from '../api/client';
 import type { TrustMeasure } from '../api/types';
+import { OccupancyBand } from '../components/OccupancyBand';
 import { RatingBadge } from '../components/RatingBadge';
+import { SpcChart } from '../components/SpcChart';
 import { TrustTrend } from '../components/TrustTrend';
 import { statusLabel, typeLabel } from '../lib/format';
+import { clearEstimate } from '../lib/insight';
 import {
   comparableNote,
   directionTone,
@@ -68,7 +71,11 @@ function MeasureCard({ measure }: { measure: TrustMeasure }) {
           {measure.direction}
         </span>
       </p>
-      <TrustTrend values={measure.values} unit={measure.unit} label={measure.label} />
+      {measure.spc ? (
+        <SpcChart spc={measure.spc} unit={measure.unit} label={measure.label} height={170} />
+      ) : (
+        <TrustTrend values={measure.values} unit={measure.unit} label={measure.label} />
+      )}
       <p className="fine trust-range">{range}</p>
     </section>
   );
@@ -119,6 +126,20 @@ export function TrustPage() {
         {typeLabel(data.type)} · {data.region ?? 'England'}
       </p>
       <h1 className="display">{data.name}</h1>
+
+      <p className="trust-actions">
+        <Link className="button-link" to={`/trusts/${data.code}/brief`}>
+          Print a one-page brief →
+        </Link>
+        {data.pressure && (
+          <span className="fine">
+            Monthly pressure score {data.pressure.score} of {data.pressure.max}
+            {data.pressure.ranked !== null ? `, rank ${data.pressure.ranked} of ${data.pressure.of}` : ''}{' '}
+            ({data.pressure.band}).{' '}
+            <Link to="/pressure">How we score it</Link>
+          </span>
+        )}
+      </p>
 
       <div className="trust-head">
         <section aria-label="Details">
@@ -186,6 +207,142 @@ export function TrustPage() {
           <p className="fine">Postcode {data.postcode ?? 'not recorded'}.</p>
         </section>
       </div>
+
+      {data.occupancy && (
+        <section className="trust-standards" aria-label="Bed occupancy">
+          <div className="chart-title">
+            <h2 className="label">Bed occupancy</h2>
+            <span className="fine">General and acute beds</span>
+          </div>
+          <OccupancyBand occupancy={data.occupancy} />
+        </section>
+      )}
+
+      {data.elective && (
+        <section className="trust-standards" aria-label="Elective backlog">
+          <div className="chart-title">
+            <h2 className="label">Elective backlog</h2>
+            <span className="fine">Referral to treatment, {periodLabel(data.elective.period)}</span>
+          </div>
+          <div className="elective-grid">
+            <div>
+              <span className="label">Waiting list</span>
+              <p className="trust-latest">
+                {data.elective.waiting !== null
+                  ? data.elective.waiting.toLocaleString('en-GB')
+                  : 'Not held'}
+              </p>
+              <p className="fine">pathways waiting</p>
+            </div>
+            <div>
+              <span className="label">Waiting over 52 weeks</span>
+              <p className="trust-latest">
+                {data.elective.week52_share !== null ? `${data.elective.week52_share}%` : 'Not held'}
+              </p>
+              <p className="fine">
+                {data.elective.week52_count !== null
+                  ? `${data.elective.week52_count.toLocaleString('en-GB')} pathways`
+                  : 'no count held'}
+              </p>
+            </div>
+            <div>
+              <span className="label">Time to clear at the current rate</span>
+              <p className="trust-latest">
+                {data.elective.time_to_clear_months !== null
+                  ? clearEstimate(data.elective.time_to_clear_months)
+                  : 'Not computable'}
+              </p>
+              <p className="fine">
+                {data.elective.reduction_per_month !== null && data.elective.reduction_per_month > 0
+                  ? `falls ${data.elective.reduction_per_month.toLocaleString('en-GB')} a month`
+                  : 'the list is not falling'}
+              </p>
+            </div>
+          </div>
+          <p className="fine">{data.elective.basis}</p>
+        </section>
+      )}
+
+      {data.peers && data.peers.rows.length > 0 && (
+        <section className="trust-standards" aria-label="Peers">
+          <div className="chart-title">
+            <h2 className="label">Against similar trusts</h2>
+            <span className="fine">Size band: {data.peers.band}</span>
+          </div>
+          <div className="table-wrap">
+            <table className="results-table">
+              <thead>
+                <tr>
+                  <th scope="col">Measure</th>
+                  <th scope="col">This trust</th>
+                  <th scope="col">Peer median</th>
+                  <th scope="col">Percentile</th>
+                </tr>
+              </thead>
+              <tbody>
+                {data.peers.rows.map((row) => (
+                  <tr key={row.key}>
+                    <td className="name-cell">{row.label}</td>
+                    <td>{formatFigure(row.value, row.unit)}</td>
+                    <td>{formatFigure(row.median, row.unit)}</td>
+                    <td>
+                      {row.percentile}th
+                      <span className="subline">
+                        ahead of {row.percentile}% of {data.peers?.size} similar trusts
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="fine">{data.peers.note}</p>
+        </section>
+      )}
+
+      {data.pressure && (
+        <section className="trust-standards" aria-label="Monthly pressure">
+          <div className="chart-title">
+            <h2 className="label">Monthly pressure</h2>
+            <span className="fine">{periodLabel(data.pressure.period)}</span>
+          </div>
+          <p className="fine">
+            Score {data.pressure.score} of {data.pressure.max} ({data.pressure.band}). Each measure
+            scores 0 to 4 against the bands on the <Link to="/pressure">pressure page</Link>. This
+            is our monthly approximation from published data, not live OPEL.
+          </p>
+          <div className="table-wrap">
+            <table className="results-table">
+              <thead>
+                <tr>
+                  <th scope="col">Measure</th>
+                  <th scope="col">Value</th>
+                  <th scope="col">Band</th>
+                  <th scope="col">Score</th>
+                </tr>
+              </thead>
+              <tbody>
+                {data.pressure.parts.map((part) => (
+                  <tr key={part.key}>
+                    <td className="name-cell">
+                      {part.label}
+                      <span className="subline">{part.source}</span>
+                    </td>
+                    <td>
+                      {part.value !== null ? formatFigure(part.value, part.unit) : 'Not held'}
+                      {part.period && <span className="subline">{periodLabel(part.period)}</span>}
+                    </td>
+                    <td>{part.rule}</td>
+                    <td>
+                      {part.score} / {part.points}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
 
       <section className="trust-standards" aria-label="Standards">
         <div className="chart-title">

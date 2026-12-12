@@ -60,6 +60,45 @@ the same payload at `GET /at-a-glance`.
 - **API** (`#/api`): the JSON files the static site serves, with example
   responses, and a plain statement that no API is hosted here.
 
+### Insight screens
+
+These turn the atlas into something an operations manager can use. All the
+numbers are worked out in Python at build time (`atlas/stats/insight.py`) and
+written into the same committed JSON files; the browser only draws them.
+
+- **SPC charts** (`#/at-a-glance`, every trust figure): the centre line is the
+  mean, the limits are three standard deviations from an XmR chart, and the
+  points carry the Making Data Count marks: outside the limits, a run of seven
+  on one side, a run of seven rising or falling, and two of three well beyond
+  the average. A target line appears where a national standard exists.
+- **Funnel plots** (`#/at-a-glance`): measure on the vertical axis, size on the
+  horizontal (A&E attendances, RTT pathways, cancer patients treated, beds
+  available, discharges, diagnostics waiting), with the weighted national
+  average and 95% and 99.8% limits from the binomial or Poisson spread at each
+  size. A dot outside the limits is worth a look, not proof. The page says how
+  many trusts sit outside and whether the gap is wider than chance.
+- **Flow** (`#/flow`): six stages in patient time order (attendances,
+  admissions, occupancy, late discharges, 12-hour waits, cancelled operations),
+  a month slider, and the stage that looks like the block in a sentence. Where
+  a source has no figure for a month (cancelled operations are quarterly), the
+  page says so instead of filling the gap.
+- **Occupancy bands** (trust pages): 85% (RCEM), 90% (NICE NG94) and 92% (NHS
+  England planning guidance), shaded, with the count of months above 92% in the
+  last 12 and who sets each threshold.
+- **Pressure** (`#/pressure`): our own monthly score out of 16, A&E 4-hour,
+  12-hour share, bed occupancy and late-discharge share, each 0 to 4 against
+  the bands printed on the page, then a rank. It says in one line that this is
+  an approximation from published monthly data, not the live daily OPEL.
+- **Peers** (trust pages): percentile inside a size band (monthly A&E
+  attendances) next to the national figure, so a small trust is not judged
+  against a large one.
+- **Brief** (`#/trusts/<code>/brief`): one printable A4 page with two plain
+  lines on what moved, latest / previous / same month last year for every
+  measure, and the three biggest movers. It prints without the site header.
+- **Elective backlog** (`#/at-a-glance`, trust pages): the waiting list, the
+  share waiting over 52 weeks, and the straight-line time to clear at the
+  current rate, labelled as an estimate.
+
 All of these read committed files under `samples/public/`. They are written by
 `scripts/export_public.py` from the full database at build time, so the site has
 no server and no figure is invented in the browser.
@@ -155,12 +194,13 @@ python scripts/export_public.py --db data/atlas.db --out samples/public
 
 ```bash
 python -m pytest          # parsers, join, upsert, geocode, stats sheets, profiles, analysis, trusts
-cd web && npm test        # filter and paging logic, rating badge, at-a-glance, trust, standards, postcode, downloads
+cd web && npm test        # logic, rating badge, SPC and funnel charts, occupancy bands, flow, pressure, brief, at-a-glance, trust, standards, postcode, downloads
 cd web && npx tsc -b && npm run build
 ```
 
 The Playwright smoke test visits the atlas, explore, provider, coverage, trust
-index, one trust page, standards, postcode, downloads and API pages.
+index, one trust page, standards, postcode, downloads and API pages, and the
+flow, pressure and printable brief screens.
 
 CI runs pytest, the offline pipeline and the frontend unit tests, build and a
 Playwright smoke test on every push and pull request
@@ -190,6 +230,18 @@ builds and deploys `web/dist` on push to `main`
 - **Patient safety** loads only its organisation-level table; the other published
   files have no organisation column.
 - **Two RTT files failed to parse** and stay visible as failed batches.
+- **Beds closed for infection are not scored.** The bed-availability series
+  repeats rows and holds values that cannot be reconciled with beds available,
+  so the pressure page lists it as not scored rather than publish a bad number.
+- **Most trusts sit outside the funnel limits for A&E.** At monthly
+  denominators of tens of thousands, the chance range is very narrow; the page
+  says so in words, because the real message is that the spread between trusts
+  is wider than chance, not that every trust is an outlier.
+- **The elective time to clear is a straight line.** It assumes the recent
+  monthly fall continues and no new patients join the list, so it is labelled an
+  estimate wherever it appears.
+- **RTT per 1,000 residents is still left out.** The site holds no population by
+  trust, so the standards page says why rather than invent a denominator.
 
 ## Data sources and licences
 

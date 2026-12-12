@@ -1,0 +1,123 @@
+.pressure-page {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 3vw, 30px);
+}
+
+.pressure-note {
+  border: 1px solid var(--accent);
+  border-left-width: 4px;
+  background: rgba(138, 43, 60, 0.05);
+  padding: 12px 16px;
+  font-size: 14px;
+  line-height: 1.45;
+  max-width: 80ch;
+}
+
+.pressure-rules,
+.pressure-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-top: 1px solid var(--ink);
+  padding-top: 12px;
+}
+
+.pressure-rule-table td {
+  vertical-align: top;
+}
+
+.pressure-bands {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12.5px;
+}
+
+.pressure-bands b {
+  display: inline-block;
+  min-width: 1.4em;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+
+.pressure-filter {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px 20px;
+  flex-wrap: wrap;
+  padding-bottom: 6px;
+}
+
+.pressure-filter .field {
+  flex: 1 1 240px;
+  max-width: 340px;
+}
+
+.pressure-toggle {
+  background: transparent;
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  font: inherit;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 7px 12px;
+  cursor: pointer;
+}
+
+.pressure-rank {
+  width: 4ch;
+  color: var(--ink-2);
+}
+
+.pressure-score {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.pressure-bar-cell {
+  width: 26%;
+}
+
+.pressure-bar {
+  display: block;
+  height: 8px;
+  background: rgba(26, 28, 27, 0.1);
+  width: 100%;
+}
+
+.pressure-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+
+.pressure-foot {
+  max-width: 70ch;
+}
+
+@media (max-width: 720px) {
+  .pressure-filter .field {
+    flex: 1 1 100%;
+    max-width: none;
+  }
+
+  .pressure-bar-head,
+  .pressure-bar-cell {
+    display: none;
+  }
+
+  .pressure-rule-table .pressure-bands {
+    font-size: 12px;
+  }
+
+  .pressure-table td,
+  .pressure-table th {
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+}

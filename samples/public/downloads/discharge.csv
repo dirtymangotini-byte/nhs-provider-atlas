@@ -1229,3 +1229,1233 @@ RYR,University Hospitals Sussex NHS Foundation Trust,2026-07,discharge_delays,Be
 RYR,University Hospitals Sussex NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,9189,bed days
 RYR,University Hospitals Sussex NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,11607,bed days
 RYR,University Hospitals Sussex NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,11449,bed days
+R0A,Manchester University NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",12.3,%
+R0A,Manchester University NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",12.7,%
+R0A,Manchester University NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",12.2,%
+R0A,Manchester University NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",12.2,%
+R0A,Manchester University NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",11.4,%
+R0A,Manchester University NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",12.2,%
+R0A,Manchester University NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",11.7,%
+R0A,Manchester University NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",12.0,%
+R0A,Manchester University NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",10.7,%
+R0A,Manchester University NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",12.9,%
+R0B,South Tyneside And Sunderland NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",16.1,%
+R0B,South Tyneside And Sunderland NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",17.3,%
+R0B,South Tyneside And Sunderland NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",15.9,%
+R0B,South Tyneside And Sunderland NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",14.5,%
+R0B,South Tyneside And Sunderland NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",13.3,%
+R0B,South Tyneside And Sunderland NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",15.5,%
+R0B,South Tyneside And Sunderland NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",15.5,%
+R0B,South Tyneside And Sunderland NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",13.8,%
+R0B,South Tyneside And Sunderland NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",13.7,%
+R0B,South Tyneside And Sunderland NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",15.2,%
+R0D,University Hospitals Dorset NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",17.3,%
+R0D,University Hospitals Dorset NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",17.0,%
+R0D,University Hospitals Dorset NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",17.9,%
+R0D,University Hospitals Dorset NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",17.1,%
+R0D,University Hospitals Dorset NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",16.3,%
+R0D,University Hospitals Dorset NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",17.7,%
+R0D,University Hospitals Dorset NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",18.1,%
+R0D,University Hospitals Dorset NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",15.4,%
+R0D,University Hospitals Dorset NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",16.3,%
+R0D,University Hospitals Dorset NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",17.1,%
+R1F,Isle Of Wight NHS Trust,2026-01,delayed_share,"Patients discharged late, as a share",28.4,%
+R1F,Isle Of Wight NHS Trust,2026-02,delayed_share,"Patients discharged late, as a share",28.3,%
+R1F,Isle Of Wight NHS Trust,2026-03,delayed_share,"Patients discharged late, as a share",29.3,%
+R1F,Isle Of Wight NHS Trust,2026-04,delayed_share,"Patients discharged late, as a share",32.6,%
+R1F,Isle Of Wight NHS Trust,2026-05,delayed_share,"Patients discharged late, as a share",28.6,%
+R1F,Isle Of Wight NHS Trust,2026-06,delayed_share,"Patients discharged late, as a share",29.8,%
+R1F,Isle Of Wight NHS Trust,2026-07,delayed_share,"Patients discharged late, as a share",29.8,%
+R1F,Isle Of Wight NHS Trust,2026-08,delayed_share,"Patients discharged late, as a share",27.6,%
+R1F,Isle Of Wight NHS Trust,2026-09,delayed_share,"Patients discharged late, as a share",26.8,%
+R1F,Isle Of Wight NHS Trust,2026-10,delayed_share,"Patients discharged late, as a share",27.2,%
+R1H,Barts Health NHS Trust,2026-01,delayed_share,"Patients discharged late, as a share",7.1,%
+R1H,Barts Health NHS Trust,2026-02,delayed_share,"Patients discharged late, as a share",7.4,%
+R1H,Barts Health NHS Trust,2026-03,delayed_share,"Patients discharged late, as a share",8.4,%
+R1H,Barts Health NHS Trust,2026-04,delayed_share,"Patients discharged late, as a share",6.2,%
+R1H,Barts Health NHS Trust,2026-05,delayed_share,"Patients discharged late, as a share",6.3,%
+R1H,Barts Health NHS Trust,2026-06,delayed_share,"Patients discharged late, as a share",4.7,%
+R1H,Barts Health NHS Trust,2026-07,delayed_share,"Patients discharged late, as a share",100.0,%
+R1H,Barts Health NHS Trust,2026-08,delayed_share,"Patients discharged late, as a share",100.0,%
+R1H,Barts Health NHS Trust,2026-09,delayed_share,"Patients discharged late, as a share",100.0,%
+R1H,Barts Health NHS Trust,2026-10,delayed_share,"Patients discharged late, as a share",6.6,%
+R1K,London North West University Healthcare NHS Trust,2026-01,delayed_share,"Patients discharged late, as a share",21.0,%
+R1K,London North West University Healthcare NHS Trust,2026-02,delayed_share,"Patients discharged late, as a share",20.5,%
+R1K,London North West University Healthcare NHS Trust,2026-03,delayed_share,"Patients discharged late, as a share",19.1,%
+R1K,London North West University Healthcare NHS Trust,2026-04,delayed_share,"Patients discharged late, as a share",18.6,%
+R1K,London North West University Healthcare NHS Trust,2026-05,delayed_share,"Patients discharged late, as a share",19.3,%
+R1K,London North West University Healthcare NHS Trust,2026-06,delayed_share,"Patients discharged late, as a share",19.8,%
+R1K,London North West University Healthcare NHS Trust,2026-07,delayed_share,"Patients discharged late, as a share",18.5,%
+R1K,London North West University Healthcare NHS Trust,2026-08,delayed_share,"Patients discharged late, as a share",19.7,%
+R1K,London North West University Healthcare NHS Trust,2026-09,delayed_share,"Patients discharged late, as a share",21.2,%
+R1K,London North West University Healthcare NHS Trust,2026-10,delayed_share,"Patients discharged late, as a share",19.5,%
+RA2,Royal Surrey NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",10.7,%
+RA2,Royal Surrey NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",10.8,%
+RA2,Royal Surrey NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",10.4,%
+RA2,Royal Surrey NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",9.4,%
+RA2,Royal Surrey NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",7.8,%
+RA2,Royal Surrey NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",10.7,%
+RA2,Royal Surrey NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",10.7,%
+RA2,Royal Surrey NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",9.5,%
+RA2,Royal Surrey NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",9.5,%
+RA2,Royal Surrey NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",9.5,%
+RA7,Bristol NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",14.1,%
+RA7,Bristol NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",13.0,%
+RA7,Bristol NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",13.8,%
+RA7,Bristol NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",13.0,%
+RA7,Bristol NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",13.3,%
+RA7,Bristol NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",13.3,%
+RA7,Bristol NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",14.1,%
+RA7,Bristol NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",13.4,%
+RA7,Bristol NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",12.6,%
+RA7,Bristol NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",12.2,%
+RA9,Torbay And South Devon NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",12.0,%
+RA9,Torbay And South Devon NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",11.1,%
+RA9,Torbay And South Devon NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",10.2,%
+RA9,Torbay And South Devon NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",17.4,%
+RA9,Torbay And South Devon NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",19.5,%
+RA9,Torbay And South Devon NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",20.2,%
+RA9,Torbay And South Devon NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",20.0,%
+RA9,Torbay And South Devon NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",20.1,%
+RA9,Torbay And South Devon NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",19.5,%
+RA9,Torbay And South Devon NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",16.5,%
+RAE,Bradford Teaching Hospitals NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",21.2,%
+RAE,Bradford Teaching Hospitals NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",18.5,%
+RAE,Bradford Teaching Hospitals NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",20.9,%
+RAE,Bradford Teaching Hospitals NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",24.2,%
+RAE,Bradford Teaching Hospitals NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",23.6,%
+RAE,Bradford Teaching Hospitals NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",24.4,%
+RAE,Bradford Teaching Hospitals NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",25.2,%
+RAE,Bradford Teaching Hospitals NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",25.7,%
+RAE,Bradford Teaching Hospitals NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",23.7,%
+RAE,Bradford Teaching Hospitals NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",23.7,%
+RAJ,Mid And South Essex NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",13.7,%
+RAJ,Mid And South Essex NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",14.7,%
+RAJ,Mid And South Essex NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",14.7,%
+RAJ,Mid And South Essex NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",13.8,%
+RAJ,Mid And South Essex NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",15.1,%
+RAJ,Mid And South Essex NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",13.8,%
+RAJ,Mid And South Essex NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",16.6,%
+RAJ,Mid And South Essex NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",14.8,%
+RAJ,Mid And South Essex NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",14.8,%
+RAJ,Mid And South Essex NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",16.3,%
+RAL,Royal Free London NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",13.0,%
+RAL,Royal Free London NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",11.5,%
+RAL,Royal Free London NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",13.1,%
+RAL,Royal Free London NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",14.8,%
+RAL,Royal Free London NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",13.6,%
+RAL,Royal Free London NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",14.3,%
+RAL,Royal Free London NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",13.5,%
+RAL,Royal Free London NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",12.5,%
+RAL,Royal Free London NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",5.9,%
+RAL,Royal Free London NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",11.3,%
+RAS,The Hillingdon Hospitals NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",8.9,%
+RAS,The Hillingdon Hospitals NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",7.3,%
+RAS,The Hillingdon Hospitals NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",8.0,%
+RAS,The Hillingdon Hospitals NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",7.5,%
+RAS,The Hillingdon Hospitals NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",8.9,%
+RAS,The Hillingdon Hospitals NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",7.9,%
+RAS,The Hillingdon Hospitals NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",8.6,%
+RAS,The Hillingdon Hospitals NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",7.8,%
+RAS,The Hillingdon Hospitals NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",7.2,%
+RAS,The Hillingdon Hospitals NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",8.3,%
+RAX,Kingston And Richmond NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",14.9,%
+RAX,Kingston And Richmond NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",13.5,%
+RAX,Kingston And Richmond NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",14.1,%
+RAX,Kingston And Richmond NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",14.1,%
+RAX,Kingston And Richmond NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",13.2,%
+RAX,Kingston And Richmond NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",14.6,%
+RAX,Kingston And Richmond NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",16.0,%
+RAX,Kingston And Richmond NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",16.0,%
+RAX,Kingston And Richmond NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",11.8,%
+RAX,Kingston And Richmond NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",12.2,%
+RBD,Dorset County Hospital NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",11.8,%
+RBD,Dorset County Hospital NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",12.6,%
+RBD,Dorset County Hospital NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",10.9,%
+RBD,Dorset County Hospital NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",11.9,%
+RBD,Dorset County Hospital NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",9.4,%
+RBD,Dorset County Hospital NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",11.3,%
+RBD,Dorset County Hospital NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",10.4,%
+RBD,Dorset County Hospital NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",9.2,%
+RBD,Dorset County Hospital NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",9.7,%
+RBD,Dorset County Hospital NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",10.4,%
+RBK,Walsall Healthcare NHS Trust,2026-01,delayed_share,"Patients discharged late, as a share",6.6,%
+RBK,Walsall Healthcare NHS Trust,2026-02,delayed_share,"Patients discharged late, as a share",5.9,%
+RBK,Walsall Healthcare NHS Trust,2026-03,delayed_share,"Patients discharged late, as a share",4.2,%
+RBK,Walsall Healthcare NHS Trust,2026-04,delayed_share,"Patients discharged late, as a share",3.2,%
+RBK,Walsall Healthcare NHS Trust,2026-05,delayed_share,"Patients discharged late, as a share",3.8,%
+RBK,Walsall Healthcare NHS Trust,2026-06,delayed_share,"Patients discharged late, as a share",3.5,%
+RBK,Walsall Healthcare NHS Trust,2026-07,delayed_share,"Patients discharged late, as a share",100.0,%
+RBK,Walsall Healthcare NHS Trust,2026-08,delayed_share,"Patients discharged late, as a share",100.0,%
+RBK,Walsall Healthcare NHS Trust,2026-09,delayed_share,"Patients discharged late, as a share",4.3,%
+RBK,Walsall Healthcare NHS Trust,2026-10,delayed_share,"Patients discharged late, as a share",5.9,%
+RBL,Wirral University Teaching Hospital NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",11.6,%
+RBL,Wirral University Teaching Hospital NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",10.1,%
+RBL,Wirral University Teaching Hospital NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",10.2,%
+RBL,Wirral University Teaching Hospital NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",11.0,%
+RBL,Wirral University Teaching Hospital NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",10.4,%
+RBL,Wirral University Teaching Hospital NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",9.6,%
+RBL,Wirral University Teaching Hospital NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",12.1,%
+RBL,Wirral University Teaching Hospital NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",10.9,%
+RBL,Wirral University Teaching Hospital NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",10.7,%
+RBL,Wirral University Teaching Hospital NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",11.5,%
+RBN,Mersey And West Lancashire Teaching Hospitals NHS Trust,2026-01,delayed_share,"Patients discharged late, as a share",14.5,%
+RBN,Mersey And West Lancashire Teaching Hospitals NHS Trust,2026-02,delayed_share,"Patients discharged late, as a share",15.6,%
+RBN,Mersey And West Lancashire Teaching Hospitals NHS Trust,2026-03,delayed_share,"Patients discharged late, as a share",16.3,%
+RBN,Mersey And West Lancashire Teaching Hospitals NHS Trust,2026-04,delayed_share,"Patients discharged late, as a share",16.3,%
+RBN,Mersey And West Lancashire Teaching Hospitals NHS Trust,2026-05,delayed_share,"Patients discharged late, as a share",15.0,%
+RBN,Mersey And West Lancashire Teaching Hospitals NHS Trust,2026-06,delayed_share,"Patients discharged late, as a share",14.7,%
+RBN,Mersey And West Lancashire Teaching Hospitals NHS Trust,2026-07,delayed_share,"Patients discharged late, as a share",15.1,%
+RBN,Mersey And West Lancashire Teaching Hospitals NHS Trust,2026-08,delayed_share,"Patients discharged late, as a share",14.2,%
+RBN,Mersey And West Lancashire Teaching Hospitals NHS Trust,2026-09,delayed_share,"Patients discharged late, as a share",14.4,%
+RBN,Mersey And West Lancashire Teaching Hospitals NHS Trust,2026-10,delayed_share,"Patients discharged late, as a share",15.1,%
+RBS,Alder Hey Children's NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",0.0,%
+RBS,Alder Hey Children's NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",0.0,%
+RBS,Alder Hey Children's NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",0.0,%
+RBS,Alder Hey Children's NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",0.0,%
+RBS,Alder Hey Children's NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",0.0,%
+RBS,Alder Hey Children's NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",0.0,%
+RBS,Alder Hey Children's NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",0.0,%
+RBS,Alder Hey Children's NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",0.0,%
+RBS,Alder Hey Children's NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",0.0,%
+RBS,Alder Hey Children's NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",0.0,%
+RBT,Mid Cheshire Hospitals NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",12.9,%
+RBT,Mid Cheshire Hospitals NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",14.5,%
+RBT,Mid Cheshire Hospitals NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",13.9,%
+RBT,Mid Cheshire Hospitals NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",13.0,%
+RBT,Mid Cheshire Hospitals NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",11.3,%
+RBT,Mid Cheshire Hospitals NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",12.6,%
+RBT,Mid Cheshire Hospitals NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",13.3,%
+RBT,Mid Cheshire Hospitals NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",12.3,%
+RBT,Mid Cheshire Hospitals NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",11.3,%
+RBT,Mid Cheshire Hospitals NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",11.6,%
+RC9,Bedfordshire Hospitals NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",14.3,%
+RC9,Bedfordshire Hospitals NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",14.3,%
+RC9,Bedfordshire Hospitals NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",14.2,%
+RC9,Bedfordshire Hospitals NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",13.6,%
+RC9,Bedfordshire Hospitals NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",12.1,%
+RC9,Bedfordshire Hospitals NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",15.9,%
+RC9,Bedfordshire Hospitals NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",16.2,%
+RC9,Bedfordshire Hospitals NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",16.1,%
+RC9,Bedfordshire Hospitals NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",14.8,%
+RC9,Bedfordshire Hospitals NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",22.6,%
+RCB,York And Scarborough Teaching Hospitals NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",12.6,%
+RCB,York And Scarborough Teaching Hospitals NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",13.6,%
+RCB,York And Scarborough Teaching Hospitals NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",11.9,%
+RCB,York And Scarborough Teaching Hospitals NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",11.9,%
+RCB,York And Scarborough Teaching Hospitals NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",12.6,%
+RCB,York And Scarborough Teaching Hospitals NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",15.1,%
+RCB,York And Scarborough Teaching Hospitals NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",15.4,%
+RCB,York And Scarborough Teaching Hospitals NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",16.7,%
+RCB,York And Scarborough Teaching Hospitals NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",14.6,%
+RCB,York And Scarborough Teaching Hospitals NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",13.9,%
+RCD,Harrogate And District NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",9.1,%
+RCD,Harrogate And District NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",12.5,%
+RCD,Harrogate And District NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",12.9,%
+RCD,Harrogate And District NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",9.6,%
+RCD,Harrogate And District NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",5.4,%
+RCD,Harrogate And District NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",100.0,%
+RCD,Harrogate And District NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",4.3,%
+RCD,Harrogate And District NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",3.5,%
+RCD,Harrogate And District NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",4.7,%
+RCD,Harrogate And District NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",2.3,%
+RCF,Airedale NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",18.9,%
+RCF,Airedale NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",18.8,%
+RCF,Airedale NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",17.0,%
+RCF,Airedale NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",16.1,%
+RCF,Airedale NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",16.7,%
+RCF,Airedale NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",15.8,%
+RCF,Airedale NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",14.2,%
+RCF,Airedale NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",16.4,%
+RCF,Airedale NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",15.9,%
+RCF,Airedale NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",16.1,%
+RCU,Sheffield Children's NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",3.3,%
+RCU,Sheffield Children's NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",0.0,%
+RCU,Sheffield Children's NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",0.0,%
+RCU,Sheffield Children's NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",0.0,%
+RCU,Sheffield Children's NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",5.9,%
+RCU,Sheffield Children's NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",0.0,%
+RCU,Sheffield Children's NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",0.0,%
+RCU,Sheffield Children's NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",0.0,%
+RCU,Sheffield Children's NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",0.0,%
+RCU,Sheffield Children's NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",0.0,%
+RCX,"The Queen Elizabeth Hospital, King's Lynn, NHS Foundation Trust",2026-01,delayed_share,"Patients discharged late, as a share",8.6,%
+RCX,"The Queen Elizabeth Hospital, King's Lynn, NHS Foundation Trust",2026-02,delayed_share,"Patients discharged late, as a share",8.8,%
+RCX,"The Queen Elizabeth Hospital, King's Lynn, NHS Foundation Trust",2026-03,delayed_share,"Patients discharged late, as a share",7.8,%
+RCX,"The Queen Elizabeth Hospital, King's Lynn, NHS Foundation Trust",2026-04,delayed_share,"Patients discharged late, as a share",7.5,%
+RCX,"The Queen Elizabeth Hospital, King's Lynn, NHS Foundation Trust",2026-05,delayed_share,"Patients discharged late, as a share",12.2,%
+RCX,"The Queen Elizabeth Hospital, King's Lynn, NHS Foundation Trust",2026-06,delayed_share,"Patients discharged late, as a share",6.5,%
+RCX,"The Queen Elizabeth Hospital, King's Lynn, NHS Foundation Trust",2026-07,delayed_share,"Patients discharged late, as a share",7.0,%
+RCX,"The Queen Elizabeth Hospital, King's Lynn, NHS Foundation Trust",2026-08,delayed_share,"Patients discharged late, as a share",6.6,%
+RCX,"The Queen Elizabeth Hospital, King's Lynn, NHS Foundation Trust",2026-09,delayed_share,"Patients discharged late, as a share",5.5,%
+RCX,"The Queen Elizabeth Hospital, King's Lynn, NHS Foundation Trust",2026-10,delayed_share,"Patients discharged late, as a share",6.5,%
+RD1,Royal United Hospitals Bath NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",13.4,%
+RD1,Royal United Hospitals Bath NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",15.2,%
+RD1,Royal United Hospitals Bath NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",14.2,%
+RD1,Royal United Hospitals Bath NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",12.9,%
+RD1,Royal United Hospitals Bath NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",14.7,%
+RD1,Royal United Hospitals Bath NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",16.7,%
+RD1,Royal United Hospitals Bath NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",18.6,%
+RD1,Royal United Hospitals Bath NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",15.3,%
+RD1,Royal United Hospitals Bath NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",16.8,%
+RD1,Royal United Hospitals Bath NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",14.7,%
+RD8,Milton Keynes University Hospital NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",8.8,%
+RD8,Milton Keynes University Hospital NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",100.0,%
+RD8,Milton Keynes University Hospital NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",10.5,%
+RD8,Milton Keynes University Hospital NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",9.7,%
+RD8,Milton Keynes University Hospital NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",10.4,%
+RD8,Milton Keynes University Hospital NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",9.3,%
+RD8,Milton Keynes University Hospital NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",8.3,%
+RD8,Milton Keynes University Hospital NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",8.7,%
+RD8,Milton Keynes University Hospital NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",9.3,%
+RD8,Milton Keynes University Hospital NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",11.1,%
+RDE,East Suffolk And North Essex NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",29.4,%
+RDE,East Suffolk And North Essex NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",18.7,%
+RDE,East Suffolk And North Essex NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",18.3,%
+RDE,East Suffolk And North Essex NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",15.7,%
+RDE,East Suffolk And North Essex NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",14.8,%
+RDE,East Suffolk And North Essex NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",15.1,%
+RDE,East Suffolk And North Essex NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",13.4,%
+RDE,East Suffolk And North Essex NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",14.8,%
+RDE,East Suffolk And North Essex NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",14.8,%
+RDE,East Suffolk And North Essex NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",13.8,%
+RDU,Frimley Health NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",15.7,%
+RDU,Frimley Health NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",15.3,%
+RDU,Frimley Health NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",14.2,%
+RDU,Frimley Health NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",14.2,%
+RDU,Frimley Health NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",14.3,%
+RDU,Frimley Health NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",13.7,%
+RDU,Frimley Health NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",13.7,%
+RDU,Frimley Health NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",12.3,%
+RDU,Frimley Health NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",12.2,%
+RDU,Frimley Health NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",14.0,%
+REF,Royal Cornwall Hospitals NHS Trust,2026-01,delayed_share,"Patients discharged late, as a share",14.6,%
+REF,Royal Cornwall Hospitals NHS Trust,2026-02,delayed_share,"Patients discharged late, as a share",13.1,%
+REF,Royal Cornwall Hospitals NHS Trust,2026-03,delayed_share,"Patients discharged late, as a share",11.6,%
+REF,Royal Cornwall Hospitals NHS Trust,2026-04,delayed_share,"Patients discharged late, as a share",11.9,%
+REF,Royal Cornwall Hospitals NHS Trust,2026-05,delayed_share,"Patients discharged late, as a share",11.1,%
+REF,Royal Cornwall Hospitals NHS Trust,2026-06,delayed_share,"Patients discharged late, as a share",12.5,%
+REF,Royal Cornwall Hospitals NHS Trust,2026-07,delayed_share,"Patients discharged late, as a share",12.1,%
+REF,Royal Cornwall Hospitals NHS Trust,2026-08,delayed_share,"Patients discharged late, as a share",12.4,%
+REF,Royal Cornwall Hospitals NHS Trust,2026-09,delayed_share,"Patients discharged late, as a share",12.3,%
+REF,Royal Cornwall Hospitals NHS Trust,2026-10,delayed_share,"Patients discharged late, as a share",13.1,%
+REM,Liverpool University Hospitals NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",18.4,%
+REM,Liverpool University Hospitals NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",15.7,%
+REM,Liverpool University Hospitals NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",16.8,%
+REM,Liverpool University Hospitals NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",15.6,%
+REM,Liverpool University Hospitals NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",15.4,%
+REM,Liverpool University Hospitals NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",15.3,%
+REM,Liverpool University Hospitals NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",16.6,%
+REM,Liverpool University Hospitals NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",15.4,%
+REM,Liverpool University Hospitals NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",16.2,%
+REM,Liverpool University Hospitals NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",15.7,%
+REP,Liverpool Women's NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",8.6,%
+REP,Liverpool Women's NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",7.6,%
+REP,Liverpool Women's NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",7.6,%
+REP,Liverpool Women's NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",3.4,%
+REP,Liverpool Women's NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",10.3,%
+REP,Liverpool Women's NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",6.7,%
+REP,Liverpool Women's NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",8.3,%
+REP,Liverpool Women's NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",10.5,%
+REP,Liverpool Women's NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",11.5,%
+REP,Liverpool Women's NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",12.4,%
+RF4,"Barking, Havering And Redbridge University Hospitals NHS Trust",2026-01,delayed_share,"Patients discharged late, as a share",4.1,%
+RF4,"Barking, Havering And Redbridge University Hospitals NHS Trust",2026-02,delayed_share,"Patients discharged late, as a share",5.0,%
+RF4,"Barking, Havering And Redbridge University Hospitals NHS Trust",2026-03,delayed_share,"Patients discharged late, as a share",3.4,%
+RF4,"Barking, Havering And Redbridge University Hospitals NHS Trust",2026-04,delayed_share,"Patients discharged late, as a share",6.0,%
+RF4,"Barking, Havering And Redbridge University Hospitals NHS Trust",2026-05,delayed_share,"Patients discharged late, as a share",10.3,%
+RF4,"Barking, Havering And Redbridge University Hospitals NHS Trust",2026-06,delayed_share,"Patients discharged late, as a share",10.5,%
+RF4,"Barking, Havering And Redbridge University Hospitals NHS Trust",2026-07,delayed_share,"Patients discharged late, as a share",9.0,%
+RF4,"Barking, Havering And Redbridge University Hospitals NHS Trust",2026-08,delayed_share,"Patients discharged late, as a share",11.3,%
+RF4,"Barking, Havering And Redbridge University Hospitals NHS Trust",2026-09,delayed_share,"Patients discharged late, as a share",15.6,%
+RF4,"Barking, Havering And Redbridge University Hospitals NHS Trust",2026-10,delayed_share,"Patients discharged late, as a share",15.9,%
+RFF,Barnsley Hospital NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",24.5,%
+RFF,Barnsley Hospital NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",24.5,%
+RFF,Barnsley Hospital NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",21.5,%
+RFF,Barnsley Hospital NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",20.4,%
+RFF,Barnsley Hospital NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",20.4,%
+RFF,Barnsley Hospital NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",18.9,%
+RFF,Barnsley Hospital NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",23.1,%
+RFF,Barnsley Hospital NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",21.8,%
+RFF,Barnsley Hospital NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",24.0,%
+RFF,Barnsley Hospital NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",29.1,%
+RFR,The Rotherham NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",17.1,%
+RFR,The Rotherham NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",15.5,%
+RFR,The Rotherham NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",17.6,%
+RFR,The Rotherham NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",18.7,%
+RFR,The Rotherham NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",16.4,%
+RFR,The Rotherham NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",18.5,%
+RFR,The Rotherham NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",17.8,%
+RFR,The Rotherham NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",17.3,%
+RFR,The Rotherham NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",17.9,%
+RFR,The Rotherham NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",16.6,%
+RFS,Chesterfield Royal Hospital NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",14.2,%
+RFS,Chesterfield Royal Hospital NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",15.4,%
+RFS,Chesterfield Royal Hospital NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",12.2,%
+RFS,Chesterfield Royal Hospital NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",12.5,%
+RFS,Chesterfield Royal Hospital NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",15.6,%
+RFS,Chesterfield Royal Hospital NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",14.3,%
+RFS,Chesterfield Royal Hospital NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",16.9,%
+RFS,Chesterfield Royal Hospital NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",15.5,%
+RFS,Chesterfield Royal Hospital NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",15.6,%
+RFS,Chesterfield Royal Hospital NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",13.1,%
+RGN,North West Anglia NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",11.7,%
+RGN,North West Anglia NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",9.1,%
+RGN,North West Anglia NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",100.0,%
+RGN,North West Anglia NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",18.7,%
+RGN,North West Anglia NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",18.4,%
+RGN,North West Anglia NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",18.2,%
+RGN,North West Anglia NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",17.9,%
+RGN,North West Anglia NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",17.2,%
+RGN,North West Anglia NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",16.7,%
+RGN,North West Anglia NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",16.6,%
+RGP,James Paget University Hospitals NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",27.7,%
+RGP,James Paget University Hospitals NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",26.6,%
+RGP,James Paget University Hospitals NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",28.9,%
+RGP,James Paget University Hospitals NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",26.1,%
+RGP,James Paget University Hospitals NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",26.3,%
+RGP,James Paget University Hospitals NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",25.2,%
+RGP,James Paget University Hospitals NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",26.7,%
+RGP,James Paget University Hospitals NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",24.3,%
+RGP,James Paget University Hospitals NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",23.0,%
+RGP,James Paget University Hospitals NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",27.5,%
+RGR,West Suffolk NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",18.8,%
+RGR,West Suffolk NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",17.7,%
+RGR,West Suffolk NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",17.2,%
+RGR,West Suffolk NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",16.9,%
+RGR,West Suffolk NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",18.3,%
+RGR,West Suffolk NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",17.4,%
+RGR,West Suffolk NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",16.8,%
+RGR,West Suffolk NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",15.4,%
+RGR,West Suffolk NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",16.1,%
+RGR,West Suffolk NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",15.1,%
+RGT,Cambridge University Hospitals NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",29.6,%
+RGT,Cambridge University Hospitals NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",31.3,%
+RGT,Cambridge University Hospitals NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",27.2,%
+RGT,Cambridge University Hospitals NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",28.9,%
+RGT,Cambridge University Hospitals NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",30.1,%
+RGT,Cambridge University Hospitals NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",28.4,%
+RGT,Cambridge University Hospitals NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",28.7,%
+RGT,Cambridge University Hospitals NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",27.7,%
+RGT,Cambridge University Hospitals NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",29.0,%
+RGT,Cambridge University Hospitals NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",30.4,%
+RH5,Somerset NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",19.9,%
+RH5,Somerset NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",19.6,%
+RH5,Somerset NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",19.0,%
+RH5,Somerset NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",18.0,%
+RH5,Somerset NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",18.9,%
+RH5,Somerset NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",19.5,%
+RH5,Somerset NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",19.2,%
+RH5,Somerset NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",17.8,%
+RH5,Somerset NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",16.6,%
+RH5,Somerset NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",18.4,%
+RH8,Royal Devon University Healthcare NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",16.3,%
+RH8,Royal Devon University Healthcare NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",16.4,%
+RH8,Royal Devon University Healthcare NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",15.6,%
+RH8,Royal Devon University Healthcare NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",16.4,%
+RH8,Royal Devon University Healthcare NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",15.5,%
+RH8,Royal Devon University Healthcare NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",15.6,%
+RH8,Royal Devon University Healthcare NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",15.6,%
+RH8,Royal Devon University Healthcare NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",15.0,%
+RH8,Royal Devon University Healthcare NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",14.3,%
+RH8,Royal Devon University Healthcare NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",13.8,%
+RHM,University Hospital Southampton NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",20.0,%
+RHM,University Hospital Southampton NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",17.8,%
+RHM,University Hospital Southampton NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",17.6,%
+RHM,University Hospital Southampton NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",17.1,%
+RHM,University Hospital Southampton NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",17.0,%
+RHM,University Hospital Southampton NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",18.7,%
+RHM,University Hospital Southampton NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",19.3,%
+RHM,University Hospital Southampton NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",18.0,%
+RHM,University Hospital Southampton NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",17.8,%
+RHM,University Hospital Southampton NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",19.2,%
+RHQ,Sheffield Teaching Hospitals NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",22.6,%
+RHQ,Sheffield Teaching Hospitals NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",23.4,%
+RHQ,Sheffield Teaching Hospitals NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",22.7,%
+RHQ,Sheffield Teaching Hospitals NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",23.1,%
+RHQ,Sheffield Teaching Hospitals NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",21.7,%
+RHQ,Sheffield Teaching Hospitals NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",20.8,%
+RHQ,Sheffield Teaching Hospitals NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",20.6,%
+RHQ,Sheffield Teaching Hospitals NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",20.9,%
+RHQ,Sheffield Teaching Hospitals NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",22.4,%
+RHQ,Sheffield Teaching Hospitals NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",21.8,%
+RHU,Portsmouth Hospitals University NHS Trust,2026-01,delayed_share,"Patients discharged late, as a share",22.2,%
+RHU,Portsmouth Hospitals University NHS Trust,2026-02,delayed_share,"Patients discharged late, as a share",23.1,%
+RHU,Portsmouth Hospitals University NHS Trust,2026-03,delayed_share,"Patients discharged late, as a share",21.8,%
+RHU,Portsmouth Hospitals University NHS Trust,2026-04,delayed_share,"Patients discharged late, as a share",22.8,%
+RHU,Portsmouth Hospitals University NHS Trust,2026-05,delayed_share,"Patients discharged late, as a share",22.3,%
+RHU,Portsmouth Hospitals University NHS Trust,2026-06,delayed_share,"Patients discharged late, as a share",22.2,%
+RHU,Portsmouth Hospitals University NHS Trust,2026-07,delayed_share,"Patients discharged late, as a share",24.3,%
+RHU,Portsmouth Hospitals University NHS Trust,2026-08,delayed_share,"Patients discharged late, as a share",21.9,%
+RHU,Portsmouth Hospitals University NHS Trust,2026-09,delayed_share,"Patients discharged late, as a share",22.0,%
+RHU,Portsmouth Hospitals University NHS Trust,2026-10,delayed_share,"Patients discharged late, as a share",21.5,%
+RHW,Royal Berkshire NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",27.7,%
+RHW,Royal Berkshire NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",28.3,%
+RHW,Royal Berkshire NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",28.3,%
+RHW,Royal Berkshire NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",26.8,%
+RHW,Royal Berkshire NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",24.6,%
+RHW,Royal Berkshire NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",27.0,%
+RHW,Royal Berkshire NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",25.7,%
+RHW,Royal Berkshire NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",26.0,%
+RHW,Royal Berkshire NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",27.1,%
+RHW,Royal Berkshire NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",28.6,%
+RJ1,Guy's And St Thomas' NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",7.3,%
+RJ1,Guy's And St Thomas' NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",7.6,%
+RJ1,Guy's And St Thomas' NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",8.0,%
+RJ1,Guy's And St Thomas' NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",7.2,%
+RJ1,Guy's And St Thomas' NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",6.9,%
+RJ1,Guy's And St Thomas' NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",7.2,%
+RJ1,Guy's And St Thomas' NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",8.0,%
+RJ1,Guy's And St Thomas' NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",8.4,%
+RJ1,Guy's And St Thomas' NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",8.7,%
+RJ1,Guy's And St Thomas' NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",7.8,%
+RJ2,Lewisham And Greenwich NHS Trust,2026-01,delayed_share,"Patients discharged late, as a share",17.1,%
+RJ2,Lewisham And Greenwich NHS Trust,2026-02,delayed_share,"Patients discharged late, as a share",16.4,%
+RJ2,Lewisham And Greenwich NHS Trust,2026-03,delayed_share,"Patients discharged late, as a share",14.4,%
+RJ2,Lewisham And Greenwich NHS Trust,2026-04,delayed_share,"Patients discharged late, as a share",15.4,%
+RJ2,Lewisham And Greenwich NHS Trust,2026-05,delayed_share,"Patients discharged late, as a share",14.1,%
+RJ2,Lewisham And Greenwich NHS Trust,2026-06,delayed_share,"Patients discharged late, as a share",15.0,%
+RJ2,Lewisham And Greenwich NHS Trust,2026-07,delayed_share,"Patients discharged late, as a share",13.7,%
+RJ2,Lewisham And Greenwich NHS Trust,2026-08,delayed_share,"Patients discharged late, as a share",12.7,%
+RJ2,Lewisham And Greenwich NHS Trust,2026-09,delayed_share,"Patients discharged late, as a share",13.2,%
+RJ2,Lewisham And Greenwich NHS Trust,2026-10,delayed_share,"Patients discharged late, as a share",14.2,%
+RJ6,Croydon Health Services NHS Trust,2026-01,delayed_share,"Patients discharged late, as a share",4.9,%
+RJ6,Croydon Health Services NHS Trust,2026-02,delayed_share,"Patients discharged late, as a share",4.1,%
+RJ6,Croydon Health Services NHS Trust,2026-03,delayed_share,"Patients discharged late, as a share",2.3,%
+RJ6,Croydon Health Services NHS Trust,2026-04,delayed_share,"Patients discharged late, as a share",100.0,%
+RJ6,Croydon Health Services NHS Trust,2026-05,delayed_share,"Patients discharged late, as a share",2.5,%
+RJ6,Croydon Health Services NHS Trust,2026-06,delayed_share,"Patients discharged late, as a share",2.7,%
+RJ6,Croydon Health Services NHS Trust,2026-07,delayed_share,"Patients discharged late, as a share",2.6,%
+RJ6,Croydon Health Services NHS Trust,2026-08,delayed_share,"Patients discharged late, as a share",4.3,%
+RJ6,Croydon Health Services NHS Trust,2026-09,delayed_share,"Patients discharged late, as a share",7.5,%
+RJ6,Croydon Health Services NHS Trust,2026-10,delayed_share,"Patients discharged late, as a share",2.4,%
+RJ7,St George's University Hospitals NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",13.1,%
+RJ7,St George's University Hospitals NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",11.4,%
+RJ7,St George's University Hospitals NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",10.8,%
+RJ7,St George's University Hospitals NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",11.8,%
+RJ7,St George's University Hospitals NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",11.8,%
+RJ7,St George's University Hospitals NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",11.4,%
+RJ7,St George's University Hospitals NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",11.2,%
+RJ7,St George's University Hospitals NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",10.9,%
+RJ7,St George's University Hospitals NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",11.1,%
+RJ7,St George's University Hospitals NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",11.4,%
+RJC,South Warwickshire University NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",100.0,%
+RJC,South Warwickshire University NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",13.2,%
+RJC,South Warwickshire University NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",12.6,%
+RJC,South Warwickshire University NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",10.1,%
+RJC,South Warwickshire University NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",10.7,%
+RJC,South Warwickshire University NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",11.8,%
+RJC,South Warwickshire University NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",14.5,%
+RJC,South Warwickshire University NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",11.0,%
+RJC,South Warwickshire University NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",12.6,%
+RJC,South Warwickshire University NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",10.7,%
+RJE,University Hospitals Of North Midlands NHS Trust,2026-01,delayed_share,"Patients discharged late, as a share",10.9,%
+RJE,University Hospitals Of North Midlands NHS Trust,2026-02,delayed_share,"Patients discharged late, as a share",11.4,%
+RJE,University Hospitals Of North Midlands NHS Trust,2026-03,delayed_share,"Patients discharged late, as a share",11.4,%
+RJE,University Hospitals Of North Midlands NHS Trust,2026-04,delayed_share,"Patients discharged late, as a share",11.9,%
+RJE,University Hospitals Of North Midlands NHS Trust,2026-05,delayed_share,"Patients discharged late, as a share",10.1,%
+RJE,University Hospitals Of North Midlands NHS Trust,2026-06,delayed_share,"Patients discharged late, as a share",11.2,%
+RJE,University Hospitals Of North Midlands NHS Trust,2026-07,delayed_share,"Patients discharged late, as a share",10.5,%
+RJE,University Hospitals Of North Midlands NHS Trust,2026-08,delayed_share,"Patients discharged late, as a share",9.9,%
+RJE,University Hospitals Of North Midlands NHS Trust,2026-09,delayed_share,"Patients discharged late, as a share",9.5,%
+RJE,University Hospitals Of North Midlands NHS Trust,2026-10,delayed_share,"Patients discharged late, as a share",9.8,%
+RJL,Northern Lincolnshire And Goole NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",17.0,%
+RJL,Northern Lincolnshire And Goole NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",15.8,%
+RJL,Northern Lincolnshire And Goole NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",15.5,%
+RJL,Northern Lincolnshire And Goole NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",16.9,%
+RJL,Northern Lincolnshire And Goole NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",15.5,%
+RJL,Northern Lincolnshire And Goole NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",15.6,%
+RJL,Northern Lincolnshire And Goole NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",10.9,%
+RJL,Northern Lincolnshire And Goole NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",10.5,%
+RJL,Northern Lincolnshire And Goole NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",12.6,%
+RJL,Northern Lincolnshire And Goole NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",12.3,%
+RJN,East Cheshire NHS Trust,2026-01,delayed_share,"Patients discharged late, as a share",19.2,%
+RJN,East Cheshire NHS Trust,2026-02,delayed_share,"Patients discharged late, as a share",16.5,%
+RJN,East Cheshire NHS Trust,2026-03,delayed_share,"Patients discharged late, as a share",18.4,%
+RJN,East Cheshire NHS Trust,2026-04,delayed_share,"Patients discharged late, as a share",18.4,%
+RJN,East Cheshire NHS Trust,2026-05,delayed_share,"Patients discharged late, as a share",13.9,%
+RJN,East Cheshire NHS Trust,2026-06,delayed_share,"Patients discharged late, as a share",18.4,%
+RJN,East Cheshire NHS Trust,2026-07,delayed_share,"Patients discharged late, as a share",15.2,%
+RJN,East Cheshire NHS Trust,2026-08,delayed_share,"Patients discharged late, as a share",13.8,%
+RJN,East Cheshire NHS Trust,2026-09,delayed_share,"Patients discharged late, as a share",15.0,%
+RJN,East Cheshire NHS Trust,2026-10,delayed_share,"Patients discharged late, as a share",16.1,%
+RJR,Countess Of Chester Hospital NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",18.6,%
+RJR,Countess Of Chester Hospital NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",17.7,%
+RJR,Countess Of Chester Hospital NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",15.1,%
+RJR,Countess Of Chester Hospital NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",16.8,%
+RJR,Countess Of Chester Hospital NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",15.1,%
+RJR,Countess Of Chester Hospital NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",17.2,%
+RJR,Countess Of Chester Hospital NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",16.2,%
+RJR,Countess Of Chester Hospital NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",17.4,%
+RJR,Countess Of Chester Hospital NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",15.8,%
+RJR,Countess Of Chester Hospital NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",16.0,%
+RJZ,King's College Hospital NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",12.0,%
+RJZ,King's College Hospital NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",12.3,%
+RJZ,King's College Hospital NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",11.3,%
+RJZ,King's College Hospital NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",10.8,%
+RJZ,King's College Hospital NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",11.2,%
+RJZ,King's College Hospital NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",12.4,%
+RJZ,King's College Hospital NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",11.4,%
+RJZ,King's College Hospital NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",12.0,%
+RJZ,King's College Hospital NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",11.7,%
+RJZ,King's College Hospital NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",11.7,%
+RK5,Sherwood Forest Hospitals NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",21.9,%
+RK5,Sherwood Forest Hospitals NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",20.3,%
+RK5,Sherwood Forest Hospitals NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",20.6,%
+RK5,Sherwood Forest Hospitals NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",19.0,%
+RK5,Sherwood Forest Hospitals NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",18.4,%
+RK5,Sherwood Forest Hospitals NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",20.5,%
+RK5,Sherwood Forest Hospitals NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",21.4,%
+RK5,Sherwood Forest Hospitals NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",20.0,%
+RK5,Sherwood Forest Hospitals NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",17.8,%
+RK5,Sherwood Forest Hospitals NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",19.5,%
+RK9,University Hospitals Plymouth NHS Trust,2026-01,delayed_share,"Patients discharged late, as a share",16.7,%
+RK9,University Hospitals Plymouth NHS Trust,2026-02,delayed_share,"Patients discharged late, as a share",15.4,%
+RK9,University Hospitals Plymouth NHS Trust,2026-03,delayed_share,"Patients discharged late, as a share",14.4,%
+RK9,University Hospitals Plymouth NHS Trust,2026-04,delayed_share,"Patients discharged late, as a share",15.0,%
+RK9,University Hospitals Plymouth NHS Trust,2026-05,delayed_share,"Patients discharged late, as a share",15.2,%
+RK9,University Hospitals Plymouth NHS Trust,2026-06,delayed_share,"Patients discharged late, as a share",15.3,%
+RK9,University Hospitals Plymouth NHS Trust,2026-07,delayed_share,"Patients discharged late, as a share",17.0,%
+RK9,University Hospitals Plymouth NHS Trust,2026-08,delayed_share,"Patients discharged late, as a share",21.0,%
+RK9,University Hospitals Plymouth NHS Trust,2026-09,delayed_share,"Patients discharged late, as a share",22.5,%
+RK9,University Hospitals Plymouth NHS Trust,2026-10,delayed_share,"Patients discharged late, as a share",22.9,%
+RKB,University Hospitals Coventry And Warwickshire NHS Trust,2026-01,delayed_share,"Patients discharged late, as a share",15.5,%
+RKB,University Hospitals Coventry And Warwickshire NHS Trust,2026-02,delayed_share,"Patients discharged late, as a share",16.2,%
+RKB,University Hospitals Coventry And Warwickshire NHS Trust,2026-03,delayed_share,"Patients discharged late, as a share",14.5,%
+RKB,University Hospitals Coventry And Warwickshire NHS Trust,2026-04,delayed_share,"Patients discharged late, as a share",14.0,%
+RKB,University Hospitals Coventry And Warwickshire NHS Trust,2026-05,delayed_share,"Patients discharged late, as a share",14.8,%
+RKB,University Hospitals Coventry And Warwickshire NHS Trust,2026-06,delayed_share,"Patients discharged late, as a share",15.2,%
+RKB,University Hospitals Coventry And Warwickshire NHS Trust,2026-07,delayed_share,"Patients discharged late, as a share",16.6,%
+RKB,University Hospitals Coventry And Warwickshire NHS Trust,2026-08,delayed_share,"Patients discharged late, as a share",14.0,%
+RKB,University Hospitals Coventry And Warwickshire NHS Trust,2026-09,delayed_share,"Patients discharged late, as a share",14.1,%
+RKB,University Hospitals Coventry And Warwickshire NHS Trust,2026-10,delayed_share,"Patients discharged late, as a share",14.8,%
+RKE,Whittington Health NHS Trust,2026-01,delayed_share,"Patients discharged late, as a share",15.6,%
+RKE,Whittington Health NHS Trust,2026-02,delayed_share,"Patients discharged late, as a share",12.8,%
+RKE,Whittington Health NHS Trust,2026-03,delayed_share,"Patients discharged late, as a share",14.8,%
+RKE,Whittington Health NHS Trust,2026-04,delayed_share,"Patients discharged late, as a share",14.3,%
+RKE,Whittington Health NHS Trust,2026-05,delayed_share,"Patients discharged late, as a share",14.5,%
+RKE,Whittington Health NHS Trust,2026-06,delayed_share,"Patients discharged late, as a share",17.5,%
+RKE,Whittington Health NHS Trust,2026-07,delayed_share,"Patients discharged late, as a share",21.4,%
+RKE,Whittington Health NHS Trust,2026-08,delayed_share,"Patients discharged late, as a share",16.3,%
+RKE,Whittington Health NHS Trust,2026-09,delayed_share,"Patients discharged late, as a share",20.2,%
+RKE,Whittington Health NHS Trust,2026-10,delayed_share,"Patients discharged late, as a share",19.3,%
+RL4,The Royal Wolverhampton NHS Trust,2026-01,delayed_share,"Patients discharged late, as a share",12.0,%
+RL4,The Royal Wolverhampton NHS Trust,2026-02,delayed_share,"Patients discharged late, as a share",12.1,%
+RL4,The Royal Wolverhampton NHS Trust,2026-03,delayed_share,"Patients discharged late, as a share",11.3,%
+RL4,The Royal Wolverhampton NHS Trust,2026-04,delayed_share,"Patients discharged late, as a share",10.6,%
+RL4,The Royal Wolverhampton NHS Trust,2026-05,delayed_share,"Patients discharged late, as a share",10.6,%
+RL4,The Royal Wolverhampton NHS Trust,2026-06,delayed_share,"Patients discharged late, as a share",9.9,%
+RL4,The Royal Wolverhampton NHS Trust,2026-07,delayed_share,"Patients discharged late, as a share",11.4,%
+RL4,The Royal Wolverhampton NHS Trust,2026-08,delayed_share,"Patients discharged late, as a share",10.2,%
+RL4,The Royal Wolverhampton NHS Trust,2026-09,delayed_share,"Patients discharged late, as a share",11.5,%
+RL4,The Royal Wolverhampton NHS Trust,2026-10,delayed_share,"Patients discharged late, as a share",10.0,%
+RLQ,Wye Valley NHS Trust,2026-01,delayed_share,"Patients discharged late, as a share",15.5,%
+RLQ,Wye Valley NHS Trust,2026-02,delayed_share,"Patients discharged late, as a share",14.3,%
+RLQ,Wye Valley NHS Trust,2026-03,delayed_share,"Patients discharged late, as a share",14.0,%
+RLQ,Wye Valley NHS Trust,2026-04,delayed_share,"Patients discharged late, as a share",15.3,%
+RLQ,Wye Valley NHS Trust,2026-05,delayed_share,"Patients discharged late, as a share",15.1,%
+RLQ,Wye Valley NHS Trust,2026-06,delayed_share,"Patients discharged late, as a share",14.6,%
+RLQ,Wye Valley NHS Trust,2026-07,delayed_share,"Patients discharged late, as a share",16.2,%
+RLQ,Wye Valley NHS Trust,2026-08,delayed_share,"Patients discharged late, as a share",13.4,%
+RLQ,Wye Valley NHS Trust,2026-09,delayed_share,"Patients discharged late, as a share",12.8,%
+RLQ,Wye Valley NHS Trust,2026-10,delayed_share,"Patients discharged late, as a share",13.1,%
+RLT,George Eliot Hospital NHS Trust,2026-01,delayed_share,"Patients discharged late, as a share",25.3,%
+RLT,George Eliot Hospital NHS Trust,2026-02,delayed_share,"Patients discharged late, as a share",22.6,%
+RLT,George Eliot Hospital NHS Trust,2026-03,delayed_share,"Patients discharged late, as a share",19.1,%
+RLT,George Eliot Hospital NHS Trust,2026-04,delayed_share,"Patients discharged late, as a share",38.1,%
+RLT,George Eliot Hospital NHS Trust,2026-05,delayed_share,"Patients discharged late, as a share",19.9,%
+RLT,George Eliot Hospital NHS Trust,2026-06,delayed_share,"Patients discharged late, as a share",21.0,%
+RLT,George Eliot Hospital NHS Trust,2026-07,delayed_share,"Patients discharged late, as a share",21.4,%
+RLT,George Eliot Hospital NHS Trust,2026-08,delayed_share,"Patients discharged late, as a share",19.6,%
+RLT,George Eliot Hospital NHS Trust,2026-09,delayed_share,"Patients discharged late, as a share",21.4,%
+RLT,George Eliot Hospital NHS Trust,2026-10,delayed_share,"Patients discharged late, as a share",21.3,%
+RM1,Norfolk And Norwich University Hospitals NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",15.9,%
+RM1,Norfolk And Norwich University Hospitals NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",12.9,%
+RM1,Norfolk And Norwich University Hospitals NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",12.6,%
+RM1,Norfolk And Norwich University Hospitals NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",12.2,%
+RM1,Norfolk And Norwich University Hospitals NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",12.4,%
+RM1,Norfolk And Norwich University Hospitals NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",12.6,%
+RM1,Norfolk And Norwich University Hospitals NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",12.8,%
+RM1,Norfolk And Norwich University Hospitals NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",12.1,%
+RM1,Norfolk And Norwich University Hospitals NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",12.7,%
+RM1,Norfolk And Norwich University Hospitals NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",12.7,%
+RM3,Northern Care Alliance NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",12.1,%
+RM3,Northern Care Alliance NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",11.1,%
+RM3,Northern Care Alliance NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",12.4,%
+RM3,Northern Care Alliance NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",13.7,%
+RM3,Northern Care Alliance NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",11.8,%
+RM3,Northern Care Alliance NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",12.4,%
+RM3,Northern Care Alliance NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",12.9,%
+RM3,Northern Care Alliance NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",11.4,%
+RM3,Northern Care Alliance NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",11.1,%
+RM3,Northern Care Alliance NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",12.5,%
+RMC,Bolton NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",15.0,%
+RMC,Bolton NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",14.9,%
+RMC,Bolton NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",14.2,%
+RMC,Bolton NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",16.1,%
+RMC,Bolton NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",14.6,%
+RMC,Bolton NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",15.4,%
+RMC,Bolton NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",15.8,%
+RMC,Bolton NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",16.0,%
+RMC,Bolton NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",15.7,%
+RMC,Bolton NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",14.8,%
+RMP,Tameside And Glossop Integrated Care NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",7.0,%
+RMP,Tameside And Glossop Integrated Care NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",8.2,%
+RMP,Tameside And Glossop Integrated Care NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",6.7,%
+RMP,Tameside And Glossop Integrated Care NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",7.1,%
+RMP,Tameside And Glossop Integrated Care NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",6.8,%
+RMP,Tameside And Glossop Integrated Care NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",6.3,%
+RMP,Tameside And Glossop Integrated Care NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",7.8,%
+RMP,Tameside And Glossop Integrated Care NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",6.3,%
+RMP,Tameside And Glossop Integrated Care NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",6.5,%
+RMP,Tameside And Glossop Integrated Care NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",7.0,%
+RN3,Great Western Hospitals NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",20.0,%
+RN3,Great Western Hospitals NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",18.4,%
+RN3,Great Western Hospitals NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",19.7,%
+RN3,Great Western Hospitals NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",19.8,%
+RN3,Great Western Hospitals NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",19.6,%
+RN3,Great Western Hospitals NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",19.4,%
+RN3,Great Western Hospitals NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",19.7,%
+RN3,Great Western Hospitals NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",18.0,%
+RN3,Great Western Hospitals NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",18.3,%
+RN3,Great Western Hospitals NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",21.5,%
+RN5,Hampshire Hospitals NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",18.5,%
+RN5,Hampshire Hospitals NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",17.0,%
+RN5,Hampshire Hospitals NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",17.5,%
+RN5,Hampshire Hospitals NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",16.9,%
+RN5,Hampshire Hospitals NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",17.4,%
+RN5,Hampshire Hospitals NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",19.0,%
+RN5,Hampshire Hospitals NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",18.0,%
+RN5,Hampshire Hospitals NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",17.1,%
+RN5,Hampshire Hospitals NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",17.6,%
+RN5,Hampshire Hospitals NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",15.6,%
+RN7,Dartford And Gravesham NHS Trust,2026-01,delayed_share,"Patients discharged late, as a share",16.0,%
+RN7,Dartford And Gravesham NHS Trust,2026-02,delayed_share,"Patients discharged late, as a share",16.0,%
+RN7,Dartford And Gravesham NHS Trust,2026-03,delayed_share,"Patients discharged late, as a share",13.6,%
+RN7,Dartford And Gravesham NHS Trust,2026-04,delayed_share,"Patients discharged late, as a share",15.7,%
+RN7,Dartford And Gravesham NHS Trust,2026-05,delayed_share,"Patients discharged late, as a share",14.9,%
+RN7,Dartford And Gravesham NHS Trust,2026-06,delayed_share,"Patients discharged late, as a share",15.8,%
+RN7,Dartford And Gravesham NHS Trust,2026-07,delayed_share,"Patients discharged late, as a share",15.9,%
+RN7,Dartford And Gravesham NHS Trust,2026-08,delayed_share,"Patients discharged late, as a share",15.7,%
+RN7,Dartford And Gravesham NHS Trust,2026-09,delayed_share,"Patients discharged late, as a share",14.3,%
+RN7,Dartford And Gravesham NHS Trust,2026-10,delayed_share,"Patients discharged late, as a share",13.7,%
+RNA,The Dudley Group NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",25.4,%
+RNA,The Dudley Group NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",21.6,%
+RNA,The Dudley Group NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",22.2,%
+RNA,The Dudley Group NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",21.1,%
+RNA,The Dudley Group NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",20.5,%
+RNA,The Dudley Group NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",20.9,%
+RNA,The Dudley Group NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",22.2,%
+RNA,The Dudley Group NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",19.6,%
+RNA,The Dudley Group NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",21.2,%
+RNA,The Dudley Group NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",21.7,%
+RNN,North Cumbria Integrated Care NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",8.5,%
+RNN,North Cumbria Integrated Care NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",6.5,%
+RNN,North Cumbria Integrated Care NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",8.6,%
+RNN,North Cumbria Integrated Care NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",17.4,%
+RNN,North Cumbria Integrated Care NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",19.4,%
+RNN,North Cumbria Integrated Care NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",20.3,%
+RNN,North Cumbria Integrated Care NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",21.3,%
+RNN,North Cumbria Integrated Care NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",18.4,%
+RNN,North Cumbria Integrated Care NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",19.2,%
+RNN,North Cumbria Integrated Care NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",19.6,%
+RNQ,Kettering General Hospital NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",19.0,%
+RNQ,Kettering General Hospital NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",18.9,%
+RNQ,Kettering General Hospital NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",15.3,%
+RNQ,Kettering General Hospital NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",18.3,%
+RNQ,Kettering General Hospital NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",18.1,%
+RNQ,Kettering General Hospital NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",17.6,%
+RNQ,Kettering General Hospital NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",19.7,%
+RNQ,Kettering General Hospital NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",18.7,%
+RNQ,Kettering General Hospital NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",18.4,%
+RNQ,Kettering General Hospital NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",19.7,%
+RNS,Northampton General Hospital NHS Trust,2026-01,delayed_share,"Patients discharged late, as a share",100.0,%
+RNS,Northampton General Hospital NHS Trust,2026-02,delayed_share,"Patients discharged late, as a share",100.0,%
+RNS,Northampton General Hospital NHS Trust,2026-03,delayed_share,"Patients discharged late, as a share",100.0,%
+RNS,Northampton General Hospital NHS Trust,2026-04,delayed_share,"Patients discharged late, as a share",100.0,%
+RNS,Northampton General Hospital NHS Trust,2026-05,delayed_share,"Patients discharged late, as a share",26.1,%
+RNS,Northampton General Hospital NHS Trust,2026-06,delayed_share,"Patients discharged late, as a share",26.8,%
+RNS,Northampton General Hospital NHS Trust,2026-07,delayed_share,"Patients discharged late, as a share",27.1,%
+RNS,Northampton General Hospital NHS Trust,2026-08,delayed_share,"Patients discharged late, as a share",2.3,%
+RNS,Northampton General Hospital NHS Trust,2026-09,delayed_share,"Patients discharged late, as a share",100.0,%
+RNS,Northampton General Hospital NHS Trust,2026-10,delayed_share,"Patients discharged late, as a share",100.0,%
+RNZ,Salisbury NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",2.7,%
+RNZ,Salisbury NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",20.6,%
+RNZ,Salisbury NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",2.2,%
+RNZ,Salisbury NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",11.1,%
+RNZ,Salisbury NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",10.1,%
+RNZ,Salisbury NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",13.1,%
+RNZ,Salisbury NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",11.5,%
+RNZ,Salisbury NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",10.7,%
+RNZ,Salisbury NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",10.6,%
+RNZ,Salisbury NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",10.5,%
+RP5,Doncaster And Bassetlaw Teaching Hospitals NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",11.3,%
+RP5,Doncaster And Bassetlaw Teaching Hospitals NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",12.0,%
+RP5,Doncaster And Bassetlaw Teaching Hospitals NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",11.2,%
+RP5,Doncaster And Bassetlaw Teaching Hospitals NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",10.8,%
+RP5,Doncaster And Bassetlaw Teaching Hospitals NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",10.1,%
+RP5,Doncaster And Bassetlaw Teaching Hospitals NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",12.1,%
+RP5,Doncaster And Bassetlaw Teaching Hospitals NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",9.7,%
+RP5,Doncaster And Bassetlaw Teaching Hospitals NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",10.2,%
+RP5,Doncaster And Bassetlaw Teaching Hospitals NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",10.4,%
+RP5,Doncaster And Bassetlaw Teaching Hospitals NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",11.5,%
+RP6,Moorfields Eye Hospital NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",0.0,%
+RP6,Moorfields Eye Hospital NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",0.0,%
+RP6,Moorfields Eye Hospital NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",0.0,%
+RP6,Moorfields Eye Hospital NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",0.0,%
+RP6,Moorfields Eye Hospital NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",0.0,%
+RP6,Moorfields Eye Hospital NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",0.0,%
+RP6,Moorfields Eye Hospital NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",0.0,%
+RP6,Moorfields Eye Hospital NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",0.0,%
+RP6,Moorfields Eye Hospital NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",0.0,%
+RP6,Moorfields Eye Hospital NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",0.0,%
+RPA,Medway NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",22.1,%
+RPA,Medway NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",22.7,%
+RPA,Medway NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",23.9,%
+RPA,Medway NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",24.0,%
+RPA,Medway NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",24.5,%
+RPA,Medway NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",24.6,%
+RPA,Medway NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",23.6,%
+RPA,Medway NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",24.2,%
+RPA,Medway NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",21.2,%
+RPA,Medway NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",22.7,%
+RPC,Queen Victoria Hospital NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",0.0,%
+RPC,Queen Victoria Hospital NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",0.3,%
+RPC,Queen Victoria Hospital NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",0.2,%
+RPC,Queen Victoria Hospital NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",0.0,%
+RPC,Queen Victoria Hospital NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",0.0,%
+RPC,Queen Victoria Hospital NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",0.0,%
+RPC,Queen Victoria Hospital NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",0.0,%
+RPC,Queen Victoria Hospital NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",0.0,%
+RPC,Queen Victoria Hospital NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",0.0,%
+RPC,Queen Victoria Hospital NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",0.0,%
+RQ3,Birmingham Women's And Children's NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",0.0,%
+RQ3,Birmingham Women's And Children's NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",0.0,%
+RQ3,Birmingham Women's And Children's NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",0.0,%
+RQ3,Birmingham Women's And Children's NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",0.7,%
+RQ3,Birmingham Women's And Children's NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",0.0,%
+RQ3,Birmingham Women's And Children's NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",1.3,%
+RQ3,Birmingham Women's And Children's NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",0.0,%
+RQ3,Birmingham Women's And Children's NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",0.0,%
+RQ3,Birmingham Women's And Children's NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",0.0,%
+RQ3,Birmingham Women's And Children's NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",0.6,%
+RQM,Chelsea And Westminster Hospital NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",13.8,%
+RQM,Chelsea And Westminster Hospital NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",14.0,%
+RQM,Chelsea And Westminster Hospital NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",12.9,%
+RQM,Chelsea And Westminster Hospital NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",12.6,%
+RQM,Chelsea And Westminster Hospital NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",12.1,%
+RQM,Chelsea And Westminster Hospital NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",13.7,%
+RQM,Chelsea And Westminster Hospital NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",12.5,%
+RQM,Chelsea And Westminster Hospital NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",12.6,%
+RQM,Chelsea And Westminster Hospital NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",12.0,%
+RQM,Chelsea And Westminster Hospital NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",11.5,%
+RQW,The Princess Alexandra Hospital NHS Trust,2026-01,delayed_share,"Patients discharged late, as a share",100.0,%
+RQW,The Princess Alexandra Hospital NHS Trust,2026-02,delayed_share,"Patients discharged late, as a share",100.0,%
+RQW,The Princess Alexandra Hospital NHS Trust,2026-03,delayed_share,"Patients discharged late, as a share",100.0,%
+RQW,The Princess Alexandra Hospital NHS Trust,2026-04,delayed_share,"Patients discharged late, as a share",6.9,%
+RQW,The Princess Alexandra Hospital NHS Trust,2026-05,delayed_share,"Patients discharged late, as a share",100.0,%
+RQW,The Princess Alexandra Hospital NHS Trust,2026-06,delayed_share,"Patients discharged late, as a share",100.0,%
+RQW,The Princess Alexandra Hospital NHS Trust,2026-07,delayed_share,"Patients discharged late, as a share",100.0,%
+RQW,The Princess Alexandra Hospital NHS Trust,2026-08,delayed_share,"Patients discharged late, as a share",100.0,%
+RQW,The Princess Alexandra Hospital NHS Trust,2026-09,delayed_share,"Patients discharged late, as a share",100.0,%
+RQW,The Princess Alexandra Hospital NHS Trust,2026-10,delayed_share,"Patients discharged late, as a share",100.0,%
+RQX,Homerton Healthcare NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",9.6,%
+RQX,Homerton Healthcare NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",8.9,%
+RQX,Homerton Healthcare NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",11.0,%
+RQX,Homerton Healthcare NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",9.8,%
+RQX,Homerton Healthcare NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",9.5,%
+RQX,Homerton Healthcare NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",11.4,%
+RQX,Homerton Healthcare NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",11.3,%
+RQX,Homerton Healthcare NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",7.9,%
+RQX,Homerton Healthcare NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",9.1,%
+RQX,Homerton Healthcare NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",8.1,%
+RR7,Gateshead Health NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",15.2,%
+RR7,Gateshead Health NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",12.5,%
+RR7,Gateshead Health NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",14.0,%
+RR7,Gateshead Health NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",15.0,%
+RR7,Gateshead Health NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",13.5,%
+RR7,Gateshead Health NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",12.8,%
+RR7,Gateshead Health NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",14.7,%
+RR7,Gateshead Health NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",12.1,%
+RR7,Gateshead Health NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",12.5,%
+RR7,Gateshead Health NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",13.1,%
+RR8,Leeds Teaching Hospitals NHS Trust,2026-01,delayed_share,"Patients discharged late, as a share",17.5,%
+RR8,Leeds Teaching Hospitals NHS Trust,2026-02,delayed_share,"Patients discharged late, as a share",18.4,%
+RR8,Leeds Teaching Hospitals NHS Trust,2026-03,delayed_share,"Patients discharged late, as a share",18.0,%
+RR8,Leeds Teaching Hospitals NHS Trust,2026-04,delayed_share,"Patients discharged late, as a share",16.2,%
+RR8,Leeds Teaching Hospitals NHS Trust,2026-05,delayed_share,"Patients discharged late, as a share",16.0,%
+RR8,Leeds Teaching Hospitals NHS Trust,2026-06,delayed_share,"Patients discharged late, as a share",15.9,%
+RR8,Leeds Teaching Hospitals NHS Trust,2026-07,delayed_share,"Patients discharged late, as a share",16.2,%
+RR8,Leeds Teaching Hospitals NHS Trust,2026-08,delayed_share,"Patients discharged late, as a share",14.1,%
+RR8,Leeds Teaching Hospitals NHS Trust,2026-09,delayed_share,"Patients discharged late, as a share",15.2,%
+RR8,Leeds Teaching Hospitals NHS Trust,2026-10,delayed_share,"Patients discharged late, as a share",15.1,%
+RRF,"Wrightington, Wigan And Leigh Teaching Hospitals NHS Foundation Trust",2026-01,delayed_share,"Patients discharged late, as a share",19.1,%
+RRF,"Wrightington, Wigan And Leigh Teaching Hospitals NHS Foundation Trust",2026-02,delayed_share,"Patients discharged late, as a share",14.7,%
+RRF,"Wrightington, Wigan And Leigh Teaching Hospitals NHS Foundation Trust",2026-03,delayed_share,"Patients discharged late, as a share",13.5,%
+RRF,"Wrightington, Wigan And Leigh Teaching Hospitals NHS Foundation Trust",2026-04,delayed_share,"Patients discharged late, as a share",15.1,%
+RRF,"Wrightington, Wigan And Leigh Teaching Hospitals NHS Foundation Trust",2026-05,delayed_share,"Patients discharged late, as a share",20.9,%
+RRF,"Wrightington, Wigan And Leigh Teaching Hospitals NHS Foundation Trust",2026-06,delayed_share,"Patients discharged late, as a share",19.7,%
+RRF,"Wrightington, Wigan And Leigh Teaching Hospitals NHS Foundation Trust",2026-07,delayed_share,"Patients discharged late, as a share",21.6,%
+RRF,"Wrightington, Wigan And Leigh Teaching Hospitals NHS Foundation Trust",2026-08,delayed_share,"Patients discharged late, as a share",21.5,%
+RRF,"Wrightington, Wigan And Leigh Teaching Hospitals NHS Foundation Trust",2026-09,delayed_share,"Patients discharged late, as a share",19.7,%
+RRF,"Wrightington, Wigan And Leigh Teaching Hospitals NHS Foundation Trust",2026-10,delayed_share,"Patients discharged late, as a share",17.1,%
+RRK,University Hospitals Birmingham NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",11.9,%
+RRK,University Hospitals Birmingham NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",11.5,%
+RRK,University Hospitals Birmingham NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",12.0,%
+RRK,University Hospitals Birmingham NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",11.8,%
+RRK,University Hospitals Birmingham NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",11.4,%
+RRK,University Hospitals Birmingham NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",11.8,%
+RRK,University Hospitals Birmingham NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",11.4,%
+RRK,University Hospitals Birmingham NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",11.0,%
+RRK,University Hospitals Birmingham NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",10.4,%
+RRK,University Hospitals Birmingham NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",10.3,%
+RRV,University College London Hospitals NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",8.7,%
+RRV,University College London Hospitals NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",8.8,%
+RRV,University College London Hospitals NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",7.6,%
+RRV,University College London Hospitals NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",6.6,%
+RRV,University College London Hospitals NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",5.7,%
+RRV,University College London Hospitals NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",6.4,%
+RRV,University College London Hospitals NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",7.4,%
+RRV,University College London Hospitals NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",7.4,%
+RRV,University College London Hospitals NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",7.0,%
+RRV,University College London Hospitals NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",5.1,%
+RTD,The Newcastle Upon Tyne Hospitals NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",100.0,%
+RTD,The Newcastle Upon Tyne Hospitals NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",100.0,%
+RTD,The Newcastle Upon Tyne Hospitals NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",100.0,%
+RTD,The Newcastle Upon Tyne Hospitals NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",100.0,%
+RTD,The Newcastle Upon Tyne Hospitals NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",100.0,%
+RTD,The Newcastle Upon Tyne Hospitals NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",100.0,%
+RTD,The Newcastle Upon Tyne Hospitals NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",100.0,%
+RTD,The Newcastle Upon Tyne Hospitals NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",100.0,%
+RTD,The Newcastle Upon Tyne Hospitals NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",100.0,%
+RTD,The Newcastle Upon Tyne Hospitals NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",100.0,%
+RTE,Gloucestershire Hospitals NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",9.7,%
+RTE,Gloucestershire Hospitals NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",8.5,%
+RTE,Gloucestershire Hospitals NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",8.5,%
+RTE,Gloucestershire Hospitals NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",8.5,%
+RTE,Gloucestershire Hospitals NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",8.7,%
+RTE,Gloucestershire Hospitals NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",9.2,%
+RTE,Gloucestershire Hospitals NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",9.4,%
+RTE,Gloucestershire Hospitals NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",8.1,%
+RTE,Gloucestershire Hospitals NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",7.5,%
+RTE,Gloucestershire Hospitals NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",7.6,%
+RTF,Northumbria Healthcare NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",6.8,%
+RTF,Northumbria Healthcare NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",5.9,%
+RTF,Northumbria Healthcare NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",5.2,%
+RTF,Northumbria Healthcare NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",4.2,%
+RTF,Northumbria Healthcare NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",5.9,%
+RTF,Northumbria Healthcare NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",6.5,%
+RTF,Northumbria Healthcare NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",7.2,%
+RTF,Northumbria Healthcare NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",7.0,%
+RTF,Northumbria Healthcare NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",6.4,%
+RTF,Northumbria Healthcare NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",7.9,%
+RTG,University Hospitals Of Derby And Burton NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",22.0,%
+RTG,University Hospitals Of Derby And Burton NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",20.0,%
+RTG,University Hospitals Of Derby And Burton NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",19.7,%
+RTG,University Hospitals Of Derby And Burton NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",20.5,%
+RTG,University Hospitals Of Derby And Burton NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",19.5,%
+RTG,University Hospitals Of Derby And Burton NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",18.6,%
+RTG,University Hospitals Of Derby And Burton NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",19.8,%
+RTG,University Hospitals Of Derby And Burton NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",19.0,%
+RTG,University Hospitals Of Derby And Burton NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",18.1,%
+RTG,University Hospitals Of Derby And Burton NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",18.5,%
+RTH,Oxford University Hospitals NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",13.5,%
+RTH,Oxford University Hospitals NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",12.7,%
+RTH,Oxford University Hospitals NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",13.2,%
+RTH,Oxford University Hospitals NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",13.1,%
+RTH,Oxford University Hospitals NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",12.3,%
+RTH,Oxford University Hospitals NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",11.5,%
+RTH,Oxford University Hospitals NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",11.6,%
+RTH,Oxford University Hospitals NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",11.2,%
+RTH,Oxford University Hospitals NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",10.8,%
+RTH,Oxford University Hospitals NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",11.1,%
+RTK,Ashford And St Peter's Hospitals NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",13.1,%
+RTK,Ashford And St Peter's Hospitals NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",12.6,%
+RTK,Ashford And St Peter's Hospitals NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",13.3,%
+RTK,Ashford And St Peter's Hospitals NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",12.2,%
+RTK,Ashford And St Peter's Hospitals NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",12.2,%
+RTK,Ashford And St Peter's Hospitals NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",13.7,%
+RTK,Ashford And St Peter's Hospitals NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",10.9,%
+RTK,Ashford And St Peter's Hospitals NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",9.7,%
+RTK,Ashford And St Peter's Hospitals NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",9.5,%
+RTK,Ashford And St Peter's Hospitals NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",8.2,%
+RTP,Surrey And Sussex Healthcare NHS Trust,2026-01,delayed_share,"Patients discharged late, as a share",18.4,%
+RTP,Surrey And Sussex Healthcare NHS Trust,2026-02,delayed_share,"Patients discharged late, as a share",16.6,%
+RTP,Surrey And Sussex Healthcare NHS Trust,2026-03,delayed_share,"Patients discharged late, as a share",16.0,%
+RTP,Surrey And Sussex Healthcare NHS Trust,2026-04,delayed_share,"Patients discharged late, as a share",18.7,%
+RTP,Surrey And Sussex Healthcare NHS Trust,2026-05,delayed_share,"Patients discharged late, as a share",15.3,%
+RTP,Surrey And Sussex Healthcare NHS Trust,2026-06,delayed_share,"Patients discharged late, as a share",16.6,%
+RTP,Surrey And Sussex Healthcare NHS Trust,2026-07,delayed_share,"Patients discharged late, as a share",17.8,%
+RTP,Surrey And Sussex Healthcare NHS Trust,2026-08,delayed_share,"Patients discharged late, as a share",17.0,%
+RTP,Surrey And Sussex Healthcare NHS Trust,2026-09,delayed_share,"Patients discharged late, as a share",18.0,%
+RTP,Surrey And Sussex Healthcare NHS Trust,2026-10,delayed_share,"Patients discharged late, as a share",100.0,%
+RTR,South Tees Hospitals NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",10.3,%
+RTR,South Tees Hospitals NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",10.3,%
+RTR,South Tees Hospitals NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",8.8,%
+RTR,South Tees Hospitals NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",9.6,%
+RTR,South Tees Hospitals NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",8.8,%
+RTR,South Tees Hospitals NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",11.0,%
+RTR,South Tees Hospitals NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",10.7,%
+RTR,South Tees Hospitals NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",11.3,%
+RTR,South Tees Hospitals NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",11.0,%
+RTR,South Tees Hospitals NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",10.1,%
+RTX,University Hospitals Of Morecambe Bay NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",26.1,%
+RTX,University Hospitals Of Morecambe Bay NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",22.9,%
+RTX,University Hospitals Of Morecambe Bay NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",23.7,%
+RTX,University Hospitals Of Morecambe Bay NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",21.8,%
+RTX,University Hospitals Of Morecambe Bay NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",21.8,%
+RTX,University Hospitals Of Morecambe Bay NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",22.5,%
+RTX,University Hospitals Of Morecambe Bay NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",22.6,%
+RTX,University Hospitals Of Morecambe Bay NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",20.1,%
+RTX,University Hospitals Of Morecambe Bay NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",20.8,%
+RTX,University Hospitals Of Morecambe Bay NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",21.6,%
+RVR,Epsom And St Helier University Hospitals NHS Trust,2026-01,delayed_share,"Patients discharged late, as a share",19.8,%
+RVR,Epsom And St Helier University Hospitals NHS Trust,2026-02,delayed_share,"Patients discharged late, as a share",21.7,%
+RVR,Epsom And St Helier University Hospitals NHS Trust,2026-03,delayed_share,"Patients discharged late, as a share",20.1,%
+RVR,Epsom And St Helier University Hospitals NHS Trust,2026-04,delayed_share,"Patients discharged late, as a share",21.8,%
+RVR,Epsom And St Helier University Hospitals NHS Trust,2026-05,delayed_share,"Patients discharged late, as a share",19.7,%
+RVR,Epsom And St Helier University Hospitals NHS Trust,2026-06,delayed_share,"Patients discharged late, as a share",19.3,%
+RVR,Epsom And St Helier University Hospitals NHS Trust,2026-07,delayed_share,"Patients discharged late, as a share",21.0,%
+RVR,Epsom And St Helier University Hospitals NHS Trust,2026-08,delayed_share,"Patients discharged late, as a share",17.5,%
+RVR,Epsom And St Helier University Hospitals NHS Trust,2026-09,delayed_share,"Patients discharged late, as a share",18.4,%
+RVR,Epsom And St Helier University Hospitals NHS Trust,2026-10,delayed_share,"Patients discharged late, as a share",17.2,%
+RVV,East Kent Hospitals University NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",27.3,%
+RVV,East Kent Hospitals University NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",27.5,%
+RVV,East Kent Hospitals University NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",18.4,%
+RVV,East Kent Hospitals University NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",18.3,%
+RVV,East Kent Hospitals University NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",17.7,%
+RVV,East Kent Hospitals University NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",18.2,%
+RVV,East Kent Hospitals University NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",18.1,%
+RVV,East Kent Hospitals University NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",16.6,%
+RVV,East Kent Hospitals University NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",17.0,%
+RVV,East Kent Hospitals University NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",19.1,%
+RVW,North Tees And Hartlepool NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",20.2,%
+RVW,North Tees And Hartlepool NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",20.6,%
+RVW,North Tees And Hartlepool NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",20.2,%
+RVW,North Tees And Hartlepool NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",21.2,%
+RVW,North Tees And Hartlepool NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",20.0,%
+RVW,North Tees And Hartlepool NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",20.5,%
+RVW,North Tees And Hartlepool NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",19.3,%
+RVW,North Tees And Hartlepool NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",21.0,%
+RVW,North Tees And Hartlepool NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",18.6,%
+RVW,North Tees And Hartlepool NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",18.2,%
+RWA,Hull University Teaching Hospitals NHS Trust,2026-01,delayed_share,"Patients discharged late, as a share",14.2,%
+RWA,Hull University Teaching Hospitals NHS Trust,2026-02,delayed_share,"Patients discharged late, as a share",14.2,%
+RWA,Hull University Teaching Hospitals NHS Trust,2026-03,delayed_share,"Patients discharged late, as a share",13.6,%
+RWA,Hull University Teaching Hospitals NHS Trust,2026-04,delayed_share,"Patients discharged late, as a share",14.3,%
+RWA,Hull University Teaching Hospitals NHS Trust,2026-05,delayed_share,"Patients discharged late, as a share",14.7,%
+RWA,Hull University Teaching Hospitals NHS Trust,2026-06,delayed_share,"Patients discharged late, as a share",13.6,%
+RWA,Hull University Teaching Hospitals NHS Trust,2026-07,delayed_share,"Patients discharged late, as a share",14.0,%
+RWA,Hull University Teaching Hospitals NHS Trust,2026-08,delayed_share,"Patients discharged late, as a share",14.5,%
+RWA,Hull University Teaching Hospitals NHS Trust,2026-09,delayed_share,"Patients discharged late, as a share",14.3,%
+RWA,Hull University Teaching Hospitals NHS Trust,2026-10,delayed_share,"Patients discharged late, as a share",14.6,%
+RWD,United Lincolnshire Teaching Hospitals NHS Trust,2026-01,delayed_share,"Patients discharged late, as a share",21.9,%
+RWD,United Lincolnshire Teaching Hospitals NHS Trust,2026-02,delayed_share,"Patients discharged late, as a share",23.1,%
+RWD,United Lincolnshire Teaching Hospitals NHS Trust,2026-03,delayed_share,"Patients discharged late, as a share",22.2,%
+RWD,United Lincolnshire Teaching Hospitals NHS Trust,2026-04,delayed_share,"Patients discharged late, as a share",21.8,%
+RWD,United Lincolnshire Teaching Hospitals NHS Trust,2026-05,delayed_share,"Patients discharged late, as a share",23.7,%
+RWD,United Lincolnshire Teaching Hospitals NHS Trust,2026-06,delayed_share,"Patients discharged late, as a share",20.4,%
+RWD,United Lincolnshire Teaching Hospitals NHS Trust,2026-07,delayed_share,"Patients discharged late, as a share",23.1,%
+RWD,United Lincolnshire Teaching Hospitals NHS Trust,2026-08,delayed_share,"Patients discharged late, as a share",20.6,%
+RWD,United Lincolnshire Teaching Hospitals NHS Trust,2026-09,delayed_share,"Patients discharged late, as a share",21.6,%
+RWD,United Lincolnshire Teaching Hospitals NHS Trust,2026-10,delayed_share,"Patients discharged late, as a share",14.4,%
+RWE,University Hospitals Of Leicester NHS Trust,2026-01,delayed_share,"Patients discharged late, as a share",13.7,%
+RWE,University Hospitals Of Leicester NHS Trust,2026-02,delayed_share,"Patients discharged late, as a share",14.2,%
+RWE,University Hospitals Of Leicester NHS Trust,2026-03,delayed_share,"Patients discharged late, as a share",13.2,%
+RWE,University Hospitals Of Leicester NHS Trust,2026-04,delayed_share,"Patients discharged late, as a share",13.2,%
+RWE,University Hospitals Of Leicester NHS Trust,2026-05,delayed_share,"Patients discharged late, as a share",13.4,%
+RWE,University Hospitals Of Leicester NHS Trust,2026-06,delayed_share,"Patients discharged late, as a share",14.4,%
+RWE,University Hospitals Of Leicester NHS Trust,2026-07,delayed_share,"Patients discharged late, as a share",14.7,%
+RWE,University Hospitals Of Leicester NHS Trust,2026-08,delayed_share,"Patients discharged late, as a share",13.4,%
+RWE,University Hospitals Of Leicester NHS Trust,2026-09,delayed_share,"Patients discharged late, as a share",13.1,%
+RWE,University Hospitals Of Leicester NHS Trust,2026-10,delayed_share,"Patients discharged late, as a share",12.8,%
+RWF,Maidstone And Tunbridge Wells NHS Trust,2026-01,delayed_share,"Patients discharged late, as a share",9.0,%
+RWF,Maidstone And Tunbridge Wells NHS Trust,2026-02,delayed_share,"Patients discharged late, as a share",9.3,%
+RWF,Maidstone And Tunbridge Wells NHS Trust,2026-03,delayed_share,"Patients discharged late, as a share",9.0,%
+RWF,Maidstone And Tunbridge Wells NHS Trust,2026-04,delayed_share,"Patients discharged late, as a share",100.0,%
+RWF,Maidstone And Tunbridge Wells NHS Trust,2026-05,delayed_share,"Patients discharged late, as a share",100.0,%
+RWF,Maidstone And Tunbridge Wells NHS Trust,2026-06,delayed_share,"Patients discharged late, as a share",5.5,%
+RWF,Maidstone And Tunbridge Wells NHS Trust,2026-07,delayed_share,"Patients discharged late, as a share",100.0,%
+RWF,Maidstone And Tunbridge Wells NHS Trust,2026-08,delayed_share,"Patients discharged late, as a share",8.2,%
+RWF,Maidstone And Tunbridge Wells NHS Trust,2026-09,delayed_share,"Patients discharged late, as a share",8.3,%
+RWF,Maidstone And Tunbridge Wells NHS Trust,2026-10,delayed_share,"Patients discharged late, as a share",7.5,%
+RWG,West Hertfordshire Teaching Hospitals NHS Trust,2026-01,delayed_share,"Patients discharged late, as a share",12.0,%
+RWG,West Hertfordshire Teaching Hospitals NHS Trust,2026-02,delayed_share,"Patients discharged late, as a share",11.2,%
+RWG,West Hertfordshire Teaching Hospitals NHS Trust,2026-03,delayed_share,"Patients discharged late, as a share",9.9,%
+RWG,West Hertfordshire Teaching Hospitals NHS Trust,2026-04,delayed_share,"Patients discharged late, as a share",10.3,%
+RWG,West Hertfordshire Teaching Hospitals NHS Trust,2026-05,delayed_share,"Patients discharged late, as a share",10.8,%
+RWG,West Hertfordshire Teaching Hospitals NHS Trust,2026-06,delayed_share,"Patients discharged late, as a share",9.7,%
+RWG,West Hertfordshire Teaching Hospitals NHS Trust,2026-07,delayed_share,"Patients discharged late, as a share",10.6,%
+RWG,West Hertfordshire Teaching Hospitals NHS Trust,2026-08,delayed_share,"Patients discharged late, as a share",9.2,%
+RWG,West Hertfordshire Teaching Hospitals NHS Trust,2026-09,delayed_share,"Patients discharged late, as a share",9.4,%
+RWG,West Hertfordshire Teaching Hospitals NHS Trust,2026-10,delayed_share,"Patients discharged late, as a share",9.8,%
+RWH,East And North Hertfordshire Teaching NHS Trust,2026-01,delayed_share,"Patients discharged late, as a share",23.5,%
+RWH,East And North Hertfordshire Teaching NHS Trust,2026-02,delayed_share,"Patients discharged late, as a share",24.3,%
+RWH,East And North Hertfordshire Teaching NHS Trust,2026-03,delayed_share,"Patients discharged late, as a share",22.6,%
+RWH,East And North Hertfordshire Teaching NHS Trust,2026-04,delayed_share,"Patients discharged late, as a share",23.4,%
+RWH,East And North Hertfordshire Teaching NHS Trust,2026-05,delayed_share,"Patients discharged late, as a share",22.3,%
+RWH,East And North Hertfordshire Teaching NHS Trust,2026-06,delayed_share,"Patients discharged late, as a share",24.6,%
+RWH,East And North Hertfordshire Teaching NHS Trust,2026-07,delayed_share,"Patients discharged late, as a share",23.7,%
+RWH,East And North Hertfordshire Teaching NHS Trust,2026-08,delayed_share,"Patients discharged late, as a share",22.0,%
+RWH,East And North Hertfordshire Teaching NHS Trust,2026-09,delayed_share,"Patients discharged late, as a share",22.0,%
+RWH,East And North Hertfordshire Teaching NHS Trust,2026-10,delayed_share,"Patients discharged late, as a share",21.0,%
+RWJ,Stockport NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",19.5,%
+RWJ,Stockport NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",17.4,%
+RWJ,Stockport NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",17.7,%
+RWJ,Stockport NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",18.6,%
+RWJ,Stockport NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",17.6,%
+RWJ,Stockport NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",19.3,%
+RWJ,Stockport NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",17.3,%
+RWJ,Stockport NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",17.4,%
+RWJ,Stockport NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",17.5,%
+RWJ,Stockport NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",18.9,%
+RWP,Worcestershire Acute Hospitals NHS Trust,2026-01,delayed_share,"Patients discharged late, as a share",16.3,%
+RWP,Worcestershire Acute Hospitals NHS Trust,2026-02,delayed_share,"Patients discharged late, as a share",14.5,%
+RWP,Worcestershire Acute Hospitals NHS Trust,2026-03,delayed_share,"Patients discharged late, as a share",13.6,%
+RWP,Worcestershire Acute Hospitals NHS Trust,2026-04,delayed_share,"Patients discharged late, as a share",14.0,%
+RWP,Worcestershire Acute Hospitals NHS Trust,2026-05,delayed_share,"Patients discharged late, as a share",13.1,%
+RWP,Worcestershire Acute Hospitals NHS Trust,2026-06,delayed_share,"Patients discharged late, as a share",15.3,%
+RWP,Worcestershire Acute Hospitals NHS Trust,2026-07,delayed_share,"Patients discharged late, as a share",14.2,%
+RWP,Worcestershire Acute Hospitals NHS Trust,2026-08,delayed_share,"Patients discharged late, as a share",11.0,%
+RWP,Worcestershire Acute Hospitals NHS Trust,2026-09,delayed_share,"Patients discharged late, as a share",10.8,%
+RWP,Worcestershire Acute Hospitals NHS Trust,2026-10,delayed_share,"Patients discharged late, as a share",7.5,%
+RWW,North Cheshire And Mersey NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",16.9,%
+RWW,North Cheshire And Mersey NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",19.2,%
+RWW,North Cheshire And Mersey NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",19.2,%
+RWW,North Cheshire And Mersey NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",14.4,%
+RWW,North Cheshire And Mersey NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",14.9,%
+RWW,North Cheshire And Mersey NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",17.2,%
+RWW,North Cheshire And Mersey NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",16.7,%
+RWW,North Cheshire And Mersey NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",14.6,%
+RWW,North Cheshire And Mersey NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",16.3,%
+RWW,North Cheshire And Mersey NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",17.6,%
+RWY,Calderdale And Huddersfield NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",20.6,%
+RWY,Calderdale And Huddersfield NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",21.6,%
+RWY,Calderdale And Huddersfield NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",20.8,%
+RWY,Calderdale And Huddersfield NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",19.7,%
+RWY,Calderdale And Huddersfield NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",20.1,%
+RWY,Calderdale And Huddersfield NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",20.1,%
+RWY,Calderdale And Huddersfield NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",20.2,%
+RWY,Calderdale And Huddersfield NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",20.3,%
+RWY,Calderdale And Huddersfield NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",18.8,%
+RWY,Calderdale And Huddersfield NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",23.1,%
+RX1,Nottingham University Hospitals NHS Trust,2026-01,delayed_share,"Patients discharged late, as a share",22.3,%
+RX1,Nottingham University Hospitals NHS Trust,2026-02,delayed_share,"Patients discharged late, as a share",20.8,%
+RX1,Nottingham University Hospitals NHS Trust,2026-03,delayed_share,"Patients discharged late, as a share",21.4,%
+RX1,Nottingham University Hospitals NHS Trust,2026-04,delayed_share,"Patients discharged late, as a share",22.7,%
+RX1,Nottingham University Hospitals NHS Trust,2026-05,delayed_share,"Patients discharged late, as a share",21.7,%
+RX1,Nottingham University Hospitals NHS Trust,2026-06,delayed_share,"Patients discharged late, as a share",23.0,%
+RX1,Nottingham University Hospitals NHS Trust,2026-07,delayed_share,"Patients discharged late, as a share",21.3,%
+RX1,Nottingham University Hospitals NHS Trust,2026-08,delayed_share,"Patients discharged late, as a share",20.3,%
+RX1,Nottingham University Hospitals NHS Trust,2026-09,delayed_share,"Patients discharged late, as a share",20.0,%
+RX1,Nottingham University Hospitals NHS Trust,2026-10,delayed_share,"Patients discharged late, as a share",19.7,%
+RXC,East Sussex Healthcare NHS Trust,2026-01,delayed_share,"Patients discharged late, as a share",24.2,%
+RXC,East Sussex Healthcare NHS Trust,2026-02,delayed_share,"Patients discharged late, as a share",23.9,%
+RXC,East Sussex Healthcare NHS Trust,2026-03,delayed_share,"Patients discharged late, as a share",23.7,%
+RXC,East Sussex Healthcare NHS Trust,2026-04,delayed_share,"Patients discharged late, as a share",24.9,%
+RXC,East Sussex Healthcare NHS Trust,2026-05,delayed_share,"Patients discharged late, as a share",22.4,%
+RXC,East Sussex Healthcare NHS Trust,2026-06,delayed_share,"Patients discharged late, as a share",22.5,%
+RXC,East Sussex Healthcare NHS Trust,2026-07,delayed_share,"Patients discharged late, as a share",24.7,%
+RXC,East Sussex Healthcare NHS Trust,2026-08,delayed_share,"Patients discharged late, as a share",23.2,%
+RXC,East Sussex Healthcare NHS Trust,2026-09,delayed_share,"Patients discharged late, as a share",21.5,%
+RXC,East Sussex Healthcare NHS Trust,2026-10,delayed_share,"Patients discharged late, as a share",21.1,%
+RXF,Mid Yorkshire Teaching NHS Trust,2026-01,delayed_share,"Patients discharged late, as a share",15.4,%
+RXF,Mid Yorkshire Teaching NHS Trust,2026-02,delayed_share,"Patients discharged late, as a share",15.1,%
+RXF,Mid Yorkshire Teaching NHS Trust,2026-03,delayed_share,"Patients discharged late, as a share",14.4,%
+RXF,Mid Yorkshire Teaching NHS Trust,2026-04,delayed_share,"Patients discharged late, as a share",14.6,%
+RXF,Mid Yorkshire Teaching NHS Trust,2026-05,delayed_share,"Patients discharged late, as a share",14.6,%
+RXF,Mid Yorkshire Teaching NHS Trust,2026-06,delayed_share,"Patients discharged late, as a share",15.1,%
+RXF,Mid Yorkshire Teaching NHS Trust,2026-07,delayed_share,"Patients discharged late, as a share",14.7,%
+RXF,Mid Yorkshire Teaching NHS Trust,2026-08,delayed_share,"Patients discharged late, as a share",14.2,%
+RXF,Mid Yorkshire Teaching NHS Trust,2026-09,delayed_share,"Patients discharged late, as a share",14.5,%
+RXF,Mid Yorkshire Teaching NHS Trust,2026-10,delayed_share,"Patients discharged late, as a share",13.9,%
+RXK,Sandwell And West Birmingham Hospitals NHS Trust,2026-01,delayed_share,"Patients discharged late, as a share",16.2,%
+RXK,Sandwell And West Birmingham Hospitals NHS Trust,2026-02,delayed_share,"Patients discharged late, as a share",17.2,%
+RXK,Sandwell And West Birmingham Hospitals NHS Trust,2026-03,delayed_share,"Patients discharged late, as a share",14.8,%
+RXK,Sandwell And West Birmingham Hospitals NHS Trust,2026-04,delayed_share,"Patients discharged late, as a share",17.4,%
+RXK,Sandwell And West Birmingham Hospitals NHS Trust,2026-05,delayed_share,"Patients discharged late, as a share",15.2,%
+RXK,Sandwell And West Birmingham Hospitals NHS Trust,2026-06,delayed_share,"Patients discharged late, as a share",14.0,%
+RXK,Sandwell And West Birmingham Hospitals NHS Trust,2026-07,delayed_share,"Patients discharged late, as a share",16.0,%
+RXK,Sandwell And West Birmingham Hospitals NHS Trust,2026-08,delayed_share,"Patients discharged late, as a share",14.6,%
+RXK,Sandwell And West Birmingham Hospitals NHS Trust,2026-09,delayed_share,"Patients discharged late, as a share",14.7,%
+RXK,Sandwell And West Birmingham Hospitals NHS Trust,2026-10,delayed_share,"Patients discharged late, as a share",14.7,%
+RXL,Blackpool Teaching Hospitals NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",16.3,%
+RXL,Blackpool Teaching Hospitals NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",14.1,%
+RXL,Blackpool Teaching Hospitals NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",12.9,%
+RXL,Blackpool Teaching Hospitals NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",11.3,%
+RXL,Blackpool Teaching Hospitals NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",12.0,%
+RXL,Blackpool Teaching Hospitals NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",11.3,%
+RXL,Blackpool Teaching Hospitals NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",10.5,%
+RXL,Blackpool Teaching Hospitals NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",10.3,%
+RXL,Blackpool Teaching Hospitals NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",11.4,%
+RXL,Blackpool Teaching Hospitals NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",12.0,%
+RXN,Lancashire Teaching Hospitals NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",17.7,%
+RXN,Lancashire Teaching Hospitals NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",16.4,%
+RXN,Lancashire Teaching Hospitals NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",16.5,%
+RXN,Lancashire Teaching Hospitals NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",16.0,%
+RXN,Lancashire Teaching Hospitals NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",17.1,%
+RXN,Lancashire Teaching Hospitals NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",17.1,%
+RXN,Lancashire Teaching Hospitals NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",17.9,%
+RXN,Lancashire Teaching Hospitals NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",15.4,%
+RXN,Lancashire Teaching Hospitals NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",14.5,%
+RXN,Lancashire Teaching Hospitals NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",13.9,%
+RXP,County Durham And Darlington NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",9.4,%
+RXP,County Durham And Darlington NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",9.9,%
+RXP,County Durham And Darlington NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",10.8,%
+RXP,County Durham And Darlington NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",9.1,%
+RXP,County Durham And Darlington NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",9.5,%
+RXP,County Durham And Darlington NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",9.6,%
+RXP,County Durham And Darlington NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",10.5,%
+RXP,County Durham And Darlington NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",10.9,%
+RXP,County Durham And Darlington NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",10.2,%
+RXP,County Durham And Darlington NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",12.0,%
+RXQ,Buckinghamshire Healthcare NHS Trust,2026-01,delayed_share,"Patients discharged late, as a share",13.4,%
+RXQ,Buckinghamshire Healthcare NHS Trust,2026-02,delayed_share,"Patients discharged late, as a share",14.8,%
+RXQ,Buckinghamshire Healthcare NHS Trust,2026-03,delayed_share,"Patients discharged late, as a share",13.3,%
+RXQ,Buckinghamshire Healthcare NHS Trust,2026-04,delayed_share,"Patients discharged late, as a share",100.0,%
+RXQ,Buckinghamshire Healthcare NHS Trust,2026-05,delayed_share,"Patients discharged late, as a share",13.0,%
+RXQ,Buckinghamshire Healthcare NHS Trust,2026-06,delayed_share,"Patients discharged late, as a share",10.5,%
+RXQ,Buckinghamshire Healthcare NHS Trust,2026-07,delayed_share,"Patients discharged late, as a share",11.1,%
+RXQ,Buckinghamshire Healthcare NHS Trust,2026-08,delayed_share,"Patients discharged late, as a share",10.7,%
+RXQ,Buckinghamshire Healthcare NHS Trust,2026-09,delayed_share,"Patients discharged late, as a share",10.5,%
+RXQ,Buckinghamshire Healthcare NHS Trust,2026-10,delayed_share,"Patients discharged late, as a share",11.1,%
+RXR,East Lancashire Hospitals NHS Trust,2026-01,delayed_share,"Patients discharged late, as a share",12.5,%
+RXR,East Lancashire Hospitals NHS Trust,2026-02,delayed_share,"Patients discharged late, as a share",12.3,%
+RXR,East Lancashire Hospitals NHS Trust,2026-03,delayed_share,"Patients discharged late, as a share",14.7,%
+RXR,East Lancashire Hospitals NHS Trust,2026-04,delayed_share,"Patients discharged late, as a share",12.0,%
+RXR,East Lancashire Hospitals NHS Trust,2026-05,delayed_share,"Patients discharged late, as a share",11.1,%
+RXR,East Lancashire Hospitals NHS Trust,2026-06,delayed_share,"Patients discharged late, as a share",10.3,%
+RXR,East Lancashire Hospitals NHS Trust,2026-07,delayed_share,"Patients discharged late, as a share",10.5,%
+RXR,East Lancashire Hospitals NHS Trust,2026-08,delayed_share,"Patients discharged late, as a share",9.7,%
+RXR,East Lancashire Hospitals NHS Trust,2026-09,delayed_share,"Patients discharged late, as a share",10.0,%
+RXR,East Lancashire Hospitals NHS Trust,2026-10,delayed_share,"Patients discharged late, as a share",100.0,%
+RXW,The Shrewsbury And Telford Hospital NHS Trust,2026-01,delayed_share,"Patients discharged late, as a share",11.8,%
+RXW,The Shrewsbury And Telford Hospital NHS Trust,2026-02,delayed_share,"Patients discharged late, as a share",9.2,%
+RXW,The Shrewsbury And Telford Hospital NHS Trust,2026-03,delayed_share,"Patients discharged late, as a share",9.2,%
+RXW,The Shrewsbury And Telford Hospital NHS Trust,2026-04,delayed_share,"Patients discharged late, as a share",9.5,%
+RXW,The Shrewsbury And Telford Hospital NHS Trust,2026-05,delayed_share,"Patients discharged late, as a share",9.2,%
+RXW,The Shrewsbury And Telford Hospital NHS Trust,2026-06,delayed_share,"Patients discharged late, as a share",9.1,%
+RXW,The Shrewsbury And Telford Hospital NHS Trust,2026-07,delayed_share,"Patients discharged late, as a share",10.7,%
+RXW,The Shrewsbury And Telford Hospital NHS Trust,2026-08,delayed_share,"Patients discharged late, as a share",10.0,%
+RXW,The Shrewsbury And Telford Hospital NHS Trust,2026-09,delayed_share,"Patients discharged late, as a share",11.4,%
+RXW,The Shrewsbury And Telford Hospital NHS Trust,2026-10,delayed_share,"Patients discharged late, as a share",10.7,%
+RYJ,Imperial College Healthcare NHS Trust,2026-01,delayed_share,"Patients discharged late, as a share",13.7,%
+RYJ,Imperial College Healthcare NHS Trust,2026-02,delayed_share,"Patients discharged late, as a share",12.6,%
+RYJ,Imperial College Healthcare NHS Trust,2026-03,delayed_share,"Patients discharged late, as a share",14.0,%
+RYJ,Imperial College Healthcare NHS Trust,2026-04,delayed_share,"Patients discharged late, as a share",13.6,%
+RYJ,Imperial College Healthcare NHS Trust,2026-05,delayed_share,"Patients discharged late, as a share",14.0,%
+RYJ,Imperial College Healthcare NHS Trust,2026-06,delayed_share,"Patients discharged late, as a share",13.0,%
+RYJ,Imperial College Healthcare NHS Trust,2026-07,delayed_share,"Patients discharged late, as a share",13.5,%
+RYJ,Imperial College Healthcare NHS Trust,2026-08,delayed_share,"Patients discharged late, as a share",13.4,%
+RYJ,Imperial College Healthcare NHS Trust,2026-09,delayed_share,"Patients discharged late, as a share",13.6,%
+RYJ,Imperial College Healthcare NHS Trust,2026-10,delayed_share,"Patients discharged late, as a share",14.5,%
+RYR,University Hospitals Sussex NHS Foundation Trust,2026-01,delayed_share,"Patients discharged late, as a share",13.6,%
+RYR,University Hospitals Sussex NHS Foundation Trust,2026-02,delayed_share,"Patients discharged late, as a share",12.7,%
+RYR,University Hospitals Sussex NHS Foundation Trust,2026-03,delayed_share,"Patients discharged late, as a share",14.1,%
+RYR,University Hospitals Sussex NHS Foundation Trust,2026-04,delayed_share,"Patients discharged late, as a share",14.6,%
+RYR,University Hospitals Sussex NHS Foundation Trust,2026-05,delayed_share,"Patients discharged late, as a share",13.6,%
+RYR,University Hospitals Sussex NHS Foundation Trust,2026-06,delayed_share,"Patients discharged late, as a share",14.3,%
+RYR,University Hospitals Sussex NHS Foundation Trust,2026-07,delayed_share,"Patients discharged late, as a share",15.1,%
+RYR,University Hospitals Sussex NHS Foundation Trust,2026-08,delayed_share,"Patients discharged late, as a share",13.4,%
+RYR,University Hospitals Sussex NHS Foundation Trust,2026-09,delayed_share,"Patients discharged late, as a share",14.7,%
+RYR,University Hospitals Sussex NHS Foundation Trust,2026-10,delayed_share,"Patients discharged late, as a share",15.1,%

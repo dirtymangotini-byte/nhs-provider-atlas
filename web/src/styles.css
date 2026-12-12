@@ -1146,3 +1146,60 @@ main {
     display: none;
   }
 }
+
+/* Insight additions */
+.glance-elective {
+  margin-top: 28px;
+}
+
+.glance-elective-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 18px;
+  border-top: 1px solid var(--rule, rgba(26, 28, 27, 0.18));
+  border-bottom: 1px solid var(--rule, rgba(26, 28, 27, 0.18));
+  padding: 14px 0;
+}
+
+.funnel-chart {
+  margin: 10px 0 6px;
+}
+
+.trust-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 10px 0 18px;
+}
+
+.button-link {
+  display: inline-block;
+  border: 1px solid #8a2b3c;
+  color: #8a2b3c;
+  padding: 6px 12px;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.button-link:hover {
+  background: #8a2b3c;
+  color: #f4efe3;
+}
+
+.elective-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 18px;
+  padding: 8px 0 12px;
+}
+
+.elective-grid .trust-latest {
+  margin: 4px 0 2px;
+}
+
+@media (max-width: 720px) {
+  .funnel-chart {
+    height: 300px;
+  }
+}

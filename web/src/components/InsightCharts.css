@@ -1,0 +1,130 @@
+/* Shared styling for the SPC and funnel charts. */
+
+.insight-spc,
+.insight-funnel {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.insight-chart {
+  width: 100%;
+  min-width: 0;
+}
+
+.insight-note {
+  margin: 0;
+  max-width: 62ch;
+}
+
+.insight-tooltip {
+  background: var(--paper);
+  border: 1px solid var(--rule-strong);
+  padding: 6px 8px;
+  font-size: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.insight-tooltip-head {
+  font-weight: 600;
+}
+
+.insight-flags {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.insight-flags li {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.insight-mark {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex: 0 0 auto;
+  background: var(--teal);
+  transform: translateY(-1px);
+}
+
+.insight-mark-beyond {
+  background: var(--accent);
+}
+
+.insight-key {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.insight-key-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.insight-key-dot.insight-dot-0 {
+  background: #9a9c93;
+}
+
+.insight-key-dot.insight-dot-1 {
+  background: #b07a2a;
+}
+
+.insight-key-dot.insight-dot-2 {
+  background: var(--accent);
+}
+
+.insight-outside {
+  border-top: 1px solid var(--rule);
+  padding-top: 8px;
+}
+
+.insight-outside ul {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+}
+
+.insight-outside-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  width: 100%;
+  padding: 5px 0;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.insight-outside-row:hover {
+  color: var(--accent);
+}
+
+@media (max-width: 720px) {
+  .insight-note {
+    font-size: 11px;
+  }
+
+  .insight-outside-row {
+    font-size: 11px;
+  }
+}

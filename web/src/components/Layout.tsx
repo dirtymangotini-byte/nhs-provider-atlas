@@ -25,6 +25,8 @@ export function Layout() {
           <NavLink to="/coverage">Coverage</NavLink>
           <NavLink to="/trusts">Trusts</NavLink>
           <NavLink to="/at-a-glance">At a glance</NavLink>
+          <NavLink to="/flow">Flow</NavLink>
+          <NavLink to="/pressure">Pressure</NavLink>
           <NavLink to="/standards">Standards</NavLink>
           <NavLink to="/postcode">Postcode</NavLink>
           <NavLink to="/downloads">Downloads</NavLink>

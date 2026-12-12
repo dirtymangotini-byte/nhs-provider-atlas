@@ -18,6 +18,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+from atlas.stats import insight
+
 MONTH = "substr(period_start, 1, 7)"
 TRUST = "org_level = 'trust'"
 
@@ -55,6 +57,7 @@ class Measure:
 
     def as_dict(self) -> dict[str, Any]:
         return {
+            "spc": insight.spc(self.series, STANDARD_TARGETS.get(self.key)),
             "key": self.key,
             "label": self.label,
             "unit": self.unit,
@@ -387,8 +390,21 @@ def coverage(conn: sqlite3.Connection) -> list[dict[str, Any]]:
     return [dict(row) for row in rows]
 
 
+STANDARD_TARGETS = {
+    "ae_4h": 92,
+    "rtt_18_weeks": 92,
+    "cancer_62d": 85,
+}
+
+
 def build(conn: sqlite3.Connection) -> dict[str, Any]:
     measures = [factory(conn) for factory in MEASURES]
+    waiting = _sum_series(
+        conn, "rtt-waiting-times", "rtt_incomplete_pathways", "%Total number of incomplete pathways"
+    )
+    week52 = _sum_series(
+        conn, "rtt-waiting-times", "rtt_incomplete_pathways", "%Total 52 plus weeks"
+    )
     return {
         "source": "NHS England statistics, Open Government Licence v3.0",
         "measures": [measure.as_dict() for measure in measures],
@@ -406,6 +422,7 @@ def build(conn: sqlite3.Connection) -> dict[str, Any]:
         ],
         "trusts": trust_table(conn),
         "coverage": coverage(conn),
+        "elective": insight.elective_insight(list(waiting.items()), list(week52.items())),
     }
 
 

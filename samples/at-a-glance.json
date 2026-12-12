@@ -2,6 +2,110 @@
   "source": "NHS England statistics, Open Government Licence v3.0",
   "measures": [
     {
+      "spc": {
+        "centre": 74.1,
+        "ucl": 76.1,
+        "lcl": 72.0,
+        "sigma": 0.6837,
+        "target": 92,
+        "flags": [
+          {
+            "period": "2026-03",
+            "kind": "beyond",
+            "text": "above the upper limit"
+          }
+        ],
+        "points": [
+          {
+            "period": "2025-04",
+            "value": 73.6,
+            "flags": []
+          },
+          {
+            "period": "2025-06",
+            "value": 74.5,
+            "flags": []
+          },
+          {
+            "period": "2025-07",
+            "value": 75.4,
+            "flags": []
+          },
+          {
+            "period": "2025-08",
+            "value": 74.8,
+            "flags": []
+          },
+          {
+            "period": "2025-09",
+            "value": 74.0,
+            "flags": []
+          },
+          {
+            "period": "2025-10",
+            "value": 73.2,
+            "flags": []
+          },
+          {
+            "period": "2025-11",
+            "value": 73.2,
+            "flags": []
+          },
+          {
+            "period": "2026-02",
+            "value": 73.0,
+            "flags": []
+          },
+          {
+            "period": "2026-03",
+            "value": 76.2,
+            "flags": [
+              "beyond"
+            ]
+          },
+          {
+            "period": "2026-04",
+            "value": 74.8,
+            "flags": []
+          },
+          {
+            "period": "2026-05",
+            "value": 74.9,
+            "flags": []
+          },
+          {
+            "period": "2026-06",
+            "value": 74.2,
+            "flags": []
+          },
+          {
+            "period": "2026-07",
+            "value": 74.6,
+            "flags": []
+          },
+          {
+            "period": "2026-08",
+            "value": 74.2,
+            "flags": []
+          },
+          {
+            "period": "2026-09",
+            "value": 73.5,
+            "flags": []
+          },
+          {
+            "period": "2026-10",
+            "value": 73.1,
+            "flags": []
+          },
+          {
+            "period": "2026-11",
+            "value": 72.1,
+            "flags": []
+          }
+        ],
+        "method": "Centre line is the average. The limits are three standard deviations from it, where the standard deviation comes from the average month-to-month change (XmR)."
+      },
       "key": "ae_4h",
       "label": "A&E: attendances within 4 hours",
       "unit": "%",
@@ -83,6 +187,133 @@
       "period": "2026-11"
     },
     {
+      "spc": {
+        "centre": 48274.0,
+        "ucl": 60468.0,
+        "lcl": 36079.0,
+        "sigma": 4064.843,
+        "target": null,
+        "flags": [
+          {
+            "period": "2025-07",
+            "kind": "beyond",
+            "text": "below the lower limit"
+          },
+          {
+            "period": "2025-08",
+            "kind": "beyond",
+            "text": "below the lower limit"
+          },
+          {
+            "period": "2025-08",
+            "kind": "two_of_three",
+            "text": "well below the average"
+          },
+          {
+            "period": "2025-09",
+            "kind": "two_of_three",
+            "text": "well below the average"
+          },
+          {
+            "period": "2026-11",
+            "kind": "beyond",
+            "text": "above the upper limit"
+          },
+          {
+            "period": "2026-11",
+            "kind": "two_of_three",
+            "text": "well above the average"
+          }
+        ],
+        "points": [
+          {
+            "period": "2025-06",
+            "value": 38683.0,
+            "flags": []
+          },
+          {
+            "period": "2025-07",
+            "value": 35467.0,
+            "flags": [
+              "beyond"
+            ]
+          },
+          {
+            "period": "2025-08",
+            "value": 35909.0,
+            "flags": [
+              "beyond",
+              "two_of_three"
+            ]
+          },
+          {
+            "period": "2025-09",
+            "value": 44765.0,
+            "flags": [
+              "two_of_three"
+            ]
+          },
+          {
+            "period": "2025-10",
+            "value": 54326.0,
+            "flags": []
+          },
+          {
+            "period": "2025-11",
+            "value": 50648.0,
+            "flags": []
+          },
+          {
+            "period": "2026-02",
+            "value": 54649.0,
+            "flags": []
+          },
+          {
+            "period": "2026-03",
+            "value": 46665.0,
+            "flags": []
+          },
+          {
+            "period": "2026-05",
+            "value": 50212.0,
+            "flags": []
+          },
+          {
+            "period": "2026-06",
+            "value": 49466.0,
+            "flags": []
+          },
+          {
+            "period": "2026-07",
+            "value": 47438.0,
+            "flags": []
+          },
+          {
+            "period": "2026-08",
+            "value": 44920.0,
+            "flags": []
+          },
+          {
+            "period": "2026-09",
+            "value": 50582.0,
+            "flags": []
+          },
+          {
+            "period": "2026-10",
+            "value": 57840.0,
+            "flags": []
+          },
+          {
+            "period": "2026-11",
+            "value": 62535.0,
+            "flags": [
+              "beyond",
+              "two_of_three"
+            ]
+          }
+        ],
+        "method": "Centre line is the average. The limits are three standard deviations from it, where the standard deviation comes from the average month-to-month change (XmR)."
+      },
       "key": "ae_12h",
       "label": "A&E: 12-hour waits from decision to admit",
       "unit": "patients",
@@ -156,6 +387,85 @@
       "period": "2026-11"
     },
     {
+      "spc": {
+        "centre": 13336925.0,
+        "ucl": 13579198.0,
+        "lcl": 13094653.0,
+        "sigma": 80757.5758,
+        "target": null,
+        "flags": [
+          {
+            "period": "2026-10",
+            "kind": "two_of_three",
+            "text": "well below the average"
+          }
+        ],
+        "points": [
+          {
+            "period": "2025-11",
+            "value": 13463974.0,
+            "flags": []
+          },
+          {
+            "period": "2025-12",
+            "value": 13535982.0,
+            "flags": []
+          },
+          {
+            "period": "2026-01",
+            "value": 13445810.0,
+            "flags": []
+          },
+          {
+            "period": "2026-02",
+            "value": 13376416.0,
+            "flags": []
+          },
+          {
+            "period": "2026-03",
+            "value": 13146380.0,
+            "flags": []
+          },
+          {
+            "period": "2026-04",
+            "value": 13290542.0,
+            "flags": []
+          },
+          {
+            "period": "2026-05",
+            "value": 13400280.0,
+            "flags": []
+          },
+          {
+            "period": "2026-06",
+            "value": 13386866.0,
+            "flags": []
+          },
+          {
+            "period": "2026-07",
+            "value": 13374866.0,
+            "flags": []
+          },
+          {
+            "period": "2026-08",
+            "value": 13365576.0,
+            "flags": []
+          },
+          {
+            "period": "2026-09",
+            "value": 13142662.0,
+            "flags": []
+          },
+          {
+            "period": "2026-10",
+            "value": 13113750.0,
+            "flags": [
+              "two_of_three"
+            ]
+          }
+        ],
+        "method": "Centre line is the average. The limits are three standard deviations from it, where the standard deviation comes from the average month-to-month change (XmR)."
+      },
       "key": "rtt_waiting_list",
       "label": "RTT: incomplete pathways waiting",
       "unit": "pathways",
@@ -217,6 +527,185 @@
       "period": "2026-10"
     },
     {
+      "spc": {
+        "centre": 63.5,
+        "ucl": 65.1,
+        "lcl": 61.8,
+        "sigma": 0.5537,
+        "target": 92,
+        "flags": [
+          {
+            "period": "2025-11",
+            "kind": "beyond",
+            "text": "below the lower limit"
+          },
+          {
+            "period": "2025-12",
+            "kind": "beyond",
+            "text": "below the lower limit"
+          },
+          {
+            "period": "2026-01",
+            "kind": "beyond",
+            "text": "below the lower limit"
+          },
+          {
+            "period": "2026-01",
+            "kind": "two_of_three",
+            "text": "well below the average"
+          },
+          {
+            "period": "2026-02",
+            "kind": "beyond",
+            "text": "below the lower limit"
+          },
+          {
+            "period": "2026-02",
+            "kind": "two_of_three",
+            "text": "well below the average"
+          },
+          {
+            "period": "2026-03",
+            "kind": "two_of_three",
+            "text": "well below the average"
+          },
+          {
+            "period": "2026-05",
+            "kind": "two_of_three",
+            "text": "well above the average"
+          },
+          {
+            "period": "2026-06",
+            "kind": "beyond",
+            "text": "above the upper limit"
+          },
+          {
+            "period": "2026-06",
+            "kind": "two_of_three",
+            "text": "well above the average"
+          },
+          {
+            "period": "2026-07",
+            "kind": "two_of_three",
+            "text": "well above the average"
+          },
+          {
+            "period": "2026-08",
+            "kind": "two_of_three",
+            "text": "well above the average"
+          },
+          {
+            "period": "2026-09",
+            "kind": "two_of_three",
+            "text": "well above the average"
+          },
+          {
+            "period": "2026-09",
+            "kind": "shift",
+            "text": "seven months above the average"
+          },
+          {
+            "period": "2026-10",
+            "kind": "two_of_three",
+            "text": "well above the average"
+          },
+          {
+            "period": "2026-10",
+            "kind": "shift",
+            "text": "seven months above the average"
+          }
+        ],
+        "points": [
+          {
+            "period": "2025-11",
+            "value": 60.6,
+            "flags": [
+              "beyond"
+            ]
+          },
+          {
+            "period": "2025-12",
+            "value": 60.5,
+            "flags": [
+              "beyond"
+            ]
+          },
+          {
+            "period": "2026-01",
+            "value": 60.6,
+            "flags": [
+              "beyond",
+              "two_of_three"
+            ]
+          },
+          {
+            "period": "2026-02",
+            "value": 61.8,
+            "flags": [
+              "beyond",
+              "two_of_three"
+            ]
+          },
+          {
+            "period": "2026-03",
+            "value": 64.7,
+            "flags": [
+              "two_of_three"
+            ]
+          },
+          {
+            "period": "2026-04",
+            "value": 64.3,
+            "flags": []
+          },
+          {
+            "period": "2026-05",
+            "value": 64.9,
+            "flags": [
+              "two_of_three"
+            ]
+          },
+          {
+            "period": "2026-06",
+            "value": 65.1,
+            "flags": [
+              "beyond",
+              "two_of_three"
+            ]
+          },
+          {
+            "period": "2026-07",
+            "value": 64.7,
+            "flags": [
+              "two_of_three"
+            ]
+          },
+          {
+            "period": "2026-08",
+            "value": 64.5,
+            "flags": [
+              "two_of_three"
+            ]
+          },
+          {
+            "period": "2026-09",
+            "value": 65.0,
+            "flags": [
+              "shift",
+              "two_of_three"
+            ]
+          },
+          {
+            "period": "2026-10",
+            "value": 64.9,
+            "flags": [
+              "shift",
+              "two_of_three"
+            ]
+          }
+        ],
+        "method": "Centre line is the average. The limits are three standard deviations from it, where the standard deviation comes from the average month-to-month change (XmR)."
+      },
       "key": "rtt_18_weeks",
       "label": "RTT: pathways within 18 weeks",
       "unit": "%",
@@ -278,6 +767,67 @@
       "period": "2026-10"
     },
     {
+      "spc": {
+        "centre": 70.4,
+        "ucl": 75.3,
+        "lcl": 65.5,
+        "sigma": 1.6233,
+        "target": 85,
+        "flags": [],
+        "points": [
+          {
+            "period": "2025-04",
+            "value": 69.5,
+            "flags": []
+          },
+          {
+            "period": "2025-10",
+            "value": 69.0,
+            "flags": []
+          },
+          {
+            "period": "2025-11",
+            "value": 70.4,
+            "flags": []
+          },
+          {
+            "period": "2025-12",
+            "value": 72.0,
+            "flags": []
+          },
+          {
+            "period": "2026-01",
+            "value": 68.5,
+            "flags": []
+          },
+          {
+            "period": "2026-02",
+            "value": 68.8,
+            "flags": []
+          },
+          {
+            "period": "2026-03",
+            "value": 72.9,
+            "flags": []
+          },
+          {
+            "period": "2026-04",
+            "value": 70.5,
+            "flags": []
+          },
+          {
+            "period": "2026-08",
+            "value": 71.8,
+            "flags": []
+          },
+          {
+            "period": "2026-09",
+            "value": 70.5,
+            "flags": []
+          }
+        ],
+        "method": "Centre line is the average. The limits are three standard deviations from it, where the standard deviation comes from the average month-to-month change (XmR)."
+      },
       "key": "cancer_62d",
       "label": "Cancer: 62-day standard",
       "unit": "%",
@@ -331,6 +881,67 @@
       "period": "2026-09"
     },
     {
+      "spc": {
+        "centre": 77.2,
+        "ucl": 83.0,
+        "lcl": 71.4,
+        "sigma": 1.9366,
+        "target": null,
+        "flags": [],
+        "points": [
+          {
+            "period": "2025-04",
+            "value": 76.6,
+            "flags": []
+          },
+          {
+            "period": "2025-10",
+            "value": 76.0,
+            "flags": []
+          },
+          {
+            "period": "2025-11",
+            "value": 76.5,
+            "flags": []
+          },
+          {
+            "period": "2025-12",
+            "value": 77.4,
+            "flags": []
+          },
+          {
+            "period": "2026-01",
+            "value": 72.7,
+            "flags": []
+          },
+          {
+            "period": "2026-02",
+            "value": 80.5,
+            "flags": []
+          },
+          {
+            "period": "2026-03",
+            "value": 79.5,
+            "flags": []
+          },
+          {
+            "period": "2026-04",
+            "value": 78.0,
+            "flags": []
+          },
+          {
+            "period": "2026-08",
+            "value": 78.5,
+            "flags": []
+          },
+          {
+            "period": "2026-09",
+            "value": 76.4,
+            "flags": []
+          }
+        ],
+        "method": "Centre line is the average. The limits are three standard deviations from it, where the standard deviation comes from the average month-to-month change (XmR)."
+      },
       "key": "cancer_28d",
       "label": "Cancer: 28-day standard",
       "unit": "%",
@@ -384,6 +995,132 @@
       "period": "2026-09"
     },
     {
+      "spc": {
+        "centre": 1806638.0,
+        "ucl": 1907687.0,
+        "lcl": 1705589.0,
+        "sigma": 33682.9196,
+        "target": null,
+        "flags": [
+          {
+            "period": "2025-09",
+            "kind": "beyond",
+            "text": "below the lower limit"
+          },
+          {
+            "period": "2025-11",
+            "kind": "two_of_three",
+            "text": "well below the average"
+          },
+          {
+            "period": "2025-12",
+            "kind": "two_of_three",
+            "text": "well below the average"
+          },
+          {
+            "period": "2026-01",
+            "kind": "two_of_three",
+            "text": "well below the average"
+          },
+          {
+            "period": "2026-06",
+            "kind": "two_of_three",
+            "text": "well above the average"
+          },
+          {
+            "period": "2026-07",
+            "kind": "two_of_three",
+            "text": "well above the average"
+          },
+          {
+            "period": "2026-08",
+            "kind": "two_of_three",
+            "text": "well above the average"
+          }
+        ],
+        "points": [
+          {
+            "period": "2025-09",
+            "value": 1695204.0,
+            "flags": [
+              "beyond"
+            ]
+          },
+          {
+            "period": "2025-10",
+            "value": 1752383.0,
+            "flags": []
+          },
+          {
+            "period": "2025-11",
+            "value": 1728713.0,
+            "flags": [
+              "two_of_three"
+            ]
+          },
+          {
+            "period": "2025-12",
+            "value": 1710587.0,
+            "flags": [
+              "two_of_three"
+            ]
+          },
+          {
+            "period": "2026-01",
+            "value": 1776376.0,
+            "flags": [
+              "two_of_three"
+            ]
+          },
+          {
+            "period": "2026-02",
+            "value": 1829184.0,
+            "flags": []
+          },
+          {
+            "period": "2026-03",
+            "value": 1883858.0,
+            "flags": []
+          },
+          {
+            "period": "2026-05",
+            "value": 1870068.0,
+            "flags": []
+          },
+          {
+            "period": "2026-06",
+            "value": 1890098.0,
+            "flags": [
+              "two_of_three"
+            ]
+          },
+          {
+            "period": "2026-07",
+            "value": 1881117.0,
+            "flags": [
+              "two_of_three"
+            ]
+          },
+          {
+            "period": "2026-08",
+            "value": 1792994.0,
+            "flags": [
+              "two_of_three"
+            ]
+          },
+          {
+            "period": "2026-09",
+            "value": 1840489.0,
+            "flags": []
+          },
+          {
+            "period": "2026-10",
+            "value": 1835222.0,
+            "flags": []
+          }
+        ],
+        "method": "Centre line is the average. The limits are three standard deviations from it, where the standard deviation comes from the average month-to-month change (XmR)."
+      },
       "key": "diagnostic_waiting_list",
       "label": "Diagnostics: patients waiting",
       "unit": "patients",
@@ -449,6 +1186,82 @@
       "period": "2026-10"
     },
     {
+      "spc": {
+        "centre": 22.6,
+        "ucl": 27.0,
+        "lcl": 18.3,
+        "sigma": 1.4413,
+        "target": null,
+        "flags": [],
+        "points": [
+          {
+            "period": "2025-09",
+            "value": 22.4,
+            "flags": []
+          },
+          {
+            "period": "2025-10",
+            "value": 21.3,
+            "flags": []
+          },
+          {
+            "period": "2025-11",
+            "value": 21.8,
+            "flags": []
+          },
+          {
+            "period": "2025-12",
+            "value": 24.8,
+            "flags": []
+          },
+          {
+            "period": "2026-01",
+            "value": 24.7,
+            "flags": []
+          },
+          {
+            "period": "2026-02",
+            "value": 20.2,
+            "flags": []
+          },
+          {
+            "period": "2026-03",
+            "value": 21.2,
+            "flags": []
+          },
+          {
+            "period": "2026-05",
+            "value": 24.0,
+            "flags": []
+          },
+          {
+            "period": "2026-06",
+            "value": 23.3,
+            "flags": []
+          },
+          {
+            "period": "2026-07",
+            "value": 23.1,
+            "flags": []
+          },
+          {
+            "period": "2026-08",
+            "value": 24.7,
+            "flags": []
+          },
+          {
+            "period": "2026-09",
+            "value": 22.5,
+            "flags": []
+          },
+          {
+            "period": "2026-10",
+            "value": 20.4,
+            "flags": []
+          }
+        ],
+        "method": "Centre line is the average. The limits are three standard deviations from it, where the standard deviation comes from the average month-to-month change (XmR)."
+      },
       "key": "diagnostic_6_weeks",
       "label": "Diagnostics: waiting 6+ weeks",
       "unit": "%",
@@ -514,6 +1327,115 @@
       "period": "2026-10"
     },
     {
+      "spc": {
+        "centre": 74.9,
+        "ucl": 79.0,
+        "lcl": 70.8,
+        "sigma": 1.3705,
+        "target": null,
+        "flags": [
+          {
+            "period": "2026-01",
+            "kind": "beyond",
+            "text": "above the upper limit"
+          }
+        ],
+        "points": [
+          {
+            "period": "2025-03",
+            "value": 77.0,
+            "flags": []
+          },
+          {
+            "period": "2025-04",
+            "value": 75.2,
+            "flags": []
+          },
+          {
+            "period": "2025-05",
+            "value": 74.7,
+            "flags": []
+          },
+          {
+            "period": "2025-06",
+            "value": 73.8,
+            "flags": []
+          },
+          {
+            "period": "2025-07",
+            "value": 74.5,
+            "flags": []
+          },
+          {
+            "period": "2025-08",
+            "value": 71.8,
+            "flags": []
+          },
+          {
+            "period": "2025-09",
+            "value": 73.7,
+            "flags": []
+          },
+          {
+            "period": "2025-10",
+            "value": 75.8,
+            "flags": []
+          },
+          {
+            "period": "2025-11",
+            "value": 75.1,
+            "flags": []
+          },
+          {
+            "period": "2025-12",
+            "value": 75.4,
+            "flags": []
+          },
+          {
+            "period": "2026-01",
+            "value": 79.2,
+            "flags": [
+              "beyond"
+            ]
+          },
+          {
+            "period": "2026-02",
+            "value": 77.2,
+            "flags": []
+          },
+          {
+            "period": "2026-03",
+            "value": 74.8,
+            "flags": []
+          },
+          {
+            "period": "2026-04",
+            "value": 72.7,
+            "flags": []
+          },
+          {
+            "period": "2026-06",
+            "value": 73.6,
+            "flags": []
+          },
+          {
+            "period": "2026-07",
+            "value": 73.0,
+            "flags": []
+          },
+          {
+            "period": "2026-10",
+            "value": 75.4,
+            "flags": []
+          },
+          {
+            "period": "2026-11",
+            "value": 75.9,
+            "flags": []
+          }
+        ],
+        "method": "Centre line is the average. The limits are three standard deviations from it, where the standard deviation comes from the average month-to-month change (XmR)."
+      },
       "key": "critical_care_occupancy",
       "label": "Adult critical care: occupancy",
       "unit": "%",
@@ -599,6 +1521,82 @@
       "period": "2026-11"
     },
     {
+      "spc": {
+        "centre": 20345.0,
+        "ucl": 24364.0,
+        "lcl": 16325.0,
+        "sigma": 1339.8345,
+        "target": null,
+        "flags": [],
+        "points": [
+          {
+            "period": "2021-10",
+            "value": 19400.0,
+            "flags": []
+          },
+          {
+            "period": "2023-01",
+            "value": 18983.0,
+            "flags": []
+          },
+          {
+            "period": "2023-04",
+            "value": 17024.0,
+            "flags": []
+          },
+          {
+            "period": "2023-07",
+            "value": 18749.0,
+            "flags": []
+          },
+          {
+            "period": "2024-01",
+            "value": 21053.0,
+            "flags": []
+          },
+          {
+            "period": "2024-04",
+            "value": 19583.0,
+            "flags": []
+          },
+          {
+            "period": "2024-07",
+            "value": 21253.0,
+            "flags": []
+          },
+          {
+            "period": "2024-10",
+            "value": 22681.0,
+            "flags": []
+          },
+          {
+            "period": "2025-01",
+            "value": 21820.0,
+            "flags": []
+          },
+          {
+            "period": "2025-04",
+            "value": 19268.0,
+            "flags": []
+          },
+          {
+            "period": "2025-07",
+            "value": 20196.0,
+            "flags": []
+          },
+          {
+            "period": "2025-10",
+            "value": 21456.0,
+            "flags": []
+          },
+          {
+            "period": "2026-07",
+            "value": 23018.0,
+            "flags": []
+          }
+        ],
+        "method": "Centre line is the average. The limits are three standard deviations from it, where the standard deviation comes from the average month-to-month change (XmR)."
+      },
       "key": "cancelled_operations",
       "label": "Elective operations cancelled at the last minute, per quarter",
       "unit": "operations",
@@ -1844,5 +2842,15 @@
       "first": "2026-02-01",
       "last": "2026-11-01"
     }
-  ]
+  ],
+  "elective": {
+    "waiting": 13113750,
+    "week52_share": 1.7,
+    "week52_count": 217336,
+    "change": -28912,
+    "reduction_per_month": 29465,
+    "time_to_clear_months": 445.1,
+    "period": "2026-10",
+    "basis": "Time to clear is a straight-line estimate: the waiting list divided by the average monthly fall over the months held. It assumes no new patients join the list."
+  }
 }

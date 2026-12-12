@@ -20,6 +20,7 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Any, Iterable
 
+from atlas.stats import insight
 from atlas.stats.analysis import _drop_implausible
 
 MONTH = "substr(period_start, 1, 7)"
@@ -76,6 +77,18 @@ MEASURES: tuple[dict[str, Any], ...] = (
         "comparable": True,
     },
     {
+        "key": "ae_12h_share",
+        "label": "12-hour waits as a share of A&E attendances",
+        "short": "12-hour share",
+        "unit": "%",
+        "higher_is_better": False,
+        "standard": None,
+        "standard_label": None,
+        "dataset": AE,
+        "comparison": "month",
+        "comparable": True,
+    },
+    {
         "key": "rtt_waiting_list",
         "label": "RTT pathways waiting",
         "short": "RTT waiting list",
@@ -94,6 +107,17 @@ MEASURES: tuple[dict[str, Any], ...] = (
         "higher_is_better": True,
         "standard": 92.0,
         "standard_label": "NHS standard: 92% of RTT pathways within 18 weeks",
+        "dataset": RTT,
+        "comparison": "month",
+    },
+    {
+        "key": "rtt_52_share",
+        "label": "RTT pathways waiting over 52 weeks",
+        "short": "RTT over 52 weeks",
+        "unit": "%",
+        "higher_is_better": False,
+        "standard": None,
+        "standard_label": None,
         "dataset": RTT,
         "comparison": "month",
     },
@@ -165,6 +189,18 @@ MEASURES: tuple[dict[str, Any], ...] = (
         "comparison": "month",
     },
     {
+        "key": "delayed_share",
+        "label": "Patients discharged late, as a share",
+        "short": "Late discharges",
+        "unit": "%",
+        "higher_is_better": False,
+        "standard": None,
+        "standard_label": None,
+        "dataset": DISCHARGE,
+        "comparison": "month",
+        "comparable": True,
+    },
+    {
         "key": "cancelled_operations",
         "label": "Elective operations cancelled at the last minute, per quarter",
         "short": "Cancelled operations",
@@ -216,7 +252,7 @@ DATASETS: dict[str, dict[str, str]] = {
 
 MEASURE_BY_KEY = {measure["key"]: measure for measure in MEASURES}
 
-Series = dict[str, dict[str, list[tuple[str, float]]]]
+Series = dict[str, Any]
 
 
 # --------------------------------------------------------------------------
@@ -279,6 +315,22 @@ def _ratios(
     return out
 
 
+def _average(conn: sqlite3.Connection, dataset: str, metric: str) -> dict[str, dict[str, float]]:
+    """One value per trust-month, for a metric already published as a ratio."""
+    out: dict[str, dict[str, float]] = defaultdict(dict)
+    rows = conn.execute(
+        f"SELECT org_code, {MONTH} AS period, AVG(value) AS value FROM facts"
+        " WHERE dataset = ? AND metric = ?"
+        f" AND {TRUST} AND org_code != ''"
+        " GROUP BY org_code, period",
+        (dataset, metric),
+    )
+    for code, period, value in rows:
+        if value is not None:
+            out[code][period] = float(value)
+    return out
+
+
 def _by_period(values: dict[str, dict[str, float]], codes: Iterable[str]) -> Series:
     wanted = set(codes)
     return {
@@ -303,11 +355,14 @@ def build_series(conn: sqlite3.Connection, codes: Iterable[str]) -> Series:
         twelve[code] = {point["period"]: point["value"] for point in _drop_implausible(points)}
     series["ae_12h"] = _by_period(twelve, codes)
     series["ae_12h_per_1000"] = _by_period(_ratios(twelve, attendances, scale=1000.0), codes)
+    series["ae_12h_share"] = _by_period(_ratios(twelve, attendances), codes)
 
     rtt_total = _sums(conn, RTT, "rtt_incomplete_pathways", "%Total number of incomplete pathways")
     rtt_within = _sums(conn, RTT, "rtt_incomplete_pathways", "%Total within 18 weeks")
     series["rtt_waiting_list"] = _by_period(rtt_total, codes)
     series["rtt_18_weeks"] = _by_period(_ratios(rtt_within, rtt_total), codes)
+    rtt52 = _sums(conn, RTT, "rtt_incomplete_pathways", "%Total 52 plus weeks")
+    series["rtt_52_share"] = _by_period(_ratios(rtt52, rtt_total), codes)
 
     cancer_patients = _sums(conn, CANCER, "cancer_patients", "62D | ALL CANCERS")
     cancer_within = _sums(conn, CANCER, "cancer_within_standard", "62D | ALL CANCERS")
@@ -326,9 +381,37 @@ def build_series(conn: sqlite3.Connection, codes: Iterable[str]) -> Series:
     series["discharge_delays"] = _by_period(
         _sums(conn, DISCHARGE, "total_bed_days_lost_due_to_delayed_discharge", "%"), codes
     )
+    discharged = _sums(conn, DISCHARGE, "number_of_patients_discharged_in_total", "%")
+    no_delay = _average(conn, DISCHARGE, "no_delay")
+    series["delayed_share"] = _by_period(
+        {
+            code: {period: 100 * (1 - value) for period, value in periods.items()}
+            for code, periods in no_delay.items()
+        },
+        codes,
+    )
+    void_beds = _sums(conn, BEDS, "ga_covid_void_beds", "Type 1")
+    series["void_share"] = _by_period(_ratios(void_beds, beds_available), codes)
     series["cancelled_operations"] = _by_period(
         _sums(conn, CANCELLED, "elective_operations_cancelled_last_minute", "%"), codes
     )
+
+    # Denominator and numerator series for funnels, flow and pressure. The keys
+    # start with __ so no page treats them as a measure.
+    admissions = _sums(
+        conn, AE, "ae_emergency_admissions", "Emergency Admissions / Total Emergency Admissions via A&E"
+    )
+    series["__attendances"] = attendances
+    series["__admissions"] = admissions
+    series["__rtt"] = rtt_total
+    series["__rtt52"] = rtt52
+    series["__cancer"] = cancer_patients
+    series["__diag"] = diag_total
+    series["__beds"] = beds_available
+    series["__occupied"] = beds_occupied
+    series["__void"] = void_beds
+    series["__discharged"] = discharged
+    series["__no_delay"] = no_delay
     return series
 
 
@@ -371,6 +454,10 @@ def measure_payload(key: str, points: list[tuple[str, float]]) -> dict[str, Any]
         "latest": latest,
         "change": change,
         "direction": _direction(definition, change),
+        "spc": insight.spc(
+            [{"period": period, "value": value} for period, value in values],
+            definition["standard"],
+        ),
     }
     return payload
 
@@ -514,6 +601,7 @@ def trust_detail(
     code: str,
     name: str,
     series: Series,
+    bundle: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     row = _provider_row(conn, code)
     measures = [
@@ -532,6 +620,20 @@ def trust_detail(
             if row[field]:
                 address.append(row[field].title())
     cqc_id = row["cqc_id"] if row else None
+    rows = insight.brief_rows(measures)
+    brief = {
+        "headline": insight.brief_headline(rows),
+        "rows": rows,
+        "movers": insight.brief_movers(rows),
+        "period": (rows[0]["period"] if rows else None),
+                    "note": (
+            "Measures publish on different lags, so each row shows its own latest month. Same "
+            "month last year is used when the series holds it. Change compares the latest month "
+            "with the month before."
+        ),
+    }
+    elective_points = series["rtt_waiting_list"].get(code, [])
+    week52_points = sorted(series["__rtt52"].get(code, {}).items())
     detail = {
         "code": code,
         "name": _display_name(code, {code: name}),
@@ -550,6 +652,11 @@ def trust_detail(
         "measures": measures,
         "comparable": comparable,
         "standards": trust_standards(measures),
+        "occupancy": insight.occupancy_insight(series["beds_occupancy"].get(code, [])),
+        "elective": insight.elective_insight(elective_points, week52_points),
+        "peers": (bundle or {}).get("peers", {}).get(code),
+        "pressure": (bundle or {}).get("pressure_by_code", {}).get(code),
+        "brief": brief,
     }
     return detail
 
@@ -668,6 +775,210 @@ def site_index(
     }
 
 
+FUNNEL_SPECS: tuple[tuple[str, str], ...] = (
+    ("ae_4h", "__attendances"),
+    ("ae_12h_share", "__attendances"),
+    ("ae_12h_per_1000", "__attendances"),
+    ("rtt_18_weeks", "__rtt"),
+    ("rtt_52_share", "__rtt"),
+    ("cancer_62d", "__cancer"),
+    ("beds_occupancy", "__beds"),
+    ("delayed_share", "__discharged"),
+    ("diagnostics_6_weeks", "__diag"),
+)
+
+DENOMINATOR_LABELS = {
+    "__attendances": "A&E attendances in the month",
+    "__rtt": "RTT pathways waiting",
+    "__cancer": "patients treated for cancer",
+    "__beds": "general and acute beds available",
+    "__discharged": "patients discharged",
+    "__diag": "patients waiting for diagnostics",
+}
+
+
+def value_at(series: Series, key: str, code: str, period: str | None) -> tuple[float | None, str | None]:
+    """The newest value no later than the month the scoreboard uses."""
+    points = series.get(key, {}).get(code)
+    if not points:
+        return None, None
+    items = sorted(points.items()) if isinstance(points, dict) else points
+    chosen: tuple[float, str] | None = None
+    for point_period, value in items:
+        if period is None or point_period <= period:
+            chosen = (float(value), point_period)
+    return chosen if chosen else (None, None)
+
+
+def latest_value(series: Series, key: str, code: str) -> float | None:
+    points = series.get(key, {}).get(code)
+    if not points:
+        return None
+    if isinstance(points, dict):
+        period = max(points)
+        return float(points[period])
+    return float(points[-1][1])
+
+
+def _sum_by_period(values: dict[str, Any]) -> dict[str, float]:
+    out: dict[str, float] = defaultdict(float)
+    for points in values.values():
+        items = points.items() if isinstance(points, dict) else points
+        for period, value in items:
+            out[period] += float(value)
+    return dict(out)
+
+
+def _ratio_by_period(
+    numerator: dict[str, float], denominator: dict[str, float], scale: float = 100.0
+) -> dict[str, float]:
+    return {
+        period: scale * numerator[period] / denominator[period]
+        for period in sorted(set(numerator) & set(denominator))
+        if denominator[period]
+    }
+
+
+def insight_bundle(series: Series, names: dict[str, str]) -> dict[str, Any]:
+    """Everything derived once for the whole trust set."""
+    codes = sorted(names)
+    funnels = []
+    for key, denominator_key in FUNNEL_SPECS:
+        definition = MEASURE_BY_KEY[key]
+        points = []
+        for code in codes:
+            value = latest_value(series, key, code)
+            denominator = latest_value(series, denominator_key, code)
+            if value is None or not denominator:
+                continue
+            points.append(
+                {
+                    "code": code,
+                    "name": names.get(code, code),
+                    "value": value,
+                    "denominator": denominator,
+                }
+            )
+        funnels.append(
+            insight.funnel(
+                key,
+                definition["label"],
+                definition["unit"],
+                definition["higher_is_better"],
+                points,
+                DENOMINATOR_LABELS.get(denominator_key, "size"),
+            )
+        )
+
+    latest = {
+        code: {key: latest_value(series, key, code) for key in MEASURE_BY_KEY} for code in codes
+    }
+    peers = [
+        {
+            "code": code,
+            "band": insight.peer_band(latest_value(series, "__attendances", code)),
+            "values": latest[code],
+        }
+        for code in codes
+    ]
+    peer_by_code = {}
+    for code in codes:
+        own = {
+            key: measure
+            for key, measure in (
+                (key, {"key": key, "label": MEASURE_BY_KEY[key]["label"], "unit": MEASURE_BY_KEY[key]["unit"], "higher_is_better": MEASURE_BY_KEY[key]["higher_is_better"], "latest": latest[code].get(key)})
+                for key in MEASURE_BY_KEY
+            )
+            if measure["latest"] is not None
+        }
+        peer_by_code[code] = insight.peer_insight(
+            code,
+            peers,
+            list(own.values()),
+            latest_value(series, "__attendances", code),
+        )
+
+    score_period = max(
+        (series["ae_4h"][code][-1][0] for code in codes if series["ae_4h"].get(code)),
+        default=None,
+    )
+    pressure_by_code = {}
+    pressure_rows = []
+    for code in codes:
+        values: dict[str, float | None] = {}
+        periods: dict[str, str | None] = {}
+        for key in ("ae_4h", "ae_12h_share", "beds_occupancy", "delayed_share"):
+            value, period = value_at(series, key, code, score_period)
+            values[key] = value
+            periods[key] = period
+        parts = insight.pressure_parts(values, periods=periods)
+        if not parts:
+            continue
+        score = sum(part["score"] for part in parts)
+        maximum = sum(part["points"] for part in parts)
+        pressure_by_code[code] = {
+            "score": score,
+            "max": maximum,
+            "ranked": None,
+            "of": 0,
+            "parts": parts,
+            "period": score_period,
+            "band": insight.pressure_band_label(score, maximum),
+        }
+        pressure_rows.append({"code": code, "name": names.get(code, code), "score": score, "max": maximum})
+
+    pressure_rows.sort(key=lambda row: (-row["score"], row["code"]))
+    for rank, row in enumerate(pressure_rows, start=1):
+        payload = pressure_by_code[row["code"]]
+        payload["ranked"] = rank
+        payload["of"] = len(pressure_rows)
+    pressure = {
+        "period": score_period,
+        "note": insight.PRESSURE_NOTE,
+        "rules": [dict(rule) for rule in insight.PRESSURE_RULES],
+        "not_scored": [dict(item) for item in insight.NOT_SCORED],
+        "trusts": [
+            {**row, "ranked": pressure_by_code[row["code"]]["ranked"]} for row in pressure_rows
+        ],
+    }
+
+    flow_series = {
+        "attendances": _sum_by_period(series["__attendances"]),
+        "admissions": _sum_by_period(series["__admissions"]),
+        "occupancy": _ratio_by_period(
+            _sum_by_period(series["__occupied"]), _sum_by_period(series["__beds"])
+        ),
+        "delayed": _ratio_by_period(
+            {
+                period: sum(
+                    ((1 - frame[period]) * float(series["__discharged"].get(code, {}).get(period, 0)))
+                    for code, frame in series["__no_delay"].items()
+                    if period in frame
+                )
+                for period in {p for frame in series["__no_delay"].values() for p in frame}
+            },
+            _sum_by_period(series["__discharged"]),
+        ),
+        "twelve_hours": _sum_by_period(series["ae_12h"]),
+        "cancelled": _sum_by_period(series["cancelled_operations"]),
+    }
+    flow = insight.flow_insight(flow_series)
+
+    elective = insight.elective_insight(
+        list(_sum_by_period(series["rtt_waiting_list"]).items()),
+        list(_sum_by_period(series["__rtt52"]).items()),
+    )
+
+    return {
+        "funnels": funnels,
+        "flow": flow,
+        "pressure": pressure,
+        "elective": elective,
+        "peers": peer_by_code,
+        "pressure_by_code": pressure_by_code,
+    }
+
+
 # --------------------------------------------------------------------------
 # Files
 
@@ -704,7 +1015,16 @@ def write_public(conn: sqlite3.Connection, out: Path) -> dict[str, Any]:
     if not names:
         raise SystemExit("no trusts found: is the facts table loaded?")
     series = build_series(conn, names)
+    bundle = insight_bundle(series, names)
     index = site_index(conn, latest, names, series)
+    index.update(
+        {
+            "funnels": bundle["funnels"],
+            "flow": bundle["flow"],
+            "pressure": bundle["pressure"],
+            "elective": bundle["elective"],
+        }
+    )
 
     data_dir = out / "data"
     trust_dir = data_dir / "trusts"
@@ -716,7 +1036,7 @@ def write_public(conn: sqlite3.Connection, out: Path) -> dict[str, Any]:
         json.dumps(index, separators=(",", ":")), encoding="utf-8"
     )
     for code in sorted(names):
-        detail = trust_detail(conn, code, names[code], series)
+        detail = trust_detail(conn, code, names[code], series, bundle)
         (trust_dir / f"{code}.json").write_text(
             json.dumps(detail, separators=(",", ":")), encoding="utf-8"
         )

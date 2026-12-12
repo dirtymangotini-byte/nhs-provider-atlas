@@ -94,6 +94,7 @@ export type GlanceMeasure = {
   change: number | null;
   direction: string;
   period: string | null;
+  spc?: Spc | null;
 };
 
 export type GlanceTrust = {
@@ -202,6 +203,10 @@ export type SiteIndex = {
   datasets: DatasetMeta[];
   movers: MoverGroup[];
   trusts: TrustSummary[];
+  funnels?: Funnel[];
+  flow?: Flow;
+  pressure?: Pressure;
+  elective?: Elective;
 };
 
 export type TrustPoint = [string, number];
@@ -217,6 +222,7 @@ export type TrustMeasure = {
   latest: number | null;
   change: number | null;
   direction: 'improving' | 'worsening' | 'flat' | 'no comparison';
+  spc?: Spc | null;
 };
 
 export type TrustStandard = {
@@ -248,6 +254,185 @@ export type TrustDetail = {
   measures: TrustMeasure[];
   comparable: TrustMeasure[];
   standards: TrustStandard[];
+  occupancy?: Occupancy;
+  elective?: Elective;
+  peers?: Peers;
+  pressure?: TrustPressure;
+  brief?: Brief;
+};
+
+/* ---------- Insight: SPC, funnels, flow, pressure, peers ---------- */
+
+export type SpcPoint = { period: string; value: number; flags: string[] };
+
+export type Spc = {
+  centre: number;
+  ucl: number;
+  lcl: number;
+  sigma: number;
+  target: number | null;
+  flags: { period: string; kind: string; text: string }[];
+  points: SpcPoint[];
+  method: string;
+};
+
+export type OccupancyBand = 'low' | 'watch' | 'high' | 'full';
+
+export type Occupancy = {
+  value: number | null;
+  band: OccupancyBand | null;
+  band_label: string;
+  months_above_92: number | null;
+  months_checked: number;
+  thresholds: { value: number; label: string; source: string }[];
+  note: string;
+};
+
+export type Elective = {
+  waiting: number | null;
+  week52_share: number | null;
+  week52_count: number | null;
+  change: number | null;
+  reduction_per_month: number | null;
+  time_to_clear_months: number | null;
+  period: string | null;
+  basis: string;
+};
+
+export type PeerRow = {
+  key: string;
+  label: string;
+  unit: string;
+  value: number;
+  higher_is_better: boolean;
+  percentile: number;
+  median: number;
+};
+
+export type Peers = {
+  band: string;
+  size: number;
+  attendances: number | null;
+  rows: PeerRow[];
+  note: string;
+};
+
+export type PressurePart = {
+  key: string;
+  label: string;
+  value: number | null;
+  unit: string;
+  score: number | null;
+  points: number;
+  rule: string;
+  source: string;
+  period?: string | null;
+};
+
+export type TrustPressure = {
+  score: number;
+  max: number;
+  ranked: number | null;
+  of: number;
+  parts: PressurePart[];
+  period: string | null;
+  band: string;
+};
+
+export type PressureRule = {
+  key: string;
+  label: string;
+  unit: string;
+  points: number;
+  source: string;
+  bands: { up_to: number; score: number; text: string }[];
+};
+
+export type Pressure = {
+  period: string | null;
+  note: string;
+  rules: PressureRule[];
+  not_scored?: { label: string; why: string }[];
+  trusts: { code: string; name: string; score: number; max: number; ranked: number }[];
+};
+
+export type FlowStage = {
+  key: string;
+  label: string;
+  unit: string;
+  short: string;
+  note: string;
+  source: string;
+  standard: string | null;
+  values: Record<string, number | null>;
+};
+
+export type FlowMonth = {
+  period: string;
+  block: string | null;
+  sentence: string;
+};
+
+export type Flow = {
+  period: string | null;
+  months: FlowMonth[];
+  stages: FlowStage[];
+  note: string;
+  sources: string;
+};
+
+export type FunnelPoint = {
+  code: string;
+  name: string;
+  value: number;
+  denominator: number;
+  outside: 0 | 1 | 2;
+};
+
+export type Funnel = {
+  key: string;
+  label: string;
+  unit: string;
+  higher_is_better: boolean;
+  average: number;
+  z: number[];
+  points: FunnelPoint[];
+  outside_95?: number;
+  outside_998?: number;
+  spread_note?: string | null;
+  denominator_label: string;
+  note: string;
+};
+
+export type BriefRow = {
+  key: string;
+  label: string;
+  unit: string;
+  latest: number | null;
+  previous: number | null;
+  year_ago: number | null;
+  change: number | null;
+  year_change: number | null;
+  period: string | null;
+  year_period: string | null;
+  higher_is_better?: boolean | null;
+};
+
+export type BriefMover = {
+  key: string;
+  label: string;
+  unit: string;
+  change: number;
+  direction: string;
+  period: string;
+};
+
+export type Brief = {
+  headline: string[];
+  rows: BriefRow[];
+  movers: BriefMover[];
+  period: string | null;
+  note: string;
 };
 
 export type Districts = {
