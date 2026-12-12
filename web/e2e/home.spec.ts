@@ -8,7 +8,7 @@ test('rank every trust, and keep the sort in the address', async ({ page }) => {
   await expect(table.locator('tbody tr').first().locator('.rank-number')).toHaveText('1');
   await expect(table.locator('tbody tr').first().locator('.rank-pressure')).toHaveText('16');
 
-  await page.getByLabel('Sort by').selectOption('ae_4h');
+  await page.locator('.rank-picker select').selectOption('ae_4h');
   await expect(page).toHaveURL(/\?sort=ae_4h&order=asc/);
   await expect(table.locator('th.rank-ae_4h')).toHaveAttribute('aria-sort', 'ascending');
   const first = Number.parseFloat(
@@ -19,7 +19,7 @@ test('rank every trust, and keep the sort in the address', async ({ page }) => {
   );
   expect(first).toBeLessThanOrEqual(second);
 
-  await page.goto('/?sort=rtt_18_weeks&order=desc');
+  await page.goto('/#/?sort=rtt_18_weeks&order=desc');
   await expect(page.locator('.rank-table th.rank-rtt_18_weeks')).toHaveAttribute(
     'aria-sort',
     'descending',

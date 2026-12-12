@@ -23,6 +23,18 @@ export const PRESSURE_METRIC: RankingMetric = {
   higher_is_better: false,
 };
 
+const TABLE_LABELS: Record<string, string> = {
+  ae_4h: 'A&E 4h',
+  ae_12h_share: '12h share',
+  ae_12h_per_1000: '12h rate',
+  rtt_18_weeks: 'RTT 18w',
+  rtt_52_share: 'RTT 52w',
+  cancer_62d: 'Cancer',
+  diagnostics_6_weeks: 'Diag 6w',
+  beds_occupancy: 'Beds',
+  delayed_share: 'Late disc.',
+};
+
 /** Pressure first, then every measure that has a trust-by-trust funnel. */
 export function rankingMetrics(index: SiteIndex | undefined): RankingMetric[] {
   if (!index) return [PRESSURE_METRIC];
@@ -32,7 +44,7 @@ export function rankingMetrics(index: SiteIndex | undefined): RankingMetric[] {
     .map((measure) => ({
       key: measure.key,
       label: measure.label,
-      short: measure.short,
+      short: TABLE_LABELS[measure.key] ?? measure.short,
       unit: measure.unit,
       higher_is_better: measure.higher_is_better,
     }));
