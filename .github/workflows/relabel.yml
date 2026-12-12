@@ -1,0 +1,43 @@
+name: Rename the NOF scoring rules
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Rename the rules in the registry
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('atlas/stats/nof.py')
+          s = p.read_text()
+          s = s.replace('"label": "Target and spread"', '"label": "National standard"')
+          s = s.replace('"label": "Floor and spread"', '"label": "Inverted floor"')
+          s = s.replace('"label": "Even spread"', '"label": "Scaled rank"')
+          p.write_text(s)
+          PY
+          grep -n 'label.*National standard\|label.*Inverted floor\|label.*Scaled rank' atlas/stats/nof.py
+
+      - name: Test the registry
+        run: |
+          pip install -e ".[dev]"
+          python3 -m pytest tests/test_nof.py -q
+
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add atlas/stats/nof.py
+          git commit -m "Name the scoring rules as the method manual does"
+          git push origin HEAD:main
