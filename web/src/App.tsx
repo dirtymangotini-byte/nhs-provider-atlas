@@ -9,6 +9,7 @@ import { DownloadsPage } from './pages/DownloadsPage';
 import { FlowPage } from './pages/FlowPage';
 import { FreshnessPage } from './pages/FreshnessPage';
 import { WatchPage } from './pages/WatchPage';
+import { InternationalPage } from './pages/InternationalPage';
 import { PressurePage } from './pages/PressurePage';
 import { SystemDetailPage } from './pages/SystemDetailPage';
 import { SystemsPage } from './pages/SystemsPage';
@@ -49,6 +50,7 @@ export function App() {
         <Route path="systems/:code" element={<SystemDetailPage />} />
         <Route path="freshness" element={<FreshnessPage />} />
         <Route path="watch" element={<WatchPage />} />
+        <Route path="international" element={<InternationalPage />} />
         <Route path="standards" element={<StandardsPage />} />
         <Route path="postcode" element={<PostcodePage />} />
         <Route path="downloads" element={<DownloadsPage />} />

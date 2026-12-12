@@ -265,6 +265,10 @@ export function AtAGlancePage() {
         </p>
       </header>
 
+      <p className="fine">
+        <Link to="/international">How does the UK compare internationally? See How England compares →</Link>
+      </p>
+
       <section className="glance-headline" aria-label="Headline numbers">
         {data.headline.map((item) => (
           <div className="glance-stat" key={item.key}>

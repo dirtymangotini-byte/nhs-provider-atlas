@@ -30,9 +30,9 @@ Every page in the static build:
 `#/coverage` Coverage · `#/at-a-glance` NHS at a glance · `#/trusts` Trusts ·
 `#/trusts/<code>` one trust · `#/trusts/<code>/brief` printable brief ·
 `#/flow` Flow · `#/pressure` Pressure · `#/systems` Systems ·
-`#/systems/<code>` one ICB or region · `#/watch` Watch · `#/standards`
-Standards · `#/postcode` Postcode · `#/downloads` Downloads · `#/freshness`
-Freshness · `#/api` API.
+`#/systems/<code>` one ICB or region · `#/watch` Watch · `#/international`
+How England compares · `#/standards` Standards · `#/postcode` Postcode ·
+`#/downloads` Downloads · `#/freshness` Freshness · `#/api` API.
 
 - **Map** of every provider with a postcode coordinate, coloured by type, with a
   clickable legend and bounding-box search.
@@ -74,6 +74,11 @@ the same payload at `GET /at-a-glance`.
 - **Watch** (`#/watch`): every trust ranked by how many of our measures are
   worse than the national figure for the same month, the top 20 as cards with
   the worst two named, filterable by region and ICB.
+- **International** (`#/international`): five OECD comparisons (beds, length of
+  stay, avoidable admissions and 30-day mortality after heart attack and
+  stroke), each with the UK, the OECD average and the comparator countries the
+  note holds, the source beside every figure and a plain takeaway. It also says
+  what the source cannot supply.
 - **Freshness** (`#/freshness`): every dataset, the latest month it holds, the
   usual release rule, the expected next date and days since the latest month
   ended, oldest first.
@@ -346,6 +351,12 @@ builds and deploys `web/dist` on push to `main`
 - **It is not complete.** 14 of 65 statistics work areas are loaded. Measures
   that cannot be computed from the files we hold are shown greyed with the file
   that would supply them, not filled in.
+- **The international page is context, not a trust measure.** It uses OECD
+  Health at a Glance 2025 figures for 2023. The note reports the United Kingdom,
+  not England alone, so the page says United Kingdom. It covers five measures
+  only: beds, length of stay, avoidable admissions and 30-day mortality after
+  heart attack and stroke. It has no day surgery or international occupancy
+  comparison because the note does not hold those figures.
 
 ## Data sources and licences
 

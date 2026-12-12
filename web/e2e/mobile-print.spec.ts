@@ -14,6 +14,7 @@ const PHONE_ROUTES = [
   '/systems',
   '/systems/QPM',
   '/watch',
+  '/international',
   '/standards',
   '/postcode',
   '/downloads',
