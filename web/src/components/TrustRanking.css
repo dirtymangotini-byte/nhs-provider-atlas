@@ -221,6 +221,9 @@
   }
 
   .rank-table th {
+    position: sticky;
+    top: var(--sticky-rule-top);
+    z-index: 3;
     font-size: 8.5px;
   }
 }

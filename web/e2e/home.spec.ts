@@ -121,6 +121,12 @@ test('the homepage works on a 390px phone', async ({ page }) => {
   await expect(page.locator('.rank-table .rank-pressure').first()).toBeVisible();
   await expect(page.locator('.rank-table .rank-ae_4h').first()).toBeHidden();
 
+  const header = await page
+    .locator('.rank-table thead th')
+    .first()
+    .evaluate((element) => getComputedStyle(element).position);
+  expect(header).toBe('sticky');
+
   const input = await page.getByLabel('Trust name or ODS code').boundingBox();
   expect(input?.height ?? 0).toBeGreaterThanOrEqual(44);
 });
