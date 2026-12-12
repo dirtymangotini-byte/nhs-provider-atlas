@@ -783,7 +783,9 @@ def write_payload(public_dir: Path) -> dict[str, Any]:
         "generated": payload["generated"],
         "summary": payload["summary"],
         "national": payload["scopes"]["national"],
-        "icbs": len(payload["scopes"]["icbs"]),
+        "icbs": sum(
+            1 for item in payload["scopes"]["icbs"] if item["code"] != "__none__"
+        ),
         "regions": len(payload["scopes"]["regions"]),
         "detail_dir": payload["detail_dir"],
     }
