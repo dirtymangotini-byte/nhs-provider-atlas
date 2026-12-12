@@ -106,6 +106,7 @@
 
 @media (max-width: 720px) {
   .site-count-unit {
+    display: inline;
     color: var(--ink-3);
     font-size: 11px;
   }
