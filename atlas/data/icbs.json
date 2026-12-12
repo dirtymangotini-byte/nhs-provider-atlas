@@ -1,0 +1,1296 @@
+{
+ "source": "NHS England Organisation Data Service trust reference (etr) and ICB reference",
+ "fetched": "2026-12-12",
+ "icbs": [
+  {
+   "code": "QOX",
+   "name": "NHS Bath And North East Somerset, Swindon And Wiltshire Integrated Care Board",
+   "status": "Active",
+   "statutory_from": "2026-04-01"
+  },
+  {
+   "code": "QHG",
+   "name": "NHS Bedfordshire, Luton And Milton Keynes Integrated Care Board",
+   "status": "Abolished",
+   "abolished_on": "2026-04-01"
+  },
+  {
+   "code": "QHL",
+   "name": "NHS Birmingham And Solihull Integrated Care Board",
+   "status": "Active",
+   "statutory_from": "2026-04-01"
+  },
+  {
+   "code": "QUA",
+   "name": "NHS Black Country Integrated Care Board",
+   "status": "Active",
+   "statutory_from": "2026-04-01"
+  },
+  {
+   "code": "QUY",
+   "name": "NHS Bristol, North Somerset And South Gloucestershire Integrated Care Board",
+   "status": "Active",
+   "statutory_from": "2026-04-01"
+  },
+  {
+   "code": "QU9",
+   "name": "NHS Buckinghamshire, Oxfordshire And Berkshire West Integrated Care Board",
+   "status": "Abolished",
+   "abolished_on": "2026-04-01"
+  },
+  {
+   "code": "QUE",
+   "name": "NHS Cambridgeshire And Peterborough Integrated Care Board",
+   "status": "Abolished",
+   "abolished_on": "2026-04-01"
+  },
+  {
+   "code": "S1Y5D",
+   "name": "NHS Central East Integrated Care Board",
+   "status": "Active",
+   "statutory_from": "2026-04-01"
+  },
+  {
+   "code": "QYG",
+   "name": "NHS Cheshire And Merseyside Integrated Care Board",
+   "status": "Active",
+   "statutory_from": "2026-04-01"
+  },
+  {
+   "code": "QT6",
+   "name": "NHS Cornwall And The Isles Of Scilly Integrated Care Board",
+   "status": "Active",
+   "statutory_from": "2026-04-01"
+  },
+  {
+   "code": "QWU",
+   "name": "NHS Coventry And Warwickshire Integrated Care Board",
+   "status": "Active",
+   "statutory_from": "2026-04-01"
+  },
+  {
+   "code": "QJ2",
+   "name": "NHS Derby And Derbyshire Integrated Care Board",
+   "status": "Active",
+   "statutory_from": "2026-04-01"
+  },
+  {
+   "code": "QJK",
+   "name": "NHS Devon Integrated Care Board",
+   "status": "Active",
+   "statutory_from": "2026-04-01"
+  },
+  {
+   "code": "QVV",
+   "name": "NHS Dorset Integrated Care Board",
+   "status": "Active",
+   "statutory_from": "2026-04-01"
+  },
+  {
+   "code": "D7T5G",
+   "name": "NHS Essex Integrated Care Board",
+   "status": "Active",
+   "statutory_from": "2026-04-01"
+  },
+  {
+   "code": "QNQ",
+   "name": "NHS Frimley Integrated Care Board",
+   "status": "Abolished",
+   "abolished_on": "2026-04-01"
+  },
+  {
+   "code": "QR1",
+   "name": "NHS Gloucestershire Integrated Care Board",
+   "status": "Active",
+   "statutory_from": "2026-04-01"
+  },
+  {
+   "code": "QOP",
+   "name": "NHS Greater Manchester Integrated Care Board",
+   "status": "Active",
+   "statutory_from": "2026-04-01"
+  },
+  {
+   "code": "QRL",
+   "name": "NHS Hampshire And Isle Of Wight Integrated Care Board",
+   "status": "Active",
+   "statutory_from": "2026-04-01"
+  },
+  {
+   "code": "QGH",
+   "name": "NHS Herefordshire And Worcestershire Integrated Care Board",
+   "status": "Active",
+   "statutory_from": "2026-04-01"
+  },
+  {
+   "code": "QM7",
+   "name": "NHS Hertfordshire And West Essex Integrated Care Board",
+   "status": "Abolished",
+   "abolished_on": "2026-04-01"
+  },
+  {
+   "code": "QOQ",
+   "name": "NHS Humber And North Yorkshire Integrated Care Board",
+   "status": "Active",
+   "statutory_from": "2026-04-01"
+  },
+  {
+   "code": "QKS",
+   "name": "NHS Kent And Medway Integrated Care Board",
+   "status": "Active",
+   "statutory_from": "2026-04-01"
+  },
+  {
+   "code": "QE1",
+   "name": "NHS Lancashire And South Cumbria Integrated Care Board",
+   "status": "Active",
+   "statutory_from": "2026-04-01"
+  },
+  {
+   "code": "QK1",
+   "name": "NHS Leicester, Leicestershire And Rutland Integrated Care Board",
+   "status": "Active",
+   "statutory_from": "2026-04-01"
+  },
+  {
+   "code": "QJM",
+   "name": "NHS Lincolnshire Integrated Care Board",
+   "status": "Active",
+   "statutory_from": "2026-04-01"
+  },
+  {
+   "code": "QH8",
+   "name": "NHS Mid And South Essex Integrated Care Board",
+   "status": "Abolished",
+   "abolished_on": "2026-04-01"
+  },
+  {
+   "code": "T6Y0W",
+   "name": "NHS Norfolk And Suffolk Integrated Care Board",
+   "status": "Active",
+   "statutory_from": "2026-04-01"
+  },
+  {
+   "code": "QMM",
+   "name": "NHS Norfolk And Waveney Integrated Care Board",
+   "status": "Abolished",
+   "abolished_on": "2026-04-01"
+  },
+  {
+   "code": "QMJ",
+   "name": "NHS North Central London Integrated Care Board",
+   "status": "Abolished",
+   "abolished_on": "2026-04-01"
+  },
+  {
+   "code": "QHM",
+   "name": "NHS North East And North Cumbria Integrated Care Board",
+   "status": "Active",
+   "statutory_from": "2026-04-01"
+  },
+  {
+   "code": "QMF",
+   "name": "NHS North East London Integrated Care Board",
+   "status": "Active",
+   "statutory_from": "2026-04-01"
+  },
+  {
+   "code": "QRV",
+   "name": "NHS North West London Integrated Care Board",
+   "status": "Abolished",
+   "abolished_on": "2026-04-01"
+  },
+  {
+   "code": "QPM",
+   "name": "NHS Northamptonshire Integrated Care Board",
+   "status": "Active",
+   "statutory_from": "2026-04-01"
+  },
+  {
+   "code": "QT1",
+   "name": "NHS Nottingham And Nottinghamshire Integrated Care Board",
+   "status": "Active",
+   "statutory_from": "2026-04-01"
+  },
+  {
+   "code": "QOC",
+   "name": "NHS Shropshire, Telford And Wrekin Integrated Care Board",
+   "status": "Active",
+   "statutory_from": "2026-04-01"
+  },
+  {
+   "code": "QSL",
+   "name": "NHS Somerset Integrated Care Board",
+   "status": "Active",
+   "statutory_from": "2026-04-01"
+  },
+  {
+   "code": "QKK",
+   "name": "NHS South East London Integrated Care Board",
+   "status": "Active",
+   "statutory_from": "2026-04-01"
+  },
+  {
+   "code": "QWE",
+   "name": "NHS South West London Integrated Care Board",
+   "status": "Active",
+   "statutory_from": "2026-04-01"
+  },
+  {
+   "code": "QF7",
+   "name": "NHS South Yorkshire Integrated Care Board",
+   "status": "Active",
+   "statutory_from": "2026-04-01"
+  },
+  {
+   "code": "QNC",
+   "name": "NHS Staffordshire And Stoke-On-Trent Integrated Care Board",
+   "status": "Active",
+   "statutory_from": "2026-04-01"
+  },
+  {
+   "code": "QJG",
+   "name": "NHS Suffolk And North East Essex Integrated Care Board",
+   "status": "Abolished",
+   "abolished_on": "2026-04-01"
+  },
+  {
+   "code": "S9B9J",
+   "name": "NHS Surrey And Sussex Integrated Care Board",
+   "status": "Active",
+   "statutory_from": "2026-04-01"
+  },
+  {
+   "code": "QXU",
+   "name": "NHS Surrey Heartlands Integrated Care Board",
+   "status": "Abolished",
+   "abolished_on": "2026-04-01"
+  },
+  {
+   "code": "QNX",
+   "name": "NHS Sussex Integrated Care Board",
+   "status": "Abolished",
+   "abolished_on": "2026-04-01"
+  },
+  {
+   "code": "S0E4D",
+   "name": "NHS Thames Valley Integrated Care Board",
+   "status": "Active",
+   "statutory_from": "2026-04-01"
+  },
+  {
+   "code": "Z9B2Z",
+   "name": "NHS West And North London Integrated Care Board",
+   "status": "Active",
+   "statutory_from": "2026-04-01"
+  },
+  {
+   "code": "QWO",
+   "name": "NHS West Yorkshire Integrated Care Board",
+   "status": "Active",
+   "statutory_from": "2026-04-01"
+  }
+ ],
+ "trusts": {
+  "G6V2S": {
+   "icb": "Z9B2Z",
+   "name": "North London NHS Foundation Trust",
+   "region": "London"
+  },
+  "R0A": {
+   "icb": "QOP",
+   "name": "Manchester University NHS Foundation Trust",
+   "region": "North West"
+  },
+  "R0B": {
+   "icb": "QHM",
+   "name": "South Tyneside and Sunderland NHS Foundation Trust",
+   "region": "North East and Yorkshire"
+  },
+  "R0D": {
+   "icb": "QVV",
+   "name": "University Hospitals Dorset NHS Foundation Trust",
+   "region": "South West"
+  },
+  "R1A": {
+   "icb": "QGH",
+   "name": "Herefordshire and Worcestershire Health and Care NHS Trust",
+   "region": "Midlands"
+  },
+  "R1D": {
+   "icb": "QOC",
+   "name": "Shropshire Community Health NHS Trust",
+   "region": "Midlands"
+  },
+  "R1F": {
+   "icb": "QRL",
+   "name": "Isle of Wight NHS Trust",
+   "region": "South East"
+  },
+  "R1H": {
+   "icb": "QMF",
+   "name": "Barts Health NHS Trust",
+   "region": "London"
+  },
+  "R1K": {
+   "icb": "Z9B2Z",
+   "name": "London North West University Healthcare NHS Trust",
+   "region": "London"
+  },
+  "R1L": {
+   "icb": "D7T5G",
+   "name": "Essex Partnership University NHS Foundation Trust",
+   "region": "East of England"
+  },
+  "RA2": {
+   "icb": "S9B9J",
+   "name": "Royal Surrey NHS Foundation Trust",
+   "region": "South East"
+  },
+  "RA7": {
+   "icb": "QUY",
+   "name": "University Hospitals Bristol and Weston NHS Foundation Trust",
+   "region": "South West"
+  },
+  "RA9": {
+   "icb": "QJK",
+   "name": "Torbay and South Devon NHS Foundation Trust",
+   "region": "South West"
+  },
+  "RAE": {
+   "icb": "QWO",
+   "name": "Bradford Teaching Hospitals NHS Foundation Trust",
+   "region": "North East and Yorkshire"
+  },
+  "RAJ": {
+   "icb": "D7T5G",
+   "name": "Mid and South Essex NHS Foundation Trust",
+   "region": "East of England"
+  },
+  "RAL": {
+   "icb": "Z9B2Z",
+   "name": "Royal Free London NHS Foundation Trust",
+   "region": "London"
+  },
+  "RAN": {
+   "icb": "Z9B2Z",
+   "name": "Royal National Orthopaedic Hospital NHS Trust",
+   "region": "London"
+  },
+  "RAS": {
+   "icb": "Z9B2Z",
+   "name": "The Hillingdon Hospitals NHS Foundation Trust",
+   "region": "London"
+  },
+  "RAT": {
+   "icb": "QMF",
+   "name": "North East London NHS Foundation Trust",
+   "region": "London"
+  },
+  "RAX": {
+   "icb": "QWE",
+   "name": "Kingston and Richmond NHS Foundation Trust",
+   "region": "London"
+  },
+  "RBD": {
+   "icb": "QVV",
+   "name": "Dorset County Hospital NHS Foundation Trust",
+   "region": "South West"
+  },
+  "RBK": {
+   "icb": "QUA",
+   "name": "Walsall Healthcare NHS Trust",
+   "region": "Midlands"
+  },
+  "RBL": {
+   "icb": "QYG",
+   "name": "Wirral University Teaching Hospital NHS Foundation Trust",
+   "region": "North West"
+  },
+  "RBN": {
+   "icb": "QYG",
+   "name": "Mersey and West Lancashire Teaching Hospitals NHS Trust",
+   "region": "North West"
+  },
+  "RBQ": {
+   "icb": "QYG",
+   "name": "Liverpool Heart and Chest Hospital NHS Foundation Trust",
+   "region": "North West"
+  },
+  "RBS": {
+   "icb": "QYG",
+   "name": "Alder Hey Children's NHS Foundation Trust",
+   "region": "North West"
+  },
+  "RBT": {
+   "icb": "QYG",
+   "name": "Mid Cheshire Hospitals NHS Foundation Trust",
+   "region": "North West"
+  },
+  "RBV": {
+   "icb": "QOP",
+   "name": "The Christie NHS Foundation Trust",
+   "region": "North West"
+  },
+  "RC9": {
+   "icb": "S1Y5D",
+   "name": "Bedfordshire Hospitals NHS Foundation Trust",
+   "region": "East of England"
+  },
+  "RCB": {
+   "icb": "QOQ",
+   "name": "York and Scarborough Teaching Hospitals NHS Foundation Trust",
+   "region": "North East and Yorkshire"
+  },
+  "RCD": {
+   "icb": "QOQ",
+   "name": "Harrogate and District NHS Foundation Trust",
+   "region": "North East and Yorkshire"
+  },
+  "RCF": {
+   "icb": "QWO",
+   "name": "Airedale NHS Foundation Trust",
+   "region": "North East and Yorkshire"
+  },
+  "RCU": {
+   "icb": "QF7",
+   "name": "Sheffield Children's NHS Foundation Trust",
+   "region": "North East and Yorkshire"
+  },
+  "RCX": {
+   "icb": "T6Y0W",
+   "name": "The Queen Elizabeth Hospital, King's Lynn, NHS Foundation Trust",
+   "region": "East of England"
+  },
+  "RD1": {
+   "icb": "QOX",
+   "name": "Royal United Hospitals Bath NHS Foundation Trust",
+   "region": "South West"
+  },
+  "RD8": {
+   "icb": "S1Y5D",
+   "name": "Milton Keynes University Hospital NHS Foundation Trust",
+   "region": "East of England"
+  },
+  "RDE": {
+   "icb": "D7T5G",
+   "name": "East Suffolk and North Essex NHS Foundation Trust",
+   "region": "East of England"
+  },
+  "RDR": {
+   "icb": "S9B9J",
+   "name": "Sussex Community NHS Foundation Trust",
+   "region": "South East"
+  },
+  "RDU": {
+   "icb": "S9B9J",
+   "name": "Frimley Health NHS Foundation Trust",
+   "region": "South East"
+  },
+  "RDY": {
+   "icb": "QVV",
+   "name": "Dorset Healthcare University NHS Foundation Trust",
+   "region": "South West"
+  },
+  "REF": {
+   "icb": "QT6",
+   "name": "Royal Cornwall Hospitals NHS Trust",
+   "region": "South West"
+  },
+  "REM": {
+   "icb": "QYG",
+   "name": "Liverpool University Hospitals NHS Foundation Trust",
+   "region": "North West"
+  },
+  "REN": {
+   "icb": "QYG",
+   "name": "The Clatterbridge Cancer Centre NHS Foundation Trust",
+   "region": "North West"
+  },
+  "REP": {
+   "icb": "QYG",
+   "name": "Liverpool Women's NHS Foundation Trust",
+   "region": "North West"
+  },
+  "RET": {
+   "icb": "QYG",
+   "name": "The Walton Centre NHS Foundation Trust",
+   "region": "North West"
+  },
+  "RF4": {
+   "icb": "QMF",
+   "name": "Barking, Havering and Redbridge University Hospitals NHS Trust",
+   "region": "London"
+  },
+  "RFF": {
+   "icb": "QF7",
+   "name": "Barnsley Hospital NHS Foundation Trust",
+   "region": "North East and Yorkshire"
+  },
+  "RFR": {
+   "icb": "QF7",
+   "name": "The Rotherham NHS Foundation Trust",
+   "region": "North East and Yorkshire"
+  },
+  "RFS": {
+   "icb": "QJ2",
+   "name": "Chesterfield Royal Hospital NHS Foundation Trust",
+   "region": "Midlands"
+  },
+  "RGD": {
+   "icb": "QWO",
+   "name": "Leeds and York Partnership NHS Foundation Trust",
+   "region": "North East and Yorkshire"
+  },
+  "RGM": {
+   "icb": "S1Y5D",
+   "name": "Royal Papworth Hospital NHS Foundation Trust",
+   "region": "East of England"
+  },
+  "RGN": {
+   "icb": "S1Y5D",
+   "name": "North West Anglia NHS Foundation Trust",
+   "region": "East of England"
+  },
+  "RGP": {
+   "icb": "T6Y0W",
+   "name": "James Paget University Hospitals NHS Foundation Trust",
+   "region": "East of England"
+  },
+  "RGR": {
+   "icb": "T6Y0W",
+   "name": "West Suffolk NHS Foundation Trust",
+   "region": "East of England"
+  },
+  "RGT": {
+   "icb": "S1Y5D",
+   "name": "Cambridge University Hospitals NHS Foundation Trust",
+   "region": "East of England"
+  },
+  "RH5": {
+   "icb": "QSL",
+   "name": "Somerset NHS Foundation Trust",
+   "region": "South West"
+  },
+  "RH8": {
+   "icb": "QJK",
+   "name": "Royal Devon University Healthcare NHS Foundation Trust",
+   "region": "South West"
+  },
+  "RHA": {
+   "icb": "QT1",
+   "name": "Nottinghamshire Healthcare NHS Foundation Trust",
+   "region": "Midlands"
+  },
+  "RHM": {
+   "icb": "QRL",
+   "name": "University Hospital Southampton NHS Foundation Trust",
+   "region": "South East"
+  },
+  "RHQ": {
+   "icb": "QF7",
+   "name": "Sheffield Teaching Hospitals NHS Foundation Trust",
+   "region": "North East and Yorkshire"
+  },
+  "RHU": {
+   "icb": "QRL",
+   "name": "Portsmouth Hospitals University NHS Trust",
+   "region": "South East"
+  },
+  "RHW": {
+   "icb": "S0E4D",
+   "name": "Royal Berkshire NHS Foundation Trust",
+   "region": "South East"
+  },
+  "RJ1": {
+   "icb": "QKK",
+   "name": "Guy's and St Thomas' NHS Foundation Trust",
+   "region": "London"
+  },
+  "RJ2": {
+   "icb": "QKK",
+   "name": "Lewisham and Greenwich NHS Trust",
+   "region": "London"
+  },
+  "RJ6": {
+   "icb": "QWE",
+   "name": "Croydon Health Services NHS Trust",
+   "region": "London"
+  },
+  "RJ7": {
+   "icb": "QWE",
+   "name": "St George's University Hospitals NHS Foundation Trust",
+   "region": "London"
+  },
+  "RJ8": {
+   "icb": "QT6",
+   "name": "Cornwall Partnership NHS Foundation Trust",
+   "region": "South West"
+  },
+  "RJC": {
+   "icb": "QWU",
+   "name": "South Warwickshire University NHS Foundation Trust",
+   "region": "Midlands"
+  },
+  "RJE": {
+   "icb": "QNC",
+   "name": "University Hospitals of North Midlands NHS Trust",
+   "region": "Midlands"
+  },
+  "RJL": {
+   "icb": "QOQ",
+   "name": "Northern Lincolnshire and Goole NHS Foundation Trust",
+   "region": "North East and Yorkshire"
+  },
+  "RJN": {
+   "icb": "QYG",
+   "name": "East Cheshire NHS Trust",
+   "region": "North West"
+  },
+  "RJR": {
+   "icb": "QYG",
+   "name": "Countess of Chester Hospital NHS Foundation Trust",
+   "region": "North West"
+  },
+  "RJZ": {
+   "icb": "QKK",
+   "name": "King's College Hospital NHS Foundation Trust",
+   "region": "London"
+  },
+  "RK5": {
+   "icb": "QT1",
+   "name": "Sherwood Forest Hospitals NHS Foundation Trust",
+   "region": "Midlands"
+  },
+  "RK9": {
+   "icb": "QJK",
+   "name": "University Hospitals Plymouth NHS Trust",
+   "region": "South West"
+  },
+  "RKB": {
+   "icb": "QWU",
+   "name": "University Hospitals Coventry and Warwickshire NHS Trust",
+   "region": "Midlands"
+  },
+  "RKE": {
+   "icb": "Z9B2Z",
+   "name": "Whittington Health NHS Trust",
+   "region": "London"
+  },
+  "RKL": {
+   "icb": "Z9B2Z",
+   "name": "West London NHS Trust",
+   "region": "London"
+  },
+  "RL1": {
+   "icb": "QOC",
+   "name": "The Robert Jones and Agnes Hunt Orthopaedic Hospital NHS Foundation Trust",
+   "region": "Midlands"
+  },
+  "RL4": {
+   "icb": "QUA",
+   "name": "The Royal Wolverhampton NHS Trust",
+   "region": "Midlands"
+  },
+  "RLQ": {
+   "icb": "QGH",
+   "name": "Wye Valley NHS Trust",
+   "region": "Midlands"
+  },
+  "RLT": {
+   "icb": "QWU",
+   "name": "George Eliot Hospital NHS Trust",
+   "region": "Midlands"
+  },
+  "RLY": {
+   "icb": "QNC",
+   "name": "North Staffordshire Combined Healthcare NHS Trust",
+   "region": "Midlands"
+  },
+  "RM1": {
+   "icb": "T6Y0W",
+   "name": "Norfolk and Norwich University Hospitals NHS Foundation Trust",
+   "region": "East of England"
+  },
+  "RM3": {
+   "icb": "QOP",
+   "name": "Northern Care Alliance NHS Foundation Trust",
+   "region": "North West"
+  },
+  "RMC": {
+   "icb": "QOP",
+   "name": "Bolton NHS Foundation Trust",
+   "region": "North West"
+  },
+  "RMP": {
+   "icb": "QOP",
+   "name": "Tameside and Glossop Integrated Care NHS Foundation Trust",
+   "region": "North West"
+  },
+  "RMY": {
+   "icb": "T6Y0W",
+   "name": "Norfolk and Suffolk NHS Foundation Trust",
+   "region": "East of England"
+  },
+  "RN3": {
+   "icb": "QOX",
+   "name": "Great Western Hospitals NHS Foundation Trust",
+   "region": "South West"
+  },
+  "RN5": {
+   "icb": "QRL",
+   "name": "Hampshire Hospitals NHS Foundation Trust",
+   "region": "South East"
+  },
+  "RN7": {
+   "icb": "QKS",
+   "name": "Dartford and Gravesham NHS Trust",
+   "region": "South East"
+  },
+  "RNA": {
+   "icb": "QUA",
+   "name": "The Dudley Group NHS Foundation Trust",
+   "region": "Midlands"
+  },
+  "RNN": {
+   "icb": "QHM",
+   "name": "North Cumbria Integrated Care NHS Foundation Trust",
+   "region": "North East and Yorkshire"
+  },
+  "RNQ": {
+   "icb": "QPM",
+   "name": "Kettering General Hospital NHS Foundation Trust",
+   "region": "Midlands"
+  },
+  "RNS": {
+   "icb": "QPM",
+   "name": "Northampton General Hospital NHS Trust",
+   "region": "Midlands"
+  },
+  "RNU": {
+   "icb": "S0E4D",
+   "name": "Oxford Health NHS Foundation Trust",
+   "region": "South East"
+  },
+  "RNZ": {
+   "icb": "QOX",
+   "name": "Salisbury NHS Foundation Trust",
+   "region": "South West"
+  },
+  "RP1": {
+   "icb": "QPM",
+   "name": "Northamptonshire Healthcare NHS Foundation Trust",
+   "region": "Midlands"
+  },
+  "RP4": {
+   "icb": "Z9B2Z",
+   "name": "Great Ormond Street Hospital for Children NHS Foundation Trust",
+   "region": "London"
+  },
+  "RP5": {
+   "icb": "QF7",
+   "name": "Doncaster and Bassetlaw Teaching Hospitals NHS Foundation Trust",
+   "region": "North East and Yorkshire"
+  },
+  "RP6": {
+   "icb": "Z9B2Z",
+   "name": "Moorfields Eye Hospital NHS Foundation Trust",
+   "region": "London"
+  },
+  "RP7": {
+   "icb": "QJM",
+   "name": "Lincolnshire Partnership NHS Foundation Trust",
+   "region": "Midlands"
+  },
+  "RPA": {
+   "icb": "QKS",
+   "name": "Medway NHS Foundation Trust",
+   "region": "South East"
+  },
+  "RPC": {
+   "icb": "S9B9J",
+   "name": "Queen Victoria Hospital NHS Foundation Trust",
+   "region": "South East"
+  },
+  "RPG": {
+   "icb": "QKS",
+   "name": "Oxleas NHS Foundation Trust",
+   "region": "South East"
+  },
+  "RPY": {
+   "icb": "Z9B2Z",
+   "name": "The Royal Marsden NHS Foundation Trust",
+   "region": "London"
+  },
+  "RQ3": {
+   "icb": "QHL",
+   "name": "Birmingham Women's and Children's NHS Foundation Trust",
+   "region": "Midlands"
+  },
+  "RQM": {
+   "icb": "Z9B2Z",
+   "name": "Chelsea and Westminster Hospital NHS Foundation Trust",
+   "region": "London"
+  },
+  "RQW": {
+   "icb": "D7T5G",
+   "name": "The Princess Alexandra Hospital NHS Trust",
+   "region": "East of England"
+  },
+  "RQX": {
+   "icb": "QMF",
+   "name": "Homerton Healthcare NHS Foundation Trust",
+   "region": "London"
+  },
+  "RQY": {
+   "icb": "QWE",
+   "name": "South West London and St George's Mental Health NHS Trust",
+   "region": "London"
+  },
+  "RR7": {
+   "icb": "QHM",
+   "name": "Gateshead Health NHS Foundation Trust",
+   "region": "North East and Yorkshire"
+  },
+  "RR8": {
+   "icb": "QWO",
+   "name": "Leeds Teaching Hospitals NHS Trust",
+   "region": "North East and Yorkshire"
+  },
+  "RRE": {
+   "icb": "QNC",
+   "name": "Midlands Partnership University NHS Foundation Trust",
+   "region": "Midlands"
+  },
+  "RRF": {
+   "icb": "QOP",
+   "name": "Wrightington, Wigan and Leigh NHS Foundation Trust",
+   "region": "North West"
+  },
+  "RRJ": {
+   "icb": "QHL",
+   "name": "The Royal Orthopaedic Hospital NHS Foundation Trust",
+   "region": "Midlands"
+  },
+  "RRK": {
+   "icb": "QHL",
+   "name": "University Hospitals Birmingham NHS Foundation Trust",
+   "region": "Midlands"
+  },
+  "RRU": {
+   "icb": "QKK",
+   "name": "London Ambulance Service NHS Trust",
+   "region": "London"
+  },
+  "RRV": {
+   "icb": "Z9B2Z",
+   "name": "University College London Hospitals NHS Foundation Trust",
+   "region": "London"
+  },
+  "RT1": {
+   "icb": "S1Y5D",
+   "name": "Cambridgeshire and Peterborough NHS Foundation Trust",
+   "region": "East of England"
+  },
+  "RT2": {
+   "icb": "QOP",
+   "name": "Pennine Care NHS Foundation Trust",
+   "region": "North West"
+  },
+  "RT5": {
+   "icb": "QK1",
+   "name": "Leicestershire Partnership NHS Trust",
+   "region": "Midlands"
+  },
+  "RTD": {
+   "icb": "QHM",
+   "name": "The Newcastle Upon Tyne Hospitals NHS Foundation Trust",
+   "region": "North East and Yorkshire"
+  },
+  "RTE": {
+   "icb": "QR1",
+   "name": "Gloucestershire Hospitals NHS Foundation Trust",
+   "region": "South West"
+  },
+  "RTF": {
+   "icb": "QHM",
+   "name": "Northumbria Healthcare NHS Foundation Trust",
+   "region": "North East and Yorkshire"
+  },
+  "RTG": {
+   "icb": "QJ2",
+   "name": "University Hospitals of Derby and Burton NHS Foundation Trust",
+   "region": "Midlands"
+  },
+  "RTH": {
+   "icb": "S0E4D",
+   "name": "Oxford University Hospitals NHS Foundation Trust",
+   "region": "South East"
+  },
+  "RTK": {
+   "icb": "S9B9J",
+   "name": "Ashford and St Peter's Hospitals NHS Foundation Trust",
+   "region": "South East"
+  },
+  "RTP": {
+   "icb": "S9B9J",
+   "name": "Surrey and Sussex Healthcare NHS Trust",
+   "region": "South East"
+  },
+  "RTQ": {
+   "icb": "QR1",
+   "name": "Gloucestershire Health and Care NHS Foundation Trust",
+   "region": "South West"
+  },
+  "RTR": {
+   "icb": "QHM",
+   "name": "South Tees Hospitals NHS Foundation Trust",
+   "region": "North East and Yorkshire"
+  },
+  "RTX": {
+   "icb": "QE1",
+   "name": "University Hospitals of Morecambe Bay NHS Foundation Trust",
+   "region": "North West"
+  },
+  "RV3": {
+   "icb": "Z9B2Z",
+   "name": "Central and North West London NHS Foundation Trust",
+   "region": "London"
+  },
+  "RV5": {
+   "icb": "QKK",
+   "name": "South London and Maudsley NHS Foundation Trust",
+   "region": "London"
+  },
+  "RV9": {
+   "icb": "QOQ",
+   "name": "Humber Teaching NHS Foundation Trust",
+   "region": "North East and Yorkshire"
+  },
+  "RVJ": {
+   "icb": "QUY",
+   "name": "North Bristol NHS Trust",
+   "region": "South West"
+  },
+  "RVN": {
+   "icb": "QOX",
+   "name": "Avon and Wiltshire Mental Health Partnership NHS Trust",
+   "region": "South West"
+  },
+  "RVR": {
+   "icb": "QWE",
+   "name": "Epsom and St Helier University Hospitals NHS Trust",
+   "region": "London"
+  },
+  "RVV": {
+   "icb": "QKS",
+   "name": "East Kent Hospitals University NHS Foundation Trust",
+   "region": "South East"
+  },
+  "RVW": {
+   "icb": "QHM",
+   "name": "North Tees and Hartlepool NHS Foundation Trust",
+   "region": "North East and Yorkshire"
+  },
+  "RW1": {
+   "icb": "QRL",
+   "name": "Hampshire and Isle of Wight Healthcare NHS Foundation Trust",
+   "region": "South East"
+  },
+  "RW4": {
+   "icb": "QYG",
+   "name": "Mersey Care NHS Foundation Trust",
+   "region": "North West"
+  },
+  "RW5": {
+   "icb": "QE1",
+   "name": "Lancashire & South Cumbria NHS Foundation Trust",
+   "region": "North West"
+  },
+  "RWA": {
+   "icb": "QOQ",
+   "name": "Hull University Teaching Hospitals NHS Trust",
+   "region": "North East and Yorkshire"
+  },
+  "RWD": {
+   "icb": "QJM",
+   "name": "United Lincolnshire Teaching Hospitals NHS Trust",
+   "region": "Midlands"
+  },
+  "RWE": {
+   "icb": "QK1",
+   "name": "University Hospitals of Leicester NHS Trust",
+   "region": "Midlands"
+  },
+  "RWF": {
+   "icb": "QKS",
+   "name": "Maidstone and Tunbridge Wells NHS Trust",
+   "region": "South East"
+  },
+  "RWG": {
+   "icb": "S1Y5D",
+   "name": "West Hertfordshire Teaching Hospitals NHS Trust",
+   "region": "East of England"
+  },
+  "RWH": {
+   "icb": "S1Y5D",
+   "name": "East and North Hertfordshire Teaching NHS Trust",
+   "region": "East of England"
+  },
+  "RWJ": {
+   "icb": "QOP",
+   "name": "Stockport NHS Foundation Trust",
+   "region": "North West"
+  },
+  "RWK": {
+   "icb": "QMF",
+   "name": "East London NHS Foundation Trust",
+   "region": "London"
+  },
+  "RWP": {
+   "icb": "QGH",
+   "name": "Worcestershire Acute Hospitals NHS Trust",
+   "region": "Midlands"
+  },
+  "RWR": {
+   "icb": "S1Y5D",
+   "name": "Hertfordshire Partnership University NHS Foundation Trust",
+   "region": "East of England"
+  },
+  "RWV": {
+   "icb": "QJK",
+   "name": "Devon Partnership NHS Trust",
+   "region": "South West"
+  },
+  "RWW": {
+   "icb": "QYG",
+   "name": "Warrington and Halton Teaching Hospitals NHS Foundation Trust",
+   "region": "North West"
+  },
+  "RWX": {
+   "icb": "S0E4D",
+   "name": "Berkshire Healthcare NHS Foundation Trust",
+   "region": "South East"
+  },
+  "RWY": {
+   "icb": "QWO",
+   "name": "Calderdale and Huddersfield NHS Foundation Trust",
+   "region": "North East and Yorkshire"
+  },
+  "RX1": {
+   "icb": "QT1",
+   "name": "Nottingham University Hospitals NHS Trust",
+   "region": "Midlands"
+  },
+  "RX2": {
+   "icb": "S9B9J",
+   "name": "Sussex Partnership NHS Foundation Trust",
+   "region": "South East"
+  },
+  "RX3": {
+   "icb": "QHM",
+   "name": "Tees, Esk and Wear Valleys NHS Foundation Trust",
+   "region": "North East and Yorkshire"
+  },
+  "RX4": {
+   "icb": "QHM",
+   "name": "Cumbria, Northumberland, Tyne and Wear NHS Foundation Trust",
+   "region": "North East and Yorkshire"
+  },
+  "RX6": {
+   "icb": "QHM",
+   "name": "North East Ambulance Service NHS Foundation Trust",
+   "region": "North East and Yorkshire"
+  },
+  "RX7": {
+   "icb": "QOP",
+   "name": "North West Ambulance Service NHS Trust",
+   "region": "North West"
+  },
+  "RX8": {
+   "icb": "QWO",
+   "name": "Yorkshire Ambulance Service NHS Trust",
+   "region": "North East and Yorkshire"
+  },
+  "RX9": {
+   "icb": "QT1",
+   "name": "East Midlands Ambulance Service NHS Trust",
+   "region": "Midlands"
+  },
+  "RXA": {
+   "icb": "QYG",
+   "name": "Cheshire and Wirral Partnership NHS Foundation Trust",
+   "region": "North West"
+  },
+  "RXC": {
+   "icb": "S9B9J",
+   "name": "East Sussex Healthcare NHS Trust",
+   "region": "South East"
+  },
+  "RXE": {
+   "icb": "QF7",
+   "name": "Rotherham Doncaster and South Humber NHS Foundation Trust",
+   "region": "North East and Yorkshire"
+  },
+  "RXF": {
+   "icb": "QWO",
+   "name": "Mid Yorkshire Teaching NHS Trust",
+   "region": "North East and Yorkshire"
+  },
+  "RXG": {
+   "icb": "QWO",
+   "name": "South West Yorkshire Partnership NHS Foundation Trust",
+   "region": "North East and Yorkshire"
+  },
+  "RXK": {
+   "icb": "QUA",
+   "name": "Sandwell and West Birmingham Hospitals NHS Trust",
+   "region": "Midlands"
+  },
+  "RXL": {
+   "icb": "QE1",
+   "name": "Blackpool Teaching Hospitals NHS Foundation Trust",
+   "region": "North West"
+  },
+  "RXM": {
+   "icb": "QJ2",
+   "name": "Derbyshire Healthcare NHS Foundation Trust",
+   "region": "Midlands"
+  },
+  "RXN": {
+   "icb": "QE1",
+   "name": "Lancashire Teaching Hospitals NHS Foundation Trust",
+   "region": "North West"
+  },
+  "RXP": {
+   "icb": "QHM",
+   "name": "County Durham and Darlington NHS Foundation Trust",
+   "region": "North East and Yorkshire"
+  },
+  "RXQ": {
+   "icb": "S0E4D",
+   "name": "Buckinghamshire Healthcare NHS Trust",
+   "region": "South East"
+  },
+  "RXR": {
+   "icb": "QE1",
+   "name": "East Lancashire Hospitals NHS Trust",
+   "region": "North West"
+  },
+  "RXT": {
+   "icb": "QHL",
+   "name": "Birmingham and Solihull Mental Health NHS Foundation Trust",
+   "region": "Midlands"
+  },
+  "RXV": {
+   "icb": "QOP",
+   "name": "Greater Manchester Mental Health NHS Foundation Trust",
+   "region": "North West"
+  },
+  "RXW": {
+   "icb": "QOC",
+   "name": "The Shrewsbury and Telford Hospital NHS Trust",
+   "region": "Midlands"
+  },
+  "RXX": {
+   "icb": "S9B9J",
+   "name": "Surrey and Borders Partnership NHS Foundation Trust",
+   "region": "South East"
+  },
+  "RXY": {
+   "icb": "QKS",
+   "name": "Kent and Medway Mental Health NHS Trust",
+   "region": "South East"
+  },
+  "RY3": {
+   "icb": "T6Y0W",
+   "name": "Norfolk Community Health and Care NHS Trust",
+   "region": "East of England"
+  },
+  "RY4": {
+   "icb": "S1Y5D",
+   "name": "Hertfordshire Community NHS Trust",
+   "region": "East of England"
+  },
+  "RY5": {
+   "icb": "QJM",
+   "name": "Lincolnshire Community Health Services NHS Trust",
+   "region": "Midlands"
+  },
+  "RY6": {
+   "icb": "QWO",
+   "name": "Leeds Community Healthcare NHS Trust",
+   "region": "North East and Yorkshire"
+  },
+  "RY7": {
+   "icb": "QYG",
+   "name": "Wirral Community Health and Care NHS Foundation Trust",
+   "region": "North West"
+  },
+  "RY8": {
+   "icb": "QJ2",
+   "name": "Derbyshire Community Health Services NHS Foundation Trust",
+   "region": "Midlands"
+  },
+  "RYA": {
+   "icb": "QUA",
+   "name": "West Midlands Ambulance Service University NHS Foundation Trust",
+   "region": "Midlands"
+  },
+  "RYC": {
+   "icb": "S1Y5D",
+   "name": "East of England Ambulance Service NHS Trust",
+   "region": "East of England"
+  },
+  "RYD": {
+   "icb": "S9B9J",
+   "name": "South East Coast Ambulance Service NHS Foundation Trust",
+   "region": "South East"
+  },
+  "RYE": {
+   "icb": "S0E4D",
+   "name": "South Central Ambulance Service NHS Foundation Trust",
+   "region": "South East"
+  },
+  "RYF": {
+   "icb": "QJK",
+   "name": "South Western Ambulance Service NHS Foundation Trust",
+   "region": "South West"
+  },
+  "RYG": {
+   "icb": "QWU",
+   "name": "Coventry and Warwickshire Partnership NHS Trust",
+   "region": "Midlands"
+  },
+  "RYJ": {
+   "icb": "Z9B2Z",
+   "name": "Imperial College Healthcare NHS Trust",
+   "region": "London"
+  },
+  "RYR": {
+   "icb": "S9B9J",
+   "name": "University Hospitals Sussex NHS Foundation Trust",
+   "region": "South East"
+  },
+  "RYW": {
+   "icb": "QHL",
+   "name": "Birmingham Community Healthcare NHS Foundation Trust",
+   "region": "Midlands"
+  },
+  "RYX": {
+   "icb": "Z9B2Z",
+   "name": "Central London Community Healthcare NHS Trust",
+   "region": "London"
+  },
+  "RYY": {
+   "icb": "QKS",
+   "name": "Kent Community Health NHS Foundation Trust",
+   "region": "South East"
+  }
+ },
+ "statutory_count": 36,
+ "statutory_from": "2026-04-01",
+ "note": "The 36 active ICBs are the statutory geography from 1 April 2026. Twelve records are retained for mapping history but are not a current scope. The source is NHS England, integrated care in your area, and written ministerial statement HCWS915.",
+ "source_url": "https://www.odsdatasearchandexport.nhs.uk/api/getReport?report=etr",
+ "mapping_note": "199 of 202 providers map to a current ICB. TAD, TAH and TAJ are not in the ODS trust reference extract, so they have no ICB mapping and no inferred one."
+}

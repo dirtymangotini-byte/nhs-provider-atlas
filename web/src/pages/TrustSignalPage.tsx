@@ -65,12 +65,16 @@ export function TrustSignalPage() {
       <Link to={`/trusts/${data.code}/domains`} className="back">
         ← {data.name}: scores by domain
       </Link>
-      <p className="eyebrow">Signal · statistical process control</p>
+      <p className="eyebrow">
+        Signal · {data.provider_type_label ?? 'provider type not published'} · statistical process
+        control
+      </p>
       <h1 className="display">{data.name}</h1>
       <p className="lede">
         One series, one rule set, and a plain statement of what the signal does and does not mean.
         This is a prompt to review the data, not a verdict on the trust.
       </p>
+      {data.peer_group_note && <p className="fine">{data.peer_group_note}</p>}
 
       <div className="signal-controls">
         <label className="field">

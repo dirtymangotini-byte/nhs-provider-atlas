@@ -13,6 +13,7 @@ import {
   fetchCoverage,
   fetchEscalationSummary,
   fetchExceptionSummary,
+  fetchSiteIndex,
   fetchSources,
 } from '../api/client';
 import { CHART, chartTone } from '../lib/chartColors';
@@ -48,6 +49,11 @@ function stamp(value: string | undefined): string {
 export function CoveragePage() {
   const { data: coverage } = useQuery({ queryKey: ['coverage'], queryFn: fetchCoverage });
   const { data: sources } = useQuery({ queryKey: ['sources'], queryFn: fetchSources });
+  const { data: index } = useQuery({
+    queryKey: ['site-index'],
+    queryFn: fetchSiteIndex,
+    staleTime: Infinity,
+  });
   const { data: exceptions } = useQuery({
     queryKey: ['exception-summary'],
     queryFn: fetchExceptionSummary,
@@ -112,6 +118,10 @@ export function CoveragePage() {
   const recordsWithoutOverall =
     coverage.rating_records !== undefined ? coverage.rating_records - coverage.rated_providers : 0;
   const refreshed = longDate(coverage.refreshed);
+  const providerTypes = index?.provider_types;
+  const verification = index?.verification;
+  const crosswalk = index?.crosswalk;
+  const groupModels = index?.group_models;
 
   return (
     <div className="container page coverage-page">
@@ -128,6 +138,215 @@ export function CoveragePage() {
           <p className="coverage-refreshed">Directory refreshed {refreshed}.</p>
         )}
       </header>
+
+      {providerTypes && (
+        <section className="coverage-catchment" aria-label="NHS provider universe">
+          <div className="chart-title">
+            <h2 className="label">NHS provider universe</h2>
+            <span className="fine">
+              {formatNumber(providerTypes.universe)} providers · {providerTypes.quarter}
+            </span>
+          </div>
+          <p className="coverage-line">
+            The atlas now uses the published Oversight Framework provider universe, not only the
+            A&amp;E reporters. Every provider carries the published type: acute, specialist acute,
+            mental health and community, or ambulance. The type is used for ranking and peer
+            comparison.
+          </p>
+          <div className="table-wrap">
+            <table className="results-table coverage-data-table entity-table">
+              <caption className="fine">
+                Published provider type and the measures held for each type in this build.
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Provider type</th>
+                  <th scope="col">Providers</th>
+                  <th scope="col">Measures held</th>
+                </tr>
+              </thead>
+              <tbody>
+                {Object.entries(providerTypes.counts).map(([key, count]) => {
+                  const measures = providerTypes.measures[key] ?? [];
+                  return (
+                    <tr key={key}>
+                      <th scope="row">{providerTypes.labels[key] ?? key}</th>
+                      <td>{formatNumber(count)}</td>
+                      <td>{measures.length}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          <details className="coverage-line">
+            <summary className="label">Measures held by provider type</summary>
+            {Object.entries(providerTypes.measures).map(([key, measures]) => (
+              <p className="fine" key={key}>
+                <b>{providerTypes.labels[key] ?? key}:</b>{' '}
+                {measures.map((item) => item.label).join(' · ') || 'None held'}
+              </p>
+            ))}
+          </details>
+          <p className="fine">
+            Source:{' '}
+            <a href={providerTypes.source_urls[0]} target="_blank" rel="noreferrer">
+              {providerTypes.source}
+            </a>
+            . {providerTypes.note}
+          </p>
+          {providerTypes.no_measures.length > 0 && (
+            <p className="fine">
+              <b>{providerTypes.no_measures.length}</b>{' '}
+              {providerTypes.no_measures.length === 1 ? 'provider has' : 'providers have'} no
+              measure in the series this atlas holds. Their pages say so and show no zero and no
+              rank:{' '}
+              {providerTypes.no_measures
+                .slice(0, 8)
+                .map((item) => item.name)
+                .join(' · ')}
+              {providerTypes.no_measures.length > 8 ? ' …' : ''}
+            </p>
+          )}
+        </section>
+      )}
+
+      {crosswalk && (
+        <section className="coverage-catchment" aria-label="Boundary crosswalk">
+          <div className="chart-title">
+            <h2 className="label">Boundary crosswalk</h2>
+            <span className="fine">Change in force {longDate(crosswalk.boundary) ?? crosswalk.boundary}</span>
+          </div>
+          <p className="coverage-line">{crosswalk.note}</p>
+          <div className="table-wrap">
+            <table className="results-table coverage-data-table">
+              <caption className="fine">
+                What each series shows before and after the April 2026 ICB change.
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Series</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">What each month shows</th>
+                </tr>
+              </thead>
+              <tbody>
+                {crosswalk.series.map((row) => (
+                  <tr key={row.level}>
+                    <th scope="row">{row.label}</th>
+                    <td>{row.status.replace(/_/g, ' ')}</td>
+                    <td className="fine">{row.note}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="fine">
+            A series that crosses the boundary cannot be plotted without this flag. The atlas does
+            not rebuild an old ICB by inference. {crosswalk.future.label} is announced but is not
+            applied: {crosswalk.future.icbs.join(', ')}.{' '}
+            <a href={crosswalk.source_url} target="_blank" rel="noreferrer">
+              Source
+            </a>
+            .
+          </p>
+        </section>
+      )}
+
+      {groupModels && (
+        <section className="coverage-catchment" aria-label="Group roll-up">
+          <div className="chart-title">
+            <h2 className="label">Group roll-up</h2>
+            <span className="fine">Not built · no complete public membership list</span>
+          </div>
+          <p className="coverage-line">{groupModels.reason}</p>
+          <p className="fine">{groupModels.rule}</p>
+          <ul>
+            {groupModels.examples.map((example) => (
+              <li key={example} className="fine">
+                {example}
+              </li>
+            ))}
+          </ul>
+          <p className="fine">
+            Sources:{' '}
+            {groupModels.sources.map((source, position) => (
+              <span key={source.url}>
+                {position > 0 ? ' · ' : ''}
+                <a href={source.url} target="_blank" rel="noreferrer">
+                  {source.label}
+                </a>
+              </span>
+            ))}
+          </p>
+        </section>
+      )}
+
+      {verification && (
+        <section className="coverage-catchment" aria-label="Claim verification">
+          <div className="chart-title">
+            <h2 className="label">Claim verification</h2>
+            <span className="fine">
+              {verification.counts.confirmed} of {verification.counts.all} confirmed ·{' '}
+              {verification.counts.unverified} unverified
+            </span>
+          </div>
+          <p className="coverage-line">{verification.note}</p>
+          <div className="table-wrap">
+            <table className="results-table coverage-data-table">
+              <caption className="fine">
+                The eleven claims checked before any of them was encoded.
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">#</th>
+                  <th scope="col">Claim</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">What the source says</th>
+                  <th scope="col">Source</th>
+                </tr>
+              </thead>
+              <tbody>
+                {verification.claims.map((claim) => (
+                  <tr key={claim.id}>
+                    <th scope="row" className="mono">
+                      {claim.id}
+                    </th>
+                    <td>{claim.claim}</td>
+                    <td>{claim.status_label}</td>
+                    <td className="fine">{claim.finding}</td>
+                    <td className="fine">
+                      {claim.sources.length === 0
+                        ? 'No public source found'
+                        : claim.sources.map((source) => (
+                            <a key={source.url} href={source.url} target="_blank" rel="noreferrer">
+                              {source.label}
+                            </a>
+                          ))}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
+
+      {verification && verification.unverified.length > 0 && (
+        <section className="coverage-catchment" aria-label="Unverified, not built">
+          <div className="chart-title">
+            <h2 className="label">Unverified, not built</h2>
+            <span className="fine">Never a figure, threshold, filter or label</span>
+          </div>
+          <ul>
+            {verification.unverified.map((claim) => (
+              <li key={claim.id}>
+                <b>Claim {claim.id}:</b> {claim.claim} <span className="fine">{claim.finding}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {sources?.catchment && (
         <section className="coverage-catchment" aria-label="Catchment denominator">

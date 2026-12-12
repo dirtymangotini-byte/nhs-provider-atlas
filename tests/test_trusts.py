@@ -72,9 +72,9 @@ def conn() -> sqlite3.Connection:
     connection.close()
 
 
-def test_select_trusts_uses_latest_month_and_minimum(conn: sqlite3.Connection) -> None:
+def test_select_trusts_uses_the_published_universe_and_latest_month(conn: sqlite3.Connection) -> None:
     for code, value, period in (
-        ("RC1", 600, "2026-02"),
+        ("R1H", 600, "2026-02"),
         ("RC2", 400, "2026-02"),
         ("RC3", 900, "2026-01"),
     ):
@@ -89,7 +89,8 @@ def test_select_trusts_uses_latest_month_and_minimum(conn: sqlite3.Connection) -
         )
     period, names = trusts.select_trusts(conn)
     assert period == "2026-02"
-    assert names == {"RC1": "Example NHS Trust"}
+    assert len(names) == 202
+    assert names["R1H"] == "Barts Health NHS Trust"
 
 
 def test_ae_four_hours_is_a_percentage(conn: sqlite3.Connection) -> None:
@@ -208,8 +209,16 @@ def test_csv_header_and_rows(conn: sqlite3.Connection, tmp_path) -> None:
 
 
 def test_write_public_outputs_index_and_trust_file(conn: sqlite3.Connection, tmp_path) -> None:
-    _provider(conn, "RC1", "EXAMPLE NHS TRUST")
-    _fact(conn, trusts.AE, "ae_attendances", "A&E attendances / Total attendances", 1000, "2026-02")
+    _provider(conn, "R1H", "EXAMPLE NHS TRUST")
+    _fact(
+        conn,
+        trusts.AE,
+        "ae_attendances",
+        "A&E attendances / Total attendances",
+        1000,
+        "2026-02",
+        code="R1H",
+    )
     _fact(
         conn,
         trusts.AE,
@@ -217,15 +226,18 @@ def test_write_public_outputs_index_and_trust_file(conn: sqlite3.Connection, tmp
         "A&E attendances less than 4 hours from arrival to admission, transfer or discharge / Total Attendances < 4 hours",
         920,
         "2026-02",
+        code="R1H",
     )
     result = trusts.write_public(conn, tmp_path)
-    assert result["trusts"] == 1
+    assert result["trusts"] == 202
     index = json.loads((tmp_path / "data" / "index.json").read_text())
-    assert index["trust_count"] == 1
-    assert index["trusts"][0]["name"] == "Example NHS Trust"
-    assert index["coverage"]["parsed_areas"] == 1
-    detail = json.loads((tmp_path / "data" / "trusts" / "RC1.json").read_text())
-    assert detail["name"] == "Example NHS Trust"
-    assert detail["standards"][0]["met"] is True
+    assert index["trust_count"] == 202
+    example = next(row for row in index["trusts"] if row["code"] == "R1H")
+    assert example["name"] == "Barts Health NHS Trust"
+    assert example["provider_type"] == "acute"
+    assert index["coverage"]["parsed_areas"] >= 1
+    detail = json.loads((tmp_path / "data" / "trusts" / "R1H.json").read_text())
+    assert detail["name"] == "Barts Health NHS Trust"
+    assert detail["has_published_measures"] is True
     assert (tmp_path / "data" / "districts.json").exists()
     assert (tmp_path / "downloads" / "ae.csv").exists()

@@ -227,6 +227,57 @@ export function SystemsPage() {
         </p>
       </section>
 
+      {systems.clusters && systems.clusters.length > 0 && (
+        <section aria-label="Shared-leadership clusters">
+          <div className="chart-title">
+            <h2 className="label">Shared-leadership clusters</h2>
+            <span className="fine">Management grouping, not statute</span>
+          </div>
+          <p className="fine">
+            These are the nine published clusters covering 20 ICBs. Clustered ICBs remain separate
+            legal entities with separate financial allocations. This is not a statutory geography
+            and must not be read as one.
+          </p>
+          <div className="table-wrap">
+            <table className="results-table sys-table">
+              <thead>
+                <tr>
+                  <th scope="col">Cluster</th>
+                  <th scope="col">Member ICBs</th>
+                  <th scope="col">Providers</th>
+                  <th scope="col">Pressure</th>
+                </tr>
+              </thead>
+              <tbody>
+                {systems.clusters.map((cluster) => (
+                  <tr key={cluster.code}>
+                    <td className="name-cell">{cluster.name}</td>
+                    <td className="fine">
+                      {(cluster.members ?? []).map((member) => member.name).join(' · ')}
+                    </td>
+                    <td>{cluster.trust_count}</td>
+                    <td className="sys-pressure">{pressureText(cluster)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {systems.cluster_source && (
+            <p className="fine">
+              Source:{' '}
+              {systems.cluster_source_url ? (
+                <a href={systems.cluster_source_url} target="_blank" rel="noreferrer">
+                  {systems.cluster_source}
+                </a>
+              ) : (
+                systems.cluster_source
+              )}
+              .
+            </p>
+          )}
+        </section>
+      )}
+
       <section aria-label="Spread inside the ICB">
         <div className="chart-title">
           <h2 className="label">Spread inside the ICB</h2>

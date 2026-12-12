@@ -299,7 +299,7 @@ export function ScopeBar() {
                 </option>
               ))}
             </optgroup>
-            <optgroup label="ICBs">
+            <optgroup label={`ICBs · ${index?.systems?.icbs.length ?? 36} statutory`}>
               {(index?.systems?.icbs ?? []).map((item) => (
                 <option key={item.code} value={`icb:${item.code}`}>
                   {item.name}

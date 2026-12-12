@@ -16,7 +16,10 @@ import statistics
 from pathlib import Path
 from typing import Any
 
+from atlas.stats import crosswalk, provider_types
+
 ICB_FILE = Path(__file__).resolve().parent.parent / "data" / "icbs.json"
+CLUSTER_FILE = Path(__file__).resolve().parent.parent / "data" / "icb-clusters.json"
 
 # NHS England's estimate of the average additional daily cost of a patient's
 # use of hospital services, used by the NAO to value delayed discharge.
@@ -100,6 +103,12 @@ NO_OVERSIGHT = (
     "Diagnostics waiting 6+ weeks",
     "Cancer 28-day faster diagnosis",
 )
+
+
+def load_clusters() -> dict[str, Any]:
+    if not CLUSTER_FILE.exists():
+        return {"clusters": []}
+    return json.loads(CLUSTER_FILE.read_text(encoding="utf-8"))
 
 
 def load_mapping() -> dict[str, Any]:
@@ -368,6 +377,40 @@ def build_systems(
     for rank, item in enumerate(regions, start=1):
         item["ranked"] = rank
 
+    cluster_source = load_clusters()
+    clusters = []
+    for cluster in cluster_source.get("clusters", []):
+        members = set(cluster.get("members", []))
+        codes = [code for code in names if (trust_map.get(code) or {}).get("icb") in members]
+        clusters.append(
+            {
+                "code": f"cluster-{cluster['id']}",
+                "id": cluster["id"],
+                "name": cluster["name"],
+                "members": [
+                    {
+                        "code": member,
+                        "name": next(
+                            (
+                                item["name"]
+                                for item in mapping.get("icbs", [])
+                                if item["code"] == member
+                            ),
+                            member,
+                        ),
+                    }
+                    for member in cluster.get("members", [])
+                ],
+                "trust_count": len(codes),
+                "measures": area_measures(series, codes, names),
+                "pressure": pressure_average(codes),
+                "pressure_max": pressure_max(codes),
+                "statute": False,
+                "management_only": True,
+            }
+        )
+    clusters.sort(key=lambda item: item["name"])
+
     bed_periods = set()
     for frame in series.get("discharge_delays", {}).values():
         items = frame.items() if isinstance(frame, dict) else frame
@@ -394,15 +437,21 @@ def build_systems(
         "delayed": delayed,
         "icbs": icbs,
         "regions": regions,
+        "clusters": clusters,
+        "cluster_source": cluster_source.get("source"),
+        "cluster_source_url": cluster_source.get("source_url"),
+        "cluster_note": cluster_source.get("note"),
+        "crosswalk": crosswalk.payload(),
         "unmapped": unmapped,
         "mapping_source": mapping.get("source", ""),
         "mapping_fetched": mapping.get("fetched", ""),
         "note": (
-            f"Rolled up from {len(names) - len(unmapped)} of {len(names)} trusts using the NHS "
-            "England Organisation Data Service trust-to-ICB mapping. "
-            f"{len(unmapped)} independent providers have no ICB in that mapping, so they appear "
-            "in the region view only where the provider record holds a region. Community health "
-            "waits are published nationally here, not by trust or ICB, so they are not rolled up."
+            f"Rolled up from {len(names) - len(unmapped)} of {len(names)} providers using the "
+            "NHS England Organisation Data Service trust-to-ICB mapping. "
+            f"{len(unmapped)} providers have no ICB in that mapping, so they appear in the "
+            "region view only where the provider record holds a region. A cluster row is a "
+            "shared-leadership arrangement, not a statutory ICB. Community health waits are "
+            "published nationally here, not by trust or ICB, so they are not rolled up."
         ),
         "nao": NAO_CONTEXT,
         "cost_per_bed_day": COST_PER_BED_DAY,
@@ -451,11 +500,14 @@ def system_detail(
     rows = []
     for trust_code in sorted(codes, key=lambda item: names.get(item, item)):
         entry = trust_map.get(trust_code, {})
+        kind = provider_types.for_code(trust_code) or {}
         rows.append(
             {
                 "code": trust_code,
                 "name": names.get(trust_code, trust_code),
-                "region": entry.get("region"),
+                "provider_type": kind.get("provider_type"),
+                "provider_type_label": provider_types.label(kind.get("provider_type")),
+                "region": entry.get("region") or kind.get("region"),
                 "icb": entry.get("name"),
                 "measures": {
                     spec["key"]: (

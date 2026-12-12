@@ -9,7 +9,7 @@ import { RatingBadge } from '../components/RatingBadge';
 import { SpcChart } from '../components/SpcChart';
 import { TrustSites } from '../components/TrustSites';
 import { TrustTrend } from '../components/TrustTrend';
-import { formatNumber, statusLabel, typeLabel } from '../lib/format';
+import { formatNumber, providerTypeLabel, statusLabel, typeLabel } from '../lib/format';
 import { regionForName, scopeSearch } from '../lib/scope';
 import { clearEstimate } from '../lib/insight';
 import {
@@ -298,7 +298,8 @@ export function TrustPage({ code: given }: { code?: string } = {}) {
       </Link>
 
       <p className="eyebrow">
-        {typeLabel(data.type)} · {data.region ?? 'England'}
+        {providerTypeLabel(data.provider_type, data.provider_type_label)} ·{' '}
+        {data.region ?? 'England'}
       </p>
       <h1 className="display">{data.name}</h1>
 
@@ -377,7 +378,16 @@ export function TrustPage({ code: given }: { code?: string } = {}) {
               <dd className="mono">{data.code}</dd>
             </div>
             <div className="meta-row">
-              <dt>Type</dt>
+              <dt>Provider type</dt>
+              <dd>
+                {providerTypeLabel(data.provider_type, data.provider_type_label)}
+                {data.provider_subtype && (
+                  <span className="subline">{data.provider_subtype}</span>
+                )}
+              </dd>
+            </div>
+            <div className="meta-row">
+              <dt>Record type</dt>
               <dd>{typeLabel(data.type)}</dd>
             </div>
             <div className="meta-row">
@@ -429,6 +439,23 @@ export function TrustPage({ code: given }: { code?: string } = {}) {
       </div>
 
       <TrustSites sites={data.sites ?? []} source={data.site_source} />
+
+      {data.has_published_measures === false && (
+        <section className="trust-standards" aria-label="No published measure">
+          <div className="chart-title">
+            <h2 className="label">No published measure in this atlas</h2>
+            <span className="fine">Not a zero and not a rank</span>
+          </div>
+          <p className="fine">
+            {data.no_measures_note ??
+              'No measure in the series this atlas holds is published for this provider.'}
+          </p>
+          <p className="fine">
+            Provider type: {providerTypeLabel(data.provider_type, data.provider_type_label)}.
+            Source: {data.provider_type_source ?? 'NHS Oversight Framework'} ({data.provider_type_quarter ?? 'Q1 2026/27'}).
+          </p>
+        </section>
+      )}
 
       {data.catchment && <CatchmentPanel catchment={data.catchment} />}
 
@@ -527,7 +554,10 @@ export function TrustPage({ code: given }: { code?: string } = {}) {
         <section className="trust-standards" aria-label="Peers">
           <div className="chart-title">
             <h2 className="label">Against similar trusts</h2>
-            <span className="fine">Size band: {data.peers.band}</span>
+            <span className="fine">
+              Peer group: {data.peers.provider_type_label ?? 'same type'} · size band:{' '}
+              {data.peers.band}
+            </span>
           </div>
           <div className="table-wrap">
             <table className="results-table">

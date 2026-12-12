@@ -289,6 +289,9 @@ export type TrustSummary = {
   name: string;
   rating: string | null;
   type: string;
+  provider_type?: string | null;
+  provider_type_label?: string | null;
+  provider_subtype?: string | null;
   town: string | null;
   postcode: string | null;
   lat: number | null;
@@ -354,6 +357,93 @@ export type SiteIndex = {
   freshness?: FreshnessRow[];
   watch?: Watch;
   scatter?: Scatter;
+  provider_types?: ProviderTypeCoverage;
+  verification?: VerificationPayload;
+  crosswalk?: Crosswalk;
+  group_models?: GroupModels;
+};
+
+export type GroupModels = {
+  status: 'not_built';
+  checked: string;
+  title: string;
+  reason: string;
+  rule: string;
+  sources: { label: string; url: string }[];
+  examples: string[];
+};
+
+export type ProviderTypeCounts = {
+  acute: number;
+  specialist: number;
+  mental_health_community: number;
+  ambulance: number;
+};
+
+export type ProviderTypeMeasure = {
+  key: string;
+  label: string;
+  unit: string;
+};
+
+export type ProviderTypeCoverage = {
+  source: string;
+  source_urls: string[];
+  quarter: string;
+  note: string;
+  universe: number;
+  counts: ProviderTypeCounts;
+  labels: Record<string, string>;
+  measures: Record<string, ProviderTypeMeasure[]>;
+  no_measures: {
+    code: string;
+    name: string;
+    provider_type: string | null;
+    provider_type_label: string;
+  }[];
+};
+
+export type VerificationClaim = {
+  id: number;
+  claim: string;
+  status: 'confirmed' | 'confirmed_with_caveat' | 'future_decision' | 'unverified';
+  status_label: string;
+  finding: string;
+  sources: { label: string; url: string }[];
+};
+
+export type VerificationPayload = {
+  checked: string;
+  note: string;
+  claims: VerificationClaim[];
+  counts: { all: number; confirmed: number; unverified: number };
+  unverified: { id: number; claim: string; finding: string }[];
+};
+
+export type CrosswalkSeries = {
+  level: string;
+  label: string;
+  status: string;
+  note: string;
+  before?: string;
+  after?: string;
+};
+
+export type Crosswalk = {
+  boundary: string;
+  status: string;
+  note: string;
+  source: string;
+  source_url: string;
+  series: CrosswalkSeries[];
+  future: {
+    date: string;
+    status: string;
+    label: string;
+    message: string;
+    icbs: string[];
+    source_url: string;
+  };
 };
 
 export type TrustPoint = [string, number];
@@ -475,6 +565,14 @@ export type TrustDetail = {
   code: string;
   name: string;
   type: string;
+  provider_type?: string | null;
+  provider_type_label?: string | null;
+  provider_subtype?: string | null;
+  provider_type_source?: string | null;
+  provider_type_source_urls?: string[];
+  provider_type_quarter?: string | null;
+  has_published_measures?: boolean;
+  no_measures_note?: string | null;
   sector: string;
   rating: string | null;
   rating_date: string | null;
@@ -553,6 +651,8 @@ export type PeerRow = {
 
 export type Peers = {
   band: string;
+  provider_type?: string | null;
+  provider_type_label?: string | null;
   size: number;
   attendances: number | null;
   rows: PeerRow[];
@@ -601,6 +701,9 @@ export type Pressure = {
     score: number;
     max: number;
     ranked: number;
+    of?: number;
+    provider_type?: string | null;
+    provider_type_label?: string | null;
     icb?: string | null;
     icb_name?: string | null;
     region?: string | null;
@@ -641,6 +744,8 @@ export type FunnelPoint = {
   z?: number;
   bands?: Record<'spiegelhalter' | 'winsorised', string>;
   estimator_sensitive?: boolean;
+  provider_type?: string | null;
+  provider_type_label?: string | null;
   rank?: number;
   rank_low?: number;
   rank_high?: number;
@@ -660,6 +765,9 @@ export type Funnel = {
   label: string;
   unit: string;
   higher_is_better: boolean;
+  provider_type?: string | null;
+  provider_type_label?: string | null;
+  other_type_excluded?: number;
   average: number;
   z: number[];
   points: FunnelPoint[];
@@ -738,6 +846,9 @@ export type SignalMeasure = {
 export type TrustSignals = {
   code: string;
   name: string;
+  provider_type?: string | null;
+  provider_type_label?: string | null;
+  peer_group_note?: string;
   generated: string;
   measures: SignalMeasure[];
   note: string;
@@ -856,6 +967,9 @@ export type SystemSummary = {
   pressure: number | null;
   pressure_max: number;
   ranked: number;
+  statute?: boolean;
+  management_only?: boolean;
+  members?: { code: string; name: string }[];
 };
 
 export type DelayedCost = {
@@ -892,6 +1006,11 @@ export type Systems = {
   period: string | null;
   icbs: SystemSummary[];
   regions: SystemSummary[];
+  clusters?: SystemSummary[];
+  cluster_source?: string;
+  cluster_source_url?: string;
+  cluster_note?: string;
+  crosswalk?: Crosswalk;
   unmapped: { code: string; name: string; why: string }[];
   mapping_source: string;
   mapping_fetched: string;
@@ -965,6 +1084,8 @@ export type Scatter = {
 export type SystemTrust = {
   code: string;
   name: string;
+  provider_type?: string | null;
+  provider_type_label?: string | null;
   region: string | null;
   icb: string | null;
   measures: Record<string, number | null>;

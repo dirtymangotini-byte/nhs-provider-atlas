@@ -1,0 +1,144 @@
+{
+ "checked": "2026-12-12",
+ "note": "Every claim was checked against a public source before it was encoded. A claim marked unverified is not used as a figure, threshold, filter or label.",
+ "claims": [
+  {
+   "id": 1,
+   "claim": "The Consolidated Provider Accounts list 143 NHS foundation trusts alongside 62 non-foundation NHS trusts, so 205 NHS providers in total.",
+   "status": "confirmed",
+   "finding": "The 2025/26 Consolidated NHS Provider Accounts list 62 NHS trusts and 143 NHS foundation trusts, 205 providers at 31 March 2026.",
+   "sources": [
+    {
+     "label": "Consolidated NHS provider accounts 2025 to 2026",
+     "url": "https://assets.publishing.service.gov.uk/media/6ada2d4a9223b6191dab3312/consolidated-nhs-provider-accounts-2025-to-2026-print.pdf"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "claim": "The 2026/27 acute league table covers 134 acute trusts, and the full Oversight Framework compare view covers 202 providers.",
+   "status": "confirmed",
+   "finding": "The Q1 2026/27 acute trust file holds 134 unique acute providers. The three provider files together hold 202 unique providers: 134 acute, 10 ambulance and 58 mental health and community.",
+   "sources": [
+    {
+     "label": "NHS Oversight Framework acute league table",
+     "url": "https://data.england.nhs.uk/nhs-oversight-framework/league-table/acute"
+    },
+    {
+     "label": "NHS Oversight Framework compare view",
+     "url": "https://data.england.nhs.uk/nhs-oversight-framework/compare"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "claim": "There are 36 legal ICBs after a 12-into-6 merger, in force from April 2026.",
+   "status": "confirmed",
+   "finding": "Six new ICBs were established and 12 abolished on 1 April 2026, leaving 36 statutory ICBs. The Hampshire and Isle of Wight boundary was also widened.",
+   "sources": [
+    {
+     "label": "NHS England, integrated care in your area",
+     "url": "https://www.england.nhs.uk/integratedcare/integrated-care-in-your-area/"
+    },
+    {
+     "label": "Written ministerial statement HCWS915",
+     "url": "https://questions-statements.parliament.uk/written-statements/detail/2025-09-09/hcws915"
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "claim": "There are 25 shared-leadership ICB clusters, with 20 ICBs sharing executive teams while keeping separate statutory budgets until at least April 2028.",
+   "status": "unverified",
+   "finding": "The published arrangement is 9 clusters covering 20 ICBs, plus 16 standalone ICBs. That gives 25 leadership groupings, not 25 clusters. Clustered ICBs remain separate legal entities with separate financial allocations. No source says the arrangement is fixed until April 2028; decisions on future footprints are expected by September 2027 for April 2028.",
+   "sources": [
+    {
+     "label": "NHS England, more about each integrated care system",
+     "url": "https://www.england.nhs.uk/integratedcare/integrated-care-in-your-area/more-about-each-integrated-care-system"
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "claim": "On 1 April 2027 Craven and Ingleton and Bentham move into Humber and North Yorkshire ICB, with minor boundary adjustments in Thames Valley, Central East, and Lancashire and South Cumbria.",
+   "status": "future_decision",
+   "finding": "Confirmed as an announced change, not in force on 12 December 2026. From 1 April 2027: Ingleton and Bentham move from Lancashire and South Cumbria to Humber and North Yorkshire; Craven moves from West Yorkshire to Humber and North Yorkshire; Newton Longville moves from Central East to Thames Valley.",
+   "sources": [
+    {
+     "label": "NHS England, changes to ICB boundaries on 1 April 2027",
+     "url": "https://www.england.nhs.uk/integratedcare/integrated-care-in-your-area/more-about-each-integrated-care-system"
+    },
+    {
+     "label": "Written ministerial statement HCWS379",
+     "url": "https://questions-statements.parliament.uk/written-statements/detail/2026-10-14/hcws379"
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "claim": "About 62 per cent of acute trusts sit in Segment 3 under the 2026/27 oversight framework.",
+   "status": "confirmed",
+   "finding": "83 of 134 acute providers are in Segment 3 in the Q1 2026/27 acute file. 83 / 134 = 61.9 per cent, which rounds to 62 per cent.",
+   "sources": [
+    {
+     "label": "NHS Oversight Framework acute trust data, Q1 2026/27",
+     "url": "https://www.england.nhs.uk/wp-content/uploads/2026/10/nhs-oversight-framework-acute-trust-data-q1-2026-27-v3.csv"
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "claim": "A trust in deficit, off plan, or receiving Deficit Support Funding is capped at Segment 3 whatever its clinical or operational performance.",
+   "status": "confirmed_with_caveat",
+   "finding": "A planned deficit, a year-to-date position worse than plan, or receipt of deficit support funding caps the segment at no higher than 3, regardless of clinical or operational score. Being merely off plan is not enough: the published rule is a deficit, a position worse than plan, or deficit support funding. The override cannot move a Segment 4 trust up to 3.",
+   "sources": [
+    {
+     "label": "NHS Oversight Framework 2026/27 methodology manual",
+     "url": "https://www.england.nhs.uk/long-read/nhs-oversight-framework-2026-27-methodology-manual"
+    },
+    {
+     "label": "NHS Oversight Framework Q1 2026/27 segmentation summary",
+     "url": "https://www.england.nhs.uk/long-read/nhs-oversight-framework-q1-2026-27-segmentation-summary"
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "claim": "Around 13 receiving trusts account for half of the national time lost to ambulance handover beyond 30 minutes.",
+   "status": "unverified",
+   "finding": "No public NHS England statement was found that quantifies 13 receiving trusts, or a half share of time lost beyond 30 minutes. The claim is not used anywhere in the atlas.",
+   "sources": []
+  },
+  {
+   "id": 9,
+   "claim": "Trusts are scored on between 17 and 36 indicators in 2026/27.",
+   "status": "unverified",
+   "finding": "The published framework holds 86 metrics. The indicative number of applicable metrics is 18 for an ambulance trust, 19 for a community trust, 24 for a mental health trust and 35 for an acute trust, with 43 for an ICB. The published range is therefore 18 to 35 across provider types, and the counts include contextual metrics.",
+   "sources": [
+    {
+     "label": "NHS Oversight Framework 2026/27",
+     "url": "https://www.england.nhs.uk/long-read/nhs-oversight-framework-2026-27"
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "claim": "The mandated reductions are 30 per cent on agency spend and 10 per cent a year on bank spend.",
+   "status": "confirmed_with_caveat",
+   "finding": "The national target is a 30 per cent reduction in agency use in 2026/27 and a 10 per cent year-on-year reduction in bank spend. Annual limits are set individually for trusts, and the bank limit is described in later guidance as a 7.5 to 15 per cent reduction a year, higher for trusts that rely more on bank. The atlas does not encode a flat 10 per cent bank cut.",
+   "sources": [
+    {
+     "label": "Medium term planning framework, delivering change together 2026/27 to 2028/29",
+     "url": "https://www.england.nhs.uk/long-read/medium-term-planning-framework-delivering-change-together-2026-27-to-2028-29"
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "claim": "The 30 per cent modal-trust core catchment is the right local geography for testing discharge delays against local care-home and primary-care capacity.",
+   "status": "unverified",
+   "finding": "The 30 per cent core catchment is a descriptive patient-flow heuristic. No public validation was found that it is the right geography for discharge-delay, care-home or primary-care capacity analysis. It is not used as a threshold or filter.",
+   "sources": []
+  }
+ ]
+}

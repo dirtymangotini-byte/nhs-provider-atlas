@@ -66,7 +66,8 @@ export function TrustRanking({
       <div className="rank-table-wrap">
         <table className="results-table rank-table">
           <caption className="visually-hidden">
-            All trusts ranked by {active.label}, {direction === 'desc' ? 'highest first' : 'lowest first'}
+            All providers ranked within published provider type by {active.label},{' '}
+            {direction === 'desc' ? 'highest first' : 'lowest first'}
           </caption>
           <thead>
             <tr>
@@ -115,6 +116,7 @@ export function TrustRanking({
                   <Link to={`/trusts/${row.trust.code}`}>{row.trust.name}</Link>
                   <span className="subline">
                     {row.trust.code}
+                    {row.trust.provider_type_label ? ` · ${row.trust.provider_type_label}` : ''}
                     {row.trust.region ? ` · ${row.trust.region}` : ''}
                   </span>
                 </td>
@@ -138,10 +140,11 @@ export function TrustRanking({
       </div>
 
       <p className="fine rank-note">
-        Ranked by {active.label.toLowerCase()}, {direction === 'desc' ? 'highest' : 'lowest'} first.
-        Each figure is the trust&apos;s latest published month for that measure. A dash means the
-        measure is not held for that trust. Pressure is our monthly score out of 16, not a CQC
-        rating.{' '}
+        Ranked by {active.label.toLowerCase()}, {direction === 'desc' ? 'highest' : 'lowest'} first,
+        within the published provider type. Ranks restart in each type, so a community trust is
+        never ranked against an acute trust. Each figure is the provider&apos;s latest published
+        month for that measure. A dash means the measure is not held for that provider. Pressure
+        is our monthly score out of 16, not a CQC rating.{' '}
         <Link to="/pressure">How the pressure score works →</Link>
       </p>
     </div>

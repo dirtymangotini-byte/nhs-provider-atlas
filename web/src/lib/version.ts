@@ -15,13 +15,14 @@ const EARLIER_RELEASES: ChangelogEntry[] = [
   { version: '1.2', text: 'Signals and funnels.' },
   { version: '1.3', text: 'More work areas.' },
   { version: '1.4', text: 'Population denominators.' },
+  { version: '1.5', text: 'The five-step diagnostic workflow.' },
 ];
 
 export const CHANGELOG: ChangelogEntry[] = [
   ...EARLIER_RELEASES,
   {
     version: APP_VERSION.replace(/\.0$/, ''),
-    text: 'The five-step diagnostic workflow.',
+    text: 'Entity, scope and boundary integrity: 202 typed providers, type-safe peers, 36 statutory ICBs and a boundary crosswalk.',
   },
 ];
 

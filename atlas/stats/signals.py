@@ -726,8 +726,11 @@ def trust_signals(
     definitions: dict[str, dict[str, Any]],
 ) -> dict[str, dict[str, Any]]:
     """One signal file per trust, with a chart per measure we can draw."""
+    from atlas.stats import provider_types
+
     out: dict[str, dict[str, Any]] = {}
     for code in sorted(names):
+        kind = provider_types.for_code(code) or {}
         measures = []
         for spec in measure_specs():
             key = spec["key"]
@@ -774,6 +777,14 @@ def trust_signals(
         out[code] = {
             "code": code,
             "name": names[code],
+            "provider_type": kind.get("provider_type"),
+            "provider_type_label": provider_types.label(kind.get("provider_type")),
+            "peer_group_note": (
+                "Peer group: "
+                f"{provider_types.label(kind.get('provider_type'))}. This chart shows one "
+                "provider's own series. Ranks and funnels compare only inside this published "
+                "provider type."
+            ),
             "generated": date.today().isoformat(),
             "measures": measures,
             "note": SPC_NOTE,

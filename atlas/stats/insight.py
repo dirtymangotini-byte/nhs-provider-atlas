@@ -513,10 +513,16 @@ def peer_insight(
     peers: list[dict[str, Any]],
     measures: list[dict[str, Any]],
     attendances: float | None,
+    provider_type: str | None = None,
 ) -> dict[str, Any]:
-    """Percentile of each measure inside the trust's size band."""
+    """Percentile of each measure inside the trust's type and size band."""
     band = peer_band(attendances)
-    group = [item for item in peers if item["band"] == band]
+    group = [
+        item
+        for item in peers
+        if item["band"] == band
+        and (provider_type is None or item.get("provider_type") == provider_type)
+    ]
     own = {measure["key"]: measure for measure in measures}
     rows = []
     for key, measure in own.items():
@@ -545,14 +551,19 @@ def peer_insight(
                 "median": round(statistics.median(others), 1),
             }
         )
+    from atlas.stats import provider_types
+
     return {
         "band": band,
+        "provider_type": provider_type,
+        "provider_type_label": provider_types.label(provider_type),
         "size": len(group),
         "attendances": round(attendances) if attendances is not None else None,
         "rows": rows,
         "note": (
-            "Percentile against trusts of a similar size, measured by A&E attendances. "
-            "A high percentile means the trust does better than most of its peers."
+            "Percentile against trusts of the same published provider type and A&E size band. "
+            "A high percentile means the trust does better than most of its peers. A type "
+            "with fewer than three comparable trusts has no percentile."
         ),
     }
 

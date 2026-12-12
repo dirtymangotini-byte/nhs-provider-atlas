@@ -1,0 +1,26 @@
+{
+ "status": "not_built",
+ "checked": "2026-12-12",
+ "title": "Group roll-up",
+ "reason": "No complete public national list of provider collaborative or group-model membership was found. The public pages cover one region or one service type, not every trust. A national filter built from them would silently omit the groups that are not listed, so it is not built.",
+ "rule": "A trust is still scored individually. No group score is shown, and no group membership is inferred.",
+ "sources": [
+  {
+   "label": "NHS England, live NHS-led provider collaboratives",
+   "url": "https://www.england.nhs.uk/mental-health/nhs-led-provider-collaboratives/live-provider-collaboratives/"
+  },
+  {
+   "label": "NENC Providers, provider collaborative members",
+   "url": "https://nenc-providers.nhs.uk/provider-collaborative-members"
+  },
+  {
+   "label": "NHS England, working together at scale: guidance on provider collaboratives",
+   "url": "https://www.england.nhs.uk/wp-content/uploads/2021/06/B0754-working-together-at-scale-guidance-on-provider-collaboratives.pdf"
+  }
+ ],
+ "examples": [
+  "NHS-led provider collaboratives are published for specialised mental health, learning disability and autism services, not for every acute or community trust.",
+  "The NENC provider collaborative member list covers the North East and North Cumbria, not England.",
+  "The Foundation Group is published as an example in national guidance, but it is not a national membership list."
+ ]
+}

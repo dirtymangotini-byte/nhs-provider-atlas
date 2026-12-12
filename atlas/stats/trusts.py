@@ -22,7 +22,7 @@ from datetime import date, timedelta
 from pathlib import Path
 from typing import Any, Iterable
 
-from atlas.stats import catchments, insight, sites, systems
+from atlas.stats import catchments, crosswalk, insight, provider_types, sites, systems, verification
 from atlas.stats.analysis import _drop_implausible
 
 MONTH = "substr(period_start, 1, 7)"
@@ -697,23 +697,19 @@ Series = dict[str, Any]
 def select_trusts(
     conn: sqlite3.Connection, minimum: int = MIN_ATTENDANCES
 ) -> tuple[str | None, dict[str, str]]:
-    """The trusts in the latest A&E month with enough attendances to rank."""
+    """The published NHS provider universe, not only A&E reporters.
+
+    The list and the type labels come from the NHS Oversight Framework Q1
+    2026/27 trust data files. The latest A&E month is still used as the data
+    month for pages that need one.
+    """
     latest = conn.execute(
         "SELECT MAX(substr(period_start, 1, 7)) FROM facts"
         f" WHERE dataset = ? AND {TRUST} AND metric = 'ae_attendances'",
         (AE,),
     ).fetchone()[0]
-    if not latest:
-        return None, {}
-    rows = conn.execute(
-        "SELECT org_code, MAX(org_name) AS name, SUM(value) AS total FROM facts"
-        " WHERE dataset = ? AND metric = 'ae_attendances'"
-        " AND dimension = 'A&E attendances / Total attendances'"
-        f" AND {TRUST} AND substr(period_start, 1, 7) = ?"
-        " GROUP BY org_code HAVING total >= ? ORDER BY org_code",
-        (AE, latest, minimum),
-    ).fetchall()
-    return latest, {row[0]: row[1] for row in rows if row[0]}
+    names = {code: row["name"] for code, row in provider_types.by_code().items()}
+    return latest, names
 
 
 # --------------------------------------------------------------------------
@@ -1197,6 +1193,7 @@ def trust_summaries(
     for code in sorted(names):
         row = _provider_row(conn, code)
         entry = mapping.get(code, {})
+        kind = provider_types.for_code(code) or {}
         ae_points = (series or {}).get("ae_4h", {}).get(code) or []
         summaries.append(
             {
@@ -1204,11 +1201,14 @@ def trust_summaries(
                 "name": _display_name(code, names),
                 "rating": (row["rating"] if row else None),
                 "type": (row["type"] if row else "nhs_trust"),
+                "provider_type": kind.get("provider_type"),
+                "provider_type_label": provider_types.label(kind.get("provider_type")),
+                "provider_subtype": kind.get("provider_subtype"),
                 "town": (row["town"].title() if row and row["town"] else None),
                 "postcode": (row["postcode"] if row else None),
                 "lat": (round(row["lat"], 4) if row and row["lat"] is not None else None),
                 "lon": (round(row["lon"], 4) if row and row["lon"] is not None else None),
-                "region": (row["region"] if row else None),
+                "region": ((row["region"] if row else None) or kind.get("region")),
                 "icb": entry.get("icb"),
                 "icb_name": entry.get("name"),
                 "ae_4h": (round(ae_points[-1][1], 1) if ae_points else None),
@@ -1229,6 +1229,8 @@ def trust_detail(
     catchment_extract: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     row = _provider_row(conn, code)
+    kind = provider_types.for_code(code) or {}
+    provider_type = kind.get("provider_type")
     measures = [
         measure_payload(key, series[key][code])
         for key in MEASURE_BY_KEY
@@ -1265,6 +1267,12 @@ def trust_detail(
         "code": code,
         "name": _display_name(code, {code: name}),
         "type": (row["type"] if row else "nhs_trust"),
+        "provider_type": provider_type,
+        "provider_type_label": provider_types.label(provider_type),
+        "provider_subtype": kind.get("provider_subtype"),
+        "provider_type_source": provider_types.load().get("source"),
+        "provider_type_source_urls": provider_types.load().get("source_urls", []),
+        "provider_type_quarter": provider_types.load().get("quarter"),
         "sector": (row["sector"] if row else "NHS"),
         "rating": (row["rating"] if row else None),
         "rating_date": (row["rating_date"] if row else None),
@@ -1272,12 +1280,22 @@ def trust_detail(
         "address": address,
         "town": (row["town"].title() if row and row["town"] else None),
         "postcode": (row["postcode"] if row else None),
-        "region": (row["region"] if row else None),
+        "region": ((row["region"] if row else None) or kind.get("region")),
         "status": (row["status"] if row else "active"),
         "lat": (round(row["lat"], 4) if row and row["lat"] is not None else None),
         "lon": (round(row["lon"], 4) if row and row["lon"] is not None else None),
         "measures": measures,
         "comparable": comparable,
+        "has_published_measures": bool(measures or comparable),
+        "no_measures_note": (
+            None
+            if measures or comparable
+            else (
+                "No measure in the series this atlas holds is published for this provider. "
+                "Its page therefore shows identity, type and geography only; it does not "
+                "show a zero or a rank."
+            )
+        ),
         "standards": trust_standards(measures),
         "occupancy": insight.occupancy_insight(series["beds_occupancy"].get(code, [])),
         "elective": insight.elective_insight(elective_points, week52_points),
@@ -1287,7 +1305,7 @@ def trust_detail(
         "system": {
             "icb": mapping.get("icb"),
             "icb_name": mapping.get("name"),
-            "region": (row["region"] if row else None),
+            "region": ((row["region"] if row else None) or kind.get("region")),
         },
         "cost": systems.bed_day_cost(bed_days[-1][1] if bed_days else None),
         "catchment": catchments.trust_payload(
@@ -1597,18 +1615,29 @@ def insight_bundle(series: Series, names: dict[str, str]) -> dict[str, Any]:
                     "name": names.get(code, code),
                     "value": value,
                     "denominator": denominator,
+                    "provider_type": (provider_types.for_code(code) or {}).get("provider_type"),
+                    "provider_type_label": provider_types.label(
+                        (provider_types.for_code(code) or {}).get("provider_type")
+                    ),
                 }
             )
-        funnels.append(
-            insight.funnel(
-                key,
-                definition["label"],
-                definition["unit"],
-                definition["higher_is_better"],
-                points,
-                DENOMINATOR_LABELS.get(denominator_key, "size"),
-            )
+        counts_by_type = {}
+        for point in points:
+            counts_by_type[point["provider_type"]] = counts_by_type.get(point["provider_type"], 0) + 1
+        dominant = max(counts_by_type, key=counts_by_type.get) if counts_by_type else None
+        same_type = [point for point in points if point["provider_type"] == dominant]
+        funnel = insight.funnel(
+            key,
+            definition["label"],
+            definition["unit"],
+            definition["higher_is_better"],
+            same_type,
+            DENOMINATOR_LABELS.get(denominator_key, "size"),
         )
+        funnel["provider_type"] = dominant
+        funnel["provider_type_label"] = provider_types.label(dominant)
+        funnel["other_type_excluded"] = len(points) - len(same_type)
+        funnels.append(funnel)
 
     latest = {
         code: {key: latest_value(series, key, code) for key in MEASURE_BY_KEY} for code in codes
@@ -1617,6 +1646,7 @@ def insight_bundle(series: Series, names: dict[str, str]) -> dict[str, Any]:
         {
             "code": code,
             "band": insight.peer_band(latest_value(series, "__attendances", code)),
+            "provider_type": (provider_types.for_code(code) or {}).get("provider_type"),
             "values": latest[code],
         }
         for code in codes
@@ -1636,6 +1666,7 @@ def insight_bundle(series: Series, names: dict[str, str]) -> dict[str, Any]:
             peers,
             list(own.values()),
             latest_value(series, "__attendances", code),
+            (provider_types.for_code(code) or {}).get("provider_type"),
         )
 
     score_period = max(
@@ -1656,29 +1687,55 @@ def insight_bundle(series: Series, names: dict[str, str]) -> dict[str, Any]:
             continue
         score = sum(part["score"] for part in parts)
         maximum = sum(part["points"] for part in parts)
+        provider_type = (provider_types.for_code(code) or {}).get("provider_type")
         pressure_by_code[code] = {
             "score": score,
             "max": maximum,
             "ranked": None,
             "of": 0,
+            "provider_type": provider_type,
+            "provider_type_label": provider_types.label(provider_type),
             "parts": parts,
             "period": score_period,
             "band": insight.pressure_band_label(score, maximum),
         }
-        pressure_rows.append({"code": code, "name": names.get(code, code), "score": score, "max": maximum})
+        pressure_rows.append(
+            {
+                "code": code,
+                "name": names.get(code, code),
+                "score": score,
+                "max": maximum,
+                "provider_type": provider_type,
+                "provider_type_label": provider_types.label(provider_type),
+            }
+        )
 
     pressure_rows.sort(key=lambda row: (-row["score"], row["code"]))
-    for rank, row in enumerate(pressure_rows, start=1):
-        payload = pressure_by_code[row["code"]]
-        payload["ranked"] = rank
-        payload["of"] = len(pressure_rows)
+    by_type: dict[str, list[dict[str, Any]]] = {}
+    for row in pressure_rows:
+        by_type.setdefault(row["provider_type"] or "unknown", []).append(row)
+    for rows_for_type in by_type.values():
+        rows_for_type.sort(key=lambda row: (-row["score"], row["code"]))
+        for rank, row in enumerate(rows_for_type, start=1):
+            payload = pressure_by_code[row["code"]]
+            payload["ranked"] = rank
+            payload["of"] = len(rows_for_type)
     pressure = {
         "period": score_period,
-        "note": insight.PRESSURE_NOTE,
+        "note": (
+            insight.PRESSURE_NOTE
+            + " The rank is inside the published provider type, so a community trust is "
+            "not ranked against an acute trust."
+        ),
         "rules": [dict(rule) for rule in insight.PRESSURE_RULES],
         "not_scored": [dict(item) for item in insight.NOT_SCORED],
         "trusts": [
-            {**row, "ranked": pressure_by_code[row["code"]]["ranked"]} for row in pressure_rows
+            {
+                **row,
+                "ranked": pressure_by_code[row["code"]]["ranked"],
+                "of": pressure_by_code[row["code"]]["of"],
+            }
+            for row in pressure_rows
         ],
     }
 
@@ -1781,6 +1838,56 @@ def write_public(
     }
     system_payload = systems.build_systems(series, names, bundle["pressure_by_code"], regions)
     system_payload["period"] = latest
+    type_counts = provider_types.counts()
+    type_measures = {}
+    for type_key in provider_types.TYPE_ORDER:
+        codes = [
+            code
+            for code in names
+            if (provider_types.for_code(code) or {}).get("provider_type") == type_key
+        ]
+        keys = [
+            key
+            for key in MEASURE_BY_KEY
+            if any(series.get(key, {}).get(code) for code in codes)
+        ]
+        type_measures[type_key] = [
+            {
+                "key": key,
+                "label": MEASURE_BY_KEY[key]["label"],
+                "unit": MEASURE_BY_KEY[key]["unit"],
+            }
+            for key in keys
+        ]
+    no_measures = [
+        code
+        for code in names
+        if not any(series.get(key, {}).get(code) for key in MEASURE_BY_KEY)
+    ]
+    group_models = json.loads(
+        (provider_types.DATA_PATH.parent / "group-models.json").read_text(encoding="utf-8")
+    )
+    provider_type_payload = {
+        "source": provider_types.load().get("source"),
+        "source_urls": provider_types.load().get("source_urls", []),
+        "quarter": provider_types.load().get("quarter"),
+        "note": provider_types.load().get("note"),
+        "universe": len(names),
+        "counts": type_counts,
+        "labels": provider_types.TYPE_LABELS,
+        "measures": type_measures,
+        "no_measures": [
+            {
+                "code": code,
+                "name": _display_name(code, names),
+                "provider_type": (provider_types.for_code(code) or {}).get("provider_type"),
+                "provider_type_label": provider_types.label(
+                    (provider_types.for_code(code) or {}).get("provider_type")
+                ),
+            }
+            for code in sorted(no_measures)
+        ],
+    }
     mapping = systems.load_mapping().get("trusts", {})
     for row in bundle["pressure"]["trusts"]:
         entry = mapping.get(row["code"], {})
@@ -1809,6 +1916,10 @@ def write_public(
             "freshness": freshness(conn),
             "watch": watch,
             "scatter": scatter,
+            "provider_types": provider_type_payload,
+            "verification": verification.payload(),
+            "crosswalk": system_payload["crosswalk"],
+            "group_models": group_models,
         }
     )
 

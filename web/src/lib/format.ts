@@ -32,6 +32,18 @@ export function typeLabel(type: string): string {
   return TYPE_LABELS[type] ?? type.replace(/_/g, ' ');
 }
 
+export function providerTypeLabel(value: string | null | undefined, fallback?: string | null): string {
+  if (fallback) return fallback;
+  if (!value) return 'Type not published';
+  const labels: Record<string, string> = {
+    acute: 'Acute',
+    specialist: 'Specialist acute',
+    mental_health_community: 'Mental health and community',
+    ambulance: 'Ambulance',
+  };
+  return labels[value] ?? value.replace(/_/g, ' ');
+}
+
 export function statusLabel(status: string): string {
   if (status === 'active') return 'Open';
   if (status === 'inactive') return 'Inactive';

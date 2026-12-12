@@ -80,6 +80,13 @@ export function worstFirstDirection(metric: RankingMetric | undefined): RankDire
 }
 
 /** Sort rows by one metric. A missing value always goes last. */
+const PROVIDER_TYPE_ORDER = ['acute', 'specialist', 'ambulance', 'mental_health_community'];
+
+function typeRank(row: RankingRow): number {
+  const index = PROVIDER_TYPE_ORDER.indexOf(row.trust.provider_type ?? '');
+  return index === -1 ? PROVIDER_TYPE_ORDER.length : index;
+}
+
 export function sortRankingRows(
   rows: RankingRow[],
   metricKey: string,
@@ -87,6 +94,8 @@ export function sortRankingRows(
 ): RankingRow[] {
   const sign = direction === 'asc' ? 1 : -1;
   return [...rows].sort((left, right) => {
+    const typeDifference = typeRank(left) - typeRank(right);
+    if (typeDifference !== 0) return typeDifference;
     const a = left.values[metricKey];
     const b = right.values[metricKey];
     if (a === null && b === null) return left.trust.name.localeCompare(right.trust.name, 'en-GB');
@@ -111,13 +120,18 @@ export function sortTrustsByRanking(
   ).map((row) => row.trust);
 }
 
-/** A rank that counts only rows with a value, so missing values do not push others down. */
+/**
+ * A rank inside the published provider type, counting only rows with a value.
+ * A community trust is never given a rank against an acute trust.
+ */
 export function ranksFor(rows: RankingRow[], metricKey: string): Map<string, number> {
   const ranks = new Map<string, number>();
-  let position = 0;
+  const positions = new Map<string, number>();
   for (const row of rows) {
     if (row.values[metricKey] === null) continue;
-    position += 1;
+    const type = row.trust.provider_type ?? 'unknown';
+    const position = (positions.get(type) ?? 0) + 1;
+    positions.set(type, position);
     ranks.set(row.trust.code, position);
   }
   return ranks;

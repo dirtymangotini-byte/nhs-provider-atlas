@@ -1,0 +1,1629 @@
+{
+ "source": "NHS Oversight Framework Q1 2026/27 trust data files",
+ "source_urls": [
+  "https://www.england.nhs.uk/wp-content/uploads/2026/10/nhs-oversight-framework-acute-trust-data-q1-2026-27-v3.csv",
+  "https://www.england.nhs.uk/wp-content/uploads/2026/10/nhs-oversight-framework-ambulance-trust-data-q1-2026-27-v3.csv",
+  "https://www.england.nhs.uk/wp-content/uploads/2026/10/nhs-oversight-framework-mental-health-and-community-trust-data-q1-2026-27-v3.csv"
+ ],
+ "quarter": "Q1 2026/27",
+ "fetched": "2026-12-12",
+ "note": "Provider type and subtype are the published NHS Oversight Framework fields. Specialist is the acute subtype Acute - Specialist.",
+ "providers": [
+  {
+   "code": "G6V2S",
+   "name": "North London NHS Foundation Trust",
+   "provider_type": "mental_health_community",
+   "provider_subtype": "Mental Health and Learning Disability",
+   "nof_type": "Mental health and community trust",
+   "region": "London"
+  },
+  {
+   "code": "R0A",
+   "name": "Manchester University NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Teaching",
+   "nof_type": "Acute trust",
+   "region": "North West"
+  },
+  {
+   "code": "R0B",
+   "name": "South Tyneside and Sunderland NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Large",
+   "nof_type": "Acute trust",
+   "region": "North East and Yorkshire"
+  },
+  {
+   "code": "R0D",
+   "name": "University Hospitals Dorset NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Teaching",
+   "nof_type": "Acute trust",
+   "region": "South West"
+  },
+  {
+   "code": "R1A",
+   "name": "Herefordshire and Worcestershire Health and Care NHS Trust",
+   "provider_type": "mental_health_community",
+   "provider_subtype": "Community",
+   "nof_type": "Mental health and community trust",
+   "region": "Midlands"
+  },
+  {
+   "code": "R1D",
+   "name": "Shropshire Community Health NHS Trust",
+   "provider_type": "mental_health_community",
+   "provider_subtype": "Community",
+   "nof_type": "Mental health and community trust",
+   "region": "Midlands"
+  },
+  {
+   "code": "R1F",
+   "name": "Isle of Wight NHS Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Multi-Service",
+   "nof_type": "Acute trust",
+   "region": "South East"
+  },
+  {
+   "code": "R1H",
+   "name": "Barts Health NHS Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Teaching",
+   "nof_type": "Acute trust",
+   "region": "London"
+  },
+  {
+   "code": "R1K",
+   "name": "London North West University Healthcare NHS Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Teaching",
+   "nof_type": "Acute trust",
+   "region": "London"
+  },
+  {
+   "code": "R1L",
+   "name": "Essex Partnership University NHS Foundation Trust",
+   "provider_type": "mental_health_community",
+   "provider_subtype": "Mental Health and Learning Disability",
+   "nof_type": "Mental health and community trust",
+   "region": "East"
+  },
+  {
+   "code": "RA2",
+   "name": "Royal Surrey NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Medium",
+   "nof_type": "Acute trust",
+   "region": "South East"
+  },
+  {
+   "code": "RA7",
+   "name": "University Hospitals Bristol and Weston NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Teaching",
+   "nof_type": "Acute trust",
+   "region": "South West"
+  },
+  {
+   "code": "RA9",
+   "name": "Torbay and South Devon NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Multi-Service",
+   "nof_type": "Acute trust",
+   "region": "South West"
+  },
+  {
+   "code": "RAE",
+   "name": "Bradford Teaching Hospitals NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Teaching",
+   "nof_type": "Acute trust",
+   "region": "North East and Yorkshire"
+  },
+  {
+   "code": "RAJ",
+   "name": "Mid and South Essex NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Large",
+   "nof_type": "Acute trust",
+   "region": "East"
+  },
+  {
+   "code": "RAL",
+   "name": "Royal Free London NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Teaching",
+   "nof_type": "Acute trust",
+   "region": "London"
+  },
+  {
+   "code": "RAN",
+   "name": "Royal National Orthopaedic Hospital NHS Trust",
+   "provider_type": "specialist",
+   "provider_subtype": "Acute - Specialist",
+   "nof_type": "Acute trust",
+   "region": "London"
+  },
+  {
+   "code": "RAS",
+   "name": "The Hillingdon Hospitals NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Small",
+   "nof_type": "Acute trust",
+   "region": "London"
+  },
+  {
+   "code": "RAT",
+   "name": "North East London NHS Foundation Trust",
+   "provider_type": "mental_health_community",
+   "provider_subtype": "Mental Health and Learning Disability",
+   "nof_type": "Mental health and community trust",
+   "region": "London"
+  },
+  {
+   "code": "RAX",
+   "name": "Kingston and Richmond NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Medium",
+   "nof_type": "Acute trust",
+   "region": "London"
+  },
+  {
+   "code": "RBD",
+   "name": "Dorset County Hospital NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Small",
+   "nof_type": "Acute trust",
+   "region": "South West"
+  },
+  {
+   "code": "RBK",
+   "name": "Walsall Healthcare NHS Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Small",
+   "nof_type": "Acute trust",
+   "region": "Midlands"
+  },
+  {
+   "code": "RBL",
+   "name": "Wirral University Teaching Hospital NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Teaching",
+   "nof_type": "Acute trust",
+   "region": "North West"
+  },
+  {
+   "code": "RBN",
+   "name": "Mersey and West Lancashire Teaching Hospitals NHS Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Teaching",
+   "nof_type": "Acute trust",
+   "region": "North West"
+  },
+  {
+   "code": "RBQ",
+   "name": "Liverpool Heart and Chest Hospital NHS Foundation Trust",
+   "provider_type": "specialist",
+   "provider_subtype": "Acute - Specialist",
+   "nof_type": "Acute trust",
+   "region": "North West"
+  },
+  {
+   "code": "RBS",
+   "name": "Alder Hey Children's NHS Foundation Trust",
+   "provider_type": "specialist",
+   "provider_subtype": "Acute - Specialist",
+   "nof_type": "Acute trust",
+   "region": "North West"
+  },
+  {
+   "code": "RBT",
+   "name": "Mid Cheshire Hospitals NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Small",
+   "nof_type": "Acute trust",
+   "region": "North West"
+  },
+  {
+   "code": "RBV",
+   "name": "The Christie NHS Foundation Trust",
+   "provider_type": "specialist",
+   "provider_subtype": "Acute - Specialist",
+   "nof_type": "Acute trust",
+   "region": "North West"
+  },
+  {
+   "code": "RC9",
+   "name": "Bedfordshire Hospitals NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Medium",
+   "nof_type": "Acute trust",
+   "region": "East"
+  },
+  {
+   "code": "RCB",
+   "name": "York and Scarborough Teaching Hospitals NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Teaching",
+   "nof_type": "Acute trust",
+   "region": "North East and Yorkshire"
+  },
+  {
+   "code": "RCD",
+   "name": "Harrogate and District NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Small",
+   "nof_type": "Acute trust",
+   "region": "North East and Yorkshire"
+  },
+  {
+   "code": "RCF",
+   "name": "Airedale NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Small",
+   "nof_type": "Acute trust",
+   "region": "North East and Yorkshire"
+  },
+  {
+   "code": "RCU",
+   "name": "Sheffield Children's NHS Foundation Trust",
+   "provider_type": "specialist",
+   "provider_subtype": "Acute - Specialist",
+   "nof_type": "Acute trust",
+   "region": "North East and Yorkshire"
+  },
+  {
+   "code": "RCX",
+   "name": "The Queen Elizabeth Hospital, King's Lynn, NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Small",
+   "nof_type": "Acute trust",
+   "region": "East"
+  },
+  {
+   "code": "RD1",
+   "name": "Royal United Hospitals Bath NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Medium",
+   "nof_type": "Acute trust",
+   "region": "South West"
+  },
+  {
+   "code": "RD8",
+   "name": "Milton Keynes University Hospital NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Teaching",
+   "nof_type": "Acute trust",
+   "region": "East"
+  },
+  {
+   "code": "RDE",
+   "name": "East Suffolk and North Essex NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Large",
+   "nof_type": "Acute trust",
+   "region": "East"
+  },
+  {
+   "code": "RDR",
+   "name": "Sussex Community NHS Foundation Trust",
+   "provider_type": "mental_health_community",
+   "provider_subtype": "Community",
+   "nof_type": "Mental health and community trust",
+   "region": "South East"
+  },
+  {
+   "code": "RDU",
+   "name": "Frimley Health NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Large",
+   "nof_type": "Acute trust",
+   "region": "South East"
+  },
+  {
+   "code": "RDY",
+   "name": "Dorset Healthcare University NHS Foundation Trust",
+   "provider_type": "mental_health_community",
+   "provider_subtype": "Mental Health and Learning Disability",
+   "nof_type": "Mental health and community trust",
+   "region": "South West"
+  },
+  {
+   "code": "REF",
+   "name": "Royal Cornwall Hospitals NHS Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Large",
+   "nof_type": "Acute trust",
+   "region": "South West"
+  },
+  {
+   "code": "REM",
+   "name": "Liverpool University Hospitals NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Teaching",
+   "nof_type": "Acute trust",
+   "region": "North West"
+  },
+  {
+   "code": "REN",
+   "name": "The Clatterbridge Cancer Centre NHS Foundation Trust",
+   "provider_type": "specialist",
+   "provider_subtype": "Acute - Specialist",
+   "nof_type": "Acute trust",
+   "region": "North West"
+  },
+  {
+   "code": "REP",
+   "name": "Liverpool Women's NHS Foundation Trust",
+   "provider_type": "specialist",
+   "provider_subtype": "Acute - Specialist",
+   "nof_type": "Acute trust",
+   "region": "North West"
+  },
+  {
+   "code": "RET",
+   "name": "The Walton Centre NHS Foundation Trust",
+   "provider_type": "specialist",
+   "provider_subtype": "Acute - Specialist",
+   "nof_type": "Acute trust",
+   "region": "North West"
+  },
+  {
+   "code": "RF4",
+   "name": "Barking, Havering and Redbridge University Hospitals NHS Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Teaching",
+   "nof_type": "Acute trust",
+   "region": "London"
+  },
+  {
+   "code": "RFF",
+   "name": "Barnsley Hospital NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Small",
+   "nof_type": "Acute trust",
+   "region": "North East and Yorkshire"
+  },
+  {
+   "code": "RFR",
+   "name": "The Rotherham NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Small",
+   "nof_type": "Acute trust",
+   "region": "North East and Yorkshire"
+  },
+  {
+   "code": "RFS",
+   "name": "Chesterfield Royal Hospital NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Small",
+   "nof_type": "Acute trust",
+   "region": "Midlands"
+  },
+  {
+   "code": "RGD",
+   "name": "Leeds and York Partnership NHS Foundation Trust",
+   "provider_type": "mental_health_community",
+   "provider_subtype": "Mental Health and Learning Disability",
+   "nof_type": "Mental health and community trust",
+   "region": "North East and Yorkshire"
+  },
+  {
+   "code": "RGM",
+   "name": "Royal Papworth Hospital NHS Foundation Trust",
+   "provider_type": "specialist",
+   "provider_subtype": "Acute - Specialist",
+   "nof_type": "Acute trust",
+   "region": "East"
+  },
+  {
+   "code": "RGN",
+   "name": "North West Anglia NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Large",
+   "nof_type": "Acute trust",
+   "region": "East"
+  },
+  {
+   "code": "RGP",
+   "name": "James Paget University Hospitals NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Teaching",
+   "nof_type": "Acute trust",
+   "region": "East"
+  },
+  {
+   "code": "RGR",
+   "name": "West Suffolk NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Small",
+   "nof_type": "Acute trust",
+   "region": "East"
+  },
+  {
+   "code": "RGT",
+   "name": "Cambridge University Hospitals NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Teaching",
+   "nof_type": "Acute trust",
+   "region": "East"
+  },
+  {
+   "code": "RH5",
+   "name": "Somerset NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Multi-Service",
+   "nof_type": "Acute trust",
+   "region": "South West"
+  },
+  {
+   "code": "RH8",
+   "name": "Royal Devon University Healthcare NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Large",
+   "nof_type": "Acute trust",
+   "region": "South West"
+  },
+  {
+   "code": "RHA",
+   "name": "Nottinghamshire Healthcare NHS Foundation Trust",
+   "provider_type": "mental_health_community",
+   "provider_subtype": "Mental Health and Learning Disability",
+   "nof_type": "Mental health and community trust",
+   "region": "Midlands"
+  },
+  {
+   "code": "RHM",
+   "name": "University Hospital Southampton NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Teaching",
+   "nof_type": "Acute trust",
+   "region": "South East"
+  },
+  {
+   "code": "RHQ",
+   "name": "Sheffield Teaching Hospitals NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Teaching",
+   "nof_type": "Acute trust",
+   "region": "North East and Yorkshire"
+  },
+  {
+   "code": "RHU",
+   "name": "Portsmouth Hospitals University NHS Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Large",
+   "nof_type": "Acute trust",
+   "region": "South East"
+  },
+  {
+   "code": "RHW",
+   "name": "Royal Berkshire NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Large",
+   "nof_type": "Acute trust",
+   "region": "South East"
+  },
+  {
+   "code": "RJ1",
+   "name": "Guy's and St Thomas' NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Teaching",
+   "nof_type": "Acute trust",
+   "region": "London"
+  },
+  {
+   "code": "RJ2",
+   "name": "Lewisham and Greenwich NHS Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Large",
+   "nof_type": "Acute trust",
+   "region": "London"
+  },
+  {
+   "code": "RJ6",
+   "name": "Croydon Health Services NHS Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Medium",
+   "nof_type": "Acute trust",
+   "region": "London"
+  },
+  {
+   "code": "RJ7",
+   "name": "St George's University Hospitals NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Teaching",
+   "nof_type": "Acute trust",
+   "region": "London"
+  },
+  {
+   "code": "RJ8",
+   "name": "Cornwall Partnership NHS Foundation Trust",
+   "provider_type": "mental_health_community",
+   "provider_subtype": "Mental Health and Learning Disability",
+   "nof_type": "Mental health and community trust",
+   "region": "South West"
+  },
+  {
+   "code": "RJC",
+   "name": "South Warwickshire University NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Teaching",
+   "nof_type": "Acute trust",
+   "region": "Midlands"
+  },
+  {
+   "code": "RJE",
+   "name": "University Hospitals of North Midlands NHS Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Teaching",
+   "nof_type": "Acute trust",
+   "region": "Midlands"
+  },
+  {
+   "code": "RJL",
+   "name": "Northern Lincolnshire and Goole NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Medium",
+   "nof_type": "Acute trust",
+   "region": "North East and Yorkshire"
+  },
+  {
+   "code": "RJN",
+   "name": "East Cheshire NHS Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Small",
+   "nof_type": "Acute trust",
+   "region": "North West"
+  },
+  {
+   "code": "RJR",
+   "name": "Countess of Chester Hospital NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Small",
+   "nof_type": "Acute trust",
+   "region": "North West"
+  },
+  {
+   "code": "RJZ",
+   "name": "King's College Hospital NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Teaching",
+   "nof_type": "Acute trust",
+   "region": "London"
+  },
+  {
+   "code": "RK5",
+   "name": "Sherwood Forest Hospitals NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Medium",
+   "nof_type": "Acute trust",
+   "region": "Midlands"
+  },
+  {
+   "code": "RK9",
+   "name": "University Hospitals Plymouth NHS Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Teaching",
+   "nof_type": "Acute trust",
+   "region": "South West"
+  },
+  {
+   "code": "RKB",
+   "name": "University Hospitals Coventry and Warwickshire NHS Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Teaching",
+   "nof_type": "Acute trust",
+   "region": "Midlands"
+  },
+  {
+   "code": "RKE",
+   "name": "Whittington Health NHS Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Multi-Service",
+   "nof_type": "Acute trust",
+   "region": "London"
+  },
+  {
+   "code": "RKL",
+   "name": "West London NHS Trust",
+   "provider_type": "mental_health_community",
+   "provider_subtype": "Mental Health and Learning Disability",
+   "nof_type": "Mental health and community trust",
+   "region": "London"
+  },
+  {
+   "code": "RL1",
+   "name": "The Robert Jones and Agnes Hunt Orthopaedic Hospital NHS Foundation Trust",
+   "provider_type": "specialist",
+   "provider_subtype": "Acute - Specialist",
+   "nof_type": "Acute trust",
+   "region": "Midlands"
+  },
+  {
+   "code": "RL4",
+   "name": "The Royal Wolverhampton NHS Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Large",
+   "nof_type": "Acute trust",
+   "region": "Midlands"
+  },
+  {
+   "code": "RLQ",
+   "name": "Wye Valley NHS Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Multi-Service",
+   "nof_type": "Acute trust",
+   "region": "Midlands"
+  },
+  {
+   "code": "RLT",
+   "name": "George Eliot Hospital NHS Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Small",
+   "nof_type": "Acute trust",
+   "region": "Midlands"
+  },
+  {
+   "code": "RLY",
+   "name": "North Staffordshire Combined Healthcare NHS Trust",
+   "provider_type": "mental_health_community",
+   "provider_subtype": "Mental Health and Learning Disability",
+   "nof_type": "Mental health and community trust",
+   "region": "Midlands"
+  },
+  {
+   "code": "RM1",
+   "name": "Norfolk and Norwich University Hospitals NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Teaching",
+   "nof_type": "Acute trust",
+   "region": "East"
+  },
+  {
+   "code": "RM3",
+   "name": "Northern Care Alliance NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Teaching",
+   "nof_type": "Acute trust",
+   "region": "North West"
+  },
+  {
+   "code": "RMC",
+   "name": "Bolton NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Medium",
+   "nof_type": "Acute trust",
+   "region": "North West"
+  },
+  {
+   "code": "RMP",
+   "name": "Tameside and Glossop Integrated Care NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Small",
+   "nof_type": "Acute trust",
+   "region": "North West"
+  },
+  {
+   "code": "RMY",
+   "name": "Norfolk and Suffolk NHS Foundation Trust",
+   "provider_type": "mental_health_community",
+   "provider_subtype": "Mental Health and Learning Disability",
+   "nof_type": "Mental health and community trust",
+   "region": "East"
+  },
+  {
+   "code": "RN3",
+   "name": "Great Western Hospitals NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Medium",
+   "nof_type": "Acute trust",
+   "region": "South West"
+  },
+  {
+   "code": "RN5",
+   "name": "Hampshire Hospitals NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Large",
+   "nof_type": "Acute trust",
+   "region": "South East"
+  },
+  {
+   "code": "RN7",
+   "name": "Dartford and Gravesham NHS Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Small",
+   "nof_type": "Acute trust",
+   "region": "South East"
+  },
+  {
+   "code": "RNA",
+   "name": "The Dudley Group NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Medium",
+   "nof_type": "Acute trust",
+   "region": "Midlands"
+  },
+  {
+   "code": "RNN",
+   "name": "North Cumbria Integrated Care NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Medium",
+   "nof_type": "Acute trust",
+   "region": "North East and Yorkshire"
+  },
+  {
+   "code": "RNQ",
+   "name": "Kettering General Hospital NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Small",
+   "nof_type": "Acute trust",
+   "region": "Midlands"
+  },
+  {
+   "code": "RNS",
+   "name": "Northampton General Hospital NHS Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Medium",
+   "nof_type": "Acute trust",
+   "region": "Midlands"
+  },
+  {
+   "code": "RNU",
+   "name": "Oxford Health NHS Foundation Trust",
+   "provider_type": "mental_health_community",
+   "provider_subtype": "Mental Health and Learning Disability",
+   "nof_type": "Mental health and community trust",
+   "region": "South East"
+  },
+  {
+   "code": "RNZ",
+   "name": "Salisbury NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Small",
+   "nof_type": "Acute trust",
+   "region": "South West"
+  },
+  {
+   "code": "RP1",
+   "name": "Northamptonshire Healthcare NHS Foundation Trust",
+   "provider_type": "mental_health_community",
+   "provider_subtype": "Mental Health and Learning Disability",
+   "nof_type": "Mental health and community trust",
+   "region": "Midlands"
+  },
+  {
+   "code": "RP4",
+   "name": "Great Ormond Street Hospital for Children NHS Foundation Trust",
+   "provider_type": "specialist",
+   "provider_subtype": "Acute - Specialist",
+   "nof_type": "Acute trust",
+   "region": "London"
+  },
+  {
+   "code": "RP5",
+   "name": "Doncaster and Bassetlaw Teaching Hospitals NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Teaching",
+   "nof_type": "Acute trust",
+   "region": "North East and Yorkshire"
+  },
+  {
+   "code": "RP6",
+   "name": "Moorfields Eye Hospital NHS Foundation Trust",
+   "provider_type": "specialist",
+   "provider_subtype": "Acute - Specialist",
+   "nof_type": "Acute trust",
+   "region": "London"
+  },
+  {
+   "code": "RP7",
+   "name": "Lincolnshire Partnership NHS Foundation Trust",
+   "provider_type": "mental_health_community",
+   "provider_subtype": "Mental Health and Learning Disability",
+   "nof_type": "Mental health and community trust",
+   "region": "Midlands"
+  },
+  {
+   "code": "RPA",
+   "name": "Medway NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Medium",
+   "nof_type": "Acute trust",
+   "region": "South East"
+  },
+  {
+   "code": "RPC",
+   "name": "Queen Victoria Hospital NHS Foundation Trust",
+   "provider_type": "specialist",
+   "provider_subtype": "Acute - Specialist",
+   "nof_type": "Acute trust",
+   "region": "South East"
+  },
+  {
+   "code": "RPG",
+   "name": "Oxleas NHS Foundation Trust",
+   "provider_type": "mental_health_community",
+   "provider_subtype": "Mental Health and Learning Disability",
+   "nof_type": "Mental health and community trust",
+   "region": "London"
+  },
+  {
+   "code": "RPY",
+   "name": "The Royal Marsden NHS Foundation Trust",
+   "provider_type": "specialist",
+   "provider_subtype": "Acute - Specialist",
+   "nof_type": "Acute trust",
+   "region": "London"
+  },
+  {
+   "code": "RQ3",
+   "name": "Birmingham Women's and Children's NHS Foundation Trust",
+   "provider_type": "specialist",
+   "provider_subtype": "Acute - Specialist",
+   "nof_type": "Acute trust",
+   "region": "Midlands"
+  },
+  {
+   "code": "RQM",
+   "name": "Chelsea and Westminster Hospital NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Teaching",
+   "nof_type": "Acute trust",
+   "region": "London"
+  },
+  {
+   "code": "RQW",
+   "name": "The Princess Alexandra Hospital NHS Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Small",
+   "nof_type": "Acute trust",
+   "region": "East"
+  },
+  {
+   "code": "RQX",
+   "name": "Homerton Healthcare NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Teaching",
+   "nof_type": "Acute trust",
+   "region": "London"
+  },
+  {
+   "code": "RQY",
+   "name": "South West London and St George's Mental Health NHS Trust",
+   "provider_type": "mental_health_community",
+   "provider_subtype": "Mental Health and Learning Disability",
+   "nof_type": "Mental health and community trust",
+   "region": "London"
+  },
+  {
+   "code": "RR7",
+   "name": "Gateshead Health NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Medium",
+   "nof_type": "Acute trust",
+   "region": "North East and Yorkshire"
+  },
+  {
+   "code": "RR8",
+   "name": "Leeds Teaching Hospitals NHS Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Teaching",
+   "nof_type": "Acute trust",
+   "region": "North East and Yorkshire"
+  },
+  {
+   "code": "RRE",
+   "name": "Midlands Partnership University NHS Foundation Trust",
+   "provider_type": "mental_health_community",
+   "provider_subtype": "Mental Health and Learning Disability",
+   "nof_type": "Mental health and community trust",
+   "region": "Midlands"
+  },
+  {
+   "code": "RRF",
+   "name": "Wrightington, Wigan and Leigh NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Medium",
+   "nof_type": "Acute trust",
+   "region": "North West"
+  },
+  {
+   "code": "RRJ",
+   "name": "The Royal Orthopaedic Hospital NHS Foundation Trust",
+   "provider_type": "specialist",
+   "provider_subtype": "Acute - Specialist",
+   "nof_type": "Acute trust",
+   "region": "Midlands"
+  },
+  {
+   "code": "RRK",
+   "name": "University Hospitals Birmingham NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Teaching",
+   "nof_type": "Acute trust",
+   "region": "Midlands"
+  },
+  {
+   "code": "RRU",
+   "name": "London Ambulance Service NHS Trust",
+   "provider_type": "ambulance",
+   "provider_subtype": "Ambulance",
+   "nof_type": "Ambulance trust",
+   "region": "London"
+  },
+  {
+   "code": "RRV",
+   "name": "University College London Hospitals NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Teaching",
+   "nof_type": "Acute trust",
+   "region": "London"
+  },
+  {
+   "code": "RT1",
+   "name": "Cambridgeshire and Peterborough NHS Foundation Trust",
+   "provider_type": "mental_health_community",
+   "provider_subtype": "Mental Health and Learning Disability",
+   "nof_type": "Mental health and community trust",
+   "region": "East"
+  },
+  {
+   "code": "RT2",
+   "name": "Pennine Care NHS Foundation Trust",
+   "provider_type": "mental_health_community",
+   "provider_subtype": "Mental Health and Learning Disability",
+   "nof_type": "Mental health and community trust",
+   "region": "North West"
+  },
+  {
+   "code": "RT5",
+   "name": "Leicestershire Partnership NHS Trust",
+   "provider_type": "mental_health_community",
+   "provider_subtype": "Mental Health and Learning Disability",
+   "nof_type": "Mental health and community trust",
+   "region": "Midlands"
+  },
+  {
+   "code": "RTD",
+   "name": "The Newcastle Upon Tyne Hospitals NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Teaching",
+   "nof_type": "Acute trust",
+   "region": "North East and Yorkshire"
+  },
+  {
+   "code": "RTE",
+   "name": "Gloucestershire Hospitals NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Large",
+   "nof_type": "Acute trust",
+   "region": "South West"
+  },
+  {
+   "code": "RTF",
+   "name": "Northumbria Healthcare NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Large",
+   "nof_type": "Acute trust",
+   "region": "North East and Yorkshire"
+  },
+  {
+   "code": "RTG",
+   "name": "University Hospitals of Derby and Burton NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Teaching",
+   "nof_type": "Acute trust",
+   "region": "Midlands"
+  },
+  {
+   "code": "RTH",
+   "name": "Oxford University Hospitals NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Teaching",
+   "nof_type": "Acute trust",
+   "region": "South East"
+  },
+  {
+   "code": "RTK",
+   "name": "Ashford and St Peter's Hospitals NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Medium",
+   "nof_type": "Acute trust",
+   "region": "South East"
+  },
+  {
+   "code": "RTP",
+   "name": "Surrey and Sussex Healthcare NHS Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Medium",
+   "nof_type": "Acute trust",
+   "region": "South East"
+  },
+  {
+   "code": "RTQ",
+   "name": "Gloucestershire Health and Care NHS Foundation Trust",
+   "provider_type": "mental_health_community",
+   "provider_subtype": "Mental Health and Learning Disability",
+   "nof_type": "Mental health and community trust",
+   "region": "South West"
+  },
+  {
+   "code": "RTR",
+   "name": "South Tees Hospitals NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Teaching",
+   "nof_type": "Acute trust",
+   "region": "North East and Yorkshire"
+  },
+  {
+   "code": "RTX",
+   "name": "University Hospitals of Morecambe Bay NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Teaching",
+   "nof_type": "Acute trust",
+   "region": "North West"
+  },
+  {
+   "code": "RV3",
+   "name": "Central and North West London NHS Foundation Trust",
+   "provider_type": "mental_health_community",
+   "provider_subtype": "Mental Health and Learning Disability",
+   "nof_type": "Mental health and community trust",
+   "region": "London"
+  },
+  {
+   "code": "RV5",
+   "name": "South London and Maudsley NHS Foundation Trust",
+   "provider_type": "mental_health_community",
+   "provider_subtype": "Mental Health and Learning Disability",
+   "nof_type": "Mental health and community trust",
+   "region": "London"
+  },
+  {
+   "code": "RV9",
+   "name": "Humber Teaching NHS Foundation Trust",
+   "provider_type": "mental_health_community",
+   "provider_subtype": "Mental Health and Learning Disability",
+   "nof_type": "Mental health and community trust",
+   "region": "North East and Yorkshire"
+  },
+  {
+   "code": "RVJ",
+   "name": "North Bristol NHS Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Large",
+   "nof_type": "Acute trust",
+   "region": "South West"
+  },
+  {
+   "code": "RVN",
+   "name": "Avon and Wiltshire Mental Health Partnership NHS Trust",
+   "provider_type": "mental_health_community",
+   "provider_subtype": "Mental Health and Learning Disability",
+   "nof_type": "Mental health and community trust",
+   "region": "South West"
+  },
+  {
+   "code": "RVR",
+   "name": "Epsom and St Helier University Hospitals NHS Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Teaching",
+   "nof_type": "Acute trust",
+   "region": "London"
+  },
+  {
+   "code": "RVV",
+   "name": "East Kent Hospitals University NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Teaching",
+   "nof_type": "Acute trust",
+   "region": "South East"
+  },
+  {
+   "code": "RVW",
+   "name": "North Tees and Hartlepool NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Medium",
+   "nof_type": "Acute trust",
+   "region": "North East and Yorkshire"
+  },
+  {
+   "code": "RW1",
+   "name": "Hampshire and Isle of Wight Healthcare NHS Foundation Trust",
+   "provider_type": "mental_health_community",
+   "provider_subtype": "Mental Health and Learning Disability",
+   "nof_type": "Mental health and community trust",
+   "region": "South East"
+  },
+  {
+   "code": "RW4",
+   "name": "Mersey Care NHS Foundation Trust",
+   "provider_type": "mental_health_community",
+   "provider_subtype": "Mental Health and Learning Disability",
+   "nof_type": "Mental health and community trust",
+   "region": "North West"
+  },
+  {
+   "code": "RW5",
+   "name": "Lancashire & South Cumbria NHS Foundation Trust",
+   "provider_type": "mental_health_community",
+   "provider_subtype": "Mental Health and Learning Disability",
+   "nof_type": "Mental health and community trust",
+   "region": "North West"
+  },
+  {
+   "code": "RWA",
+   "name": "Hull University Teaching Hospitals NHS Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Teaching",
+   "nof_type": "Acute trust",
+   "region": "North East and Yorkshire"
+  },
+  {
+   "code": "RWD",
+   "name": "United Lincolnshire Teaching Hospitals NHS Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Large",
+   "nof_type": "Acute trust",
+   "region": "Midlands"
+  },
+  {
+   "code": "RWE",
+   "name": "University Hospitals of Leicester NHS Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Teaching",
+   "nof_type": "Acute trust",
+   "region": "Midlands"
+  },
+  {
+   "code": "RWF",
+   "name": "Maidstone and Tunbridge Wells NHS Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Large",
+   "nof_type": "Acute trust",
+   "region": "South East"
+  },
+  {
+   "code": "RWG",
+   "name": "West Hertfordshire Teaching Hospitals NHS Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Teaching",
+   "nof_type": "Acute trust",
+   "region": "East"
+  },
+  {
+   "code": "RWH",
+   "name": "East and North Hertfordshire Teaching NHS Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Large",
+   "nof_type": "Acute trust",
+   "region": "East"
+  },
+  {
+   "code": "RWJ",
+   "name": "Stockport NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Medium",
+   "nof_type": "Acute trust",
+   "region": "North West"
+  },
+  {
+   "code": "RWK",
+   "name": "East London NHS Foundation Trust",
+   "provider_type": "mental_health_community",
+   "provider_subtype": "Mental Health and Learning Disability",
+   "nof_type": "Mental health and community trust",
+   "region": "London"
+  },
+  {
+   "code": "RWP",
+   "name": "Worcestershire Acute Hospitals NHS Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Large",
+   "nof_type": "Acute trust",
+   "region": "Midlands"
+  },
+  {
+   "code": "RWR",
+   "name": "Hertfordshire Partnership University NHS Foundation Trust",
+   "provider_type": "mental_health_community",
+   "provider_subtype": "Mental Health and Learning Disability",
+   "nof_type": "Mental health and community trust",
+   "region": "East"
+  },
+  {
+   "code": "RWV",
+   "name": "Devon Partnership NHS Trust",
+   "provider_type": "mental_health_community",
+   "provider_subtype": "Mental Health and Learning Disability",
+   "nof_type": "Mental health and community trust",
+   "region": "South West"
+  },
+  {
+   "code": "RWW",
+   "name": "Warrington and Halton Teaching Hospitals NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Teaching",
+   "nof_type": "Acute trust",
+   "region": "North West"
+  },
+  {
+   "code": "RWX",
+   "name": "Berkshire Healthcare NHS Foundation Trust",
+   "provider_type": "mental_health_community",
+   "provider_subtype": "Mental Health and Learning Disability",
+   "nof_type": "Mental health and community trust",
+   "region": "South East"
+  },
+  {
+   "code": "RWY",
+   "name": "Calderdale and Huddersfield NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Large",
+   "nof_type": "Acute trust",
+   "region": "North East and Yorkshire"
+  },
+  {
+   "code": "RX1",
+   "name": "Nottingham University Hospitals NHS Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Teaching",
+   "nof_type": "Acute trust",
+   "region": "Midlands"
+  },
+  {
+   "code": "RX2",
+   "name": "Sussex Partnership NHS Foundation Trust",
+   "provider_type": "mental_health_community",
+   "provider_subtype": "Mental Health and Learning Disability",
+   "nof_type": "Mental health and community trust",
+   "region": "South East"
+  },
+  {
+   "code": "RX3",
+   "name": "Tees, Esk and Wear Valleys NHS Foundation Trust",
+   "provider_type": "mental_health_community",
+   "provider_subtype": "Mental Health and Learning Disability",
+   "nof_type": "Mental health and community trust",
+   "region": "North East and Yorkshire"
+  },
+  {
+   "code": "RX4",
+   "name": "Cumbria, Northumberland, Tyne and Wear NHS Foundation Trust",
+   "provider_type": "mental_health_community",
+   "provider_subtype": "Mental Health and Learning Disability",
+   "nof_type": "Mental health and community trust",
+   "region": "North East and Yorkshire"
+  },
+  {
+   "code": "RX6",
+   "name": "North East Ambulance Service NHS Foundation Trust",
+   "provider_type": "ambulance",
+   "provider_subtype": "Ambulance",
+   "nof_type": "Ambulance trust",
+   "region": "North East and Yorkshire"
+  },
+  {
+   "code": "RX7",
+   "name": "North West Ambulance Service NHS Trust",
+   "provider_type": "ambulance",
+   "provider_subtype": "Ambulance",
+   "nof_type": "Ambulance trust",
+   "region": "North West"
+  },
+  {
+   "code": "RX8",
+   "name": "Yorkshire Ambulance Service NHS Trust",
+   "provider_type": "ambulance",
+   "provider_subtype": "Ambulance",
+   "nof_type": "Ambulance trust",
+   "region": "North East and Yorkshire"
+  },
+  {
+   "code": "RX9",
+   "name": "East Midlands Ambulance Service NHS Trust",
+   "provider_type": "ambulance",
+   "provider_subtype": "Ambulance",
+   "nof_type": "Ambulance trust",
+   "region": "Midlands"
+  },
+  {
+   "code": "RXA",
+   "name": "Cheshire and Wirral Partnership NHS Foundation Trust",
+   "provider_type": "mental_health_community",
+   "provider_subtype": "Mental Health and Learning Disability",
+   "nof_type": "Mental health and community trust",
+   "region": "North West"
+  },
+  {
+   "code": "RXC",
+   "name": "East Sussex Healthcare NHS Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Large",
+   "nof_type": "Acute trust",
+   "region": "South East"
+  },
+  {
+   "code": "RXE",
+   "name": "Rotherham Doncaster and South Humber NHS Foundation Trust",
+   "provider_type": "mental_health_community",
+   "provider_subtype": "Mental Health and Learning Disability",
+   "nof_type": "Mental health and community trust",
+   "region": "North East and Yorkshire"
+  },
+  {
+   "code": "RXF",
+   "name": "Mid Yorkshire Teaching NHS Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Teaching",
+   "nof_type": "Acute trust",
+   "region": "North East and Yorkshire"
+  },
+  {
+   "code": "RXG",
+   "name": "South West Yorkshire Partnership NHS Foundation Trust",
+   "provider_type": "mental_health_community",
+   "provider_subtype": "Mental Health and Learning Disability",
+   "nof_type": "Mental health and community trust",
+   "region": "North East and Yorkshire"
+  },
+  {
+   "code": "RXK",
+   "name": "Sandwell and West Birmingham Hospitals NHS Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Large",
+   "nof_type": "Acute trust",
+   "region": "Midlands"
+  },
+  {
+   "code": "RXL",
+   "name": "Blackpool Teaching Hospitals NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Teaching",
+   "nof_type": "Acute trust",
+   "region": "North West"
+  },
+  {
+   "code": "RXM",
+   "name": "Derbyshire Healthcare NHS Foundation Trust",
+   "provider_type": "mental_health_community",
+   "provider_subtype": "Mental Health and Learning Disability",
+   "nof_type": "Mental health and community trust",
+   "region": "Midlands"
+  },
+  {
+   "code": "RXN",
+   "name": "Lancashire Teaching Hospitals NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Teaching",
+   "nof_type": "Acute trust",
+   "region": "North West"
+  },
+  {
+   "code": "RXP",
+   "name": "County Durham and Darlington NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Multi-Service",
+   "nof_type": "Acute trust",
+   "region": "North East and Yorkshire"
+  },
+  {
+   "code": "RXQ",
+   "name": "Buckinghamshire Healthcare NHS Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Multi-Service",
+   "nof_type": "Acute trust",
+   "region": "South East"
+  },
+  {
+   "code": "RXR",
+   "name": "East Lancashire Hospitals NHS Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Large",
+   "nof_type": "Acute trust",
+   "region": "North West"
+  },
+  {
+   "code": "RXT",
+   "name": "Birmingham and Solihull Mental Health NHS Foundation Trust",
+   "provider_type": "mental_health_community",
+   "provider_subtype": "Mental Health and Learning Disability",
+   "nof_type": "Mental health and community trust",
+   "region": "Midlands"
+  },
+  {
+   "code": "RXV",
+   "name": "Greater Manchester Mental Health NHS Foundation Trust",
+   "provider_type": "mental_health_community",
+   "provider_subtype": "Mental Health and Learning Disability",
+   "nof_type": "Mental health and community trust",
+   "region": "North West"
+  },
+  {
+   "code": "RXW",
+   "name": "The Shrewsbury and Telford Hospital NHS Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Medium",
+   "nof_type": "Acute trust",
+   "region": "Midlands"
+  },
+  {
+   "code": "RXX",
+   "name": "Surrey and Borders Partnership NHS Foundation Trust",
+   "provider_type": "mental_health_community",
+   "provider_subtype": "Mental Health and Learning Disability",
+   "nof_type": "Mental health and community trust",
+   "region": "South East"
+  },
+  {
+   "code": "RXY",
+   "name": "Kent and Medway Mental Health NHS Trust",
+   "provider_type": "mental_health_community",
+   "provider_subtype": "Mental Health and Learning Disability",
+   "nof_type": "Mental health and community trust",
+   "region": "South East"
+  },
+  {
+   "code": "RY3",
+   "name": "Norfolk Community Health and Care NHS Trust",
+   "provider_type": "mental_health_community",
+   "provider_subtype": "Community",
+   "nof_type": "Mental health and community trust",
+   "region": "East"
+  },
+  {
+   "code": "RY4",
+   "name": "Hertfordshire Community NHS Trust",
+   "provider_type": "mental_health_community",
+   "provider_subtype": "Community",
+   "nof_type": "Mental health and community trust",
+   "region": "East"
+  },
+  {
+   "code": "RY5",
+   "name": "Lincolnshire Community Health Services NHS Trust",
+   "provider_type": "mental_health_community",
+   "provider_subtype": "Community",
+   "nof_type": "Mental health and community trust",
+   "region": "Midlands"
+  },
+  {
+   "code": "RY6",
+   "name": "Leeds Community Healthcare NHS Trust",
+   "provider_type": "mental_health_community",
+   "provider_subtype": "Community",
+   "nof_type": "Mental health and community trust",
+   "region": "North East and Yorkshire"
+  },
+  {
+   "code": "RY7",
+   "name": "Wirral Community Health and Care NHS Foundation Trust",
+   "provider_type": "mental_health_community",
+   "provider_subtype": "Community",
+   "nof_type": "Mental health and community trust",
+   "region": "North West"
+  },
+  {
+   "code": "RY8",
+   "name": "Derbyshire Community Health Services NHS Foundation Trust",
+   "provider_type": "mental_health_community",
+   "provider_subtype": "Community",
+   "nof_type": "Mental health and community trust",
+   "region": "Midlands"
+  },
+  {
+   "code": "RYA",
+   "name": "West Midlands Ambulance Service University NHS Foundation Trust",
+   "provider_type": "ambulance",
+   "provider_subtype": "Ambulance",
+   "nof_type": "Ambulance trust",
+   "region": "Midlands"
+  },
+  {
+   "code": "RYC",
+   "name": "East of England Ambulance Service NHS Trust",
+   "provider_type": "ambulance",
+   "provider_subtype": "Ambulance",
+   "nof_type": "Ambulance trust",
+   "region": "East"
+  },
+  {
+   "code": "RYD",
+   "name": "South East Coast Ambulance Service NHS Foundation Trust",
+   "provider_type": "ambulance",
+   "provider_subtype": "Ambulance",
+   "nof_type": "Ambulance trust",
+   "region": "South East"
+  },
+  {
+   "code": "RYE",
+   "name": "South Central Ambulance Service NHS Foundation Trust",
+   "provider_type": "ambulance",
+   "provider_subtype": "Ambulance",
+   "nof_type": "Ambulance trust",
+   "region": "South East"
+  },
+  {
+   "code": "RYF",
+   "name": "South Western Ambulance Service NHS Foundation Trust",
+   "provider_type": "ambulance",
+   "provider_subtype": "Ambulance",
+   "nof_type": "Ambulance trust",
+   "region": "South West"
+  },
+  {
+   "code": "RYG",
+   "name": "Coventry and Warwickshire Partnership NHS Trust",
+   "provider_type": "mental_health_community",
+   "provider_subtype": "Mental Health and Learning Disability",
+   "nof_type": "Mental health and community trust",
+   "region": "Midlands"
+  },
+  {
+   "code": "RYJ",
+   "name": "Imperial College Healthcare NHS Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Teaching",
+   "nof_type": "Acute trust",
+   "region": "London"
+  },
+  {
+   "code": "RYR",
+   "name": "University Hospitals Sussex NHS Foundation Trust",
+   "provider_type": "acute",
+   "provider_subtype": "Acute - Teaching",
+   "nof_type": "Acute trust",
+   "region": "South East"
+  },
+  {
+   "code": "RYW",
+   "name": "Birmingham Community Healthcare NHS Foundation Trust",
+   "provider_type": "mental_health_community",
+   "provider_subtype": "Community",
+   "nof_type": "Mental health and community trust",
+   "region": "Midlands"
+  },
+  {
+   "code": "RYX",
+   "name": "Central London Community Healthcare NHS Trust",
+   "provider_type": "mental_health_community",
+   "provider_subtype": "Community",
+   "nof_type": "Mental health and community trust",
+   "region": "London"
+  },
+  {
+   "code": "RYY",
+   "name": "Kent Community Health NHS Foundation Trust",
+   "provider_type": "mental_health_community",
+   "provider_subtype": "Community",
+   "nof_type": "Mental health and community trust",
+   "region": "South East"
+  },
+  {
+   "code": "TAD",
+   "name": "Bradford District Care NHS Foundation Trust",
+   "provider_type": "mental_health_community",
+   "provider_subtype": "Care Trust",
+   "nof_type": "Mental health and community trust",
+   "region": "North East and Yorkshire"
+  },
+  {
+   "code": "TAH",
+   "name": "Sheffield Health Partnership University NHS Foundation Trust",
+   "provider_type": "mental_health_community",
+   "provider_subtype": "Care Trust",
+   "nof_type": "Mental health and community trust",
+   "region": "North East and Yorkshire"
+  },
+  {
+   "code": "TAJ",
+   "name": "Black Country Healthcare NHS Foundation Trust",
+   "provider_type": "mental_health_community",
+   "provider_subtype": "Mental Health and Learning Disability",
+   "nof_type": "Mental health and community trust",
+   "region": "Midlands"
+  }
+ ]
+}

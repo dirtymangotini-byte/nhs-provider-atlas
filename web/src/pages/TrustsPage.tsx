@@ -6,7 +6,7 @@ import type { TrustSummary } from '../api/types';
 import { TrustPage } from './TrustPage';
 import { MoverTable } from '../components/MoverTable';
 import { RatingBadge } from '../components/RatingBadge';
-import { formatDate, typeLabel } from '../lib/format';
+import { formatDate, providerTypeLabel } from '../lib/format';
 import {
   buildRankings,
   formatRankingValue,
@@ -36,10 +36,16 @@ export function TrustsPage() {
   });
   const [query, setQuery] = useState('');
   const [region, setRegion] = useState('');
+  const [providerType, setProviderType] = useState('');
   const [siteSort, setSiteSort] = useState<'none' | 'desc' | 'asc'>('none');
 
   const trusts = (data?.trusts ?? []) as IndexTrust[];
   const regions = useMemo(() => regionsOf(trusts), [trusts]);
+  const providerTypes = useMemo(
+    () =>
+      [...new Set(trusts.map((trust) => trust.provider_type).filter(Boolean))].sort() as string[],
+    [trusts],
+  );
   const metrics = useMemo(() => rankingMetrics(data), [data]);
   const ranking = useMemo(() => (data ? buildRankings(data) : []), [data]);
   const rankedValues = useMemo(() => valueMap(ranking), [ranking]);
@@ -49,7 +55,9 @@ export function TrustsPage() {
   const pressureMetric = metrics.find((metric) => metric.key === 'pressure');
 
   const shown = useMemo(() => {
-    const rows = filterTrustSummaries(trusts, { query, region });
+    const rows = filterTrustSummaries(trusts, { query, region }).filter(
+      (trust) => !providerType || trust.provider_type === providerType,
+    );
     if (siteSort !== 'none') {
       return [...rows].sort((left, right) => {
         const a = left.site_count ?? 0;
@@ -61,7 +69,7 @@ export function TrustsPage() {
       return sortTrustsByRanking(rows, ranking, rankMetric.key, rankDirection);
     }
     return rows;
-  }, [trusts, query, region, siteSort, rankMetric, ranking, rankDirection]);
+  }, [trusts, query, region, providerType, siteSort, rankMetric, ranking, rankDirection]);
 
   const rankByCode = useMemo(() => {
     if (!rankMetric) return new Map<string, number>();
@@ -137,10 +145,11 @@ export function TrustsPage() {
   return (
     <div className="container page trusts-index">
       <header className="page-head">
-        <p className="eyebrow">Trusts</p>
-        <h1 className="display">Every NHS trust in the atlas</h1>
+        <p className="eyebrow">Providers</p>
+        <h1 className="display">Every NHS provider in the atlas</h1>
         <p className="lede">
-          {data.trust_count.toLocaleString('en-GB')} trusts with published statistics.
+          {data.trust_count.toLocaleString('en-GB')} NHS providers from the published Oversight
+          Framework universe. Each is tagged by published provider type.
           {data.sites?.trusts_with_sites != null && (
             <> {data.sites.trusts_with_sites.toLocaleString('en-GB')} have an ODS site list.</>
           )}{' '}
@@ -170,8 +179,19 @@ export function TrustsPage() {
             ))}
           </select>
         </label>
+        <label className="field">
+          <span>Provider type</span>
+          <select value={providerType} onChange={(event) => setProviderType(event.target.value)}>
+            <option value="">All provider types</option>
+            {providerTypes.map((value) => (
+              <option key={value} value={value}>
+                {providerTypeLabel(value)}
+              </option>
+            ))}
+          </select>
+        </label>
         <p className="range">
-          {shown.length.toLocaleString('en-GB')} of {trusts.length.toLocaleString('en-GB')} trusts
+          {shown.length.toLocaleString('en-GB')} of {trusts.length.toLocaleString('en-GB')} providers
         </p>
       </div>
 
@@ -179,7 +199,7 @@ export function TrustsPage() {
         <label className="field">
           <span>Rank by</span>
           <select value={rankMetric?.key ?? ''} onChange={(event) => changeRank(event.target.value)}>
-            <option value="">Trust code</option>
+            <option value="">Provider code</option>
             {metrics.map((metric) => (
               <option key={metric.key} value={metric.key}>
                 {metric.label}
@@ -210,7 +230,7 @@ export function TrustsPage() {
         <table className="results-table">
           <thead>
             <tr>
-              <th scope="col">Trust</th>
+              <th scope="col">Provider</th>
               <th scope="col" className="col-optional">
                 Type
               </th>
@@ -257,7 +277,9 @@ export function TrustsPage() {
                   <Link to={`/trusts/${trust.code}`}>{trust.name}</Link>
                   <span className="subline">{trust.code}</span>
                 </td>
-                <td className="col-optional">{typeLabel(trust.type)}</td>
+                <td className="col-optional">
+                  {providerTypeLabel(trust.provider_type, trust.provider_type_label)}
+                </td>
                 <td className="col-optional">{trust.region ?? '—'}</td>
                 <td>
                   <RatingBadge rating={trust.rating} />

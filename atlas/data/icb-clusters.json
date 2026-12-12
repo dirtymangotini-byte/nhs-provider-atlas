@@ -1,0 +1,55 @@
+{
+ "source": "NHS England, More about each integrated care system, clustering arrangements",
+ "source_url": "https://www.england.nhs.uk/integratedcare/integrated-care-in-your-area/more-about-each-integrated-care-system",
+ "checked": "2026-12-12",
+ "status": "management arrangement, not statute",
+ "statute": false,
+ "note": "Clustered ICBs keep separate legal identities, boundaries, financial allocations and legal duties. Clusters are shown for management context only. A cluster roll-up must never be labelled as a statutory ICB.",
+ "clusters": [
+  {
+   "id": "birmingham-black-country",
+   "name": "Birmingham and Solihull with Black Country",
+   "members": ["QHL", "QUA"]
+  },
+  {
+   "id": "coventry-herefordshire",
+   "name": "Coventry and Warwickshire with Herefordshire and Worcestershire",
+   "members": ["QWU", "QGH"]
+  },
+  {
+   "id": "derby-lincoln-nottingham",
+   "name": "Derby and Derbyshire with Lincolnshire and Nottingham and Nottinghamshire",
+   "members": ["QJ2", "QJM", "QT1"]
+  },
+  {
+   "id": "leicester-northamptonshire",
+   "name": "Leicester, Leicestershire and Rutland with Northamptonshire",
+   "members": ["QK1", "QPM"]
+  },
+  {
+   "id": "shropshire-staffordshire",
+   "name": "Shropshire, Telford and Wrekin with Staffordshire and Stoke-on-Trent",
+   "members": ["QOC", "QNC"]
+  },
+  {
+   "id": "bath-dorset-somerset",
+   "name": "Bath and North East Somerset, Swindon and Wiltshire with Dorset and Somerset",
+   "members": ["QOX", "QVV", "QSL"]
+  },
+  {
+   "id": "bristol-gloucestershire",
+   "name": "Bristol, North Somerset and South Gloucestershire with Gloucestershire",
+   "members": ["QUY", "QR1"]
+  },
+  {
+   "id": "cornwall-devon",
+   "name": "Cornwall and the Isles of Scilly with Devon",
+   "members": ["QT6", "QJK"]
+  },
+  {
+   "id": "south-east-south-west-london",
+   "name": "South East London with South West London",
+   "members": ["QKK", "QWE"]
+  }
+ ]
+}

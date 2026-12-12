@@ -74,7 +74,7 @@ describe('TrustsPage', () => {
 
   it('lists every trust and links to its page', async () => {
     renderPage();
-    expect(await screen.findByRole('heading', { name: /Every NHS trust/ })).toBeVisible();
+    expect(await screen.findByRole('heading', { name: /Every NHS provider/ })).toBeVisible();
 
     const rows = await screen.findAllByRole('row');
     // One header row and two trust rows.

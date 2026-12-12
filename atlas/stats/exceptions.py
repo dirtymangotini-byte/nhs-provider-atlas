@@ -460,6 +460,8 @@ def _trust_meta(index: dict[str, Any]) -> dict[str, dict[str, Any]]:
             "region": row.get("region"),
             "icb": row.get("icb") or "__none__",
             "icb_name": row.get("icb_name") or "No ICB mapping",
+            "provider_type": row.get("provider_type"),
+            "provider_type_label": row.get("provider_type_label"),
         }
         for row in index.get("trusts", [])
     }
@@ -558,6 +560,8 @@ def _row_for(
         "region": trust.get("region"),
         "icb": trust.get("icb") or "__none__",
         "icb_name": trust.get("icb_name") or "No ICB mapping",
+        "provider_type": trust.get("provider_type"),
+        "provider_type_label": trust.get("provider_type_label"),
         "measure": measure["key"],
         "label": measure.get("label", measure["key"]),
         "unit": measure.get("unit", ""),

@@ -226,6 +226,7 @@ export function PressurePage() {
               <tr>
                 <th scope="col">Rank</th>
                 <th scope="col">Trust</th>
+                <th scope="col">Provider type</th>
                 <th scope="col" className="pressure-region-col">
                   Region
                 </th>
@@ -248,6 +249,7 @@ export function PressurePage() {
                     </Link>
                     <span className="subline">{trust.code}</span>
                   </td>
+                  <td>{trust.provider_type_label ?? 'Not published'}</td>
                   <td className="pressure-region-col">{trust.region ?? '—'}</td>
                   <td className="pressure-icb-col">{trust.icb_name ?? '—'}</td>
                   <td className="mono pressure-score">
@@ -265,7 +267,7 @@ export function PressurePage() {
               ))}
               {shown.length === 0 && (
                 <tr>
-                  <td colSpan={6} className="empty">
+                  <td colSpan={7} className="empty">
                     No trust matches “{query}”.
                   </td>
                 </tr>
@@ -281,8 +283,8 @@ export function PressurePage() {
         )}
         {scope.kind === 'trust' && shown[0] && (
           <p className="fine">
-            This is the trust&apos;s row in the England table. Rank {shown[0].ranked} of{' '}
-            {pressure.trusts.length}.{' '}
+            This is the trust&apos;s row in its published provider-type table. Rank{' '}
+            {shown[0].ranked} of {shown[0].of ?? pressure.trusts.length}.{' '}
             <Link to={withScope('/trusts', scope)}>See every figure for this trust</Link>.
           </p>
         )}

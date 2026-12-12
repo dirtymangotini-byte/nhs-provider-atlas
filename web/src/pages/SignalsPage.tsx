@@ -209,6 +209,13 @@ export function SignalsPage() {
                 />
               </div>
               <p className="fine">
+                Peer group: {funnel.provider_type_label ?? 'published provider type'}. The funnel
+                holds only this type, so a community trust is never compared with an acute trust.
+                {funnel.other_type_excluded
+                  ? ` ${funnel.other_type_excluded} provider(s) of another type are excluded from this funnel.`
+                  : ''}
+              </p>
+              <p className="fine">
                 Spread (phi): Spiegelhalter {funnel.dispersion?.spiegelhalter?.toFixed(2) ?? '—'},
                 winsorised {funnel.dispersion?.winsorised?.toFixed(2) ?? '—'}. The limits widen
                 when trusts differ by more than chance. A trust outside them is worth a review, not

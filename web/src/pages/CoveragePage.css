@@ -72,6 +72,15 @@
   min-width: 720px;
 }
 
+/* The provider-type table has only three short columns; it should fit 390px. */
+.coverage-data-table.entity-table {
+  min-width: 0;
+}
+
+.coverage-data-table.entity-table th[scope='row'] {
+  min-width: 0;
+}
+
 .coverage-data-table th[scope='row'] {
   font-weight: 450;
   text-align: left;
