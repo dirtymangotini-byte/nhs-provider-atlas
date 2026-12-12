@@ -126,6 +126,18 @@
   margin-top: 0;
 }
 
+.home-provider-filters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: auto;
+}
+
+.home-provider-filters .button-link {
+  grid-column: 1 / -1;
+  justify-self: start;
+  margin-bottom: 0;
+}
+
 .home-hits {
   list-style: none;
   margin: 0;
@@ -335,6 +347,15 @@
   .home-form .button-link {
     width: 100%;
     margin-bottom: 0;
+  }
+
+  .home-provider-filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-provider-filters .button-link {
+    grid-column: auto;
+    justify-self: stretch;
   }
 
   .hub-stats {

@@ -76,6 +76,19 @@ test('find a provider by name, then open the directory', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Find a provider' })).toBeVisible();
 });
 
+test('find a provider by type and CQC rating', async ({ page }) => {
+  await page.goto('/');
+  await page.getByLabel('Provider region').selectOption('LDN');
+  await page.getByLabel('Provider type').selectOption('dentist');
+  await page.getByLabel('CQC rating').selectOption('Good');
+  await page.getByRole('button', { name: 'Browse matching providers' }).click();
+
+  await expect(page).toHaveURL(/\/explore\?region=LDN&type=dentist&rating=Good/);
+  await expect(page.getByRole('heading', { name: 'Find a provider' })).toBeVisible();
+  await expect(page.getByLabel('Service type')).toHaveValue('dentist');
+  await expect(page.getByLabel('CQC rating')).toHaveValue('Good');
+});
+
 test('see who is struggling, the standards, and how England compares', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('link', { name: /Open the watch list/ }).click();

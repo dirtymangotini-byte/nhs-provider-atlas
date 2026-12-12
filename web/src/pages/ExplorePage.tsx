@@ -20,9 +20,9 @@ export function ExplorePage() {
   const trustCode = (params.get('trust') ?? '').toUpperCase();
   const [search, setSearch] = useState(params.get('q') ?? '');
   const q = useDebouncedValue(search, 300);
-  const [type, setType] = useState('');
-  const [sector, setSector] = useState('');
-  const [rating, setRating] = useState('');
+  const [type, setType] = useState(params.get('type') ?? '');
+  const [sector, setSector] = useState(params.get('sector') ?? '');
+  const [rating, setRating] = useState(params.get('rating') ?? '');
   const [includeClosed, setIncludeClosed] = useState(false);
   const [pageIndex, setPageIndex] = useState(0);
 
@@ -56,6 +56,21 @@ export function ExplorePage() {
   useEffect(() => {
     setPageIndex(0);
   }, [q, region, trustCode, type, sector, rating, includeClosed]);
+
+  useEffect(() => {
+    setParams(
+      (previous) => {
+        const next = new URLSearchParams(previous);
+        const filters = { type, sector, rating };
+        for (const [key, value] of Object.entries(filters)) {
+          if (value) next.set(key, value);
+          else next.delete(key);
+        }
+        return next.toString() === previous.toString() ? previous : next;
+      },
+      { replace: true },
+    );
+  }, [type, sector, rating, setParams]);
 
   const regionInfo = index?.regions.find((item) => item.slug === region);
   const providers = useMemo(() => {

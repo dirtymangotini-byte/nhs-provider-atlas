@@ -35,6 +35,9 @@ export function HubPage() {
   const [postcode, setPostcode] = useState('');
   const [trustSearch, setTrustSearch] = useState('');
   const [providerSearch, setProviderSearch] = useState('');
+  const [providerRegion, setProviderRegion] = useState('');
+  const [providerType, setProviderType] = useState('');
+  const [providerRating, setProviderRating] = useState('');
   const [struggleKey, setStruggleKey] = useState('ae_4h');
   const providerQuery = useDebouncedValue(providerSearch, 180);
 
@@ -123,6 +126,15 @@ export function HubPage() {
   const openProvider = (event: FormEvent) => {
     event.preventDefault();
     if (providerHits[0]) navigate(`/providers?provider=${providerHits[0][0]}`);
+  };
+
+  const openProviderDirectory = (event: FormEvent) => {
+    event.preventDefault();
+    const next = new URLSearchParams();
+    if (providerRegion) next.set('region', providerRegion);
+    if (providerType) next.set('type', providerType);
+    if (providerRating) next.set('rating', providerRating);
+    navigate(`/explore?${next.toString()}`);
   };
 
   const openArea = (event: FormEvent) => {
@@ -342,9 +354,44 @@ export function HubPage() {
               </ul>
             )}
 
-            <Link className="button-link journey-entry" to="/explore">
-              Browse the full directory →
-            </Link>
+            <form className="home-form home-form-tight home-provider-filters" onSubmit={openProviderDirectory}>
+              <label className="field">
+                <span>Provider region</span>
+                <select value={providerRegion} onChange={(event) => setProviderRegion(event.target.value)}>
+                  <option value="">All regions</option>
+                  {REGIONS.map((region) => (
+                    <option key={region.code} value={region.code}>
+                      {region.name}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="field">
+                <span>Provider type</span>
+                <select value={providerType} onChange={(event) => setProviderType(event.target.value)}>
+                  <option value="">All types</option>
+                  {(directory?.types ?? []).map((item) => (
+                    <option key={item.type} value={item.type}>
+                      {typeLabel(item.type)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="field">
+                <span>CQC rating</span>
+                <select value={providerRating} onChange={(event) => setProviderRating(event.target.value)}>
+                  <option value="">All ratings</option>
+                  {(directory?.ratings ?? []).map((item) => (
+                    <option key={item.rating} value={item.rating}>
+                      {item.rating}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <button type="submit" className="button-link">
+                Browse matching providers
+              </button>
+            </form>
           </article>
 
           <article className="journey journey-card" aria-labelledby="journey-watch">
