@@ -1335,6 +1335,165 @@ export type DiagnosisPayload = {
   trusts: Record<string, DiagnosisTrust>;
 };
 
+/* ---------- Stage 4, part two: coupling and escalation ---------- */
+
+export type CouplingPoint = {
+  code: string;
+  name: string;
+  x: number;
+  y: number;
+};
+
+export type CouplingLag = {
+  lag: number;
+  period: string | null;
+  outcome_period: string | null;
+  common_months: number;
+  n: number;
+  r: number | null;
+  points: CouplingPoint[];
+};
+
+export type CouplingPair = {
+  key: string;
+  group: string;
+  title: string;
+  x_key: string;
+  x_label: string;
+  x_unit: string;
+  y_key: string;
+  y_label: string;
+  y_unit: string;
+  x_source: string;
+  x_source_label: string;
+  y_source: string;
+  y_source_label: string;
+  common_months: number;
+  max_trusts: number;
+  withheld: boolean;
+  withheld_reason: string;
+  lags: CouplingLag[];
+};
+
+export type CouplingSummary = {
+  generated: string;
+  summary: {
+    pairs: number;
+    shown: number;
+    withheld: number;
+    trusts: number;
+    months: number;
+  };
+  withheld: { key: string; title: string; reason: string }[];
+};
+
+export type CouplingPayload = {
+  generated: string;
+  method: string;
+  caveat: string;
+  min_trusts: number;
+  min_common_months: number;
+  trusts: number;
+  pairs: CouplingPair[];
+  summary: CouplingSummary['summary'];
+  sources: Record<string, string>;
+};
+
+export type EscalationMedian = { value: number; n: number };
+
+export type EscalationReviewStatus = 'not_available' | 'context' | 'available';
+
+export type EscalationReview = {
+  key: string;
+  label: string;
+  status: EscalationReviewStatus;
+  question: string;
+  detail: string;
+  source: string;
+  source_label: string;
+};
+
+export type EscalationPoint = [
+  period: string,
+  outcome: number,
+  driver: number,
+  occupancy: number | null,
+];
+
+export type EscalationOutcome = {
+  key: string;
+  label: string;
+  unit: string;
+  driver: string;
+  driver_label: string;
+  driver_unit: string;
+  points: EscalationPoint[];
+  review: EscalationReview[];
+};
+
+export type EscalationDefinition = {
+  key: string;
+  label: string;
+  unit: string;
+  driver: string;
+  driver_label: string;
+  driver_unit: string;
+  outcome_source: string;
+  outcome_source_label: string;
+  driver_source: string;
+  driver_source_label: string;
+  why: string;
+  review: EscalationReview[];
+};
+
+export type EscalationTrust = {
+  code: string;
+  name: string;
+  region: string | null;
+  icb: string;
+  icb_name: string;
+  outcomes: Record<string, EscalationOutcome>;
+};
+
+export type EscalationCausalLimit = {
+  key: string;
+  text: string;
+  source: string;
+  source_label: string;
+  second_source?: string;
+  second_source_label?: string;
+};
+
+export type EscalationPayload = {
+  generated: string;
+  method: string;
+  assumptions: string[];
+  formula: string;
+  outcomes: EscalationDefinition[];
+  causal_limits: EscalationCausalLimit[];
+  medians: Record<
+    string,
+    Record<
+      string,
+      {
+        england: EscalationMedian | null;
+        regions: Record<string, EscalationMedian | null>;
+        icbs: Record<string, EscalationMedian | null>;
+      }
+    >
+  >;
+  trusts: Record<string, EscalationTrust>;
+  defaults: { trust: string; outcome: string };
+  summary: { trusts: number; outcomes: number; with_data: number };
+  sources: Record<string, string>;
+};
+
+export type EscalationSummary = {
+  generated: string;
+  summary: EscalationPayload['summary'];
+  defaults: EscalationPayload['defaults'];
+};
+
 export type Meta = {
   generated?: string;
   source: string;

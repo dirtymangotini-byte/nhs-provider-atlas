@@ -1,10 +1,14 @@
 import type {
   Catchments,
+  CouplingPayload,
+  CouplingSummary,
   Coverage,
   DiagnosisPayload,
   DirectoryFile,
   DirectoryIndex,
   Districts,
+  EscalationPayload,
+  EscalationSummary,
   ExceptionSummary,
   ExceptionTrustDetail,
   ExceptionsPayload,
@@ -279,10 +283,30 @@ export async function fetchDiagnosis(): Promise<DiagnosisPayload> {
   return getJson<DiagnosisPayload>(`${PUBLIC_BASE}diagnosis.json`);
 }
 
+export async function fetchCoupling(): Promise<CouplingPayload> {
+  return getJson<CouplingPayload>(`${PUBLIC_BASE}coupling.json`);
+}
+
+export async function fetchCouplingSummary(): Promise<CouplingSummary> {
+  return getJson<CouplingSummary>(`${PUBLIC_BASE}coupling-summary.json`);
+}
+
+export async function fetchEscalation(): Promise<EscalationPayload> {
+  return getJson<EscalationPayload>(`${PUBLIC_BASE}escalation.json`);
+}
+
+export async function fetchEscalationSummary(): Promise<EscalationSummary> {
+  return getJson<EscalationSummary>(`${PUBLIC_BASE}escalation-summary.json`);
+}
+
 export type {
   Catchments,
+  CouplingPayload,
+  CouplingSummary,
   Coverage,
   DiagnosisPayload,
+  EscalationPayload,
+  EscalationSummary,
   ExceptionSummary,
   ExceptionTrustDetail,
   ExceptionsPayload,

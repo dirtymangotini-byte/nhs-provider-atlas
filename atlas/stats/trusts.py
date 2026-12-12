@@ -344,6 +344,18 @@ MEASURES: tuple[dict[str, Any], ...] = (
         "comparable": True,
     },
     {
+        "key": "beds_long_stay_14_share",
+        "label": "Beds occupied by patients staying 14 days or more",
+        "short": "Long-stay beds",
+        "unit": "%",
+        "higher_is_better": False,
+        "standard": None,
+        "standard_label": None,
+        "dataset": BEDS,
+        "comparison": "month",
+        "note": "General and acute beds occupied by patients with a length of stay of 14 or more days, as a share of occupied general and acute beds. Both counts are published for Type 1 beds.",
+    },
+    {
         "key": "discharge_delays",
         "label": "Bed days lost to delayed discharge",
         "short": "Delayed discharge",
@@ -830,6 +842,15 @@ def build_series(
     beds_occupied = _sums(conn, BEDS, "ga_beds_occupied", "Type 1")
     series["beds_available"] = _by_period(beds_available, codes)
     series["beds_occupancy"] = _by_period(_ratios(beds_occupied, beds_available), codes)
+    long_stay_14 = _sums(
+        conn,
+        BEDS,
+        "number_of_ga_beds_occupied_by_patients_with_a_length_of_stay_of_14_or_more_days",
+        "Type 1",
+    )
+    series["beds_long_stay_14_share"] = _by_period(
+        _ratios(long_stay_14, beds_occupied), codes
+    )
 
     series["discharge_delays"] = _by_period(
         _sums(conn, DISCHARGE, "total_bed_days_lost_due_to_delayed_discharge", "%"), codes

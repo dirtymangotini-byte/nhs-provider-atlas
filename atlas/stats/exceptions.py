@@ -24,7 +24,6 @@ from atlas.stats import catchments, signals
 MIN_MATCH_RATE = 95.0
 REPORTING_MONTHS = 12
 REPORTING_QUARTERS = 4
-RTT_DUPLICATE_RANGE = "5–15%"
 RTT_DUPLICATE_SOURCE = (
     "https://www.england.nhs.uk/wp-content/uploads/2022/12/"
     "B2121ii-validation-toolkit-and-guidance-december-2022.pdf"
@@ -79,10 +78,9 @@ THRESHOLDS: tuple[dict[str, Any], ...] = (
         "key": "coding",
         "label": "Coding risk",
         "rule": (
-            "RTT rows carry the published 5–15% duplicate/validation planning "
-            "range. Palliative coding is checked only where a public trust-level "
-            "Z51.5 share is held. Neither is a trust-level rate, so this check "
-            "is advisory."
+            "RTT waiting lists carry known duplicate and validation risk. "
+            "Palliative coding is checked only where a public trust-level Z51.5 "
+            "share is held. Neither is a trust-level rate, so this check is advisory."
         ),
         "source": RTT_DUPLICATE_SOURCE,
         "source_label": "NHS England, validation toolkit and guidance",
@@ -107,9 +105,9 @@ CAVEATS: tuple[dict[str, Any], ...] = (
         "key": "rtt_duplicate",
         "label": "RTT duplicate risk",
         "text": (
-            "RTT waiting lists carry duplicate and validation risk. The published "
-            "planning range used here is 5–15%. A high RTT exception can be a "
-            "list-validation issue before it is a care issue."
+            "RTT waiting lists carry known duplicate and validation risk. No "
+            "trust-level duplicate rate is published. A high RTT exception can "
+            "be a list-validation issue before it is a care issue."
         ),
         "applies": "RTT measures",
         "source": RTT_DUPLICATE_SOURCE,
@@ -295,7 +293,7 @@ def gate_for(
 
     if key.startswith("rtt_"):
         coding_value = (
-            f"RTT duplicate/validation planning range: {RTT_DUPLICATE_RANGE}. "
+            "RTT duplicate and validation risk is a known data-quality issue. "
             "No trust-level duplicate rate is published."
         )
         coding_source = RTT_DUPLICATE_SOURCE

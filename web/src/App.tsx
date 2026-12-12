@@ -5,6 +5,7 @@ import { AtAGlancePage } from './pages/AtAGlancePage';
 import { AtlasPage } from './pages/AtlasPage';
 import { BriefPage } from './pages/BriefPage';
 import { CatchmentsPage } from './pages/CatchmentsPage';
+import { CouplingPage } from './pages/CouplingPage';
 import { CoveragePage } from './pages/CoveragePage';
 import { DownloadsPage } from './pages/DownloadsPage';
 import { FlowPage } from './pages/FlowPage';
@@ -16,6 +17,7 @@ import { OntologyPage } from './pages/OntologyPage';
 import { PressurePage } from './pages/PressurePage';
 import { SystemDetailPage } from './pages/SystemDetailPage';
 import { SystemsPage } from './pages/SystemsPage';
+import { EscalationPage } from './pages/EscalationPage';
 import { ExceptionDetailPage } from './pages/ExceptionDetailPage';
 import { ExceptionsPage } from './pages/ExceptionsPage';
 import { ExplorePage } from './pages/ExplorePage';
@@ -61,6 +63,8 @@ export function App() {
         <Route path="signals/:code/:measure/:rule?" element={<TrustSignalPage />} />
         <Route path="exceptions" element={<ExceptionsPage />} />
         <Route path="exceptions/:code/:measure" element={<ExceptionDetailPage />} />
+        <Route path="coupling" element={<CouplingPage />} />
+        <Route path="escalation" element={<EscalationPage />} />
         <Route path="trusts/:code/brief" element={<BriefPage />} />
         <Route path="flow" element={<FlowPage />} />
         <Route path="pressure" element={<PressurePage />} />

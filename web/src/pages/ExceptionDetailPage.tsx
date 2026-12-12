@@ -389,8 +389,8 @@ export function ExceptionDetailPage() {
         <h2 className="label">Where next</h2>
         <p className="fine">
           <Link to={row.signal_url}>Open the existing signal page</Link> for the full SPC chart and
-          rule-set explanation. Steps four (cross-sector coupling) and five (escalation what-if)
-          are not built yet.
+          rule-set explanation. Then read <Link to="/coupling">cross-sector coupling</Link> and{' '}
+          the <Link to="/escalation">arithmetic escalation what-if</Link>.
         </p>
         <p className="fine">
           <Link to="/exceptions">Back to the tiered queue</Link> ·{' '}

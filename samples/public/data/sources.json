@@ -1226,6 +1226,18 @@
    "gaps": []
   },
   {
+   "key": "beds_long_stay_14_share",
+   "label": "Beds occupied by patients staying 14 days or more",
+   "unit": "%",
+   "dataset": "bed-availability-and-occupancy",
+   "trusts": 122,
+   "points": 2504,
+   "months": 21,
+   "first": "2025-03",
+   "last": "2026-11",
+   "gaps": []
+  },
+  {
    "key": "discharge_delays",
    "label": "Bed days lost to delayed discharge",
    "unit": "bed days",

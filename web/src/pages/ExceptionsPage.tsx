@@ -200,8 +200,8 @@ export function ExceptionsPage() {
         <h1 className="display">Start with the weakest signal. Check the data before you act.</h1>
         <p className="lede">
           A national hunch becomes a named trust exception only after the existing stage 2 signals
-          rank it and the data-quality gate clears it. Steps four and five are not built yet: this
-          part stops at the trust-level exception and its drill-down.
+          rank it and the data-quality gate clears it. Steps four and five continue from here, with{' '}
+          the coupling pairs and the arithmetic escalation scenario.
         </p>
       </header>
 

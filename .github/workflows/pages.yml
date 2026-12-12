@@ -45,6 +45,12 @@ jobs:
       - name: Build the tiered exceptions and gate
         run: python scripts/export_exceptions.py --db data/atlas.db --public samples/public/data
 
+      - name: Build the coupling pairs
+        run: python scripts/export_coupling.py --public samples/public/data
+
+      - name: Build the arithmetic escalation scenarios
+        run: python scripts/export_escalation.py --public samples/public/data
+
       - name: Add the committed trust statistics
         run: |
           mkdir -p web/public/data web/public/downloads

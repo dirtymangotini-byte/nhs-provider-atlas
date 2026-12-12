@@ -88,7 +88,9 @@ def test_missing_coding_data_is_named_but_does_not_hold_the_row():
     coding = next(check for check in gate["checks"] if check["key"] == "coding")
     assert coding["status"] == "not_available"
     assert coding["hard"] is False
-    assert "5–15%" in coding["value"]
+    assert "duplicate" in coding["value"]
+    assert "No trust-level duplicate rate" in coding["value"]
+    assert "5–15" not in coding["value"]
     assert gate["status"] == "ready"
 
 

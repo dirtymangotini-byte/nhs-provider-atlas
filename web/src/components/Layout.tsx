@@ -14,6 +14,8 @@ const NAV_GROUPS = [
       ['Metrics', '/metrics'],
       ['Signals', '/signals'],
       ['Exceptions', '/exceptions'],
+      ['Coupling', '/coupling'],
+      ['Escalation', '/escalation'],
       ['Flow', '/flow'],
       ['Pressure', '/pressure'],
       ['Catchments', '/catchments'],

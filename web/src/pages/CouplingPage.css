@@ -1,0 +1,345 @@
+.coupling-page .display {
+  max-width: 15ch;
+}
+
+.coupling-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  margin: var(--space-4) 0 var(--space-3);
+}
+
+.coupling-summary > div {
+  min-width: 0;
+  padding: 12px 12px 12px 0;
+  border-right: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.coupling-summary > div + div {
+  padding-left: 12px;
+}
+
+.coupling-summary > div:last-child {
+  border-right: 0;
+  padding-right: 0;
+}
+
+.coupling-total {
+  font-family: var(--font-serif);
+  font-size: clamp(28px, 7vw, 42px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.coupling-total.is-signal {
+  color: var(--signal);
+}
+
+.coupling-method {
+  max-width: 72ch;
+  margin: 0 0 var(--space-4);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.coupling-group {
+  margin: var(--space-5) 0;
+}
+
+.coupling-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+.coupling-pair {
+  min-width: 0;
+  border-top: 1px solid var(--ink);
+  padding-top: 12px;
+}
+
+.coupling-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.coupling-head h3 {
+  margin: 2px 0 0;
+  font-family: var(--font-serif);
+  font-size: clamp(19px, 4.5vw, 26px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.coupling-head .eyebrow {
+  margin: 0;
+}
+
+.coupling-chip {
+  flex: 0 0 auto;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 3px 7px;
+  border: 1px solid var(--rule-strong);
+  white-space: nowrap;
+}
+
+.coupling-chip.is-withheld {
+  color: var(--signal);
+  border-color: var(--signal);
+}
+
+.coupling-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 14px 0 8px;
+}
+
+.coupling-lag-buttons {
+  display: inline-flex;
+  border: 1px solid var(--rule-strong);
+}
+
+.coupling-lag-buttons button {
+  min-width: 48px;
+  min-height: 38px;
+  padding: 4px 8px;
+  border: 0;
+  border-right: 1px solid var(--rule);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.1;
+  cursor: pointer;
+}
+
+.coupling-lag-buttons button:last-child {
+  border-right: 0;
+}
+
+.coupling-lag-buttons button span {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 8px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.coupling-lag-buttons button.is-active {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.coupling-lag-buttons button.is-active span {
+  color: var(--paper);
+}
+
+.coupling-axis-note {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin: 4px 0 2px;
+  font-size: 10.5px;
+  line-height: 1.35;
+  color: var(--ink-3);
+}
+
+.coupling-axis-note b {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.coupling-chart {
+  min-width: 0;
+  margin: 2px 0 0;
+}
+
+.coupling-tooltip {
+  max-width: 250px;
+  padding: 8px 10px;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.coupling-tooltip p {
+  margin: 0 0 3px;
+}
+
+.coupling-tooltip p:last-child {
+  margin-bottom: 0;
+}
+
+.coupling-tooltip-head {
+  font-weight: 600;
+}
+
+.coupling-readout {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  margin: 8px 0 12px;
+}
+
+.coupling-readout > div {
+  min-width: 0;
+  padding: 8px 8px 8px 0;
+  border-right: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.coupling-readout > div + div {
+  padding-left: 8px;
+}
+
+.coupling-readout > div:last-child {
+  border-right: 0;
+  padding-right: 0;
+}
+
+.coupling-readout b {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.coupling-readout .fine {
+  font-size: 10px;
+  line-height: 1.25;
+}
+
+.coupling-caveat {
+  border-left: 3px solid var(--signal);
+  padding: 7px 0 7px 10px;
+  margin: 0 0 8px;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.coupling-sources {
+  margin: 0;
+}
+
+.coupling-withheld {
+  margin: 12px 0;
+  padding: 10px 12px;
+  border: 1px solid var(--signal);
+  background: var(--signal-wash, var(--paper-2));
+}
+
+.coupling-withheld p {
+  margin: 0 0 4px;
+}
+
+.coupling-withheld p:last-child {
+  margin-bottom: 0;
+}
+
+.coupling-empty {
+  margin: 14px 0;
+  padding: 12px;
+  border: 1px dashed var(--rule-strong);
+  font-size: 13px;
+}
+
+.coupling-limits {
+  max-width: 74ch;
+  border-top: 1px solid var(--ink);
+  padding-top: 12px;
+  margin-top: var(--space-5);
+}
+
+.coupling-limits p {
+  margin: 0 0 10px;
+  line-height: 1.55;
+}
+
+.coupling-sources {
+  margin-top: var(--space-4);
+}
+
+@media (max-width: 700px) {
+  .coupling-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .coupling-summary > div:nth-child(2) {
+    border-right: 0;
+    padding-right: 0;
+  }
+
+  .coupling-summary > div:nth-child(3),
+  .coupling-summary > div:nth-child(4) {
+    border-top: 1px solid var(--rule);
+  }
+
+  .coupling-summary > div:nth-child(3) {
+    padding-left: 0;
+  }
+
+  .coupling-readout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .coupling-readout > div:nth-child(2) {
+    border-right: 0;
+    padding-right: 0;
+  }
+
+  .coupling-readout > div:nth-child(3),
+  .coupling-readout > div:nth-child(4) {
+    border-top: 1px solid var(--rule);
+  }
+
+  .coupling-readout > div:nth-child(3) {
+    padding-left: 0;
+  }
+
+  .coupling-head {
+    flex-direction: column;
+  }
+
+  .coupling-chip {
+    align-self: flex-start;
+  }
+}
+
+@media (max-width: 430px) {
+  .coupling-page .display {
+    max-width: none;
+  }
+
+  .coupling-summary > div {
+    padding-top: 9px;
+    padding-bottom: 9px;
+  }
+
+  .coupling-lag-buttons button {
+    min-width: 44px;
+  }
+
+  .coupling-chart {
+    margin-left: -4px;
+    margin-right: -4px;
+  }
+}

@@ -69,16 +69,24 @@
   color: var(--accent);
 }
 
-.route-step.is-unbuilt {
-  opacity: 0.62;
-}
-
 .route-step h3 {
   margin: 0 0 3px;
   font-family: var(--font-sans);
   font-size: 11px;
   line-height: 1.3;
   letter-spacing: 0.02em;
+}
+
+.route-step-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.route-step-link:hover,
+.route-step-link:focus-visible {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .route-step p {
@@ -100,10 +108,6 @@
 .route-step.is-current .route-step-tag,
 .route-step.is-done .route-step-tag {
   color: var(--accent);
-}
-
-.route-step.is-unbuilt .route-step-tag {
-  color: var(--signal);
 }
 
 @media (max-width: 860px) {

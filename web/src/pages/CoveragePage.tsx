@@ -8,7 +8,13 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { fetchCoverage, fetchExceptionSummary, fetchSources } from '../api/client';
+import {
+  fetchCouplingSummary,
+  fetchCoverage,
+  fetchEscalationSummary,
+  fetchExceptionSummary,
+  fetchSources,
+} from '../api/client';
 import { CHART, chartTone } from '../lib/chartColors';
 import { formatNumber, groupFor, RATING_COLOURS, ratingTone, typeLabel } from '../lib/format';
 import './CoveragePage.css';
@@ -45,6 +51,18 @@ export function CoveragePage() {
   const { data: exceptions } = useQuery({
     queryKey: ['exception-summary'],
     queryFn: fetchExceptionSummary,
+    staleTime: Infinity,
+    retry: false,
+  });
+  const { data: coupling } = useQuery({
+    queryKey: ['coupling-summary'],
+    queryFn: fetchCouplingSummary,
+    staleTime: Infinity,
+    retry: false,
+  });
+  const { data: escalation } = useQuery({
+    queryKey: ['escalation-summary'],
+    queryFn: fetchEscalationSummary,
     staleTime: Infinity,
     retry: false,
   });
@@ -169,6 +187,33 @@ export function CoveragePage() {
               .join(' · ')}
             . Checks can overlap. <a href="#/exceptions">Open the tiered queue</a>.
           </p>
+        </section>
+      )}
+
+      {(coupling || escalation) && (
+        <section className="coverage-catchment" aria-label="Coupling and escalation coverage">
+          <div className="chart-title">
+            <h2 className="label">Coupling and escalation</h2>
+            <span className="fine">Steps four and five</span>
+          </div>
+          {coupling && (
+            <p className="coverage-line">
+              <b>{coupling.summary.pairs}</b> required coupling pairs across{' '}
+              <b>{coupling.summary.trusts}</b> trusts. <b>{coupling.summary.shown}</b> have a chart
+              and <b>{coupling.summary.withheld}</b>{' '}
+              {coupling.summary.withheld === 1 ? 'is' : 'are'} withheld because the common months
+              are too thin. The longest overlap is {coupling.summary.months} months.{' '}
+              <a href="#/coupling">Open the coupling page</a>.
+            </p>
+          )}
+          {escalation && (
+            <p className="coverage-line">
+              <b>{escalation.summary.outcomes}</b> arithmetic escalation rows for{' '}
+              <b>{escalation.summary.trusts}</b> trusts; <b>{escalation.summary.with_data}</b>{' '}
+              have at least one common month with their driver. Every scenario is labelled
+              arithmetic, not a forecast. <a href="#/escalation">Open the escalation page</a>.
+            </p>
+          )}
         </section>
       )}
 
