@@ -1,0 +1,63 @@
+.downloads-page {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(26px, 3.6vw, 42px);
+}
+
+.download-block {
+  border-top: 1px solid var(--ink);
+  padding-top: 12px;
+}
+
+.downloads-table td {
+  vertical-align: top;
+}
+
+.downloads-table .num {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.download-link {
+  display: inline-block;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-bottom: 1px solid var(--accent);
+  white-space: nowrap;
+}
+
+.download-note {
+  max-width: 76ch;
+  padding-top: 10px;
+}
+
+.file-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.file-list li {
+  display: grid;
+  grid-template-columns: minmax(220px, 300px) minmax(0, 1fr);
+  gap: 4px 18px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+
+.file-list li .mono {
+  color: var(--accent);
+  text-decoration: none;
+  word-break: break-all;
+}
+
+@media (max-width: 720px) {
+  .file-list li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

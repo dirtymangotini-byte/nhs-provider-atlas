@@ -1,5 +1,6 @@
 import type {
   Coverage,
+  Districts,
   Filters,
   Glance,
   Meta,
@@ -7,6 +8,9 @@ import type {
   ProviderDetail,
   ProviderPage,
   ProviderQuery,
+  SiteIndex,
+  TrustDetail,
+  TrustMeasure,
 } from './types';
 import { pageProviders } from '../lib/filters';
 
@@ -94,4 +98,36 @@ export function mapQuery(bbox: string): ProviderQuery {
   return { bbox, limit: 500, status: 'open' };
 }
 
-export type { Coverage, Filters, Glance, Provider, ProviderDetail, ProviderPage, ProviderQuery };
+/* ---------- Static files for the trust, standard and download pages ---------- */
+
+const PUBLIC_BASE = `${import.meta.env.BASE_URL}data/`;
+
+export function publicDataUrl(path: string): string {
+  return `${PUBLIC_BASE}${path}`;
+}
+
+export async function fetchSiteIndex(): Promise<SiteIndex> {
+  return getJson<SiteIndex>(`${PUBLIC_BASE}index.json`);
+}
+
+export async function fetchTrust(code: string): Promise<TrustDetail> {
+  return getJson<TrustDetail>(`${PUBLIC_BASE}trusts/${encodeURIComponent(code)}.json`);
+}
+
+export async function fetchDistricts(): Promise<Districts> {
+  return getJson<Districts>(`${PUBLIC_BASE}districts.json`);
+}
+
+export type {
+  Coverage,
+  Filters,
+  Glance,
+  Provider,
+  ProviderDetail,
+  ProviderPage,
+  ProviderQuery,
+  SiteIndex,
+  TrustDetail,
+  TrustMeasure,
+  Districts,
+};

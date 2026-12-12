@@ -22,12 +22,16 @@ export function Layout() {
             Atlas
           </NavLink>
           <NavLink to="/explore">Explore</NavLink>
-          <NavLink to="/coverage">Coverage</NavLink>
+          <NavLink to="/trusts">Trusts</NavLink>
           <NavLink to="/at-a-glance">At a glance</NavLink>
+          <NavLink to="/standards">Standards</NavLink>
+          <NavLink to="/postcode">Postcode</NavLink>
+          <NavLink to="/downloads">Downloads</NavLink>
+          <NavLink to="/api">API</NavLink>
         </nav>
         {mode === 'static' && (
           <span className="sample-chip" title={meta?.note}>
-            Sample data{meta ? ` · ${meta.providers.toLocaleString('en-GB')}` : ''}
+            Demo directory{meta ? ` · ${meta.providers.toLocaleString('en-GB')}` : ''}
           </span>
         )}
       </header>

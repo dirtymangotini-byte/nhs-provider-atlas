@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import re
 from collections.abc import Iterable
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 from typing import Any
 
@@ -95,6 +95,12 @@ def _seconds(value: Any) -> float | None:
         hours, minutes, seconds = (int(part or 0) for part in match.groups())
         return hours * 3600 + minutes * 60 + seconds
     return to_number(value)
+
+
+def reported_days(columns: Iterable[tuple[int, Any]]) -> list[tuple[int, Any]]:
+    """Drop calendar columns dated after today: they hold no reported week yet."""
+    today = date.today()
+    return [(index, day) for index, day in columns if day <= today]
 
 
 def _month_columns(table: Table) -> list[tuple[int, str, str]]:
@@ -204,7 +210,9 @@ def uec_sitrep(path: Path, context: Context) -> Iterable[Fact]:
     if code_column is None or name_column is None:
         # The sitrep sheets put the code and the name in fixed columns.
         code_column, name_column = 3, 4
-    date_columns = [(index, _as_date(cell)) for index, cell in enumerate(header) if _as_date(cell)]
+    date_columns = reported_days(
+        (index, _as_date(cell)) for index, cell in enumerate(header) if _as_date(cell)
+    )
     facts: list[Fact] = []
     for row_index, row in enumerate(grid.rows[header_row + 1 :], start=header_row + 2):
         if not any(clean_text(cell) for cell in row):
@@ -223,6 +231,10 @@ def uec_sitrep(path: Path, context: Context) -> Iterable[Fact]:
                 last = label
             filled.append(last)
         for index, day in date_columns:
+            # These sheets carry a calendar that runs to the end of the financial
+            # year. Columns past today hold zeros and are not reported weeks.
+            if day > date.today():
+                continue
             value = to_number(row[index]) if index < len(row) else None
             if value is None:
                 continue

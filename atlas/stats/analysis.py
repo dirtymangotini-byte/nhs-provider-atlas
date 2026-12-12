@@ -303,7 +303,7 @@ def cancelled_operations(conn: sqlite3.Connection) -> Measure:
     )
     return _measure(
         "cancelled_operations",
-        "Elective operations cancelled at the last minute",
+        "Elective operations cancelled at the last minute, per quarter",
         "operations",
         False,
         [{"period": row["period"], "value": round(float(row["total"] or 0))} for row in rows],

@@ -1,0 +1,98 @@
+.trusts-index .page-head {
+  margin-bottom: 22px;
+}
+
+.trusts-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 14px 24px;
+  padding-bottom: 14px;
+}
+
+.trusts-filter .field {
+  flex: 1 1 190px;
+  max-width: 300px;
+}
+
+.trusts-filter .range {
+  margin-left: auto;
+  padding-bottom: 7px;
+}
+
+.movers {
+  border-top: 1px solid var(--ink);
+  padding-top: 12px;
+  margin-top: 30px;
+}
+
+.mover-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 32px;
+}
+
+.mover-column h3 {
+  margin-bottom: 6px;
+}
+
+.mover-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.mover-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 13px;
+}
+
+.mover-list a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.mover-list a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+}
+
+.mover-change {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--ink-2);
+}
+
+.mover-list.up .mover-change {
+  color: var(--teal);
+}
+
+.mover-list.down .mover-change {
+  color: var(--accent);
+}
+
+.mover-value {
+  display: block;
+  font-size: 10.5px;
+  color: var(--ink-3);
+  text-align: right;
+}
+
+@media (max-width: 720px) {
+  .trusts-filter .field {
+    max-width: none;
+  }
+
+  .trusts-filter .range {
+    margin-left: 0;
+  }
+
+  .mover-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

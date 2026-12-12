@@ -600,40 +600,68 @@
     },
     {
       "key": "cancelled_operations",
-      "label": "Elective operations cancelled at the last minute",
+      "label": "Elective operations cancelled at the last minute, per quarter",
       "unit": "operations",
       "higher_is_better": false,
       "series": [
         {
-          "period": "2021-07",
+          "period": "2021-10",
           "value": 19400
         },
         {
-          "period": "2022-04",
+          "period": "2023-01",
           "value": 18983
         },
         {
           "period": "2023-04",
-          "value": 56826
+          "value": 17024
+        },
+        {
+          "period": "2023-07",
+          "value": 18749
+        },
+        {
+          "period": "2024-01",
+          "value": 21053
         },
         {
           "period": "2024-04",
-          "value": 85337
+          "value": 19583
+        },
+        {
+          "period": "2024-07",
+          "value": 21253
+        },
+        {
+          "period": "2024-10",
+          "value": 22681
+        },
+        {
+          "period": "2025-01",
+          "value": 21820
         },
         {
           "period": "2025-04",
-          "value": 60920
+          "value": 19268
         },
         {
-          "period": "2026-04",
+          "period": "2025-07",
+          "value": 20196
+        },
+        {
+          "period": "2025-10",
+          "value": 21456
+        },
+        {
+          "period": "2026-07",
           "value": 23018
         }
       ],
       "latest": 23018,
-      "previous": 60920,
-      "change": -37902,
-      "direction": "improving",
-      "period": "2026-04"
+      "previous": 21456,
+      "change": 1562,
+      "direction": "worsening",
+      "period": "2026-07"
     }
   ],
   "headline": [
@@ -720,12 +748,12 @@
     },
     {
       "key": "cancelled_operations",
-      "label": "Elective operations cancelled at the last minute",
+      "label": "Elective operations cancelled at the last minute, per quarter",
       "value": 23018,
       "unit": "operations",
-      "period": "2026-04",
-      "change": -37902,
-      "direction": "improving"
+      "period": "2026-07",
+      "change": 1562,
+      "direction": "worsening"
     }
   ],
   "trusts": {
@@ -1741,10 +1769,10 @@
     },
     {
       "dataset": "cancelled-elective-operations",
-      "periods": 6,
+      "periods": 13,
       "facts": 3766,
-      "first": "2021-07-01",
-      "last": "2026-04-01"
+      "first": "2021-10-01",
+      "last": "2026-07-01"
     },
     {
       "dataset": "cancer-waiting-times",
@@ -1804,10 +1832,10 @@
     },
     {
       "dataset": "uec-sitrep",
-      "periods": 24,
-      "facts": 103531,
+      "periods": 20,
+      "facts": 99463,
       "first": "2020-11-30",
-      "last": "2027-04-04"
+      "last": "2026-12-12"
     },
     {
       "dataset": "virtual-ward",

@@ -20,7 +20,7 @@ Source: NHS England statistical work areas, licensed under the
 | Diagnostics: patients waiting | 1,835,222 | 2026-10 | -5,267 | improving |
 | Diagnostics: waiting 6+ weeks | 20.4% | 2026-10 | -2.1% | improving |
 | Adult critical care: occupancy | 75.9% | 2026-11 | 0.4% | worsening |
-| Elective operations cancelled at the last minute | 23,018 | 2026-04 | -37,902 | improving |
+| Elective operations cancelled at the last minute, per quarter | 23,018 | 2026-07 | 1,562 | worsening |
 
 ## Measures over time
 
@@ -207,18 +207,25 @@ Unit: %. Higher is worse.
 | 2026-10 | 75.4% |
 | 2026-11 | 75.9% |
 
-### Elective operations cancelled at the last minute
+### Elective operations cancelled at the last minute, per quarter
 
 Unit: operations. Higher is worse.
 
 | Period | Value |
 | --- | ---: |
-| 2021-07 | 19,400 |
-| 2022-04 | 18,983 |
-| 2023-04 | 56,826 |
-| 2024-04 | 85,337 |
-| 2025-04 | 60,920 |
-| 2026-04 | 23,018 |
+| 2021-10 | 19,400 |
+| 2023-01 | 18,983 |
+| 2023-04 | 17,024 |
+| 2023-07 | 18,749 |
+| 2024-01 | 21,053 |
+| 2024-04 | 19,583 |
+| 2024-07 | 21,253 |
+| 2024-10 | 22,681 |
+| 2025-01 | 21,820 |
+| 2025-04 | 19,268 |
+| 2025-07 | 20,196 |
+| 2025-10 | 21,456 |
+| 2026-07 | 23,018 |
 
 ## A&E 4-hour performance by trust, 2026-11
 
@@ -261,7 +268,7 @@ Trusts with at least 500 attendances in the month.
 | ae-waiting-times-and-activity | 17 | 84,275 | 2025-04-01 | 2026-11-01 |
 | ambulance-quality-indicators | 6 | 1,848 | 2019-03-01 | 2019-08-01 |
 | bed-availability-and-occupancy | 21 | 173,520 | 2025-03-01 | 2026-11-01 |
-| cancelled-elective-operations | 6 | 3,766 | 2021-07-01 | 2026-04-01 |
+| cancelled-elective-operations | 13 | 3,766 | 2021-10-01 | 2026-07-01 |
 | cancer-waiting-times | 10 | 1,379,489 | 2025-04-01 | 2026-09-01 |
 | community-health-services-waiting-lists | 5 | 4,190 | 2022-04-01 | 2026-04-01 |
 | diagnostic-imaging-dataset | 36 | 100,867 | 2023-01-01 | 2025-12-01 |
@@ -270,5 +277,5 @@ Trusts with at least 500 attendances in the month.
 | patient-safety | 1 | 408 | 2024-10-01 | 2024-10-01 |
 | rtt-waiting-times | 12 | 298,080 | 2025-11-01 | 2026-10-01 |
 | serious-mental-illness-smi | 8 | 1,503 | 2022-01-01 | 2023-10-01 |
-| uec-sitrep | 24 | 103,531 | 2020-11-30 | 2027-04-04 |
+| uec-sitrep | 20 | 99,463 | 2020-11-30 | 2026-12-12 |
 | virtual-ward | 10 | 4,595 | 2026-02-01 | 2026-11-01 |

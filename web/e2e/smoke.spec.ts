@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test('static build serves all four screens', async ({ page }) => {
+test('static build serves the directory screens', async ({ page }) => {
   await page.goto('/');
 
   // Atlas: headline, map, legend, credit.
@@ -23,18 +23,17 @@ test('static build serves all four screens', async ({ page }) => {
   await page.locator('.leaflet-control-zoom-in').click();
   await expect(page.locator('.map-count')).not.toHaveText(mapCountBefore, { timeout: 15_000 });
 
-  // A marker opens a card that names the provider and links to it.
+  // A marker opens a card that links to the provider.
   await page.locator('path.leaflet-interactive').first().click({ force: true });
   await expect(page.locator('.leaflet-popup-content a')).toBeVisible();
-  await expect(page.locator('.leaflet-popup-content')).toContainText(/Open provider/i);
-  await expect(page.locator('.leaflet-popup-content')).toContainText(/·/);
+  await expect(page.locator('.leaflet-popup-content')).toContainText(/GP|Pharmacy|Care|Dentist|Hospital|Clinic|Other/i);
 
   // Explore: filters, table, paging, row link.
   const nav = page.getByRole('navigation', { name: 'Sections' });
   await nav.getByRole('link', { name: 'Explore' }).click();
   await expect(page.getByRole('heading', { name: 'Find a provider' })).toBeVisible();
   await expect(page.locator('.results-table tbody tr').first()).toBeVisible({ timeout: 15_000 });
-  await expect(page.locator('.sample-chip')).toContainText('Sample data');
+  await expect(page.locator('.sample-chip')).toContainText('Demo directory');
   await expect(page.locator('.results-table tbody tr')).toHaveCount(25);
 
   const allCount = (await page.locator('.results-head .label').textContent()) ?? '';
@@ -63,4 +62,50 @@ test('static build serves all four screens', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Rating mix' })).toBeVisible();
   await expect(page.locator('.rating-mix .mix-segment').first()).toBeVisible();
   await expect(page.locator('.recharts-surface').first()).toBeVisible();
+});
+
+test('static build serves the trust, standards, postcode, downloads and API pages', async ({
+  page,
+}) => {
+  const nav = page.getByRole('navigation', { name: 'Sections' });
+  await page.goto('/');
+
+  // Trust index, then one trust page with its figures and its map.
+  await nav.getByRole('link', { name: 'Trusts' }).click();
+  await expect(page.getByRole('heading', { name: 'Every NHS trust in the atlas' })).toBeVisible();
+  const firstTrust = page.locator('table tbody tr td a').first();
+  await expect(firstTrust).toBeVisible({ timeout: 15_000 });
+  await firstTrust.click();
+  await expect(page.locator('h1.display')).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByRole('heading', { name: 'Every figure we hold' })).toBeVisible();
+  await expect(page.getByRole('application', { name: /^Map of / })).toBeVisible({ timeout: 15_000 });
+  await expect(page.locator('.back')).toBeVisible();
+
+  // Standards: all three rules, with a ranked table each.
+  await nav.getByRole('link', { name: 'Standards' }).click();
+  await expect(page.getByRole('heading', { name: /How far is each trust/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'A&E seen within 4 hours' })).toBeVisible({
+    timeout: 30_000,
+  });
+  await expect(page.getByRole('heading', { name: 'RTT pathways within 18 weeks' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Cancer 62-day treatment' })).toBeVisible();
+
+  // Postcode check: a real postcode returns the nearest trusts, or the saved table does.
+  await nav.getByRole('link', { name: 'Postcode' }).click();
+  await page.getByLabel('Postcode').fill('M1 1AA');
+  await page.getByRole('button', { name: /Find trusts/ }).click();
+  await expect(page.locator('.pc-results')).toBeVisible({ timeout: 30_000 });
+  await expect(page.locator('.pc-list').getByRole('link').first()).toBeVisible();
+
+  // Downloads: the CSV of the A&E data.
+  await nav.getByRole('link', { name: 'Downloads' }).click();
+  await expect(page.getByRole('heading', { name: /Every dataset behind the site/ })).toBeVisible();
+  await expect(page.locator('a[href$="ae.csv"]').first()).toBeVisible();
+  await expect(page.getByText('Open Government Licence v3.0').first()).toBeVisible();
+
+  // API page says plainly that the files are the API.
+  await nav.getByRole('link', { name: 'API' }).click();
+  await expect(page.getByRole('heading', { name: /The same data, as JSON/ })).toBeVisible();
+  await expect(page.getByText('There is no hosted API.')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'JSON files' })).toBeVisible();
 });

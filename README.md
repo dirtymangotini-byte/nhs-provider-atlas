@@ -8,7 +8,7 @@ sites, care homes) with **35,438 Care Quality Commission ratings**, and adds
 schema. A React dashboard shows the map, the directory and an "NHS at a glance"
 national view; a read-only FastAPI service serves the same data.
 
-**Live demo:** https://dirtymangotini-byte.github.io/nhs-provider-atlas/ — the Pages
+**Live demo:** `https://<your-github-user>.github.io/<repo-name>/` — the Pages
 workflow deploys a static build from the committed samples. It needs no API and
 no network.
 
@@ -41,6 +41,29 @@ no network.
 The report is [`docs/nhs-at-a-glance.md`](docs/nhs-at-a-glance.md). The API serves
 the same payload at `GET /at-a-glance`.
 
+### Trust pages, standards and downloads
+
+- **Trusts** (`#/trusts`): all 143 trusts with published figures, searchable by
+  name or ODS code and filterable by region. Each trust page (`#/trusts/<code>`)
+  shows every statistic held for that trust, its gap to each NHS standard, two
+  size-fair ratios (bed occupancy and 12-hour waits per 1,000 attendances), a
+  line per measure over every month held, its address, type and a map.
+- **Standards** (`#/standards`): A&E 4-hour (92%), RTT 18-week (92%) and cancer
+  62-day (85%). Every trust is ranked by its gap in percentage points, best and
+  worst, with the basis of each standard in plain words. RTT per 1,000 residents
+  is deliberately left out: the site holds no population by trust.
+- **Postcode** (`#/postcode`): the nearest trusts to a postcode, nearest first,
+  with distance and latest figures. It asks postcodes.io for the coordinate and
+  falls back to a saved postcode-district table when that call fails.
+- **Downloads** (`#/downloads`): every dataset the site uses, with source URL,
+  licence, period range and a CSV of the figures the site holds.
+- **API** (`#/api`): the JSON files the static site serves, with example
+  responses, and a plain statement that no API is hosted here.
+
+All of these read committed files under `samples/public/`. They are written by
+`scripts/export_public.py` from the full database at build time, so the site has
+no server and no figure is invented in the browser.
+
 ## Architecture
 
 ```text
@@ -70,6 +93,8 @@ python -m atlas.ingest --out data/atlas.db --samples
 python -m atlas.geocode --out data/atlas.db --offline
 python scripts/load_stats_samples.py --db data/atlas.db
 python scripts/export_static.py --db data/atlas.db
+cp -r samples/public/data/. web/public/data/
+cp -r samples/public/downloads/. web/public/downloads/
 
 cd web
 npm ci
@@ -86,6 +111,7 @@ python -m atlas.stats.load --db data/atlas.db
 python -m atlas.stats.analysis --db data/atlas.db \
     --out docs/nhs-at-a-glance.md \
     --json web/public/data/at-a-glance.json
+python scripts/export_public.py --db data/atlas.db --out samples/public
 ```
 
 ## Commands
@@ -99,6 +125,7 @@ python -m atlas.stats.analysis --db data/atlas.db \
 | `python -m atlas.stats.analysis --db data/atlas.db --out docs/nhs-at-a-glance.md` | Build the national view and report |
 | `uvicorn atlas.api:app` | Read-only API at `http://127.0.0.1:8000` |
 | `python scripts/export_static.py` | Write `web/public/data/*.json` for the static build |
+| `python scripts/export_public.py --out samples/public` | Write the trust, standards, postcode and download files from the full database |
 | `cd web && npm run dev` | Dashboard with hot reload |
 | `cd web && npm run build` | Type-check and build to `web/dist` |
 
@@ -127,10 +154,13 @@ python -m atlas.stats.analysis --db data/atlas.db \
 ## Tests
 
 ```bash
-python -m pytest          # 95 tests: parsers, join, upsert, geocode, stats sheets, profiles, analysis
-cd web && npm test        # 24 tests: filter and paging logic, rating badge, at-a-glance helpers
+python -m pytest          # parsers, join, upsert, geocode, stats sheets, profiles, analysis, trusts
+cd web && npm test        # filter and paging logic, rating badge, at-a-glance, trust, standards, postcode, downloads
 cd web && npx tsc -b && npm run build
 ```
+
+The Playwright smoke test visits the atlas, explore, provider, coverage, trust
+index, one trust page, standards, postcode, downloads and API pages.
 
 CI runs pytest, the offline pipeline and the frontend unit tests, build and a
 Playwright smoke test on every push and pull request
@@ -141,15 +171,22 @@ builds and deploys `web/dist` on push to `main`
 ## Known limits
 
 - **14 of 65 statistics work areas have a parser.** The other 51 have no profile
-  yet; their files are catalogued but not loaded.
+  yet; their files are catalogued but not loaded. The downloads page says so in
+  plain words.
+- **No CQC rating at trust level.** The CQC rates locations; no NHS trust head
+  office row in the register carries a rating, so trust pages say "Not rated"
+  and link to the location directory instead.
+- **Cancelled operations are quarterly.** The source files are one quarter each,
+  so the series and its change now compare quarters, not two Aprils.
 - **The page catalogue needs browser capture here** because of the WAF. The data
   files do not.
 - **2,724 providers have no coordinates** (plus 1,101 in Guernsey, Jersey and the
   Isle of Man, which the map does not cover).
 - **23,688 rows have no region**, mostly care home groups and independent head
   offices with no NHS region in ODS.
-- **The demo uses samples.** The static build shows 2,784 providers and a slice
-  of the statistics; the header says so.
+- **The demo directory uses samples.** The static build shows 2,784 providers;
+  the header says so. The trust pages use the full trust export committed under
+  `samples/public/`.
 - **Patient safety** loads only its organisation-level table; the other published
   files have no organisation column.
 - **Two RTT files failed to parse** and stay visible as failed batches.

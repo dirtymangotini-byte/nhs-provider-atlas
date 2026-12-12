@@ -362,6 +362,18 @@ def beds_occupancy(path: Path, context: Context) -> Iterable[Fact]:
     return facts
 
 
+def _quarter_start(source_file: str) -> str:
+    """First day of the quarter named in the file, e.g. Q2-2026-27 -> 2026-07-01."""
+    match = re.search(r"(?i)\bQ([1-4])[-_ ](\d{4})[-_](\d{2,4})\b", Path(source_file).name)
+    if not match:
+        return ""
+    quarter, year = int(match.group(1)), int(match.group(2))
+    month = 4 + (quarter - 1) * 3
+    if month > 12:
+        year, month = year + 1, month - 12
+    return f"{year}-{month:02d}-01"
+
+
 @profile("cancelled-elective-operations")
 def cancelled_operations(path: Path, context: Context) -> Iterable[Fact]:
     table = _table(path, ["Provider", "National & Regional"])
@@ -380,6 +392,9 @@ def cancelled_operations(path: Path, context: Context) -> Iterable[Fact]:
         None,
     )
     facts: list[Fact] = []
+    # Each file holds one quarter. Without this every quarter of a year lands on
+    # 1 April and the sums mix quarters, so the monthly change is meaningless.
+    period_start = _quarter_start(context.source_file)
     for row_index, record in enumerate(table.records(), start=table.header_row + 2):
         code, level, name = _row_org(record, table.header[code_index], table.header[name_index])
         if not name or name.lower() in NATIONAL_NAMES:
@@ -402,6 +417,7 @@ def cancelled_operations(path: Path, context: Context) -> Iterable[Fact]:
                     org_code=code,
                     org_name=name,
                     org_level=level,
+                    period_start=period_start,
                     row=row_index,
                 )
             )

@@ -166,3 +166,21 @@ def test_org_level() -> None:
 )
 def test_period_bounds(period: str | None, start: str, end: str) -> None:
     assert period_bounds(period) == (start, end)
+
+
+def test_quarter_start_reads_the_file_name() -> None:
+    assert profiles._quarter_start("cache/Q1-2026-27-Cancelled-Operations.xlsx") == "2026-04-01"
+    assert profiles._quarter_start("cache/Q2-2026-27-Cancelled-Operations.xlsx") == "2026-07-01"
+    assert profiles._quarter_start("cache/Q3-2025-26-Cancelled-Operations.xlsx") == "2025-10-01"
+    assert profiles._quarter_start("cache/Q4-2025-26-Cancelled-Operations.xlsx") == "2026-01-01"
+    assert profiles._quarter_start("cache/no-quarter-here.xlsx") == ""
+
+
+def test_reported_days_drops_the_future_calendar() -> None:
+    from datetime import date, timedelta
+
+    from atlas.stats.profiles_extra import reported_days
+
+    today = date.today()
+    columns = [(0, today - timedelta(days=7)), (1, today), (2, today + timedelta(days=30))]
+    assert reported_days(columns) == columns[:2]

@@ -1,0 +1,1231 @@
+trust_code,trust_name,period,measure,label,value,unit
+R0A,Manchester University NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,5767,bed days
+R0A,Manchester University NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,5919,bed days
+R0A,Manchester University NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,6228,bed days
+R0A,Manchester University NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,5542,bed days
+R0A,Manchester University NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,6066,bed days
+R0A,Manchester University NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,6182,bed days
+R0A,Manchester University NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,5570,bed days
+R0A,Manchester University NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,6145,bed days
+R0A,Manchester University NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,5792,bed days
+R0A,Manchester University NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,6353,bed days
+R0B,South Tyneside And Sunderland NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,4089,bed days
+R0B,South Tyneside And Sunderland NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,4541,bed days
+R0B,South Tyneside And Sunderland NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,4720,bed days
+R0B,South Tyneside And Sunderland NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,3428,bed days
+R0B,South Tyneside And Sunderland NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,3981,bed days
+R0B,South Tyneside And Sunderland NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,4473,bed days
+R0B,South Tyneside And Sunderland NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,4282,bed days
+R0B,South Tyneside And Sunderland NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,4017,bed days
+R0B,South Tyneside And Sunderland NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,3912,bed days
+R0B,South Tyneside And Sunderland NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,4175,bed days
+R0D,University Hospitals Dorset NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,4904,bed days
+R0D,University Hospitals Dorset NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,4833,bed days
+R0D,University Hospitals Dorset NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,5278,bed days
+R0D,University Hospitals Dorset NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,4869,bed days
+R0D,University Hospitals Dorset NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,4437,bed days
+R0D,University Hospitals Dorset NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,6458,bed days
+R0D,University Hospitals Dorset NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,6112,bed days
+R0D,University Hospitals Dorset NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,5801,bed days
+R0D,University Hospitals Dorset NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,5573,bed days
+R0D,University Hospitals Dorset NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,6680,bed days
+R1F,Isle Of Wight NHS Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,1411,bed days
+R1F,Isle Of Wight NHS Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,1276,bed days
+R1F,Isle Of Wight NHS Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,1355,bed days
+R1F,Isle Of Wight NHS Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,1576,bed days
+R1F,Isle Of Wight NHS Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,1205,bed days
+R1F,Isle Of Wight NHS Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,2229,bed days
+R1F,Isle Of Wight NHS Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,1543,bed days
+R1F,Isle Of Wight NHS Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,1370,bed days
+R1F,Isle Of Wight NHS Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,1753,bed days
+R1F,Isle Of Wight NHS Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,1334,bed days
+R1H,Barts Health NHS Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,1985,bed days
+R1H,Barts Health NHS Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,2326,bed days
+R1H,Barts Health NHS Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,2965,bed days
+R1H,Barts Health NHS Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,2148,bed days
+R1H,Barts Health NHS Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,2599,bed days
+R1H,Barts Health NHS Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,1597,bed days
+R1H,Barts Health NHS Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,0,bed days
+R1H,Barts Health NHS Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,0,bed days
+R1H,Barts Health NHS Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,0,bed days
+R1H,Barts Health NHS Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,1988,bed days
+R1K,London North West University Healthcare NHS Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,4354,bed days
+R1K,London North West University Healthcare NHS Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,4143,bed days
+R1K,London North West University Healthcare NHS Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,4843,bed days
+R1K,London North West University Healthcare NHS Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,4292,bed days
+R1K,London North West University Healthcare NHS Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,4169,bed days
+R1K,London North West University Healthcare NHS Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,4534,bed days
+R1K,London North West University Healthcare NHS Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,4158,bed days
+R1K,London North West University Healthcare NHS Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,4722,bed days
+R1K,London North West University Healthcare NHS Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,4989,bed days
+R1K,London North West University Healthcare NHS Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,5408,bed days
+RA2,Royal Surrey NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,1182,bed days
+RA2,Royal Surrey NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,1302,bed days
+RA2,Royal Surrey NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,1505,bed days
+RA2,Royal Surrey NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,1422,bed days
+RA2,Royal Surrey NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,1063,bed days
+RA2,Royal Surrey NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,1661,bed days
+RA2,Royal Surrey NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,1974,bed days
+RA2,Royal Surrey NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,1267,bed days
+RA2,Royal Surrey NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,1680,bed days
+RA2,Royal Surrey NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,1894,bed days
+RA7,Bristol NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,4725,bed days
+RA7,Bristol NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,4331,bed days
+RA7,Bristol NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,4526,bed days
+RA7,Bristol NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,4548,bed days
+RA7,Bristol NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,4347,bed days
+RA7,Bristol NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,4404,bed days
+RA7,Bristol NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,8783,bed days
+RA7,Bristol NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,8484,bed days
+RA7,Bristol NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,9209,bed days
+RA7,Bristol NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,7883,bed days
+RA9,Torbay And South Devon NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,1348,bed days
+RA9,Torbay And South Devon NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,1201,bed days
+RA9,Torbay And South Devon NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,1214,bed days
+RA9,Torbay And South Devon NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,2062,bed days
+RA9,Torbay And South Devon NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,2224,bed days
+RA9,Torbay And South Devon NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,2332,bed days
+RA9,Torbay And South Devon NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,2763,bed days
+RA9,Torbay And South Devon NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,2616,bed days
+RA9,Torbay And South Devon NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,3003,bed days
+RA9,Torbay And South Devon NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,2741,bed days
+RAE,Bradford Teaching Hospitals NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,1588,bed days
+RAE,Bradford Teaching Hospitals NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,1755,bed days
+RAE,Bradford Teaching Hospitals NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,1962,bed days
+RAE,Bradford Teaching Hospitals NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,651,bed days
+RAE,Bradford Teaching Hospitals NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,2144,bed days
+RAE,Bradford Teaching Hospitals NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,2428,bed days
+RAE,Bradford Teaching Hospitals NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,2563,bed days
+RAE,Bradford Teaching Hospitals NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,2400,bed days
+RAE,Bradford Teaching Hospitals NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,2507,bed days
+RAE,Bradford Teaching Hospitals NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,2214,bed days
+RAJ,Mid And South Essex NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,3299,bed days
+RAJ,Mid And South Essex NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,3515,bed days
+RAJ,Mid And South Essex NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,4626,bed days
+RAJ,Mid And South Essex NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,5038,bed days
+RAJ,Mid And South Essex NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,5162,bed days
+RAJ,Mid And South Essex NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,5309,bed days
+RAJ,Mid And South Essex NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,5494,bed days
+RAJ,Mid And South Essex NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,4699,bed days
+RAJ,Mid And South Essex NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,4903,bed days
+RAJ,Mid And South Essex NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,5249,bed days
+RAL,Royal Free London NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,3412,bed days
+RAL,Royal Free London NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,2934,bed days
+RAL,Royal Free London NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,3417,bed days
+RAL,Royal Free London NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,4213,bed days
+RAL,Royal Free London NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,3723,bed days
+RAL,Royal Free London NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,4171,bed days
+RAL,Royal Free London NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,3827,bed days
+RAL,Royal Free London NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,3503,bed days
+RAL,Royal Free London NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,2869,bed days
+RAL,Royal Free London NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,3681,bed days
+RAS,The Hillingdon Hospitals NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,889,bed days
+RAS,The Hillingdon Hospitals NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,725,bed days
+RAS,The Hillingdon Hospitals NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,752,bed days
+RAS,The Hillingdon Hospitals NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,413,bed days
+RAS,The Hillingdon Hospitals NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,748,bed days
+RAS,The Hillingdon Hospitals NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,711,bed days
+RAS,The Hillingdon Hospitals NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,809,bed days
+RAS,The Hillingdon Hospitals NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,666,bed days
+RAS,The Hillingdon Hospitals NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,643,bed days
+RAS,The Hillingdon Hospitals NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,938,bed days
+RAX,Kingston And Richmond NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,1009,bed days
+RAX,Kingston And Richmond NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,980,bed days
+RAX,Kingston And Richmond NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,1075,bed days
+RAX,Kingston And Richmond NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,976,bed days
+RAX,Kingston And Richmond NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,962,bed days
+RAX,Kingston And Richmond NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,1352,bed days
+RAX,Kingston And Richmond NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,1331,bed days
+RAX,Kingston And Richmond NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,1175,bed days
+RAX,Kingston And Richmond NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,787,bed days
+RAX,Kingston And Richmond NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,1037,bed days
+RBD,Dorset County Hospital NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,1185,bed days
+RBD,Dorset County Hospital NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,1087,bed days
+RBD,Dorset County Hospital NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,1238,bed days
+RBD,Dorset County Hospital NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,1368,bed days
+RBD,Dorset County Hospital NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,836,bed days
+RBD,Dorset County Hospital NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,1060,bed days
+RBD,Dorset County Hospital NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,1098,bed days
+RBD,Dorset County Hospital NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,897,bed days
+RBD,Dorset County Hospital NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,1163,bed days
+RBD,Dorset County Hospital NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,1239,bed days
+RBK,Walsall Healthcare NHS Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,798,bed days
+RBK,Walsall Healthcare NHS Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,485,bed days
+RBK,Walsall Healthcare NHS Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,589,bed days
+RBK,Walsall Healthcare NHS Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,325,bed days
+RBK,Walsall Healthcare NHS Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,332,bed days
+RBK,Walsall Healthcare NHS Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,460,bed days
+RBK,Walsall Healthcare NHS Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RBK,Walsall Healthcare NHS Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RBK,Walsall Healthcare NHS Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,349,bed days
+RBK,Walsall Healthcare NHS Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,588,bed days
+RBL,Wirral University Teaching Hospital NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,1650,bed days
+RBL,Wirral University Teaching Hospital NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,1448,bed days
+RBL,Wirral University Teaching Hospital NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,2082,bed days
+RBL,Wirral University Teaching Hospital NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,1573,bed days
+RBL,Wirral University Teaching Hospital NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,1853,bed days
+RBL,Wirral University Teaching Hospital NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,2075,bed days
+RBL,Wirral University Teaching Hospital NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,3257,bed days
+RBL,Wirral University Teaching Hospital NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,3199,bed days
+RBL,Wirral University Teaching Hospital NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,3406,bed days
+RBL,Wirral University Teaching Hospital NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,3588,bed days
+RBN,Mersey And West Lancashire Teaching Hospitals NHS Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,6305,bed days
+RBN,Mersey And West Lancashire Teaching Hospitals NHS Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,5795,bed days
+RBN,Mersey And West Lancashire Teaching Hospitals NHS Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,6888,bed days
+RBN,Mersey And West Lancashire Teaching Hospitals NHS Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,6845,bed days
+RBN,Mersey And West Lancashire Teaching Hospitals NHS Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,6311,bed days
+RBN,Mersey And West Lancashire Teaching Hospitals NHS Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,6679,bed days
+RBN,Mersey And West Lancashire Teaching Hospitals NHS Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,7117,bed days
+RBN,Mersey And West Lancashire Teaching Hospitals NHS Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,6318,bed days
+RBN,Mersey And West Lancashire Teaching Hospitals NHS Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,7080,bed days
+RBN,Mersey And West Lancashire Teaching Hospitals NHS Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,7023,bed days
+RBS,Alder Hey Children's NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RBS,Alder Hey Children's NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RBS,Alder Hey Children's NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RBS,Alder Hey Children's NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RBS,Alder Hey Children's NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RBS,Alder Hey Children's NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RBS,Alder Hey Children's NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RBS,Alder Hey Children's NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RBS,Alder Hey Children's NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RBS,Alder Hey Children's NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RBT,Mid Cheshire Hospitals NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,1806,bed days
+RBT,Mid Cheshire Hospitals NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,2070,bed days
+RBT,Mid Cheshire Hospitals NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,1879,bed days
+RBT,Mid Cheshire Hospitals NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,2201,bed days
+RBT,Mid Cheshire Hospitals NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,2016,bed days
+RBT,Mid Cheshire Hospitals NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,2032,bed days
+RBT,Mid Cheshire Hospitals NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,2248,bed days
+RBT,Mid Cheshire Hospitals NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,1870,bed days
+RBT,Mid Cheshire Hospitals NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,1847,bed days
+RBT,Mid Cheshire Hospitals NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,2302,bed days
+RC9,Bedfordshire Hospitals NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,3268,bed days
+RC9,Bedfordshire Hospitals NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,3356,bed days
+RC9,Bedfordshire Hospitals NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,3346,bed days
+RC9,Bedfordshire Hospitals NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,3090,bed days
+RC9,Bedfordshire Hospitals NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,2870,bed days
+RC9,Bedfordshire Hospitals NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,3780,bed days
+RC9,Bedfordshire Hospitals NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,4247,bed days
+RC9,Bedfordshire Hospitals NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,3728,bed days
+RC9,Bedfordshire Hospitals NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,3883,bed days
+RC9,Bedfordshire Hospitals NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,4208,bed days
+RCB,York And Scarborough Teaching Hospitals NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,2159,bed days
+RCB,York And Scarborough Teaching Hospitals NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,2055,bed days
+RCB,York And Scarborough Teaching Hospitals NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,2186,bed days
+RCB,York And Scarborough Teaching Hospitals NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,2056,bed days
+RCB,York And Scarborough Teaching Hospitals NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,2636,bed days
+RCB,York And Scarborough Teaching Hospitals NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,2837,bed days
+RCB,York And Scarborough Teaching Hospitals NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,2625,bed days
+RCB,York And Scarborough Teaching Hospitals NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,2597,bed days
+RCB,York And Scarborough Teaching Hospitals NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,2876,bed days
+RCB,York And Scarborough Teaching Hospitals NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,2191,bed days
+RCD,Harrogate And District NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,658,bed days
+RCD,Harrogate And District NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,893,bed days
+RCD,Harrogate And District NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,827,bed days
+RCD,Harrogate And District NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,737,bed days
+RCD,Harrogate And District NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,602,bed days
+RCD,Harrogate And District NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RCD,Harrogate And District NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,786,bed days
+RCD,Harrogate And District NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,196,bed days
+RCD,Harrogate And District NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,845,bed days
+RCD,Harrogate And District NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,327,bed days
+RCF,Airedale NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,1533,bed days
+RCF,Airedale NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,1504,bed days
+RCF,Airedale NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,1811,bed days
+RCF,Airedale NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,1687,bed days
+RCF,Airedale NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,1326,bed days
+RCF,Airedale NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,1528,bed days
+RCF,Airedale NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,1095,bed days
+RCF,Airedale NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,1606,bed days
+RCF,Airedale NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,1776,bed days
+RCF,Airedale NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,635,bed days
+RCU,Sheffield Children's NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,77,bed days
+RCU,Sheffield Children's NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RCU,Sheffield Children's NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RCU,Sheffield Children's NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RCU,Sheffield Children's NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,6,bed days
+RCU,Sheffield Children's NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RCU,Sheffield Children's NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RCU,Sheffield Children's NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RCU,Sheffield Children's NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RCU,Sheffield Children's NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RCX,"The Queen Elizabeth Hospital, King's Lynn, NHS Foundation Trust",2026-01,discharge_delays,Bed days lost to delayed discharge,760,bed days
+RCX,"The Queen Elizabeth Hospital, King's Lynn, NHS Foundation Trust",2026-02,discharge_delays,Bed days lost to delayed discharge,944,bed days
+RCX,"The Queen Elizabeth Hospital, King's Lynn, NHS Foundation Trust",2026-03,discharge_delays,Bed days lost to delayed discharge,900,bed days
+RCX,"The Queen Elizabeth Hospital, King's Lynn, NHS Foundation Trust",2026-04,discharge_delays,Bed days lost to delayed discharge,670,bed days
+RCX,"The Queen Elizabeth Hospital, King's Lynn, NHS Foundation Trust",2026-05,discharge_delays,Bed days lost to delayed discharge,2256,bed days
+RCX,"The Queen Elizabeth Hospital, King's Lynn, NHS Foundation Trust",2026-06,discharge_delays,Bed days lost to delayed discharge,1107,bed days
+RCX,"The Queen Elizabeth Hospital, King's Lynn, NHS Foundation Trust",2026-07,discharge_delays,Bed days lost to delayed discharge,859,bed days
+RCX,"The Queen Elizabeth Hospital, King's Lynn, NHS Foundation Trust",2026-08,discharge_delays,Bed days lost to delayed discharge,882,bed days
+RCX,"The Queen Elizabeth Hospital, King's Lynn, NHS Foundation Trust",2026-09,discharge_delays,Bed days lost to delayed discharge,963,bed days
+RCX,"The Queen Elizabeth Hospital, King's Lynn, NHS Foundation Trust",2026-10,discharge_delays,Bed days lost to delayed discharge,670,bed days
+RD1,Royal United Hospitals Bath NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,1402,bed days
+RD1,Royal United Hospitals Bath NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,1820,bed days
+RD1,Royal United Hospitals Bath NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,1876,bed days
+RD1,Royal United Hospitals Bath NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,1817,bed days
+RD1,Royal United Hospitals Bath NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,1836,bed days
+RD1,Royal United Hospitals Bath NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,1981,bed days
+RD1,Royal United Hospitals Bath NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,2143,bed days
+RD1,Royal United Hospitals Bath NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,1746,bed days
+RD1,Royal United Hospitals Bath NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,2662,bed days
+RD1,Royal United Hospitals Bath NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,1800,bed days
+RD8,Milton Keynes University Hospital NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,367,bed days
+RD8,Milton Keynes University Hospital NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RD8,Milton Keynes University Hospital NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,561,bed days
+RD8,Milton Keynes University Hospital NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,606,bed days
+RD8,Milton Keynes University Hospital NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,711,bed days
+RD8,Milton Keynes University Hospital NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,577,bed days
+RD8,Milton Keynes University Hospital NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,557,bed days
+RD8,Milton Keynes University Hospital NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,673,bed days
+RD8,Milton Keynes University Hospital NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,513,bed days
+RD8,Milton Keynes University Hospital NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,707,bed days
+RDE,East Suffolk And North Essex NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,7425,bed days
+RDE,East Suffolk And North Essex NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,4230,bed days
+RDE,East Suffolk And North Essex NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,5354,bed days
+RDE,East Suffolk And North Essex NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,5129,bed days
+RDE,East Suffolk And North Essex NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,5014,bed days
+RDE,East Suffolk And North Essex NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,4715,bed days
+RDE,East Suffolk And North Essex NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,3673,bed days
+RDE,East Suffolk And North Essex NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,4695,bed days
+RDE,East Suffolk And North Essex NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,5656,bed days
+RDE,East Suffolk And North Essex NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,5598,bed days
+RDU,Frimley Health NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,5814,bed days
+RDU,Frimley Health NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,4760,bed days
+RDU,Frimley Health NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,4893,bed days
+RDU,Frimley Health NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,4799,bed days
+RDU,Frimley Health NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,5064,bed days
+RDU,Frimley Health NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,4803,bed days
+RDU,Frimley Health NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,5178,bed days
+RDU,Frimley Health NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,4078,bed days
+RDU,Frimley Health NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,4721,bed days
+RDU,Frimley Health NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,5190,bed days
+REF,Royal Cornwall Hospitals NHS Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,1886,bed days
+REF,Royal Cornwall Hospitals NHS Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,1658,bed days
+REF,Royal Cornwall Hospitals NHS Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,2054,bed days
+REF,Royal Cornwall Hospitals NHS Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,2074,bed days
+REF,Royal Cornwall Hospitals NHS Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,1922,bed days
+REF,Royal Cornwall Hospitals NHS Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,2377,bed days
+REF,Royal Cornwall Hospitals NHS Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,1867,bed days
+REF,Royal Cornwall Hospitals NHS Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,2315,bed days
+REF,Royal Cornwall Hospitals NHS Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,2224,bed days
+REF,Royal Cornwall Hospitals NHS Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,2346,bed days
+REM,Liverpool University Hospitals NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,4661,bed days
+REM,Liverpool University Hospitals NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,4261,bed days
+REM,Liverpool University Hospitals NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,5201,bed days
+REM,Liverpool University Hospitals NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,4965,bed days
+REM,Liverpool University Hospitals NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,4924,bed days
+REM,Liverpool University Hospitals NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,4121,bed days
+REM,Liverpool University Hospitals NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,4887,bed days
+REM,Liverpool University Hospitals NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,4652,bed days
+REM,Liverpool University Hospitals NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,5350,bed days
+REM,Liverpool University Hospitals NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,5155,bed days
+REP,Liverpool Women's NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,33,bed days
+REP,Liverpool Women's NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,22,bed days
+REP,Liverpool Women's NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,27,bed days
+REP,Liverpool Women's NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,16,bed days
+REP,Liverpool Women's NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,28,bed days
+REP,Liverpool Women's NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,25,bed days
+REP,Liverpool Women's NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,32,bed days
+REP,Liverpool Women's NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,43,bed days
+REP,Liverpool Women's NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,41,bed days
+REP,Liverpool Women's NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,32,bed days
+RF4,"Barking, Havering And Redbridge University Hospitals NHS Trust",2026-01,discharge_delays,Bed days lost to delayed discharge,1045,bed days
+RF4,"Barking, Havering And Redbridge University Hospitals NHS Trust",2026-02,discharge_delays,Bed days lost to delayed discharge,1785,bed days
+RF4,"Barking, Havering And Redbridge University Hospitals NHS Trust",2026-03,discharge_delays,Bed days lost to delayed discharge,1328,bed days
+RF4,"Barking, Havering And Redbridge University Hospitals NHS Trust",2026-04,discharge_delays,Bed days lost to delayed discharge,316,bed days
+RF4,"Barking, Havering And Redbridge University Hospitals NHS Trust",2026-05,discharge_delays,Bed days lost to delayed discharge,1275,bed days
+RF4,"Barking, Havering And Redbridge University Hospitals NHS Trust",2026-06,discharge_delays,Bed days lost to delayed discharge,2852,bed days
+RF4,"Barking, Havering And Redbridge University Hospitals NHS Trust",2026-07,discharge_delays,Bed days lost to delayed discharge,2474,bed days
+RF4,"Barking, Havering And Redbridge University Hospitals NHS Trust",2026-08,discharge_delays,Bed days lost to delayed discharge,2851,bed days
+RF4,"Barking, Havering And Redbridge University Hospitals NHS Trust",2026-09,discharge_delays,Bed days lost to delayed discharge,3119,bed days
+RF4,"Barking, Havering And Redbridge University Hospitals NHS Trust",2026-10,discharge_delays,Bed days lost to delayed discharge,4467,bed days
+RFF,Barnsley Hospital NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,1344,bed days
+RFF,Barnsley Hospital NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,1347,bed days
+RFF,Barnsley Hospital NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,1267,bed days
+RFF,Barnsley Hospital NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,1170,bed days
+RFF,Barnsley Hospital NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,1021,bed days
+RFF,Barnsley Hospital NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,1048,bed days
+RFF,Barnsley Hospital NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,1378,bed days
+RFF,Barnsley Hospital NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,1044,bed days
+RFF,Barnsley Hospital NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,1158,bed days
+RFF,Barnsley Hospital NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,1099,bed days
+RFR,The Rotherham NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,1455,bed days
+RFR,The Rotherham NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,1352,bed days
+RFR,The Rotherham NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,1815,bed days
+RFR,The Rotherham NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,1589,bed days
+RFR,The Rotherham NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,1627,bed days
+RFR,The Rotherham NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,1887,bed days
+RFR,The Rotherham NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,2357,bed days
+RFR,The Rotherham NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,1885,bed days
+RFR,The Rotherham NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,1917,bed days
+RFR,The Rotherham NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,1793,bed days
+RFS,Chesterfield Royal Hospital NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,1523,bed days
+RFS,Chesterfield Royal Hospital NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,1823,bed days
+RFS,Chesterfield Royal Hospital NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,1531,bed days
+RFS,Chesterfield Royal Hospital NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,1311,bed days
+RFS,Chesterfield Royal Hospital NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,1758,bed days
+RFS,Chesterfield Royal Hospital NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,1705,bed days
+RFS,Chesterfield Royal Hospital NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,1877,bed days
+RFS,Chesterfield Royal Hospital NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,1579,bed days
+RFS,Chesterfield Royal Hospital NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,1683,bed days
+RFS,Chesterfield Royal Hospital NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,1465,bed days
+RGN,North West Anglia NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,953,bed days
+RGN,North West Anglia NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,574,bed days
+RGN,North West Anglia NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RGN,North West Anglia NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,3000,bed days
+RGN,North West Anglia NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,2925,bed days
+RGN,North West Anglia NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,3108,bed days
+RGN,North West Anglia NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,2834,bed days
+RGN,North West Anglia NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,2641,bed days
+RGN,North West Anglia NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,2550,bed days
+RGN,North West Anglia NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,2632,bed days
+RGP,James Paget University Hospitals NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,2547,bed days
+RGP,James Paget University Hospitals NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,1832,bed days
+RGP,James Paget University Hospitals NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,2655,bed days
+RGP,James Paget University Hospitals NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,2208,bed days
+RGP,James Paget University Hospitals NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,2011,bed days
+RGP,James Paget University Hospitals NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,2317,bed days
+RGP,James Paget University Hospitals NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,2705,bed days
+RGP,James Paget University Hospitals NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,2255,bed days
+RGP,James Paget University Hospitals NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,2626,bed days
+RGP,James Paget University Hospitals NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,2501,bed days
+RGR,West Suffolk NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,1177,bed days
+RGR,West Suffolk NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,1475,bed days
+RGR,West Suffolk NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,1396,bed days
+RGR,West Suffolk NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,1129,bed days
+RGR,West Suffolk NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,1497,bed days
+RGR,West Suffolk NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,1153,bed days
+RGR,West Suffolk NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,1270,bed days
+RGR,West Suffolk NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,1277,bed days
+RGR,West Suffolk NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,1623,bed days
+RGR,West Suffolk NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,1043,bed days
+RGT,Cambridge University Hospitals NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,4491,bed days
+RGT,Cambridge University Hospitals NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,4097,bed days
+RGT,Cambridge University Hospitals NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,4166,bed days
+RGT,Cambridge University Hospitals NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,4602,bed days
+RGT,Cambridge University Hospitals NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,5600,bed days
+RGT,Cambridge University Hospitals NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,4674,bed days
+RGT,Cambridge University Hospitals NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,4326,bed days
+RGT,Cambridge University Hospitals NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,4491,bed days
+RGT,Cambridge University Hospitals NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,4320,bed days
+RGT,Cambridge University Hospitals NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,4407,bed days
+RH5,Somerset NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,5424,bed days
+RH5,Somerset NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,5554,bed days
+RH5,Somerset NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,6157,bed days
+RH5,Somerset NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,5963,bed days
+RH5,Somerset NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,6427,bed days
+RH5,Somerset NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,7361,bed days
+RH5,Somerset NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,6869,bed days
+RH5,Somerset NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,5384,bed days
+RH5,Somerset NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,5361,bed days
+RH5,Somerset NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,5822,bed days
+RH8,Royal Devon University Healthcare NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,3855,bed days
+RH8,Royal Devon University Healthcare NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,3525,bed days
+RH8,Royal Devon University Healthcare NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,3874,bed days
+RH8,Royal Devon University Healthcare NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,3896,bed days
+RH8,Royal Devon University Healthcare NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,3458,bed days
+RH8,Royal Devon University Healthcare NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,4412,bed days
+RH8,Royal Devon University Healthcare NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,4462,bed days
+RH8,Royal Devon University Healthcare NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,3986,bed days
+RH8,Royal Devon University Healthcare NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,4044,bed days
+RH8,Royal Devon University Healthcare NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,4232,bed days
+RHM,University Hospital Southampton NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,6252,bed days
+RHM,University Hospital Southampton NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,4279,bed days
+RHM,University Hospital Southampton NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,4083,bed days
+RHM,University Hospital Southampton NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,3915,bed days
+RHM,University Hospital Southampton NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,4627,bed days
+RHM,University Hospital Southampton NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,5337,bed days
+RHM,University Hospital Southampton NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,5699,bed days
+RHM,University Hospital Southampton NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,5141,bed days
+RHM,University Hospital Southampton NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,5528,bed days
+RHM,University Hospital Southampton NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,6309,bed days
+RHQ,Sheffield Teaching Hospitals NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,5957,bed days
+RHQ,Sheffield Teaching Hospitals NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,5647,bed days
+RHQ,Sheffield Teaching Hospitals NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,5834,bed days
+RHQ,Sheffield Teaching Hospitals NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,5554,bed days
+RHQ,Sheffield Teaching Hospitals NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,5714,bed days
+RHQ,Sheffield Teaching Hospitals NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,5498,bed days
+RHQ,Sheffield Teaching Hospitals NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,6231,bed days
+RHQ,Sheffield Teaching Hospitals NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,5940,bed days
+RHQ,Sheffield Teaching Hospitals NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,5842,bed days
+RHQ,Sheffield Teaching Hospitals NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,5283,bed days
+RHU,Portsmouth Hospitals University NHS Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,4986,bed days
+RHU,Portsmouth Hospitals University NHS Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,4398,bed days
+RHU,Portsmouth Hospitals University NHS Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,5154,bed days
+RHU,Portsmouth Hospitals University NHS Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,4839,bed days
+RHU,Portsmouth Hospitals University NHS Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,4750,bed days
+RHU,Portsmouth Hospitals University NHS Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,5629,bed days
+RHU,Portsmouth Hospitals University NHS Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,6271,bed days
+RHU,Portsmouth Hospitals University NHS Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,5612,bed days
+RHU,Portsmouth Hospitals University NHS Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,5680,bed days
+RHU,Portsmouth Hospitals University NHS Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,6013,bed days
+RHW,Royal Berkshire NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,2176,bed days
+RHW,Royal Berkshire NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,1991,bed days
+RHW,Royal Berkshire NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,2455,bed days
+RHW,Royal Berkshire NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,2467,bed days
+RHW,Royal Berkshire NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,2248,bed days
+RHW,Royal Berkshire NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,2512,bed days
+RHW,Royal Berkshire NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,2552,bed days
+RHW,Royal Berkshire NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,1996,bed days
+RHW,Royal Berkshire NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,2648,bed days
+RHW,Royal Berkshire NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,2573,bed days
+RJ1,Guy's And St Thomas' NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,2346,bed days
+RJ1,Guy's And St Thomas' NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,2610,bed days
+RJ1,Guy's And St Thomas' NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,2982,bed days
+RJ1,Guy's And St Thomas' NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,2550,bed days
+RJ1,Guy's And St Thomas' NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,2596,bed days
+RJ1,Guy's And St Thomas' NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,2063,bed days
+RJ1,Guy's And St Thomas' NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,2380,bed days
+RJ1,Guy's And St Thomas' NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,2503,bed days
+RJ1,Guy's And St Thomas' NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,2479,bed days
+RJ1,Guy's And St Thomas' NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,2164,bed days
+RJ2,Lewisham And Greenwich NHS Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,3285,bed days
+RJ2,Lewisham And Greenwich NHS Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,3020,bed days
+RJ2,Lewisham And Greenwich NHS Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,2881,bed days
+RJ2,Lewisham And Greenwich NHS Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,2818,bed days
+RJ2,Lewisham And Greenwich NHS Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,2703,bed days
+RJ2,Lewisham And Greenwich NHS Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,3426,bed days
+RJ2,Lewisham And Greenwich NHS Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,3187,bed days
+RJ2,Lewisham And Greenwich NHS Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,2865,bed days
+RJ2,Lewisham And Greenwich NHS Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,2696,bed days
+RJ2,Lewisham And Greenwich NHS Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,3268,bed days
+RJ6,Croydon Health Services NHS Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,488,bed days
+RJ6,Croydon Health Services NHS Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,500,bed days
+RJ6,Croydon Health Services NHS Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,457,bed days
+RJ6,Croydon Health Services NHS Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RJ6,Croydon Health Services NHS Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,410,bed days
+RJ6,Croydon Health Services NHS Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,533,bed days
+RJ6,Croydon Health Services NHS Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,438,bed days
+RJ6,Croydon Health Services NHS Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,491,bed days
+RJ6,Croydon Health Services NHS Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,991,bed days
+RJ6,Croydon Health Services NHS Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,472,bed days
+RJ7,St George's University Hospitals NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,1834,bed days
+RJ7,St George's University Hospitals NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,1631,bed days
+RJ7,St George's University Hospitals NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,1690,bed days
+RJ7,St George's University Hospitals NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,1665,bed days
+RJ7,St George's University Hospitals NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,2012,bed days
+RJ7,St George's University Hospitals NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,1571,bed days
+RJ7,St George's University Hospitals NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,1986,bed days
+RJ7,St George's University Hospitals NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,1882,bed days
+RJ7,St George's University Hospitals NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,2048,bed days
+RJ7,St George's University Hospitals NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,1824,bed days
+RJC,South Warwickshire University NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RJC,South Warwickshire University NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,551,bed days
+RJC,South Warwickshire University NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,581,bed days
+RJC,South Warwickshire University NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,592,bed days
+RJC,South Warwickshire University NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,487,bed days
+RJC,South Warwickshire University NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,611,bed days
+RJC,South Warwickshire University NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,589,bed days
+RJC,South Warwickshire University NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,509,bed days
+RJC,South Warwickshire University NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,593,bed days
+RJC,South Warwickshire University NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,515,bed days
+RJE,University Hospitals Of North Midlands NHS Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,1787,bed days
+RJE,University Hospitals Of North Midlands NHS Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,1874,bed days
+RJE,University Hospitals Of North Midlands NHS Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,2221,bed days
+RJE,University Hospitals Of North Midlands NHS Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,2041,bed days
+RJE,University Hospitals Of North Midlands NHS Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,1843,bed days
+RJE,University Hospitals Of North Midlands NHS Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,2039,bed days
+RJE,University Hospitals Of North Midlands NHS Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,2026,bed days
+RJE,University Hospitals Of North Midlands NHS Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,1833,bed days
+RJE,University Hospitals Of North Midlands NHS Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,2105,bed days
+RJE,University Hospitals Of North Midlands NHS Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,1850,bed days
+RJL,Northern Lincolnshire And Goole NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,1781,bed days
+RJL,Northern Lincolnshire And Goole NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,2106,bed days
+RJL,Northern Lincolnshire And Goole NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,2030,bed days
+RJL,Northern Lincolnshire And Goole NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,2085,bed days
+RJL,Northern Lincolnshire And Goole NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,1844,bed days
+RJL,Northern Lincolnshire And Goole NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,1976,bed days
+RJL,Northern Lincolnshire And Goole NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,1473,bed days
+RJL,Northern Lincolnshire And Goole NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,1366,bed days
+RJL,Northern Lincolnshire And Goole NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,1641,bed days
+RJL,Northern Lincolnshire And Goole NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,1964,bed days
+RJN,East Cheshire NHS Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,1135,bed days
+RJN,East Cheshire NHS Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,908,bed days
+RJN,East Cheshire NHS Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,1202,bed days
+RJN,East Cheshire NHS Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,1276,bed days
+RJN,East Cheshire NHS Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,1047,bed days
+RJN,East Cheshire NHS Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,1083,bed days
+RJN,East Cheshire NHS Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,1170,bed days
+RJN,East Cheshire NHS Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,976,bed days
+RJN,East Cheshire NHS Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,1083,bed days
+RJN,East Cheshire NHS Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,1285,bed days
+RJR,Countess Of Chester Hospital NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,3820,bed days
+RJR,Countess Of Chester Hospital NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,2824,bed days
+RJR,Countess Of Chester Hospital NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,2774,bed days
+RJR,Countess Of Chester Hospital NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,3334,bed days
+RJR,Countess Of Chester Hospital NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,2934,bed days
+RJR,Countess Of Chester Hospital NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,2911,bed days
+RJR,Countess Of Chester Hospital NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,3231,bed days
+RJR,Countess Of Chester Hospital NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,1943,bed days
+RJR,Countess Of Chester Hospital NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,2982,bed days
+RJR,Countess Of Chester Hospital NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,2630,bed days
+RJZ,King's College Hospital NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,4481,bed days
+RJZ,King's College Hospital NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,4081,bed days
+RJZ,King's College Hospital NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,4074,bed days
+RJZ,King's College Hospital NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,3537,bed days
+RJZ,King's College Hospital NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,3391,bed days
+RJZ,King's College Hospital NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,4356,bed days
+RJZ,King's College Hospital NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,4097,bed days
+RJZ,King's College Hospital NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,3961,bed days
+RJZ,King's College Hospital NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,3191,bed days
+RJZ,King's College Hospital NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,4644,bed days
+RK5,Sherwood Forest Hospitals NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,2219,bed days
+RK5,Sherwood Forest Hospitals NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,1630,bed days
+RK5,Sherwood Forest Hospitals NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,1798,bed days
+RK5,Sherwood Forest Hospitals NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,1456,bed days
+RK5,Sherwood Forest Hospitals NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,1600,bed days
+RK5,Sherwood Forest Hospitals NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,1966,bed days
+RK5,Sherwood Forest Hospitals NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,2340,bed days
+RK5,Sherwood Forest Hospitals NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,2172,bed days
+RK5,Sherwood Forest Hospitals NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,2204,bed days
+RK5,Sherwood Forest Hospitals NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,2398,bed days
+RK9,University Hospitals Plymouth NHS Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,2973,bed days
+RK9,University Hospitals Plymouth NHS Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,2608,bed days
+RK9,University Hospitals Plymouth NHS Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,2525,bed days
+RK9,University Hospitals Plymouth NHS Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,2477,bed days
+RK9,University Hospitals Plymouth NHS Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,2645,bed days
+RK9,University Hospitals Plymouth NHS Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,3007,bed days
+RK9,University Hospitals Plymouth NHS Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,3333,bed days
+RK9,University Hospitals Plymouth NHS Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,2659,bed days
+RK9,University Hospitals Plymouth NHS Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,3650,bed days
+RK9,University Hospitals Plymouth NHS Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,3387,bed days
+RKB,University Hospitals Coventry And Warwickshire NHS Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,3373,bed days
+RKB,University Hospitals Coventry And Warwickshire NHS Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,2725,bed days
+RKB,University Hospitals Coventry And Warwickshire NHS Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,3191,bed days
+RKB,University Hospitals Coventry And Warwickshire NHS Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,3012,bed days
+RKB,University Hospitals Coventry And Warwickshire NHS Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,2773,bed days
+RKB,University Hospitals Coventry And Warwickshire NHS Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,3634,bed days
+RKB,University Hospitals Coventry And Warwickshire NHS Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,3803,bed days
+RKB,University Hospitals Coventry And Warwickshire NHS Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,3629,bed days
+RKB,University Hospitals Coventry And Warwickshire NHS Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,3320,bed days
+RKB,University Hospitals Coventry And Warwickshire NHS Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,3765,bed days
+RKE,Whittington Health NHS Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,876,bed days
+RKE,Whittington Health NHS Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,1189,bed days
+RKE,Whittington Health NHS Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,1141,bed days
+RKE,Whittington Health NHS Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,1003,bed days
+RKE,Whittington Health NHS Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,1172,bed days
+RKE,Whittington Health NHS Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,1361,bed days
+RKE,Whittington Health NHS Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,1112,bed days
+RKE,Whittington Health NHS Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,753,bed days
+RKE,Whittington Health NHS Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,1131,bed days
+RKE,Whittington Health NHS Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,1562,bed days
+RL4,The Royal Wolverhampton NHS Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,1710,bed days
+RL4,The Royal Wolverhampton NHS Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,1619,bed days
+RL4,The Royal Wolverhampton NHS Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,1639,bed days
+RL4,The Royal Wolverhampton NHS Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,1448,bed days
+RL4,The Royal Wolverhampton NHS Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,1313,bed days
+RL4,The Royal Wolverhampton NHS Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,1388,bed days
+RL4,The Royal Wolverhampton NHS Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,1870,bed days
+RL4,The Royal Wolverhampton NHS Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,1657,bed days
+RL4,The Royal Wolverhampton NHS Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,1676,bed days
+RL4,The Royal Wolverhampton NHS Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,1508,bed days
+RLQ,Wye Valley NHS Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,1551,bed days
+RLQ,Wye Valley NHS Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,1167,bed days
+RLQ,Wye Valley NHS Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,1654,bed days
+RLQ,Wye Valley NHS Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,1635,bed days
+RLQ,Wye Valley NHS Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,1373,bed days
+RLQ,Wye Valley NHS Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,1845,bed days
+RLQ,Wye Valley NHS Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,1336,bed days
+RLQ,Wye Valley NHS Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,1256,bed days
+RLQ,Wye Valley NHS Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,1201,bed days
+RLQ,Wye Valley NHS Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,1314,bed days
+RLT,George Eliot Hospital NHS Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,2341,bed days
+RLT,George Eliot Hospital NHS Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,2128,bed days
+RLT,George Eliot Hospital NHS Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,2089,bed days
+RLT,George Eliot Hospital NHS Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,2306,bed days
+RLT,George Eliot Hospital NHS Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,2080,bed days
+RLT,George Eliot Hospital NHS Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,2536,bed days
+RLT,George Eliot Hospital NHS Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,2375,bed days
+RLT,George Eliot Hospital NHS Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,1920,bed days
+RLT,George Eliot Hospital NHS Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,2227,bed days
+RLT,George Eliot Hospital NHS Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,2585,bed days
+RM1,Norfolk And Norwich University Hospitals NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,3024,bed days
+RM1,Norfolk And Norwich University Hospitals NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,2251,bed days
+RM1,Norfolk And Norwich University Hospitals NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,2745,bed days
+RM1,Norfolk And Norwich University Hospitals NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,2342,bed days
+RM1,Norfolk And Norwich University Hospitals NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,2473,bed days
+RM1,Norfolk And Norwich University Hospitals NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,2790,bed days
+RM1,Norfolk And Norwich University Hospitals NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,3346,bed days
+RM1,Norfolk And Norwich University Hospitals NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,2380,bed days
+RM1,Norfolk And Norwich University Hospitals NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,3405,bed days
+RM1,Norfolk And Norwich University Hospitals NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,3425,bed days
+RM3,Northern Care Alliance NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,4821,bed days
+RM3,Northern Care Alliance NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,4315,bed days
+RM3,Northern Care Alliance NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,5715,bed days
+RM3,Northern Care Alliance NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,5669,bed days
+RM3,Northern Care Alliance NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,4464,bed days
+RM3,Northern Care Alliance NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,6133,bed days
+RM3,Northern Care Alliance NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,6517,bed days
+RM3,Northern Care Alliance NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,5616,bed days
+RM3,Northern Care Alliance NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,5304,bed days
+RM3,Northern Care Alliance NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,5238,bed days
+RMC,Bolton NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,2089,bed days
+RMC,Bolton NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,1851,bed days
+RMC,Bolton NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,2313,bed days
+RMC,Bolton NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,2438,bed days
+RMC,Bolton NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,1832,bed days
+RMC,Bolton NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,1882,bed days
+RMC,Bolton NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,1924,bed days
+RMC,Bolton NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,2120,bed days
+RMC,Bolton NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,2140,bed days
+RMC,Bolton NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,1994,bed days
+RMP,Tameside And Glossop Integrated Care NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,684,bed days
+RMP,Tameside And Glossop Integrated Care NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,667,bed days
+RMP,Tameside And Glossop Integrated Care NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,522,bed days
+RMP,Tameside And Glossop Integrated Care NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,569,bed days
+RMP,Tameside And Glossop Integrated Care NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,836,bed days
+RMP,Tameside And Glossop Integrated Care NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,651,bed days
+RMP,Tameside And Glossop Integrated Care NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,822,bed days
+RMP,Tameside And Glossop Integrated Care NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,435,bed days
+RMP,Tameside And Glossop Integrated Care NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,837,bed days
+RMP,Tameside And Glossop Integrated Care NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,624,bed days
+RN3,Great Western Hospitals NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,2440,bed days
+RN3,Great Western Hospitals NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,2040,bed days
+RN3,Great Western Hospitals NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,2268,bed days
+RN3,Great Western Hospitals NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,2385,bed days
+RN3,Great Western Hospitals NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,2092,bed days
+RN3,Great Western Hospitals NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,2289,bed days
+RN3,Great Western Hospitals NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,2492,bed days
+RN3,Great Western Hospitals NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,1942,bed days
+RN3,Great Western Hospitals NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,2501,bed days
+RN3,Great Western Hospitals NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,2766,bed days
+RN5,Hampshire Hospitals NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,4321,bed days
+RN5,Hampshire Hospitals NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,3747,bed days
+RN5,Hampshire Hospitals NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,4025,bed days
+RN5,Hampshire Hospitals NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,4160,bed days
+RN5,Hampshire Hospitals NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,4000,bed days
+RN5,Hampshire Hospitals NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,4999,bed days
+RN5,Hampshire Hospitals NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,4825,bed days
+RN5,Hampshire Hospitals NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,4231,bed days
+RN5,Hampshire Hospitals NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,5443,bed days
+RN5,Hampshire Hospitals NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,4409,bed days
+RN7,Dartford And Gravesham NHS Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,1870,bed days
+RN7,Dartford And Gravesham NHS Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,2249,bed days
+RN7,Dartford And Gravesham NHS Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,2263,bed days
+RN7,Dartford And Gravesham NHS Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,2124,bed days
+RN7,Dartford And Gravesham NHS Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,2899,bed days
+RN7,Dartford And Gravesham NHS Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,2430,bed days
+RN7,Dartford And Gravesham NHS Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,2406,bed days
+RN7,Dartford And Gravesham NHS Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,2093,bed days
+RN7,Dartford And Gravesham NHS Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,2132,bed days
+RN7,Dartford And Gravesham NHS Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,2209,bed days
+RNA,The Dudley Group NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,2551,bed days
+RNA,The Dudley Group NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,1859,bed days
+RNA,The Dudley Group NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,2328,bed days
+RNA,The Dudley Group NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,1792,bed days
+RNA,The Dudley Group NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,1621,bed days
+RNA,The Dudley Group NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,1803,bed days
+RNA,The Dudley Group NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,1972,bed days
+RNA,The Dudley Group NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,1645,bed days
+RNA,The Dudley Group NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,1817,bed days
+RNA,The Dudley Group NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,1892,bed days
+RNN,North Cumbria Integrated Care NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,1641,bed days
+RNN,North Cumbria Integrated Care NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,1150,bed days
+RNN,North Cumbria Integrated Care NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,1293,bed days
+RNN,North Cumbria Integrated Care NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,2774,bed days
+RNN,North Cumbria Integrated Care NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,2761,bed days
+RNN,North Cumbria Integrated Care NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,3442,bed days
+RNN,North Cumbria Integrated Care NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,3454,bed days
+RNN,North Cumbria Integrated Care NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,2817,bed days
+RNN,North Cumbria Integrated Care NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,3576,bed days
+RNN,North Cumbria Integrated Care NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,3334,bed days
+RNQ,Kettering General Hospital NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,2188,bed days
+RNQ,Kettering General Hospital NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,1368,bed days
+RNQ,Kettering General Hospital NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,2082,bed days
+RNQ,Kettering General Hospital NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,1447,bed days
+RNQ,Kettering General Hospital NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,2021,bed days
+RNQ,Kettering General Hospital NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,1805,bed days
+RNQ,Kettering General Hospital NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,2407,bed days
+RNQ,Kettering General Hospital NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,1855,bed days
+RNQ,Kettering General Hospital NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,1725,bed days
+RNQ,Kettering General Hospital NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,2242,bed days
+RNS,Northampton General Hospital NHS Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RNS,Northampton General Hospital NHS Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RNS,Northampton General Hospital NHS Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RNS,Northampton General Hospital NHS Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RNS,Northampton General Hospital NHS Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,3313,bed days
+RNS,Northampton General Hospital NHS Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,3854,bed days
+RNS,Northampton General Hospital NHS Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,3784,bed days
+RNS,Northampton General Hospital NHS Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,875,bed days
+RNS,Northampton General Hospital NHS Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RNS,Northampton General Hospital NHS Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RNZ,Salisbury NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,355,bed days
+RNZ,Salisbury NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,4032,bed days
+RNZ,Salisbury NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,358,bed days
+RNZ,Salisbury NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,1207,bed days
+RNZ,Salisbury NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,1347,bed days
+RNZ,Salisbury NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,1651,bed days
+RNZ,Salisbury NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,1525,bed days
+RNZ,Salisbury NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,1453,bed days
+RNZ,Salisbury NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,1403,bed days
+RNZ,Salisbury NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,1467,bed days
+RP5,Doncaster And Bassetlaw Teaching Hospitals NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,767,bed days
+RP5,Doncaster And Bassetlaw Teaching Hospitals NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,797,bed days
+RP5,Doncaster And Bassetlaw Teaching Hospitals NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,687,bed days
+RP5,Doncaster And Bassetlaw Teaching Hospitals NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,662,bed days
+RP5,Doncaster And Bassetlaw Teaching Hospitals NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,876,bed days
+RP5,Doncaster And Bassetlaw Teaching Hospitals NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,1047,bed days
+RP5,Doncaster And Bassetlaw Teaching Hospitals NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,693,bed days
+RP5,Doncaster And Bassetlaw Teaching Hospitals NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,777,bed days
+RP5,Doncaster And Bassetlaw Teaching Hospitals NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,673,bed days
+RP5,Doncaster And Bassetlaw Teaching Hospitals NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,868,bed days
+RP6,Moorfields Eye Hospital NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RP6,Moorfields Eye Hospital NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RP6,Moorfields Eye Hospital NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RP6,Moorfields Eye Hospital NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RP6,Moorfields Eye Hospital NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RP6,Moorfields Eye Hospital NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RP6,Moorfields Eye Hospital NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RP6,Moorfields Eye Hospital NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RP6,Moorfields Eye Hospital NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RP6,Moorfields Eye Hospital NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RPA,Medway NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,2510,bed days
+RPA,Medway NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,2702,bed days
+RPA,Medway NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,3072,bed days
+RPA,Medway NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,3439,bed days
+RPA,Medway NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,4169,bed days
+RPA,Medway NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,3024,bed days
+RPA,Medway NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,3517,bed days
+RPA,Medway NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,2794,bed days
+RPA,Medway NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,2973,bed days
+RPA,Medway NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,2884,bed days
+RPC,Queen Victoria Hospital NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RPC,Queen Victoria Hospital NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,18,bed days
+RPC,Queen Victoria Hospital NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,39,bed days
+RPC,Queen Victoria Hospital NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RPC,Queen Victoria Hospital NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RPC,Queen Victoria Hospital NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RPC,Queen Victoria Hospital NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RPC,Queen Victoria Hospital NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RPC,Queen Victoria Hospital NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RPC,Queen Victoria Hospital NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RQ3,Birmingham Women's And Children's NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RQ3,Birmingham Women's And Children's NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RQ3,Birmingham Women's And Children's NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RQ3,Birmingham Women's And Children's NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,1,bed days
+RQ3,Birmingham Women's And Children's NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RQ3,Birmingham Women's And Children's NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,3,bed days
+RQ3,Birmingham Women's And Children's NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RQ3,Birmingham Women's And Children's NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RQ3,Birmingham Women's And Children's NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RQ3,Birmingham Women's And Children's NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,3,bed days
+RQM,Chelsea And Westminster Hospital NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,2498,bed days
+RQM,Chelsea And Westminster Hospital NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,2534,bed days
+RQM,Chelsea And Westminster Hospital NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,2302,bed days
+RQM,Chelsea And Westminster Hospital NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,3341,bed days
+RQM,Chelsea And Westminster Hospital NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,2393,bed days
+RQM,Chelsea And Westminster Hospital NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,2420,bed days
+RQM,Chelsea And Westminster Hospital NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,2534,bed days
+RQM,Chelsea And Westminster Hospital NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,2029,bed days
+RQM,Chelsea And Westminster Hospital NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,2084,bed days
+RQM,Chelsea And Westminster Hospital NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,2549,bed days
+RQW,The Princess Alexandra Hospital NHS Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RQW,The Princess Alexandra Hospital NHS Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RQW,The Princess Alexandra Hospital NHS Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RQW,The Princess Alexandra Hospital NHS Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,355,bed days
+RQW,The Princess Alexandra Hospital NHS Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RQW,The Princess Alexandra Hospital NHS Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RQW,The Princess Alexandra Hospital NHS Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RQW,The Princess Alexandra Hospital NHS Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RQW,The Princess Alexandra Hospital NHS Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RQW,The Princess Alexandra Hospital NHS Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RQX,Homerton Healthcare NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,1069,bed days
+RQX,Homerton Healthcare NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,781,bed days
+RQX,Homerton Healthcare NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,778,bed days
+RQX,Homerton Healthcare NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,900,bed days
+RQX,Homerton Healthcare NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,587,bed days
+RQX,Homerton Healthcare NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,975,bed days
+RQX,Homerton Healthcare NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,696,bed days
+RQX,Homerton Healthcare NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,521,bed days
+RQX,Homerton Healthcare NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,886,bed days
+RQX,Homerton Healthcare NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,728,bed days
+RR7,Gateshead Health NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,1591,bed days
+RR7,Gateshead Health NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,1238,bed days
+RR7,Gateshead Health NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,1674,bed days
+RR7,Gateshead Health NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,1806,bed days
+RR7,Gateshead Health NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,1422,bed days
+RR7,Gateshead Health NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,1213,bed days
+RR7,Gateshead Health NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,1555,bed days
+RR7,Gateshead Health NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,992,bed days
+RR7,Gateshead Health NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,1544,bed days
+RR7,Gateshead Health NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,1502,bed days
+RR8,Leeds Teaching Hospitals NHS Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,6920,bed days
+RR8,Leeds Teaching Hospitals NHS Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,7002,bed days
+RR8,Leeds Teaching Hospitals NHS Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,7627,bed days
+RR8,Leeds Teaching Hospitals NHS Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,7956,bed days
+RR8,Leeds Teaching Hospitals NHS Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,6198,bed days
+RR8,Leeds Teaching Hospitals NHS Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,6063,bed days
+RR8,Leeds Teaching Hospitals NHS Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,7183,bed days
+RR8,Leeds Teaching Hospitals NHS Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,6466,bed days
+RR8,Leeds Teaching Hospitals NHS Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,5618,bed days
+RR8,Leeds Teaching Hospitals NHS Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,6237,bed days
+RRF,"Wrightington, Wigan And Leigh Teaching Hospitals NHS Foundation Trust",2026-01,discharge_delays,Bed days lost to delayed discharge,1433,bed days
+RRF,"Wrightington, Wigan And Leigh Teaching Hospitals NHS Foundation Trust",2026-02,discharge_delays,Bed days lost to delayed discharge,802,bed days
+RRF,"Wrightington, Wigan And Leigh Teaching Hospitals NHS Foundation Trust",2026-03,discharge_delays,Bed days lost to delayed discharge,854,bed days
+RRF,"Wrightington, Wigan And Leigh Teaching Hospitals NHS Foundation Trust",2026-04,discharge_delays,Bed days lost to delayed discharge,614,bed days
+RRF,"Wrightington, Wigan And Leigh Teaching Hospitals NHS Foundation Trust",2026-05,discharge_delays,Bed days lost to delayed discharge,1229,bed days
+RRF,"Wrightington, Wigan And Leigh Teaching Hospitals NHS Foundation Trust",2026-06,discharge_delays,Bed days lost to delayed discharge,1292,bed days
+RRF,"Wrightington, Wigan And Leigh Teaching Hospitals NHS Foundation Trust",2026-07,discharge_delays,Bed days lost to delayed discharge,1297,bed days
+RRF,"Wrightington, Wigan And Leigh Teaching Hospitals NHS Foundation Trust",2026-08,discharge_delays,Bed days lost to delayed discharge,1132,bed days
+RRF,"Wrightington, Wigan And Leigh Teaching Hospitals NHS Foundation Trust",2026-09,discharge_delays,Bed days lost to delayed discharge,1295,bed days
+RRF,"Wrightington, Wigan And Leigh Teaching Hospitals NHS Foundation Trust",2026-10,discharge_delays,Bed days lost to delayed discharge,932,bed days
+RRK,University Hospitals Birmingham NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,2574,bed days
+RRK,University Hospitals Birmingham NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,2788,bed days
+RRK,University Hospitals Birmingham NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,3168,bed days
+RRK,University Hospitals Birmingham NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,2938,bed days
+RRK,University Hospitals Birmingham NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,2988,bed days
+RRK,University Hospitals Birmingham NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,3077,bed days
+RRK,University Hospitals Birmingham NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,2898,bed days
+RRK,University Hospitals Birmingham NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,2923,bed days
+RRK,University Hospitals Birmingham NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,2784,bed days
+RRK,University Hospitals Birmingham NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,3413,bed days
+RRV,University College London Hospitals NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,764,bed days
+RRV,University College London Hospitals NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,753,bed days
+RRV,University College London Hospitals NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,997,bed days
+RRV,University College London Hospitals NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,717,bed days
+RRV,University College London Hospitals NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,645,bed days
+RRV,University College London Hospitals NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,774,bed days
+RRV,University College London Hospitals NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,808,bed days
+RRV,University College London Hospitals NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,836,bed days
+RRV,University College London Hospitals NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,778,bed days
+RRV,University College London Hospitals NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,760,bed days
+RTD,The Newcastle Upon Tyne Hospitals NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RTD,The Newcastle Upon Tyne Hospitals NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RTD,The Newcastle Upon Tyne Hospitals NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RTD,The Newcastle Upon Tyne Hospitals NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RTD,The Newcastle Upon Tyne Hospitals NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RTD,The Newcastle Upon Tyne Hospitals NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RTD,The Newcastle Upon Tyne Hospitals NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RTD,The Newcastle Upon Tyne Hospitals NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RTD,The Newcastle Upon Tyne Hospitals NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RTD,The Newcastle Upon Tyne Hospitals NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RTE,Gloucestershire Hospitals NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,2726,bed days
+RTE,Gloucestershire Hospitals NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,2167,bed days
+RTE,Gloucestershire Hospitals NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,2501,bed days
+RTE,Gloucestershire Hospitals NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,3065,bed days
+RTE,Gloucestershire Hospitals NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,3004,bed days
+RTE,Gloucestershire Hospitals NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,3464,bed days
+RTE,Gloucestershire Hospitals NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,3415,bed days
+RTE,Gloucestershire Hospitals NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,2954,bed days
+RTE,Gloucestershire Hospitals NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,3255,bed days
+RTE,Gloucestershire Hospitals NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,3501,bed days
+RTF,Northumbria Healthcare NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,2464,bed days
+RTF,Northumbria Healthcare NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,1490,bed days
+RTF,Northumbria Healthcare NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,1856,bed days
+RTF,Northumbria Healthcare NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,1767,bed days
+RTF,Northumbria Healthcare NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,1627,bed days
+RTF,Northumbria Healthcare NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,1858,bed days
+RTF,Northumbria Healthcare NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,1811,bed days
+RTF,Northumbria Healthcare NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,2150,bed days
+RTF,Northumbria Healthcare NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,1931,bed days
+RTF,Northumbria Healthcare NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,2029,bed days
+RTG,University Hospitals Of Derby And Burton NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,6555,bed days
+RTG,University Hospitals Of Derby And Burton NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,5841,bed days
+RTG,University Hospitals Of Derby And Burton NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,6070,bed days
+RTG,University Hospitals Of Derby And Burton NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,6897,bed days
+RTG,University Hospitals Of Derby And Burton NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,5987,bed days
+RTG,University Hospitals Of Derby And Burton NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,6342,bed days
+RTG,University Hospitals Of Derby And Burton NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,6676,bed days
+RTG,University Hospitals Of Derby And Burton NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,6111,bed days
+RTG,University Hospitals Of Derby And Burton NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,6019,bed days
+RTG,University Hospitals Of Derby And Burton NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,5890,bed days
+RTH,Oxford University Hospitals NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,4330,bed days
+RTH,Oxford University Hospitals NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,3083,bed days
+RTH,Oxford University Hospitals NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,3630,bed days
+RTH,Oxford University Hospitals NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,3445,bed days
+RTH,Oxford University Hospitals NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,3693,bed days
+RTH,Oxford University Hospitals NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,3621,bed days
+RTH,Oxford University Hospitals NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,3620,bed days
+RTH,Oxford University Hospitals NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,3482,bed days
+RTH,Oxford University Hospitals NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,3462,bed days
+RTH,Oxford University Hospitals NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,3851,bed days
+RTK,Ashford And St Peter's Hospitals NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,1722,bed days
+RTK,Ashford And St Peter's Hospitals NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,1317,bed days
+RTK,Ashford And St Peter's Hospitals NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,1497,bed days
+RTK,Ashford And St Peter's Hospitals NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,1599,bed days
+RTK,Ashford And St Peter's Hospitals NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,1634,bed days
+RTK,Ashford And St Peter's Hospitals NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,1870,bed days
+RTK,Ashford And St Peter's Hospitals NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,1529,bed days
+RTK,Ashford And St Peter's Hospitals NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,1419,bed days
+RTK,Ashford And St Peter's Hospitals NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,1311,bed days
+RTK,Ashford And St Peter's Hospitals NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,1377,bed days
+RTP,Surrey And Sussex Healthcare NHS Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,3743,bed days
+RTP,Surrey And Sussex Healthcare NHS Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,3100,bed days
+RTP,Surrey And Sussex Healthcare NHS Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,3826,bed days
+RTP,Surrey And Sussex Healthcare NHS Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,3572,bed days
+RTP,Surrey And Sussex Healthcare NHS Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,2208,bed days
+RTP,Surrey And Sussex Healthcare NHS Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,3522,bed days
+RTP,Surrey And Sussex Healthcare NHS Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,3732,bed days
+RTP,Surrey And Sussex Healthcare NHS Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,3886,bed days
+RTP,Surrey And Sussex Healthcare NHS Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,3621,bed days
+RTP,Surrey And Sussex Healthcare NHS Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RTR,South Tees Hospitals NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,2624,bed days
+RTR,South Tees Hospitals NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,2403,bed days
+RTR,South Tees Hospitals NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,2649,bed days
+RTR,South Tees Hospitals NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,2584,bed days
+RTR,South Tees Hospitals NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,2269,bed days
+RTR,South Tees Hospitals NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,2743,bed days
+RTR,South Tees Hospitals NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,2648,bed days
+RTR,South Tees Hospitals NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,2695,bed days
+RTR,South Tees Hospitals NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,2675,bed days
+RTR,South Tees Hospitals NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,2435,bed days
+RTX,University Hospitals Of Morecambe Bay NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,3709,bed days
+RTX,University Hospitals Of Morecambe Bay NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,2818,bed days
+RTX,University Hospitals Of Morecambe Bay NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,3919,bed days
+RTX,University Hospitals Of Morecambe Bay NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,2846,bed days
+RTX,University Hospitals Of Morecambe Bay NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,3112,bed days
+RTX,University Hospitals Of Morecambe Bay NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,2973,bed days
+RTX,University Hospitals Of Morecambe Bay NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,3233,bed days
+RTX,University Hospitals Of Morecambe Bay NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,2991,bed days
+RTX,University Hospitals Of Morecambe Bay NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,3388,bed days
+RTX,University Hospitals Of Morecambe Bay NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,3064,bed days
+RVR,Epsom And St Helier University Hospitals NHS Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,1771,bed days
+RVR,Epsom And St Helier University Hospitals NHS Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,1585,bed days
+RVR,Epsom And St Helier University Hospitals NHS Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,1894,bed days
+RVR,Epsom And St Helier University Hospitals NHS Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,1960,bed days
+RVR,Epsom And St Helier University Hospitals NHS Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,1690,bed days
+RVR,Epsom And St Helier University Hospitals NHS Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,2020,bed days
+RVR,Epsom And St Helier University Hospitals NHS Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,2107,bed days
+RVR,Epsom And St Helier University Hospitals NHS Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,1183,bed days
+RVR,Epsom And St Helier University Hospitals NHS Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,1704,bed days
+RVR,Epsom And St Helier University Hospitals NHS Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,1689,bed days
+RVV,East Kent Hospitals University NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,5374,bed days
+RVV,East Kent Hospitals University NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,4801,bed days
+RVV,East Kent Hospitals University NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,4681,bed days
+RVV,East Kent Hospitals University NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,4573,bed days
+RVV,East Kent Hospitals University NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,4227,bed days
+RVV,East Kent Hospitals University NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,4545,bed days
+RVV,East Kent Hospitals University NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,4087,bed days
+RVV,East Kent Hospitals University NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,3623,bed days
+RVV,East Kent Hospitals University NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,3931,bed days
+RVV,East Kent Hospitals University NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,3896,bed days
+RVW,North Tees And Hartlepool NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,1512,bed days
+RVW,North Tees And Hartlepool NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,1430,bed days
+RVW,North Tees And Hartlepool NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,1547,bed days
+RVW,North Tees And Hartlepool NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,1485,bed days
+RVW,North Tees And Hartlepool NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,1511,bed days
+RVW,North Tees And Hartlepool NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,1367,bed days
+RVW,North Tees And Hartlepool NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,1435,bed days
+RVW,North Tees And Hartlepool NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,1586,bed days
+RVW,North Tees And Hartlepool NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,1517,bed days
+RVW,North Tees And Hartlepool NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,1419,bed days
+RWA,Hull University Teaching Hospitals NHS Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,2485,bed days
+RWA,Hull University Teaching Hospitals NHS Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,2744,bed days
+RWA,Hull University Teaching Hospitals NHS Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,2805,bed days
+RWA,Hull University Teaching Hospitals NHS Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,2853,bed days
+RWA,Hull University Teaching Hospitals NHS Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,2672,bed days
+RWA,Hull University Teaching Hospitals NHS Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,2738,bed days
+RWA,Hull University Teaching Hospitals NHS Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,2971,bed days
+RWA,Hull University Teaching Hospitals NHS Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,2632,bed days
+RWA,Hull University Teaching Hospitals NHS Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,2538,bed days
+RWA,Hull University Teaching Hospitals NHS Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,2612,bed days
+RWD,United Lincolnshire Teaching Hospitals NHS Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,4086,bed days
+RWD,United Lincolnshire Teaching Hospitals NHS Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,3760,bed days
+RWD,United Lincolnshire Teaching Hospitals NHS Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,4172,bed days
+RWD,United Lincolnshire Teaching Hospitals NHS Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,4403,bed days
+RWD,United Lincolnshire Teaching Hospitals NHS Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,4647,bed days
+RWD,United Lincolnshire Teaching Hospitals NHS Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,3835,bed days
+RWD,United Lincolnshire Teaching Hospitals NHS Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,5083,bed days
+RWD,United Lincolnshire Teaching Hospitals NHS Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,4309,bed days
+RWD,United Lincolnshire Teaching Hospitals NHS Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,4134,bed days
+RWD,United Lincolnshire Teaching Hospitals NHS Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,4360,bed days
+RWE,University Hospitals Of Leicester NHS Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,4310,bed days
+RWE,University Hospitals Of Leicester NHS Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,3536,bed days
+RWE,University Hospitals Of Leicester NHS Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,3992,bed days
+RWE,University Hospitals Of Leicester NHS Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,3476,bed days
+RWE,University Hospitals Of Leicester NHS Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,3858,bed days
+RWE,University Hospitals Of Leicester NHS Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,4329,bed days
+RWE,University Hospitals Of Leicester NHS Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,4714,bed days
+RWE,University Hospitals Of Leicester NHS Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,4272,bed days
+RWE,University Hospitals Of Leicester NHS Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,4182,bed days
+RWE,University Hospitals Of Leicester NHS Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,4199,bed days
+RWF,Maidstone And Tunbridge Wells NHS Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,850,bed days
+RWF,Maidstone And Tunbridge Wells NHS Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,641,bed days
+RWF,Maidstone And Tunbridge Wells NHS Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,809,bed days
+RWF,Maidstone And Tunbridge Wells NHS Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RWF,Maidstone And Tunbridge Wells NHS Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RWF,Maidstone And Tunbridge Wells NHS Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,439,bed days
+RWF,Maidstone And Tunbridge Wells NHS Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RWF,Maidstone And Tunbridge Wells NHS Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,516,bed days
+RWF,Maidstone And Tunbridge Wells NHS Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,609,bed days
+RWF,Maidstone And Tunbridge Wells NHS Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,488,bed days
+RWG,West Hertfordshire Teaching Hospitals NHS Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,1079,bed days
+RWG,West Hertfordshire Teaching Hospitals NHS Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,816,bed days
+RWG,West Hertfordshire Teaching Hospitals NHS Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,936,bed days
+RWG,West Hertfordshire Teaching Hospitals NHS Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,858,bed days
+RWG,West Hertfordshire Teaching Hospitals NHS Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,1008,bed days
+RWG,West Hertfordshire Teaching Hospitals NHS Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,906,bed days
+RWG,West Hertfordshire Teaching Hospitals NHS Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,967,bed days
+RWG,West Hertfordshire Teaching Hospitals NHS Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,957,bed days
+RWG,West Hertfordshire Teaching Hospitals NHS Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,1058,bed days
+RWG,West Hertfordshire Teaching Hospitals NHS Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,816,bed days
+RWH,East And North Hertfordshire Teaching NHS Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,1325,bed days
+RWH,East And North Hertfordshire Teaching NHS Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,1490,bed days
+RWH,East And North Hertfordshire Teaching NHS Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,1734,bed days
+RWH,East And North Hertfordshire Teaching NHS Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,1366,bed days
+RWH,East And North Hertfordshire Teaching NHS Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,1490,bed days
+RWH,East And North Hertfordshire Teaching NHS Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,1530,bed days
+RWH,East And North Hertfordshire Teaching NHS Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,1798,bed days
+RWH,East And North Hertfordshire Teaching NHS Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,1600,bed days
+RWH,East And North Hertfordshire Teaching NHS Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,1257,bed days
+RWH,East And North Hertfordshire Teaching NHS Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,1345,bed days
+RWJ,Stockport NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,2057,bed days
+RWJ,Stockport NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,1635,bed days
+RWJ,Stockport NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,2343,bed days
+RWJ,Stockport NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,1922,bed days
+RWJ,Stockport NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,1789,bed days
+RWJ,Stockport NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,1996,bed days
+RWJ,Stockport NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,1872,bed days
+RWJ,Stockport NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,1828,bed days
+RWJ,Stockport NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,2110,bed days
+RWJ,Stockport NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,1846,bed days
+RWP,Worcestershire Acute Hospitals NHS Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,3299,bed days
+RWP,Worcestershire Acute Hospitals NHS Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,3137,bed days
+RWP,Worcestershire Acute Hospitals NHS Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,3273,bed days
+RWP,Worcestershire Acute Hospitals NHS Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,3665,bed days
+RWP,Worcestershire Acute Hospitals NHS Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,2827,bed days
+RWP,Worcestershire Acute Hospitals NHS Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,3084,bed days
+RWP,Worcestershire Acute Hospitals NHS Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,3425,bed days
+RWP,Worcestershire Acute Hospitals NHS Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,2743,bed days
+RWP,Worcestershire Acute Hospitals NHS Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,2590,bed days
+RWP,Worcestershire Acute Hospitals NHS Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,2113,bed days
+RWW,North Cheshire And Mersey NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,2406,bed days
+RWW,North Cheshire And Mersey NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,2617,bed days
+RWW,North Cheshire And Mersey NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,3115,bed days
+RWW,North Cheshire And Mersey NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,1586,bed days
+RWW,North Cheshire And Mersey NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,2169,bed days
+RWW,North Cheshire And Mersey NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,2560,bed days
+RWW,North Cheshire And Mersey NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,2849,bed days
+RWW,North Cheshire And Mersey NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,1923,bed days
+RWW,North Cheshire And Mersey NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,2362,bed days
+RWW,North Cheshire And Mersey NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,2522,bed days
+RWY,Calderdale And Huddersfield NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,3539,bed days
+RWY,Calderdale And Huddersfield NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,3379,bed days
+RWY,Calderdale And Huddersfield NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,4133,bed days
+RWY,Calderdale And Huddersfield NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,3864,bed days
+RWY,Calderdale And Huddersfield NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,3691,bed days
+RWY,Calderdale And Huddersfield NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,3540,bed days
+RWY,Calderdale And Huddersfield NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,4173,bed days
+RWY,Calderdale And Huddersfield NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,3747,bed days
+RWY,Calderdale And Huddersfield NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,3784,bed days
+RWY,Calderdale And Huddersfield NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,4155,bed days
+RX1,Nottingham University Hospitals NHS Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,5389,bed days
+RX1,Nottingham University Hospitals NHS Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,4974,bed days
+RX1,Nottingham University Hospitals NHS Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,5301,bed days
+RX1,Nottingham University Hospitals NHS Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,5435,bed days
+RX1,Nottingham University Hospitals NHS Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,5288,bed days
+RX1,Nottingham University Hospitals NHS Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,6467,bed days
+RX1,Nottingham University Hospitals NHS Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,6287,bed days
+RX1,Nottingham University Hospitals NHS Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,5657,bed days
+RX1,Nottingham University Hospitals NHS Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,5398,bed days
+RX1,Nottingham University Hospitals NHS Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,6570,bed days
+RXC,East Sussex Healthcare NHS Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,4615,bed days
+RXC,East Sussex Healthcare NHS Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,5121,bed days
+RXC,East Sussex Healthcare NHS Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,5191,bed days
+RXC,East Sussex Healthcare NHS Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,5017,bed days
+RXC,East Sussex Healthcare NHS Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,4607,bed days
+RXC,East Sussex Healthcare NHS Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,4590,bed days
+RXC,East Sussex Healthcare NHS Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,5562,bed days
+RXC,East Sussex Healthcare NHS Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,4262,bed days
+RXC,East Sussex Healthcare NHS Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,5476,bed days
+RXC,East Sussex Healthcare NHS Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,5562,bed days
+RXF,Mid Yorkshire Teaching NHS Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,3603,bed days
+RXF,Mid Yorkshire Teaching NHS Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,3292,bed days
+RXF,Mid Yorkshire Teaching NHS Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,3876,bed days
+RXF,Mid Yorkshire Teaching NHS Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,3933,bed days
+RXF,Mid Yorkshire Teaching NHS Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,3832,bed days
+RXF,Mid Yorkshire Teaching NHS Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,3948,bed days
+RXF,Mid Yorkshire Teaching NHS Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,4045,bed days
+RXF,Mid Yorkshire Teaching NHS Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,4005,bed days
+RXF,Mid Yorkshire Teaching NHS Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,4342,bed days
+RXF,Mid Yorkshire Teaching NHS Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,4118,bed days
+RXK,Sandwell And West Birmingham Hospitals NHS Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,1533,bed days
+RXK,Sandwell And West Birmingham Hospitals NHS Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,1583,bed days
+RXK,Sandwell And West Birmingham Hospitals NHS Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,1798,bed days
+RXK,Sandwell And West Birmingham Hospitals NHS Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,1677,bed days
+RXK,Sandwell And West Birmingham Hospitals NHS Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,1838,bed days
+RXK,Sandwell And West Birmingham Hospitals NHS Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,1726,bed days
+RXK,Sandwell And West Birmingham Hospitals NHS Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,1761,bed days
+RXK,Sandwell And West Birmingham Hospitals NHS Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,1840,bed days
+RXK,Sandwell And West Birmingham Hospitals NHS Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,1947,bed days
+RXK,Sandwell And West Birmingham Hospitals NHS Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,1719,bed days
+RXL,Blackpool Teaching Hospitals NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,2751,bed days
+RXL,Blackpool Teaching Hospitals NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,2661,bed days
+RXL,Blackpool Teaching Hospitals NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,2767,bed days
+RXL,Blackpool Teaching Hospitals NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,2156,bed days
+RXL,Blackpool Teaching Hospitals NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,2148,bed days
+RXL,Blackpool Teaching Hospitals NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,2454,bed days
+RXL,Blackpool Teaching Hospitals NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,2552,bed days
+RXL,Blackpool Teaching Hospitals NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,2660,bed days
+RXL,Blackpool Teaching Hospitals NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,2482,bed days
+RXL,Blackpool Teaching Hospitals NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,2667,bed days
+RXN,Lancashire Teaching Hospitals NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,2247,bed days
+RXN,Lancashire Teaching Hospitals NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,2247,bed days
+RXN,Lancashire Teaching Hospitals NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,2690,bed days
+RXN,Lancashire Teaching Hospitals NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,1876,bed days
+RXN,Lancashire Teaching Hospitals NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,2316,bed days
+RXN,Lancashire Teaching Hospitals NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,2533,bed days
+RXN,Lancashire Teaching Hospitals NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,2646,bed days
+RXN,Lancashire Teaching Hospitals NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,2197,bed days
+RXN,Lancashire Teaching Hospitals NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,1741,bed days
+RXN,Lancashire Teaching Hospitals NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,1853,bed days
+RXP,County Durham And Darlington NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,1735,bed days
+RXP,County Durham And Darlington NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,1644,bed days
+RXP,County Durham And Darlington NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,2221,bed days
+RXP,County Durham And Darlington NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,1848,bed days
+RXP,County Durham And Darlington NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,1713,bed days
+RXP,County Durham And Darlington NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,1865,bed days
+RXP,County Durham And Darlington NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,1926,bed days
+RXP,County Durham And Darlington NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,1965,bed days
+RXP,County Durham And Darlington NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,1955,bed days
+RXP,County Durham And Darlington NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,2304,bed days
+RXQ,Buckinghamshire Healthcare NHS Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,1288,bed days
+RXQ,Buckinghamshire Healthcare NHS Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,1665,bed days
+RXQ,Buckinghamshire Healthcare NHS Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,1720,bed days
+RXQ,Buckinghamshire Healthcare NHS Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RXQ,Buckinghamshire Healthcare NHS Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,1768,bed days
+RXQ,Buckinghamshire Healthcare NHS Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,1361,bed days
+RXQ,Buckinghamshire Healthcare NHS Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,1688,bed days
+RXQ,Buckinghamshire Healthcare NHS Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,1579,bed days
+RXQ,Buckinghamshire Healthcare NHS Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,1355,bed days
+RXQ,Buckinghamshire Healthcare NHS Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,1437,bed days
+RXR,East Lancashire Hospitals NHS Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,964,bed days
+RXR,East Lancashire Hospitals NHS Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,1027,bed days
+RXR,East Lancashire Hospitals NHS Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,1236,bed days
+RXR,East Lancashire Hospitals NHS Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,729,bed days
+RXR,East Lancashire Hospitals NHS Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,739,bed days
+RXR,East Lancashire Hospitals NHS Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,631,bed days
+RXR,East Lancashire Hospitals NHS Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,914,bed days
+RXR,East Lancashire Hospitals NHS Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,649,bed days
+RXR,East Lancashire Hospitals NHS Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,589,bed days
+RXR,East Lancashire Hospitals NHS Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,0,bed days
+RXW,The Shrewsbury And Telford Hospital NHS Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,1392,bed days
+RXW,The Shrewsbury And Telford Hospital NHS Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,1031,bed days
+RXW,The Shrewsbury And Telford Hospital NHS Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,1406,bed days
+RXW,The Shrewsbury And Telford Hospital NHS Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,1489,bed days
+RXW,The Shrewsbury And Telford Hospital NHS Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,1283,bed days
+RXW,The Shrewsbury And Telford Hospital NHS Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,1357,bed days
+RXW,The Shrewsbury And Telford Hospital NHS Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,1560,bed days
+RXW,The Shrewsbury And Telford Hospital NHS Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,1327,bed days
+RXW,The Shrewsbury And Telford Hospital NHS Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,1560,bed days
+RXW,The Shrewsbury And Telford Hospital NHS Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,1532,bed days
+RYJ,Imperial College Healthcare NHS Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,3537,bed days
+RYJ,Imperial College Healthcare NHS Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,3191,bed days
+RYJ,Imperial College Healthcare NHS Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,3655,bed days
+RYJ,Imperial College Healthcare NHS Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,3343,bed days
+RYJ,Imperial College Healthcare NHS Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,3553,bed days
+RYJ,Imperial College Healthcare NHS Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,3611,bed days
+RYJ,Imperial College Healthcare NHS Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,3172,bed days
+RYJ,Imperial College Healthcare NHS Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,3427,bed days
+RYJ,Imperial College Healthcare NHS Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,3862,bed days
+RYJ,Imperial College Healthcare NHS Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,4054,bed days
+RYR,University Hospitals Sussex NHS Foundation Trust,2026-01,discharge_delays,Bed days lost to delayed discharge,9478,bed days
+RYR,University Hospitals Sussex NHS Foundation Trust,2026-02,discharge_delays,Bed days lost to delayed discharge,8305,bed days
+RYR,University Hospitals Sussex NHS Foundation Trust,2026-03,discharge_delays,Bed days lost to delayed discharge,11287,bed days
+RYR,University Hospitals Sussex NHS Foundation Trust,2026-04,discharge_delays,Bed days lost to delayed discharge,10834,bed days
+RYR,University Hospitals Sussex NHS Foundation Trust,2026-05,discharge_delays,Bed days lost to delayed discharge,9877,bed days
+RYR,University Hospitals Sussex NHS Foundation Trust,2026-06,discharge_delays,Bed days lost to delayed discharge,10651,bed days
+RYR,University Hospitals Sussex NHS Foundation Trust,2026-07,discharge_delays,Bed days lost to delayed discharge,12736,bed days
+RYR,University Hospitals Sussex NHS Foundation Trust,2026-08,discharge_delays,Bed days lost to delayed discharge,9189,bed days
+RYR,University Hospitals Sussex NHS Foundation Trust,2026-09,discharge_delays,Bed days lost to delayed discharge,11607,bed days
+RYR,University Hospitals Sussex NHS Foundation Trust,2026-10,discharge_delays,Bed days lost to delayed discharge,11449,bed days

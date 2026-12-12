@@ -1,10 +1,16 @@
 import { Link, Route, Routes } from 'react-router-dom';
 import { Layout } from './components/Layout';
+import { ApiPage } from './pages/ApiPage';
 import { AtAGlancePage } from './pages/AtAGlancePage';
 import { AtlasPage } from './pages/AtlasPage';
 import { CoveragePage } from './pages/CoveragePage';
+import { DownloadsPage } from './pages/DownloadsPage';
 import { ExplorePage } from './pages/ExplorePage';
+import { PostcodePage } from './pages/PostcodePage';
 import { ProviderPage } from './pages/ProviderPage';
+import { StandardsPage } from './pages/StandardsPage';
+import { TrustPage } from './pages/TrustPage';
+import { TrustsPage } from './pages/TrustsPage';
 
 function NotFound() {
   return (
@@ -27,6 +33,12 @@ export function App() {
         <Route path="providers/:id" element={<ProviderPage />} />
         <Route path="coverage" element={<CoveragePage />} />
         <Route path="at-a-glance" element={<AtAGlancePage />} />
+        <Route path="trusts" element={<TrustsPage />} />
+        <Route path="trusts/:code" element={<TrustPage />} />
+        <Route path="standards" element={<StandardsPage />} />
+        <Route path="postcode" element={<PostcodePage />} />
+        <Route path="downloads" element={<DownloadsPage />} />
+        <Route path="api" element={<ApiPage />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

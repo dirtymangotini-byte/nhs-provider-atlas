@@ -91,6 +91,8 @@ p {
 
 .nav {
   display: flex;
+  flex-wrap: wrap;
+  row-gap: 8px;
   gap: 20px;
   font-size: 11px;
   letter-spacing: 0.14em;
@@ -1061,7 +1063,9 @@ main {
   }
 
   .nav {
-    gap: 16px;
+    order: 2;
+    width: 100%;
+    gap: 8px 14px;
     font-size: 10px;
   }
 

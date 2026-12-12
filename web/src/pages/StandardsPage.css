@@ -1,0 +1,142 @@
+.standards-page {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(26px, 3.6vw, 42px);
+}
+
+.std-rules {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+
+.std-rule {
+  padding: 14px 16px 16px 0;
+  border-right: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.std-rule:last-child {
+  border-right: 0;
+}
+
+.std-threshold {
+  font-family: var(--serif);
+  font-size: 30px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.std-section {
+  border-top: 1px solid var(--ink);
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.std-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 20px;
+  flex-wrap: wrap;
+}
+
+.std-title {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(21px, 2.4vw, 27px);
+  line-height: 1.15;
+  margin: 0;
+}
+
+.std-basis {
+  font-size: 13.5px;
+  color: var(--ink-2);
+  max-width: 70ch;
+}
+
+.std-tables {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(18px, 3vw, 36px);
+}
+
+.std-caption {
+  font-size: 9.5px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  font-weight: 600;
+  padding-bottom: 6px;
+}
+
+.std-table .table-wrap,
+.std-movers .table-wrap {
+  border-top: 1px solid var(--ink);
+}
+
+.std-value {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.std-gap {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.std-gap.below {
+  color: var(--accent);
+}
+
+.std-gap.above {
+  color: var(--teal);
+}
+
+.std-gap-words {
+  display: inline;
+}
+
+.std-movers {
+  padding-top: 6px;
+}
+
+.std-foot {
+  max-width: 70ch;
+}
+
+@media (max-width: 900px) {
+  .std-tables {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .std-rule {
+    border-right: 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .std-rule:last-child {
+    border-bottom: 0;
+  }
+
+  .std-section-head {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .results-table .std-value,
+  .results-table .std-gap {
+    font-size: 12px;
+  }
+
+  .std-gap-words {
+    display: none;
+  }
+}
