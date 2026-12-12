@@ -454,7 +454,7 @@ export function CoveragePage() {
               average. A work area marked rejected was checked and could not be joined honestly.
             </p>
             <div className="table-wrap">
-              <table className="results-table coverage-data-table">
+              <table className="results-table coverage-data-table workarea-table">
                 <caption className="fine">Every NHS England statistics work area in the crawl.</caption>
                 <thead>
                   <tr>

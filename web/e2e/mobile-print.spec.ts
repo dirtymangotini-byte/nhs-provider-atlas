@@ -72,7 +72,7 @@ test('coverage lists work areas and measures at 390px', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'What this build actually holds' })).toBeVisible({
     timeout: 30_000,
   });
-  await expect(page.locator('.coverage-data-table').first().locator('tbody tr')).toHaveCount(62);
+  await expect(page.locator('.workarea-table').locator('tbody tr')).toHaveCount(62);
   await expect(page.getByText(/of 86 Oversight Framework measures have a trust-level series/)).toBeVisible();
   const layout = await page.evaluate(() => ({
     document: document.documentElement.scrollWidth,
@@ -118,7 +118,7 @@ test('large and empty trust site lists fit a 390px phone', async ({ page }) => {
   expect(large.document).toBeLessThanOrEqual(large.allowed);
   expect(large.body).toBeLessThanOrEqual(large.allowed);
 
-  await page.goto('/#/trusts/AAH');
+  await page.goto('/#/trusts/TAD');
   await expect(page.getByRole('heading', { name: 'Sites: 0' })).toBeVisible({ timeout: 30_000 });
   await expect(page.getByText(/ODS holds no site records for this trust/)).toBeVisible();
   const empty = await page.evaluate(() => ({
