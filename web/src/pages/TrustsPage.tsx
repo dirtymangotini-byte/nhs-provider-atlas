@@ -6,7 +6,7 @@ import type { TrustSummary } from '../api/types';
 import { TrustPage } from './TrustPage';
 import { MoverTable } from '../components/MoverTable';
 import { RatingBadge } from '../components/RatingBadge';
-import { typeLabel } from '../lib/format';
+import { formatDate, typeLabel } from '../lib/format';
 import { filterTrustSummaries, regionsOf } from '../lib/trusts';
 import './TrustsPage.css';
 
@@ -23,13 +23,19 @@ export function TrustsPage() {
   });
   const [query, setQuery] = useState('');
   const [region, setRegion] = useState('');
+  const [siteSort, setSiteSort] = useState<'none' | 'desc' | 'asc'>('none');
 
   const trusts = (data?.trusts ?? []) as IndexTrust[];
   const regions = useMemo(() => regionsOf(trusts), [trusts]);
-  const shown = useMemo(
-    () => filterTrustSummaries(trusts, { query, region }),
-    [trusts, query, region],
-  );
+  const shown = useMemo(() => {
+    const rows = filterTrustSummaries(trusts, { query, region });
+    if (siteSort === 'none') return rows;
+    return [...rows].sort((left, right) => {
+      const a = left.site_count ?? 0;
+      const b = right.site_count ?? 0;
+      return siteSort === 'desc' ? b - a : a - b;
+    });
+  }, [trusts, query, region, siteSort]);
   const hasAe = trusts.some((trust) => typeof trust.ae_4h === 'number');
 
   if (trustScope) return <TrustPage code={trustScope} />;
@@ -62,8 +68,12 @@ export function TrustsPage() {
         <p className="eyebrow">Trusts</p>
         <h1 className="display">Every NHS trust in the atlas</h1>
         <p className="lede">
-          {data.trust_count.toLocaleString('en-GB')} trusts with published statistics. Open one to
-          see every figure we hold for it, its standard gaps, and a line for each month.
+          {data.trust_count.toLocaleString('en-GB')} trusts with published statistics.
+          {data.sites?.trusts_with_sites != null && (
+            <> {data.sites.trusts_with_sites.toLocaleString('en-GB')} have an ODS site list.</>
+          )}{' '}
+          Open one to see every figure we hold for it, its sites, its standard gaps, and a line for
+          each month.
         </p>
       </header>
 
@@ -105,6 +115,28 @@ export function TrustsPage() {
                 Region
               </th>
               <th scope="col">CQC rating</th>
+              <th
+                scope="col"
+                className="num"
+                aria-sort={
+                  siteSort === 'desc'
+                    ? 'descending'
+                    : siteSort === 'asc'
+                      ? 'ascending'
+                      : 'none'
+                }
+              >
+                <button
+                  type="button"
+                  className="sort-button"
+                  onClick={() => setSiteSort(siteSort === 'desc' ? 'asc' : 'desc')}
+                >
+                  Sites{' '}
+                  <span aria-hidden="true">
+                    {siteSort === 'none' ? '↕' : siteSort === 'desc' ? '↓' : '↑'}
+                  </span>
+                </button>
+              </th>
               {hasAe && <th scope="col">A&amp;E within 4 hours</th>}
             </tr>
           </thead>
@@ -120,6 +152,7 @@ export function TrustsPage() {
                 <td>
                   <RatingBadge rating={trust.rating} />
                 </td>
+                <td className="num">{(trust.site_count ?? 0).toLocaleString('en-GB')}</td>
                 {hasAe && (
                   <td>
                     {typeof trust.ae_4h === 'number' ? `${trust.ae_4h.toFixed(1)}%` : '—'}
@@ -138,6 +171,16 @@ export function TrustsPage() {
         Trust figures come from the NHS England statistics work areas. The Care Quality Commission
         rates individual locations, not trust head offices, so no trust carries a rating here.
       </p>
+      {data.sites?.label && (
+        <p className="fine">
+          Site counts come from the{' '}
+          <a href={data.sites.url} target="_blank" rel="noreferrer">
+            {data.sites.label}
+          </a>
+          {data.sites.refreshed ? `, refreshed ${formatDate(data.sites.refreshed)}` : ''}. ODS does
+          not hold a site list for every trust.
+        </p>
+      )}
     </div>
   );
 }

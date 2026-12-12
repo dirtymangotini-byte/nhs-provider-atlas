@@ -22,7 +22,7 @@ from datetime import date, timedelta
 from pathlib import Path
 from typing import Any, Iterable
 
-from atlas.stats import insight, systems
+from atlas.stats import insight, sites, systems
 from atlas.stats.analysis import _drop_implausible
 
 MONTH = "substr(period_start, 1, 7)"
@@ -672,7 +672,10 @@ def _provider_row(conn: sqlite3.Connection, code: str) -> sqlite3.Row | None:
 
 
 def trust_summaries(
-    conn: sqlite3.Connection, names: dict[str, str], series: Series | None = None
+    conn: sqlite3.Connection,
+    names: dict[str, str],
+    series: Series | None = None,
+    site_counts: dict[str, int] | None = None,
 ) -> list[dict[str, Any]]:
     summaries = []
     mapping = systems.load_mapping().get("trusts", {})
@@ -694,6 +697,7 @@ def trust_summaries(
                 "icb": entry.get("icb"),
                 "icb_name": entry.get("name"),
                 "ae_4h": (round(ae_points[-1][1], 1) if ae_points else None),
+                "site_count": (site_counts or {}).get(code, 0),
             }
         )
     return summaries
@@ -705,6 +709,8 @@ def trust_detail(
     name: str,
     series: Series,
     bundle: dict[str, Any] | None = None,
+    trust_sites: list[dict[str, Any]] | None = None,
+    site_source: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     row = _provider_row(conn, code)
     measures = [
@@ -768,6 +774,12 @@ def trust_detail(
             "region": (row["region"] if row else None),
         },
         "cost": systems.bed_day_cost(bed_days[-1][1] if bed_days else None),
+        "sites": trust_sites or [],
+        "site_summary": {
+            "count": len(trust_sites or []),
+            "cqc_matched": sum(1 for site in (trust_sites or []) if site["cqc_matched"]),
+        },
+        "site_source": site_source or {},
         "not_held": [
             {
                 "key": "emergency_share",
@@ -923,8 +935,10 @@ def site_index(
     latest_period: str | None,
     names: dict[str, str],
     series: Series,
+    site_counts: dict[str, int] | None = None,
+    site_meta: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    summaries = trust_summaries(conn, names, series)
+    summaries = trust_summaries(conn, names, series, site_counts)
     measures = []
     for key, definition in MEASURE_BY_KEY.items():
         periods = sorted(
@@ -954,6 +968,7 @@ def site_index(
         "last_period": latest_period or (all_periods[-1] if all_periods else ""),
         "measures": measures,
         "standards": [dict(rule) for rule in STANDARDS],
+        "sites": site_meta or {},
         "coverage": {
             "parsed_areas": 14,
             "total_areas": 65,
@@ -1208,14 +1223,24 @@ def write_csv(target: Path, dataset: str, series: Series, names: dict[str, str])
     return rows
 
 
-def write_public(conn: sqlite3.Connection, out: Path) -> dict[str, Any]:
+def write_public(
+    conn: sqlite3.Connection,
+    out: Path,
+    parent_path: str | Path | None = None,
+) -> dict[str, Any]:
     """Write index.json, one file per trust, districts.json and the CSVs."""
     latest, names = select_trusts(conn)
     if not names:
         raise SystemExit("no trusts found: is the facts table loaded?")
     series = build_series(conn, names)
     bundle = insight_bundle(series, names)
-    index = site_index(conn, latest, names, series)
+    site_groups = sites.build_sites(
+        conn, sites.load_parent_map(parent_path or sites.default_parent_path()), names
+    )
+    site_counts = {code: len(site_groups.get(code, ())) for code in names}
+    site_meta = sites.source_info(conn)
+    site_meta.update(sites.summarise(site_groups, names))
+    index = site_index(conn, latest, names, series, site_counts, site_meta)
     regions = {
         row[0]: row[1]
         for row in conn.execute(
@@ -1259,7 +1284,15 @@ def write_public(conn: sqlite3.Connection, out: Path) -> dict[str, Any]:
         json.dumps(index, separators=(",", ":")), encoding="utf-8"
     )
     for code in sorted(names):
-        detail = trust_detail(conn, code, names[code], series, bundle)
+        detail = trust_detail(
+            conn,
+            code,
+            names[code],
+            series,
+            bundle,
+            site_groups.get(code, []),
+            site_meta,
+        )
         (trust_dir / f"{code}.json").write_text(
             json.dumps(detail, separators=(",", ":")), encoding="utf-8"
         )

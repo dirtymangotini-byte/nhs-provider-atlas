@@ -73,6 +73,53 @@ test('a loaded directory region fits a 390px phone', async ({ page }) => {
   expect(overflow.body).toBeLessThanOrEqual(overflow.allowed);
 });
 
+test('large and empty trust site lists fit a 390px phone', async ({ page }) => {
+  test.setTimeout(120_000);
+  await page.setViewportSize({ width: 390, height: 844 });
+
+  await page.goto('/#/trusts/RW1');
+  await expect(page.getByRole('heading', { name: 'Sites: 1,071' })).toBeVisible({ timeout: 30_000 });
+  const filter = page.getByLabel('Filter sites');
+  await expect(filter).toBeVisible();
+  await filter.fill('ALTON');
+  await expect(page.locator('.sites-table tbody tr')).toHaveCount(1);
+  await expect(page.getByRole('link', { name: 'ALTON COMMUNITY HOSPITAL' })).toBeVisible();
+  const large = await page.evaluate(() => ({
+    document: document.documentElement.scrollWidth,
+    body: document.body.scrollWidth,
+    allowed: window.innerWidth + 1,
+  }));
+  expect(large.document).toBeLessThanOrEqual(large.allowed);
+  expect(large.body).toBeLessThanOrEqual(large.allowed);
+
+  await page.goto('/#/trusts/AAH');
+  await expect(page.getByRole('heading', { name: 'Sites: 0' })).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText(/ODS holds no site records for this trust/)).toBeVisible();
+  const empty = await page.evaluate(() => ({
+    document: document.documentElement.scrollWidth,
+    body: document.body.scrollWidth,
+    allowed: window.innerWidth + 1,
+  }));
+  expect(empty.document).toBeLessThanOrEqual(empty.allowed);
+  expect(empty.body).toBeLessThanOrEqual(empty.allowed);
+});
+
+test('a site opens its own scope and breadcrumbs up through its trust', async ({ page }) => {
+  await page.goto('/#/trusts/RW1');
+  await expect(page.getByRole('heading', { name: 'Sites: 1,071' })).toBeVisible({ timeout: 30_000 });
+  await page.locator('.sites-table tbody tr').first().locator('.site-main a').click();
+  await expect(page).toHaveURL(/\/providers\?provider=\d+/);
+  await expect(page.locator('h1').first()).toBeVisible({ timeout: 30_000 });
+  await expect(
+    page.locator('.scope-crumb').filter({ hasText: 'South East' }),
+  ).toBeVisible();
+  await expect(
+    page
+      .locator('.scope-crumb')
+      .filter({ hasText: 'Hampshire and Isle of Wight Healthcare NHS Foundation Trust' }),
+  ).toBeVisible();
+});
+
 test('the brief uses the print stylesheet and fits A4', async ({ page }) => {
   await page.setViewportSize({ width: 794, height: 1123 });
   await page.emulateMedia({ media: 'print' });

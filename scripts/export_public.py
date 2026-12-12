@@ -31,10 +31,15 @@ def main() -> int:
     parser.add_argument(
         "--out", default=str(PROJECT_ROOT / "web" / "public"), help="public folder to write"
     )
+    parser.add_argument(
+        "--ets",
+        default=None,
+        help="ODS NHS Trust Sites CSV (defaults to the cached report, then the sample)",
+    )
     args = parser.parse_args()
 
     conn = db.connect(Path(args.db))
-    result = trusts.write_public(conn, Path(args.out))
+    result = trusts.write_public(conn, Path(args.out), parent_path=args.ets)
     conn.close()
 
     print(

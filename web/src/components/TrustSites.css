@@ -1,0 +1,143 @@
+.trust-sites {
+  border-top: 1px solid var(--ink);
+  padding-top: var(--space-3);
+  margin-top: clamp(32px, 4.5vw, 52px);
+}
+
+.sites-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px 24px;
+  flex-wrap: wrap;
+  margin-bottom: var(--space-3);
+}
+
+.sites-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--text-xl);
+  line-height: 1.1;
+  letter-spacing: -0.012em;
+}
+
+.sites-empty {
+  max-width: 68ch;
+  margin: 0 0 var(--space-3);
+  color: var(--ink-2);
+}
+
+.sites-filter {
+  max-width: 340px;
+  margin-bottom: var(--space-3);
+}
+
+.sites-table {
+  table-layout: fixed;
+}
+
+.sites-table th:nth-child(1) {
+  width: 30%;
+}
+
+.sites-table th:nth-child(2) {
+  width: 11%;
+}
+
+.sites-table th:nth-child(3) {
+  width: 25%;
+}
+
+.sites-table th:nth-child(4) {
+  width: 10%;
+}
+
+.sites-table th:nth-child(5) {
+  width: 15%;
+}
+
+.sites-table th:nth-child(6) {
+  width: 9%;
+}
+
+.sites-table td {
+  vertical-align: top;
+}
+
+.site-address span {
+  display: block;
+}
+
+.site-type,
+.site-directory {
+  white-space: nowrap;
+}
+
+.site-cqc a {
+  text-decoration: none;
+}
+
+.site-shared {
+  color: var(--signal);
+}
+
+.site-mobile {
+  display: none;
+}
+
+.sites-count {
+  margin-top: 8px;
+}
+
+.sites-source {
+  margin-top: var(--space-3);
+  max-width: 82ch;
+}
+
+@media (max-width: 720px) {
+  .sites-table {
+    table-layout: auto;
+  }
+
+  .sites-table thead {
+    display: none;
+  }
+
+  .sites-table,
+  .sites-table tbody,
+  .sites-table tr,
+  .sites-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .sites-table tr {
+    border-bottom: 1px solid var(--rule);
+    padding: 14px 0;
+  }
+
+  .sites-table td {
+    border: 0;
+    padding: 0;
+  }
+
+  .sites-table .site-type,
+  .sites-table .site-address,
+  .sites-table .site-postcode,
+  .sites-table .site-cqc,
+  .sites-table .site-directory {
+    display: none;
+  }
+
+  .site-mobile {
+    display: block;
+    margin-top: 5px;
+    color: var(--ink-3);
+    font-size: var(--text-xs);
+    line-height: 1.55;
+  }
+
+  .sites-filter {
+    max-width: none;
+  }
+}

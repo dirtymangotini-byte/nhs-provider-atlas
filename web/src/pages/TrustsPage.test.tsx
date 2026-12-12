@@ -39,6 +39,7 @@ const index: SiteIndex = {
       lat: 53.89,
       lon: -1.95,
       region: 'North East and Yorkshire',
+      site_count: 2,
     },
     {
       code: 'R1H',
@@ -50,6 +51,7 @@ const index: SiteIndex = {
       lat: 51.51,
       lon: -0.06,
       region: 'London',
+      site_count: 10,
     },
   ],
 };
@@ -100,6 +102,20 @@ describe('TrustsPage', () => {
     });
     expect(table().getByText('Airedale NHS Foundation Trust')).toBeVisible();
     expect(table().queryByText('Barts Health NHS Trust')).not.toBeInTheDocument();
+  });
+
+  it('shows site counts and sorts by them', async () => {
+    renderPage();
+    await screen.findByRole('table');
+    const table = within(screen.getByRole('table'));
+    expect(table.getByRole('button', { name: /Sites/ })).toBeVisible();
+
+    const firstRow = () => table.getAllByRole('row')[1];
+    expect(firstRow()).toHaveTextContent('Airedale NHS Foundation Trust');
+
+    fireEvent.click(table.getByRole('button', { name: /Sites/ }));
+    expect(firstRow()).toHaveTextContent('Barts Health NHS Trust');
+    expect(firstRow()).toHaveTextContent('10');
   });
 
   it('shows the biggest movers for A&E', async () => {

@@ -249,6 +249,43 @@ export type TrustSummary = {
   lon: number | null;
   region: string | null;
   ae_4h?: number | null;
+  site_count?: number;
+};
+
+export type TrustSite = {
+  id: number;
+  code: string;
+  name: string;
+  type: 'hospital' | 'clinic' | 'mental_health' | 'community' | 'other';
+  type_label: string;
+  address: string[];
+  town: string | null;
+  postcode: string | null;
+  cqc_matched: boolean;
+  rating: string | null;
+  rating_date: string | null;
+  cqc_url: string | null;
+  shared: boolean;
+  other_trusts: string[];
+};
+
+export type TrustSiteSource = {
+  label: string;
+  url: string;
+  refreshed: string | null;
+  note: string;
+};
+
+export type SiteSummary = {
+  trusts?: number;
+  trusts_with_sites?: number;
+  total_sites?: number;
+  cqc_matched?: number;
+  cqc_match_rate?: number;
+  label?: string;
+  url?: string;
+  refreshed?: string | null;
+  note?: string;
 };
 
 export type SiteIndex = {
@@ -258,6 +295,7 @@ export type SiteIndex = {
   last_period: string;
   measures: SiteMeasure[];
   standards: StandardRule[];
+  sites?: SiteSummary;
   coverage: { parsed_areas: number; total_areas: number; note: string };
   datasets: DatasetMeta[];
   movers: MoverGroup[];
@@ -344,6 +382,9 @@ export type TrustDetail = {
   brief?: Brief;
   system?: { icb: string | null; icb_name: string | null; region: string | null };
   cost?: CostEstimate | null;
+  sites?: TrustSite[];
+  site_summary?: { count: number; cqc_matched: number };
+  site_source?: TrustSiteSource;
   not_held?: { key: string; label: string; why: string }[];
 };
 

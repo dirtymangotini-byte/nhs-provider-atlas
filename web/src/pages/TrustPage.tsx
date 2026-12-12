@@ -7,6 +7,7 @@ import type { TargetPath, TrustMeasure } from '../api/types';
 import { OccupancyBand } from '../components/OccupancyBand';
 import { RatingBadge } from '../components/RatingBadge';
 import { SpcChart } from '../components/SpcChart';
+import { TrustSites } from '../components/TrustSites';
 import { TrustTrend } from '../components/TrustTrend';
 import { statusLabel, typeLabel } from '../lib/format';
 import { regionForName, scopeSearch } from '../lib/scope';
@@ -288,6 +289,8 @@ export function TrustPage({ code: given }: { code?: string } = {}) {
           <p className="fine">Postcode {data.postcode ?? 'not recorded'}.</p>
         </section>
       </div>
+
+      <TrustSites sites={data.sites ?? []} source={data.site_source} />
 
       {data.occupancy && (
         <section className="trust-standards" aria-label="Bed occupancy">
