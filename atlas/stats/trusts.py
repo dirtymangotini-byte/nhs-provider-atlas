@@ -22,12 +22,13 @@ from datetime import date, timedelta
 from pathlib import Path
 from typing import Any, Iterable
 
-from atlas.stats import insight, sites, systems
+from atlas.stats import catchments, insight, sites, systems
 from atlas.stats.analysis import _drop_implausible
 
 MONTH = "substr(period_start, 1, 7)"
 TRUST = "org_level = 'trust'"
 MIN_ATTENDANCES = 500
+CATCHMENT_DIR = Path(__file__).resolve().parents[2] / "samples" / "stats" / "catchment"
 
 AE = "ae-waiting-times-and-activity"
 RTT = "rtt-waiting-times"
@@ -117,6 +118,114 @@ MEASURES: tuple[dict[str, Any], ...] = (
             "How many people who came to A&E were admitted. A high conversion with high "
             "attendance means the front door is under pressure."
         ),
+    },
+    {
+        "key": "ae_attendances_per_1000_population",
+        "label": "A&E attendances per 1,000 resident population",
+        "short": "A&E rate",
+        "unit": "per 1,000",
+        "higher_is_better": False,
+        "standard": None,
+        "standard_label": None,
+        "dataset": AE,
+        "comparison": "month",
+        "note": "Denominator: OHID 2024 all-admission catchment population. The population is fixed, so a monthly change is activity, not population.",
+    },
+    {
+        "key": "ae_admissions_per_1000_population",
+        "label": "Emergency admissions per 1,000 resident population",
+        "short": "Emergency admissions rate",
+        "unit": "per 1,000",
+        "higher_is_better": False,
+        "standard": None,
+        "standard_label": None,
+        "dataset": AE,
+        "comparison": "month",
+        "note": "Denominator: OHID 2024 all-admission catchment population, not A&E attendances.",
+    },
+    {
+        "key": "ae_12h_per_1000_population",
+        "label": "12-hour waits per 1,000 resident population",
+        "short": "12-hour population rate",
+        "unit": "per 1,000",
+        "higher_is_better": False,
+        "standard": None,
+        "standard_label": None,
+        "dataset": AE,
+        "comparison": "month",
+        "note": "Denominator: OHID 2024 all-admission catchment population. This is not the per-attendance measure.",
+    },
+    {
+        "key": "rtt_waiting_list_per_1000_population",
+        "label": "RTT pathways waiting per 1,000 resident population",
+        "short": "RTT population rate",
+        "unit": "per 1,000",
+        "higher_is_better": False,
+        "standard": None,
+        "standard_label": None,
+        "dataset": RTT,
+        "comparison": "month",
+        "note": "Denominator: OHID 2024 all-admission catchment population.",
+    },
+    {
+        "key": "diagnostics_waiting_list_per_1000_population",
+        "label": "Patients waiting for diagnostics per 1,000 resident population",
+        "short": "Diagnostics population rate",
+        "unit": "per 1,000",
+        "higher_is_better": False,
+        "standard": None,
+        "standard_label": None,
+        "dataset": DIAG,
+        "comparison": "month",
+        "note": "Denominator: OHID 2024 all-admission catchment population.",
+    },
+    {
+        "key": "beds_available_per_1000_population",
+        "label": "General and acute beds available per 1,000 resident population",
+        "short": "Beds per 1,000",
+        "unit": "per 1,000",
+        "higher_is_better": False,
+        "standard": None,
+        "standard_label": None,
+        "dataset": BEDS,
+        "comparison": "none",
+        "note": "Denominator: OHID 2024 all-admission catchment population.",
+    },
+    {
+        "key": "beds_occupied_per_1000_population",
+        "label": "General and acute beds occupied per 1,000 resident population",
+        "short": "Occupied beds per 1,000",
+        "unit": "per 1,000",
+        "higher_is_better": False,
+        "standard": None,
+        "standard_label": None,
+        "dataset": BEDS,
+        "comparison": "none",
+        "note": "Denominator: OHID 2024 all-admission catchment population.",
+    },
+    {
+        "key": "discharge_bed_days_per_1000_population",
+        "label": "Bed days lost to delayed discharge per 1,000 resident population",
+        "short": "Delayed bed days per 1,000",
+        "unit": "per 1,000",
+        "higher_is_better": False,
+        "standard": None,
+        "standard_label": None,
+        "dataset": DISCHARGE,
+        "comparison": "month",
+        "note": "Denominator: OHID 2024 all-admission catchment population. This is bed days in the month per 1,000 residents.",
+    },
+    {
+        "key": "imaging_exams_per_1000_population",
+        "label": "Diagnostic imaging exams per 1,000 resident population",
+        "short": "Imaging rate",
+        "unit": "per 1,000",
+        "higher_is_better": False,
+        "standard": None,
+        "standard_label": None,
+        "dataset": IMAGING,
+        "comparison": "month",
+        "note": "Denominator: OHID 2024 all-admission catchment population.",
     },
     {
         "key": "ae_dta_4h",
@@ -629,6 +738,21 @@ def _ratios(
     return out
 
 
+def _population_ratios(
+    numerator: dict[str, dict[str, float]],
+    populations: dict[str, float],
+    scale: float = 1000.0,
+) -> dict[str, dict[str, float]]:
+    out: dict[str, dict[str, float]] = defaultdict(dict)
+    for code, periods in numerator.items():
+        population = populations.get(code)
+        if not population:
+            continue
+        for period, value in periods.items():
+            out[code][period] = scale * value / population
+    return out
+
+
 def _average(conn: sqlite3.Connection, dataset: str, metric: str) -> dict[str, dict[str, float]]:
     """One value per trust-month, for a metric already published as a ratio."""
     out: dict[str, dict[str, float]] = defaultdict(dict)
@@ -654,10 +778,21 @@ def _by_period(values: dict[str, dict[str, float]], codes: Iterable[str]) -> Ser
     }
 
 
-def build_series(conn: sqlite3.Connection, codes: Iterable[str]) -> Series:
+def build_series(
+    conn: sqlite3.Connection,
+    codes: Iterable[str],
+    catchment_extract: dict[str, Any] | None = None,
+) -> Series:
     """One series per measure, keyed by trust code, oldest month first."""
     codes = list(codes)
     series: Series = {}
+    extract = catchment_extract or catchments.load_extract(CATCHMENT_DIR)
+    populations = {
+        trust["code"]: float(trust["population_2024"])
+        for trust in extract.get("trusts", [])
+        if trust.get("population_2024")
+        and trust["code"] not in catchments.SPECIALISTS
+    }
 
     within_four = _sums(conn, AE, "ae_attendances", "A&E attendances less than 4 hours%Total%")
     attendances = _sums(conn, AE, "ae_attendances", "A&E attendances / Total attendances")
@@ -794,6 +929,60 @@ def build_series(conn: sqlite3.Connection, codes: Iterable[str]) -> Series:
     series["__void"] = void_beds
     series["__discharged"] = discharged
     series["__no_delay"] = no_delay
+
+    # Population-denominator measures. The population is the OHID 2024
+    # all-admission catchment, fixed for every month. It is never inferred
+    # from a national total, and a tertiary specialist gets no rate.
+    series["ae_attendances_per_1000_population"] = _by_period(
+        _population_ratios(attendances, populations), codes
+    )
+    series["ae_admissions_per_1000_population"] = _by_period(
+        _population_ratios(admissions, populations), codes
+    )
+    series["ae_12h_per_1000_population"] = _by_period(
+        _population_ratios(twelve, populations), codes
+    )
+    series["rtt_waiting_list_per_1000_population"] = _by_period(
+        _population_ratios(rtt_total, populations), codes
+    )
+    series["diagnostics_waiting_list_per_1000_population"] = _by_period(
+        _population_ratios(diag_total, populations), codes
+    )
+    series["beds_available_per_1000_population"] = _by_period(
+        _population_ratios(beds_available, populations), codes
+    )
+    series["beds_occupied_per_1000_population"] = _by_period(
+        _population_ratios(beds_occupied, populations), codes
+    )
+    series["discharge_bed_days_per_1000_population"] = _by_period(
+        _population_ratios(
+            _sums(conn, DISCHARGE, "total_bed_days_lost_due_to_delayed_discharge", "%"),
+            populations,
+        ),
+        codes,
+    )
+    series["imaging_exams_per_1000_population"] = _by_period(
+        _population_ratios(
+            {
+                code: {period: value for period, value in points}
+                for code, points in series["imaging_exams"].items()
+            },
+            populations,
+        ),
+        codes,
+    )
+
+    periods_by_code: dict[str, set[str]] = defaultdict(set)
+    for key, values in series.items():
+        if key.startswith("__"):
+            continue
+        for code, points in values.items():
+            periods_by_code[code].update(period for period, _ in points)
+    series["__catchment"] = {
+        code: {period: population for period in periods_by_code.get(code, set())}
+        for code, population in populations.items()
+        if periods_by_code.get(code)
+    }
     return series
 
 
@@ -1016,6 +1205,7 @@ def trust_detail(
     bundle: dict[str, Any] | None = None,
     trust_sites: list[dict[str, Any]] | None = None,
     site_source: dict[str, Any] | None = None,
+    catchment_extract: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     row = _provider_row(conn, code)
     measures = [
@@ -1079,6 +1269,12 @@ def trust_detail(
             "region": (row["region"] if row else None),
         },
         "cost": systems.bed_day_cost(bed_days[-1][1] if bed_days else None),
+        "catchment": catchments.trust_payload(
+            catchments.by_code(
+                catchment_extract or catchments.load_extract(CATCHMENT_DIR)
+            ).get(code),
+            code,
+        ),
         "sites": trust_sites or [],
         "site_summary": {
             "count": len(trust_sites or []),
@@ -1244,6 +1440,8 @@ def site_index(
     site_meta: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     summaries = trust_summaries(conn, names, series, site_counts)
+    catchment_codes = set(catchments.by_code(catchments.load_extract(CATCHMENT_DIR)))
+    has_catchment = any(code in catchment_codes for code in names)
     measures = []
     for key, definition in MEASURE_BY_KEY.items():
         periods = sorted(
@@ -1279,7 +1477,8 @@ def site_index(
                 conn.execute(
                     "SELECT COUNT(DISTINCT dataset) FROM facts WHERE org_code != ''"
                 ).fetchone()[0]
-            ),
+            )
+            + (1 if has_catchment else 0),
             "total_areas": int(
                 conn.execute("SELECT COUNT(*) FROM stats_page WHERE depth = 1").fetchone()[0]
             ),
@@ -1543,7 +1742,8 @@ def write_public(
     latest, names = select_trusts(conn)
     if not names:
         raise SystemExit("no trusts found: is the facts table loaded?")
-    series = build_series(conn, names)
+    extract = catchments.load_extract(CATCHMENT_DIR)
+    series = build_series(conn, names, extract)
     bundle = insight_bundle(series, names)
     site_groups = sites.build_sites(
         conn, sites.load_parent_map(parent_path or sites.default_parent_path()), names
@@ -1572,8 +1772,14 @@ def write_public(
     national = compare.national_values(series, sorted(names))
     watch = compare.watch_list(series, names, regions, {"trusts": mapping}, national, bundle)
     scatter = compare.scatter(series, names, latest)
+    catchment_payload = catchments.public_payload(extract, names)
     index.update(
         {
+            "catchments": {
+                "summary": catchment_payload["summary"],
+                "meta": catchment_payload["meta"],
+                "page": "catchments.json",
+            },
             "funnels": bundle["funnels"],
             "flow": bundle["flow"],
             "pressure": bundle["pressure"],
@@ -1617,6 +1823,9 @@ def write_public(
     (data_dir / "index.json").write_text(
         json.dumps(index, separators=(",", ":")), encoding="utf-8"
     )
+    (data_dir / "catchments.json").write_text(
+        json.dumps(catchment_payload, separators=(",", ":")), encoding="utf-8"
+    )
     for code in sorted(names):
         detail = trust_detail(
             conn,
@@ -1626,6 +1835,7 @@ def write_public(
             bundle,
             site_groups.get(code, []),
             site_meta,
+            extract,
         )
         (trust_dir / f"{code}.json").write_text(
             json.dumps(detail, separators=(",", ":")), encoding="utf-8"

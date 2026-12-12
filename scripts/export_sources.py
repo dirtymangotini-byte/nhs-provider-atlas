@@ -18,7 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from atlas.stats import manifest, signals, trusts  # noqa: E402
+from atlas.stats import catchments, manifest, signals, trusts  # noqa: E402
 
 
 def _latest(conn: sqlite3.Connection, dataset: str) -> str:
@@ -149,6 +149,9 @@ def main() -> int:
     conn.row_factory = sqlite3.Row
     _, names = trusts.select_trusts(conn)
     series = trusts.build_series(conn, names)
+    catchment = catchments.public_payload(
+        catchments.load_extract(trusts.CATCHMENT_DIR), names
+    )
 
     nof_path = Path(args.out) / "data" / "nof.json"
     nof_coverage = {}
@@ -161,6 +164,10 @@ def main() -> int:
         "work_areas": work_areas(conn),
         "measures": measure_coverage(conn, series),
         "nof": nof_coverage,
+        "catchment": {
+            "summary": catchment["summary"],
+            "meta": catchment["meta"],
+        },
         "manifest": [source.as_dict() for source in manifest.SOURCES],
         "note": (
             "Ingested means a parser wrote trust or provider rows from that work "
@@ -168,6 +175,17 @@ def main() -> int:
             "means the published file could not be joined honestly."
         ),
     }
+    for area in payload["work_areas"]:
+        if area["dataset"] == "catchment-population":
+            area["status"] = "ingested"
+            area["trusts"] = catchment["summary"]["available"]
+            area["latest"] = catchment["meta"].get("catchment_year", "2024")
+            area["last_refresh"] = catchment["meta"].get("updated", "")
+            area["reason"] = (
+                "Held as a compact annual extract, not as a monthly facts table. "
+                "The trust count is the number of acute rows joined to the atlas."
+            )
+
     out = Path(args.out) / "data" / "sources.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(payload, indent=1))

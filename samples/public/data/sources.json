@@ -548,6 +548,19 @@
    "reason": ""
   },
   {
+   "dataset": "catchment-population",
+   "title": "NHS acute hospital trust catchment populations",
+   "page_url": "https://www.gov.uk/government/statistics/nhs-acute-hospital-trust-catchment-populations-april-2026",
+   "status": "ingested",
+   "level": "Trust",
+   "cadence": "Annual",
+   "trusts": 123,
+   "facts": 0,
+   "latest": "2024",
+   "last_refresh": "11 May 2026",
+   "reason": "Held as a compact annual extract, not as a monthly facts table. The trust count is the number of acute rows joined to the atlas."
+  },
+  {
    "dataset": "patient-surveys",
    "title": "National patient and staff surveys",
    "page_url": "https://www.england.nhs.uk/statistics/statistical-work-areas/patient-surveys/",
@@ -910,6 +923,153 @@
      "months_missing": 2
     }
    ]
+  },
+  {
+   "key": "ae_attendances_per_1000_population",
+   "label": "A&E attendances per 1,000 resident population",
+   "unit": "per 1,000",
+   "dataset": "ae-waiting-times-and-activity",
+   "trusts": 122,
+   "points": 2074,
+   "months": 17,
+   "first": "2025-04",
+   "last": "2026-11",
+   "gaps": [
+    {
+     "after": "2025-04",
+     "before": "2025-06",
+     "months_missing": 1
+    },
+    {
+     "after": "2025-11",
+     "before": "2026-02",
+     "months_missing": 2
+    }
+   ]
+  },
+  {
+   "key": "ae_admissions_per_1000_population",
+   "label": "Emergency admissions per 1,000 resident population",
+   "unit": "per 1,000",
+   "dataset": "ae-waiting-times-and-activity",
+   "trusts": 122,
+   "points": 2074,
+   "months": 17,
+   "first": "2025-04",
+   "last": "2026-11",
+   "gaps": [
+    {
+     "after": "2025-04",
+     "before": "2025-06",
+     "months_missing": 1
+    },
+    {
+     "after": "2025-11",
+     "before": "2026-02",
+     "months_missing": 2
+    }
+   ]
+  },
+  {
+   "key": "ae_12h_per_1000_population",
+   "label": "12-hour waits per 1,000 resident population",
+   "unit": "per 1,000",
+   "dataset": "ae-waiting-times-and-activity",
+   "trusts": 122,
+   "points": 1841,
+   "months": 17,
+   "first": "2025-04",
+   "last": "2026-11",
+   "gaps": [
+    {
+     "after": "2025-04",
+     "before": "2025-06",
+     "months_missing": 1
+    },
+    {
+     "after": "2025-11",
+     "before": "2026-02",
+     "months_missing": 2
+    }
+   ]
+  },
+  {
+   "key": "rtt_waiting_list_per_1000_population",
+   "label": "RTT pathways waiting per 1,000 resident population",
+   "unit": "per 1,000",
+   "dataset": "rtt-waiting-times",
+   "trusts": 121,
+   "points": 1434,
+   "months": 12,
+   "first": "2025-11",
+   "last": "2026-10",
+   "gaps": []
+  },
+  {
+   "key": "diagnostics_waiting_list_per_1000_population",
+   "label": "Patients waiting for diagnostics per 1,000 resident population",
+   "unit": "per 1,000",
+   "dataset": "diagnostics-waiting-times-and-activity",
+   "trusts": 122,
+   "points": 1581,
+   "months": 13,
+   "first": "2025-09",
+   "last": "2026-10",
+   "gaps": [
+    {
+     "after": "2026-03",
+     "before": "2026-05",
+     "months_missing": 1
+    }
+   ]
+  },
+  {
+   "key": "beds_available_per_1000_population",
+   "label": "General and acute beds available per 1,000 resident population",
+   "unit": "per 1,000",
+   "dataset": "bed-availability-and-occupancy",
+   "trusts": 121,
+   "points": 2500,
+   "months": 21,
+   "first": "2025-03",
+   "last": "2026-11",
+   "gaps": []
+  },
+  {
+   "key": "beds_occupied_per_1000_population",
+   "label": "General and acute beds occupied per 1,000 resident population",
+   "unit": "per 1,000",
+   "dataset": "bed-availability-and-occupancy",
+   "trusts": 121,
+   "points": 2500,
+   "months": 21,
+   "first": "2025-03",
+   "last": "2026-11",
+   "gaps": []
+  },
+  {
+   "key": "discharge_bed_days_per_1000_population",
+   "label": "Bed days lost to delayed discharge per 1,000 resident population",
+   "unit": "per 1,000",
+   "dataset": "discharge-delays",
+   "trusts": 122,
+   "points": 1220,
+   "months": 10,
+   "first": "2026-01",
+   "last": "2026-10",
+   "gaps": []
+  },
+  {
+   "key": "imaging_exams_per_1000_population",
+   "label": "Diagnostic imaging exams per 1,000 resident population",
+   "unit": "per 1,000",
+   "dataset": "diagnostic-imaging-dataset",
+   "trusts": 122,
+   "points": 1431,
+   "months": 12,
+   "first": "2025-01",
+   "last": "2025-12",
+   "gaps": []
   },
   {
    "key": "ae_dta_4h",
@@ -1437,7 +1597,72 @@
   "trusts_scored": 143,
   "trusts": 143
  },
+ "catchment": {
+  "summary": {
+   "universe": 143,
+   "available": 123,
+   "meaningful": 122,
+   "not_available": 20,
+   "below_95": 0,
+   "core_trusts": 117,
+   "msoa_match_rate": 100.0,
+   "tertiary": 1
+  },
+  "meta": {
+   "source": "https://www.gov.uk/government/statistics/nhs-acute-hospital-trust-catchment-populations-april-2026",
+   "file": "https://assets.publishing.service.gov.uk/media/6a199144050971fbebf3bc3f/nhs-acute-hospital-trust-catchment-populations-data_tables-april-2026.ods",
+   "ons_source": "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/datasets/middlesuperoutputareamidyearpopulationestimatesnationalstatistics",
+   "licence": "Open Government Licence v3.0",
+   "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "method": "Proportional flow on HES admitted patient care. For each MSOA and age-sex group, the trust's share of patients admitted to any provider is applied to the MSOA resident population, then summed. Patients are de-duplicated with the HES person identifier.",
+   "core_method": "An MSOA is assigned to one trust when that trust is the most common provider and has at least 30% of admissions from the MSOA. The whole MSOA population is counted once.",
+   "catchment_year": "2024",
+   "population_year": "2022",
+   "hes_years": "2022 to 2023, 2023 to 2024, 2024 to 2025",
+   "geography": "MSOA 2021",
+   "msoa_count": 6856,
+   "msoa_matched": 6856,
+   "msoa_population": 57189701,
+   "msoa_population_matched": 57189701,
+   "population_coverage": 100.0,
+   "published": "14 April 2026",
+   "updated": "11 May 2026",
+   "notes": "The published file is MSOA 2021, not LSOA. OHID does not publish a trust-level unmatched population or match rate. The rate here is the share of an MSOA that joined to the ONS mid-2022 population. No LSOA match rate is available."
+  }
+ },
  "manifest": [
+  {
+   "key": "catchment-2024",
+   "dataset": "catchment-population",
+   "label": "NHS acute hospital trust catchment populations",
+   "page_url": "https://www.gov.uk/government/statistics/nhs-acute-hospital-trust-catchment-populations-april-2026",
+   "file_url": "https://assets.publishing.service.gov.uk/media/6a199144050971fbebf3bc3f/nhs-acute-hospital-trust-catchment-populations-data_tables-april-2026.ods",
+   "period": "2024",
+   "cadence": "Annual",
+   "lag": "About one year",
+   "identifier": "Trust code (ODS) and MSOA 2021 code",
+   "level": "Trust",
+   "status": "ingested",
+   "required": [],
+   "required_sheets": [
+    "Trust_analysis",
+    "All_admissions",
+    "Ethnicity",
+    "Deprivation"
+   ],
+   "note": "The public file is MSOA 2021 based, not LSOA based. It covers catchment years 2023 and 2024. The committed compact extract uses 2024 and ONS mid-2022 MSOA population. OHID publishes no LSOA match rate; the page shows the MSOA join rate instead.",
+   "measures": [
+    "ae_attendances_per_1000_population",
+    "ae_admissions_per_1000_population",
+    "ae_12h_per_1000_population",
+    "rtt_waiting_list_per_1000_population",
+    "diagnostics_waiting_list_per_1000_population",
+    "beds_available_per_1000_population",
+    "beds_occupied_per_1000_population",
+    "discharge_bed_days_per_1000_population",
+    "imaging_exams_per_1000_population"
+   ]
+  },
   {
    "key": "aqi-2026-11",
    "dataset": "ambulance-quality-indicators",

@@ -100,6 +100,10 @@ export type Sources = {
     scored_metrics?: number;
     trusts?: number;
   };
+  catchment?: {
+    summary: CatchmentSummary;
+    meta: CatchmentMeta;
+  };
   note: string;
 };
 
@@ -399,6 +403,74 @@ export type TrustStandard = {
   path?: TargetPath | null;
 };
 
+export type CatchmentEthnicity = {
+  counts: Record<string, number>;
+  percentages: Record<string, number>;
+};
+
+export type CatchmentMeta = {
+  source: string;
+  file: string;
+  ons_source: string;
+  licence: string;
+  licence_url: string;
+  method: string;
+  core_method: string;
+  catchment_year: string;
+  population_year: string;
+  hes_years: string;
+  geography: string;
+  msoa_count: number;
+  msoa_matched: number;
+  msoa_population: number;
+  msoa_population_matched: number;
+  population_coverage: number | null;
+  published: string;
+  updated: string;
+  notes: string;
+};
+
+export type CatchmentSummary = {
+  universe: number;
+  available: number;
+  meaningful: number;
+  not_available: number;
+  below_95: number;
+  core_trusts: number;
+  msoa_match_rate: number | null;
+  tertiary: number;
+};
+
+export type TrustCatchment = {
+  available: boolean;
+  meaningful: boolean;
+  reason: string | null;
+  year?: string;
+  population?: number;
+  population_2023?: number;
+  core_population?: number;
+  core_share?: number | null;
+  core_msoa?: number;
+  msoa_count?: number;
+  msoa_matched?: number;
+  match_rate?: number | null;
+  below_95?: boolean;
+  imd?: { score: number; rank: number } | null;
+  ethnicity?: CatchmentEthnicity | null;
+  core_ethnicity?: CatchmentEthnicity | null;
+};
+
+export type CatchmentTrust = TrustCatchment & {
+  code: string;
+  name: string;
+};
+
+export type Catchments = {
+  meta: CatchmentMeta;
+  summary: CatchmentSummary;
+  trusts: CatchmentTrust[];
+};
+
 export type TrustDetail = {
   code: string;
   name: string;
@@ -427,6 +499,7 @@ export type TrustDetail = {
   sites?: TrustSite[];
   site_summary?: { count: number; cqc_matched: number };
   site_source?: TrustSiteSource;
+  catchment?: TrustCatchment;
   not_held?: { key: string; label: string; why: string }[];
 };
 

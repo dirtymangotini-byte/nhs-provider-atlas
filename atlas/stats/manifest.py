@@ -57,6 +57,48 @@ STATS = "https://www.england.nhs.uk/statistics/statistical-work-areas"
 
 SOURCES: tuple[SourceSpec, ...] = (
     SourceSpec(
+        key="catchment-2024",
+        dataset="catchment-population",
+        label="NHS acute hospital trust catchment populations",
+        page_url=(
+            "https://www.gov.uk/government/statistics/"
+            "nhs-acute-hospital-trust-catchment-populations-april-2026"
+        ),
+        file_url=(
+            "https://assets.publishing.service.gov.uk/media/6a199144050971fbebf3bc3f/"
+            "nhs-acute-hospital-trust-catchment-populations-data_tables-april-2026.ods"
+        ),
+        period="2024",
+        cadence="Annual",
+        lag="About one year",
+        identifier="Trust code (ODS) and MSOA 2021 code",
+        level="Trust",
+        status="ingested",
+        required_sheets=(
+            "Trust_analysis",
+            "All_admissions",
+            "Ethnicity",
+            "Deprivation",
+        ),
+        note=(
+            "The public file is MSOA 2021 based, not LSOA based. It covers "
+            "catchment years 2023 and 2024. The committed compact extract uses "
+            "2024 and ONS mid-2022 MSOA population. OHID publishes no LSOA "
+            "match rate; the page shows the MSOA join rate instead."
+        ),
+        measures=(
+            "ae_attendances_per_1000_population",
+            "ae_admissions_per_1000_population",
+            "ae_12h_per_1000_population",
+            "rtt_waiting_list_per_1000_population",
+            "diagnostics_waiting_list_per_1000_population",
+            "beds_available_per_1000_population",
+            "beds_occupied_per_1000_population",
+            "discharge_bed_days_per_1000_population",
+            "imaging_exams_per_1000_population",
+        ),
+    ),
+    SourceSpec(
         key="aqi-2026-11",
         dataset="ambulance-quality-indicators",
         label="Ambulance quality indicators",

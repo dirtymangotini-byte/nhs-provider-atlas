@@ -15,6 +15,7 @@ const NAV_GROUPS = [
       ['Signals', '/signals'],
       ['Flow', '/flow'],
       ['Pressure', '/pressure'],
+      ['Catchments', '/catchments'],
       ['Watch', '/watch'],
       ['Systems', '/systems'],
     ],

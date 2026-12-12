@@ -3,13 +3,13 @@ import L from 'leaflet';
 import { useEffect, useRef } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { fetchTrust } from '../api/client';
-import type { TargetPath, TrustMeasure } from '../api/types';
+import type { TargetPath, TrustCatchment, TrustMeasure } from '../api/types';
 import { OccupancyBand } from '../components/OccupancyBand';
 import { RatingBadge } from '../components/RatingBadge';
 import { SpcChart } from '../components/SpcChart';
 import { TrustSites } from '../components/TrustSites';
 import { TrustTrend } from '../components/TrustTrend';
-import { statusLabel, typeLabel } from '../lib/format';
+import { formatNumber, statusLabel, typeLabel } from '../lib/format';
 import { regionForName, scopeSearch } from '../lib/scope';
 import { clearEstimate } from '../lib/insight';
 import {
@@ -86,6 +86,143 @@ function neededSentence(path: TargetPath, unit: string): string {
   if (path.status === 'met') return 'Already met, so no further change is needed.';
   const amount = unit === '%' ? 'percentage points' : unit;
   return `Needed to reach it within 12 months: ${path.monthly_needed.toFixed(1)} ${amount} a month.`;
+}
+
+function CatchmentPanel({ catchment }: { catchment: TrustCatchment }) {
+  if (!catchment.available) {
+    return (
+      <section className="trust-standards catchment-panel" aria-label="Catchment population">
+        <div className="chart-title">
+          <h2 className="label">Catchment population</h2>
+          <span className="glance-chip flat">Not available</span>
+        </div>
+        <p className="fine catchment-panel-note">{catchment.reason}</p>
+        <p className="fine">
+          Read <Link to="/catchments">how the catchment is built</Link> and which trusts it
+          covers.
+        </p>
+      </section>
+    );
+  }
+
+  if (!catchment.meaningful) {
+    return (
+      <section className="trust-standards catchment-panel" aria-label="Catchment population">
+        <div className="chart-title">
+          <h2 className="label">Catchment population</h2>
+          <span className="glance-chip flat">Not meaningful</span>
+        </div>
+        <p className="catchment-panel-note">{catchment.reason}</p>
+        <p className="fine">
+          OHID publishes an all-flow figure of {formatNumber(catchment.population ?? 0)} for this
+          trust, but we do not use it for a resident rate. A local denominator would misdescribe
+          a national service.
+        </p>
+        <p className="fine">
+          See <Link to="/catchments">the catchment page</Link> for the method.
+        </p>
+      </section>
+    );
+  }
+
+  const groups = [
+    ['asian', 'Asian'],
+    ['black', 'Black'],
+    ['mixed', 'Mixed'],
+    ['white', 'White'],
+    ['other', 'Other'],
+  ] as const;
+
+  return (
+    <section className="trust-standards catchment-panel" aria-label="Catchment population">
+      <div className="chart-title">
+        <h2 className="label">Catchment population</h2>
+        <span className="fine">OHID {catchment.year} · MSOA 2021</span>
+      </div>
+      <div className="catchment-grid">
+        <div className="catchment-card is-primary">
+          <span className="label">All flow</span>
+          <b>{formatNumber(catchment.population ?? 0)}</b>
+          <span className="fine">people in the proportional catchment</span>
+          <span className="catchment-use">Used for every population rate</span>
+        </div>
+        <div className="catchment-card">
+          <span className="label">Core, 30% modal trust</span>
+          <b>{catchment.core_population ? formatNumber(catchment.core_population) : 'No core'}</b>
+          <span className="fine">
+            {catchment.core_population
+              ? `${(catchment.core_share ?? 0).toFixed(1)}% of the all-flow population`
+              : 'not the usual provider at 30% in any MSOA'}
+          </span>
+          <span className="catchment-use">Shown beside all flow; not used in the charts</span>
+        </div>
+      </div>
+      <p className="fine catchment-panel-note">
+        The charts use the all-flow population. It is fixed at the 2024 estimate for every month,
+        so month-to-month movement is activity, not population. The core figure answers a
+        different question and can be larger than all flow.
+      </p>
+      <dl className="catchment-meta">
+        <div>
+          <dt>MSOA match</dt>
+          <dd>
+            {catchment.match_rate === null || catchment.match_rate === undefined
+              ? 'Not available'
+              : `${catchment.match_rate.toFixed(1)}%`}
+            {catchment.below_95 && <span className="catchment-flag">Below 95%</span>}
+          </dd>
+        </div>
+        <div>
+          <dt>IMD score</dt>
+          <dd>{catchment.imd ? catchment.imd.score.toFixed(1) : 'Not available'}</dd>
+        </div>
+        <div>
+          <dt>IMD rank</dt>
+          <dd>{catchment.imd ? catchment.imd.rank : 'Not available'}</dd>
+        </div>
+        <div>
+          <dt>MSOAs in catchment</dt>
+          <dd>{catchment.msoa_count?.toLocaleString('en-GB') ?? 'Not available'}</dd>
+        </div>
+      </dl>
+      {catchment.ethnicity && (
+        <div className="table-wrap catchment-equity-wrap">
+          <table className="results-table catchment-equity-table">
+            <caption className="fine">
+              Broad ethnic groups in the catchment. Percentages are published shares, not counts
+              we made.
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Group</th>
+                <th scope="col">All flow</th>
+                <th scope="col">Core</th>
+              </tr>
+            </thead>
+            <tbody>
+              {groups.map(([key, label]) => (
+                <tr key={key}>
+                  <th scope="row">{label}</th>
+                  <td className="num" data-label="All flow">
+                    {(catchment.ethnicity?.percentages[key] ?? 0).toFixed(1)}%
+                  </td>
+                  <td className="num" data-label="Core">
+                    {catchment.core_ethnicity
+                      ? `${(catchment.core_ethnicity.percentages[key] ?? 0).toFixed(1)}%`
+                      : 'No core'}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+      <p className="fine">
+        IMD decile is not published at trust level, so it is not shown. The file gives a
+        catchment score and rank. <Link to="/catchments">Read the method and limits</Link>.
+      </p>
+    </section>
+  );
 }
 
 function MeasureCard({ measure }: { measure: TrustMeasure }) {
@@ -292,6 +429,8 @@ export function TrustPage({ code: given }: { code?: string } = {}) {
       </div>
 
       <TrustSites sites={data.sites ?? []} source={data.site_source} />
+
+      {data.catchment && <CatchmentPanel catchment={data.catchment} />}
 
       {data.occupancy && (
         <section className="trust-standards" aria-label="Bed occupancy">

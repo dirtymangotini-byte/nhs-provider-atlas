@@ -11,6 +11,7 @@ const PHONE_ROUTES = [
   '/flow?trust=R0A&month=2026-06',
   '/trusts?trust=R0A',
   '/systems?icb=QPM',
+  '/catchments',
   '/coverage',
   '/providers/1',
   '/at-a-glance',
@@ -64,7 +65,7 @@ test('coverage lists work areas and measures at 390px', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'What this build actually holds' })).toBeVisible({
     timeout: 30_000,
   });
-  await expect(page.locator('.coverage-data-table').first().locator('tbody tr')).toHaveCount(61);
+  await expect(page.locator('.coverage-data-table').first().locator('tbody tr')).toHaveCount(62);
   await expect(page.getByText(/of 86 Oversight Framework measures have a trust-level series/)).toBeVisible();
   const layout = await page.evaluate(() => ({
     document: document.documentElement.scrollWidth,

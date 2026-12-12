@@ -105,6 +105,42 @@ export function CoveragePage() {
         )}
       </header>
 
+      {sources?.catchment && (
+        <section className="coverage-catchment" aria-label="Catchment denominator">
+          <div className="chart-title">
+            <h2 className="label">Catchment denominator</h2>
+            <span className="fine">
+              {sources.catchment.summary.meaningful} of{' '}
+              {sources.catchment.summary.universe} trusts in the A&amp;E universe
+            </span>
+          </div>
+          <p className="coverage-line">
+            <b>{sources.catchment.summary.available}</b> trusts have a published acute catchment.
+            <b> {sources.catchment.summary.meaningful}</b> have a usable denominator after the
+            tertiary exclusions. The MSOA join rate is{' '}
+            <b>
+              {sources.catchment.summary.msoa_match_rate === null
+                ? 'not available'
+                : `${sources.catchment.summary.msoa_match_rate.toFixed(1)}%`}
+            </b>
+            . <b>{sources.catchment.summary.below_95}</b> trusts are below the 95% match flag.
+          </p>
+          <p className="fine">
+            The public file is MSOA 2021, not LSOA. The rate is the share of MSOAs that joined to
+            the ONS mid-2022 population, not an LSOA match rate and not an unmatched people
+            count. Read the{' '}
+            <a href={sources.catchment.meta.source} target="_blank" rel="noreferrer">
+              OHID source
+            </a>{' '}
+            under the{' '}
+            <a href={sources.catchment.meta.licence_url} target="_blank" rel="noreferrer">
+              {sources.catchment.meta.licence}
+            </a>
+            .
+          </p>
+        </section>
+      )}
+
       {sources && (
         <>
           <section className="chart-block coverage-data" aria-label="Data sources held">

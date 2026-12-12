@@ -1,0 +1,261 @@
+.catchments-page .display {
+  max-width: 24ch;
+}
+
+.catchment-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--rule);
+  margin-top: var(--space-5);
+}
+
+.catchment-stat {
+  min-width: 0;
+  padding: var(--space-4) var(--space-4) var(--space-4) 0;
+  border-right: 1px solid var(--rule);
+}
+
+.catchment-stat:last-child {
+  border-right: 0;
+}
+
+.catchment-stat .label {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.catchment-stat b {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 34px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.catchment-stat .fine {
+  display: block;
+  margin-top: 6px;
+  max-width: 30ch;
+}
+
+.catchment-method,
+.catchment-table-block,
+.catchment-equity,
+.catchment-limits,
+.catchment-tertiary,
+.catchment-missing {
+  border-top: 1px solid var(--ink);
+  padding-top: var(--space-3);
+  margin-top: clamp(32px, 4.5vw, 52px);
+}
+
+.catchment-method-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 4vw, 48px);
+  margin: var(--space-4) 0;
+}
+
+.catchment-method-grid h3 {
+  margin: 0 0 6px;
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 400;
+}
+
+.catchment-method-grid p {
+  margin: 0 0 10px;
+  max-width: 60ch;
+}
+
+.catchment-source-line {
+  max-width: 88ch;
+  border-top: 1px solid var(--rule);
+  padding-top: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.catchment-table {
+  min-width: 780px;
+}
+
+.catchment-equity-table {
+  min-width: 900px;
+}
+
+.catchment-table th[scope='row'],
+.catchment-equity-table th[scope='row'] {
+  font-weight: 450;
+  text-align: left;
+  min-width: 230px;
+}
+
+.catchment-name a {
+  display: block;
+  max-width: 34ch;
+  line-height: 1.35;
+}
+
+.catchment-name .mono {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--ink-3);
+}
+
+.catchment-tag {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 0 5px;
+  border: 1px solid var(--rule);
+  color: var(--ink-3);
+  font-size: 10px;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+.catchment-tag.is-flag {
+  border-color: var(--signal);
+  color: var(--signal);
+}
+
+.catchment-table tr.is-missing th,
+.catchment-table tr.is-missing td {
+  color: var(--ink-3);
+}
+
+.catchment-table .num,
+.catchment-equity-table .num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.catchment-equity p,
+.catchment-limits p,
+.catchment-tertiary p {
+  max-width: 78ch;
+}
+
+.catchment-limits ul,
+.catchment-tertiary ul {
+  margin: 8px 0 0;
+  padding-left: 20px;
+  max-width: 86ch;
+}
+
+.catchment-limits li,
+.catchment-tertiary li {
+  margin: 0 0 10px;
+  line-height: 1.55;
+}
+
+.catchment-missing-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 24px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  max-width: 86ch;
+}
+
+.catchment-missing-list li {
+  min-width: 0;
+  border-top: 1px solid var(--rule-soft);
+  padding: 5px 0;
+  line-height: 1.4;
+}
+
+.catchment-missing-list .mono {
+  color: var(--ink-3);
+  font-size: 11px;
+}
+
+.catchment-foot {
+  margin-top: var(--space-6);
+  max-width: 80ch;
+}
+
+@media (max-width: 640px) {
+  .catchment-table,
+  .catchment-equity-table {
+    min-width: 0;
+  }
+
+  .catchment-table thead,
+  .catchment-equity-table thead {
+    display: none;
+  }
+
+  .catchment-table tbody,
+  .catchment-equity-table tbody {
+    display: block;
+  }
+
+  .catchment-table tr,
+  .catchment-equity-table tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .catchment-table th[scope='row'],
+  .catchment-equity-table th[scope='row'] {
+    grid-column: 1 / -1;
+    min-width: 0;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule-soft);
+  }
+
+  .catchment-table td,
+  .catchment-equity-table td {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 5px 0;
+    text-align: left;
+    white-space: normal;
+  }
+
+  .catchment-table td::before,
+  .catchment-equity-table td::before {
+    content: attr(data-label);
+    color: var(--ink-3);
+    font-size: 11px;
+  }
+
+  .catchment-name a {
+    max-width: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .catchment-method-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .catchment-missing-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .catchment-stat {
+    border-right: 0;
+    border-bottom: 1px solid var(--rule);
+    padding-right: 0;
+  }
+
+  .catchment-stat:last-child {
+    border-bottom: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .catchment-stat b {
+    font-size: 30px;
+  }
+}

@@ -32,6 +32,7 @@ describe('period labels', () => {
 describe('figures', () => {
   it('shows percentages with one decimal', () => {
     expect(formatFigure(92.44, '%')).toBe('92.4%');
+    expect(formatFigure(0.12, 'per 1,000')).toBe('0.1');
   });
 
   it('groups whole counts', () => {

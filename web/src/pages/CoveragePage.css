@@ -50,6 +50,20 @@
   white-space: nowrap;
 }
 
+.coverage-catchment {
+  border-top: 1px solid var(--ink);
+  padding-top: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+.coverage-catchment .coverage-line {
+  max-width: 86ch;
+}
+
+.coverage-catchment .fine {
+  max-width: 86ch;
+}
+
 .coverage-data {
   margin-top: var(--space-6);
 }

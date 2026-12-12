@@ -1,0 +1,21 @@
+{
+ "source": "https://www.gov.uk/government/statistics/nhs-acute-hospital-trust-catchment-populations-april-2026",
+ "file": "https://assets.publishing.service.gov.uk/media/6a199144050971fbebf3bc3f/nhs-acute-hospital-trust-catchment-populations-data_tables-april-2026.ods",
+ "ons_source": "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/datasets/middlesuperoutputareamidyearpopulationestimatesnationalstatistics",
+ "licence": "Open Government Licence v3.0",
+ "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+ "method": "Proportional flow on HES admitted patient care. For each MSOA and age-sex group, the trust's share of patients admitted to any provider is applied to the MSOA resident population, then summed. Patients are de-duplicated with the HES person identifier.",
+ "core_method": "An MSOA is assigned to one trust when that trust is the most common provider and has at least 30% of admissions from the MSOA. The whole MSOA population is counted once.",
+ "catchment_year": "2024",
+ "population_year": "2022",
+ "hes_years": "2022 to 2023, 2023 to 2024, 2024 to 2025",
+ "geography": "MSOA 2021",
+ "msoa_count": 6856,
+ "msoa_matched": 6856,
+ "msoa_population": 57189701,
+ "msoa_population_matched": 57189701,
+ "population_coverage": 100.0,
+ "published": "14 April 2026",
+ "updated": "11 May 2026",
+ "notes": "The published file is MSOA 2021, not LSOA. OHID does not publish a trust-level unmatched population or match rate. The rate here is the share of an MSOA that joined to the ONS mid-2022 population. No LSOA match rate is available."
+}

@@ -4,6 +4,7 @@ import { ApiPage } from './pages/ApiPage';
 import { AtAGlancePage } from './pages/AtAGlancePage';
 import { AtlasPage } from './pages/AtlasPage';
 import { BriefPage } from './pages/BriefPage';
+import { CatchmentsPage } from './pages/CatchmentsPage';
 import { CoveragePage } from './pages/CoveragePage';
 import { DownloadsPage } from './pages/DownloadsPage';
 import { FlowPage } from './pages/FlowPage';
@@ -59,6 +60,7 @@ export function App() {
         <Route path="trusts/:code/brief" element={<BriefPage />} />
         <Route path="flow" element={<FlowPage />} />
         <Route path="pressure" element={<PressurePage />} />
+        <Route path="catchments" element={<CatchmentsPage />} />
         <Route path="systems" element={<SystemsPage />} />
         <Route path="systems/:code" element={<SystemDetailPage />} />
         <Route path="freshness" element={<FreshnessPage />} />

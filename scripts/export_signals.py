@@ -17,7 +17,7 @@ import sqlite3
 from pathlib import Path
 from typing import Any
 
-from atlas.stats import insight, signals, trusts
+from atlas.stats import catchments, insight, signals, trusts
 
 
 def series_from_public(public_dir: Path) -> tuple[dict[str, Any], dict[str, str], list[dict[str, Any]]]:
@@ -65,6 +65,25 @@ def series_from_public(public_dir: Path) -> tuple[dict[str, Any], dict[str, str]
             continue
         series[key] = {
             code: sorted(points.items()) for code, points in by_code.items()
+        }
+
+    extract = catchments.load_extract(trusts.CATCHMENT_DIR)
+    populations = {
+        trust["code"]: float(trust["population_2024"])
+        for trust in extract.get("trusts", [])
+        if trust.get("population_2024") and trust["code"] not in catchments.SPECIALISTS
+    }
+    periods_by_code: dict[str, set[str]] = {}
+    for key, by_code in series.items():
+        if key.startswith("__"):
+            continue
+        for code, points in by_code.items():
+            periods_by_code.setdefault(code, set()).update(period for period, _ in points)
+    if populations:
+        series["__catchment"] = {
+            code: {period: population for period in periods_by_code.get(code, set())}
+            for code, population in populations.items()
+            if periods_by_code.get(code)
         }
 
     index = json.loads((public_dir / "index.json").read_text(encoding="utf-8"))

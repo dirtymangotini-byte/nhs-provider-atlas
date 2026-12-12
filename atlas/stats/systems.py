@@ -103,7 +103,12 @@ NO_OVERSIGHT = (
 
 
 def load_mapping() -> dict[str, Any]:
-    """The committed ODS trust-to-ICB mapping."""
+    """The committed ODS trust-to-ICB mapping.
+
+    The map is the current post-merger ICB structure. Every month is grouped
+    through it, including months before 1 April 2026, so a chart does not show
+    a false step at the merger. It also does not reconstruct the old areas.
+    """
     if not ICB_FILE.exists():
         return {"icbs": [], "trusts": {}, "source": "", "fetched": ""}
     return json.loads(ICB_FILE.read_text(encoding="utf-8"))

@@ -13,7 +13,9 @@ import argparse
 import csv
 import hashlib
 import json
+import re
 import subprocess
+import zipfile
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -71,12 +73,32 @@ def check_xlsx(path: Path, source: manifest.SourceSpec) -> None:
         raise ValueError(f"{source.key}: missing sheets: {', '.join(missing)}")
 
 
+def check_ods(path: Path, source: manifest.SourceSpec) -> None:
+    if not source.required_sheets:
+        return
+    found: set[str] = set()
+    pattern = re.compile(rb'table:name="([^"]+)"')
+    with zipfile.ZipFile(path) as archive, archive.open("content.xml") as handle:
+        while True:
+            block = handle.read(1 << 20)
+            if not block:
+                break
+            found.update(match.decode("utf-8", "replace") for match in pattern.findall(block))
+            if all(name in found for name in source.required_sheets):
+                return
+    missing = [name for name in source.required_sheets if name not in found]
+    if missing:
+        raise ValueError(f"{source.key}: missing sheets: {', '.join(missing)}")
+
+
 def check_file(path: Path, source: manifest.SourceSpec) -> None:
     kind = suffix(source)
     if kind == ".csv":
         check_csv(path, source)
     elif kind == ".xlsx":
         check_xlsx(path, source)
+    elif kind == ".ods":
+        check_ods(path, source)
     else:
         raise ValueError(f"{source.key}: unsupported file type {kind}")
 

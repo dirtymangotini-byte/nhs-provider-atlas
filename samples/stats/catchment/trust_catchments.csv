@@ -1,0 +1,135 @@
+code,name,trust_type,population_2023,population_2024,core_population,core_share,core_msoa,msoa_count,msoa_matched,match_rate,below_95,imd_score,imd_rank
+R0A,Manchester University NHS Foundation Trust,Acute - Teaching,1242363,1224418,974627,79.6,107,942,942,100.0,False,29.2,19.0
+R0B,South Tyneside and Sunderland NHS Foundation Trust,Acute - Large,427312,428247,468474,109.4,64,352,352,100.0,False,32.1,8.0
+R0D,University Hospitals Dorset NHS Foundation Trust,Acute - Teaching,543410,515518,564166,109.4,69,170,170,100.0,False,16.1,109.0
+R1F,Isle of Wight NHS Trust,Acute - Multi-service,118837,117994,140682,119.2,18,18,18,100.0,False,24.6,45.0
+R1H,Barts Health NHS Trust,Acute - Teaching,1083942,1050696,1113235,106.0,118,1504,1504,100.0,False,26.8,30.0
+R1K,London North West University Healthcare NHS Trust,Acute - Teaching,635035,643638,747142,116.1,81,914,914,100.0,False,23.4,51.0
+RA2,Royal Surrey County Hospital NHS Foundation Trust,Acute - Medium,344627,346837,271019,78.1,34,515,515,100.0,False,10.0,134.0
+RA7,University Hospitals Bristol and Weston NHS Foundation Trust,Acute - Teaching,662290,667448,483715,72.5,57,631,631,100.0,False,19.1,88.0
+RA9,Torbay and South Devon NHS Foundation Trust,Acute - Multi-service,249155,246811,281776,114.2,37,142,142,100.0,False,22.1,66.0
+RAE,Bradford Teaching Hospitals NHS Foundation Trust,Acute - Teaching,407739,405710,412457,101.7,46,278,278,100.0,False,39.0,1.0
+RAJ,Mid and South Essex NHS Foundation Trust,Acute - Large,1084703,1076444,1152270,107.0,132,530,530,100.0,False,18.3,95.0
+RAL,Royal Free London NHS Foundation Trust,Acute - Teaching,896530,888074,1130342,127.3,131,1139,1139,100.0,False,24.2,47.0
+RAN,Royal National Orthopaedic Hospital NHS Trust,Acute - Specialist,93781,95372,0,0.0,0,1213,1213,100.0,False,18.7,92.0
+RAS,The Hillingdon Hospitals NHS Foundation Trust,Acute - Small,241650,242497,312493,128.9,32,289,289,100.0,False,21.9,69.0
+RAX,Kingston and Richmond NHS Foundation Trust,Acute - Medium,345551,341385,425615,124.7,51,349,349,100.0,False,10.8,133.0
+RBD,Dorset County Hospital NHS Foundation Trust,Acute - Small,195661,204839,208447,101.8,26,144,144,100.0,False,18.7,93.0
+RBK,Walsall Healthcare NHS Trust,Acute - Small,260316,266194,257834,96.9,35,322,322,100.0,False,31.5,10.0
+RBL,Wirral University Teaching Hospital NHS Foundation Trust,Acute - Teaching,294293,289516,342798,118.4,45,228,228,100.0,False,26.6,33.0
+RBN,Mersey and West Lancashire Teaching Hospitals NHS Trust,Acute - Teaching,566952,578962,612776,105.8,80,457,457,100.0,False,26.7,31.0
+RBQ,Liverpool Heart and Chest Hospital NHS Foundation Trust,Acute - Specialist,53299,53825,0,0.0,0,305,305,100.0,False,25.9,38.0
+RBS,Alder Hey Children's NHS Foundation Trust,Acute - Specialist,203094,203335,0,0.0,0,634,634,100.0,False,32.5,7.0
+RBT,Mid Cheshire Hospitals NHS Foundation Trust,Acute - Small,263398,261027,319751,122.5,41,172,172,100.0,False,17.7,101.0
+RBV,The Christie NHS Foundation Trust,Acute - Specialist,54040,55593,0,0.0,0,520,520,100.0,False,23.2,54.0
+RC9,Bedfordshire Hospitals NHS Foundation Trust,Acute - Medium,636666,638994,729953,114.2,79,400,400,100.0,False,20.1,81.0
+RCB,York and Scarborough Teaching Hospitals NHS Foundation Trust,Acute - Teaching,501783,502889,537931,107.0,64,386,386,100.0,False,17.0,104.0
+RCD,Harrogate and District NHS Foundation Trust,Acute - Small,189229,186631,195238,104.6,25,232,232,100.0,False,11.4,132.0
+RCF,Airedale NHS Foundation Trust,Acute - Small,181428,182704,199048,108.9,25,133,133,100.0,False,22.2,64.0
+RCU,Sheffield Children's NHS Foundation Trust,Acute - Specialist,154496,149215,0,0.0,0,398,398,100.0,False,29.6,18.0
+RCX,"The Queen Elizabeth Hospital, King's Lynn, NHS Foundation Trust",Acute - Small,211561,210522,247478,117.6,29,144,144,100.0,False,25.1,42.0
+RD1,Royal United Hospitals Bath NHS Foundation Trust,Acute - Medium,414314,414027,467015,112.8,59,274,274,100.0,False,13.6,119.0
+RD8,Milton Keynes University Hospital NHS Foundation Trust,Acute - Teaching,300851,294950,339078,115.0,41,195,195,100.0,False,17.3,103.0
+RDE,East Suffolk and North Essex NHS Foundation Trust,Acute - Large,688649,696804,769817,110.5,87,329,329,100.0,False,20.7,76.0
+RDU,Frimley Health NHS Foundation Trust,Acute - Large,683307,660235,847722,128.4,98,440,440,100.0,False,12.1,127.0
+REF,Royal Cornwall Hospitals NHS Trust,Acute - Large,436356,435454,453135,104.1,57,121,121,100.0,False,22.2,63.0
+REM,Liverpool University Hospitals NHS Foundation Trust,Acute - Teaching,511495,506879,681523,134.5,85,512,512,100.0,False,32.8,5.0
+REN,The Clatterbridge Cancer Centre NHS Foundation Trust,Acute - Specialist,12489,13365,0,0.0,0,272,272,100.0,False,27.4,26.0
+REP,Liverpool Women's NHS Foundation Trust,Acute - Specialist,99362,100266,0,0.0,0,301,301,100.0,False,35.7,3.0
+RET,The Walton Centre NHS Foundation Trust,Acute - Specialist,37146,39330,0,0.0,0,312,312,100.0,False,27.8,25.0
+RF4,"Barking, Havering and Redbridge University Hospitals NHS Trust",Acute - Teaching,581499,617407,736173,119.2,78,506,506,100.0,False,22.0,68.0
+RFF,Barnsley Hospital NHS Foundation Trust,Acute - Small,219732,222475,263427,118.4,32,206,206,100.0,False,28.6,21.0
+RFR,The Rotherham NHS Foundation Trust,Acute - Small,222974,218910,268599,122.7,32,202,202,100.0,False,31.0,13.0
+RFS,Chesterfield Royal Hospital NHS Foundation Trust,Acute - Small,248058,248885,297340,119.5,37,191,191,100.0,False,21.7,72.0
+RGM,Royal Papworth Hospital NHS Foundation Trust,Acute - Specialist,110014,112009,0,0.0,0,592,592,100.0,False,16.5,108.0
+RGN,North West Anglia NHS Foundation Trust,Acute - Large,520917,521372,576407,110.6,64,220,220,100.0,False,19.1,87.0
+RGP,James Paget University Hospitals NHS Foundation Trust,Acute - Teaching,207162,206620,222441,107.7,29,117,117,100.0,False,28.4,22.0
+RGR,West Suffolk NHS Foundation Trust,Acute - Small,252311,254754,290419,114.0,35,166,166,100.0,False,16.9,105.0
+RGT,Cambridge University Hospitals NHS Foundation Trust,Acute - Teaching,601455,598352,481281,80.4,51,757,757,100.0,False,12.6,124.0
+RH5,Somerset NHS Foundation Trust,Acute - Multi-service,475731,471547,518319,109.9,64,265,265,100.0,False,19.4,85.0
+RH8,Royal Devon University Healthcare NHS Foundation Trust,Acute - Large,611188,610551,613732,100.5,79,336,336,100.0,False,18.5,94.0
+RHM,University Hospital Southampton NHS Foundation Trust,Acute - Teaching,659687,668459,486396,72.8,62,571,571,100.0,False,17.8,99.0
+RHQ,Sheffield Teaching Hospitals NHS Foundation Trust,Acute - Teaching,664569,664715,565685,85.1,70,743,743,100.0,False,26.7,32.0
+RHU,Portsmouth Hospitals University NHS Trust,Acute - Large,574526,577230,607207,105.2,75,346,346,100.0,False,19.6,83.0
+RHW,Royal Berkshire NHS Foundation Trust,Acute - Large,485304,481712,523985,108.8,62,258,258,100.0,False,11.7,131.0
+RJ1,Guy's and St Thomas' NHS Foundation Trust,Acute - Teaching,926457,908339,369125,40.6,40,2509,2509,100.0,False,20.7,77.0
+RJ2,Lewisham and Greenwich NHS Trust,Acute - Large,505167,513865,736015,143.2,89,463,463,100.0,False,22.3,60.0
+RJ6,Croydon Health Services NHS Trust,Acute - Medium,261851,260856,393903,151.0,45,294,294,100.0,False,22.4,59.0
+RJ7,St George's University Hospitals NHS Foundation Trust,Acute - Teaching,548532,543522,419551,77.2,49,946,946,100.0,False,15.5,113.0
+RJC,South Warwickshire University NHS Foundation Trust,Acute - Teaching,275252,284764,292891,102.9,30,258,258,100.0,False,12.1,128.0
+RJE,University Hospitals of North Midlands NHS Trust,Acute - Teaching,669718,669885,656535,98.0,82,398,398,100.0,False,22.9,57.0
+RJL,NorThern Lincolnshire and Goole NHS Foundation Trust,Acute - Medium,365283,369686,431413,116.7,57,226,226,100.0,False,26.4,34.0
+RJN,East Cheshire NHS Trust,Acute - Small,119917,121003,156938,129.7,21,121,121,100.0,False,12.9,122.0
+RJR,Countess of Chester Hospital NHS Foundation Trust,Acute - Small,199114,200042,227348,113.7,29,175,175,100.0,False,18.0,97.0
+RJZ,King's College Hospital NHS Foundation Trust,Acute - Teaching,730105,727707,618136,84.9,71,1413,1413,100.0,False,18.9,89.0
+RK5,Sherwood Forest Hospitals NHS Foundation Trust,Acute - Medium,333399,336490,377973,112.3,44,255,255,100.0,False,23.9,50.0
+RK9,University Hospitals Plymouth NHS Trust,Acute - Teaching,486336,488540,461537,94.5,59,250,250,100.0,False,21.9,70.0
+RKB,University Hospitals Coventry and Warwickshire NHS Trust,Acute - Teaching,582309,565311,486476,86.1,57,502,502,100.0,False,22.5,58.0
+RKE,Whittington Health NHS Trust,Acute - Multi-service,208761,205409,174699,85.0,23,345,345,100.0,False,25.3,40.0
+RL1,The Robert Jones and Agnes Hunt Orthopaedic Hospital NHS Foundation Trust,Acute - Specialist,60573,61264,0,0.0,0,238,238,100.0,False,17.9,98.0
+RL4,The Royal Wolverhampton NHS Trust,Acute - Large,476246,479751,439876,91.7,55,458,458,100.0,False,27.0,29.0
+RLQ,Wye Valley NHS Trust,Acute - Multi-service,178360,177035,188873,106.7,23,128,128,100.0,False,18.8,91.0
+RLT,George Eliot Hospital NHS Trust,Acute - Small,167427,173877,199838,114.9,24,186,186,100.0,False,21.6,73.0
+RM1,Norfolk and Norwich University Hospitals NHS Foundation Trust,Acute - Teaching,617311,613302,599398,97.7,72,245,245,100.0,False,18.9,90.0
+RM3,NorThern Care Alliance NHS Foundation Trust,Acute - Teaching,761655,772794,829988,107.4,105,683,683,100.0,False,31.9,9.0
+RMC,Bolton NHS Foundation Trust,Acute - Medium,313105,312161,355958,114.0,42,278,278,100.0,False,31.1,12.0
+RMP,Tameside and Glossop Integrated Care NHS Foundation Trust,Acute - Small,192572,190649,259903,136.3,33,190,190,100.0,False,29.6,17.0
+RN3,Great Western Hospitals NHS Foundation Trust,Acute - Medium,366724,367818,406593,110.5,47,150,150,100.0,False,15.4,115.0
+RN5,Hampshire Hospitals NHS Foundation Trust,Acute - Large,473192,475600,530711,111.6,62,350,350,100.0,False,11.9,130.0
+RN7,Dartford and Gravesham NHS Trust,Acute - Small,302213,304080,333069,109.5,39,324,324,100.0,False,19.5,84.0
+RNA,The Dudley Group NHS Foundation Trust,Acute - Medium,349686,362102,421325,116.4,54,353,353,100.0,False,24.6,46.0
+RNN,North Cumbria Integrated Care NHS Foundation Trust,Acute - Medium,262687,261947,320981,122.5,39,54,54,100.0,False,22.9,56.0
+RNQ,Kettering General Hospital NHS Foundation Trust,Acute - Small,298627,300764,349337,116.1,39,158,158,100.0,False,18.2,96.0
+RNS,Northampton General Hospital NHS Trust,Acute - Medium,378063,376133,376382,100.1,46,178,178,100.0,False,17.7,102.0
+RNZ,Salisbury NHS Foundation Trust,Acute - Small,229828,234464,231701,98.8,30,360,360,100.0,False,14.4,116.0
+RP4,Great Ormond Street Hospital for Children NHS Foundation Trust,Acute - Specialist,201076,198470,0,0.0,0,1449,1449,100.0,False,22.0,67.0
+RP5,Doncaster and Bassetlaw Teaching Hospitals NHS Foundation Trust,Acute - Teaching,382033,388542,431755,111.1,53,264,264,100.0,False,28.1,23.0
+RP6,Moorfields Eye Hospital NHS Foundation Trust,Acute - Specialist,173899,172518,0,0.0,0,1470,1470,100.0,False,22.3,62.0
+RPA,Medway NHS Foundation Trust,Acute - Medium,323983,314679,400342,127.2,51,238,238,100.0,False,25.0,43.0
+RPC,Queen Victoria Hospital NHS Foundation Trust,Acute - Specialist,157781,159750,0,0.0,0,574,574,100.0,False,16.5,107.0
+RPY,The Royal Marsden NHS Foundation Trust,Acute - Specialist,79639,80172,0,0.0,0,723,723,100.0,False,13.7,118.0
+RQ3,Birmingham Women's and Children's NHS Foundation Trust,Acute - Specialist,328178,318401,0,0.0,0,751,751,100.0,False,32.7,6.0
+RQM,Chelsea and Westminster Hospital NHS Foundation Trust,Acute - Teaching,593092,598719,588040,98.2,67,1043,1043,100.0,False,20.5,78.0
+RQW,The Princess Alexandra Hospital NHS Trust,Acute - Small,241206,235418,313803,133.3,37,178,178,100.0,False,15.6,112.0
+RQX,Homerton Healthcare NHS Foundation Trust,Acute - Teaching,302384,301441,271400,90.0,31,496,496,100.0,False,29.9,15.0
+RR7,Gateshead Health NHS Foundation Trust,Acute - Medium,166330,164122,209885,127.9,29,273,273,100.0,False,27.8,24.0
+RR8,Leeds Teaching Hospitals NHS Trust,Acute - Teaching,895458,902721,775842,85.9,101,738,738,100.0,False,25.2,41.0
+RRF,"Wrightington, Wigan and Leigh NHS Foundation Trust",Acute - Medium,284310,289336,307317,106.2,37,686,686,100.0,False,24.8,44.0
+RRJ,The Royal Orthopaedic Hospital NHS Foundation Trust,Acute - Specialist,81295,78396,0,0.0,0,555,555,100.0,False,26.1,36.0
+RRK,University Hospitals Birmingham NHS Foundation Trust,Acute - Teaching,1122932,1143436,1305917,114.2,158,903,903,100.0,False,30.9,14.0
+RRV,University College London Hospitals NHS Foundation Trust,Acute - Teaching,602691,623217,263951,42.4,29,2338,2338,100.0,False,23.2,55.0
+RTD,The Newcastle upon Tyne Hospitals NHS Foundation Trust,Acute - Teaching,699998,707615,363935,51.4,41,421,421,100.0,False,26.3,35.0
+RTE,Gloucestershire Hospitals NHS Foundation Trust,Acute - Large,601820,597735,643359,107.6,75,267,267,100.0,False,15.4,114.0
+RTF,Northumbria Healthcare NHS Foundation Trust,Acute - Large,384116,380703,475639,124.9,61,270,270,100.0,False,22.1,65.0
+RTG,University Hospitals of Derby and Burton NHS Foundation Trust,Acute - Teaching,809660,804466,848189,105.4,101,566,566,100.0,False,20.3,79.0
+RTH,Oxford University Hospitals NHS Foundation Trust,Acute - Teaching,894044,896251,721526,80.5,85,800,800,100.0,False,11.9,129.0
+RTK,Ashford and St Peter's Hospitals NHS Foundation Trust,Acute - Medium,330717,336642,372305,110.6,44,378,378,100.0,False,12.8,123.0
+RTP,Surrey and Sussex Healthcare NHS Trust,Acute - Medium,377154,376401,474779,126.1,54,267,267,100.0,False,13.4,120.0
+RTR,South Tees Hospitals NHS Foundation Trust,Acute - Teaching,477540,483049,418765,86.7,55,368,368,100.0,False,29.1,20.0
+RTX,University Hospitals of Morecambe Bay NHS Foundation Trust,Acute - Teaching,302609,303740,351459,115.7,46,188,188,100.0,False,20.0,82.0
+RVJ,North Bristol NHS Trust,Acute - Large,505740,506616,509238,100.5,60,544,544,100.0,False,15.9,110.0
+RVR,Epsom and St Helier University Hospitals NHS Trust,Acute - Teaching,357654,357050,417199,116.8,50,417,417,100.0,False,12.2,126.0
+RVV,East Kent Hospitals University NHS Foundation Trust,Acute - Teaching,635197,622970,700146,112.4,83,254,254,100.0,False,23.9,48.0
+RVW,North Tees and Hartlepool NHS Foundation Trust,Acute - Medium,271293,270460,341707,126.3,44,174,174,100.0,False,31.2,11.0
+RWA,Hull University Teaching Hospitals NHS Trust,Acute - Teaching,558888,558101,501064,89.8,62,254,254,100.0,False,25.7,39.0
+RWD,United Lincolnshire Teaching Hospitals NHS Trust,Acute - Large,502228,502582,610376,121.4,69,217,217,100.0,False,23.3,52.0
+RWE,University Hospitals of Leicester NHS Trust,Acute - Teaching,969135,976528,1041281,106.6,115,635,635,100.0,False,21.1,75.0
+RWF,Maidstone and Tunbridge Wells NHS Trust,Acute - Large,516262,527735,564252,106.9,62,390,390,100.0,False,15.6,111.0
+RWG,West Hertfordshire Teaching Hospitals NHS Trust,Acute - Teaching,392067,396473,473614,119.5,60,356,356,100.0,False,13.0,121.0
+RWH,East and North Hertfordshire NHS Trust,Acute - Large,429856,434798,437317,100.6,54,426,426,100.0,False,14.0,117.0
+RWJ,Stockport NHS Foundation Trust,Acute - Medium,296987,296508,338753,114.2,47,300,300,100.0,False,19.2,86.0
+RWP,Worcestershire Acute Hospitals NHS Trust,Acute - Large,507960,506102,598253,118.2,83,254,254,100.0,False,17.8,100.0
+RWW,Warrington and Halton Teaching Hospitals NHS Foundation Trust,Acute - Teaching,222315,216717,276221,127.5,33,185,185,100.0,False,21.2,74.0
+RWY,Calderdale and Huddersfield NHS Foundation Trust,Acute - Large,393580,389723,436322,112.0,59,218,218,100.0,False,25.9,37.0
+RX1,Nottingham University Hospitals NHS Trust,Acute - Teaching,896620,893762,772602,86.4,92,587,587,100.0,False,22.3,61.0
+RXC,East Sussex Healthcare NHS Trust,Acute - Large,343212,342485,385804,112.6,47,182,182,100.0,False,23.9,49.0
+RXF,Mid Yorkshire Teaching NHS Trust,Acute - Teaching,525343,521189,580396,111.4,74,385,385,100.0,False,27.4,27.0
+RXK,Sandwell and West Birmingham Hospitals NHS Trust,Acute - Large,429062,409098,469375,114.7,51,516,516,100.0,False,37.1,2.0
+RXL,Blackpool Teaching Hospitals NHS Foundation Trust,Acute - Teaching,300673,299904,321811,107.3,40,254,254,100.0,False,29.9,16.0
+RXN,Lancashire Teaching Hospitals NHS Foundation Trust,Acute - Teaching,466771,470448,395350,84.0,50,344,344,100.0,False,21.7,71.0
+RXP,County Durham and Darlington NHS Foundation Trust,Acute - Multi-service,448755,440123,536066,121.8,65,290,290,100.0,False,27.2,28.0
+RXQ,Buckinghamshire Healthcare NHS Trust,Acute - Multi-service,416118,427840,483427,113.0,58,339,339,100.0,False,12.3,125.0
+RXR,East Lancashire Hospitals NHS Trust,Acute - Large,465424,455538,528927,116.1,61,302,302,100.0,False,33.2,4.0
+RXW,The Shrewsbury and Telford Hospital NHS Trust,Acute - Medium,402648,401730,506976,126.2,62,133,133,100.0,False,20.3,80.0
+RYJ,Imperial College Healthcare NHS Trust,Acute - Teaching,680545,697565,575733,82.5,67,1717,1717,100.0,False,23.2,53.0
+RYR,University Hospitals Sussex NHS Foundation Trust,Acute - Teaching,961440,963657,1012554,105.1,118,404,404,100.0,False,16.7,106.0

@@ -37,6 +37,7 @@ export function periodRangeLabel(
 export function formatFigure(value: number | null | undefined, unit: string): string {
   if (value === null || value === undefined || Number.isNaN(value)) return '—';
   if (unit === '%') return `${value.toFixed(1)}%`;
+  if (unit === 'per 1,000') return `${value.toFixed(1)}`;
   if (unit === 'per 1,000 attendances') return `${value.toFixed(1)}`;
   if (unit === 'per 1,000 residents') return `${value.toFixed(1)}`;
   return new Intl.NumberFormat('en-GB').format(Math.round(value));

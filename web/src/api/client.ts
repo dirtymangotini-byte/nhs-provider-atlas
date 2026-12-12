@@ -1,4 +1,5 @@
 import type {
+  Catchments,
   Coverage,
   DirectoryFile,
   DirectoryIndex,
@@ -252,7 +253,12 @@ export async function fetchSources(): Promise<Sources> {
   return getJson<Sources>(`${PUBLIC_BASE}sources.json`);
 }
 
+export async function fetchCatchments(): Promise<Catchments> {
+  return getJson<Catchments>(`${PUBLIC_BASE}catchments.json`);
+}
+
 export type {
+  Catchments,
   Coverage,
   Filters,
   Glance,
