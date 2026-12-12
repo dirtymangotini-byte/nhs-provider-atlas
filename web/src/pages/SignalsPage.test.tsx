@@ -202,6 +202,8 @@ describe('SignalsPage', () => {
     renderPage();
     expect(await screen.findByText(/flags that survive/i)).toBeInTheDocument();
     expect(screen.getAllByText(/Quasi-Poisson/i).length).toBeGreaterThan(0);
+    expect(screen.getByRole('button', { name: 'Winsorised phi' })).toBeInTheDocument();
+    expect(screen.getByText(/This funnel: 118 tests/i)).toBeInTheDocument();
     expect(screen.getByText(/Site-level suppression/i)).toBeInTheDocument();
     expect(screen.getByText(/Sites suppressed:/i)).toBeInTheDocument();
   });

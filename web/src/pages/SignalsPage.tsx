@@ -7,6 +7,7 @@ import { formatFigure } from '../lib/trusts';
 import './SignalsPage.css';
 
 type DispersionModel = 'poisson' | 'quasi' | 'random';
+type Estimator = 'spiegelhalter' | 'winsorised';
 
 const RULE_ORDER = ['mdc', 'anhoj', 'ihi'] as const;
 
@@ -25,6 +26,7 @@ export function SignalsPage() {
     staleTime: Infinity,
   });
   const [model, setModel] = useState<DispersionModel>('quasi');
+  const [estimator, setEstimator] = useState<Estimator>('spiegelhalter');
   const key = params.get('measure') ?? 'ae_4h';
   const measure = index?.measures.find((item) => item.key === key) ?? index?.measures[0];
   const funnel = site?.funnels?.find((item) => item.key === measure?.key);
@@ -213,8 +215,22 @@ export function SignalsPage() {
                 ))}
               </select>
             </label>
+            <div className="signal-toggle" role="group" aria-label="Overdispersion estimator">
+              <span className="label">Estimator</span>
+              {index.estimators.map((item) => (
+                <button
+                  key={item.key}
+                  type="button"
+                  className={estimator === item.key ? 'is-active' : ''}
+                  aria-pressed={estimator === item.key}
+                  onClick={() => setEstimator(item.key as Estimator)}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
             <div className="signal-toggle" role="group" aria-label="Dispersion model">
-              <span className="label">Dispersion</span>
+              <span className="label">Limit spread</span>
               {(funnel?.dispersion_models ?? index.dispersion_models ?? []).map((item) => (
                 <button
                   key={item.key}
@@ -235,6 +251,7 @@ export function SignalsPage() {
                 <FunnelPlot
                   funnel={funnel}
                   model={model}
+                  estimator={estimator}
                   height={330}
                   onPick={(code) => navigate(`/signals/${code}/${measure.key}`)}
                 />
@@ -251,7 +268,17 @@ export function SignalsPage() {
                   'The limits widen when trusts differ by more than chance.'}{' '}
                 Quasi-Poisson is the default because it uses one dispersion factor and is stable
                 with few trusts. A trust outside the limit is worth a review, not proof of poor care.
+                Limits use the selected spread; dot colours and the sensitive label use the selected
+                estimator.
               </p>
+              {funnel.multiple_testing && (
+                <p className="fine signal-funnel-correction">
+                  This funnel: {funnel.multiple_testing.tests} tests at q ≤{' '}
+                  {funnel.multiple_testing.q_threshold}. {funnel.multiple_testing.uncorrected_flags}{' '}
+                  flags before correction, {funnel.multiple_testing.corrected_flags} survive,{' '}
+                  {funnel.multiple_testing.lost_flags} lost.
+                </p>
+              )}
               {funnel.empty_note && <p className="signal-warning">{funnel.empty_note}</p>}
               {funnel.model_counts && (
                 <div className="table-wrap">

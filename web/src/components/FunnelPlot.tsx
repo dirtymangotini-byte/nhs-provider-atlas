@@ -89,13 +89,14 @@ export function FunnelPlot({
   model,
 }: Props) {
   const activeModel: DispersionModel = model ?? 'quasi';
-  const bandKey = model ?? (estimator === 'winsorised' ? 'winsorised' : 'quasi');
-  const phi = funnel.dispersion?.quasi ?? 1;
-  const linePhi = model
-    ? undefined
-    : estimator === 'winsorised'
-      ? funnel.dispersion?.winsorised ?? 1
-      : funnel.dispersion?.spiegelhalter ?? 1;
+  const bandKey = estimator === 'winsorised' ? 'winsorised' : 'spiegelhalter';
+  const linePhi =
+    activeModel === 'quasi'
+      ? estimator === 'winsorised'
+        ? funnel.dispersion?.winsorised ?? 1
+        : funnel.dispersion?.spiegelhalter ?? 1
+      : undefined;
+  const phi = linePhi ?? funnel.dispersion?.quasi ?? 1;
   const upper = useMemo(() => limitPoints(funnel, Z3, 1, activeModel, linePhi), [funnel, activeModel, linePhi]);
   const lower = useMemo(() => limitPoints(funnel, Z3, -1, activeModel, linePhi), [funnel, activeModel, linePhi]);
   const upper2 = useMemo(() => limitPoints(funnel, Z2, 1, activeModel, linePhi), [funnel, activeModel, linePhi]);
@@ -112,6 +113,7 @@ export function FunnelPlot({
       const bBand = bandFor(b, bandKey).startsWith('beyond') ? 2 : 1;
       return bBand - aBand || b.value - a.value;
     });
+  const surviving = outside.filter((point) => point.bh_survives).length;
 
   const dot = (props: { cx?: number; cy?: number; payload?: FunnelPoint }) => {
     const { cx, cy, payload } = props;
@@ -194,6 +196,12 @@ export function FunnelPlot({
                           : ''}
                       </p>
                     )}
+                    {point.q_value !== undefined && (
+                      <p className="fine">
+                        q {point.q_value.toFixed(3)} ·{' '}
+                        {point.bh_survives ? 'survives' : 'does not survive'} Benjamini-Hochberg.
+                      </p>
+                    )}
                     {point.estimator_sensitive && (
                       <p className="fine signal-sensitive">Estimator-sensitive: the band changes with the method.</p>
                     )}
@@ -269,7 +277,8 @@ export function FunnelPlot({
       <p className="fine insight-note">
         Each dot is a trust. The curve is the range expected from chance and overdispersion at
         that size. Dashed lines are the 2 SD and 3 SD limits. Dots outside are worth a look, not
-        proof. Method: {funnel.dispersion_models?.find((item) => item.key === activeModel)?.label ?? activeModel}{' '}
+        proof. Limits use the selected spread model; dot colours use the selected estimator.
+        Method: {funnel.dispersion_models?.find((item) => item.key === activeModel)?.label ?? activeModel}{' '}
         {activeModel === 'random'
           ? `(between-trust SD ${(funnel.dispersion?.random_tau ?? 0).toFixed(2)}).`
           : `(phi ${phi.toFixed(2)}).`}
@@ -286,7 +295,9 @@ export function FunnelPlot({
 
       {outside.length > 0 && (
         <div className="insight-outside">
-          <p className="label">Worth a look ({outside.length})</p>
+          <p className="label">
+            Worth a look ({outside.length}) · {surviving} survive correction
+          </p>
           <ul>
             {outside.slice(0, 10).map((point) => (
               <li key={point.code}>
@@ -295,6 +306,9 @@ export function FunnelPlot({
                   <span className="mono">
                     {formatFigure(point.value, funnel.unit)} ·{' '}
                     {bandFor(point, bandKey)}
+                    {point.bh_survives !== undefined && (
+                      <> · {point.bh_survives ? 'survives BH' : 'not after BH'}</>
+                    )}
                   </span>
                 </button>
                             </li>
