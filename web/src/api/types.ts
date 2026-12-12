@@ -574,6 +574,111 @@ export type DeprivationProfile = {
   vs_type: number;
 };
 
+export type LocalCapacityGroup = {
+  label: string;
+  n: number;
+  median: number | null;
+};
+
+export type LocalCapacityTestMetric = {
+  label: string;
+  unit: string;
+  groups: Record<'back-door block' | 'front-door pressure', LocalCapacityGroup>;
+  test: {
+    test: string;
+    u: number | null;
+    z: number | null;
+    p: number | null;
+    n1: number;
+    n2: number;
+  };
+  difference: boolean;
+  direction: 'higher' | 'lower';
+  conclusion: string;
+  sentence: string;
+};
+
+export type LocalCapacityTest = {
+  groups: Record<'back-door block' | 'front-door pressure', { label: string; n: number }>;
+  metrics: Record<'care_home_beds' | 'gp_practices', LocalCapacityTestMetric>;
+  summary: string;
+  caveats: string[];
+  rule: string;
+};
+
+export type LocalCapacity = {
+  code: string;
+  name: string;
+  provider_type: string;
+  provider_type_label: string;
+  flow_label: string | null;
+  core_msoa: number;
+  msoa_matched: number;
+  population: number;
+  population_75_plus: number;
+  gp_practices: number;
+  gp_practices_list_inside: number | null;
+  care_homes_nursing: number;
+  care_homes_residential: number;
+  care_homes_total: number;
+  care_home_beds: number;
+  community_sites: number;
+  gp_practices_per_100000: number | null;
+  care_home_beds_per_1000_75plus: number | null;
+  gp_practices_peer_median: number | null;
+  gp_practices_vs_peer: number | null;
+  care_home_beds_peer_median: number | null;
+  care_home_beds_vs_peer: number | null;
+  insight: string;
+};
+
+export type LocalCapacitySource = {
+  label: string;
+  url: string;
+  page?: string;
+  fetched: string;
+  period: string;
+  field: string;
+};
+
+export type CapacityPayload = {
+  meta: {
+    version: string;
+    built: string;
+    core_method: string;
+    geography: string;
+    method: string;
+    sources: Record<string, LocalCapacitySource>;
+    summary: {
+      trusts: number;
+      gp_practices: number;
+      care_homes: number;
+      care_homes_nursing: number;
+      care_homes_residential: number;
+      care_home_beds: number;
+      community_sites: number;
+      population: number;
+      population_75_plus: number;
+      core_msoa: number;
+      matched_msoa: number;
+      provider_postcodes: Record<string, { total: number; matched: number }>;
+      care_home_beds_missing: number;
+    };
+    limits: string[];
+  };
+  test: LocalCapacityTest;
+  peer_medians: Record<
+    string,
+    {
+      label: string;
+      n: number;
+      care_home_beds: number | null;
+      gp_practices: number | null;
+    }
+  >;
+  trusts: LocalCapacity[];
+};
+
 export type TrustCatchment = {
   available: boolean;
   meaningful: boolean;
@@ -592,6 +697,7 @@ export type TrustCatchment = {
   deprivation?: DeprivationProfile | null;
   ethnicity?: CatchmentEthnicity | null;
   core_ethnicity?: CatchmentEthnicity | null;
+  local_capacity?: LocalCapacity | null;
 };
 
 export type CatchmentTrust = TrustCatchment & {
@@ -603,6 +709,7 @@ export type CatchmentTrust = TrustCatchment & {
 export type Catchments = {
   meta: CatchmentMeta;
   summary: CatchmentSummary;
+  capacity?: { summary: CapacityPayload['meta']['summary']; test: LocalCapacityTest; page: string };
   trusts: CatchmentTrust[];
 };
 
@@ -644,6 +751,7 @@ export type TrustDetail = {
   site_source?: TrustSiteSource;
   catchment?: TrustCatchment;
   flow_chain?: FlowChainTrust | null;
+  local_capacity?: LocalCapacity | null;
   core20_preterm?: Core20PretermValue | null;
   not_held?: { key: string; label: string; why: string }[];
   finance?: FinanceTrust | null;

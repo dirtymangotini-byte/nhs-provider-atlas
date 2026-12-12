@@ -1,4 +1,5 @@
 import type {
+  CapacityPayload,
   Catchments,
   CouplingPayload,
   CouplingSummary,
@@ -278,6 +279,10 @@ export async function fetchSources(): Promise<Sources> {
 
 export async function fetchCatchments(): Promise<Catchments> {
   return getJson<Catchments>(`${PUBLIC_BASE}catchments.json`);
+}
+
+export async function fetchCapacity(): Promise<CapacityPayload> {
+  return getJson<CapacityPayload>(`${PUBLIC_BASE}capacity.json`);
 }
 
 export async function fetchExceptions(): Promise<ExceptionsPayload> {

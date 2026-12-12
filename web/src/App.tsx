@@ -5,6 +5,7 @@ import { AtAGlancePage } from './pages/AtAGlancePage';
 import { AtlasPage } from './pages/AtlasPage';
 import { BriefPage } from './pages/BriefPage';
 import { CatchmentsPage } from './pages/CatchmentsPage';
+import { CapacityPage } from './pages/CapacityPage';
 import { CouplingPage } from './pages/CouplingPage';
 import { CoveragePage } from './pages/CoveragePage';
 import { DownloadsPage } from './pages/DownloadsPage';
@@ -75,6 +76,7 @@ export function App() {
         <Route path="flowchain" element={<FlowChainPage />} />
         <Route path="pressure" element={<PressurePage />} />
         <Route path="catchments" element={<CatchmentsPage />} />
+        <Route path="capacity" element={<CapacityPage />} />
         <Route path="systems" element={<SystemsPage />} />
         <Route path="systems/:code" element={<SystemDetailPage />} />
         <Route path="freshness" element={<FreshnessPage />} />

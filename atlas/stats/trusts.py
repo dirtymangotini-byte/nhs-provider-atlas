@@ -23,6 +23,7 @@ from pathlib import Path
 from typing import Any, Iterable
 
 from atlas.stats import (
+    capacity as capacity_stats,
     catchments,
     crosswalk,
     finance_workforce,
@@ -38,6 +39,9 @@ MONTH = "substr(period_start, 1, 7)"
 TRUST = "org_level = 'trust'"
 MIN_ATTENDANCES = 500
 CATCHMENT_DIR = Path(__file__).resolve().parents[2] / "samples" / "stats" / "catchment"
+CAPACITY_PATH = (
+    Path(__file__).resolve().parents[2] / "samples" / "public" / "data" / "capacity.json"
+)
 
 AE = "ae-waiting-times-and-activity"
 RTT = "rtt-waiting-times"
@@ -1942,6 +1946,17 @@ def write_public(
     watch = compare.watch_list(series, names, regions, {"trusts": mapping}, national, bundle)
     scatter = compare.scatter(series, names, latest)
     catchment_payload = catchments.public_payload(extract, names)
+    capacity_payload = capacity_stats.load_public(CAPACITY_PATH)
+    capacity_by_code = capacity_stats.by_code(capacity_payload)
+    for row in catchment_payload["trusts"]:
+        found = capacity_by_code.get(row["code"])
+        if found:
+            row["local_capacity"] = found
+    catchment_payload["capacity"] = {
+        "summary": capacity_payload.get("meta", {}).get("summary", {}),
+        "test": capacity_payload.get("test", {}),
+        "page": "capacity.json",
+    }
     index.update(
         {
             "catchments": {
@@ -2010,6 +2025,9 @@ def write_public(
             site_meta,
             extract,
         )
+        found = capacity_by_code.get(code)
+        if found:
+            detail["local_capacity"] = found
         (trust_dir / f"{code}.json").write_text(
             json.dumps(detail, separators=(",", ":")), encoding="utf-8"
         )

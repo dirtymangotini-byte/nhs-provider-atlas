@@ -232,6 +232,16 @@
   .catchment-name a {
     max-width: none;
   }
+
+  .capacity-catchment-table td {
+    display: block;
+    padding: 6px 0;
+  }
+
+  .capacity-catchment-table td::before {
+    display: block;
+    margin-bottom: 2px;
+  }
 }
 
 @media (max-width: 760px) {

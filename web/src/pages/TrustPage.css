@@ -187,6 +187,14 @@
   padding-top: var(--space-3);
 }
 
+.capacity-trust-insight {
+  margin: var(--space-3) 0;
+  border-left: 3px solid var(--accent);
+  background: var(--paper-2);
+  padding: 9px 12px;
+  line-height: 1.5;
+}
+
 .catchment-card.is-primary {
   border-top-color: var(--accent);
 }

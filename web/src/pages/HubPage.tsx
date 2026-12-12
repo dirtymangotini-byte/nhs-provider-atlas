@@ -476,10 +476,25 @@ export function HubPage() {
             </Link>
           </article>
 
-          <article className="journey journey-card" aria-labelledby="journey-workforce">
+          <article className="journey journey-card" aria-labelledby="journey-capacity">
             <div className="journey-head">
               <span className="journey-number" aria-hidden="true">
                 09
+              </span>
+              <div>
+                <h2 id="journey-capacity">See the local care capacity</h2>
+                <p>Count the GP practices and care homes inside every acute catchment, and test the back-door label.</p>
+              </div>
+            </div>
+            <Link className="button-link journey-entry" to="/capacity">
+              Open local capacity →
+            </Link>
+          </article>
+
+          <article className="journey journey-card" aria-labelledby="journey-workforce">
+            <div className="journey-head">
+              <span className="journey-number" aria-hidden="true">
+                10
               </span>
               <div>
                 <h2 id="journey-workforce">Read staffing against work</h2>

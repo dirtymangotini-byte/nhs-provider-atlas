@@ -23,6 +23,7 @@ const NAV_GROUPS = [
       ['Flow chain', '/flowchain'],
       ['Pressure', '/pressure'],
       ['Catchments', '/catchments'],
+      ['Capacity', '/capacity'],
       ['Watch', '/watch'],
       ['Systems', '/systems'],
     ],

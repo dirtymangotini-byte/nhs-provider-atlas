@@ -1,8 +1,9 @@
 import { useQuery } from '@tanstack/react-query';
 import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { fetchPopulationFlow } from '../api/client';
+import { fetchCapacity, fetchPopulationFlow } from '../api/client';
 import type { FlowChain, FlowChainTrust, FlowChainStage } from '../api/types';
+import { CapacityTestPanel } from '../components/CapacityTest';
 import { periodLabel } from '../lib/trusts';
 import './FlowChainPage.css';
 
@@ -99,6 +100,11 @@ export function FlowChainPage() {
     queryFn: fetchPopulationFlow,
     staleTime: Infinity,
   });
+  const capacity = useQuery({
+    queryKey: ['capacity'],
+    queryFn: fetchCapacity,
+    staleTime: Infinity,
+  });
   const [params] = useSearchParams();
   const scoped = (params.get('trust') ?? '').toUpperCase();
   const [query, setQuery] = useState('');
@@ -185,6 +191,8 @@ export function FlowChainPage() {
           raw published figure stays in each row. Occupancy has no denominator beyond the bed base.
         </p>
       </section>
+
+      {capacity.data?.test && <CapacityTestPanel test={capacity.data.test} linkToPage />}
 
       <section className="flow-controls" aria-label="Filter the chain">
         <label className="field">
@@ -280,8 +288,13 @@ export function FlowChainPage() {
             judgement about care.
           </li>
           <li>
-            Care home capacity and primary care capacity in the catchment are not yet part of the
-            test. They come next.
+            Care-home beds and GP practices are now part of the test, on this page and on the
+            capacity page. The test compares medians by label. It does not set a capacity
+            threshold, and it does not show cause.
+          </li>
+          <li>
+            A catchment is not a discharge destination, and patients cross trust boundaries. A
+            provider inside a catchment is not capacity available to that trust&apos;s patients.
           </li>
           <li>
             Handover hours come from ambulance trusts split by receiving NHS trust. The flow chain

@@ -140,6 +140,24 @@ CAUSAL_LIMITS: tuple[dict[str, Any], ...] = (
         "second_source_label": "North West London board paper, HSMR case-mix list",
     },
     {
+        "key": "catchment_destination",
+        "text": (
+            "A catchment is a modelled resident area, not a discharge destination. "
+            "A patient can be discharged to a care home outside the catchment."
+        ),
+        "source": "https://www.gov.uk/government/statistics/nhs-acute-hospital-trust-catchment-populations-april-2026",
+        "source_label": "OHID acute trust catchment populations, April 2026",
+    },
+    {
+        "key": "trust_boundaries",
+        "text": (
+            "Patients cross trust boundaries. A provider inside a catchment is not "
+            "capacity reserved for that trust's patients."
+        ),
+        "source": "https://www.cqc.org.uk/about-us/transparency/using-cqc-data",
+        "source_label": "CQC care directory; OHID catchment populations",
+    },
+    {
         "key": "imd",
         "text": (
             "Deprivation is a descriptive characteristic of an area. Any relationship "

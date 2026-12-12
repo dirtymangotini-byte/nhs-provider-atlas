@@ -12,6 +12,8 @@ const PHONE_ROUTES = [
   '/trusts?trust=R0A',
   '/systems?icb=QPM',
   '/catchments',
+  '/capacity',
+  '/flowchain',
   '/coverage',
   '/exceptions',
   '/exceptions?tier=icb&icb=QYG',

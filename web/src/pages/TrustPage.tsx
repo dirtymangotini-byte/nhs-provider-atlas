@@ -3,7 +3,7 @@ import L from 'leaflet';
 import { useEffect, useRef } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { fetchTrust } from '../api/client';
-import type { TargetPath, TrustCatchment, TrustMeasure } from '../api/types';
+import type { LocalCapacity, TargetPath, TrustCatchment, TrustMeasure } from '../api/types';
 import { OccupancyBand } from '../components/OccupancyBand';
 import { RatingBadge } from '../components/RatingBadge';
 import { SpcChart } from '../components/SpcChart';
@@ -234,6 +234,77 @@ function CatchmentPanel({ catchment }: { catchment: TrustCatchment }) {
         MSOA. It is a derived aggregate, not an official trust-level IMD file. Quintiles are not
         shown because no published MSOA-level quintile boundary exists for a trust catchment.{' '}
         <Link to="/catchments">Read the method and limits</Link>.
+      </p>
+    </section>
+  );
+}
+
+function LocalCapacityPanel({ capacity }: { capacity: LocalCapacity }) {
+  return (
+    <section className="trust-standards catchment-panel" aria-label="Local capacity">
+      <div className="chart-title">
+        <h2 className="label">Local capacity</h2>
+        <span className="fine">Core catchment · MSOA 2021</span>
+      </div>
+      <div className="catchment-grid local-capacity-grid">
+        <div className="catchment-card is-primary">
+          <span className="label">GP practices</span>
+          <b>{formatNumber(capacity.gp_practices)}</b>
+          <span className="fine">active practices inside the catchment</span>
+          <span className="catchment-use">
+            {capacity.gp_practices_per_100000 !== null
+              ? `${capacity.gp_practices_per_100000.toFixed(1)} per 100,000 residents`
+              : 'Rate not available'}
+          </span>
+        </div>
+        <div className="catchment-card">
+          <span className="label">Care homes</span>
+          <b>{formatNumber(capacity.care_homes_total)}</b>
+          <span className="fine">
+            {formatNumber(capacity.care_homes_nursing)} with nursing,{' '}
+            {formatNumber(capacity.care_homes_residential)} without
+          </span>
+          <span className="catchment-use">{formatNumber(capacity.care_home_beds)} registered beds</span>
+        </div>
+        <div className="catchment-card">
+          <span className="label">Beds per 1,000 aged 75+</span>
+          <b>
+            {capacity.care_home_beds_per_1000_75plus !== null
+              ? capacity.care_home_beds_per_1000_75plus.toFixed(1)
+              : 'Not available'}
+          </b>
+          <span className="fine">
+            acute median{' '}
+            {capacity.care_home_beds_peer_median !== null
+              ? capacity.care_home_beds_peer_median.toFixed(1)
+              : 'not available'}
+          </span>
+          <span className="catchment-use">
+            {capacity.care_home_beds_vs_peer !== null
+              ? `${capacity.care_home_beds_vs_peer > 0 ? '+' : ''}${capacity.care_home_beds_vs_peer.toFixed(1)} vs peer`
+              : 'No peer comparison'}
+          </span>
+        </div>
+        <div className="catchment-card">
+          <span className="label">Community sites</span>
+          <b>{formatNumber(capacity.community_sites)}</b>
+          <span className="fine">CQC community healthcare locations</span>
+          <span className="catchment-use">Inside the same core catchment</span>
+        </div>
+      </div>
+      <p className="capacity-trust-insight">{capacity.insight}</p>
+      <p className="fine catchment-panel-note">
+        {capacity.core_msoa.toLocaleString('en-GB')} core MSOAs. A provider inside a catchment is
+        not capacity reserved for this trust&apos;s patients, and a count is not a quality score.
+        GP practices are all active practices at a postcode in the catchment. GP list sizes by
+        catchment are not published, so practices whose list is mostly inside the catchment are
+        not counted separately.
+      </p>
+      <p className="fine">
+        Sources: CQC care directory with filters (1 December 2026, fetched 12 December 2026); NHS
+        England ODS EPraccur (as at 11 December 2026); ONS mid-2022 MSOA population and November
+        2026 postcode-to-MSOA lookup.{' '}
+        <Link to="/capacity">Read the method and every source</Link>.
       </p>
     </section>
   );
@@ -486,6 +557,8 @@ export function TrustPage({ code: given }: { code?: string } = {}) {
       )}
 
       {data.catchment && <CatchmentPanel catchment={data.catchment} />}
+
+      {data.local_capacity && <LocalCapacityPanel capacity={data.local_capacity} />}
 
       {data.core20_preterm && (
         <section className="trust-standards" aria-label="Core20PLUS5 pre-term births">

@@ -29,8 +29,12 @@ export const CHANGELOG: ChangelogEntry[] = [
     text: 'Finance and workforce: published plan and variance, the deficit override, staffing, sickness and activity per person.',
   },
   {
-    version: APP_VERSION.replace(/\.0$/, ''),
+    version: '1.8',
     text: 'Population health and flow: weighted IMD 2019 catchments, Core20PLUS5 where published, diagnostic and community standards, NCTR and handover concentration, corridor care, and a four-stage flow chain.',
+  },
+  {
+    version: APP_VERSION.replace(/\.0$/, ''),
+    text: 'Local care capacity: GP practices, care homes, beds and community sites counted inside every acute core catchment, a sortable comparator, and a two-sided test of the back-door label against local capacity.',
   },
 ];
 

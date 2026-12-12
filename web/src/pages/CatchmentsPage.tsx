@@ -437,6 +437,68 @@ export function CatchmentsPage() {
         </div>
       </section>
 
+      <section className="catchment-equity" aria-label="Local capacity">
+        <div className="chart-title">
+          <h2 className="label">Local capacity inside the core catchment</h2>
+          <span className="fine">GP practices, care homes and community sites</span>
+        </div>
+        <p>
+          These are counts of published provider locations inside the same core catchment used for
+          the weighted IMD profile. The care-home bed rate uses the population aged 75 and over.
+          They are counts, not capacity available to the trust on a given day.{' '}
+          <Link to="/capacity">Compare every trust and read the test</Link>.
+        </p>
+        <div className="table-wrap">
+          <table className="results-table catchment-table capacity-catchment-table">
+            <thead>
+              <tr>
+                <th scope="col">Trust</th>
+                <th scope="col">GP practices</th>
+                <th scope="col">Care homes with nursing</th>
+                <th scope="col">Care homes without nursing</th>
+                <th scope="col">Care-home beds</th>
+                <th scope="col">Community sites</th>
+              </tr>
+            </thead>
+            <tbody>
+              {available.map((trust) => {
+                const capacity = trust.local_capacity;
+                if (!capacity) return null;
+                return (
+                  <tr key={trust.code}>
+                    <th scope="row" className="catchment-name">
+                      <Link to={`/trusts/${trust.code}`}>{trust.name}</Link>
+                      <span className="mono">{trust.code}</span>
+                    </th>
+                    <td className="num" data-label="GP practices">
+                      {formatNumber(capacity.gp_practices)}
+                    </td>
+                    <td className="num" data-label="Care homes with nursing">
+                      {formatNumber(capacity.care_homes_nursing)}
+                    </td>
+                    <td className="num" data-label="Care homes without nursing">
+                      {formatNumber(capacity.care_homes_residential)}
+                    </td>
+                    <td className="num" data-label="Care-home beds">
+                      {formatNumber(capacity.care_home_beds)}
+                    </td>
+                    <td className="num" data-label="Community sites">
+                      {formatNumber(capacity.community_sites)}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+        <p className="fine">
+          A provider inside a catchment is not the same as capacity available to that trust&apos;s
+          patients. No trust-level care-home occupancy or staffing figure is published, so none
+          is shown. GP practices are all active practices at a postcode in the catchment; a
+          practice list mostly inside the catchment is not published.
+        </p>
+      </section>
+
       <section className="catchment-limits" aria-label="What cannot be computed">
         <div className="chart-title">
           <h2 className="label">What cannot be computed</h2>
