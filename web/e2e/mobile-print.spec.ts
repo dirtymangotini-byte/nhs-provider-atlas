@@ -81,9 +81,9 @@ test('large and empty trust site lists fit a 390px phone', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Sites: 1,071' })).toBeVisible({ timeout: 30_000 });
   const filter = page.getByLabel('Filter sites');
   await expect(filter).toBeVisible();
-  await filter.fill('ALTON');
+  await filter.fill('RW194');
   await expect(page.locator('.sites-table tbody tr')).toHaveCount(1);
-  await expect(page.getByRole('link', { name: 'ALTON COMMUNITY HOSPITAL' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'ALTON COMMUNITY HOSPITAL', exact: true })).toBeVisible();
   const large = await page.evaluate(() => ({
     document: document.documentElement.scrollWidth,
     body: document.body.scrollWidth,
@@ -107,7 +107,7 @@ test('large and empty trust site lists fit a 390px phone', async ({ page }) => {
 test('a site opens its own scope and breadcrumbs up through its trust', async ({ page }) => {
   await page.goto('/#/trusts/RW1');
   await expect(page.getByRole('heading', { name: 'Sites: 1,071' })).toBeVisible({ timeout: 30_000 });
-  await page.locator('.sites-table tbody tr').first().locator('.site-main a').click();
+  await page.locator('.sites-table tbody tr').first().locator('.site-main > a').first().click();
   await expect(page).toHaveURL(/\/providers\?provider=\d+/);
   await expect(page.locator('h1').first()).toBeVisible({ timeout: 30_000 });
   await expect(
