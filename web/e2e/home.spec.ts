@@ -39,7 +39,9 @@ test('look up a trust, and list the trusts from the last area', async ({ page })
   await expect(page.locator('.home-last-area li').first()).toBeVisible();
 
   await page.getByLabel('Trust name or ODS code').fill('Barts Health');
-  const hit = page.getByRole('link', { name: 'Barts Health NHS Trust', exact: true });
+  const hit = page
+    .locator('.home-hits')
+    .getByRole('link', { name: 'Barts Health NHS Trust', exact: true });
   await expect(hit).toBeVisible();
   await hit.click();
   await expect(page).toHaveURL(/\/trusts\/R1H/);
