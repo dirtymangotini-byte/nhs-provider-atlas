@@ -13,6 +13,7 @@ const NAV_GROUPS = [
       ['At a glance', '/at-a-glance'],
       ['Metrics', '/metrics'],
       ['Signals', '/signals'],
+      ['Exceptions', '/exceptions'],
       ['Flow', '/flow'],
       ['Pressure', '/pressure'],
       ['Catchments', '/catchments'],

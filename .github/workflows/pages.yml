@@ -42,6 +42,9 @@ jobs:
       - name: Build the signal charts from the committed trust files
         run: python scripts/export_signals.py --public samples/public/data --out samples/public/data
 
+      - name: Build the tiered exceptions and gate
+        run: python scripts/export_exceptions.py --db data/atlas.db --public samples/public/data
+
       - name: Add the committed trust statistics
         run: |
           mkdir -p web/public/data web/public/downloads

@@ -16,6 +16,8 @@ import { OntologyPage } from './pages/OntologyPage';
 import { PressurePage } from './pages/PressurePage';
 import { SystemDetailPage } from './pages/SystemDetailPage';
 import { SystemsPage } from './pages/SystemsPage';
+import { ExceptionDetailPage } from './pages/ExceptionDetailPage';
+import { ExceptionsPage } from './pages/ExceptionsPage';
 import { ExplorePage } from './pages/ExplorePage';
 import { PostcodePage } from './pages/PostcodePage';
 import { ProviderPage } from './pages/ProviderPage';
@@ -57,6 +59,8 @@ export function App() {
         <Route path="metrics" element={<OntologyPage />} />
         <Route path="signals" element={<SignalsPage />} />
         <Route path="signals/:code/:measure/:rule?" element={<TrustSignalPage />} />
+        <Route path="exceptions" element={<ExceptionsPage />} />
+        <Route path="exceptions/:code/:measure" element={<ExceptionDetailPage />} />
         <Route path="trusts/:code/brief" element={<BriefPage />} />
         <Route path="flow" element={<FlowPage />} />
         <Route path="pressure" element={<PressurePage />} />

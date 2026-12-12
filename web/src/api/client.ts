@@ -1,9 +1,13 @@
 import type {
   Catchments,
   Coverage,
+  DiagnosisPayload,
   DirectoryFile,
   DirectoryIndex,
   Districts,
+  ExceptionSummary,
+  ExceptionTrustDetail,
+  ExceptionsPayload,
   Filters,
   Glance,
   Meta,
@@ -257,9 +261,31 @@ export async function fetchCatchments(): Promise<Catchments> {
   return getJson<Catchments>(`${PUBLIC_BASE}catchments.json`);
 }
 
+export async function fetchExceptions(): Promise<ExceptionsPayload> {
+  return getJson<ExceptionsPayload>(`${PUBLIC_BASE}exceptions.json`);
+}
+
+export async function fetchExceptionSummary(): Promise<ExceptionSummary> {
+  return getJson<ExceptionSummary>(`${PUBLIC_BASE}exceptions-summary.json`);
+}
+
+export async function fetchExceptionTrust(code: string): Promise<ExceptionTrustDetail> {
+  return getJson<ExceptionTrustDetail>(
+    `${PUBLIC_BASE}exceptions/trusts/${encodeURIComponent(code.toUpperCase())}.json`,
+  );
+}
+
+export async function fetchDiagnosis(): Promise<DiagnosisPayload> {
+  return getJson<DiagnosisPayload>(`${PUBLIC_BASE}diagnosis.json`);
+}
+
 export type {
   Catchments,
   Coverage,
+  DiagnosisPayload,
+  ExceptionSummary,
+  ExceptionTrustDetail,
+  ExceptionsPayload,
   Filters,
   Glance,
   Provider,

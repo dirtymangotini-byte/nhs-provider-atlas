@@ -8,7 +8,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { fetchCoverage, fetchSources } from '../api/client';
+import { fetchCoverage, fetchExceptionSummary, fetchSources } from '../api/client';
 import { CHART, chartTone } from '../lib/chartColors';
 import { formatNumber, groupFor, RATING_COLOURS, ratingTone, typeLabel } from '../lib/format';
 import './CoveragePage.css';
@@ -42,6 +42,12 @@ function stamp(value: string | undefined): string {
 export function CoveragePage() {
   const { data: coverage } = useQuery({ queryKey: ['coverage'], queryFn: fetchCoverage });
   const { data: sources } = useQuery({ queryKey: ['sources'], queryFn: fetchSources });
+  const { data: exceptions } = useQuery({
+    queryKey: ['exception-summary'],
+    queryFn: fetchExceptionSummary,
+    staleTime: Infinity,
+    retry: false,
+  });
 
   if (!coverage) {
     return (
@@ -137,6 +143,31 @@ export function CoveragePage() {
               {sources.catchment.meta.licence}
             </a>
             .
+          </p>
+        </section>
+      )}
+
+      {exceptions && (
+        <section className="coverage-catchment" aria-label="Exception queue coverage">
+          <div className="chart-title">
+            <h2 className="label">Diagnostic exception queue</h2>
+            <span className="fine">
+              {exceptions.summary.measures} signal measures · {exceptions.icbs} ICBs ·{' '}
+              {exceptions.regions} regions
+            </span>
+          </div>
+          <p className="coverage-line">
+            <b>{formatNumber(exceptions.summary.rows)}</b> current trust-measure exceptions from
+            the existing stage 2 signals. <b>{formatNumber(exceptions.summary.ready)}</b> pass the
+            hard data-quality gate and <b>{formatNumber(exceptions.summary.held)}</b> are held with
+            the failing check named. No trust is dropped from the counts.
+          </p>
+          <p className="fine">
+            The queue covers {exceptions.summary.trusts} trusts. Held by:{' '}
+            {exceptions.summary.held_by
+              .map((item) => `${item.check} ${formatNumber(item.count)}`)
+              .join(' · ')}
+            . Checks can overlap. <a href="#/exceptions">Open the tiered queue</a>.
           </p>
         </section>
       )}

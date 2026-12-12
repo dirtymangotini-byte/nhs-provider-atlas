@@ -1171,6 +1171,170 @@ export type NoFTrust = {
   };
 };
 
+/* ---------- Stage 4: tiered exceptions and the data-quality gate ---------- */
+
+export type ExceptionCheckStatus = 'pass' | 'fail' | 'not_required' | 'not_available';
+
+export type ExceptionCheck = {
+  key: 'denominator' | 'completeness' | 'coding' | 'estimator';
+  label: string;
+  status: ExceptionCheckStatus;
+  hard: boolean;
+  value: string;
+  note?: string;
+  source: string;
+  source_label: string;
+};
+
+export type ExceptionGate = {
+  status: 'ready' | 'held';
+  held_by: string[];
+  advisory: string[];
+  checks?: ExceptionCheck[];
+};
+
+export type ExceptionRow = {
+  id: string;
+  code: string;
+  name: string;
+  region: string | null;
+  icb: string;
+  icb_name: string;
+  measure: string;
+  label: string;
+  unit: string;
+  higher_is_better: boolean;
+  standard: number | null;
+  period: string;
+  value: number;
+  denominator: number | null;
+  expected: { low: number | null; high: number | null; method: string };
+  z: Record<'mdc' | 'anhoj' | 'ihi', number | null>;
+  rules: Record<'mdc' | 'anhoj' | 'ihi', boolean>;
+  rule_count: number;
+  agreement: 'agree' | 'disagree';
+  direction: 'above' | 'below';
+  magnitude: number;
+  gate: ExceptionGate;
+  signal_url: string;
+  detail_url: string;
+  source: string;
+  charted_trusts?: number | null;
+  detail_file?: string;
+  position?: number;
+};
+
+export type ExceptionScope = {
+  code: string;
+  name: string;
+  region?: string;
+  icb?: string;
+  icb_name?: string;
+  trusts: number;
+  exceptions: number;
+  held: number;
+};
+
+export type ExceptionThreshold = {
+  key: 'denominator' | 'completeness' | 'coding' | 'estimator';
+  label: string;
+  rule: string;
+  source: string;
+  source_label: string;
+  hard: boolean;
+};
+
+export type ExceptionCaveat = {
+  key: string;
+  label: string;
+  text: string;
+  applies: string;
+  source: string;
+  source_label: string;
+};
+
+export type ExceptionsPayload = {
+  generated: string;
+  method: string;
+  thresholds: ExceptionThreshold[];
+  caveats: ExceptionCaveat[];
+  sources: Record<string, string>;
+  summary: {
+    trusts: number;
+    measures: number;
+    rows: number;
+    held: number;
+    ready: number;
+    catchment: {
+      universe: number;
+      meaningful: number;
+      available: number;
+      match_rate: number | null;
+      below_95: number;
+    };
+    trusts_with_exceptions: number;
+    held_by: { check: string; count: number }[];
+  };
+  defaults: { tier: string; region: string | null; icb: string; trust: string };
+  scopes: {
+    national: ExceptionScope;
+    regions: ExceptionScope[];
+    icbs: ExceptionScope[];
+    trusts: ExceptionScope[];
+  };
+  signal_index: { generated: string | null; measures: number; charted_trusts: number };
+  rows: ExceptionRow[];
+  diagnosis_file: string;
+  detail_dir: string;
+};
+
+export type ExceptionSummary = {
+  generated: string;
+  summary: ExceptionsPayload['summary'];
+  national: ExceptionScope;
+  icbs: number;
+  regions: number;
+  detail_dir: string;
+};
+
+export type ExceptionTrustDetail = {
+  code: string;
+  name: string;
+  region: string | null;
+  icb: string;
+  icb_name: string;
+  generated: string;
+  rows: ExceptionRow[];
+  summary: { rows: number; held: number; ready: number };
+  thresholds: ExceptionThreshold[];
+  caveats: ExceptionCaveat[];
+  sources: Record<string, string>;
+  method: string;
+};
+
+export type DiagnosisGroup = {
+  group: string;
+  patients: number;
+  within_standard: number;
+  share: number | null;
+};
+
+export type DiagnosisTrust = {
+  code: string;
+  name: string;
+  period: string;
+  groups: DiagnosisGroup[];
+};
+
+export type DiagnosisPayload = {
+  generated: string;
+  standard: string;
+  source: string;
+  source_label: string;
+  note: string;
+  trusts: Record<string, DiagnosisTrust>;
+};
+
 export type Meta = {
   generated?: string;
   source: string;

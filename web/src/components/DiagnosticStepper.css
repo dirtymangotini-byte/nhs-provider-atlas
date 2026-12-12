@@ -1,0 +1,124 @@
+.route-stepper {
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  padding: var(--space-3) 0 var(--space-4);
+  margin: var(--space-4) 0 var(--space-5);
+}
+
+.route-stepper-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px 20px;
+  flex-wrap: wrap;
+  margin-bottom: var(--space-3);
+}
+
+.route-stepper-head h2 {
+  margin: 0;
+}
+
+.route-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.route-step {
+  min-width: 0;
+  padding: 12px 12px 0 0;
+  border-right: 1px solid var(--rule);
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 8px;
+}
+
+.route-step:last-child {
+  border-right: 0;
+  padding-right: 0;
+}
+
+.route-step + .route-step {
+  padding-left: 12px;
+}
+
+.route-step-number {
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--rule-strong);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.route-step.is-current .route-step-number {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--paper);
+}
+
+.route-step.is-done .route-step-number {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.route-step.is-unbuilt {
+  opacity: 0.62;
+}
+
+.route-step h3 {
+  margin: 0 0 3px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+}
+
+.route-step p {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--ink-3);
+}
+
+.route-step-tag {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.route-step.is-current .route-step-tag,
+.route-step.is-done .route-step-tag {
+  color: var(--accent);
+}
+
+.route-step.is-unbuilt .route-step-tag {
+  color: var(--signal);
+}
+
+@media (max-width: 860px) {
+  .route-steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .route-step,
+  .route-step + .route-step {
+    border-right: 0;
+    border-bottom: 1px solid var(--rule);
+    padding: 10px 0;
+  }
+
+  .route-step:last-child {
+    border-bottom: 0;
+  }
+}
