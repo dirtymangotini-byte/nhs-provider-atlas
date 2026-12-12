@@ -1,0 +1,27 @@
+name: Apply sticky specificity fix
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fetch the bundle
+        run: |
+          curl --fail --location --retry 3 --output /tmp/home-sticky2.tar.gz 'https://filebin.net/nhsatlas-sticky-1797083060/home-sticky2.tar.gz'
+          echo 'cb8c4555ae96e092ebbac1eb1fbc0b38b157bf057e9cbcd2e77c1fe69b00190b  /tmp/home-sticky2.tar.gz' | sha256sum --check
+      - name: Apply the bundle
+        run: |
+          tar --extract --gzip --file /tmp/home-sticky2.tar.gz
+          git config user.name 'dirtymangotini-byte'
+          git config user.email 'dirtymangotini@gmail.com'
+          git add web/src/components/TrustRanking.css
+          git commit -m 'Raise the specificity of the phone sticky ranking header'
+          git push
