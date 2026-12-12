@@ -1,0 +1,65 @@
+name: Apply NOF stage bundle
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  apply:
+    if: contains(github.event.head_commit.message, 'Apply NOF stage bundle')
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Rebuild and apply the bundle
+        run: |
+          cat stage1.part*.b64 > /tmp/stage1.bundle
+          git fetch /tmp/stage1.bundle HEAD
+          git cherry-pick -n FETCH_HEAD
+
+      - name: Install and test Python
+        run: |
+          pip install -e ".[dev]"
+          python -m pytest -q
+
+      - name: Test and typecheck the web app
+        working-directory: web
+        run: |
+          npm ci
+          npm run test
+          npx tsc -b
+
+      - name: Commit the applied changes and remove the bundle
+        run: |
+          rm -f stage1.part*.b64 .github/workflows/apply-nof.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add the NOF metric registry, scoring rules and domain views"
+          git push origin HEAD:main
+
+      - name: Start CI and Pages on the new commit
+        run: |
+          sleep 5
+          gh workflow run ci.yml --ref main
+          gh workflow run pages.yml --ref main
