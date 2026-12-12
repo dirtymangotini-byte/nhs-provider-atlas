@@ -158,8 +158,8 @@ export function CoveragePage() {
           </div>
           <p className="coverage-line">
             <b>{formatNumber(exceptions.summary.rows)}</b> current trust-measure exceptions from
-            the existing stage 2 signals. <b>{formatNumber(exceptions.summary.ready)}</b> pass the
-            hard data-quality gate and <b>{formatNumber(exceptions.summary.held)}</b> are held with
+            the existing stage 2 signals. <b>{formatNumber(exceptions.summary.ready)}</b> are not
+            held by a hard failure and <b>{formatNumber(exceptions.summary.held)}</b> are held with
             the failing check named. No trust is dropped from the counts.
           </p>
           <p className="fine">
