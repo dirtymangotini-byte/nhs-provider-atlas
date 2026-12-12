@@ -220,10 +220,13 @@
     font-size: 9.5px;
   }
 
-  .rank-table th {
+  .rank-table.results-table thead th {
     position: sticky;
     top: var(--sticky-rule-top);
     z-index: 3;
+  }
+
+  .rank-table th {
     font-size: 8.5px;
   }
 }
