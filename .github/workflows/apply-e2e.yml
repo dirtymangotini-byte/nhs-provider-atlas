@@ -1,0 +1,27 @@
+name: Apply end-to-end fix
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fetch the bundle
+        run: |
+          curl --fail --location --retry 3 --output /tmp/e2e.tar.gz 'https://filebin.net/nhsatlas-e2efix2-1797077489/e2e-fix2.tar.gz'
+          echo '6ac1d5e59e7afdba6bf612aec487a5d1271fde71debd391ca4fe300838c96f33  /tmp/e2e.tar.gz' | sha256sum --check
+      - name: Apply the bundle
+        run: |
+          tar --extract --gzip --file /tmp/e2e.tar.gz
+          git config user.name 'dirtymangotini-byte'
+          git config user.email 'dirtymangotini@gmail.com'
+          git add -A -- . ':!.github'
+          git commit -m 'Disambiguate the search fields in the end-to-end tests'
+          git push
