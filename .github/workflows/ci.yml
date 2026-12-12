@@ -22,6 +22,9 @@ jobs:
       - name: Tests
         run: python -m pytest
 
+      - name: Source shape smoke test on committed samples
+        run: python scripts/fetch_sources.py --samples
+
       - name: Offline pipeline from committed samples
         run: python -m atlas.ingest --out data/atlas.db --samples
 

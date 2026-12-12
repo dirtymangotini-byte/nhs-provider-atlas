@@ -53,6 +53,7 @@ def series_from_public(public_dir: Path) -> tuple[dict[str, Any], dict[str, str]
         ("rtt_waiting_list", "__rtt"),
         ("beds_available", "__beds"),
         ("diagnostics_waiting_list", "__diag"),
+        ("chs_waiting_list", "__chs"),
     ):
         if source in series:
             series[target] = {

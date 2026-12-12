@@ -233,6 +233,13 @@ def _read_xlsx(path: Path) -> list[Grid]:
     grids: list[Grid] = []
     try:
         for sheet in workbook.worksheets:
+            # Some published workbooks carry a stale 1x1 dimension record even
+            # though the sheet has data. Reset it so read-only mode sees every
+            # cell rather than silently returning one column.
+            try:
+                sheet.reset_dimensions()
+            except AttributeError:
+                pass
             rows = [list(row) for row in sheet.iter_rows(values_only=True)]
             grids.append(Grid(sheet=sheet.title, rows=rows))
     finally:

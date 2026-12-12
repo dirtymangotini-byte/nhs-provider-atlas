@@ -16,6 +16,7 @@ import type {
   ScopeSearchRow,
   SignalIndex,
   SiteIndex,
+  Sources,
   SystemDetail,
   TrustDetail,
   TrustMeasure,
@@ -177,7 +178,14 @@ export function fetchParents(): Promise<Record<string, [string, string]>> {
 }
 
 export async function fetchCoverage(): Promise<Coverage> {
-  if (mode === 'live') return getJson<Coverage>(`${API_URL}/coverage`);
+  if (mode === 'live') {
+    try {
+      return await getJson<Coverage>(`${API_URL}/coverage`);
+    } catch {
+      // The dev server can run the static build without the Python API.
+      return getJson<Coverage>(`${DATA_BASE}coverage.json`);
+    }
+  }
   return getJson<Coverage>(`${DATA_BASE}coverage.json`);
 }
 
@@ -240,6 +248,10 @@ export async function fetchDistricts(): Promise<Districts> {
   return getJson<Districts>(`${PUBLIC_BASE}districts.json`);
 }
 
+export async function fetchSources(): Promise<Sources> {
+  return getJson<Sources>(`${PUBLIC_BASE}sources.json`);
+}
+
 export type {
   Coverage,
   Filters,
@@ -257,4 +269,5 @@ export type {
   TrustMeasure,
   TrustSignals,
   Districts,
+  Sources,
 };

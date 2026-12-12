@@ -223,7 +223,7 @@ def test_write_public_outputs_index_and_trust_file(conn: sqlite3.Connection, tmp
     index = json.loads((tmp_path / "data" / "index.json").read_text())
     assert index["trust_count"] == 1
     assert index["trusts"][0]["name"] == "Example NHS Trust"
-    assert index["coverage"]["parsed_areas"] == 14
+    assert index["coverage"]["parsed_areas"] == 1
     detail = json.loads((tmp_path / "data" / "trusts" / "RC1.json").read_text())
     assert detail["name"] == "Example NHS Trust"
     assert detail["standards"][0]["met"] is True

@@ -61,6 +61,48 @@ export type Coverage = {
   unrated_note?: string;
 };
 
+export type SourceWorkArea = {
+  dataset: string;
+  title: string;
+  page_url: string;
+  status: 'ingested' | 'rejected' | 'not ingested' | string;
+  level: string;
+  cadence: string;
+  trusts: number;
+  facts: number;
+  latest: string;
+  last_refresh: string;
+  reason: string;
+};
+
+export type SourceMeasure = {
+  key: string;
+  label: string;
+  unit: string;
+  dataset: string;
+  trusts: number;
+  points: number;
+  months: number;
+  first: string;
+  last: string;
+  gaps: { after: string; before: string; months_missing: number }[];
+};
+
+export type Sources = {
+  generated: string;
+  work_areas: SourceWorkArea[];
+  measures: SourceMeasure[];
+  nof: {
+    registry?: number;
+    nof?: number;
+    nof_held?: number;
+    nof_missing?: number;
+    scored_metrics?: number;
+    trusts?: number;
+  };
+  note: string;
+};
+
 export type DirectoryFileRef = {
   type: string;
   slug: string;

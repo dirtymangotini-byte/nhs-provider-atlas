@@ -50,6 +50,54 @@
   white-space: nowrap;
 }
 
+.coverage-data {
+  margin-top: var(--space-6);
+}
+
+.coverage-data-table {
+  min-width: 720px;
+}
+
+.coverage-data-table th[scope='row'] {
+  font-weight: 450;
+  text-align: left;
+  min-width: 190px;
+}
+
+.coverage-data-table td,
+.coverage-data-table th {
+  vertical-align: top;
+}
+
+.coverage-reason {
+  display: block;
+  margin-top: 3px;
+  max-width: 46ch;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--ink-3);
+}
+
+.source-status {
+  display: inline-block;
+  padding: 1px 6px;
+  border: 1px solid var(--rule);
+  font-size: 11px;
+  line-height: 1.6;
+  white-space: nowrap;
+  text-transform: capitalize;
+}
+
+.source-status.is-ingested {
+  border-color: var(--signal);
+  color: var(--signal);
+}
+
+.source-status.is-rejected {
+  color: var(--ink-3);
+  border-style: dashed;
+}
+
 .coverage-mix-note {
   margin-top: 8px;
   max-width: 62ch;

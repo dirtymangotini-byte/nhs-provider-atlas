@@ -8,7 +8,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { fetchCoverage } from '../api/client';
+import { fetchCoverage, fetchSources } from '../api/client';
 import { CHART, chartTone } from '../lib/chartColors';
 import { formatNumber, groupFor, RATING_COLOURS, ratingTone, typeLabel } from '../lib/format';
 import './CoveragePage.css';
@@ -28,8 +28,20 @@ function longDate(iso: string | undefined): string | null {
   });
 }
 
+function stamp(value: string | undefined): string {
+  if (!value) return '—';
+  const parsed = new Date(value);
+  if (Number.isNaN(parsed.getTime())) return value;
+  return parsed.toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  });
+}
+
 export function CoveragePage() {
   const { data: coverage } = useQuery({ queryKey: ['coverage'], queryFn: fetchCoverage });
+  const { data: sources } = useQuery({ queryKey: ['sources'], queryFn: fetchSources });
 
   if (!coverage) {
     return (
@@ -92,6 +104,105 @@ export function CoveragePage() {
           <p className="coverage-refreshed">Directory refreshed {refreshed}.</p>
         )}
       </header>
+
+      {sources && (
+        <>
+          <section className="chart-block coverage-data" aria-label="Data sources held">
+            <div className="chart-title">
+              <h2 className="label">What this build actually holds</h2>
+              <span className="fine">
+                {sources.work_areas.filter((row) => row.status === 'ingested').length} of{' '}
+                {sources.work_areas.length} work areas ingested
+              </span>
+            </div>
+            <p className="coverage-line">
+              <b>{sources.nof.nof_held ?? 0}</b> of{' '}
+              <b>{sources.nof.nof ?? 86}</b> Oversight Framework measures have a trust-level
+              series. The other{' '}
+              <b>{sources.nof.nof_missing ?? 0}</b> stay held-not-available and never enter an
+              average. A work area marked rejected was checked and could not be joined honestly.
+            </p>
+            <div className="table-wrap">
+              <table className="results-table coverage-data-table">
+                <caption className="fine">Every NHS England statistics work area in the crawl.</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Work area</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Level</th>
+                    <th scope="col">Cadence</th>
+                    <th scope="col">Trusts</th>
+                    <th scope="col">Latest</th>
+                    <th scope="col">Last refresh</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {sources.work_areas.map((row) => (
+                    <tr key={row.dataset}>
+                      <th scope="row">
+                        {row.page_url ? (
+                          <a href={row.page_url} target="_blank" rel="noreferrer">
+                            {row.title}
+                          </a>
+                        ) : (
+                          row.title
+                        )}
+                        {row.reason && <span className="coverage-reason">{row.reason}</span>}
+                      </th>
+                      <td>
+                        <span className={`source-status is-${row.status.replace(/\s+/g, '-')}`}>
+                          {row.status}
+                        </span>
+                      </td>
+                      <td>{row.level || '—'}</td>
+                      <td>{row.cadence || '—'}</td>
+                      <td className="num">{row.trusts || '—'}</td>
+                      <td>{row.latest || '—'}</td>
+                      <td>{stamp(row.last_refresh)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section className="chart-block" aria-label="Measure coverage">
+            <div className="chart-title">
+              <h2 className="label">Coverage by measure</h2>
+              <span className="fine">{sources.measures.length} trust-level series</span>
+            </div>
+            <div className="table-wrap">
+              <table className="results-table coverage-data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Measure</th>
+                    <th scope="col">Unit</th>
+                    <th scope="col">Trusts</th>
+                    <th scope="col">Months</th>
+                    <th scope="col">First</th>
+                    <th scope="col">Latest</th>
+                    <th scope="col">Gaps</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {sources.measures.map((row) => (
+                    <tr key={row.key}>
+                      <th scope="row">{row.label}</th>
+                      <td>{row.unit}</td>
+                      <td className="num">{row.trusts}</td>
+                      <td className="num">{row.months}</td>
+                      <td>{row.first || '—'}</td>
+                      <td>{row.last || '—'}</td>
+                      <td>{row.gaps.length ? `${row.gaps.length} gap${row.gaps.length === 1 ? '' : 's'}` : 'none'}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="fine coverage-mix-note">{sources.note}</p>
+          </section>
+        </>
+      )}
 
       <section className="coverage-unrated" aria-label="Providers without a rating">
         <h2 className="label">{formatNumber(unrated)} providers have no CQC overall rating</h2>

@@ -1237,3 +1237,126 @@ RYR,University Hospitals Sussex NHS Foundation Trust,2026-08,cancer_62d,Cancer 6
 RYR,University Hospitals Sussex NHS Foundation Trust,2026-09,cancer_62d,Cancer 62-day standard,62.8,%
 RYX,Central London Community Healthcare NHS Trust,2025-04,cancer_62d,Cancer 62-day standard,0.0,%
 RYX,Central London Community Healthcare NHS Trust,2026-04,cancer_62d,Cancer 62-day standard,100.0,%
+R0A,Manchester University NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,81.0,%
+R0B,South Tyneside And Sunderland NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,81.5,%
+R0D,University Hospitals Dorset NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,76.8,%
+R1F,Isle Of Wight NHS Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,81.0,%
+R1H,Barts Health NHS Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,82.2,%
+R1K,London North West University Healthcare NHS Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,81.4,%
+RA2,Royal Surrey NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,82.3,%
+RA7,Bristol NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,78.9,%
+RA9,Torbay And South Devon NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,74.3,%
+RAE,Bradford Teaching Hospitals NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,78.4,%
+RAJ,Mid And South Essex NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,63.3,%
+RAL,Royal Free London NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,78.8,%
+RAS,The Hillingdon Hospitals NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,80.0,%
+RAX,Kingston And Richmond NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,84.2,%
+RBD,Dorset County Hospital NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,77.1,%
+RBK,Walsall Healthcare NHS Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,84.1,%
+RBL,Wirral University Teaching Hospital NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,71.7,%
+RBN,Mersey And West Lancashire Teaching Hospitals NHS Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,76.4,%
+RBS,Alder Hey Children's NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,100.0,%
+RBT,Mid Cheshire Hospitals NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,76.6,%
+RC9,Bedfordshire Hospitals NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,78.1,%
+RCB,York And Scarborough Teaching Hospitals NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,66.2,%
+RCD,Harrogate And District NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,82.1,%
+RCF,Airedale NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,79.9,%
+RCU,Sheffield Children's NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,92.0,%
+RCX,"The Queen Elizabeth Hospital, King's Lynn, NHS Foundation Trust",2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,69.2,%
+RD1,Royal United Hospitals Bath NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,72.0,%
+RD8,Milton Keynes University Hospital NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,75.6,%
+RDE,East Suffolk And North Essex NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,69.4,%
+RDU,Frimley Health NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,79.9,%
+REF,Royal Cornwall Hospitals NHS Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,77.8,%
+REM,Liverpool University Hospitals NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,77.2,%
+REP,Liverpool Women's NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,67.9,%
+RF4,"Barking, Havering And Redbridge University Hospitals NHS Trust",2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,72.9,%
+RFF,Barnsley Hospital NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,80.3,%
+RFR,The Rotherham NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,85.1,%
+RFS,Chesterfield Royal Hospital NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,74.5,%
+RGN,North West Anglia NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,82.9,%
+RGP,James Paget University Hospitals NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,74.8,%
+RGR,West Suffolk NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,78.5,%
+RGT,Cambridge University Hospitals NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,85.1,%
+RH5,Somerset NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,78.4,%
+RH8,Royal Devon University Healthcare NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,81.9,%
+RHM,University Hospital Southampton NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,79.4,%
+RHQ,Sheffield Teaching Hospitals NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,75.5,%
+RHU,Portsmouth Hospitals University NHS Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,68.2,%
+RHW,Royal Berkshire NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,83.4,%
+RJ1,Guy's And St Thomas' NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,82.9,%
+RJ2,Lewisham And Greenwich NHS Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,77.9,%
+RJ6,Croydon Health Services NHS Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,77.5,%
+RJ7,St George's University Hospitals NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,79.0,%
+RJC,South Warwickshire University NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,79.0,%
+RJE,University Hospitals Of North Midlands NHS Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,77.2,%
+RJL,Northern Lincolnshire And Goole NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,69.8,%
+RJN,East Cheshire NHS Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,77.3,%
+RJR,Countess Of Chester Hospital NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,80.1,%
+RJZ,King's College Hospital NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,75.6,%
+RK5,Sherwood Forest Hospitals NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,82.3,%
+RK9,University Hospitals Plymouth NHS Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,80.5,%
+RKB,University Hospitals Coventry And Warwickshire NHS Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,83.0,%
+RKE,Whittington Health NHS Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,85.9,%
+RL4,The Royal Wolverhampton NHS Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,80.1,%
+RLQ,Wye Valley NHS Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,83.6,%
+RLT,George Eliot Hospital NHS Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,80.0,%
+RM1,Norfolk And Norwich University Hospitals NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,81.5,%
+RM3,Northern Care Alliance NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,76.0,%
+RMC,Bolton NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,84.2,%
+RMP,Tameside And Glossop Integrated Care NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,82.4,%
+RN3,Great Western Hospitals NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,71.6,%
+RN5,Hampshire Hospitals NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,71.0,%
+RN7,Dartford And Gravesham NHS Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,78.1,%
+RNA,The Dudley Group NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,84.7,%
+RNN,North Cumbria Integrated Care NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,59.9,%
+RNQ,Kettering General Hospital NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,64.9,%
+RNS,Northampton General Hospital NHS Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,70.1,%
+RNZ,Salisbury NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,76.9,%
+RP5,Doncaster And Bassetlaw Teaching Hospitals NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,81.7,%
+RP6,Moorfields Eye Hospital NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,71.4,%
+RPA,Medway NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,77.0,%
+RPC,Queen Victoria Hospital NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,82.4,%
+RQ3,Birmingham Women's And Children's NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,79.2,%
+RQM,Chelsea And Westminster Hospital NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,79.8,%
+RQW,The Princess Alexandra Hospital NHS Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,76.9,%
+RQX,Homerton Healthcare NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,83.2,%
+RR7,Gateshead Health NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,63.6,%
+RR8,Leeds Teaching Hospitals NHS Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,77.7,%
+RRF,"Wrightington, Wigan And Leigh Teaching Hospitals NHS Foundation Trust",2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,76.8,%
+RRK,University Hospitals Birmingham NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,81.4,%
+RRV,University College London Hospitals NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,84.5,%
+RTD,The Newcastle Upon Tyne Hospitals NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,73.3,%
+RTE,Gloucestershire Hospitals NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,71.0,%
+RTF,Northumbria Healthcare NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,84.9,%
+RTG,University Hospitals Of Derby And Burton NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,74.4,%
+RTH,Oxford University Hospitals NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,80.8,%
+RTK,Ashford And St Peter's Hospitals NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,79.7,%
+RTP,Surrey And Sussex Healthcare NHS Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,81.1,%
+RTR,South Tees Hospitals NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,77.8,%
+RTX,University Hospitals Of Morecambe Bay NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,76.8,%
+RVR,Epsom And St Helier University Hospitals NHS Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,78.9,%
+RVV,East Kent Hospitals University NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,72.3,%
+RVW,North Tees And Hartlepool NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,78.6,%
+RWA,Hull University Teaching Hospitals NHS Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,66.0,%
+RWD,United Lincolnshire Teaching Hospitals NHS Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,72.1,%
+RWE,University Hospitals Of Leicester NHS Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,69.4,%
+RWF,Maidstone And Tunbridge Wells NHS Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,82.0,%
+RWG,West Hertfordshire Teaching Hospitals NHS Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,82.5,%
+RWH,East And North Hertfordshire Teaching NHS Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,77.1,%
+RWJ,Stockport NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,83.6,%
+RWP,Worcestershire Acute Hospitals NHS Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,74.9,%
+RWW,North Cheshire And Mersey NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,78.2,%
+RWY,Calderdale And Huddersfield NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,79.2,%
+RX1,Nottingham University Hospitals NHS Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,60.2,%
+RXC,East Sussex Healthcare NHS Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,83.4,%
+RXF,Mid Yorkshire Teaching NHS Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,82.7,%
+RXK,Sandwell And West Birmingham Hospitals NHS Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,76.4,%
+RXL,Blackpool Teaching Hospitals NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,67.7,%
+RXN,Lancashire Teaching Hospitals NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,79.2,%
+RXP,County Durham And Darlington NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,60.7,%
+RXQ,Buckinghamshire Healthcare NHS Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,78.9,%
+RXR,East Lancashire Hospitals NHS Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,77.9,%
+RXW,The Shrewsbury And Telford Hospital NHS Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,83.4,%
+RYJ,Imperial College Healthcare NHS Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,82.8,%
+RYR,University Hospitals Sussex NHS Foundation Trust,2025-04,cancer_28_day,Cancer 28-day faster diagnosis standard,77.3,%

@@ -37,6 +37,13 @@ BEDS = "bed-availability-and-occupancy"
 DISCHARGE = "discharge-delays"
 CANCELLED = "cancelled-elective-operations"
 VIRTUAL = "virtual-ward"
+AQI = "ambulance-quality-indicators"
+CHS = "community-health-services-waiting-lists"
+IMAGING = "diagnostic-imaging-dataset"
+TT = "nhs-talking-therapies"
+MATERNITY = "maternity-services-monthly-statistics"
+PRESCRIBING = "hospital-prescribing"
+SAFETY = "patient-safety"
 
 DTA_FOUR_HOURS = (
     "Emergency Admissions / Number of patients spending >4 hours "
@@ -261,6 +268,230 @@ MEASURES: tuple[dict[str, Any], ...] = (
         "dataset": CANCELLED,
         "comparison": "month",
     },
+    {
+        "key": "ambulance_c2_minutes",
+        "label": "Ambulance Category 2 mean response time",
+        "short": "Ambulance C2 response",
+        "unit": "minutes",
+        "higher_is_better": False,
+        "standard": 18.0,
+        "standard_label": "NHS standard: Category 2 mean response within 18 minutes",
+        "dataset": AQI,
+        "comparison": "month",
+        "note": (
+            "Category 2 calls are serious conditions such as stroke or chest pain. "
+            "This measure is published for ambulance trusts, which are outside the "
+            "acute A&E trust universe used for scoring."
+        ),
+    },
+    {
+        "key": "chs_waiting_list",
+        "label": "Patients waiting for community health services",
+        "short": "Community waiting list",
+        "unit": "patients",
+        "higher_is_better": False,
+        "standard": None,
+        "standard_label": None,
+        "dataset": CHS,
+        "comparison": "month",
+        "note": (
+            "Total list across the community services a provider reports. A trust that does not run community services does not appear."
+        ),
+    },
+    {
+        "key": "chs_within_18_weeks",
+        "label": "Community patients waiting within 18 weeks",
+        "short": "Community within 18 weeks",
+        "unit": "%",
+        "higher_is_better": True,
+        "standard": None,
+        "standard_label": None,
+        "dataset": CHS,
+        "comparison": "month",
+        "note": (
+            "Share of the community waiting list in the 0-1, 1-2, 2-4, 4-12 and "
+            "12-18 week bands. The 95% by March 2029 ambition is not yet a current "
+            "national standard, so the atlas does not score against it."
+        ),
+    },
+    {
+        "key": "chs_over_52_weeks",
+        "label": "Community patients waiting over 52 weeks",
+        "short": "Community over 52 weeks",
+        "unit": "%",
+        "higher_is_better": False,
+        "standard": None,
+        "standard_label": None,
+        "dataset": CHS,
+        "comparison": "month",
+    },
+    {
+        "key": "chs_community_nursing",
+        "label": "Patients waiting for community nursing",
+        "short": "Community nursing list",
+        "unit": "patients",
+        "higher_is_better": False,
+        "standard": None,
+        "standard_label": None,
+        "dataset": CHS,
+        "comparison": "month",
+        "note": "The community nursing service column inside the provider table.",
+    },
+    {
+        "key": "cancer_28_day",
+        "label": "Cancer 28-day faster diagnosis standard",
+        "short": "Cancer 28 days",
+        "unit": "%",
+        "higher_is_better": True,
+        "standard": 75.0,
+        "standard_label": "NHS standard: 75% of patients told cancer is ruled out or diagnosed within 28 days",
+        "dataset": CANCER,
+        "comparison": "month",
+        "note": (
+            "Faster diagnosis standard across all suspected-cancer routes. The "
+            "numerator and denominator are summed over the published FDS rows."
+        ),
+    },
+    {
+        "key": "imaging_exams",
+        "label": "Diagnostic imaging exams",
+        "short": "Imaging exams",
+        "unit": "exams",
+        "higher_is_better": False,
+        "standard": None,
+        "standard_label": None,
+        "dataset": IMAGING,
+        "comparison": "month",
+        "note": "All imaging modalities combined, from the 'all' row.",
+    },
+    {
+        "key": "imaging_ct",
+        "label": "CT scans",
+        "short": "CT scans",
+        "unit": "exams",
+        "higher_is_better": False,
+        "standard": None,
+        "standard_label": None,
+        "dataset": IMAGING,
+        "comparison": "month",
+    },
+    {
+        "key": "imaging_mri",
+        "label": "MRI scans",
+        "short": "MRI scans",
+        "unit": "exams",
+        "higher_is_better": False,
+        "standard": None,
+        "standard_label": None,
+        "dataset": IMAGING,
+        "comparison": "month",
+    },
+    {
+        "key": "imaging_ultrasound",
+        "label": "Ultrasound scans",
+        "short": "Ultrasound",
+        "unit": "exams",
+        "higher_is_better": False,
+        "standard": None,
+        "standard_label": None,
+        "dataset": IMAGING,
+        "comparison": "month",
+    },
+    {
+        "key": "imaging_nuclear",
+        "label": "Nuclear medicine scans",
+        "short": "Nuclear medicine",
+        "unit": "exams",
+        "higher_is_better": False,
+        "standard": None,
+        "standard_label": None,
+        "dataset": IMAGING,
+        "comparison": "month",
+    },
+    {
+        "key": "tt_reliable_recovery",
+        "label": "NHS Talking Therapies reliable recovery",
+        "short": "Talking Therapies recovery",
+        "unit": "%",
+        "higher_is_better": True,
+        "standard": 50.0,
+        "standard_label": "NHS Talking Therapies manual: 50% reliable recovery target",
+        "dataset": TT,
+        "comparison": "month",
+        "note": (
+            "Share of finished courses with reliable improvement and recovery. "
+            "Probation and voluntary-sector providers are not NHS trusts."
+        ),
+    },
+    {
+        "key": "tt_referrals",
+        "label": "NHS Talking Therapies referrals",
+        "short": "Talking Therapies referrals",
+        "unit": "referrals",
+        "higher_is_better": True,
+        "standard": None,
+        "standard_label": None,
+        "dataset": TT,
+        "comparison": "month",
+    },
+    {
+        "key": "maternity_deliveries",
+        "label": "Maternity deliveries",
+        "short": "Deliveries",
+        "unit": "deliveries",
+        "higher_is_better": True,
+        "standard": None,
+        "standard_label": None,
+        "dataset": MATERNITY,
+        "comparison": "month",
+    },
+    {
+        "key": "hospital_prescribing_items",
+        "label": "Hospital prescribing items dispensed in the community",
+        "short": "Hospital prescribing",
+        "unit": "items",
+        "higher_is_better": False,
+        "standard": None,
+        "standard_label": None,
+        "dataset": PRESCRIBING,
+        "comparison": "month",
+    },
+    {
+        "key": "safety_incidents",
+        "label": "Patient safety incidents reported",
+        "short": "Safety incidents",
+        "unit": "incidents",
+        "higher_is_better": True,
+        "standard": None,
+        "standard_label": None,
+        "dataset": SAFETY,
+        "comparison": "quarter",
+        "note": (
+            "A count of reported incidents, not a rate. More reporting can mean a stronger safety culture, so this is shown as context, not a target."
+        ),
+    },
+    {
+        "key": "safety_harm_incidents",
+        "label": "Patient safety incidents with moderate, severe or fatal harm",
+        "short": "Harm incidents",
+        "unit": "incidents",
+        "higher_is_better": False,
+        "standard": None,
+        "standard_label": None,
+        "dataset": SAFETY,
+        "comparison": "quarter",
+    },
+    {
+        "key": "safety_median_lag",
+        "label": "Median days to report a patient safety incident",
+        "short": "Safety reporting lag",
+        "unit": "days",
+        "higher_is_better": False,
+        "standard": None,
+        "standard_label": None,
+        "dataset": SAFETY,
+        "comparison": "quarter",
+    },
 )
 
 STANDARDS: tuple[dict[str, Any], ...] = (
@@ -288,6 +519,22 @@ STANDARDS: tuple[dict[str, Any], ...] = (
         "unit": "%",
         "basis": "NHS standard: 85% of patients treated within 62 days of an urgent referral.",
     },
+    {
+        "key": "cancer_28_day",
+        "label": "Cancer 28-day faster diagnosis",
+        "measure": "cancer_28_day",
+        "threshold": 75.0,
+        "unit": "%",
+        "basis": "NHS standard: 75% of patients told cancer is ruled out or diagnosed within 28 days.",
+    },
+    {
+        "key": "tt_reliable_recovery",
+        "label": "Talking Therapies reliable recovery",
+        "measure": "tt_reliable_recovery",
+        "threshold": 50.0,
+        "unit": "%",
+        "basis": "NHS Talking Therapies manual: 50% reliable recovery target.",
+    },
 )
 
 DATASETS: dict[str, dict[str, str]] = {
@@ -298,6 +545,13 @@ DATASETS: dict[str, dict[str, str]] = {
     BEDS: {"label": "Bed availability and occupancy", "csv": "beds.csv"},
     DISCHARGE: {"label": "Discharge delays", "csv": "discharge.csv"},
     CANCELLED: {"label": "Cancelled elective operations", "csv": "cancelled.csv"},
+    AQI: {"label": "Ambulance quality indicators", "csv": ""},
+    CHS: {"label": "Community health services waiting lists", "csv": ""},
+    IMAGING: {"label": "Diagnostic imaging dataset", "csv": ""},
+    TT: {"label": "NHS Talking Therapies monthly statistics", "csv": ""},
+    MATERNITY: {"label": "Maternity services monthly statistics", "csv": ""},
+    PRESCRIBING: {"label": "Hospital prescribing dispensed in the community", "csv": ""},
+    SAFETY: {"label": "Patient safety event data", "csv": ""},
 }
 
 EXTRA_LABELS = {
@@ -427,6 +681,10 @@ def build_series(conn: sqlite3.Connection, codes: Iterable[str]) -> Series:
     cancer_patients = _sums(conn, CANCER, "cancer_patients", "62D | ALL CANCERS")
     cancer_within = _sums(conn, CANCER, "cancer_within_standard", "62D | ALL CANCERS")
     series["cancer_62d"] = _by_period(_ratios(cancer_within, cancer_patients), codes)
+    cancer28_patients = _sums(conn, CANCER, "cancer_patients", "FDS | ALL CANCERS | %")
+    cancer28_within = _sums(conn, CANCER, "cancer_within_standard", "FDS | ALL CANCERS | %")
+    series["cancer_28_day"] = _by_period(_ratios(cancer28_within, cancer28_patients), codes)
+    series["__cancer_fds"] = cancer28_patients
 
     diag_total = _sums(conn, DIAG, "diagnostic_waiting_list", "%Total Waiting List")
     diag_six = _sums(conn, DIAG, "diagnostic_waiting_list", "%Number waiting 6+ Weeks")
@@ -454,6 +712,52 @@ def build_series(conn: sqlite3.Connection, codes: Iterable[str]) -> Series:
     series["void_share"] = _by_period(_ratios(void_beds, beds_available), codes)
     series["cancelled_operations"] = _by_period(
         _sums(conn, CANCELLED, "elective_operations_cancelled_last_minute", "%"), codes
+    )
+
+    series["ambulance_c2_minutes"] = _by_period(
+        _average(conn, AQI, "ambulance_c2_minutes"), codes
+    )
+    chs_total = _sums(conn, CHS, "chs_waiting_list", "%")
+    chs_within = _sums(conn, CHS, "chs_within_18_weeks", "%")
+    chs_over52 = _sums(conn, CHS, "chs_over_52_weeks", "%")
+    series["chs_waiting_list"] = _by_period(chs_total, codes)
+    series["chs_within_18_weeks"] = _by_period(_ratios(chs_within, chs_total), codes)
+    series["chs_over_52_weeks"] = _by_period(_ratios(chs_over52, chs_total), codes)
+    series["chs_community_nursing"] = _by_period(
+        _sums(conn, CHS, "chs_community_nursing", "%"), codes
+    )
+    series["__chs"] = chs_total
+    series["imaging_exams"] = _by_period(
+        _sums(conn, IMAGING, "diagnostic_imaging_exams", "all"), codes
+    )
+    series["imaging_ct"] = _by_period(
+        _sums(conn, IMAGING, "diagnostic_imaging_exams", "Computerized Axial Tomography"), codes
+    )
+    series["imaging_mri"] = _by_period(
+        _sums(conn, IMAGING, "diagnostic_imaging_exams", "Magnetic Resonance Imaging"), codes
+    )
+    series["imaging_ultrasound"] = _by_period(
+        _sums(conn, IMAGING, "diagnostic_imaging_exams", "Diagnostic Ultrasonography"), codes
+    )
+    series["imaging_nuclear"] = _by_period(
+        _sums(conn, IMAGING, "diagnostic_imaging_exams", "Nuclear Medicine Procedure"), codes
+    )
+    series["tt_reliable_recovery"] = _by_period(
+        _average(conn, TT, "tt_reliable_recovery"), codes
+    )
+    series["tt_referrals"] = _by_period(_sums(conn, TT, "tt_referrals", "%"), codes)
+    series["maternity_deliveries"] = _by_period(
+        _sums(conn, MATERNITY, "maternity_deliveries", "TotalDeliveries"), codes
+    )
+    series["hospital_prescribing_items"] = _by_period(
+        _sums(conn, PRESCRIBING, "hospital_prescribing_items", "%"), codes
+    )
+    series["safety_incidents"] = _by_period(_sums(conn, SAFETY, "safety_incidents", "%"), codes)
+    series["safety_harm_incidents"] = _by_period(
+        _sums(conn, SAFETY, "safety_harm_incidents", "%"), codes
+    )
+    series["safety_median_lag"] = _by_period(
+        _average(conn, SAFETY, "safety_median_lag"), codes
     )
 
     # Denominator and numerator series for funnels, flow and pressure. The keys
@@ -971,12 +1275,18 @@ def site_index(
         "standards": [dict(rule) for rule in STANDARDS],
         "sites": site_meta or {},
         "coverage": {
-            "parsed_areas": 14,
-            "total_areas": 65,
+            "parsed_areas": int(
+                conn.execute(
+                    "SELECT COUNT(DISTINCT dataset) FROM facts WHERE org_code != ''"
+                ).fetchone()[0]
+            ),
+            "total_areas": int(
+                conn.execute("SELECT COUNT(*) FROM stats_page WHERE depth = 1").fetchone()[0]
+            ),
             "note": (
-                "14 of the 65 NHS England statistics work areas have a parser here. "
-                "The other 51 are catalogued but not loaded, so no trust figures from "
-                "them appear on this site."
+                "This counts work areas with parsed trust or provider rows in this "
+                "build, not every file in the area. The coverage page lists each "
+                "area and each measure, including the ones not ingested."
             ),
         },
         "datasets": dataset_metadata(conn, series, sorted(names)),
@@ -1340,6 +1650,8 @@ def write_public(
 
     csv_rows = 0
     for dataset, info in DATASETS.items():
+        if not info.get("csv"):
+            continue
         csv_rows += write_csv(out / "downloads" / info["csv"], dataset, series, names)
 
     sizes = {

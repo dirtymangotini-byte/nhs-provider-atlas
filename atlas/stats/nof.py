@@ -167,13 +167,13 @@ NOF_METRICS: tuple[dict[str, Any], ...] = (
     _metric("rtt_18_weeks", "Patients waiting up to 18 weeks for care", "access", "Trusts", "scoring", data_key="rtt_18_weeks"),
     _metric("rtt_18_target", "Cases waiting up to 18 weeks versus target", "access", "Trusts", "contextual", data_key="rtt_18_weeks"),
     _metric("rtt_52_weeks", "Patients waiting over 52 weeks for care", "access", "Trusts", "scoring", data_key="rtt_52_share"),
-    _metric("community_18_weeks", "Patients waiting less than 18 weeks for community care", "access", "Trusts", "scoring"),
+    _metric("community_18_weeks", "Patients waiting less than 18 weeks for community care", "access", "Trusts", "scoring", data_key="chs_within_18_weeks"),
     _metric("diagnostics_6_weeks", "Diagnostic referrals waiting over 6 weeks", "access", "Trusts", "scoring", data_key="diagnostics_6_weeks"),
-    _metric("cancer_28_days", "Cases meeting the 28-day faster diagnosis standard", "access", "Trusts", "scoring"),
+    _metric("cancer_28_days", "Cases meeting the 28-day faster diagnosis standard", "access", "Trusts", "scoring", data_key="cancer_28_day"),
     _metric("cancer_62_days", "Cases treated within 62 days of referral", "access", "Trusts", "scoring", data_key="cancer_62d"),
     _metric("ae_4_hours", "Patients admitted, discharged or transferred within 4 hours", "access", "Trusts", "scoring", data_key="ae_4h"),
     _metric("ae_12_hours", "Patients spending over 12 hours in the department", "access", "Trusts", "scoring", data_key="ae_12h_share"),
-    _metric("ambulance_cat2", "Mean response time to category 2 calls", "access", "Trusts", "scoring"),
+    _metric("ambulance_cat2", "Mean response time to category 2 calls", "access", "Trusts", "scoring", data_key="ambulance_c2_minutes"),
     _metric("ambulance_999", "Mean 999 call response time", "access", "Trusts", "scoring"),
     _metric("cyp_mh_104_weeks", "Children and young people's mental health waits over 104 weeks", "access", "Trusts", "scoring"),
     _metric("mh_paired_outcome", "People discharged from community mental health services with a paired outcome score", "access", "Trusts", "scoring"),
@@ -194,7 +194,7 @@ NOF_METRICS: tuple[dict[str, Any], ...] = (
     # Domain 4: effectiveness of care (14)
     _metric("shmi", "Summary Hospital-level Mortality Indicator", "effectiveness", "Trusts", "scoring"),
     _metric("delayed_induction", "Delayed planned induction per 1,000 deliveries", "effectiveness", "Trusts", "scoring"),
-    _metric("talking_therapies", "NHS Talking Therapies reliable recovery", "effectiveness", "ICBs and Trusts", "scoring"),
+    _metric("talking_therapies", "NHS Talking Therapies reliable recovery", "effectiveness", "ICBs and Trusts", "scoring", data_key="tt_reliable_recovery"),
     _metric("hear_and_treat", "Incidents managed via hear and treat or see and treat", "effectiveness", "Trusts", "scoring"),
     _metric("emergency_admissions_eol", "People with 3 or more emergency admissions in the last 90 days of life", "effectiveness", "ICB", "scoring"),
     _metric("discharge_followup_72h", "Adult discharges followed up within 72 hours", "effectiveness", "Trusts", "scoring"),
@@ -217,7 +217,7 @@ NOF_METRICS: tuple[dict[str, Any], ...] = (
     _metric("neonatal_deaths", "Neonatal deaths and stillbirths per 1,000 births", "safety", "ICB", "scoring"),
     _metric("inpatient_falls", "Inpatient falls that cause harm", "safety", "Trusts", "contextual"),
     _metric("pressure_ulcers", "Patients with a new grade 3 or 4 pressure ulcer", "safety", "Trusts", "contextual"),
-    _metric("incidents_harm", "Safety incidents resulting in harm", "safety", "All trusts", "contextual"),
+    _metric("incidents_harm", "Safety incidents resulting in harm", "safety", "All trusts", "contextual", data_key="safety_harm_incidents"),
     _metric("staff_raise_concerns", "NHS staff survey raising concerns sub-score", "safety", "All trusts", "scoring"),
     # Domain 6: finance, productivity and innovation (6)
     _metric("planned_surplus_deficit", "Planned surplus or deficit", "finance", "All organisations", "scoring"),
@@ -252,21 +252,13 @@ HELD_NOF = {
 
 MISSING_REASONS = {
     "ambulance_cat2": (
-        "The atlas holds ambulance response seconds for 2019 only. A current "
-        "Category 2 trust measure would need the current Ambulance Quality "
-        "Indicators by ambulance trust."
+        "The current Category 2 series is ingested for the 11 ambulance trusts, "
+        "but those trusts are outside the 143 acute A&E trusts used for scoring. "
+        "The measure is not averaged into an acute trust score."
     ),
     "ambulance_999": (
-        "The atlas holds 2019 ambulance response seconds only. A current 999 "
-        "response time needs the current Ambulance Quality Indicators."
-    ),
-    "cancer_28_days": (
-        "The 28-day faster diagnosis series is held nationally only. A trust "
-        "score needs the trust-level cancer waiting times return."
-    ),
-    "community_18_weeks": (
-        "Community waits are held nationally and for other providers only. A "
-        "trust score needs the community health services waiting list by trust."
+        "The current Ambulance Quality Indicators publish Category 1 to 4 response "
+        "times, but no single mean 999 response time. The atlas does not invent one."
     ),
 }
 
@@ -305,6 +297,20 @@ LOCAL_METRICS: tuple[dict[str, Any], ...] = (
     _local("discharge_delays", "Bed days lost to delayed discharge", "finance", "contextual", "A count. It is not scored; the late-discharge share carries the scored view."),
     _local("delayed_share", "Patients discharged late, as a share", "finance", "scoring"),
     _local("cancelled_operations", "Elective operations cancelled at the last minute", "experience", "contextual", "A quarterly count. Size and reporting change the count, so it is context only."),
+    _local("chs_waiting_list", "Patients waiting for community health services", "access", "contextual", "A count that follows the size of the provider. It is context, not a score."),
+    _local("chs_over_52_weeks", "Community patients waiting over 52 weeks", "access", "contextual", "A share with no current national ceiling. It is context only."),
+    _local("chs_community_nursing", "Patients waiting for community nursing", "access", "contextual", "A service-level count, shown beside the whole community list."),
+    _local("imaging_exams", "Diagnostic imaging exams", "access", "contextual", "An activity count. It follows the size of the trust and is not scored."),
+    _local("imaging_ct", "CT scans", "access", "contextual", "An activity count by modality. It is context, not a quality score."),
+    _local("imaging_mri", "MRI scans", "access", "contextual", "An activity count by modality. It is context, not a quality score."),
+    _local("imaging_ultrasound", "Ultrasound scans", "access", "contextual", "An activity count by modality. It is context, not a quality score."),
+    _local("imaging_nuclear", "Nuclear medicine scans", "access", "contextual", "An activity count by modality. It is context, not a quality score."),
+    _local("tt_referrals", "NHS Talking Therapies referrals", "access", "contextual", "A count of referrals received. It is context for the recovery share."),
+    _local("maternity_deliveries", "Maternity deliveries", "effectiveness", "contextual", "An activity count. It is context for maternity safety measures."),
+    _local("hospital_prescribing_items", "Hospital prescribing items dispensed in the community", "finance", "contextual", "A volume count from management information. It is not scored."),
+    _local("safety_incidents", "Patient safety incidents reported", "safety", "contextual", "More reporting can mean a stronger safety culture. The count is context, not a target."),
+    _local("safety_harm_incidents", "Patient safety incidents with moderate, severe or fatal harm", "safety", "contextual", "A count, not a rate. It is context until a bed-day denominator is joined."),
+    _local("safety_median_lag", "Median days to report a patient safety incident", "safety", "contextual", "A reporting-lag measure. It is context, not a quality score."),
 )
 
 # Scores for local measures sit outside the NOF average.
@@ -333,6 +339,27 @@ STANDARD_RULES: dict[str, dict[str, Any]] = {
         "source": "NHS standard: 85% of patients treated within 62 days of an urgent referral.",
         "source_url": "https://www.england.nhs.uk/statistics/statistical-work-areas/cancer-waiting-times/",
     },
+    "cancer_28_days": {
+        "type": "target_spread",
+        "standard": 75.0,
+        "higher_is_better": True,
+        "source": "NHS standard: 75% of patients told cancer is ruled out or diagnosed within 28 days.",
+        "source_url": "https://www.england.nhs.uk/statistics/statistical-work-areas/cancer-waiting-times/",
+    },
+    "talking_therapies": {
+        "type": "target_spread",
+        "standard": 50.0,
+        "higher_is_better": True,
+        "source": "NHS Talking Therapies manual: 50% reliable recovery target.",
+        "source_url": "https://www.england.nhs.uk/mental-health/adults/nhs-talking-therapies/",
+    },
+    "ambulance_cat2": {
+        "type": "target_spread",
+        "standard": 18.0,
+        "higher_is_better": False,
+        "source": "NHS standard: Category 2 mean response within 18 minutes.",
+        "source_url": "https://www.england.nhs.uk/statistics/statistical-work-areas/ambulance-quality-indicators/",
+    },
     "beds_occupancy": {
         "type": "banded",
         "higher_is_better": False,
@@ -353,6 +380,13 @@ EVEN_RULES: dict[str, dict[str, Any]] = {
     "diagnostics_6_weeks": {"higher_is_better": False, "source": "No national ceiling is held for the 6-week diagnostic share."},
     "ae_12h_per_1000": {"higher_is_better": False, "source": "No national ceiling is held for 12-hour waits per 1,000 attendances."},
     "delayed_share": {"higher_is_better": False, "source": "No national ceiling is held for the late-discharge share."},
+    "community_18_weeks": {
+        "higher_is_better": True,
+        "source": (
+            "No current national standard. The 95% by March 2029 ambition is a "
+            "future target, so trusts are ranked, not scored against it."
+        ),
+    },
 }
 
 
@@ -494,6 +528,13 @@ SOURCE_URLS = {
     trusts.BEDS: "https://www.england.nhs.uk/statistics/statistical-work-areas/bed-availability-and-occupancy/",
     trusts.DISCHARGE: "https://www.england.nhs.uk/statistics/statistical-work-areas/discharge-delays/",
     trusts.CANCELLED: "https://www.england.nhs.uk/statistics/statistical-work-areas/cancelled-elective-operations/",
+    trusts.AQI: "https://www.england.nhs.uk/statistics/statistical-work-areas/ambulance-quality-indicators/",
+    trusts.CHS: "https://www.england.nhs.uk/statistics/statistical-work-areas/community-health-services-waiting-lists/",
+    trusts.IMAGING: "https://www.england.nhs.uk/statistics/statistical-work-areas/diagnostic-imaging-dataset/",
+    trusts.TT: "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-talking-therapies-monthly-statistics-including-employment-advisors",
+    trusts.MATERNITY: "https://digital.nhs.uk/data-and-information/publications/statistical/maternity-services-monthly-statistics",
+    trusts.PRESCRIBING: "https://opendata.nhsbsa.net/dataset/hospital-prescribing-dispensed-in-the-community",
+    trusts.SAFETY: "https://www.england.nhs.uk/statistics/statistical-work-areas/patient-safety/",
 }
 
 
@@ -511,7 +552,9 @@ def _source_info(conn: sqlite3.Connection | None, dataset: str) -> tuple[str, st
         cadence = "Quarterly"
     elif dataset == "uec-sitrep":
         cadence = "Daily"
-    elif dataset in {"patient-safety", "serious-mental-illness-smi"}:
+    elif dataset == trusts.SAFETY:
+        cadence = "Quarterly"
+    elif dataset in {"serious-mental-illness-smi", "estates-returns"}:
         cadence = "Annual"
     return label, (row[0] if row else SOURCE_URLS.get(dataset, "")), cadence
 
@@ -543,12 +586,16 @@ def _metric_rule(metric: dict[str, Any], series: dict[str, Any]) -> dict[str, An
     key = metric.get("data_key") or metric["key"]
     if not metric.get("data_key") or metric["axis"] != "scoring":
         return None
-    if key in STANDARD_RULES:
-        rule = dict(STANDARD_RULES[key])
+    # A NOF metric can reuse a series under a different key (community waits,
+    # talking therapies). Match the rule on either the series key or the official
+    # metric key, so the registry stays one entry per NOF measure.
+    rule_key = key if key in STANDARD_RULES or key in EVEN_RULES else metric["key"]
+    if rule_key in STANDARD_RULES:
+        rule = dict(STANDARD_RULES[rule_key])
         rule["label"] = RULES[rule["type"]]["label"]
         return rule
-    if key in EVEN_RULES:
-        spec = EVEN_RULES[key]
+    if rule_key in EVEN_RULES:
+        spec = EVEN_RULES[rule_key]
         return {
             "type": "even_spread",
             "label": RULES["even_spread"]["label"],
@@ -571,6 +618,23 @@ def _unit_for(metric: dict[str, Any]) -> str:
         "discharge_delays": "bed days",
         "cancelled_operations": "operations",
         "rtt_18_target": "%",
+        "community_18_weeks": "%",
+        "cancer_28_days": "%",
+        "talking_therapies": "%",
+        "chs_waiting_list": "patients",
+        "chs_over_52_weeks": "%",
+        "chs_community_nursing": "patients",
+        "imaging_exams": "exams",
+        "imaging_ct": "exams",
+        "imaging_mri": "exams",
+        "imaging_ultrasound": "exams",
+        "imaging_nuclear": "exams",
+        "tt_referrals": "referrals",
+        "maternity_deliveries": "deliveries",
+        "hospital_prescribing_items": "items",
+        "safety_incidents": "incidents",
+        "safety_harm_incidents": "incidents",
+        "safety_median_lag": "days",
         "ambulance_cat2": "minutes",
         "ambulance_999": "seconds",
         "waiting_list_change": "%",
@@ -607,10 +671,25 @@ def _attach_data(
     series: dict[str, Any],
 ) -> dict[str, Any]:
     data_key = metric.get("data_key")
-    held = bool(data_key) and bool(_series_values(series, data_key))
+    values = _series_values(series, data_key) if data_key else {}
+    held = bool(data_key) and bool(values)
+    held_reason = None
+    if held:
+        periods = [period for points in values.values() for period, _ in points]
+        latest = max(periods) if periods else ""
+        if len(values) < 5:
+            held = False
+            held_reason = (
+                f"Joined for only {len(values)} of the 143 trusts. That is too thin "
+                "for a trust score or a domain average."
+            )
+        elif latest < "2025-10":
+            held = False
+            held_reason = f"The latest usable trust month is {latest}, which is too old for 2026/27."
     entry = {
         **metric,
         "held": held,
+        "held_reason": held_reason,
         "unit": _unit_for(metric),
         "source": "",
         "source_url": "",
@@ -637,6 +716,20 @@ def _attach_data(
             "discharge_delays": trusts.DISCHARGE,
             "delayed_share": trusts.DISCHARGE,
             "cancelled_operations": trusts.CANCELLED,
+            "chs_waiting_list": trusts.CHS,
+            "chs_over_52_weeks": trusts.CHS,
+            "chs_community_nursing": trusts.CHS,
+            "imaging_exams": trusts.IMAGING,
+            "imaging_ct": trusts.IMAGING,
+            "imaging_mri": trusts.IMAGING,
+            "imaging_ultrasound": trusts.IMAGING,
+            "imaging_nuclear": trusts.IMAGING,
+            "tt_referrals": trusts.TT,
+            "maternity_deliveries": trusts.MATERNITY,
+            "hospital_prescribing_items": trusts.PRESCRIBING,
+            "safety_incidents": trusts.SAFETY,
+            "safety_harm_incidents": trusts.SAFETY,
+            "safety_median_lag": trusts.SAFETY,
         }.get(metric["key"], "")
         if dataset:
             label, url, cadence = _source_info(conn, dataset)
@@ -664,7 +757,7 @@ def build_registry(conn: sqlite3.Connection | None, series: dict[str, Any]) -> l
                     "or no 2025/26 data."
                 )
         if entry["nof"] and not entry["held"]:
-            entry["missing_reason"] = MISSING_REASONS.get(
+            entry["missing_reason"] = entry.get("held_reason") or MISSING_REASONS.get(
                 entry["key"],
                 "The atlas does not hold this metric at trust level. It needs the "
                 "official series named in annex B of the Oversight Framework.",

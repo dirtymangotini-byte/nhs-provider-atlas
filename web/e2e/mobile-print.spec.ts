@@ -57,6 +57,24 @@ test('no page overflows a 390px phone', async ({ page }) => {
   expect(failures, `Horizontal overflow at 390x844:\n${failures.join('\n')}`).toEqual([]);
 });
 
+test('coverage lists work areas and measures at 390px', async ({ page }) => {
+  test.setTimeout(120_000);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/#/coverage');
+  await expect(page.getByRole('heading', { name: 'What this build actually holds' })).toBeVisible({
+    timeout: 30_000,
+  });
+  await expect(page.locator('.coverage-data-table').first().locator('tbody tr')).toHaveCount(61);
+  await expect(page.getByText(/of 86 Oversight Framework measures have a trust-level series/)).toBeVisible();
+  const layout = await page.evaluate(() => ({
+    document: document.documentElement.scrollWidth,
+    body: document.body.scrollWidth,
+    allowed: window.innerWidth + 1,
+  }));
+  expect(layout.document).toBeLessThanOrEqual(layout.allowed);
+  expect(layout.body).toBeLessThanOrEqual(layout.allowed);
+});
+
 test('a loaded directory region fits a 390px phone', async ({ page }) => {
   test.setTimeout(120_000);
   await page.setViewportSize({ width: 390, height: 844 });

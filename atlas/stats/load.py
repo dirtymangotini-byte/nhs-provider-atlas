@@ -273,7 +273,7 @@ def fact_counts(conn) -> dict[str, object]:
 
 
 def load_available(db_path: Path, *, datasets: Iterable[str] | None = None, refresh: bool = False) -> dict[str, object]:
-    from atlas.stats import profiles, profiles_extra  # noqa: F401  (registers the profiles)
+    from atlas.stats import profiles, profiles_extra, profiles_workareas  # noqa: F401  (registers the profiles)
 
     conn = db.connect(db_path)
     db.init_db(conn)
