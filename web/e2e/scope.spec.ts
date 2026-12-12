@@ -100,7 +100,7 @@ test('the scope search finds a provider by name', async ({ page }) => {
   await input.fill('Winnicott');
   await expect(page.locator('.scope-hit').first()).toContainText('WINNICOTT', { timeout: 30_000 });
   await input.fill('TQ2 7BA');
-  const centre = page.locator('.scope-hit').filter({ hasText: 'WINNICOTT CENTRE' });
+  const centre = page.locator('.scope-hit').filter({ hasText: 'WINNICOTT CENTRE' }).first();
   await expect(centre).toBeVisible({ timeout: 30_000 });
   await centre.click();
   await expect(page.getByRole('heading', { name: 'WINNICOTT CENTRE' })).toBeVisible();

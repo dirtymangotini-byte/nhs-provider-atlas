@@ -35,7 +35,7 @@ test('static build serves the directory screens', async ({ page }) => {
   await expect(page.locator('.results-table tbody tr')).toHaveCount(25);
 
   const allCount = (await page.locator('.results-head .label').textContent()) ?? '';
-  await page.getByLabel('Search').fill('pharmacy');
+  await page.getByLabel('Search', { exact: true }).fill('pharmacy');
   await expect(page.locator('.results-head .label')).not.toHaveText(allCount);
 
   await page.getByRole('button', { name: /Clear filters/ }).click();
