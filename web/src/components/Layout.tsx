@@ -22,6 +22,7 @@ export function Layout() {
             Atlas
           </NavLink>
           <NavLink to="/explore">Explore</NavLink>
+          <NavLink to="/coverage">Coverage</NavLink>
           <NavLink to="/trusts">Trusts</NavLink>
           <NavLink to="/at-a-glance">At a glance</NavLink>
           <NavLink to="/standards">Standards</NavLink>
