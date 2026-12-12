@@ -1,0 +1,27 @@
+name: Apply sticky header offset
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fetch the bundle
+        run: |
+          curl --fail --location --retry 3 --output /tmp/home-sticky3.tar.gz 'https://filebin.net/nhsatlas-sticky-1797083070/home-sticky3.tar.gz'
+          echo 'afc20e98a901b94a19bc8e0941d0da753ed0d5c5a158b6536509d3ac4214bf7c  /tmp/home-sticky3.tar.gz' | sha256sum --check
+      - name: Apply the bundle
+        run: |
+          tar --extract --gzip --file /tmp/home-sticky3.tar.gz
+          git config user.name 'dirtymangotini-byte'
+          git config user.email 'dirtymangotini@gmail.com'
+          git add web/src/components/TrustRanking.css
+          git commit -m 'Seat the sticky ranking header under the phone scope bar'
+          git push
