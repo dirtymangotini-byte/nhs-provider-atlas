@@ -28,7 +28,8 @@ function NotFound() {
       <p className="eyebrow">404</p>
       <h1 className="display">This page is not on the map.</h1>
       <p className="lede">
-        Return to the <Link to="/">hub</Link> or search in <Link to="/explore">Explore</Link>.
+        Return to the <Link to="/">homepage</Link> or search in{' '}
+        <Link to="/explore">Explore</Link>.
       </p>
     </div>
   );

@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import { NavLink, Outlet, useLocation, useSearchParams } from 'react-router-dom';
 import { fetchMeta, mode } from '../api/client';
+import { rememberArea } from '../lib/lastArea';
 import { readScope, withScope } from '../lib/scope';
 import { ScopeBar } from './ScopeBar';
 
@@ -53,6 +54,12 @@ export function Layout() {
   useEffect(() => {
     setMenuOpen(false);
   }, [pathname]);
+
+  useEffect(() => {
+    if ((scope.kind === 'icb' || scope.kind === 'region') && scope.code) {
+      rememberArea(scope.kind, scope.code);
+    }
+  }, [scope.kind, scope.code]);
 
   return (
     <div className="app">

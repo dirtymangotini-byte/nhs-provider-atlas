@@ -7,14 +7,27 @@ import { TrustPage } from './TrustPage';
 import { MoverTable } from '../components/MoverTable';
 import { RatingBadge } from '../components/RatingBadge';
 import { formatDate, typeLabel } from '../lib/format';
+import {
+  buildRankings,
+  formatRankingValue,
+  rankingMetrics,
+  sortTrustsByRanking,
+  worstFirstDirection,
+  type RankDirection,
+  type RankingRow,
+} from '../lib/rankings';
 import { filterTrustSummaries, regionsOf } from '../lib/trusts';
 import './TrustsPage.css';
 
 /** The index may carry the latest A&E figure beside each trust. */
 type IndexTrust = TrustSummary & { ae_4h?: number | null };
 
+function valueMap(rows: RankingRow[]): Map<string, Record<string, number | null>> {
+  return new Map(rows.map((row) => [row.trust.code, row.values]));
+}
+
 export function TrustsPage() {
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const trustScope = searchParams.get('trust');
   const { data, isPending, isError } = useQuery({
     queryKey: ['site-index'],
@@ -27,16 +40,75 @@ export function TrustsPage() {
 
   const trusts = (data?.trusts ?? []) as IndexTrust[];
   const regions = useMemo(() => regionsOf(trusts), [trusts]);
+  const metrics = useMemo(() => rankingMetrics(data), [data]);
+  const ranking = useMemo(() => (data ? buildRankings(data) : []), [data]);
+  const rankedValues = useMemo(() => valueMap(ranking), [ranking]);
+  const requestedSort = searchParams.get('sort');
+  const rankMetric = metrics.find((metric) => metric.key === requestedSort) ?? null;
+  const rankDirection: RankDirection = searchParams.get('order') === 'asc' ? 'asc' : 'desc';
+  const pressureMetric = metrics.find((metric) => metric.key === 'pressure');
+
   const shown = useMemo(() => {
     const rows = filterTrustSummaries(trusts, { query, region });
-    if (siteSort === 'none') return rows;
-    return [...rows].sort((left, right) => {
-      const a = left.site_count ?? 0;
-      const b = right.site_count ?? 0;
-      return siteSort === 'desc' ? b - a : a - b;
-    });
-  }, [trusts, query, region, siteSort]);
+    if (siteSort !== 'none') {
+      return [...rows].sort((left, right) => {
+        const a = left.site_count ?? 0;
+        const b = right.site_count ?? 0;
+        return siteSort === 'desc' ? b - a : a - b;
+      });
+    }
+    if (rankMetric) {
+      return sortTrustsByRanking(rows, ranking, rankMetric.key, rankDirection);
+    }
+    return rows;
+  }, [trusts, query, region, siteSort, rankMetric, ranking, rankDirection]);
+
+  const rankByCode = useMemo(() => {
+    if (!rankMetric) return new Map<string, number>();
+    const map = new Map<string, number>();
+    let position = 0;
+    for (const trust of shown) {
+      const value = rankedValues.get(trust.code)?.[rankMetric.key];
+      if (value === null || value === undefined) continue;
+      position += 1;
+      map.set(trust.code, position);
+    }
+    return map;
+  }, [shown, rankMetric, rankedValues]);
+
   const hasAe = trusts.some((trust) => typeof trust.ae_4h === 'number');
+  const showExtraMetric =
+    rankMetric !== null && rankMetric.key !== 'pressure' && rankMetric.key !== 'ae_4h';
+
+  const changeRank = (key: string) => {
+    const next = new URLSearchParams(searchParams);
+    setSiteSort('none');
+    if (!key) {
+      next.delete('sort');
+      next.delete('order');
+    } else {
+      const metric = metrics.find((item) => item.key === key);
+      next.set('sort', key);
+      next.set('order', worstFirstDirection(metric));
+    }
+    setSearchParams(next, { replace: false });
+  };
+
+  const toggleRankDirection = () => {
+    if (!rankMetric) return;
+    const next = new URLSearchParams(searchParams);
+    next.set('sort', rankMetric.key);
+    next.set('order', rankDirection === 'desc' ? 'asc' : 'desc');
+    setSearchParams(next, { replace: false });
+  };
+
+  const toggleSiteSort = () => {
+    setSiteSort(siteSort === 'desc' ? 'asc' : 'desc');
+    const next = new URLSearchParams(searchParams);
+    next.delete('sort');
+    next.delete('order');
+    setSearchParams(next, { replace: false });
+  };
 
   if (trustScope) return <TrustPage code={trustScope} />;
 
@@ -103,6 +175,37 @@ export function TrustsPage() {
         </p>
       </div>
 
+      <div className="trust-rank-controls">
+        <label className="field">
+          <span>Rank by</span>
+          <select value={rankMetric?.key ?? ''} onChange={(event) => changeRank(event.target.value)}>
+            <option value="">Trust code</option>
+            {metrics.map((metric) => (
+              <option key={metric.key} value={metric.key}>
+                {metric.label}
+              </option>
+            ))}
+          </select>
+        </label>
+        {rankMetric && (
+          <>
+            <button
+              type="button"
+              className="button-link trust-rank-direction"
+              onClick={toggleRankDirection}
+            >
+              {rankDirection === 'desc' ? 'Highest first ↓' : 'Lowest first ↑'}
+            </button>
+            <Link
+              className="button-link"
+              to={`/?sort=${rankMetric.key}&order=${rankDirection}`}
+            >
+              See this ranking on the homepage →
+            </Link>
+          </>
+        )}
+      </div>
+
       <div className="table-wrap">
         <table className="results-table">
           <thead>
@@ -115,6 +218,12 @@ export function TrustsPage() {
                 Region
               </th>
               <th scope="col">CQC rating</th>
+              {rankMetric && <th scope="col" className="num">Pressure</th>}
+              {showExtraMetric && rankMetric && (
+                <th scope="col" className="num">
+                  {rankMetric.short}
+                </th>
+              )}
               <th
                 scope="col"
                 className="num"
@@ -126,11 +235,7 @@ export function TrustsPage() {
                       : 'none'
                 }
               >
-                <button
-                  type="button"
-                  className="sort-button"
-                  onClick={() => setSiteSort(siteSort === 'desc' ? 'asc' : 'desc')}
-                >
+                <button type="button" className="sort-button" onClick={toggleSiteSort}>
                   Sites{' '}
                   <span aria-hidden="true">
                     {siteSort === 'none' ? '↕' : siteSort === 'desc' ? '↓' : '↑'}
@@ -144,6 +249,11 @@ export function TrustsPage() {
             {shown.map((trust) => (
               <tr key={trust.code}>
                 <td className="name-cell">
+                  {rankMetric && (
+                    <span className="trust-rank" aria-label={`Rank ${rankByCode.get(trust.code) ?? 'not ranked'}`}>
+                      {rankByCode.get(trust.code) ?? '—'}
+                    </span>
+                  )}
                   <Link to={`/trusts/${trust.code}`}>{trust.name}</Link>
                   <span className="subline">{trust.code}</span>
                 </td>
@@ -152,6 +262,16 @@ export function TrustsPage() {
                 <td>
                   <RatingBadge rating={trust.rating} />
                 </td>
+                {rankMetric && (
+                  <td className="num mono">
+                    {formatRankingValue(pressureMetric, rankedValues.get(trust.code)?.pressure)}
+                  </td>
+                )}
+                {showExtraMetric && rankMetric && (
+                  <td className="num mono">
+                    {formatRankingValue(rankMetric, rankedValues.get(trust.code)?.[rankMetric.key])}
+                  </td>
+                )}
                 <td className="num">
                   {(trust.site_count ?? 0).toLocaleString('en-GB')}
                   <span className="site-count-unit"> sites</span>
@@ -167,6 +287,15 @@ export function TrustsPage() {
         </table>
         {shown.length === 0 && <p className="empty">No trust matches this search.</p>}
       </div>
+
+      {rankMetric && (
+        <p className="fine trust-rank-note">
+          Ordered by {rankMetric.label.toLowerCase()}, {rankDirection === 'desc' ? 'highest' : 'lowest'}{' '}
+          first. A dash means the measure is not held for that trust. The link above keeps this
+          order in the address.{' '}
+          <Link to="/pressure">How the pressure score works →</Link>
+        </p>
+      )}
 
       <MoverTable groups={data.movers} measureKey="ae_4h" />
 

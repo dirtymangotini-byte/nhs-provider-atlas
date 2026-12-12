@@ -70,10 +70,11 @@ test('the style page documents the system', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Type scale' })).toBeVisible();
 });
 
-test('the hub has three doors and the national figures', async ({ page }) => {
+test('the homepage starts with the journeys and the national figures', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: /Every provider, every area/ })).toBeVisible();
-  await expect(page.locator('.hub-door')).toHaveCount(3);
+  await expect(page.getByRole('heading', { name: 'What do you want to do?' })).toBeVisible();
+  await expect(page.locator('.journey')).toHaveCount(7);
+  await expect(page.locator('.rank-table tbody tr')).toHaveCount(143);
   await expect(page.locator('.hub-stat')).toHaveCount(5);
   await expect(page.locator('.scope-bar')).toBeVisible();
 });

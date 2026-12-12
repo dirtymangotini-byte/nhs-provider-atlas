@@ -323,7 +323,7 @@ export function ScopeBar() {
             : 'Scope is part of the address. Copy the URL to return here.'}
         </span>
         <Link className="scope-hub" to={withScope('/', { ...scope })}>
-          Hub
+          Home
         </Link>
       </div>
     </div>

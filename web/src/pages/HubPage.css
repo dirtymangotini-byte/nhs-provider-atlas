@@ -1,116 +1,189 @@
-.hub-head {
+.home-head {
   padding-bottom: var(--space-6);
 }
 
-.hub-head .display {
-  max-width: 17ch;
+.home-head .display {
+  max-width: 18ch;
   margin: 14px 0 16px;
 }
 
-.hub-head .lede {
-  max-width: 60ch;
+.home-head .lede {
+  max-width: 64ch;
 }
 
-.hub-doors {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0;
+.home-sources {
+  max-width: 78ch;
+  margin-top: 12px;
+}
+
+.journeys {
   border-top: 1px solid var(--ink);
+  margin-top: var(--space-3);
+}
+
+.journey {
   border-bottom: 1px solid var(--ink);
 }
 
-.hub-door {
-  padding: var(--space-5) var(--space-5) var(--space-6) 0;
-  border-right: 1px solid var(--rule);
+.journey-head {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr);
+  gap: 0 18px;
+  align-items: start;
+}
+
+.journey-number {
+  padding-top: 4px;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.journey h2 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(26px, 2.7vw, 38px);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.018em;
+}
+
+.journey p {
+  max-width: 62ch;
+  margin-top: 8px;
+  color: var(--ink-2);
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
+.journey-rank {
+  padding: var(--space-5) 0 var(--space-6);
+}
+
+.journey-rank .journey-head p {
+  max-width: 70ch;
+}
+
+.journey-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(30px, 5vw, 76px);
+}
+
+.journey-card {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
+  padding: var(--space-5) 0 var(--space-6);
 }
 
-.hub-door:nth-child(2) {
-  padding-left: var(--space-5);
+.journey-card .journey-head {
+  grid-template-columns: 38px minmax(0, 1fr);
+  gap: 0 14px;
 }
 
-.hub-door:last-child {
-  border-right: 0;
-  padding-left: var(--space-5);
+.journey-card h2 {
+  font-size: clamp(23px, 2vw, 28px);
 }
 
-.hub-kicker {
-  font-size: 10px;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--accent);
-  font-weight: 600;
+.journey-card .journey-head p {
+  max-width: 44ch;
 }
 
-.hub-door h2 {
-  font-family: var(--font-serif);
-  font-size: var(--text-2xl);
-  font-weight: 400;
-  line-height: 1.02;
-  letter-spacing: -0.015em;
-}
-
-.hub-door p {
-  font-size: 14.5px;
-  line-height: 1.55;
-  color: var(--ink-2);
-}
-
-.hub-door .button-link {
-  align-self: flex-start;
+.journey-card .journey-entry {
   margin-top: auto;
 }
 
-.hub-postcode {
+.home-form {
   display: flex;
-  align-items: flex-end;
-  gap: 10px;
   flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px 14px;
+  margin-top: 2px;
 }
 
-.hub-postcode .field {
-  flex: 1 1 130px;
+.home-form .field {
+  flex: 1 1 190px;
+  min-width: 0;
 }
 
-.hub-postcode .button-link {
-  margin-top: 0;
+.home-form .field input,
+.home-form .field select {
+  min-height: 44px;
+}
+
+.home-form .button-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin-bottom: 7px;
   white-space: nowrap;
 }
 
-.hub-hits {
+.home-form-tight {
+  margin-top: 0;
+}
+
+.home-hits {
   list-style: none;
   margin: 0;
   padding: 0;
   border-top: 1px solid var(--rule);
 }
 
-.hub-hits li {
-  padding: 8px 0;
-  border-bottom: 1px solid var(--rule-soft);
+.home-hits li {
   display: flex;
   flex-direction: column;
   gap: 2px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--rule-soft);
 }
 
-.hub-hits a {
+.home-hits a {
   color: var(--ink);
   font-size: 13.5px;
   font-weight: 500;
   text-decoration: none;
 }
 
-.hub-hits a:hover {
+.home-hits a:hover {
   color: var(--accent);
   text-decoration: underline;
 }
 
-.hub-links {
-  display: flex;
-  gap: 18px;
-  flex-wrap: wrap;
-  font-size: 12.5px;
+.home-last-area {
+  margin-top: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--rule);
+}
+
+.home-last-area .label {
+  margin-bottom: 6px;
+}
+
+.home-last-area ul {
+  list-style: none;
+  margin: 0 0 10px;
+  padding: 0;
+}
+
+.home-last-area li {
+  padding: 5px 0;
+  border-bottom: 1px solid var(--rule-soft);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.home-last-area li a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.home-last-area li a:hover {
+  color: var(--accent);
+  text-decoration: underline;
 }
 
 .hub-headlines {
@@ -126,13 +199,13 @@
 }
 
 .hub-stat {
-  padding: var(--space-4) var(--space-4) var(--space-4) 0;
-  border-right: 1px solid var(--rule);
-  text-decoration: none;
-  color: var(--ink);
   display: flex;
   flex-direction: column;
   gap: 6px;
+  padding: var(--space-4) var(--space-4) var(--space-4) 0;
+  border-right: 1px solid var(--rule);
+  color: var(--ink);
+  text-decoration: none;
   transition: color var(--transition), background-color var(--transition);
 }
 
@@ -150,12 +223,12 @@
 }
 
 .hub-stat .k {
-  font-size: 9.5px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   color: var(--ink-3);
-  line-height: 1.35;
+  font-size: 9.5px;
   font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.35;
+  text-transform: uppercase;
 }
 
 .hub-stat .v {
@@ -166,8 +239,8 @@
 }
 
 .hub-when {
-  font-size: 11.5px;
   color: var(--ink-3);
+  font-size: 11.5px;
 }
 
 .hub-areas {
@@ -213,22 +286,6 @@
 }
 
 @media (max-width: 900px) {
-  .hub-doors {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .hub-door,
-  .hub-door:nth-child(2),
-  .hub-door:last-child {
-    padding: var(--space-5) 0;
-    border-right: 0;
-    border-bottom: 1px solid var(--rule);
-  }
-
-  .hub-door:last-child {
-    border-bottom: 0;
-  }
-
   .hub-stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -239,8 +296,45 @@
 }
 
 @media (max-width: 720px) {
-  .hub-head .display {
-    max-width: 20ch;
+  .home-head .display {
+    max-width: 13ch;
+    font-size: clamp(42px, 12vw, 58px);
+  }
+
+  .home-head .lede {
+    font-size: 17px;
+  }
+
+  .journey-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .journey-head,
+  .journey-card .journey-head {
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 0 10px;
+  }
+
+  .journey-rank {
+    padding: var(--space-4) 0 var(--space-5);
+  }
+
+  .journey-card {
+    padding: var(--space-4) 0 var(--space-5);
+  }
+
+  .journey h2,
+  .journey-card h2 {
+    font-size: 28px;
+  }
+
+  .home-form .field {
+    flex-basis: 100%;
+  }
+
+  .home-form .button-link {
+    width: 100%;
+    margin-bottom: 0;
   }
 
   .hub-stats {

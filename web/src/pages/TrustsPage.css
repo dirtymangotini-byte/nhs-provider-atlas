@@ -42,6 +42,41 @@
   padding-bottom: 8px;
 }
 
+.trust-rank-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px 20px;
+  padding-bottom: var(--space-3);
+}
+
+.trust-rank-controls .field {
+  flex: 0 1 280px;
+}
+
+.trust-rank-direction {
+  margin-bottom: 8px;
+  white-space: nowrap;
+}
+
+.trust-rank {
+  display: inline-block;
+  width: 26px;
+  color: var(--ink-3);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  text-align: right;
+}
+
+.trust-rank-note {
+  margin-top: 10px;
+  max-width: 82ch;
+}
+
+.trust-rank-note a {
+  color: var(--accent);
+}
+
 .movers {
   border-top: 1px solid var(--ink);
   padding-top: var(--space-3);
@@ -105,6 +140,14 @@
 }
 
 @media (max-width: 720px) {
+  .trust-rank-controls .field {
+    flex-basis: 100%;
+  }
+
+  .trust-rank-direction {
+    margin-bottom: 0;
+  }
+
   .site-count-unit {
     display: inline;
     color: var(--ink-3);
