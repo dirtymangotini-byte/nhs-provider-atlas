@@ -1,0 +1,25 @@
+name: Apply directory update
+
+on: workflow_dispatch
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and check the archive
+        run: |
+          curl -fsSL -o /tmp/u.tar.gz https://filebin.net/nhsatlas-20261212-a/directory-update.tar.gz
+          echo "e8b82ea987efcb4f90e3b0f24394f7cc1ea456bbad54f99aeedc3c49f587cb04  /tmp/u.tar.gz" | sha256sum -c -
+      - name: Extract
+        run: tar -xzf /tmp/u.tar.gz -C .
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- . ':!.github'
+          git commit -m "Load the full 325,225-provider directory, split by region and type"
+          git push
