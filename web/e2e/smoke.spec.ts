@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test('static build serves the directory screens', async ({ page }) => {
-  await page.goto('/atlas');
+  await page.goto('/#/atlas');
 
   // Atlas: headline, map, legend, credit.
   await expect(page.getByRole('heading', { name: /Every health and care provider/ })).toBeVisible();
@@ -30,7 +30,7 @@ test('static build serves the directory screens', async ({ page }) => {
   await nav.getByRole('link', { name: 'Explore' }).click();
   await expect(page.getByRole('heading', { name: 'Find a provider' })).toBeVisible();
   await expect(page.locator('.sample-chip')).toContainText('Provider directory');
-  await page.getByLabel('Region', { exact: true }).selectOption('north-west');
+  await page.getByLabel('Region', { exact: true }).selectOption('NW');
   await expect(page.locator('.results-table tbody tr').first()).toBeVisible({ timeout: 30_000 });
   await expect(page.locator('.results-table tbody tr')).toHaveCount(25);
 
@@ -39,7 +39,7 @@ test('static build serves the directory screens', async ({ page }) => {
   await expect(page.locator('.results-head .label')).not.toHaveText(allCount);
 
   await page.getByRole('button', { name: /Clear filters/ }).click();
-  await page.getByLabel('Region', { exact: true }).selectOption('north-west');
+  await page.getByLabel('Region', { exact: true }).selectOption('NW');
   await expect(page.locator('.results-head .label')).toHaveText(allCount);
 
   await page.getByRole('button', { name: /Next/ }).click();

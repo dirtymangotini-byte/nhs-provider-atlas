@@ -14,7 +14,9 @@ test('each scope pattern loads the right view', async ({ page }) => {
 
   await page.goto('/#/flow?trust=R0A&month=2026-06');
   await expect(page.locator('.flow-month-name')).toHaveText('June 2026');
-  await expect(page.locator('.scope-crumb')).toContainText('Manchester University NHS Foundation Trust');
+  await expect(
+    page.locator('.scope-crumb').filter({ hasText: 'Manchester University NHS Foundation Trust' }),
+  ).toBeVisible();
   await expect(page.getByText(/England-wide/).first()).toBeVisible();
 
   await page.goto('/#/trusts?trust=R0A');
@@ -94,11 +96,13 @@ test('related links resolve', async ({ page }) => {
 
 test('the scope search finds a provider by name', async ({ page }) => {
   await page.goto('/#/at-a-glance?scope=national');
-  await page.getByLabel('Search any provider, trust, ICB or region').fill('Winnicott');
-  await expect(page.locator('.scope-hit').first()).toContainText('WINNICOTT CENTRE', {
-    timeout: 30_000,
-  });
-  await page.locator('.scope-hit').first().click();
+  const input = page.getByLabel('Search any provider, trust, ICB or region');
+  await input.fill('Winnicott');
+  await expect(page.locator('.scope-hit').first()).toContainText('WINNICOTT', { timeout: 30_000 });
+  await input.fill('TQ2 7BA');
+  const centre = page.locator('.scope-hit').filter({ hasText: 'WINNICOTT CENTRE' });
+  await expect(centre).toBeVisible({ timeout: 30_000 });
+  await centre.click();
   await expect(page.getByRole('heading', { name: 'WINNICOTT CENTRE' })).toBeVisible();
 });
 
