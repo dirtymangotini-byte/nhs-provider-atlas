@@ -37,7 +37,7 @@ jobs:
         run: python scripts/export_static.py --db data/atlas.db
 
       - name: Export the NOF registry and trust scores
-        run: python scripts/export_nof.py --db data/atlas.db --out samples/public
+        run: python scripts/export_nof.py --public samples/public/data --out samples/public
 
       - name: Add the committed trust statistics
         run: |

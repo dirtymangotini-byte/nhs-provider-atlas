@@ -43,11 +43,8 @@ jobs:
       - name: Export static API responses
         run: python scripts/export_static.py
 
-      - name: Build the sample database for the NOF layer
-        run: python -m atlas.ingest --out data/atlas.db --samples
-
       - name: Export the NOF registry and trust scores
-        run: python scripts/export_nof.py --db data/atlas.db --out samples/public
+        run: python scripts/export_nof.py --public samples/public/data --out samples/public
 
       - name: Add the committed trust statistics
         run: |
