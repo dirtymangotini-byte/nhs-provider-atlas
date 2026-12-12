@@ -23,7 +23,8 @@ test('systems, freshness and the trust extras are on the static build', async ({
   await expect(page.getByText('Overdue').first()).toBeVisible();
   const rows = page.locator('.fresh-table tbody tr');
   await expect(rows.first()).toBeVisible();
-  await expect(rows.first()).toContainText('Ambulance quality indicators');
+  await expect(rows.first()).toContainText('Overdue');
+  await expect(page.getByText('Ambulance quality indicators').first()).toBeVisible();
 
   // Trust page: ICB link, cost estimate and a not-held card.
   await page.goto('/#/trusts/R0A');

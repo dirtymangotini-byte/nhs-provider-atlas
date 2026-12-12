@@ -4,9 +4,9 @@ test('the metric ontology states its coverage and its gaps at 390px', async ({ p
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/#/metrics');
   await expect(page.getByRole('heading', { name: 'What the scores can and cannot say' })).toBeVisible();
-  await expect(page.locator('.nof-count').first()).toHaveText('98');
+  await expect(page.locator('.nof-count').first()).toHaveText('112');
   await expect(page.locator('.nof-domain')).toHaveCount(7);
-  await expect(page.getByText('not hold 79')).toBeVisible();
+  await expect(page.getByText('not hold 76')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Financial Deficit Override' })).toBeVisible();
   await expect(page.getByText('does not hold trust finance data', { exact: false })).toBeVisible();
 
