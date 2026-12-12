@@ -8,7 +8,7 @@ test('the metric ontology states its coverage and its gaps at 390px', async ({ p
   await expect(page.locator('.nof-domain')).toHaveCount(7);
   await expect(page.getByText('not hold 75')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Financial Deficit Override' })).toBeVisible();
-  await expect(page.getByText('does not hold trust finance data', { exact: false })).toBeVisible();
+  await expect(page.getByText('applies the rule from the published deficit flag', { exact: false })).toBeVisible();
 
   const layout = await page.evaluate(() => ({
     document: document.documentElement.scrollWidth,
@@ -27,7 +27,7 @@ test('a trust shows scores by domain, then contextual measures apart, at 390px',
   await expect(page.locator('.nof-domain-block')).not.toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Contextual measures' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Financial Deficit Override' })).toBeVisible();
-  await expect(page.getByText('The rule is shown but not applied', { exact: false })).toBeVisible();
+  await expect(page.getByText('Published segment 3', { exact: false }).first()).toBeVisible();
 
   const layout = await page.evaluate(() => ({
     document: document.documentElement.scrollWidth,
