@@ -1,0 +1,27 @@
+name: Apply directory test fix
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fetch the bundle
+        run: |
+          curl --fail --location --retry 3 --output /tmp/home-test2.tar.gz 'https://filebin.net/nhsatlas-test2-1797083090/home-test2.tar.gz'
+          echo '5b223a87120c37a761190e599299748f2fe6eb3c22053bbc524cd5b129044bc7  /tmp/home-test2.tar.gz' | sha256sum --check
+      - name: Apply the bundle
+        run: |
+          tar --extract --gzip --file /tmp/home-test2.tar.gz
+          git config user.name 'dirtymangotini-byte'
+          git config user.email 'dirtymangotini@gmail.com'
+          git add web/e2e/home.spec.ts
+          git commit -m 'Open the directory with the provider filter button'
+          git push
