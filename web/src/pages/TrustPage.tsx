@@ -190,6 +190,7 @@ export function TrustPage({ code: given }: { code?: string } = {}) {
         <Link to={`/pressure?${scopeSearch({ kind: 'trust', code: data.code, month: null })}`}>
           Pressure league
         </Link>
+        <Link to={`/trusts/${data.code}/domains`}>Scores by domain</Link>
         <Link to={`/standards?trust=${data.code}`}>Its standards entry</Link>
         {data.system?.region && (
           <Link

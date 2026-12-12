@@ -6,6 +6,8 @@ import type {
   Filters,
   Glance,
   Meta,
+  NoFIndex,
+  NoFTrust,
   Provider,
   ProviderDetail,
   ProviderPage,
@@ -216,6 +218,14 @@ export async function fetchTrust(code: string): Promise<TrustDetail> {
   return getJson<TrustDetail>(`${PUBLIC_BASE}trusts/${encodeURIComponent(code)}.json`);
 }
 
+export async function fetchNoFIndex(): Promise<NoFIndex> {
+  return getJson<NoFIndex>(`${PUBLIC_BASE}nof.json`);
+}
+
+export async function fetchTrustDomains(code: string): Promise<NoFTrust> {
+  return getJson<NoFTrust>(`${PUBLIC_BASE}nof/${encodeURIComponent(code.toUpperCase())}.json`);
+}
+
 export async function fetchDistricts(): Promise<Districts> {
   return getJson<Districts>(`${PUBLIC_BASE}districts.json`);
 }
@@ -227,6 +237,8 @@ export type {
   Provider,
   ProviderDetail,
   ProviderPage,
+  NoFIndex,
+  NoFTrust,
   ProviderQuery,
   SiteIndex,
   SystemDetail,

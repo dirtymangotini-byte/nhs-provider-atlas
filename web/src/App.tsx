@@ -11,6 +11,7 @@ import { FreshnessPage } from './pages/FreshnessPage';
 import { HubPage } from './pages/HubPage';
 import { WatchPage } from './pages/WatchPage';
 import { InternationalPage } from './pages/InternationalPage';
+import { OntologyPage } from './pages/OntologyPage';
 import { PressurePage } from './pages/PressurePage';
 import { SystemDetailPage } from './pages/SystemDetailPage';
 import { SystemsPage } from './pages/SystemsPage';
@@ -19,6 +20,7 @@ import { PostcodePage } from './pages/PostcodePage';
 import { ProviderPage } from './pages/ProviderPage';
 import { StandardsPage } from './pages/StandardsPage';
 import { StylePage } from './pages/StylePage';
+import { TrustDomainsPage } from './pages/TrustDomainsPage';
 import { TrustPage } from './pages/TrustPage';
 import { TrustsPage } from './pages/TrustsPage';
 
@@ -48,6 +50,8 @@ export function App() {
         <Route path="at-a-glance" element={<AtAGlancePage />} />
         <Route path="trusts" element={<TrustsPage />} />
         <Route path="trusts/:code" element={<TrustPage />} />
+        <Route path="trusts/:code/domains" element={<TrustDomainsPage />} />
+        <Route path="metrics" element={<OntologyPage />} />
         <Route path="trusts/:code/brief" element={<BriefPage />} />
         <Route path="flow" element={<FlowPage />} />
         <Route path="pressure" element={<PressurePage />} />

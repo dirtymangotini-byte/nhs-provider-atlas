@@ -762,6 +762,180 @@ export type Districts = {
   districts: Record<string, [number, number]>;
 };
 
+export type NoFBoundary = {
+  mean: number;
+  sd: number;
+  lower: number;
+  upper: number;
+  lower_clipped: boolean;
+  n: number;
+  method: string;
+  source: string;
+  source_url: string;
+};
+
+export type NoFBand = { min: number | null; score: number; text: string };
+
+export type NoFRule = {
+  type?: 'target_spread' | 'banded' | 'floor_spread' | 'even_spread';
+  label: string;
+  description?: string;
+  standard?: number;
+  higher_is_better?: boolean;
+  floor?: number;
+  best?: number;
+  worst?: number;
+  bands?: NoFBand[];
+  source: string;
+  source_url: string;
+};
+
+export type NoFMetric = {
+  id: string;
+  nof: boolean;
+  key: string;
+  label: string;
+  unit: string;
+  domain: string;
+  axis: 'scoring' | 'contextual';
+  held: boolean;
+  applies_to: string;
+  data_key: string | null;
+  source: string;
+  source_url: string;
+  cadence: string;
+  rule: NoFRule | null;
+  boundary: NoFBoundary | null;
+  missing_reason?: string;
+  boundary_note?: string;
+  held_note?: string | null;
+  contextual_reason?: string | null;
+};
+
+export type NoFDomainDefinition = { key: string; label: string; description: string };
+
+export type NoFCoverage = {
+  registry: number;
+  nof: number;
+  local: number;
+  scoring: number;
+  contextual: number;
+  nof_held: number;
+  nof_missing: number;
+  scored_metrics: number;
+  with_rule: number;
+  with_boundary: number;
+  trusts_scored: number;
+  trusts: number;
+};
+
+export type NoFTrustSummary = {
+  code: string;
+  name: string;
+  average: number | null;
+  segment: number | null;
+  scored_metrics: number;
+  near_boundary: boolean;
+};
+
+export type NoFGap = {
+  id: string;
+  label: string;
+  domain: string;
+  axis: string;
+  nof: boolean;
+  reason: string;
+};
+
+export type NoFIndex = {
+  generated: string;
+  year: string;
+  standard_year: string;
+  principle: string;
+  domains: NoFDomainDefinition[];
+  rules: Record<string, NoFRule>;
+  metrics: NoFMetric[];
+  coverage: NoFCoverage;
+  boundaries: {
+    average_mean: number;
+    average_sd: number;
+    thresholds: { segment: number; below?: number; from?: number; to?: number; above?: number }[];
+    method: string;
+    source: string;
+    source_url: string;
+  };
+  financial_override: {
+    applied: boolean;
+    cap: number;
+    data_held: boolean;
+    tests: string[];
+    rule: string;
+    source: string;
+    source_url: string;
+  };
+  gaps: NoFGap[];
+  trusts: NoFTrustSummary[];
+};
+
+export type NoFScoreRow = {
+  id: string;
+  label: string;
+  value: number;
+  period: string | null;
+  unit: string;
+  domain: string;
+  score: number;
+  rule: string;
+  rule_type: string;
+  standard: number | null;
+  nof: boolean;
+  boundary: NoFBoundary | null;
+  distance_to_boundary: number | null;
+  boundary_note?: string;
+};
+
+export type NoFContextRow = {
+  id: string;
+  label: string;
+  value: number;
+  period: string | null;
+  unit: string;
+  domain: string;
+  reason: string;
+  nof: boolean;
+};
+
+export type NoFDomainScore = {
+  key: string;
+  label: string;
+  score: number | null;
+  count: number;
+  local_count: number;
+  metrics: NoFScoreRow[];
+};
+
+export type NoFMover = { id: string; label: string; why: string };
+
+export type NoFTrust = {
+  code: string;
+  name: string;
+  average: number | null;
+  segment: number | null;
+  unadjusted_segment: number | null;
+  capped: boolean;
+  scored_metrics: number;
+  nearest_boundary: { value: number; distance: number } | null;
+  could_move: NoFMover[];
+  domain_scores: NoFDomainScore[];
+  contextual: NoFContextRow[];
+  financial_override: {
+    applied: boolean;
+    cap: number;
+    data_held: boolean;
+    reason: string;
+  };
+};
+
 export type Meta = {
   generated?: string;
   source: string;

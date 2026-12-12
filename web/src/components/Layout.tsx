@@ -11,6 +11,7 @@ const NAV_GROUPS = [
     title: 'Picture',
     links: [
       ['At a glance', '/at-a-glance'],
+      ['Metrics', '/metrics'],
       ['Flow', '/flow'],
       ['Pressure', '/pressure'],
       ['Watch', '/watch'],
