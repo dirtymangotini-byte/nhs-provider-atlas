@@ -1,0 +1,30 @@
+name: Apply systems build
+
+on:
+  push:
+    paths:
+      - .github/workflows/apply-systems.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fetch the bundle and check its hash
+        run: |
+          curl -sSL --max-time 60 -H 'Accept: application/octet-stream' 'https://filebin.net/atlas-systems-1797070479/atlas-systems.tar.gz' -o /tmp/bundle.tar.gz
+          echo '66606eb590ad687a9a4159cc3a04240676f3d4dcd00c33eeaf197caab04a3dae  /tmp/bundle.tar.gz' | sha256sum -c -
+          tar xzf /tmp/bundle.tar.gz
+      - name: Commit and push
+        run: |
+          git config user.name 'atlas-bot'
+          git config user.email 'actions@users.noreply.github.com'
+          git add -A
+          git commit -m 'Add ICB and region rollups, volume measures, cost, projection, freshness and oversight mapping'
+          git push
