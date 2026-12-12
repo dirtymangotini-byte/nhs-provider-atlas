@@ -1,0 +1,33 @@
+name: Capture CI failure
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the failed job log
+        run: |
+          curl --fail --location --silent --show-error \
+            -H 'Authorization: Bearer ${{ github.token }}' \
+            -H 'Accept: application/vnd.github+json' \
+            'https://api.github.com/repos/dirtymangotini-byte/nhs-provider-atlas/actions/jobs/150623933067/logs' \
+            --output /tmp/job.log
+      - name: Keep the failure lines
+        run: |
+          grep -a -n -E 'Error:|error:|expect|Timeout|locator|waiting for|›|✘|failed|Received|Expected|Call log|at .*spec' /tmp/job.log | tail -n 200 > ci-failure.txt
+          wc -l ci-failure.txt
+      - name: Publish to a debug branch
+        run: |
+          git config user.name 'dirtymangotini-byte'
+          git config user.email 'dirtymangotini@gmail.com'
+          git checkout -b debug-ci
+          git add ci-failure.txt
+          git commit -m 'Capture the CI failure lines'
+          git push origin debug-ci
