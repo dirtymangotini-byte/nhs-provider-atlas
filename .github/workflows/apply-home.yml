@@ -1,0 +1,27 @@
+name: Apply homepage
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fetch the bundle
+        run: |
+          curl --fail --location --retry 3 --output /tmp/home.tar.gz 'https://filebin.net/nhsatlas-home-1797083027/home-update.tar.gz'
+          echo '22d1b60eccc336b80a737d90d12e17aea1e1ddd2c82ed62d5aa1389174525921  /tmp/home.tar.gz' | sha256sum --check
+      - name: Apply the bundle
+        run: |
+          tar --extract --gzip --file /tmp/home.tar.gz
+          git config user.name 'dirtymangotini-byte'
+          git config user.email 'dirtymangotini@gmail.com'
+          git add -A -- . ':!.github'
+          git commit -m 'Rebuild the homepage around reader journeys and add a trust ranking'
+          git push
