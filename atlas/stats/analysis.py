@@ -102,6 +102,22 @@ def _ratio_series(numerator: dict[str, float], denominator: dict[str, float]) ->
     return series
 
 
+def _drop_implausible(series: list[dict[str, Any]], factor: float = 3.0) -> list[dict[str, Any]]:
+    """Drop points far above the series median.
+
+    Some published editions repeat a cumulative total in the monthly rows, or
+    change the column layout, which makes one month several times too big. That
+    point is not a monthly figure, so it is left off the national line.
+    """
+    values = sorted(float(point["value"]) for point in series)
+    if len(values) < 5:
+        return series
+    median = values[len(values) // 2]
+    if median <= 0:
+        return series
+    return [point for point in series if float(point["value"]) <= median * factor]
+
+
 def _measure(
     key: str,
     label: str,
@@ -146,7 +162,9 @@ def ae_twelve_hours(conn: sqlite3.Connection) -> Measure:
         "A&E: 12-hour waits from decision to admit",
         "patients",
         False,
-        [{"period": period, "value": round(value)} for period, value in sorted(waits.items())],
+        _drop_implausible(
+            [{"period": period, "value": round(value)} for period, value in sorted(waits.items())]
+        ),
     )
 
 
@@ -254,17 +272,24 @@ def diagnostic_six_weeks(conn: sqlite3.Connection) -> Measure:
 def critical_care_occupancy(conn: sqlite3.Connection) -> Measure:
     rows = _rows(
         conn,
-        f"SELECT {MONTH} AS period, AVG(value) AS mean FROM facts"
+        f"SELECT {MONTH} AS period, value AS rate FROM facts"
         " WHERE dataset = 'bed-availability-and-occupancy'"
         " AND metric = 'adult_critical_care_occupancy_rate'"
         f" AND dimension = 'All Type' AND {TRUST}"
-        " GROUP BY period ORDER BY period",
+        " ORDER BY period",
     )
-    series = []
+    by_period: dict[str, list[float]] = {}
     for row in rows:
-        mean = float(row["mean"])
+        rate = float(row["rate"])
         # Some editions publish the rate as a fraction, others as a percentage.
-        series.append({"period": row["period"], "value": round(mean * 100 if mean <= 1.5 else mean, 2)})
+        rate = rate * 100 if rate <= 1.5 else rate
+        # A value outside 0-100 is a changed column or a count, not a rate.
+        if 0 <= rate <= 100:
+            by_period.setdefault(row["period"], []).append(rate)
+    series = [
+        {"period": period, "value": round(sum(rates) / len(rates), 2)}
+        for period, rates in sorted(by_period.items())
+    ]
     return _measure("critical_care_occupancy", "Adult critical care: occupancy", "%", False, series)
 
 
