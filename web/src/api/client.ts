@@ -13,6 +13,7 @@ import type {
   ExceptionTrustDetail,
   ExceptionsPayload,
   Filters,
+  FinancePayload,
   Glance,
   Meta,
   NoFIndex,
@@ -30,6 +31,7 @@ import type {
   TrustDetail,
   TrustMeasure,
   TrustSignals,
+  WorkforcePayload,
 } from './types';
 
 /**
@@ -245,6 +247,14 @@ export async function fetchTrustDomains(code: string): Promise<NoFTrust> {
   return getJson<NoFTrust>(`${PUBLIC_BASE}nof/${encodeURIComponent(code.toUpperCase())}.json`);
 }
 
+export async function fetchFinance(): Promise<FinancePayload> {
+  return getJson<FinancePayload>(`${PUBLIC_BASE}finance.json`);
+}
+
+export async function fetchWorkforce(): Promise<WorkforcePayload> {
+  return getJson<WorkforcePayload>(`${PUBLIC_BASE}workforce.json`);
+}
+
 export async function fetchSignalIndex(): Promise<SignalIndex> {
   return getJson<SignalIndex>(`${PUBLIC_BASE}signals/index.json`);
 }
@@ -311,6 +321,7 @@ export type {
   ExceptionTrustDetail,
   ExceptionsPayload,
   Filters,
+  FinancePayload,
   Glance,
   Provider,
   ProviderDetail,
@@ -324,6 +335,7 @@ export type {
   TrustDetail,
   TrustMeasure,
   TrustSignals,
+  WorkforcePayload,
   Districts,
   Sources,
 };

@@ -330,3 +330,20 @@
   }
 }
 
+.trust-finance-hold {
+  border-left: 3px solid var(--signal);
+  background: var(--signal-soft);
+  padding: var(--space-3) var(--space-4);
+  margin: var(--space-4) 0;
+  max-width: 84ch;
+}
+
+.finance-hold-label {
+  color: var(--signal-deep);
+  font-weight: 650;
+  margin: 0 0 4px;
+}
+
+.trust-finance-hold p {
+  margin: 0 0 6px;
+}

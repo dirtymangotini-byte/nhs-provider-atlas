@@ -21,8 +21,12 @@ const EARLIER_RELEASES: ChangelogEntry[] = [
 export const CHANGELOG: ChangelogEntry[] = [
   ...EARLIER_RELEASES,
   {
-    version: APP_VERSION.replace(/\.0$/, ''),
+    version: '1.6',
     text: 'Entity, scope and boundary integrity: 202 typed providers, type-safe peers, 36 statutory ICBs and a boundary crosswalk.',
+  },
+  {
+    version: APP_VERSION.replace(/\.0$/, ''),
+    text: 'Finance and workforce: published plan and variance, the deficit override, staffing, sickness and activity per person.',
   },
 ];
 

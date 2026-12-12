@@ -161,8 +161,9 @@ export function OntologyPage() {
         <h2>Financial Deficit Override</h2>
         <p>
           A planned deficit, a missed financial plan, or deficit support funding caps the segment
-          at {data.financial_override.cap}, whatever the clinical score. This build does{' '}
-          <strong>not hold trust finance data</strong>, so the rule is shown and not applied.
+          at {data.financial_override.cap}, whatever the clinical score. The atlas now holds the
+          published Q1 2026/27 finance fields and applies the rule from the published deficit
+          flag. The published adjusted segment stays the official segment.
         </p>
         <ol>
           {data.financial_override.tests.map((test) => (

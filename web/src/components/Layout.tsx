@@ -17,6 +17,8 @@ const NAV_GROUPS = [
       ['Exceptions', '/exceptions'],
       ['Coupling', '/coupling'],
       ['Escalation', '/escalation'],
+      ['Finance', '/finance'],
+      ['Workforce', '/workforce'],
       ['Flow', '/flow'],
       ['Pressure', '/pressure'],
       ['Catchments', '/catchments'],
@@ -99,6 +101,11 @@ export function Layout() {
               </div>
             </div>
           ))}
+        </nav>
+
+        <nav className="header-shortcuts" aria-label="Finance and workforce">
+          <NavLink to={withScope('/finance', scope)}>Finance</NavLink>
+          <NavLink to={withScope('/workforce', scope)}>Workforce</NavLink>
         </nav>
 
         <div className="header-meta">

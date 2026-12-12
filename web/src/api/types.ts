@@ -599,6 +599,7 @@ export type TrustDetail = {
   site_source?: TrustSiteSource;
   catchment?: TrustCatchment;
   not_held?: { key: string; label: string; why: string }[];
+  finance?: FinanceTrust | null;
 };
 
 /* ---------- Insight: SPC, funnels, flow, pressure, peers ---------- */
@@ -1278,6 +1279,9 @@ export type NoFTrust = {
   average: number | null;
   segment: number | null;
   unadjusted_segment: number | null;
+  computed_segment?: number | null;
+  published_segment?: number | null;
+  published_unadjusted_segment?: number | null;
   capped: boolean;
   scored_metrics: number;
   nearest_boundary: { value: number; distance: number } | null;
@@ -1288,6 +1292,11 @@ export type NoFTrust = {
     applied: boolean;
     cap: number;
     data_held: boolean;
+    trigger?: string | null;
+    period?: string | null;
+    source?: string | null;
+    source_url?: string | null;
+    fetched?: string | null;
     reason: string;
   };
 };
@@ -1621,4 +1630,175 @@ export type Meta = {
   generated_from: string;
   providers: number;
   note: string;
+};
+
+/* ---------- Finance and workforce ---------- */
+
+export type DataSource = {
+  label: string;
+  url: string;
+  urls?: string[];
+  url_labels?: string[];
+  file?: string;
+  fetched: string;
+};
+
+export type FinanceFigure = {
+  value: number | string;
+  unit: string;
+  period: string;
+  source: string;
+};
+
+export type FinanceBadge = {
+  label: string;
+  segment: number;
+  unadjusted_segment: number;
+  trigger: string;
+  period: string;
+  source: string;
+};
+
+export type FinanceTrust = {
+  code: string;
+  name: string;
+  provider_type: string;
+  provider_type_label: string;
+  available: boolean;
+  reason?: string;
+  planned?: FinanceFigure;
+  variance?: FinanceFigure;
+  ytd_position?: FinanceFigure;
+  deficit_flag?: FinanceFigure;
+  unadjusted_segment?: FinanceFigure;
+  published_segment?: FinanceFigure;
+  derived_segment?: FinanceFigure;
+  derived_test?: boolean;
+  agrees?: boolean;
+  held_down?: boolean;
+  triggers?: string[];
+  badge?: FinanceBadge | null;
+  position?: number;
+};
+
+export type FinanceGroup = {
+  key: string;
+  label: string;
+  providers: number;
+  available: number;
+  segment3: number;
+  flagged: number;
+  held_down: number;
+  median_planned: number | null;
+  median_variance: number | null;
+  rows: FinanceTrust[];
+};
+
+export type FinancePayload = {
+  generated: string;
+  period: string;
+  sources: Record<string, DataSource>;
+  rule: {
+    cap: number;
+    tests: string[];
+    plain: string;
+    source: string;
+    source_url: string;
+  };
+  national_published: {
+    deficit_trusts: number;
+    held_down: number;
+    period: string;
+    source: string;
+  };
+  national: {
+    providers: number;
+    segment3: number;
+    segment3_flagged: number;
+    segment3_unflagged: number;
+    segment3_held: number;
+    segment3_not_held: number;
+    segment3_flagged_not_held: number;
+    flagged: number;
+    held_down: number;
+    share: number | null;
+    arithmetic: string;
+    note: string;
+  };
+  groups: FinanceGroup[];
+  trusts: FinanceTrust[];
+};
+
+export type WorkforceFigure = {
+  value: number | null;
+  unit: string;
+  period: string | null;
+  source: string | null;
+  note?: string;
+};
+
+export type WorkforceTrust = {
+  code: string;
+  name: string;
+  provider_type: string;
+  provider_type_label: string;
+  available: boolean;
+  reason?: string;
+  fte?: WorkforceFigure;
+  headcount?: WorkforceFigure;
+  fte_year_ago?: WorkforceFigure;
+  staff_change_pct?: WorkforceFigure;
+  sickness?: {
+    value: number | null;
+    unit: string;
+    period: string;
+    source: string;
+    region: string;
+    region_rate: number | null;
+    england_rate: number;
+  };
+  ae_rate?: WorkforceFigure;
+  ae_rate_year_ago?: WorkforceFigure;
+  imaging_rate?: WorkforceFigure;
+  rtt_activity?: WorkforceFigure;
+  productivity?: string;
+};
+
+export type WorkforceGroup = {
+  key: string;
+  label: string;
+  providers: number;
+  available: number;
+  median_fte: number | null;
+  median_change: number | null;
+  median_sickness: number | null;
+  median_ae_rate: number | null;
+  median_imaging_rate: number | null;
+  rows: WorkforceTrust[];
+};
+
+export type WorkforcePayload = {
+  generated: string;
+  staff_period: string;
+  sickness_period: string;
+  sources: Record<string, DataSource>;
+  note: string;
+  england_sickness: { value: number; period: string; source: string };
+  region_sickness: Record<string, number>;
+  agency_bank: {
+    agency_target: FinanceFigure;
+    bank_target: {
+      min: number;
+      max: number;
+      unit: string;
+      period: string;
+      source: string;
+      note: string;
+    };
+    national_agency: { period: string; value: number; unit: string }[];
+    national_agency_reduction: FinanceFigure & { note: string };
+    national_bank: { value: null; note: string; source: string };
+  };
+  groups: WorkforceGroup[];
+  trusts: WorkforceTrust[];
 };

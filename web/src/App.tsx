@@ -12,12 +12,14 @@ import { FlowPage } from './pages/FlowPage';
 import { FreshnessPage } from './pages/FreshnessPage';
 import { HubPage } from './pages/HubPage';
 import { WatchPage } from './pages/WatchPage';
+import { WorkforcePage } from './pages/WorkforcePage';
 import { InternationalPage } from './pages/InternationalPage';
 import { OntologyPage } from './pages/OntologyPage';
 import { PressurePage } from './pages/PressurePage';
 import { SystemDetailPage } from './pages/SystemDetailPage';
 import { SystemsPage } from './pages/SystemsPage';
 import { EscalationPage } from './pages/EscalationPage';
+import { FinancePage } from './pages/FinancePage';
 import { ExceptionDetailPage } from './pages/ExceptionDetailPage';
 import { ExceptionsPage } from './pages/ExceptionsPage';
 import { ExplorePage } from './pages/ExplorePage';
@@ -65,6 +67,8 @@ export function App() {
         <Route path="exceptions/:code/:measure" element={<ExceptionDetailPage />} />
         <Route path="coupling" element={<CouplingPage />} />
         <Route path="escalation" element={<EscalationPage />} />
+        <Route path="finance" element={<FinancePage />} />
+        <Route path="workforce" element={<WorkforcePage />} />
         <Route path="trusts/:code/brief" element={<BriefPage />} />
         <Route path="flow" element={<FlowPage />} />
         <Route path="pressure" element={<PressurePage />} />

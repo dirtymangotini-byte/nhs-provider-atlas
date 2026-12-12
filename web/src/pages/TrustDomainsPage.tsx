@@ -92,9 +92,12 @@ export function TrustDomainsPage() {
         </div>
         <div>
           <span className="nof-count">{data.segment ?? '—'}</span>
-          <span className="label">Segment</span>
+          <span className="label">Published segment</span>
           <p className="fine">
-            {data.capped ? `Capped at ${data.financial_override.cap}.` : 'No financial cap applied.'}
+            {data.published_segment !== null && data.published_segment !== undefined
+              ? `Q1 2026/27. Atlas score arithmetic gives ${data.computed_segment ?? '—'}.`
+              : 'No published finance row.'}
+            {data.capped ? ` Held down from ${data.unadjusted_segment}.` : ''}
           </p>
         </div>
         <div>
@@ -140,15 +143,36 @@ export function TrustDomainsPage() {
 
       <section className="nof-block nof-finance" aria-label="Financial override">
         <h2>Financial Deficit Override</h2>
+        {data.financial_override.applied && (
+          <p className="finance-hold-label">Segment held by financial override</p>
+        )}
         <p>
           {data.financial_override.data_held
-            ? 'Finance data is held and the rule is applied.'
-            : 'This build does not hold trust finance plan, plan variance or deficit support data.'}{' '}
+            ? `Published segment ${data.published_segment ?? '—'}, unadjusted ${data.published_unadjusted_segment ?? '—'}.`
+            : 'No published finance plan, variance or deficit flag is held for this trust.'}{' '}
           {data.financial_override.applied
-            ? `The segment is capped at ${data.financial_override.cap}.`
-            : 'The rule is shown but not applied, so the clinical segment stands.'}
+            ? `The published segment is held at ${data.financial_override.cap}.`
+            : 'The published segment stands; no finance hold is applied.'}
         </p>
-        <p className="fine">Cap at segment {data.financial_override.cap}. {data.financial_override.reason}</p>
+        <p className="fine">
+          Cap at segment {data.financial_override.cap}. {data.financial_override.reason}
+          {data.financial_override.data_held && (
+            <>
+              {' '}
+              <a
+                href={data.financial_override.source_url ?? 'https://www.england.nhs.uk/long-read/nhs-oversight-framework-2026-27-methodology-manual'}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {data.financial_override.source ?? 'Method and Q1 source'} ↗
+              </a>
+              {data.financial_override.fetched
+                ? ` · fetched ${data.financial_override.fetched}`
+                : ''}
+              . <Link to="/finance">See the rule and the peer table</Link>.
+            </>
+          )}
+        </p>
       </section>
 
       {domains.length === 0 ? (

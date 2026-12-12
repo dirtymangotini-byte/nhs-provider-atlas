@@ -5,8 +5,9 @@ metrics. The atlas holds a small part of that list at trust level. Twelve local
 atlas measures sit outside the NOF list and are marked as local.
 
 Every score is arithmetic on a published figure. No score is a causal claim.
-The financial override is written into the output but is not applied: the
-atlas holds no trust finance plan, variance or deficit support data.
+The financial override uses the published Q1 2026/27 finance fields. The
+published adjusted segment stays the official segment. A derived cross-check is
+shown only where the published fields support it.
 
     python scripts/export_nof.py --db data/atlas.db
 """
@@ -20,7 +21,7 @@ from datetime import date
 from pathlib import Path
 from typing import Any, Iterable
 
-from atlas.stats import trusts
+from atlas.stats import finance_workforce, trusts
 
 YEAR = "2026/27"
 STANDARD_YEAR = "2025/26"
@@ -866,8 +867,18 @@ def build_trust(
 
     nof_scores = [row["score"] for row in scored_rows if row["nof"]]
     average = round(statistics.fmean(nof_scores), 2) if nof_scores else None
-    segment = segment_for(average)
-    final_segment, capped = apply_financial_override(segment, None)
+    computed_segment = segment_for(average)
+    finance = finance_workforce.finance_for(code)
+    finance_held = bool(finance and finance.get("available"))
+    published_segment = (
+        finance["published_segment"]["value"] if finance_held else None
+    )
+    published_unadjusted = (
+        finance["unadjusted_segment"]["value"] if finance_held else None
+    )
+    final_segment = published_segment if published_segment is not None else computed_segment
+    unadjusted = published_unadjusted if published_unadjusted is not None else computed_segment
+    capped = bool(finance_held and finance.get("held_down"))
     nearest = nearest_segment_boundary(average)
     distance = nearest["distance"] if nearest else None
     could_move = []
@@ -910,7 +921,10 @@ def build_trust(
         "name": name,
         "average": average,
         "segment": final_segment,
-        "unadjusted_segment": segment,
+        "unadjusted_segment": unadjusted,
+        "computed_segment": computed_segment,
+        "published_segment": published_segment,
+        "published_unadjusted_segment": published_unadjusted,
         "capped": capped,
         "scored_metrics": len(nof_scores),
         "nearest_boundary": nearest,
@@ -918,10 +932,36 @@ def build_trust(
         "domain_scores": domain_scores,
         "contextual": contextual,
         "financial_override": {
-            "applied": False,
+            "applied": capped,
             "cap": FINANCIAL_CAP,
-            "data_held": False,
-            "reason": "No trust finance plan, plan variance or deficit support data is held.",
+            "data_held": finance_held,
+            "trigger": (
+                finance["badge"]["trigger"] + "."
+                if capped and finance and finance.get("badge")
+                else None
+            ),
+            "period": (
+                finance["published_segment"]["period"] if finance_held else None
+            ),
+            "source": "NHS Oversight Framework 2026/27 methodology manual",
+            "source_url": METHOD_URL,
+            "fetched": (
+                finance_workforce.load()["sources"][
+                    finance["published_segment"]["source"]
+                ]["fetched"]
+                if finance_held
+                else None
+            ),
+            "reason": (
+                finance["badge"]["trigger"] + "."
+                if capped and finance and finance.get("badge")
+                else (
+                    "No published finance hold. The published segment and the atlas score "
+                    "arithmetic are both shown."
+                    if finance_held
+                    else "No published finance row for this trust."
+                )
+            ),
         },
     }
 
@@ -1003,15 +1043,17 @@ def build(
         "financial_override": {
             "applied": False,
             "cap": FINANCIAL_CAP,
-            "data_held": False,
+            "data_held": True,
             "tests": [
                 "Is the organisation in receipt of deficit support funding?",
                 "Does the organisation have a planned deficit for the current financial year?",
                 "Is it performing worse than plan by more than any planned surplus?",
             ],
             "rule": (
-                "A yes to any test caps a provisional segment at 3. The atlas does "
-                "not hold trust finance data, so the rule is shown and not applied."
+                "A yes to any test caps a provisional segment at 3. The published adjusted "
+                "segment is displayed. The rule is applied only from the published deficit "
+                "flag, which combines a planned deficit, a position worse than plan and "
+                "deficit support funding."
             ),
             "source": METHOD_SOURCE,
             "source_url": METHOD_URL,

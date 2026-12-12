@@ -22,7 +22,16 @@ from datetime import date, timedelta
 from pathlib import Path
 from typing import Any, Iterable
 
-from atlas.stats import catchments, crosswalk, insight, provider_types, sites, systems, verification
+from atlas.stats import (
+    catchments,
+    crosswalk,
+    finance_workforce,
+    insight,
+    provider_types,
+    sites,
+    systems,
+    verification,
+)
 from atlas.stats.analysis import _drop_implausible
 
 MONTH = "substr(period_start, 1, 7)"
@@ -805,6 +814,9 @@ def build_series(
     within_four = _sums(conn, AE, "ae_attendances", "A&E attendances less than 4 hours%Total%")
     attendances = _sums(conn, AE, "ae_attendances", "A&E attendances / Total attendances")
     series["ae_4h"] = _by_period(_ratios(within_four, attendances), codes)
+    # Counts are kept for per-staff activity. They are not a published measure on
+    # their own, so they do not enter the measure registry.
+    series["ae_attendances"] = _by_period(attendances, codes)
 
     twelve = _sums(conn, AE, "ae_emergency_admissions", TWELVE_HOURS)
     for code, periods in twelve.items():
@@ -1340,6 +1352,7 @@ def trust_detail(
                 ),
             },
         ],
+        "finance": finance_workforce.finance_for(code),
     }
     return detail
 

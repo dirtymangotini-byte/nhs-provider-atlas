@@ -362,6 +362,20 @@ export function TrustPage({ code: given }: { code?: string } = {}) {
         )}
       </p>
 
+      {data.finance?.badge && (
+        <section className="trust-finance-hold" aria-label="Segment held by financial override">
+          <p className="finance-hold-label">Segment held by financial override</p>
+          <p>
+            Published Segment {data.finance.badge.segment}, held down from unadjusted{' '}
+            {data.finance.badge.unadjusted_segment}. Trigger: {data.finance.badge.trigger}.
+          </p>
+          <p className="fine">
+            {data.finance.badge.period} published segment. The clinical and operational scores are
+            unchanged and still shown. <Link to="/finance">See the rule and the peer table</Link>.
+          </p>
+        </section>
+      )}
+
       <div className="trust-head">
         <section aria-label="Details">
           {data.address.length > 0 && (

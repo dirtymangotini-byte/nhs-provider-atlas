@@ -193,3 +193,7 @@
     max-width: none;
   }
 }
+.nof-finance .finance-hold-label {
+  color: var(--signal-deep);
+  font-weight: 650;
+}

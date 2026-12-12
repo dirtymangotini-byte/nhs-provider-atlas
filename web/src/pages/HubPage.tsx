@@ -460,6 +460,36 @@ export function HubPage() {
               Open the international page →
             </Link>
           </article>
+
+          <article className="journey journey-card" aria-labelledby="journey-finance">
+            <div className="journey-head">
+              <span className="journey-number" aria-hidden="true">
+                08
+              </span>
+              <div>
+                <h2 id="journey-finance">Follow the money</h2>
+                <p>See planned and actual finance, and the rule behind every finance-held segment.</p>
+              </div>
+            </div>
+            <Link className="button-link journey-entry" to="/finance">
+              Open the finance view →
+            </Link>
+          </article>
+
+          <article className="journey journey-card" aria-labelledby="journey-workforce">
+            <div className="journey-head">
+              <span className="journey-number" aria-hidden="true">
+                09
+              </span>
+              <div>
+                <h2 id="journey-workforce">Read staffing against work</h2>
+                <p>Staff in post, sickness, agency and bank targets, and activity per person.</p>
+              </div>
+            </div>
+            <Link className="button-link journey-entry" to="/workforce">
+              Open the workforce view →
+            </Link>
+          </article>
         </div>
       </section>
 
