@@ -37,6 +37,16 @@ export function TrustSites({ sites, source }: Props) {
   }, [sites, query]);
   const matched = sites.filter((site) => site.cqc_matched).length;
   const refreshed = formatDate(source?.refreshed);
+  const sourceLine = source && (
+    <p className="fine sites-source">
+      Source:{' '}
+      <a href={source.url} target="_blank" rel="noreferrer">
+        {source.label}
+      </a>
+      {refreshed ? `, refreshed ${refreshed}` : ''}. {source.note} Contains public sector
+      information licensed under the Open Government Licence v3.0.
+    </p>
+  );
 
   return (
     <section className="trust-sites" aria-label="Sites">
@@ -50,11 +60,15 @@ export function TrustSites({ sites, source }: Props) {
       </div>
 
       {sites.length === 0 ? (
-        <p className="sites-empty">
-          ODS holds no site records for this trust. ODS does not hold a site list for every trust.
-        </p>
+        <>
+          <p className="sites-empty">
+            ODS holds no site records for this trust. ODS does not hold a site list for every trust.
+          </p>
+          {sourceLine}
+        </>
       ) : (
         <>
+          {sourceLine}
           {sites.length > 20 && (
             <label className="field sites-filter">
               <span>Filter sites</span>
@@ -152,17 +166,6 @@ export function TrustSites({ sites, source }: Props) {
             {sites.length.toLocaleString('en-GB')} sites.
           </p>
         </>
-      )}
-
-      {source && (
-        <p className="fine sites-source">
-          Source:{' '}
-          <a href={source.url} target="_blank" rel="noreferrer">
-            {source.label}
-          </a>
-          {refreshed ? `, refreshed ${refreshed}` : ''}. {source.note} Contains public sector
-          information licensed under the Open Government Licence v3.0.
-        </p>
       )}
     </section>
   );
