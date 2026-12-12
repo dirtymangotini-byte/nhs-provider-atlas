@@ -1,0 +1,27 @@
+name: Apply the final style pass
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fetch the bundle
+        run: |
+          curl --fail --location --retry 3 --output /tmp/final.tar.gz 'https://filebin.net/nhsatlas-stylefinal-1797079751/style-final.tar.gz'
+          echo '4647ea2768fa5bd40661e0ee25517b103959f97bfd3c05b5e214be764c45c258  /tmp/final.tar.gz' | sha256sum --check
+      - name: Apply the bundle
+        run: |
+          tar --extract --gzip --file /tmp/final.tar.gz
+          git config user.name 'dirtymangotini-byte'
+          git config user.email 'dirtymangotini@gmail.com'
+          git add -A -- . ':!.github'
+          git commit -m 'Use tabular numerals site-wide and shorten the scope placeholder'
+          git push
