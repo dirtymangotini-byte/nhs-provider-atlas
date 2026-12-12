@@ -251,7 +251,7 @@ export function ScopeBar() {
                 if (event.key === 'Escape') setOpen(false);
                 if (event.key === 'Enter' && hits[0]) pick(hits[0]);
               }}
-              placeholder="Search provider, trust, ICB, region or postcode"
+              placeholder="Search name or postcode"
               autoComplete="off"
             />
             {open && text.trim().length >= 2 && (
@@ -287,6 +287,11 @@ export function ScopeBar() {
             onChange={(event) => switchScope(event.target.value)}
           >
             <option value="national">England · national</option>
+            {scope.kind === 'provider' && (
+              <option value={`provider:${scope.code}`}>
+                {providerDetail?.provider.name ?? `Provider ${scope.code}`}
+              </option>
+            )}
             <optgroup label="Regions">
               {REGIONS.map((item) => (
                 <option key={item.code} value={`region:${item.code}`}>

@@ -38,14 +38,31 @@
   text-underline-offset: 3px;
 }
 
-.sys-trusts th,
+.sys-trusts {
+  table-layout: fixed;
+}
+
+.sys-trusts th {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  vertical-align: bottom;
+}
+
+.sys-trusts th:first-child {
+  width: 26%;
+}
+
+.sys-trusts th:last-child {
+  width: 12%;
+}
+
 .sys-trusts td {
   white-space: nowrap;
 }
 
 .sys-trusts .name-cell {
   white-space: normal;
-  min-width: 220px;
+  min-width: 0;
 }
 
 .sys-trend-table td,
@@ -67,8 +84,20 @@
     font-size: 12px;
   }
 
+  .sys-trusts-wrap {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+  }
+
+  .sys-trusts {
+    min-width: 680px;
+  }
+
   .sys-trusts .name-cell {
-    min-width: 180px;
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: var(--paper);
   }
 
   .system-page .sys-note {

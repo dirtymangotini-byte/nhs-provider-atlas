@@ -233,11 +233,15 @@
   }
 
   .scope-switch {
-    max-width: 42%;
+    max-width: 52%;
+    font-size: 11px;
   }
 
   .scope-here {
-    max-width: 11rem;
+    max-width: 100%;
+    overflow: visible;
+    text-overflow: clip;
+    white-space: normal;
   }
 
   .scope-under {

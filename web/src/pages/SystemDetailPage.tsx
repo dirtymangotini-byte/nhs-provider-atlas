@@ -220,7 +220,7 @@ export function SystemDetailPage({ code: given }: { code?: string } = {}) {
           <h2 className="label">Trusts in this area</h2>
           <span className="fine">{data.trusts.length} trusts</span>
         </div>
-        <div className="table-wrap">
+        <div className="table-wrap sys-trusts-wrap">
           <table className="results-table sys-detail-table sys-trusts">
             <thead>
               <tr>

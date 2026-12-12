@@ -127,8 +127,15 @@
 }
 
 .std-path {
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
   font-size: 12px;
+}
+
+.std-table th {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  vertical-align: bottom;
 }
 
 .std-path-note {

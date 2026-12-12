@@ -26,6 +26,12 @@
   max-width: 90ch;
 }
 
+.sys-table th {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  vertical-align: bottom;
+}
+
 .sys-rank {
   width: 4ch;
   color: var(--ink-3);
