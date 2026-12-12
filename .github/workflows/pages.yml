@@ -28,13 +28,16 @@ jobs:
       - name: Install Python package
         run: pip install -e .
 
-      - name: Build the demo database from committed samples
+      - name: Build the sample database from committed samples
         run: |
           python -m atlas.ingest --out data/atlas.db --samples
           python -m atlas.geocode --out data/atlas.db --offline
 
       - name: Export static data
         run: python scripts/export_static.py --db data/atlas.db
+
+      - name: Export the NOF registry and trust scores
+        run: python scripts/export_nof.py --db data/atlas.db --out samples/public
 
       - name: Add the committed trust statistics
         run: |
