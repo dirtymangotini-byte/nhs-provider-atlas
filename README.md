@@ -32,7 +32,11 @@ Every page in the static build:
 `#/flow` Flow · `#/pressure` Pressure · `#/systems` Systems ·
 `#/systems/<code>` one ICB or region · `#/watch` Watch · `#/international`
 How England compares · `#/standards` Standards · `#/postcode` Postcode ·
-`#/downloads` Downloads · `#/freshness` Freshness · `#/api` API.
+`#/downloads` Downloads · `#/freshness` Freshness · `#/api` API ·
+`#/evidence` Evidence pack · `#/compare` Compare · `#/source-health` Source health ·
+`#/gaps` Data gaps · `#/community` Primary and community · `#/changes` Provider changes ·
+`#/boundaries` Boundaries · `#/dictionary` Metric dictionary · `#/offline` Offline kit ·
+`#/accessibility` Accessibility record.
 
 - **Map** of every provider with a postcode coordinate, coloured by type, with a
   clickable legend and bounding-box search. Choose a region to load it; the map
@@ -231,6 +235,8 @@ python scripts/load_stats_samples.py --db data/atlas.db
 python scripts/export_static.py --db data/atlas.db
 cp -r samples/public/data/. web/public/data/
 cp -r samples/public/downloads/. web/public/downloads/
+mkdir -p web/public/api
+cp -r samples/public/api/. web/public/api/
 
 cd web
 npm ci
@@ -369,6 +375,19 @@ builds and deploys `web/dist` on push to `main`
 - **The projection is naive.** It carries the last three-month average forward
   and shades last year's range; it takes no account of winter pressure, strikes
   or policy changes.
+- **The provider change page is a baseline.** The committed file holds the
+  325,225-record snapshot, counts and an identity checksum. It has no earlier
+  full snapshot, so it reports no openings, removals or renames yet. A later run
+  with `python scripts/export_provider_changes.py --previous <snapshot>` can
+  compare two snapshots.
+- **The API is static.** The OpenAPI contract and metric dictionary describe
+  files on the site. No API server is hosted.
+- **Travel times are opt-in car estimates.** They use the public OSRM demo
+  service, not public transport and not live traffic. A failed route is not
+  given an estimated time.
+- **Accessibility has automated evidence, not a manual sign-off.** The axe gate
+  covers 52 routes at 390px and desktop. A screen-reader walkthrough and
+  high-contrast review have not been done. Read `docs/accessibility-audit.md`.
 
 ## What this is and is not
 

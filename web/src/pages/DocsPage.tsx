@@ -1,3 +1,4 @@
+import type { MouseEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { APP_BUILD_DATE, APP_COMMIT, APP_VERSION, CHANGELOG, buildDateLabel } from '../lib/version';
 import './DocsPage.css';
@@ -6,6 +7,11 @@ const RELEASES = CHANGELOG.filter((entry) => {
   const value = Number.parseFloat(entry.version);
   return value >= 1.6;
 });
+
+function jumpTo(event: MouseEvent<HTMLAnchorElement>, id: string) {
+  event.preventDefault();
+  document.getElementById(id)?.scrollIntoView({ block: 'start' });
+}
 
 export function DocsPage() {
   return (
@@ -23,11 +29,12 @@ export function DocsPage() {
       </header>
 
       <nav className="docs-nav" aria-label="On this page">
-        <a href="#pipeline">Pipeline</a>
-        <a href="#provenance">Figure provenance</a>
-        <a href="#add-metric">Add a metric</a>
-        <a href="#correction">Correction and suppression</a>
-        <a href="#changelog">Changelog</a>
+        <a href="#pipeline" onClick={(event) => jumpTo(event, 'pipeline')}>Pipeline</a>
+        <a href="#provenance" onClick={(event) => jumpTo(event, 'provenance')}>Figure provenance</a>
+        <a href="#add-metric" onClick={(event) => jumpTo(event, 'add-metric')}>Add a metric</a>
+        <a href="#correction" onClick={(event) => jumpTo(event, 'correction')}>Correction and suppression</a>
+        <a href="#tools" onClick={(event) => jumpTo(event, 'tools')}>Evidence and local tools</a>
+        <a href="#changelog" onClick={(event) => jumpTo(event, 'changelog')}>Changelog</a>
       </nav>
 
       <section id="pipeline" className="docs-section">
@@ -133,8 +140,45 @@ export function DocsPage() {
         </p>
       </section>
 
+      <section id="tools" className="docs-section">
+        <p className="label">05 · Evidence and local tools</p>
+        <h2>Keep the source, compare fairly, and work offline</h2>
+        <p>
+          A <Link to="/evidence">trust evidence pack</Link> copies the latest figures, standards,
+          not-held items, sources and build identity into JSON or a browser print. A “cite this
+          figure” action on trust and national charts records the value, period, source and build
+          for one figure. Neither adds a new number.
+        </p>
+        <p>
+          <Link to="/compare">Compare</Link> keeps a group of up to eight providers in the address
+          and in this browser. The national figure is the published funnel average where held. The
+          page flags different periods and does not add case-mix adjustment. <Link to="/my-views">My
+          views</Link> now records a local data snapshot and shows what changed since it was saved.
+          It is not an alert and sends no email.
+        </p>
+        <p>
+          <Link to="/source-health">Source health</Link> checks every work area against the
+          freshness file. <Link to="/gaps">Data gaps</Link> lists missing sources, owners and
+          priorities. Owner and priority are not held, so they are shown as not assigned and not
+          set. <Link to="/changes">Provider changes</Link> compares snapshots only when a previous
+          full snapshot exists; the committed file is a baseline, so it reports no change yet.
+        </p>
+        <p>
+          The <Link to="/dictionary">metric dictionary</Link> and{' '}
+          <a href="/api/openapi.json">OpenAPI contract</a> describe the static files. The files are
+          published with the site; no API server is hosted. The <Link to="/offline">offline field
+          kit</Link> caches pages and data that you have opened. Map tiles and unvisited data still
+          need a network.
+        </p>
+        <p className="fine">
+          Travel times are opt-in. They send the postcode coordinate and up to five trust
+          coordinates to the public OSRM demo service. They are car estimates, not public transport
+          and not live traffic. If the service fails, no time is estimated.
+        </p>
+      </section>
+
       <section id="changelog" className="docs-section">
-        <p className="label">05 · Changelog</p>
+        <p className="label">06 · Changelog</p>
         <h2>v1.6.0 to v{APP_VERSION}</h2>
         <ol className="docs-changelog">
           {RELEASES.map((entry) => (
@@ -153,6 +197,16 @@ export function DocsPage() {
           so on each one. Closing those needs a new official data source, not a new calculation.
           Where a publication is late, the freshness page names the expected month and the days
           since the last release. The atlas does not fill the gap.
+        </p>
+        <p>
+          A person has not completed a screen-reader walkthrough. The <Link to="/accessibility">accessibility
+          page</Link> records what the automated gate covers and what is still manual. The atlas
+          does not claim full WCAG 2.2 AA conformance before that review is signed off.
+        </p>
+        <p>
+          The provider change page has a baseline only. A second full snapshot is needed before it
+          can report openings, removals, renames or status changes. The page says so and does not
+          show an empty result as “no change”.
         </p>
       </section>
     </div>

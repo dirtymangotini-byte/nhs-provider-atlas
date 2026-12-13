@@ -351,3 +351,17 @@
   border-radius: var(--radius);
   background: var(--paper-2);
 }
+
+.coupling-data {
+  margin: 10px 0 14px;
+}
+
+.coupling-data summary {
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--accent);
+}
+
+.coupling-data .table-wrap {
+  margin-top: 8px;
+}

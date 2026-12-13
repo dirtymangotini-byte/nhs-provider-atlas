@@ -60,11 +60,18 @@ jobs:
       - name: Build the governance manifest and CSV metadata
         run: python scripts/export_manifest.py --public samples/public/data --downloads samples/public/downloads
 
+      - name: Build the static API contract and metric dictionary
+        run: python scripts/export_api_contract.py
+
+      - name: Refresh the manifest for the API files
+        run: python scripts/export_manifest.py --public samples/public/data --downloads samples/public/downloads --keep-atlas
+
       - name: Add the committed trust statistics
         run: |
-          mkdir -p web/public/data web/public/downloads
+          mkdir -p web/public/data web/public/downloads web/public/api
           cp -r samples/public/data/. web/public/data/
           cp -r samples/public/downloads/. web/public/downloads/
+          cp -r samples/public/api/. web/public/api/
 
       - uses: actions/setup-node@v4
         with:

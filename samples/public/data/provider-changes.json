@@ -1,0 +1,55 @@
+{
+  "schema": "atlas-provider-changes/1",
+  "generated_at": "2026-12-12",
+  "baseline": {
+    "provider_count": 325225,
+    "by_region": {
+      "East of England": 32181,
+      "London": 43634,
+      "Midlands": 56950,
+      "No region": 23688,
+      "North East and Yorkshire": 45327,
+      "North West": 38385,
+      "South East": 52236,
+      "South West": 32821,
+      "Wales": 3
+    },
+    "by_type": {
+      "ambulance": 360,
+      "blood_and_transplant": 22,
+      "care_home": 26918,
+      "care_home_operator": 12447,
+      "clinic": 635,
+      "community_service": 721,
+      "dentist": 12087,
+      "diagnostic": 804,
+      "gp": 128055,
+      "gp_practice": 19373,
+      "home_care": 14193,
+      "hospice": 169,
+      "hospital": 1367,
+      "independent_provider": 6875,
+      "independent_site": 19104,
+      "nhs_site": 45561,
+      "nhs_trust": 274,
+      "non_nhs_provider": 17282,
+      "other": 1,
+      "pharmacy": 17103,
+      "prison_health": 92,
+      "rehabilitation": 190,
+      "remote_service": 64,
+      "supported_living": 1440,
+      "urgent_care": 88
+    },
+    "checksum": "sha256:255d393843926ff55463303e133a6e95dfd96a2ad6aed6231df71a6ec7d9f987"
+  },
+  "previous": null,
+  "comparison": {
+    "available": false,
+    "method": "identity fields compared by provider id",
+    "note": "The committed file stores counts and a checksum only. A full snapshot made with --full-out is needed to compare providers."
+  },
+  "summary": {},
+  "changes": [],
+  "note": "Baseline only. No earlier snapshot is held, so no changes can be reported. The next run with a full previous snapshot will list additions, removals, closures, renames and type or region changes."
+}

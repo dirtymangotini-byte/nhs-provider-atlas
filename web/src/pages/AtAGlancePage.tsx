@@ -26,6 +26,7 @@ import type {
 import { FunnelPlot } from '../components/FunnelPlot';
 import { CHART } from '../lib/chartColors';
 import { SpcChart } from '../components/SpcChart';
+import { EvidenceButton } from '../components/EvidenceButton';
 import { filterTrusts, formatChange, formatMeasure } from '../lib/glance';
 import { clearEstimate } from '../lib/insight';
 import { formatFigure, gapText, periodLabel as longPeriodLabel } from '../lib/trusts';
@@ -195,7 +196,7 @@ function ScatterSection({ scatter }: { scatter: ScatterData | undefined }) {
   );
 }
 
-function MeasureChart({ measure }: { measure: GlanceMeasure }) {
+function MeasureChart({ measure, source }: { measure: GlanceMeasure; source: string }) {
   return (
     <section className="glance-card" aria-label={measure.label}>
       <div className="glance-card-head">
@@ -206,6 +207,19 @@ function MeasureChart({ measure }: { measure: GlanceMeasure }) {
         {periodLabel(measure.period)} · {measure.direction}
         {measure.change !== null && ` (${formatChange(measure.change, measure.unit)})`}
       </p>
+      <EvidenceButton
+        figure={{
+          id: measure.key,
+          name: measure.label,
+          value: measure.latest,
+          unit: measure.unit,
+          period: measure.period,
+          source,
+          sourceUrl: 'https://www.england.nhs.uk/statistics/statistical-work-areas/',
+          note: 'National monthly series. The chart is an SPC view of the published figure.',
+        }}
+        label="Cite this figure"
+      />
       <div className="glance-chart" style={measure.spc ? { height: 'auto' } : undefined}>
         {measure.spc ? (
           <SpcChart
@@ -847,7 +861,7 @@ export function AtAGlancePage() {
 
       <section className="glance-grid" aria-label="Measures over time">
         {data.measures.map((measure) => (
-          <MeasureChart key={measure.key} measure={measure} />
+          <MeasureChart key={measure.key} measure={measure} source={data.source} />
         ))}
       </section>
 

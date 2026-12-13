@@ -85,6 +85,12 @@
   display: none;
 }
 
+.site-mobile a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+
 .sites-count {
   margin-top: 8px;
 }

@@ -23,6 +23,7 @@ web/dist/
 web/test-results/
 web/playwright-report/
 web/public/data/
+web/public/api/
 samples/public/data/nof.json
 samples/public/data/nof/
 web/screenshots/

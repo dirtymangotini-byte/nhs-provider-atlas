@@ -810,6 +810,7 @@ input,
 .table-wrap {
   border-top: var(--border-strong);
   overflow: visible;
+  min-width: 0;
 }
 
 .results-table {
@@ -1601,7 +1602,7 @@ input,
   }
 
   .table-wrap {
-    overflow-x: auto;
+    overflow: auto;
     max-width: 100%;
   }
 

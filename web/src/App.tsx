@@ -1,5 +1,6 @@
 import { Link, Route, Routes } from 'react-router-dom';
 import { Layout } from './components/Layout';
+import { AccessibilityPage } from './pages/AccessibilityPage';
 import { ApiPage } from './pages/ApiPage';
 import { AtAGlancePage } from './pages/AtAGlancePage';
 import { ChoicePage } from './pages/ChoicePage';
@@ -7,22 +8,30 @@ import { DiagnosePage } from './pages/DiagnosePage';
 import { TriagePage } from './pages/TriagePage';
 import { ValidatePage } from './pages/ValidatePage';
 import { AtlasPage } from './pages/AtlasPage';
+import { BoundariesPage } from './pages/BoundariesPage';
 import { BriefPage } from './pages/BriefPage';
+import { ChangesPage } from './pages/ChangesPage';
 import { CatchmentsPage } from './pages/CatchmentsPage';
 import { CapacityPage } from './pages/CapacityPage';
 import { CouplingPage } from './pages/CouplingPage';
+import { CommunityPage } from './pages/CommunityPage';
+import { ComparePage } from './pages/ComparePage';
 import { CoveragePage } from './pages/CoveragePage';
 import { DocsPage } from './pages/DocsPage';
 import { DownloadsPage } from './pages/DownloadsPage';
+import { EvidencePage } from './pages/EvidencePage';
 import { FlowChainPage } from './pages/FlowChainPage';
 import { FlowPage } from './pages/FlowPage';
 import { FreshnessPage } from './pages/FreshnessPage';
+import { GapsPage } from './pages/GapsPage';
 import { HubPage } from './pages/HubPage';
 import { WatchPage } from './pages/WatchPage';
 import { WorkforcePage } from './pages/WorkforcePage';
 import { InternationalPage } from './pages/InternationalPage';
 import { ManifestPage } from './pages/ManifestPage';
+import { MetricDictionaryPage } from './pages/MetricDictionaryPage';
 import { MyViewsPage } from './pages/MyViewsPage';
+import { OfflinePage } from './pages/OfflinePage';
 import { OntologyPage } from './pages/OntologyPage';
 import { PressurePage } from './pages/PressurePage';
 import { SystemDetailPage } from './pages/SystemDetailPage';
@@ -35,6 +44,7 @@ import { ExplorePage } from './pages/ExplorePage';
 import { PostcodePage } from './pages/PostcodePage';
 import { ProviderPage } from './pages/ProviderPage';
 import { SignalsPage } from './pages/SignalsPage';
+import { SourceHealthPage } from './pages/SourceHealthPage';
 import { StandardsPage } from './pages/StandardsPage';
 import { StylePage } from './pages/StylePage';
 import { TrustDomainsPage } from './pages/TrustDomainsPage';
@@ -93,6 +103,16 @@ export function App() {
         <Route path="systems" element={<SystemsPage />} />
         <Route path="systems/:code" element={<SystemDetailPage />} />
         <Route path="freshness" element={<FreshnessPage />} />
+        <Route path="source-health" element={<SourceHealthPage />} />
+        <Route path="gaps" element={<GapsPage />} />
+        <Route path="community" element={<CommunityPage />} />
+        <Route path="compare" element={<ComparePage />} />
+        <Route path="changes" element={<ChangesPage />} />
+        <Route path="boundaries" element={<BoundariesPage />} />
+        <Route path="dictionary" element={<MetricDictionaryPage />} />
+        <Route path="offline" element={<OfflinePage />} />
+        <Route path="accessibility" element={<AccessibilityPage />} />
+        <Route path="evidence" element={<EvidencePage />} />
         <Route path="watch" element={<WatchPage />} />
         <Route path="international" element={<InternationalPage />} />
         <Route path="standards" element={<StandardsPage />} />

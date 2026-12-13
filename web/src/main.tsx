@@ -6,6 +6,11 @@ import 'leaflet/dist/leaflet.css';
 import './styles/tokens.css';
 import './styles.css';
 import { App } from './App';
+import { registerServiceWorker } from './lib/offline';
+
+if (import.meta.env.PROD) {
+  void registerServiceWorker(import.meta.env.BASE_URL);
+}
 
 const queryClient = new QueryClient({
   defaultOptions: {

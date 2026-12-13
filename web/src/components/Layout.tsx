@@ -36,6 +36,9 @@ const NAV_GROUPS = [
       ['Catchments', '/catchments'],
       ['Watch', '/watch'],
       ['Patient choice', '/choose'],
+      ['Compare', '/compare'],
+      ['Community', '/community'],
+      ['Changes', '/changes'],
     ],
   },
   {
@@ -47,7 +50,14 @@ const NAV_GROUPS = [
       ['Postcode', '/postcode'],
       ['International', '/international'],
       ['Coverage', '/coverage'],
+      ['Source health', '/source-health'],
+      ['Data gaps', '/gaps'],
+      ['Boundaries', '/boundaries'],
+      ['Dictionary', '/dictionary'],
       ['Downloads', '/downloads'],
+      ['Evidence', '/evidence'],
+      ['Offline', '/offline'],
+      ['Accessibility', '/accessibility'],
       ['Manifest', '/manifest'],
       ['Freshness', '/freshness'],
       ['Docs', '/docs'],
@@ -83,6 +93,15 @@ export function Layout() {
   }, [pathname]);
 
   useEffect(() => {
+    if (!menuOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMenuOpen(false);
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [menuOpen]);
+
+  useEffect(() => {
     if ((scope.kind === 'icb' || scope.kind === 'region') && scope.code) {
       rememberArea(scope.kind, scope.code);
     }
@@ -90,7 +109,14 @@ export function Layout() {
 
   return (
     <div className="app">
-      <a className="skip-link" href="#main">
+      <a
+        className="skip-link"
+        href="#main"
+        onClick={(event) => {
+          event.preventDefault();
+          document.getElementById('main')?.focus();
+        }}
+      >
         Skip to content
       </a>
       <header className="site-header">
@@ -162,7 +188,9 @@ export function Layout() {
         </p>
         <p className="fine">
           <NavLink to="/docs">Docs</NavLink> · <NavLink to="/manifest">Manifest</NavLink> ·{' '}
-          <NavLink to="/my-views">My views</NavLink> · <NavLink to="/watchlist">Watchlist</NavLink>
+          <NavLink to="/my-views">My views</NavLink> · <NavLink to="/watchlist">Watchlist</NavLink>{' '}
+          · <NavLink to="/offline">Offline</NavLink> ·{' '}
+          <NavLink to="/accessibility">Accessibility</NavLink>
         </p>
         <p className="fine">
           Postcode coordinates from postcodes.io (ONS Postcode Directory). Contains OS data &copy; Crown

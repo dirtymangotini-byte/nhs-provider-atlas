@@ -1,0 +1,58 @@
+.travel-time {
+  margin-top: var(--space-4);
+  border-top: 1px solid var(--rule);
+  padding-top: var(--space-3);
+}
+
+.travel-time-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 20px;
+  flex-wrap: wrap;
+}
+
+.travel-time-head h3 {
+  margin: 0 0 3px;
+}
+
+.travel-button {
+  flex: 0 0 auto;
+}
+
+.travel-privacy {
+  max-width: 78ch;
+  margin: 8px 0 0;
+}
+
+.travel-time .table-wrap {
+  margin-top: 10px;
+}
+
+.travel-table {
+  min-width: 540px;
+}
+
+.travel-table th[scope='row'] {
+  text-align: left;
+  font-weight: 450;
+}
+
+.travel-table .subline {
+  display: block;
+}
+
+.travel-message:empty {
+  display: none;
+}
+
+@media (max-width: 620px) {
+  .travel-time-head {
+    display: block;
+  }
+
+  .travel-button {
+    width: 100%;
+    margin-top: 10px;
+  }
+}

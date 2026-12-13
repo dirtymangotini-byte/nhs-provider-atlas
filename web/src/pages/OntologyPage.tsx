@@ -174,7 +174,7 @@ export function OntologyPage() {
 
       <section className="nof-block" aria-label="Domains">
         <h2>Seven delivery domains</h2>
-        <div className="nof-domain-table table-wrap">
+        <div className="nof-domain-table table-wrap" tabIndex={0}>
           <table className="results-table">
             <thead>
               <tr>

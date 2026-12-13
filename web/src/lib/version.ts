@@ -48,6 +48,10 @@ export const CHANGELOG: ChangelogEntry[] = [
     version: '1.12',
     text: 'Governance and polish: a checksummed manifest for every export, saved views, a corrected-flag watchlist, WCAG 2.2 AA checks, assurance text, canvas map clustering, and this docs page.',
   },
+  {
+    version: '1.13',
+    text: 'Evidence and reach: figure citations, a local change digest, comparison groups, source health, a public gap register, a primary and community view, provider and boundary change pages, a static API contract and metric dictionary, an offline field kit, drive times, and a wider accessibility gate.',
+  },
 ];
 
 export function buildDateLabel(iso: string): string {

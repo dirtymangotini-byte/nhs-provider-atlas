@@ -17,6 +17,8 @@ def test_every_public_file_has_a_checksum_and_metadata():
     files = {row["id"]: row for row in payload["files"]}
     assert "data/index.json" in files
     assert "downloads/ae.csv" in files
+    assert "api/metrics.json" in files
+    assert "api/openapi.json" in files
     assert len(files) == payload["summary"]["files"]
     for row in payload["files"]:
         assert row["checksum"].startswith("sha256:")

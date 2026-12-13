@@ -6,6 +6,7 @@ import { fetchDistricts, fetchSiteIndex, fetchTrust } from '../api/client';
 import type { TrustDetail, TrustMeasure } from '../api/types';
 import { MapView, type MapMarker } from '../components/MapView';
 import { RatingBadge } from '../components/RatingBadge';
+import { TravelTime } from '../components/TravelTime';
 import { formatNumber } from '../lib/format';
 import { formatDistance, nearest, parsePostcode, type Point, type Postcode } from '../lib/geo';
 import { monthLabel } from '../lib/standards';
@@ -189,6 +190,23 @@ export function PostcodePage() {
     void runSearch(text);
   }
 
+  const travelDestinations = useMemo(() => {
+    if (!result || !index.data) return [];
+    return result.trusts
+      .map((hit) => {
+        const trust = index.data.trusts.find((row) => row.code === hit.code);
+        if (!trust || trust.lat == null || trust.lon == null) return null;
+        return {
+          code: trust.code,
+          name: trust.name,
+          lat: trust.lat,
+          lon: trust.lon,
+          km: hit.km,
+        };
+      })
+      .filter((row): row is NonNullable<typeof row> => row !== null);
+  }, [index.data, result]);
+
   const mapPoints = useMemo<MapMarker[]>(() => {
     if (!result || !index.data) return [];
     return result.trusts
@@ -281,9 +299,11 @@ export function PostcodePage() {
               <TrustHit key={trust.code} {...trust} />
             ))}
           </div>
+          <TravelTime origin={result.place} destinations={travelDestinations} />
           <p className="fine">
-            Distances are straight-line from the postcode to the trust's main site, not travel
-            distance. Figures are the latest month the site holds for each trust.
+            Distances above are straight-line from the postcode to the trust's main site. Drive
+            times are separate estimates and do not change the distance. Figures are the latest
+            month the site holds for each trust.
           </p>
         </section>
       )}

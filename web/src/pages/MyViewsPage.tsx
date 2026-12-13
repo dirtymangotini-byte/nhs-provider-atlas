@@ -1,4 +1,5 @@
 import { useSearchParams } from 'react-router-dom';
+import { ChangeDigest } from '../components/ChangeDigest';
 import { SaveViewForm, SavedViews } from '../components/SavedViews';
 import './MyViewsPage.css';
 
@@ -20,6 +21,7 @@ export function MyViewsPage() {
 
       <SaveViewForm url={target} />
       <SavedViews />
+      <ChangeDigest />
 
       <section className="method-block" aria-label="What saved views can do">
         <h2 className="label">What a saved view can and cannot do</h2>

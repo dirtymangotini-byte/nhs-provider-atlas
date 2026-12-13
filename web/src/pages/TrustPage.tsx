@@ -2,8 +2,9 @@ import { useQuery } from '@tanstack/react-query';
 import L from 'leaflet';
 import { useEffect, useRef } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
-import { fetchTrust } from '../api/client';
-import type { LocalCapacity, TargetPath, TrustCatchment, TrustMeasure } from '../api/types';
+import { fetchSources, fetchTrust } from '../api/client';
+import type { LocalCapacity, Sources, TargetPath, TrustCatchment, TrustMeasure } from '../api/types';
+import { EvidenceButton } from '../components/EvidenceButton';
 import { OccupancyBand } from '../components/OccupancyBand';
 import { RatingBadge } from '../components/RatingBadge';
 import { SpcChart } from '../components/SpcChart';
@@ -310,10 +311,22 @@ function LocalCapacityPanel({ capacity }: { capacity: LocalCapacity }) {
   );
 }
 
-function MeasureCard({ measure }: { measure: TrustMeasure }) {
+function measureSource(measure: TrustMeasure, sources: Sources | undefined) {
+  const sourceMeasure = sources?.measures.find((row) => row.key === measure.key);
+  const area = sourceMeasure
+    ? sources?.work_areas.find((row) => row.dataset === sourceMeasure.dataset || row.title === sourceMeasure.dataset)
+    : undefined;
+  return {
+    label: area?.title ?? sourceMeasure?.dataset ?? 'NHS England statistics',
+    url: area?.page_url ?? null,
+  };
+}
+
+function MeasureCard({ measure, sources }: { measure: TrustMeasure; sources?: Sources }) {
   const first = measure.values[0]?.[0] ?? null;
   const last = measure.values[measure.values.length - 1]?.[0] ?? null;
   const range = periodRangeLabel(first, last);
+  const source = measureSource(measure, sources);
 
   return (
     <section className="trust-figure" aria-label={measure.label}>
@@ -335,6 +348,19 @@ function MeasureCard({ measure }: { measure: TrustMeasure }) {
       )}
       {measure.note && <p className="fine trust-note">{measure.note}</p>}
       <p className="fine trust-range">{range}</p>
+      <EvidenceButton
+        figure={{
+          id: measure.key,
+          name: measure.label,
+          value: measure.latest,
+          unit: measure.unit,
+          period: last,
+          source: source.label,
+          sourceUrl: source.url,
+          note: measure.note ?? null,
+        }}
+        label="Cite this figure"
+      />
     </section>
   );
 }
@@ -348,6 +374,11 @@ export function TrustPage({ code: given }: { code?: string } = {}) {
     queryFn: () => fetchTrust(code),
     enabled: Boolean(code),
     retry: false,
+    staleTime: Infinity,
+  });
+  const { data: sources } = useQuery({
+    queryKey: ['sources'],
+    queryFn: fetchSources,
     staleTime: Infinity,
   });
 
@@ -879,7 +910,7 @@ export function TrustPage({ code: given }: { code?: string } = {}) {
         ) : (
           <div className="trust-figures">
             {data.measures.map((measure) => (
-              <MeasureCard key={measure.key} measure={measure} />
+              <MeasureCard key={measure.key} measure={measure} sources={sources} />
             ))}
           </div>
         )}

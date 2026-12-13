@@ -1,0 +1,321 @@
+{
+  "components": {
+    "schemas": {
+      "Metric": {
+        "properties": {
+          "atlas_version": {
+            "type": "string"
+          },
+          "axis": {
+            "type": "string"
+          },
+          "build_id": {
+            "type": "string"
+          },
+          "commit": {
+            "type": "string"
+          },
+          "denominator": {
+            "type": "string"
+          },
+          "fetched_at": {
+            "type": "string"
+          },
+          "held": {
+            "type": "boolean"
+          },
+          "id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "layer": {
+            "type": "string"
+          },
+          "name": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          },
+          "numerator": {
+            "type": "string"
+          },
+          "period": {
+            "type": "string"
+          },
+          "source_publication": {
+            "type": "string"
+          },
+          "source_url": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "held",
+              "not held",
+              "context"
+            ],
+            "type": "string"
+          },
+          "suppression": {
+            "type": "string"
+          },
+          "transform": {
+            "type": "string"
+          },
+          "unit": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "unit",
+          "numerator",
+          "denominator",
+          "source_publication",
+          "source_url",
+          "period",
+          "fetched_at",
+          "transform",
+          "suppression",
+          "atlas_version",
+          "commit",
+          "build_id",
+          "status",
+          "notes"
+        ],
+        "type": "object"
+      },
+      "MetricCatalogue": {
+        "properties": {
+          "atlas": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "generated_from": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "metrics": {
+            "items": {
+              "$ref": "#/components/schemas/Metric"
+            },
+            "type": "array"
+          },
+          "note": {
+            "type": "string"
+          },
+          "schema": {
+            "type": "string"
+          },
+          "summary": {
+            "additionalProperties": true,
+            "type": "object"
+          }
+        },
+        "required": [
+          "schema",
+          "atlas",
+          "summary",
+          "metrics"
+        ],
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "description": "These paths are static JSON files on GitHub Pages. This is not a hosted API. There is no authentication, no query language and no server-side filter. The files are read-only and the contract is relative to the site root.",
+    "license": {
+      "name": "Open Government Licence v3.0"
+    },
+    "title": "NHS Provider Atlas static data contract",
+    "version": "1.0.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/metrics.json": {
+      "get": {
+        "description": "A stable catalogue of metric identifiers, definitions, source, period and missing fields. Missing fields are marked, not invented.",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MetricCatalogue"
+                }
+              }
+            },
+            "description": "The generated metric catalogue."
+          }
+        },
+        "summary": "Metric dictionary"
+      }
+    },
+    "/api/openapi.json": {
+      "get": {
+        "description": "The OpenAPI 3.1 description of the static files.",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object"
+                }
+              }
+            },
+            "description": "This OpenAPI document."
+          }
+        },
+        "summary": "This contract"
+      }
+    },
+    "/data/at-a-glance.json": {
+      "get": {
+        "description": "The national monthly series and headline figures.",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object"
+                }
+              }
+            },
+            "description": "The national glance payload."
+          }
+        },
+        "summary": "National at-a-glance series"
+      }
+    },
+    "/data/coverage.json": {
+      "get": {
+        "description": "Provider counts by type, sector and CQC rating.",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object"
+                }
+              }
+            },
+            "description": "The provider coverage payload."
+          }
+        },
+        "summary": "Provider coverage"
+      }
+    },
+    "/data/index.json": {
+      "get": {
+        "description": "The trust list, measure definitions, standards and national summary.",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object"
+                }
+              }
+            },
+            "description": "The published site index."
+          }
+        },
+        "summary": "Trust and measure index"
+      }
+    },
+    "/data/manifest.json": {
+      "get": {
+        "description": "Files, metrics, checksums, source and licence for this build.",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object"
+                }
+              }
+            },
+            "description": "The published manifest."
+          }
+        },
+        "summary": "Governance manifest"
+      }
+    },
+    "/data/sources.json": {
+      "get": {
+        "description": "Work areas, measures, periods and gaps held by this build.",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object"
+                }
+              }
+            },
+            "description": "The published source register."
+          }
+        },
+        "summary": "Source register"
+      }
+    },
+    "/data/trusts/{code}.json": {
+      "get": {
+        "description": "Figures, standards, peers and notes for one trust code.",
+        "parameters": [
+          {
+            "description": "The trust ODS code, for example R0A.",
+            "in": "path",
+            "name": "code",
+            "required": true,
+            "schema": {
+              "pattern": "^[A-Z0-9]{3,8}$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object"
+                }
+              }
+            },
+            "description": "The trust detail payload."
+          },
+          "404": {
+            "description": "No static file exists for this trust code."
+          }
+        },
+        "summary": "One trust detail file"
+      }
+    }
+  },
+  "servers": [
+    {
+      "description": "The root of the published static site.",
+      "url": "./"
+    }
+  ],
+  "tags": [
+    {
+      "description": "Static JSON files served by the site.",
+      "name": "Data files"
+    },
+    {
+      "description": "The machine-readable contract and dictionary.",
+      "name": "Contract"
+    }
+  ]
+}

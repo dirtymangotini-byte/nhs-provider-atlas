@@ -8,6 +8,10 @@ import { TrustPage } from './TrustPage';
 
 vi.mock('../api/client', () => ({
   fetchTrust: vi.fn(),
+  fetchSources: vi.fn(() =>
+    Promise.resolve({ work_areas: [], measures: [], nof: {}, generated: '', note: '' }),
+  ),
+  fetchManifest: vi.fn(),
 }));
 
 class ResizeObserverStub {

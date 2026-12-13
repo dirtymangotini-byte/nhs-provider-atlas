@@ -126,13 +126,9 @@ function PairCard({ pair }: { pair: CouplingPair }) {
                 <span><b>x</b> {pair.x_label} ({pair.x_unit})</span>
                 <span><b>y</b> {pair.y_label} ({pair.y_unit})</span>
               </div>
-              <div className="coupling-chart">
+              <div className="coupling-chart" aria-hidden="true">
                 <ResponsiveContainer width="100%" height={250}>
-                  <ScatterChart
-                    margin={{ top: 4, right: 10, bottom: 4, left: 0 }}
-                    role="img"
-                    aria-label={`${pair.title}, ${lagLabel(lag)}`}
-                  >
+                  <ScatterChart margin={{ top: 4, right: 10, bottom: 4, left: 0 }}>
                     <CartesianGrid stroke={CHART.grid} strokeDasharray="2 4" />
                     <XAxis
                       type="number"
@@ -166,6 +162,34 @@ function PairCard({ pair }: { pair: CouplingPair }) {
                   </ScatterChart>
                 </ResponsiveContainer>
               </div>
+
+              <details className="coupling-data">
+                <summary>Data table: {pair.title}, {lagLabel(lag)}</summary>
+                <div className="table-wrap" tabIndex={0}>
+                  <table className="results-table">
+                    <caption className="fine">
+                      One row per trust with both figures at this lag. A missing pair is not
+                      filled.
+                    </caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Trust</th>
+                        <th scope="col">{pair.x_label}</th>
+                        <th scope="col">{pair.y_label}</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {shownLag.points.map((point) => (
+                        <tr key={point.code}>
+                          <th scope="row">{point.name}</th>
+                          <td>{formatFigure(point.x, pair.x_unit)}</td>
+                          <td>{formatFigure(point.y, pair.y_unit)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </details>
 
               <div className="coupling-readout">
                 <div>

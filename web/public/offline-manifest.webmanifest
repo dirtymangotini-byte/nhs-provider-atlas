@@ -1,0 +1,11 @@
+{
+  "name": "Provider Atlas — Health and care in England",
+  "short_name": "Provider Atlas",
+  "description": "A directory of health and care providers in England, with published national statistics.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf8f4",
+  "theme_color": "#14503c",
+  "lang": "en-GB"
+}

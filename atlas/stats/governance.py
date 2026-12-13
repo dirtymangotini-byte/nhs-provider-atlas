@@ -232,8 +232,12 @@ def file_entry(path: Path, root: Path, atlas: dict[str, str], dataset: dict[str,
     }
 
 
-def build(public_dir: Path, downloads_dir: Path) -> dict[str, Any]:
-    atlas = build_info()
+def build(
+    public_dir: Path,
+    downloads_dir: Path,
+    atlas: dict[str, str] | None = None,
+) -> dict[str, Any]:
+    atlas = atlas or build_info()
     datasets, meta = dataset_index(public_dir, downloads_dir)
     metrics = metric_entries(public_dir, meta, atlas)
     files: list[dict[str, Any]] = []
@@ -245,6 +249,10 @@ def build(public_dir: Path, downloads_dir: Path) -> dict[str, Any]:
         key = f"downloads/{path.name}"
         dataset = next((row for row in datasets if row.get("csv") == key), None)
         files.append(file_entry(path, public_dir.parent, atlas, dataset))
+    api_dir = public_dir.parent / "api"
+    if api_dir.exists():
+        for path in sorted(api_dir.glob("*.json")):
+            files.append(file_entry(path, public_dir.parent, atlas, None))
     return {
         "schema": SCHEMA,
         "atlas": atlas,
@@ -266,8 +274,12 @@ def build(public_dir: Path, downloads_dir: Path) -> dict[str, Any]:
     }
 
 
-def write(public_dir: Path, downloads_dir: Path) -> Path:
-    payload = build(public_dir, downloads_dir)
+def write(
+    public_dir: Path,
+    downloads_dir: Path,
+    atlas: dict[str, str] | None = None,
+) -> Path:
+    payload = build(public_dir, downloads_dir, atlas)
     target = public_dir / "manifest.json"
     target.write_text(json.dumps(payload, separators=(",", ":")), encoding="utf-8")
     # Companion metadata for each CSV download.

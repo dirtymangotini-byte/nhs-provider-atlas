@@ -1,0 +1,263 @@
+.compare-page .page-head {
+  margin-bottom: var(--space-5);
+}
+
+.compare-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 20px;
+  margin-bottom: 12px;
+}
+
+.compare-section-head p {
+  margin-bottom: 0;
+}
+
+.compare-picker,
+.compare-measures,
+.compare-save,
+.compare-results,
+.compare-limits {
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--rule);
+}
+
+.compare-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr));
+  gap: 12px 18px;
+  margin-bottom: 12px;
+}
+
+.compare-trust-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2px 18px;
+  max-height: 340px;
+  overflow-y: auto;
+  border: 1px solid var(--rule);
+  padding: 6px 10px;
+  background: var(--paper-2);
+}
+
+.compare-trust-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 7px 4px;
+  border-bottom: 1px solid var(--rule-soft);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.compare-trust-row.is-selected {
+  background: var(--accent-soft);
+}
+
+.compare-trust-row input,
+.compare-measure input {
+  margin-top: 3px;
+  accent-color: var(--accent);
+}
+
+.compare-trust-row span {
+  min-width: 0;
+}
+
+.compare-trust-row b {
+  display: block;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.compare-measure-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px 18px;
+  max-height: 280px;
+  overflow-y: auto;
+  border: 1px solid var(--rule);
+  padding: 8px 10px;
+  background: var(--paper-2);
+}
+
+.compare-measure {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 6px 4px;
+  border-bottom: 1px solid var(--rule-soft);
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.compare-save-form {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.compare-save-form .field {
+  flex: 1 1 280px;
+  max-width: 420px;
+}
+
+.compare-primary {
+  padding: 9px 16px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--paper);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.compare-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.compare-groups {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.compare-groups li {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px 20px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rule-soft);
+}
+
+.compare-groups li > div:first-child {
+  min-width: 0;
+}
+
+.compare-groups b {
+  display: block;
+  font-size: 13px;
+}
+
+.compare-group-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  flex-shrink: 0;
+}
+
+.compare-group-actions button {
+  white-space: nowrap;
+}
+
+.compare-rename {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+
+.compare-rename input {
+  min-width: 180px;
+  padding: 5px 7px;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+
+.compare-table {
+  min-width: 880px;
+}
+
+.compare-table caption {
+  caption-side: top;
+  text-align: left;
+  padding: 0 0 8px;
+  color: var(--ink-3);
+  font-size: 11.5px;
+  max-width: 78ch;
+}
+
+.compare-table td:nth-child(2) {
+  min-width: 190px;
+}
+
+.compare-notice,
+.compare-warning {
+  margin: 12px 0 0;
+  padding: 9px 12px;
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+  font-size: 12.5px;
+}
+
+.compare-warning {
+  border-left-color: var(--signal);
+  background: var(--signal-soft);
+}
+
+.compare-empty {
+  padding: 18px 0;
+  max-width: 66ch;
+}
+
+.compare-limits ul {
+  margin: 0;
+  padding-left: 1.2em;
+  max-width: 78ch;
+}
+
+.compare-limits li {
+  margin-bottom: 7px;
+}
+
+.compare-limits .fine {
+  margin-top: 12px;
+  max-width: 78ch;
+}
+
+@media (max-width: 900px) {
+  .compare-trust-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .compare-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .compare-filters .field:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .compare-trust-list,
+  .compare-measure-grid,
+  .compare-filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .compare-trust-list {
+    max-height: 300px;
+  }
+
+  .compare-groups li {
+    display: block;
+  }
+
+  .compare-group-actions {
+    margin-top: 8px;
+  }
+
+  .compare-save-form .field {
+    flex-basis: 100%;
+    max-width: none;
+  }
+}

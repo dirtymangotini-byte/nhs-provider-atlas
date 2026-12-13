@@ -230,6 +230,32 @@ export function ApiPage() {
         </p>
       </section>
 
+      <section className="api-section" aria-label="Static contract and metric dictionary">
+        <div className="chart-title">
+          <h2 className="label">Contract and metric dictionary</h2>
+          <span className="fine">OpenAPI 3.1 · read only</span>
+        </div>
+        <p className="api-text">
+          The contract names only the static files that this site publishes. It is not a hosted
+          API, it has no key and it has no server-side query. The metric dictionary gives one
+          stable id for each measure, with its source and period. Missing fields are marked, not
+          filled.
+        </p>
+        <ul className="api-contract-links">
+          <li>
+            <a href={`${import.meta.env.BASE_URL}api/openapi.json`}>api/openapi.json</a> — the
+            OpenAPI 3.1 description of these files.
+          </li>
+          <li>
+            <a href={`${import.meta.env.BASE_URL}api/metrics.json`}>api/metrics.json</a> — every
+            metric id, definition, source, period and status.
+          </li>
+          <li>
+            <a href="#/dictionary">Metric dictionary</a> — search the same catalogue in the page.
+          </li>
+        </ul>
+      </section>
+
       <section className="api-section" aria-label="Local API service">
         <div className="chart-title">
           <h2 className="label">The read-only API</h2>
