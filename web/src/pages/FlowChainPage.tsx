@@ -166,7 +166,7 @@ export function FlowChainPage() {
           <h2 className="label">The medians and the month</h2>
           <span className="fine">{periodLabel(flow.meta.period)} · {flow.meta.universe} acute trusts</span>
         </div>
-        <div className="table-wrap">
+        <div className="table-wrap" tabIndex={0}>
           <table className="results-table">
             <thead>
               <tr>
@@ -221,7 +221,7 @@ export function FlowChainPage() {
       </section>
 
       <section className="flow-table-block" aria-label="Acute trust flow chain">
-        <div className="table-wrap">
+        <div className="table-wrap" tabIndex={0}>
           <table className="results-table flow-table">
             <thead>
               <tr>

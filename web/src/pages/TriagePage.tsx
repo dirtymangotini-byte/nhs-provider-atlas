@@ -102,7 +102,7 @@ export function TriagePage() {
           <h2 className="label">Ranked by pressure score</h2>
           <span className="fine">Higher means more pressure in the month</span>
         </div>
-        <div className="table-wrap">
+        <div className="table-wrap" tabIndex={0}>
           <table className="results-table journey-table">
             <thead>
               <tr>

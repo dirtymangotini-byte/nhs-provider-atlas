@@ -1,0 +1,5 @@
+.my-views-page {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(28px, 4vw, 44px);
+}

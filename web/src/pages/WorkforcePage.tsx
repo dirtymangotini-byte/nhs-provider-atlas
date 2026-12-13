@@ -250,7 +250,7 @@ export function WorkforcePage() {
         <p className="workforce-note">{typeNote(group)}</p>
       </section>
 
-      <div className="table-wrap">
+      <div className="table-wrap" tabIndex={0}>
         <table className="results-table workforce-table">
           <caption className="fine">
             Staff is the June 2026 monthly snapshot from NHS HCHS Workforce Statistics, shown as

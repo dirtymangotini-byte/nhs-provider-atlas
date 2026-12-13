@@ -131,3 +131,20 @@
     padding: 12px;
   }
 }
+
+.coverage-assurance {
+  max-width: 78ch;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: var(--border-soft);
+}
+
+.coverage-assurance p {
+  margin: 0;
+}
+
+.coverage-assurance b {
+  font-weight: 600;
+}

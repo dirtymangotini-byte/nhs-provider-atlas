@@ -1,5 +1,73 @@
 /** Mirrors the Pydantic models in atlas/api.py. */
 
+export type ManifestAtlas = {
+  version: string;
+  commit: string;
+  build_id: string;
+  built_at: string;
+};
+
+export type ManifestFile = {
+  id: string;
+  path: string;
+  kind: 'json' | 'csv';
+  title: string;
+  rows: number;
+  period: string;
+  fetched_at: string;
+  source_url: string;
+  licence: string;
+  checksum: string;
+  transform: string;
+  suppression: string;
+  atlas: ManifestAtlas;
+};
+
+export type ManifestMetric = {
+  id: string;
+  name: string;
+  unit: string;
+  numerator: string;
+  denominator: string;
+  source_publication: string;
+  source_url: string;
+  period: string;
+  fetched_at: string;
+  transform: string;
+  suppression: string;
+  atlas: ManifestAtlas;
+  manifest_entry: string;
+};
+
+export type ManifestDataset = {
+  key: string;
+  label: string;
+  source_url: string;
+  licence: string;
+  first: string;
+  last: string;
+  months: number;
+  trusts: number;
+  facts: number;
+  csv: string;
+};
+
+export type ManifestPayload = {
+  schema: string;
+  atlas: ManifestAtlas;
+  summary: {
+    datasets: number;
+    metrics: number;
+    files: number;
+    json_files: number;
+    csv_files: number;
+  };
+  note: string;
+  datasets: ManifestDataset[];
+  metrics: ManifestMetric[];
+  files: ManifestFile[];
+};
+
 export type ProviderStatus = 'active' | 'inactive' | 'closed';
 
 export type Provider = {

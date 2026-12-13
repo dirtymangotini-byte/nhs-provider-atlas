@@ -45,7 +45,7 @@ function RankTable({
   return (
     <div className="std-table">
       <p className="std-caption">{caption}</p>
-      <div className="table-wrap">
+      <div className="table-wrap" tabIndex={0}>
         <table className="results-table">
           <thead>
             <tr>
@@ -100,7 +100,7 @@ function MoverList({ rule, movers, icbNames, highlight }: { rule: StandardRule; 
   return (
     <div className="std-movers">
       <p className="std-caption">Biggest movers this month · {rule.label}</p>
-      <div className="table-wrap">
+      <div className="table-wrap" tabIndex={0}>
         <table className="results-table">
           <thead>
             <tr>
@@ -220,7 +220,7 @@ export function StandardsPage() {
       {scopedTrust && ready && (
         <section className="std-scope-entry" aria-label="This trust against the standards">
           <h2 className="std-title">This trust against each standard</h2>
-          <div className="table-wrap">
+          <div className="table-wrap" tabIndex={0}>
             <table className="results-table">
               <thead>
                 <tr>
@@ -439,7 +439,7 @@ export function StandardsPage() {
               ? 'This is an acute RTT standard. Community, mental health and ambulance providers have no RTT pathway series, so it does not apply to them; they are not shown as blank rows.'
               : 'This is a community health services standard. Acute RTT waits are not merged into it; providers outside the community collection are not shown as blank rows.'}
           </p>
-          <div className="table-wrap">
+          <div className="table-wrap" tabIndex={0}>
             <table className="results-table">
               <thead>
                 <tr>
@@ -480,7 +480,7 @@ export function StandardsPage() {
         <h2 className="std-title">Oversight Framework mapping</h2>
         {systems ? (
           <>
-            <div className="table-wrap">
+            <div className="table-wrap" tabIndex={0}>
               <table className="results-table">
                 <thead>
                   <tr>

@@ -123,6 +123,10 @@ const STATIC_FILES: { path: string; holds: string; pick?: (data: unknown) => unk
     path: 'coverage.json',
     holds: 'Provider totals by type, sector and CQC rating.',
   },
+  {
+    path: 'manifest.json',
+    holds: 'Every exported file and metric with source, period, licence and checksum.',
+  },
 ];
 
 const ENDPOINTS: { call: string; what: string; file: string; pick?: (data: unknown) => unknown }[] = [
@@ -139,6 +143,15 @@ const ENDPOINTS: { call: string; what: string; file: string; pick?: (data: unkno
     },
   },
   { call: 'GET /coverage', what: 'The provider totals on the coverage page.', file: 'coverage.json' },
+  {
+    call: 'GET /manifest',
+    what: 'The build stamp and coverage counts for the governance manifest.',
+    file: 'manifest.json',
+    pick: (data) => {
+      const manifest = data as { atlas?: unknown; summary?: unknown };
+      return { atlas: manifest.atlas, summary: manifest.summary };
+    },
+  },
   { call: 'GET /filters', what: 'The values in the Explore filter controls.', file: 'filters.json' },
   {
     call: 'GET /at-a-glance',
@@ -171,7 +184,7 @@ export function ApiPage() {
           <h2 className="label">JSON files</h2>
           <span className="fine">No key, no sign-in, read only</span>
         </div>
-        <div className="table-wrap">
+        <div className="table-wrap" tabIndex={0}>
           <table className="results-table api-table">
             <thead>
               <tr>
@@ -230,7 +243,7 @@ export function ApiPage() {
         <pre className="example-code">
           <code>{'pip install -e .\npython -m atlas.ingest --out data/atlas.db\nuvicorn atlas.api:app\n# http://127.0.0.1:8000/docs'}</code>
         </pre>
-        <div className="table-wrap">
+        <div className="table-wrap" tabIndex={0}>
           <table className="results-table api-table">
             <thead>
               <tr>

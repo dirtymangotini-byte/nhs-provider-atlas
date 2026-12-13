@@ -246,7 +246,7 @@ export function TrustsPage() {
         )}
       </div>
 
-      <div className="table-wrap">
+      <div className="table-wrap" tabIndex={0}>
         <table className="results-table">
           <thead>
             <tr>

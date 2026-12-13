@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
+import { Link } from 'react-router-dom';
 import { fetchSiteIndex } from '../api/client';
 import type { FreshnessRow } from '../api/types';
 import { monthLabel } from '../lib/standards';
@@ -114,7 +115,8 @@ export function FreshnessPage() {
           Commit {APP_COMMIT} · built {buildDateLabel(APP_BUILD_DATE)}
         </span>
         <span className="fine fresh-version-note">
-          Data update times are in the table below.
+          Data update times are in the table below. Source, period and checksum for every file are
+          in the <Link to="/manifest">governance manifest</Link>.
         </span>
       </div>
 

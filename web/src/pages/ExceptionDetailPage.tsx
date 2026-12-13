@@ -216,7 +216,7 @@ export function ExceptionDetailPage() {
           <h2 className="label">Why this row is here</h2>
           <span className="fine">Published stage 2 figures, no new score</span>
         </div>
-        <div className="table-wrap">
+        <div className="table-wrap" tabIndex={0}>
           <table className="results-table exception-rule-table">
             <thead>
               <tr>
@@ -295,7 +295,7 @@ export function ExceptionDetailPage() {
           </div>
           {cancer ? (
             <>
-              <div className="table-wrap">
+              <div className="table-wrap" tabIndex={0}>
                 <table className="results-table diagnosis-table">
                   <caption className="fine">
                     Published 62-day counts and shares. A share is the published within-standard

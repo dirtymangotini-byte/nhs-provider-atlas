@@ -81,7 +81,7 @@ export function TrustSites({ sites, source }: Props) {
             </label>
           )}
 
-          <div className="table-wrap">
+          <div className="table-wrap" tabIndex={0}>
             <table className="results-table sites-table">
               <thead>
                 <tr>

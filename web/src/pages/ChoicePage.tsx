@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { fetchChoices, fetchDistricts } from '../api/client';
+import { MapView, type MapMarker } from '../components/MapView';
 import { rankChoices, weeksSaved, type ChoiceRanking } from '../lib/choices';
 import { formatDistance, parsePostcode, type Point, type Postcode } from '../lib/geo';
 import './PostcodePage.css';
@@ -120,6 +121,24 @@ export function ChoicePage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [choices.data, params]);
 
+  const mapPoints = useMemo<MapMarker[]>(() => {
+    const options = result
+      ? [...result.ranking.measured, ...result.ranking.unmeasured]
+      : choices.data?.options ?? [];
+    return options.map((option) => ({
+      id: option.id,
+      name: option.provider_name,
+      type: option.sector === 'nhs' ? 'nhs_trust' : 'independent_site',
+      town: null,
+      postcode: option.postcode,
+      region: option.region,
+      rating: null,
+      lat: option.lat,
+      lon: option.lon,
+      href: option.sector === 'nhs' ? `/trusts/${option.provider_code}` : null,
+    }));
+  }, [choices.data, result]);
+
   const allMeasured = result?.ranking.measured ?? [];
   const measured = allMeasured.slice(0, 30);
   const nearestNhs = useMemo(
@@ -190,6 +209,26 @@ export function ChoicePage() {
       )}
       {error && <p className="pc-notice" role="alert">{error}</p>}
 
+      {choices.data && (
+        <section aria-label="Options on a map">
+          <div className="chart-title">
+            <h2 className="label">
+              {result ? 'Options inside the radius' : 'Every option in this build'}
+            </h2>
+            <span className="fine">
+              {mapPoints.length} markers · canvas rendering, clustered
+            </span>
+          </div>
+          <MapView points={mapPoints} fitToPoints radius={5} />
+          <p className="fine">
+            {result
+              ? 'The map and the tables below use the same measured and listed options.'
+              : 'Before a search, the map shows every NHS site and independent provider in the choice file.'}{' '}
+            A marker is a straight-line position, not travel time. The tables are the text equivalent.
+          </p>
+        </section>
+      )}
+
       {result && (
         <>
           <section className="choice-summary" aria-label="What was found">
@@ -227,7 +266,7 @@ export function ChoicePage() {
                 rate. Nothing is ranked and no comparison is invented.
               </p>
             ) : (
-              <div className="table-wrap">
+              <div className="table-wrap" tabIndex={0}>
                 <table className="results-table journey-table choice-table">
                   <thead>
                     <tr>

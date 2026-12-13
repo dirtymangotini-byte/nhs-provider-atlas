@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import {
   ComposedChart,
   Line,
@@ -88,6 +88,23 @@ export function FunnelPlot({
   estimator = 'spiegelhalter',
   model,
 }: Props) {
+  const chartRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      chartRef.current
+        ?.querySelectorAll<SVGElement>('svg.recharts-surface')
+        .forEach((svg) => svg.setAttribute('aria-label', `${funnel.label} funnel plot`));
+      chartRef.current
+        ?.querySelectorAll<SVGElement>('.recharts-scatter-symbol[role="img"]')
+        .forEach((node) => {
+          node.removeAttribute('role');
+          node.setAttribute('aria-hidden', 'true');
+        });
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, [funnel.label, funnel.points]);
+
   const activeModel: DispersionModel = model ?? 'quasi';
   const bandKey = estimator === 'winsorised' ? 'winsorised' : 'spiegelhalter';
   const linePhi =
@@ -139,7 +156,7 @@ export function FunnelPlot({
   };
 
   return (
-    <div className="insight-funnel">
+    <div className="insight-funnel" ref={chartRef}>
       <div className="insight-chart" style={{ height }}>
         <ResponsiveContainer width="100%" height="100%">
           <ComposedChart

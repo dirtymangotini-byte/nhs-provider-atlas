@@ -1,14 +1,30 @@
 import L from 'leaflet';
+import 'leaflet.markercluster';
+import 'leaflet.markercluster/dist/MarkerCluster.css';
+import 'leaflet.markercluster/dist/MarkerCluster.Default.css';
 import { useEffect, useRef } from 'react';
-import type { Provider } from '../api/types';
 import { groupFor, typeLabel } from '../lib/format';
 
+export type MapMarker = {
+  id: number | string;
+  name: string;
+  type: string;
+  town?: string | null;
+  postcode?: string | null;
+  region?: string | null;
+  rating?: string | null;
+  lat: number | null;
+  lon: number | null;
+  href?: string | null;
+};
+
 type Props = {
-  points: Provider[];
+  points: MapMarker[];
   onBoundsChange?: (bbox: string) => void;
   hiddenGroups?: Set<string>;
   focus?: { lat: number; lon: number } | null;
   radius?: number;
+  fitToPoints?: boolean;
 };
 
 function escapeHtml(value: string): string {
@@ -28,11 +44,12 @@ function escapeHtml(value: string): string {
   });
 }
 
-function popupHtml(provider: Provider): string {
+function popupHtml(provider: MapMarker): string {
   const place = provider.town ?? provider.region ?? '';
   const rating = provider.rating
     ? escapeHtml(provider.rating)
     : '<span class="popup-muted">Not rated by CQC</span>';
+  const href = provider.href ?? `/providers/${provider.id}`;
   return `
     <div class="popup">
       <div class="popup-type">${escapeHtml(typeLabel(provider.type))}</div>
@@ -41,20 +58,30 @@ function popupHtml(provider: Provider): string {
         provider.postcode ? ` · ${escapeHtml(provider.postcode)}` : ''
       }</div>
       <div class="popup-rating">${rating}</div>
-      <a class="popup-link" href="#/providers/${provider.id}">Open provider →</a>
+      ${provider.href === null ? '' : `<a class="popup-link" href="#${href}">Open provider →</a>`}
     </div>`;
 }
 
+/**
+ * Leaflet map with canvas vector rendering and marker clustering.
+ *
+ * `preferCanvas` sends every circle marker to one canvas instead of one SVG
+ * node per provider. The cluster group reduces the drawn set at low zoom. The
+ * `data-marker-count` attribute is the number of providers offered to the map
+ * before hidden groups are removed, so a test can report it without reading
+ * pixels.
+ */
 export function MapView({
   points,
   onBoundsChange,
   hiddenGroups,
   focus = null,
   radius = 4,
+  fitToPoints = false,
 }: Props) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<L.Map | null>(null);
-  const layerRef = useRef<L.LayerGroup | null>(null);
+  const clusterRef = useRef<L.MarkerClusterGroup | null>(null);
   const boundsCallback = useRef(onBoundsChange);
   boundsCallback.current = onBoundsChange;
   const initialFocus = useRef(focus);
@@ -64,6 +91,7 @@ export function MapView({
     const container = containerRef.current;
     if (!container || mapRef.current) return;
 
+    const canvasRenderer = L.canvas({ padding: 0.5 });
     const map = L.map(container, {
       center: [52.8, -1.6],
       zoom: 6,
@@ -71,6 +99,8 @@ export function MapView({
       maxZoom: 18,
       zoomControl: true,
       scrollWheelZoom: true,
+      preferCanvas: true,
+      renderer: canvasRenderer,
     });
 
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -80,10 +110,8 @@ export function MapView({
     }).addTo(map);
 
     if (initialFocus.current) {
-      // A single provider: start on the marker.
       map.setView([initialFocus.current.lat, initialFocus.current.lon], 15);
     } else {
-      // Hold England in the frame: from the Isles of Scilly to the border.
       map.fitBounds(
         [
           [50.0, -5.8],
@@ -105,22 +133,37 @@ export function MapView({
       );
     };
 
+    const clusters = L.markerClusterGroup({
+      showCoverageOnHover: false,
+      spiderfyOnMaxZoom: true,
+      disableClusteringAtZoom: 15,
+      maxClusterRadius: 48,
+      chunkedLoading: true,
+      iconCreateFunction: (cluster) =>
+        L.divIcon({
+          html: `<span aria-hidden="true">${cluster.getChildCount()}</span><span class="sr-only">provider cluster</span>`,
+          className: 'atlas-cluster',
+          iconSize: [38, 38],
+        }),
+    });
+    clusters.addTo(map);
+
     map.on('moveend', report);
     mapRef.current = map;
-    layerRef.current = L.layerGroup().addTo(map);
+    clusterRef.current = clusters;
     report();
 
     return () => {
       map.remove();
       mapRef.current = null;
-      layerRef.current = null;
+      clusterRef.current = null;
     };
   }, []);
 
   useEffect(() => {
-    const layer = layerRef.current;
-    if (!layer) return;
-    layer.clearLayers();
+    const clusters = clusterRef.current;
+    if (!clusters) return;
+    clusters.clearLayers();
     for (const provider of points) {
       if (provider.lat == null || provider.lon == null) continue;
       const group = groupFor(provider.type);
@@ -132,7 +175,7 @@ export function MapView({
         fillOpacity: 0.85,
       })
         .bindPopup(popupHtml(provider), { closeButton: true, minWidth: 220 })
-        .addTo(layer);
+        .addTo(clusters);
     }
   }, [points, hiddenGroups, radius]);
 
@@ -141,5 +184,34 @@ export function MapView({
     mapRef.current.setView([focus.lat, focus.lon], 15);
   }, [focus]);
 
-  return <div ref={containerRef} className="map" role="application" aria-label="Map of providers" />;
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !fitToPoints) return;
+    const located = points.filter(
+      (point): point is MapMarker & { lat: number; lon: number } =>
+        point.lat != null && point.lon != null,
+    );
+    if (located.length === 0) return;
+    if (located.length === 1) {
+      map.setView([located[0].lat, located[0].lon], 12);
+      return;
+    }
+    map.fitBounds(
+      L.latLngBounds(located.map((point) => [point.lat, point.lon] as [number, number])),
+      { padding: [24, 24], maxZoom: 13 },
+    );
+  }, [points, fitToPoints]);
+
+  return (
+    <div
+      ref={containerRef}
+      className="map"
+      role="region"
+      tabIndex={0}
+      aria-label={`Map of ${points.length} providers. Use the arrow keys to move and plus or minus to zoom.`}
+      data-marker-count={points.length}
+      data-renderer="canvas"
+      data-clustering="on"
+    />
+  );
 }

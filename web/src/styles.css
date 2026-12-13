@@ -61,6 +61,70 @@ select:focus-visible,
   outline-offset: 3px;
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+[id] {
+  scroll-margin-top: 140px;
+}
+
+.atlas-cluster {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1;
+  border: 3px solid var(--paper);
+  box-shadow: 0 0 0 1px var(--ink);
+}
+
+.pc-map,
+.choice-page .map {
+  margin: 10px 0 4px;
+}
+
+.pc-map .map,
+.choice-page .map {
+  height: clamp(300px, 42vh, 440px);
+  border-top: var(--border-strong);
+  border-bottom: var(--border-strong);
+}
+
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 100;
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  padding: 10px 14px;
+  font-size: 14px;
+  transition: top 120ms ease;
+  min-height: 24px;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
 h1,
 h2,
 h3,
@@ -405,6 +469,15 @@ main {
 .example-button:disabled {
   opacity: 0.45;
   cursor: default;
+}
+
+button,
+select,
+input,
+.button-link,
+.link-button,
+.download-link {
+  min-height: 24px;
 }
 
 .field {
@@ -1623,5 +1696,17 @@ main {
   *::before,
   *::after {
     transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
   }
+}
+
+summary {
+  min-height: 24px;
+  padding: 4px 0;
+}
+
+.table-wrap:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
 }

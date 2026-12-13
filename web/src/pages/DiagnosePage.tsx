@@ -128,7 +128,7 @@ export function DiagnosePage() {
               First breach: <b>{flow.first_breach ?? 'none'}</b>. The reading is{' '}
               <b>{flow.label}</b>.
             </p>
-            <div className="table-wrap">
+            <div className="table-wrap" tabIndex={0}>
               <table className="results-table journey-table">
                 <thead>
                   <tr>

@@ -50,17 +50,19 @@ function ExceptionCard({ row, held = false }: { row: ExceptionRow; held?: boolea
           <div>
             <dt>Latest</dt>
             <dd>{formatFigure(row.value, row.unit)}</dd>
-            <span>{periodLabel(row.period)}</span>
+            <dd className="exception-sub">{periodLabel(row.period)}</dd>
           </div>
           <div>
             <dt>Expected range</dt>
             <dd>{rangeText(row)}</dd>
-            <span>MDC limits · {row.unit}</span>
+            <dd className="exception-sub">MDC limits · {row.unit}</dd>
           </div>
           <div>
             <dt>Behind the gap</dt>
             <dd>{row.materiality?.text ?? 'Not available'}</dd>
-            <span>{row.materiality?.formula ? 'Arithmetic volume' : 'No volume held'}</span>
+            <dd className="exception-sub">
+              {row.materiality?.formula ? 'Arithmetic volume' : 'No volume held'}
+            </dd>
           </div>
           <div>
             <dt>SD from mean</dt>
@@ -69,7 +71,9 @@ function ExceptionCard({ row, held = false }: { row: ExceptionRow; held?: boolea
               <span>Anhoj {signed(row.z.anhoj)}</span>
               <span>IHI {signed(row.z.ihi)}</span>
             </dd>
-            <span>{row.direction === 'below' ? 'worse because lower' : 'worse because higher'}</span>
+            <dd className="exception-sub">
+              {row.direction === 'below' ? 'worse because lower' : 'worse because higher'}
+            </dd>
           </div>
         </dl>
 

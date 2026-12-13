@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
+import { Link } from 'react-router-dom';
 import { fetchDirectoryIndex, fetchSiteIndex, publicDataUrl } from '../api/client';
 import type { DatasetMeta } from '../api/types';
 import { formatNumber } from '../lib/format';
@@ -82,6 +83,10 @@ export function DownloadsPage() {
           {data.coverage.parsed_areas} of the {data.coverage.total_areas} NHS England statistics
           work areas.
         </p>
+        <p className="fine">
+          Every file and metric has a source, period and checksum in the{' '}
+          <Link to="/manifest">governance manifest</Link>.
+        </p>
       </header>
 
       <section className="download-block" aria-label="Provider directory">
@@ -124,7 +129,7 @@ export function DownloadsPage() {
             {data.trust_count.toLocaleString('en-GB')} trusts · {periodRange(data.first_period, data.last_period)}
           </span>
         </div>
-        <div className="table-wrap">
+        <div className="table-wrap" tabIndex={0}>
           <table className="results-table downloads-table">
             <thead>
               <tr>
@@ -163,6 +168,10 @@ export function DownloadsPage() {
           </table>
         </div>
         <p className="fine download-note">
+          Each CSV has a companion <span className="mono">.meta.json</span> file with the same build
+          stamp, source and checksum. See the <Link to="/manifest">manifest</Link>.
+          {' '}
+
           Counts are the trust-level rows the site holds. The published files also hold national,
           regional and site rows, which the site does not use. All sources are open data under the
           Open Government Licence v3.0.

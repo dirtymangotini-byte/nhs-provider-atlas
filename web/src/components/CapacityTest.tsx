@@ -34,7 +34,7 @@ export function CapacityTestPanel({
         set a capacity threshold and it does not claim cause.
       </p>
 
-      <div className="table-wrap">
+      <div className="table-wrap" tabIndex={0}>
         <table className="results-table capacity-test-table">
           <thead>
             <tr>

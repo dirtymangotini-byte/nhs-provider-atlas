@@ -41,8 +41,12 @@ export const CHANGELOG: ChangelogEntry[] = [
     text: 'Statistical hardening: Benjamini-Hochberg correction, materiality ranking, three funnel dispersion models, site suppression policy, indicator counts and ceiling warnings, and a lagged DM01-to-RTT lead test.',
   },
   {
-    version: APP_VERSION.replace(/\.0$/, ''),
+    version: '1.11',
     text: 'Decision journeys: build-time page briefings, a four-step Triage to Simulate path with URL state, four role entries, and a postcode-and-radius choice route that names what the independent data does not hold.',
+  },
+  {
+    version: '1.12',
+    text: 'Governance and polish: a checksummed manifest for every export, saved views, a corrected-flag watchlist, WCAG 2.2 AA checks, assurance text, canvas map clustering, and this docs page.',
   },
 ];
 

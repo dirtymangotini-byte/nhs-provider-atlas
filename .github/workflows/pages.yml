@@ -57,6 +57,9 @@ jobs:
       - name: Build the patient and GP choice file
         run: python scripts/export_choices.py --public samples/public/data
 
+      - name: Build the governance manifest and CSV metadata
+        run: python scripts/export_manifest.py --public samples/public/data --downloads samples/public/downloads
+
       - name: Add the committed trust statistics
         run: |
           mkdir -p web/public/data web/public/downloads

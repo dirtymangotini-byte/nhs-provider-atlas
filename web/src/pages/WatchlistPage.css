@@ -1,0 +1,63 @@
+.watchlist-page {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(28px, 4vw, 44px);
+}
+
+.watchlist-picker {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 36px;
+  border-top: var(--border-strong);
+  border-bottom: var(--border);
+  padding: 14px 0;
+}
+
+.watchlist-add {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: end;
+}
+
+.watchlist-list {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.watchlist-entry {
+  border-top: var(--border-strong);
+  padding-top: 14px;
+}
+
+.watchlist-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding-bottom: 8px;
+}
+
+.watchlist-head h2 {
+  font-size: 24px;
+  margin-top: 2px;
+}
+
+.watchlist-empty {
+  color: var(--ink-2);
+  max-width: 64ch;
+  border-left: 3px solid var(--rule-strong);
+  padding-left: 12px;
+}
+
+.watchlist-table td {
+  vertical-align: top;
+}
+
+@media (max-width: 720px) {
+  .watchlist-picker,
+  .watchlist-add {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

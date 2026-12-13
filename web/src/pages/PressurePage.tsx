@@ -156,7 +156,7 @@ export function PressurePage() {
           <h2 className="label">How each measure scores</h2>
           <span className="fine">0 is calm, 4 is the most pressure</span>
         </div>
-        <div className="table-wrap">
+        <div className="table-wrap" tabIndex={0}>
           <table className="results-table pressure-rule-table">
             <thead>
               <tr>
@@ -229,7 +229,7 @@ export function PressurePage() {
           )}
         </div>
 
-        <div className="table-wrap">
+        <div className="table-wrap" tabIndex={0}>
           <table className="results-table pressure-table">
             <thead>
               <tr>
@@ -318,7 +318,7 @@ export function PressurePage() {
               days in the month as the denominator, so it is arithmetic on published counts. Source:{' '}
               {population.data.nctr.source}.
             </p>
-            <div className="table-wrap">
+            <div className="table-wrap" tabIndex={0}>
               <table className="results-table">
                 <thead>
                   <tr>
@@ -370,7 +370,7 @@ export function PressurePage() {
               {population.data.handover.concentration.trusts} ({population.data.handover.concentration.half_share_of_trusts}%).
               Source: {population.data.handover.source}.
             </p>
-            <div className="table-wrap">
+            <div className="table-wrap" tabIndex={0}>
               <table className="results-table">
                 <thead>
                   <tr>
@@ -404,7 +404,7 @@ export function PressurePage() {
               a baseline, not a stable count.
             </p>
             <p className="fine">{population.data.corridor.temporary}</p>
-            <div className="table-wrap">
+            <div className="table-wrap" tabIndex={0}>
               <table className="results-table">
                 <thead>
                   <tr>

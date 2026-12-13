@@ -19,6 +19,7 @@ import type {
   Filters,
   FinancePayload,
   Glance,
+  ManifestPayload,
   Meta,
   NoFIndex,
   NoFTrust,
@@ -274,6 +275,10 @@ export async function fetchTrustSignals(code: string): Promise<TrustSignals> {
 
 export async function fetchDistricts(): Promise<Districts> {
   return getJson<Districts>(`${PUBLIC_BASE}districts.json`);
+}
+
+export async function fetchManifest(): Promise<ManifestPayload> {
+  return getJson<ManifestPayload>(`${PUBLIC_BASE}manifest.json?v=${APP_VERSION}`);
 }
 
 export async function fetchBriefings(): Promise<BriefingsPayload> {

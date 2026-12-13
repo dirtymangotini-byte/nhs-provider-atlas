@@ -79,3 +79,14 @@
 .scope-related a {
   color: var(--accent);
 }
+
+.glance-data-table {
+  margin-top: 10px;
+}
+
+.glance-data-table summary {
+  cursor: pointer;
+  min-height: 24px;
+  font-size: 12px;
+  color: var(--accent);
+}

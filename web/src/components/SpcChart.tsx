@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import {
   Area,
   CartesianGrid,
@@ -41,6 +41,17 @@ type Row = {
 };
 
 export function SpcChart({ spc, unit, label, height = 220, forecast = null }: Props) {
+  const chartRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      chartRef.current
+        ?.querySelectorAll<SVGElement>('svg.recharts-surface')
+        .forEach((svg) => svg.setAttribute('aria-label', `${label} control chart`));
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, [label, spc.points]);
+
   const data = useMemo<Row[]>(() => {
     const history: Row[] = spc.points.map((point) => ({
       period: point.period,
@@ -86,7 +97,7 @@ export function SpcChart({ spc, unit, label, height = 220, forecast = null }: Pr
   };
 
   return (
-    <div className="insight-spc">
+    <div className="insight-spc" ref={chartRef}>
       <div className="insight-chart" style={{ height }}>
         <ResponsiveContainer width="100%" height="100%">
           <ComposedChart
@@ -240,6 +251,33 @@ export function SpcChart({ spc, unit, label, height = 220, forecast = null }: Pr
           last year&apos;s values for the same months. This is not a prediction.
         </p>
       )}
+
+      <details className="insight-data-table">
+        <summary>Data table: {label}</summary>
+        <div className="table-wrap" tabIndex={0}>
+          <table className="results-table">
+            <caption className="fine">
+              {label}. Source: NHS England statistics. Unit: {unit}.
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Month</th>
+                <th scope="col">Value</th>
+                <th scope="col">Flag</th>
+              </tr>
+            </thead>
+            <tbody>
+              {data.map((row) => (
+                <tr key={row.period}>
+                  <td>{periodLabel(row.period)}</td>
+                  <td>{formatFigure(row.value ?? row.projection, unit)}</td>
+                  <td>{row.flags.length ? row.flags.join(', ') : 'None'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </details>
 
       {spc.flags.length > 0 && (
         <ul className="insight-flags">

@@ -679,7 +679,7 @@ export function TrustPage({ code: given }: { code?: string } = {}) {
               {data.peers.band}
             </span>
           </div>
-          <div className="table-wrap">
+          <div className="table-wrap" tabIndex={0}>
             <table className="results-table">
               <thead>
                 <tr>
@@ -721,7 +721,7 @@ export function TrustPage({ code: given }: { code?: string } = {}) {
             scores 0 to 4 against the bands on the <Link to="/pressure">pressure page</Link>. This
             is our monthly approximation from published data, not live OPEL.
           </p>
-          <div className="table-wrap">
+          <div className="table-wrap" tabIndex={0}>
             <table className="results-table">
               <thead>
                 <tr>
@@ -801,7 +801,7 @@ export function TrustPage({ code: given }: { code?: string } = {}) {
         {data.standards.length === 0 ? (
           <p className="muted">No standard applies to the figures held for this trust.</p>
         ) : (
-          <div className="table-wrap">
+          <div className="table-wrap" tabIndex={0}>
             <table className="results-table">
               <thead>
                 <tr>

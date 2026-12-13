@@ -217,7 +217,7 @@ function CapacityView({
           {` ${summary.trusts} `}trusts here are acute, so the acute median is the peer median.
           A positive vs-peer figure is above the median, not better care.
         </p>
-        <div className="table-wrap">
+        <div className="table-wrap" tabIndex={0}>
           <table className="results-table capacity-table">
             <thead>
               <tr>
@@ -296,7 +296,7 @@ function CapacityView({
           <h2 className="label">Source, fetch date and period for each count</h2>
           <span className="fine">One row per published input</span>
         </div>
-        <div className="table-wrap">
+        <div className="table-wrap" tabIndex={0}>
           <table className="results-table capacity-source-table">
             <thead>
               <tr>

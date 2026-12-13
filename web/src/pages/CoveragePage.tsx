@@ -153,7 +153,7 @@ export function CoveragePage() {
             mental health and community, or ambulance. The type is used for ranking and peer
             comparison.
           </p>
-          <div className="table-wrap">
+          <div className="table-wrap" tabIndex={0}>
             <table className="results-table coverage-data-table entity-table">
               <caption className="fine">
                 Published provider type and the measures held for each type in this build.
@@ -218,7 +218,7 @@ export function CoveragePage() {
             <span className="fine">Change in force {longDate(crosswalk.boundary) ?? crosswalk.boundary}</span>
           </div>
           <p className="coverage-line">{crosswalk.note}</p>
-          <div className="table-wrap">
+          <div className="table-wrap" tabIndex={0}>
             <table className="results-table coverage-data-table">
               <caption className="fine">
                 What each series shows before and after the April 2026 ICB change.
@@ -292,7 +292,7 @@ export function CoveragePage() {
             </span>
           </div>
           <p className="coverage-line">{verification.note}</p>
-          <div className="table-wrap">
+          <div className="table-wrap" tabIndex={0}>
             <table className="results-table coverage-data-table">
               <caption className="fine">
                 The eleven claims checked before any of them was encoded.
@@ -453,7 +453,7 @@ export function CoveragePage() {
               <b>{sources.nof.nof_missing ?? 0}</b> stay held-not-available and never enter an
               average. A work area marked rejected was checked and could not be joined honestly.
             </p>
-            <div className="table-wrap">
+            <div className="table-wrap" tabIndex={0}>
               <table className="results-table coverage-data-table workarea-table">
                 <caption className="fine">Every NHS England statistics work area in the crawl.</caption>
                 <thead>
@@ -502,7 +502,7 @@ export function CoveragePage() {
               <h2 className="label">Coverage by measure</h2>
               <span className="fine">{sources.measures.length} trust-level series</span>
             </div>
-            <div className="table-wrap">
+            <div className="table-wrap" tabIndex={0}>
               <table className="results-table coverage-data-table">
                 <thead>
                   <tr>
@@ -534,6 +534,67 @@ export function CoveragePage() {
           </section>
         </>
       )}
+
+      <section className="coverage-catchment" aria-label="Assurance and legal position">
+        <div className="chart-title">
+          <h2 className="label">Assurance position</h2>
+          <span className="fine">Factual status, not a certification</span>
+        </div>
+        <div className="coverage-assurance">
+          <p>
+            <b>DSPT: not assessed.</b> The Data Security and Protection Toolkit is the annual
+            assurance for NHS organisations and suppliers that access NHS systems or personal
+            data. This is a static public-information publication. It holds no
+            patient-identifiable data and connects to no NHS system at runtime. No DSPT
+            submission is made for this site.
+          </p>
+          <p>
+            <b>DCB0129: not applicable.</b> DCB0129 is the clinical risk management standard for
+            manufacturers of health IT that has a clinical function. This site is not a medical
+            device, does not produce a patient-specific recommendation and is not a clinical
+            decision tool. There is no DCB0129 clinical safety case.
+          </p>
+          <p>
+            <b>DCB0160: not applicable.</b> DCB0160 applies to organisations that deploy health IT
+            in clinical care. This site is not deployed in a clinical pathway, and no clinician
+            uses it to decide the care of a patient.
+          </p>
+          <p>
+            <b>What this means.</b> This is not a clinical safety case and it makes no clinical
+            claim. Clinical decisions must not be made from it. The atlas holds aggregate figures
+            from published national statistics at trust, ICB or national level. It does not hold
+            patient records. Where a status is unknown, it is written “not assessed”; it is not
+            inferred.
+          </p>
+        </div>
+      </section>
+
+      <section className="coverage-catchment" aria-label="Accessibility status">
+        <div className="chart-title">
+          <h2 className="label">Accessibility: WCAG 2.2 AA</h2>
+          <span className="fine">Checked, not claimed</span>
+        </div>
+        <p className="coverage-line">
+          Automated axe-core checks run on 12 main routes with the WCAG 2.2 A and AA rule tags. A
+          violation fails the build. The current static build passed on all 12 routes at 390px and
+          desktop width with <b>zero</b> automated violations. The build also has a skip link,
+          visible focus, 24×24 CSS-pixel control targets, reduced-motion handling, text summaries,
+          and a data table where a chart carries a figure.
+        </p>
+        <p className="fine">
+          <b>Not met:</b> none of the automated A or AA criteria failed on the tested routes.
+          <br />
+          <b>Not assessed:</b> 1.4.11 non-text contrast inside the OpenStreetMap basemap tiles. The
+          tiles are third-party content and their labels are outside this site's palette. Map
+          markers themselves use the atlas palette with a paper-coloured ring. A screen-reader
+          walkthrough has not been done, so no wider claim is made.
+        </p>
+        <p className="fine">
+          <b>Known limits:</b> 2.5.8 target size applies to pointer targets. Inline links in prose
+          are exempt. The map is a canvas; the same providers are listed in text on the page, so no
+          information is carried by the canvas alone.
+        </p>
+      </section>
 
       <section className="coverage-unrated" aria-label="Providers without a rating">
         <h2 className="label">{formatNumber(unrated)} providers have no CQC overall rating</h2>
@@ -585,7 +646,7 @@ export function CoveragePage() {
           <h2 className="label">Every type, with its share</h2>
           <span className="fine">All {allTypes.length} types</span>
         </div>
-        <div className="table-wrap">
+        <div className="table-wrap" tabIndex={0}>
           <table className="results-table coverage-type-table">
             <thead>
               <tr>

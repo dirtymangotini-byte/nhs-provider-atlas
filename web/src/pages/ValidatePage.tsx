@@ -116,7 +116,7 @@ export function ValidatePage() {
           <h2 className="label">The rows behind the flag</h2>
           <span className="fine">Ranked by the volume behind the gap</span>
         </div>
-        <div className="table-wrap">
+        <div className="table-wrap" tabIndex={0}>
           <table className="results-table journey-table">
             <thead>
               <tr>

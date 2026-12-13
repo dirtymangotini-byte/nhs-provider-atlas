@@ -167,7 +167,7 @@ export function SystemsPage() {
             {systems.icbs.length} ICBs · average monthly pressure score
           </span>
         </div>
-        <div className="table-wrap">
+        <div className="table-wrap" tabIndex={0}>
           <table className="results-table sys-table">
             <thead>
               <tr>
@@ -241,7 +241,7 @@ export function SystemsPage() {
             legal entities with separate financial allocations. This is not a statutory geography
             and must not be read as one.
           </p>
-          <div className="table-wrap">
+          <div className="table-wrap" tabIndex={0}>
             <table className="results-table sys-table">
               <thead>
                 <tr>
@@ -320,7 +320,7 @@ export function SystemsPage() {
           <h2 className="label">Regions</h2>
           <span className="fine">{systems.regions.length} NHS regions</span>
         </div>
-        <div className="table-wrap">
+        <div className="table-wrap" tabIndex={0}>
           <table className="results-table sys-table">
             <thead>
               <tr>
@@ -370,7 +370,7 @@ export function SystemsPage() {
           <h2 className="label">All trusts: latest month against the month before and last year</h2>
           <span className="fine">{systems.england?.length ?? 0} measures</span>
         </div>
-        <div className="table-wrap">
+        <div className="table-wrap" tabIndex={0}>
           <table className="results-table sys-trend-table">
             <thead>
               <tr>

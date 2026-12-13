@@ -249,7 +249,7 @@ export function CatchmentsPage() {
           <h2 className="label">All flow and core side by side</h2>
           <span className="fine">Every trust in the A&amp;E universe</span>
         </div>
-        <div className="table-wrap">
+        <div className="table-wrap" tabIndex={0}>
           <table className="results-table catchment-table">
             <thead>
               <tr>
@@ -290,7 +290,7 @@ export function CatchmentsPage() {
         {equity.length === 0 ? (
           <p className="muted">No trust-level equity split is available.</p>
         ) : (
-          <div className="table-wrap">
+          <div className="table-wrap" tabIndex={0}>
             <table className="results-table catchment-equity-table">
               <thead>
                 <tr>
@@ -382,7 +382,7 @@ export function CatchmentsPage() {
               </a>
               .
             </p>
-            <div className="table-wrap">
+            <div className="table-wrap" tabIndex={0}>
               <table className="results-table">
                 <thead>
                   <tr>
@@ -418,7 +418,7 @@ export function CatchmentsPage() {
             and a source is held in this build.
           </p>
         )}
-        <div className="table-wrap">
+        <div className="table-wrap" tabIndex={0}>
           <table className="results-table">
             <thead>
               <tr>
@@ -453,7 +453,7 @@ export function CatchmentsPage() {
           They are counts, not capacity available to the trust on a given day.{' '}
           <Link to="/capacity">Compare every trust and read the test</Link>.
         </p>
-        <div className="table-wrap">
+        <div className="table-wrap" tabIndex={0}>
           <table className="results-table catchment-table capacity-catchment-table">
             <thead>
               <tr>

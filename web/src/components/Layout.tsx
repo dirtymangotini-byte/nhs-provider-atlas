@@ -21,6 +21,8 @@ const NAV_GROUPS = [
     title: 'More views',
     links: [
       ['At a glance', '/at-a-glance'],
+      ['My views', '/my-views'],
+      ['Watchlist', '/watchlist'],
       ['Pressure', '/pressure'],
       ['Systems', '/systems'],
       ['Exceptions', '/exceptions'],
@@ -46,7 +48,9 @@ const NAV_GROUPS = [
       ['International', '/international'],
       ['Coverage', '/coverage'],
       ['Downloads', '/downloads'],
+      ['Manifest', '/manifest'],
       ['Freshness', '/freshness'],
+      ['Docs', '/docs'],
       ['API', '/api'],
       ['Style', '/style'],
     ],
@@ -70,7 +74,8 @@ export function Layout() {
   });
   const [params] = useSearchParams();
   const scope = readScope(params);
-  const { pathname } = useLocation();
+  const location = useLocation();
+  const { pathname } = location;
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -85,6 +90,9 @@ export function Layout() {
 
   return (
     <div className="app">
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
       <header className="site-header">
         <NavLink to={withScope('/', scope)} className="brand">
           <span className="name">Provider Atlas</span>
@@ -116,9 +124,14 @@ export function Layout() {
           ))}
         </nav>
 
-        <nav className="header-shortcuts" aria-label="Finance and workforce">
+        <nav className="header-shortcuts" aria-label="Quick links">
           <NavLink to={withScope('/finance', scope)}>Finance</NavLink>
           <NavLink to={withScope('/workforce', scope)}>Workforce</NavLink>
+          <NavLink
+            to={`/my-views?from=${encodeURIComponent(`${withScope(pathname, scope)}${location.search}`)}`}
+          >
+            Save view
+          </NavLink>
         </nav>
 
         <div className="header-meta">
@@ -133,7 +146,7 @@ export function Layout() {
 
       <ScopeBar />
 
-      <main>
+      <main id="main" tabIndex={-1}>
         <Outlet />
       </main>
 
@@ -146,6 +159,10 @@ export function Layout() {
             Open Government Licence v3.0
           </a>
           . Basemap &copy; OpenStreetMap contributors.
+        </p>
+        <p className="fine">
+          <NavLink to="/docs">Docs</NavLink> · <NavLink to="/manifest">Manifest</NavLink> ·{' '}
+          <NavLink to="/my-views">My views</NavLink> · <NavLink to="/watchlist">Watchlist</NavLink>
         </p>
         <p className="fine">
           Postcode coordinates from postcodes.io (ONS Postcode Directory). Contains OS data &copy; Crown

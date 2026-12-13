@@ -12,6 +12,7 @@ import { CatchmentsPage } from './pages/CatchmentsPage';
 import { CapacityPage } from './pages/CapacityPage';
 import { CouplingPage } from './pages/CouplingPage';
 import { CoveragePage } from './pages/CoveragePage';
+import { DocsPage } from './pages/DocsPage';
 import { DownloadsPage } from './pages/DownloadsPage';
 import { FlowChainPage } from './pages/FlowChainPage';
 import { FlowPage } from './pages/FlowPage';
@@ -20,6 +21,8 @@ import { HubPage } from './pages/HubPage';
 import { WatchPage } from './pages/WatchPage';
 import { WorkforcePage } from './pages/WorkforcePage';
 import { InternationalPage } from './pages/InternationalPage';
+import { ManifestPage } from './pages/ManifestPage';
+import { MyViewsPage } from './pages/MyViewsPage';
 import { OntologyPage } from './pages/OntologyPage';
 import { PressurePage } from './pages/PressurePage';
 import { SystemDetailPage } from './pages/SystemDetailPage';
@@ -38,6 +41,7 @@ import { TrustDomainsPage } from './pages/TrustDomainsPage';
 import { TrustSignalPage } from './pages/TrustSignalPage';
 import { TrustPage } from './pages/TrustPage';
 import { TrustsPage } from './pages/TrustsPage';
+import { WatchlistPage } from './pages/WatchlistPage';
 
 function NotFound() {
   return (
@@ -94,6 +98,10 @@ export function App() {
         <Route path="standards" element={<StandardsPage />} />
         <Route path="postcode" element={<PostcodePage />} />
         <Route path="downloads" element={<DownloadsPage />} />
+        <Route path="manifest" element={<ManifestPage />} />
+        <Route path="my-views" element={<MyViewsPage />} />
+        <Route path="watchlist" element={<WatchlistPage />} />
+        <Route path="docs" element={<DocsPage />} />
         <Route path="api" element={<ApiPage />} />
         <Route path="style" element={<StylePage />} />
         <Route path="*" element={<NotFound />} />

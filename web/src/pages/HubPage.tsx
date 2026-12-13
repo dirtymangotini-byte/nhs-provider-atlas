@@ -10,6 +10,7 @@ import {
 } from '../api/client';
 import type { ScopeSearchRow } from '../api/types';
 import { PageBriefing } from '../components/PageBriefing';
+import { SavedViews } from '../components/SavedViews';
 import { TrustRanking } from '../components/TrustRanking';
 import { formatNumber, typeLabel } from '../lib/format';
 import { formatMeasure } from '../lib/glance';
@@ -688,6 +689,8 @@ export function HubPage() {
           </article>
         </div>
       </section>
+
+      <SavedViews limit={3} />
 
       <section className="hub-headlines" aria-label="Headline national figures">
         <div className="chart-title">

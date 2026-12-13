@@ -259,7 +259,7 @@ export function FinancePage() {
         </p>
       </section>
 
-      <div className="table-wrap">
+      <div className="table-wrap" tabIndex={0}>
         <table className="results-table finance-table">
           <caption className="fine">
             Planned position and year-to-date variance are published percentages of income. Plan

@@ -99,7 +99,7 @@ export function SystemDetailPage({ code: given }: { code?: string } = {}) {
           <h2 className="label">The area in one table</h2>
           <span className="fine">Best and worst trust behind each figure</span>
         </div>
-        <div className="table-wrap">
+        <div className="table-wrap" tabIndex={0}>
           <table className="results-table sys-detail-table">
             <thead>
               <tr>
@@ -149,7 +149,7 @@ export function SystemDetailPage({ code: given }: { code?: string } = {}) {
           <h2 className="label">Change in the latest month</h2>
           <span className="fine">Against the month before and the same month last year</span>
         </div>
-        <div className="table-wrap">
+        <div className="table-wrap" tabIndex={0}>
           <table className="results-table sys-trend-table">
             <thead>
               <tr>

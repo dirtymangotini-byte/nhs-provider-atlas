@@ -255,7 +255,7 @@ export function OntologyPage() {
           <summary>
             {data.gaps.length} metrics with no usable score
           </summary>
-          <div className="table-wrap">
+          <div className="table-wrap" tabIndex={0}>
             <table className="results-table">
               <thead>
                 <tr>

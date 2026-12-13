@@ -149,7 +149,7 @@ export function SignalsPage() {
           <h2 className="label">Signals by measure and rule set</h2>
           <span className="fine">Same series, three rule sets · separate signals</span>
         </div>
-        <div className="table-wrap">
+        <div className="table-wrap" tabIndex={0}>
           <table className="results-table signal-table">
             <thead>
               <tr>
@@ -281,7 +281,7 @@ export function SignalsPage() {
               )}
               {funnel.empty_note && <p className="signal-warning">{funnel.empty_note}</p>}
               {funnel.model_counts && (
-                <div className="table-wrap">
+                <div className="table-wrap" tabIndex={0}>
                   <table className="results-table signal-table">
                     <caption className="fine">
                       Flags change with the dispersion model. The tests run and the correction
@@ -323,7 +323,7 @@ export function SignalsPage() {
                 <h2 className="label">Rank with its range</h2>
                 <span className="fine">Not a fixed league-table position</span>
               </div>
-              <div className="table-wrap">
+              <div className="table-wrap" tabIndex={0}>
                 <table className="results-table signal-rank-table">
                   <thead>
                     <tr>

@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import {
   CartesianGrid,
@@ -63,13 +63,29 @@ function trendChange(value: number | null | undefined, unit: string): string {
 }
 
 function ScatterCard({ pair }: { pair: ScatterPair }) {
+  const cardRef = useRef<HTMLElement | null>(null);
+
+  // Recharts marks every dot with role="img" and gives it no alternative text.
+  // The chart is decorative here: the sentence and the data table below carry
+  // the same information. Remove the empty image role before assistive tech or
+  // axe sees it.
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      cardRef.current?.querySelectorAll<SVGElement>('[role="img"]').forEach((node) => {
+        node.removeAttribute('role');
+        node.setAttribute('aria-hidden', 'true');
+      });
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, [pair.points]);
+
   return (
-    <section className="glance-scatter-card" aria-label={pair.title}>
+    <section ref={cardRef} className="glance-scatter-card" aria-label={pair.title}>
       <div className="chart-title">
         <h2 className="label">{pair.title}</h2>
         <span className="fine">{pair.points.length} trusts</span>
       </div>
-      <div className="glance-scatter-chart">
+      <div className="glance-scatter-chart" aria-hidden="true">
         <ResponsiveContainer width="100%" height="100%">
           <ScatterChart margin={{ top: 8, right: 16, bottom: 28, left: 8 }}>
             <XAxis
@@ -126,6 +142,32 @@ function ScatterCard({ pair }: { pair: ScatterPair }) {
         </ResponsiveContainer>
       </div>
       <p className="fine">{pair.sentence}</p>
+      <details className="glance-data-table">
+        <summary>Data table: {pair.title}</summary>
+        <div className="table-wrap" tabIndex={0}>
+          <table className="results-table">
+            <caption className="fine">
+              {pair.title}. Source: NHS England statistics, latest month named in the chart.
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Trust</th>
+                <th scope="col">{pair.x_label}</th>
+                <th scope="col">{pair.y_label}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {pair.points.map((point) => (
+                <tr key={point.name}>
+                  <th scope="row">{point.name}</th>
+                  <td>{point.x.toFixed(1)}</td>
+                  <td>{point.y.toFixed(1)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </details>
     </section>
   );
 }
@@ -292,7 +334,7 @@ function ScopedSystem({ data, month }: { data: SystemDetail; month: string | nul
           <h2 className="label">The {kind.toLowerCase()} in one table</h2>
           <span className="fine">Each figure with the best and worst trust</span>
         </div>
-        <div className="table-wrap">
+        <div className="table-wrap" tabIndex={0}>
           <table className="results-table">
             <thead>
               <tr>
@@ -337,7 +379,7 @@ function ScopedSystem({ data, month }: { data: SystemDetail; month: string | nul
           <h2 className="label">Change in the latest month</h2>
           <span className="fine">Against the month before and last year</span>
         </div>
-        <div className="table-wrap">
+        <div className="table-wrap" tabIndex={0}>
           <table className="results-table">
             <thead>
               <tr>
@@ -441,7 +483,7 @@ function ScopedTrust({ data, month }: { data: TrustDetail; month: string | null 
             <h2 className="label">Standards</h2>
             <span className="fine">Gap in the latest month</span>
           </div>
-          <div className="table-wrap">
+          <div className="table-wrap" tabIndex={0}>
             <table className="results-table">
               <thead>
                 <tr>
@@ -474,7 +516,7 @@ function ScopedTrust({ data, month }: { data: TrustDetail; month: string | null 
           <h2 className="label">Every figure we hold</h2>
           <span className="fine">{data.measures.length} measures</span>
         </div>
-        <div className="table-wrap">
+        <div className="table-wrap" tabIndex={0}>
           <table className="results-table">
             <thead>
               <tr>
@@ -684,7 +726,7 @@ export function AtAGlancePage() {
           <h2 className="label">Latest month, the month before, and last year</h2>
           <span className="fine">Each measure on its own latest month</span>
         </div>
-        <div className="table-wrap">
+        <div className="table-wrap" tabIndex={0}>
           <table className="results-table glance-trend-table">
             <thead>
               <tr>
@@ -888,7 +930,7 @@ export function AtAGlancePage() {
             {trusts.length} of {data.trusts.all.length} trusts
           </span>
         </div>
-        <div className="table-wrap">
+        <div className="table-wrap" tabIndex={0}>
           <table className="results-table">
             <thead>
               <tr>
@@ -930,7 +972,7 @@ export function AtAGlancePage() {
           <h2 className="label">Data loaded</h2>
           <span className="fine">Months and facts per dataset</span>
         </div>
-        <div className="table-wrap">
+        <div className="table-wrap" tabIndex={0}>
           <table className="results-table">
             <thead>
               <tr>

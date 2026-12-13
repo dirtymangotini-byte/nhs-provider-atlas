@@ -405,7 +405,7 @@ export function EscalationPage() {
           <h2 className="label">Inputs and sources</h2>
           <span className="fine">Every number used above</span>
         </div>
-        <div className="table-wrap">
+        <div className="table-wrap" tabIndex={0}>
           <table className="results-table escalation-input-table">
             <thead>
               <tr>
@@ -474,7 +474,7 @@ export function EscalationPage() {
           <h2 className="label">All three escalation rows</h2>
           <span className="fine">Latest common month for each measure</span>
         </div>
-        <div className="table-wrap">
+        <div className="table-wrap" tabIndex={0}>
           <table className="results-table escalation-row-table">
             <thead>
               <tr>

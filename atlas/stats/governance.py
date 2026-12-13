@@ -1,0 +1,294 @@
+"""Build the governance manifest for every public export.
+
+The manifest is the companion metadata block for the exported JSON and CSV
+files. It records the atlas build, a checksum for every file, the source and
+period for every metric, and the rule used for suppression. It does not add a
+new figure or change a published value.
+"""
+
+from __future__ import annotations
+
+import csv
+import hashlib
+import json
+import subprocess
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[2]
+SCHEMA = "atlas-governance/1"
+DEFAULT_LICENCE = "Open Government Licence v3.0"
+TRANSFORM = (
+    "Published values are exported without recalculation. Derived fields, where "
+    "present, are named in the file and in the metric method."
+)
+SUPPRESSION = (
+    "Publisher suppression and small-number rules are retained. The atlas applies "
+    "no additional suppression to source counts; a missing value is shown as missing."
+)
+
+
+def _run_git(args: list[str]) -> str:
+    try:
+        return subprocess.run(
+            ["git", *args],
+            cwd=ROOT,
+            check=True,
+            capture_output=True,
+            text=True,
+        ).stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        return ""
+
+
+def build_info() -> dict[str, str]:
+    package = json.loads((ROOT / "web" / "package.json").read_text(encoding="utf-8"))
+    commit = (
+        (_run_git(["rev-parse", "HEAD"]) or "unknown")[:7]
+    )
+    built = datetime.now(timezone.utc).replace(microsecond=0)
+    return {
+        "version": package["version"],
+        "commit": commit,
+        "build_id": f"{built.strftime('%Y%m%dT%H%M%SZ')}-{commit}",
+        "built_at": built.isoformat().replace("+00:00", "Z"),
+    }
+
+
+def sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for block in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(block)
+    return "sha256:" + digest.hexdigest()
+
+
+def json_rows(payload: Any) -> int:
+    if isinstance(payload, list):
+        return len(payload)
+    if isinstance(payload, dict):
+        for key in ("rows", "options", "trusts", "measures", "work_areas"):
+            value = payload.get(key)
+            if isinstance(value, list):
+                return len(value)
+            if isinstance(value, dict):
+                return len(value)
+    return 1
+
+
+def json_period(payload: Any) -> str:
+    if not isinstance(payload, dict):
+        return "Not stated"
+    for key in ("period", "generated", "built", "last_period", "updated"):
+        value = payload.get(key)
+        if value:
+            return str(value)
+    first = payload.get("first")
+    last = payload.get("last")
+    if first or last:
+        return f"{first or '?'} to {last or '?'}"
+    return "Not stated"
+
+
+def read_csv_rows(path: Path) -> int:
+    with path.open(newline="", encoding="utf-8-sig") as handle:
+        return max(0, sum(1 for _ in csv.reader(handle)) - 1)
+
+
+def dataset_index(public_dir: Path, downloads_dir: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    index_path = public_dir / "index.json"
+    index = json.loads(index_path.read_text(encoding="utf-8")) if index_path.exists() else {}
+    dataset_meta = {row.get("key"): row for row in index.get("datasets", []) if row.get("key")}
+    sources_path = public_dir / "sources.json"
+    sources = json.loads(sources_path.read_text(encoding="utf-8")) if sources_path.exists() else {}
+    work_areas = {row.get("dataset"): row for row in sources.get("work_areas", []) if row.get("dataset")}
+    return list(index.get("datasets", [])), {"datasets": dataset_meta, "work_areas": work_areas, "sources": sources}
+
+
+def metric_entries(public_dir: Path, meta: dict[str, Any], atlas: dict[str, str]) -> list[dict[str, Any]]:
+    index = json.loads((public_dir / "index.json").read_text(encoding="utf-8"))
+    sources = meta["sources"]
+    source_measures = {row.get("key"): row for row in sources.get("measures", []) if row.get("key")}
+    signal_path = public_dir / "signals" / "index.json"
+    signal_measures = {}
+    if signal_path.exists():
+        signal_measures = {
+            row.get("key"): row
+            for row in json.loads(signal_path.read_text(encoding="utf-8")).get("measures", [])
+            if row.get("key")
+        }
+    datasets = meta["datasets"]
+    entries: dict[str, dict[str, Any]] = {}
+    for measure in index.get("measures", []):
+        key = measure.get("key")
+        if not key:
+            continue
+        source_measure = source_measures.get(key, {})
+        dataset_key = source_measure.get("dataset")
+        dataset = datasets.get(dataset_key, {})
+        work_area = meta["work_areas"].get(dataset_key, {})
+        signal = signal_measures.get(key, {})
+        entries[key] = {
+            "id": key,
+            "name": measure.get("label") or signal.get("label") or key,
+            "unit": measure.get("unit") or signal.get("unit") or "not stated",
+            "numerator": measure.get("label") or signal.get("label") or key,
+            "denominator": signal.get("denominator_label")
+            or "Not stated in the export; see the source publication.",
+            "source_publication": dataset.get("label")
+            or work_area.get("title")
+            or source_measure.get("dataset")
+            or "NHS England statistics",
+            "source_url": dataset.get("source_url")
+            or work_area.get("page_url")
+            or signal.get("source")
+            or "",
+            "period": source_measure.get("last") or index.get("last_period") or "Not stated",
+            "fetched_at": atlas["built_at"],
+            "transform": TRANSFORM,
+            "suppression": SUPPRESSION,
+            "atlas": atlas,
+            "manifest_entry": f"data/downloads/{dataset.get('csv', '').split('/')[-1]}"
+            if dataset.get("csv")
+            else "data/index.json",
+        }
+    nof_path = public_dir / "nof.json"
+    if nof_path.exists():
+        nof = json.loads(nof_path.read_text(encoding="utf-8"))
+        for metric in nof.get("metrics", []):
+            key = metric.get("id") or metric.get("key")
+            if not key or key in entries:
+                continue
+            held = bool(metric.get("held"))
+            data_key = metric.get("data_key") or metric.get("key")
+            source_measure = source_measures.get(data_key, {})
+            dataset = datasets.get(source_measure.get("dataset"), {})
+            work_area = meta["work_areas"].get(source_measure.get("dataset"), {})
+            signal = signal_measures.get(data_key, {})
+            entries[key] = {
+                "id": key,
+                "name": metric.get("label") or key,
+                "unit": metric.get("unit") or "not stated",
+                "numerator": metric.get("label") or key,
+                "denominator": signal.get("denominator_label")
+                or "Not stated in the export; see the Oversight Framework annex.",
+                "source_publication": metric.get("source")
+                or dataset.get("label")
+                or work_area.get("title")
+                or "NHS Oversight Framework",
+                "source_url": metric.get("source_url")
+                or dataset.get("source_url")
+                or work_area.get("page_url")
+                or "",
+                "period": (source_measure.get("last") or nof.get("standard_year"))
+                if held
+                else "No period: metric not held",
+                "fetched_at": atlas["built_at"],
+                "transform": TRANSFORM,
+                "suppression": SUPPRESSION,
+                "atlas": atlas,
+                "manifest_entry": "data/nof.json",
+            }
+    return sorted(entries.values(), key=lambda row: row["id"])
+
+
+def file_entry(path: Path, root: Path, atlas: dict[str, str], dataset: dict[str, Any] | None) -> dict[str, Any]:
+    relative = path.relative_to(root).as_posix()
+    if path.suffix == ".csv":
+        rows = read_csv_rows(path)
+        period = (
+            f"{dataset.get('first', '?')} to {dataset.get('last', '?')}"
+            if dataset and dataset.get("first")
+            else "Not stated"
+        )
+        source_url = (dataset or {}).get("source_url", "")
+        licence = (dataset or {}).get("licence", DEFAULT_LICENCE)
+        title = (dataset or {}).get("label", path.stem)
+    else:
+        try:
+            payload = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+            payload = {}
+        rows = json_rows(payload)
+        period = json_period(payload)
+        source_url = ""
+        licence = DEFAULT_LICENCE
+        title = path.stem.replace("-", " ").replace("_", " ").title()
+    return {
+        "id": relative,
+        "path": relative,
+        "kind": "csv" if path.suffix == ".csv" else "json",
+        "title": title,
+        "rows": rows,
+        "period": period,
+        "fetched_at": atlas["built_at"],
+        "source_url": source_url,
+        "licence": licence,
+        "checksum": sha256(path),
+        "transform": TRANSFORM,
+        "suppression": SUPPRESSION,
+        "atlas": atlas,
+    }
+
+
+def build(public_dir: Path, downloads_dir: Path) -> dict[str, Any]:
+    atlas = build_info()
+    datasets, meta = dataset_index(public_dir, downloads_dir)
+    metrics = metric_entries(public_dir, meta, atlas)
+    files: list[dict[str, Any]] = []
+    for path in sorted(public_dir.rglob("*.json")):
+        if path.name == "manifest.json" or path.name.endswith(".meta.json"):
+            continue
+        files.append(file_entry(path, public_dir.parent, atlas, None))
+    for path in sorted(downloads_dir.glob("*.csv")):
+        key = f"downloads/{path.name}"
+        dataset = next((row for row in datasets if row.get("csv") == key), None)
+        files.append(file_entry(path, public_dir.parent, atlas, dataset))
+    return {
+        "schema": SCHEMA,
+        "atlas": atlas,
+        "summary": {
+            "datasets": len(datasets),
+            "metrics": len(metrics),
+            "files": len(files),
+            "json_files": sum(1 for row in files if row["kind"] == "json"),
+            "csv_files": sum(1 for row in files if row["kind"] == "csv"),
+        },
+        "note": (
+            "Every public JSON and CSV file has a checksum here. Source and period "
+            "are declared for every metric in this build. A metric that is not held "
+            "says so and does not carry a value."
+        ),
+        "datasets": datasets,
+        "metrics": metrics,
+        "files": files,
+    }
+
+
+def write(public_dir: Path, downloads_dir: Path) -> Path:
+    payload = build(public_dir, downloads_dir)
+    target = public_dir / "manifest.json"
+    target.write_text(json.dumps(payload, separators=(",", ":")), encoding="utf-8")
+    # Companion metadata for each CSV download.
+    by_path = {row["id"]: row for row in payload["files"]}
+    for path in sorted(downloads_dir.glob("*.csv")):
+        key = f"downloads/{path.name}"
+        sidecar = path.with_suffix(".meta.json")
+        sidecar.write_text(
+            json.dumps(
+                {
+                    "schema": SCHEMA,
+                    "atlas": payload["atlas"],
+                    "file": by_path[key],
+                    "metrics": [
+                        metric
+                        for metric in payload["metrics"]
+                        if metric["manifest_entry"].endswith(path.name)
+                    ],
+                },
+                separators=(",", ":"),
+            ),
+            encoding="utf-8",
+        )
+    return target

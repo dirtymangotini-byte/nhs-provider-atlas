@@ -1,9 +1,10 @@
 import { useQuery } from '@tanstack/react-query';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { fetchDistricts, fetchSiteIndex, fetchTrust } from '../api/client';
 import type { TrustDetail, TrustMeasure } from '../api/types';
+import { MapView, type MapMarker } from '../components/MapView';
 import { RatingBadge } from '../components/RatingBadge';
 import { formatNumber } from '../lib/format';
 import { formatDistance, nearest, parsePostcode, type Point, type Postcode } from '../lib/geo';
@@ -188,6 +189,25 @@ export function PostcodePage() {
     void runSearch(text);
   }
 
+  const mapPoints = useMemo<MapMarker[]>(() => {
+    if (!result || !index.data) return [];
+    return result.trusts
+      .map((hit) => index.data.trusts.find((trust) => trust.code === hit.code))
+      .filter((trust) => trust && trust.lat != null && trust.lon != null)
+      .map((trust) => ({
+        id: trust!.code,
+        name: trust!.name,
+        type: 'nhs_trust',
+        town: null,
+        postcode: trust!.postcode,
+        region: trust!.region,
+        rating: trust!.rating,
+        lat: trust!.lat,
+        lon: trust!.lon,
+        href: `/trusts/${trust!.code}`,
+      }));
+  }, [index.data, result]);
+
   useEffect(() => {
     const value = params.get('postcode');
     if (!value || !index.data || autoRan.current === value) return;
@@ -247,6 +267,13 @@ export function PostcodePage() {
               {result.place.source === 'postcodes.io'
                 ? 'Location from postcodes.io.'
                 : 'postcodes.io did not answer, so the location comes from the saved district table.'}
+            </p>
+          </div>
+          <div className="pc-map">
+            <MapView points={mapPoints} fitToPoints radius={6} />
+            <p className="fine">
+              Map: {mapPoints.length} nearest trusts, drawn on one canvas with marker clustering.
+              The list below is the same set in text. Straight-line distance.
             </p>
           </div>
           <div className="pc-list">
