@@ -1710,3 +1710,31 @@ summary {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
+
+.map-data {
+  padding-top: 10px;
+}
+
+.map-data summary {
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--accent);
+}
+
+.map-data ul {
+  columns: 2;
+  gap: 28px;
+  padding-left: 1.1em;
+  font-size: 13px;
+}
+
+.map-data li {
+  break-inside: avoid;
+  margin-bottom: 4px;
+}
+
+@media (max-width: 640px) {
+  .map-data ul {
+    columns: 1;
+  }
+}

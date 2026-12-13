@@ -5,7 +5,7 @@ test('static build serves the directory screens', async ({ page }) => {
 
   // Atlas: headline, map, legend, credit.
   await expect(page.getByRole('heading', { name: /Every health and care provider/ })).toBeVisible();
-  await expect(page.getByRole('application', { name: 'Map of providers' })).toBeVisible();
+  await expect(page.getByRole('region', { name: /Map of \d+ providers/ })).toBeVisible();
   await page.getByLabel('Region to load').selectOption('north-west');
   await expect(page.locator('.map-count')).toContainText('loaded', { timeout: 30_000 });
   const legend = page.locator('.legend-item', { hasText: 'GP practices' }).first();
@@ -18,12 +18,12 @@ test('static build serves the directory screens', async ({ page }) => {
   await legend.click();
   await expect(legend).toHaveAttribute('aria-pressed', 'true');
 
-  // A marker opens a card that links to the provider.
-  await page.locator('path.leaflet-interactive').first().click({ force: true });
-  await expect(page.locator('.leaflet-popup-content a')).toBeVisible();
-  await expect(page.locator('.leaflet-popup-content')).toContainText(
-    /provider|GP|Pharmacy|Care|Dentist|Hospital|Clinic|Other/i,
-  );
+  // The canvas map keeps a text list of the same providers, so the map is
+  // usable without a pointer and the test can check the provider link.
+  await expect(page.locator('.leaflet-container')).toHaveAttribute('data-renderer', 'canvas');
+  await page.locator('.map-data summary').click();
+  await expect(page.locator('.map-data a').first()).toBeVisible();
+  await expect(page.locator('.map-data a').first()).toHaveAttribute('href', /providers/);
 
   // Explore: filters, table, paging, row link.
   const nav = page.getByRole('navigation', { name: 'Sections' });

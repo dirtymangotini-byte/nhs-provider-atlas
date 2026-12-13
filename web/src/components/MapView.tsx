@@ -101,6 +101,9 @@ export function MapView({
       scrollWheelZoom: true,
       preferCanvas: true,
       renderer: canvasRenderer,
+      zoomAnimation: false,
+      fadeAnimation: false,
+      markerZoomAnimation: false,
     });
 
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {

@@ -139,6 +139,25 @@ export function AtlasPage() {
             Dots are individual ODS organisations and CQC locations with a postcode coordinate.
           </p>
         </div>
+        <details className="container map-data">
+          <summary>Text list of providers on the map</summary>
+          <ul>
+            {points.slice(0, 50).map((provider) => (
+              <li key={provider.id}>
+                <Link to={`/providers/${provider.id}`}>{provider.name}</Link>
+                <span className="fine">
+                  {' '}
+                  {provider.postcode ?? 'No postcode'}
+                </span>
+              </li>
+            ))}
+          </ul>
+          {points.length > 50 && (
+            <p className="fine">
+              Showing the first 50 of {formatNumber(points.length)}. The map holds the full set.
+            </p>
+          )}
+        </details>
       </section>
 
       <div className="container">
