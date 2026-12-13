@@ -19,6 +19,9 @@ jobs:
       - name: Install
         run: pip install -e ".[dev]"
 
+      - name: Export the NOF registry
+        run: python scripts/export_nof.py --public samples/public/data --out samples/public
+
       - name: Tests
         run: python -m pytest
 
