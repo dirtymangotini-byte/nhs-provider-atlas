@@ -12,6 +12,7 @@ import {
 import { fetchCoupling } from '../api/client';
 import type { CouplingLag, CouplingPair, CouplingPoint } from '../api/types';
 import { DiagnosticStepper } from '../components/DiagnosticStepper';
+import { PageBriefing } from '../components/PageBriefing';
 import { CHART } from '../lib/chartColors';
 import { formatFigure, periodLabel } from '../lib/trusts';
 import './CouplingPage.css';
@@ -262,7 +263,7 @@ export function CouplingPage() {
   return (
     <div className="container page coupling-page">
       <header className="page-head">
-        <p className="eyebrow">Diagnostic route · step 4</p>
+        <p className="eyebrow">Diagnose · step 2</p>
         <h1 className="display">Two signals, one month, no causal claim.</h1>
         <p className="lede">
           Pair the monthly figures we already hold. A scatter is a cross-section of trusts. It can
@@ -270,7 +271,9 @@ export function CouplingPage() {
         </p>
       </header>
 
-      <DiagnosticStepper current={4} />
+      <PageBriefing page="coupling" />
+
+      <DiagnosticStepper current={2} />
 
       <section className="coupling-summary" aria-label="Coupling coverage">
         <div>

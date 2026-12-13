@@ -5,6 +5,7 @@ import { fetchSiteIndex } from '../api/client';
 import type { TrustSummary } from '../api/types';
 import { TrustPage } from './TrustPage';
 import { MoverTable } from '../components/MoverTable';
+import { PageBriefing } from '../components/PageBriefing';
 import { RatingBadge } from '../components/RatingBadge';
 import { formatDate, providerTypeLabel } from '../lib/format';
 import {
@@ -16,6 +17,7 @@ import {
   type RankDirection,
   type RankingRow,
 } from '../lib/rankings';
+import { REGIONS, readScope, resolveRegion } from '../lib/scope';
 import { filterTrustSummaries, regionsOf } from '../lib/trusts';
 import './TrustsPage.css';
 
@@ -34,8 +36,12 @@ export function TrustsPage() {
     queryFn: fetchSiteIndex,
     staleTime: Infinity,
   });
+  const scope = readScope(searchParams);
   const [query, setQuery] = useState('');
-  const [region, setRegion] = useState('');
+  const [region, setRegion] = useState(
+    scope.kind === 'region' ? (resolveRegion(scope.code)?.name ?? '') : '',
+  );
+  const [icbFilter, setIcbFilter] = useState(scope.kind === 'icb' ? (scope.code ?? '') : '');
   const [providerType, setProviderType] = useState('');
   const [siteSort, setSiteSort] = useState<'none' | 'desc' | 'asc'>('none');
 
@@ -55,9 +61,9 @@ export function TrustsPage() {
   const pressureMetric = metrics.find((metric) => metric.key === 'pressure');
 
   const shown = useMemo(() => {
-    const rows = filterTrustSummaries(trusts, { query, region }).filter(
-      (trust) => !providerType || trust.provider_type === providerType,
-    );
+    const rows = filterTrustSummaries(trusts, { query, region })
+      .filter((trust) => !icbFilter || trust.icb === icbFilter)
+      .filter((trust) => !providerType || trust.provider_type === providerType);
     if (siteSort !== 'none') {
       return [...rows].sort((left, right) => {
         const a = left.site_count ?? 0;
@@ -69,7 +75,7 @@ export function TrustsPage() {
       return sortTrustsByRanking(rows, ranking, rankMetric.key, rankDirection);
     }
     return rows;
-  }, [trusts, query, region, providerType, siteSort, rankMetric, ranking, rankDirection]);
+  }, [trusts, query, region, icbFilter, providerType, siteSort, rankMetric, ranking, rankDirection]);
 
   const rankByCode = useMemo(() => {
     if (!rankMetric) return new Map<string, number>();
@@ -87,6 +93,18 @@ export function TrustsPage() {
   const hasAe = trusts.some((trust) => typeof trust.ae_4h === 'number');
   const showExtraMetric =
     rankMetric !== null && rankMetric.key !== 'pressure' && rankMetric.key !== 'ae_4h';
+
+  const changeRegion = (name: string) => {
+    setRegion(name);
+    setIcbFilter('');
+    const next = new URLSearchParams(searchParams);
+    next.delete('icb');
+    next.delete('trust');
+    const code = REGIONS.find((item) => item.name === name)?.code;
+    if (code) next.set('region', code);
+    else next.delete('region');
+    setSearchParams(next, { replace: true });
+  };
 
   const changeRank = (key: string) => {
     const next = new URLSearchParams(searchParams);
@@ -158,6 +176,8 @@ export function TrustsPage() {
         </p>
       </header>
 
+      <PageBriefing page="trusts" />
+
       <div className="trusts-filter">
         <label className="field">
           <span>Search</span>
@@ -170,7 +190,7 @@ export function TrustsPage() {
         </label>
         <label className="field">
           <span>Region</span>
-          <select value={region} onChange={(event) => setRegion(event.target.value)}>
+          <select value={region} onChange={(event) => changeRegion(event.target.value)}>
             <option value="">All regions</option>
             {regions.map((name) => (
               <option key={name} value={name}>

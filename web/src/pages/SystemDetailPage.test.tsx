@@ -6,7 +6,10 @@ import type { SystemDetail } from '../api/types';
 import { fetchSystem } from '../api/client';
 import { SystemDetailPage } from './SystemDetailPage';
 
-vi.mock('../api/client', () => ({ fetchSystem: vi.fn() }));
+vi.mock('../api/client', () => ({
+  fetchSystem: vi.fn(),
+  fetchBriefings: vi.fn(async () => ({ generated: null, method: '', pages: {} })),
+}));
 
 const detail: SystemDetail = {
   kind: 'icb',

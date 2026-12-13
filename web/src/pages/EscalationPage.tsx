@@ -233,7 +233,7 @@ export function EscalationPage() {
   return (
     <div className="container page escalation-page">
       <header className="page-head">
-        <p className="eyebrow">Diagnostic route · step 5</p>
+        <p className="eyebrow">Simulate · step 4</p>
         <h1 className="display">An arithmetic what-if, then a clinician&apos;s questions.</h1>
         <p className="lede">
           This page moves one driver to a median and holds the trust&apos;s current ratio fixed. It
@@ -241,7 +241,7 @@ export function EscalationPage() {
         </p>
       </header>
 
-      <DiagnosticStepper current={5} />
+      <DiagnosticStepper current={4} />
 
       <section className="escalation-controls" aria-label="Choose a trust, measure and month">
         <label className="field">

@@ -6,7 +6,10 @@ import type { SiteIndex, SystemMeasure, SystemSummary } from '../api/types';
 import { fetchSiteIndex } from '../api/client';
 import { SystemsPage } from './SystemsPage';
 
-vi.mock('../api/client', () => ({ fetchSiteIndex: vi.fn() }));
+vi.mock('../api/client', () => ({
+  fetchSiteIndex: vi.fn(),
+  fetchBriefings: vi.fn(async () => ({ generated: null, method: '', pages: {} })),
+}));
 
 function measure(
   key: string,

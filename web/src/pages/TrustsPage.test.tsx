@@ -8,6 +8,7 @@ import { TrustsPage } from './TrustsPage';
 
 vi.mock('../api/client', () => ({
   fetchSiteIndex: vi.fn(),
+  fetchBriefings: vi.fn(async () => ({ generated: null, method: '', pages: {} })),
 }));
 
 const index: SiteIndex = {

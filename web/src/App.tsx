@@ -2,6 +2,10 @@ import { Link, Route, Routes } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import { ApiPage } from './pages/ApiPage';
 import { AtAGlancePage } from './pages/AtAGlancePage';
+import { ChoicePage } from './pages/ChoicePage';
+import { DiagnosePage } from './pages/DiagnosePage';
+import { TriagePage } from './pages/TriagePage';
+import { ValidatePage } from './pages/ValidatePage';
 import { AtlasPage } from './pages/AtlasPage';
 import { BriefPage } from './pages/BriefPage';
 import { CatchmentsPage } from './pages/CatchmentsPage';
@@ -59,6 +63,11 @@ export function App() {
         <Route path="providers/:id" element={<ProviderPage />} />
         <Route path="coverage" element={<CoveragePage />} />
         <Route path="at-a-glance" element={<AtAGlancePage />} />
+        <Route path="triage" element={<TriagePage />} />
+        <Route path="diagnose" element={<DiagnosePage />} />
+        <Route path="validate" element={<ValidatePage />} />
+        <Route path="simulate" element={<EscalationPage />} />
+        <Route path="choose" element={<ChoicePage />} />
         <Route path="trusts" element={<TrustsPage />} />
         <Route path="trusts/:code" element={<TrustPage />} />
         <Route path="trusts/:code/domains" element={<TrustDomainsPage />} />

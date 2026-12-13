@@ -4,6 +4,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { fetchExceptions } from '../api/client';
 import type { ExceptionRow } from '../api/types';
 import { DiagnosticStepper } from '../components/DiagnosticStepper';
+import { PageBriefing } from '../components/PageBriefing';
 import { buildQueue, type ExceptionTier } from '../lib/exceptions';
 import { formatNumber } from '../lib/format';
 import { formatFigure, periodLabel } from '../lib/trusts';
@@ -206,16 +207,18 @@ export function ExceptionsPage() {
   return (
     <div className="container page exceptions-page">
       <header className="page-head">
-        <p className="eyebrow">Diagnostic route · steps 1–3</p>
+        <p className="eyebrow">Validate · step 3</p>
         <h1 className="display">Start with the weakest signal. Check the data before you act.</h1>
         <p className="lede">
-          A national hunch becomes a named trust exception only after the existing stage 2 signals
-          rank it and the data-quality gate clears it. Steps four and five continue from here, with{' '}
-          the coupling pairs and the arithmetic escalation scenario.
+          A national hunch becomes a named trust exception only after the stage 2 signals rank it and
+          the data-quality gate clears it. The four-step path links this queue to Triage, Diagnose and
+          Simulate, and the held rows stay visible throughout.
         </p>
       </header>
 
-      <DiagnosticStepper current={2} />
+      <PageBriefing page="exceptions" />
+
+      <DiagnosticStepper current={3} />
 
       <section className="exception-summary" aria-label="Exception totals">
         <div>

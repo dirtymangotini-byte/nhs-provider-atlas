@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { Link, useParams } from 'react-router-dom';
 import { fetchSystem } from '../api/client';
+import { PageBriefing } from '../components/PageBriefing';
 import { regionForName } from '../lib/scope';
 import './SystemDetailPage.css';
 
@@ -71,6 +72,8 @@ export function SystemDetailPage({ code: given }: { code?: string } = {}) {
           latest month held for each measure.
         </p>
       </header>
+
+      <PageBriefing page="systems" />
 
       <p className="sys-note" role="note">
         {data.note}

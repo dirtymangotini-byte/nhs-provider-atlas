@@ -51,6 +51,12 @@ jobs:
       - name: Build the arithmetic escalation scenarios
         run: python scripts/export_escalation.py --public samples/public/data
 
+      - name: Build the page briefings at build time
+        run: python scripts/export_briefings.py --public samples/public/data
+
+      - name: Build the patient and GP choice file
+        run: python scripts/export_choices.py --public samples/public/data
+
       - name: Add the committed trust statistics
         run: |
           mkdir -p web/public/data web/public/downloads

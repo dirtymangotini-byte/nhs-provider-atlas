@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { SystemDetailPage } from './SystemDetailPage';
+import { PageBriefing } from '../components/PageBriefing';
 import { resolveRegion } from '../lib/scope';
 import { fetchSiteIndex } from '../api/client';
 import type { SystemMeasure, SystemSummary } from '../api/types';
@@ -147,6 +148,8 @@ export function SystemsPage() {
           hospital, and the spread shows it.
         </p>
       </header>
+
+      <PageBriefing page="systems" />
 
       <p className="sys-note" role="note">
         {systems.note}

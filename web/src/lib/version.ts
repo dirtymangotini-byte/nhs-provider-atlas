@@ -37,8 +37,12 @@ export const CHANGELOG: ChangelogEntry[] = [
     text: 'Local care capacity: GP practices, care homes, beds and community sites counted inside every acute core catchment, a sortable comparator, and a two-sided test of the back-door label against local capacity.',
   },
   {
-    version: APP_VERSION.replace(/\.0$/, ''),
+    version: '1.10',
     text: 'Statistical hardening: Benjamini-Hochberg correction, materiality ranking, three funnel dispersion models, site suppression policy, indicator counts and ceiling warnings, and a lagged DM01-to-RTT lead test.',
+  },
+  {
+    version: APP_VERSION.replace(/\.0$/, ''),
+    text: 'Decision journeys: build-time page briefings, a four-step Triage to Simulate path with URL state, four role entries, and a postcode-and-radius choice route that names what the independent data does not hold.',
   },
 ];
 

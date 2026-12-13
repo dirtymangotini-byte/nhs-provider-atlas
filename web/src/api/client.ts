@@ -1,6 +1,9 @@
+import { APP_VERSION } from '../lib/version';
 import type {
+  BriefingsPayload,
   CapacityPayload,
   Catchments,
+  ChoicesPayload,
   CouplingPayload,
   CouplingSummary,
   Coverage,
@@ -273,6 +276,14 @@ export async function fetchDistricts(): Promise<Districts> {
   return getJson<Districts>(`${PUBLIC_BASE}districts.json`);
 }
 
+export async function fetchBriefings(): Promise<BriefingsPayload> {
+  return getJson<BriefingsPayload>(`${PUBLIC_BASE}briefings.json?v=${APP_VERSION}`);
+}
+
+export async function fetchChoices(): Promise<ChoicesPayload> {
+  return getJson<ChoicesPayload>(`${PUBLIC_BASE}choices.json?v=${APP_VERSION}`);
+}
+
 export async function fetchSources(): Promise<Sources> {
   return getJson<Sources>(`${PUBLIC_BASE}sources.json`);
 }
@@ -320,7 +331,9 @@ export async function fetchEscalationSummary(): Promise<EscalationSummary> {
 }
 
 export type {
+  BriefingsPayload,
   Catchments,
+  ChoicesPayload,
   CouplingPayload,
   CouplingSummary,
   Coverage,

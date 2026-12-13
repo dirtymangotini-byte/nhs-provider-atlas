@@ -4,6 +4,11 @@ import { expect, test } from '@playwright/test';
 // trust and one example ICB.
 const PHONE_ROUTES = [
   '/',
+  '/triage',
+  '/diagnose?trust=RNS',
+  '/validate?trust=RNS',
+  '/simulate?trust=RNS',
+  '/choose',
   '/atlas',
   '/explore',
   '/at-a-glance?icb=QPM',

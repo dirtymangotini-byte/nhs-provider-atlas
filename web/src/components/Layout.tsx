@@ -9,31 +9,41 @@ import { VersionBadge } from './VersionBadge';
 
 const NAV_GROUPS = [
   {
-    title: 'Picture',
+    title: 'Working path',
+    links: [
+      ['Triage', '/triage'],
+      ['Diagnose', '/diagnose'],
+      ['Validate', '/validate'],
+      ['Simulate', '/simulate'],
+    ],
+  },
+  {
+    title: 'More views',
     links: [
       ['At a glance', '/at-a-glance'],
-      ['Metrics', '/metrics'],
-      ['Signals', '/signals'],
+      ['Pressure', '/pressure'],
+      ['Systems', '/systems'],
       ['Exceptions', '/exceptions'],
       ['Coupling', '/coupling'],
       ['Escalation', '/escalation'],
+      ['Signals', '/signals'],
+      ['Flow chain', '/flowchain'],
+      ['Capacity', '/capacity'],
       ['Finance', '/finance'],
       ['Workforce', '/workforce'],
-      ['Flow', '/flow'],
-      ['Flow chain', '/flowchain'],
-      ['Pressure', '/pressure'],
       ['Catchments', '/catchments'],
-      ['Capacity', '/capacity'],
       ['Watch', '/watch'],
-      ['Systems', '/systems'],
+      ['Patient choice', '/choose'],
     ],
   },
   {
     title: 'Reference',
     links: [
+      ['Metrics', '/metrics'],
       ['Standards', '/standards'],
-      ['International', '/international'],
+      ['Flow', '/flow'],
       ['Postcode', '/postcode'],
+      ['International', '/international'],
       ['Coverage', '/coverage'],
       ['Downloads', '/downloads'],
       ['Freshness', '/freshness'],
@@ -44,6 +54,7 @@ const NAV_GROUPS = [
   {
     title: 'Directory',
     links: [
+      ['Atlas', '/atlas'],
       ['Explore', '/explore'],
       ['Trusts', '/trusts'],
     ],

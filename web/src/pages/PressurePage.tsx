@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { fetchPopulationFlow, fetchSiteIndex } from '../api/client';
+import { PageBriefing } from '../components/PageBriefing';
 import { periodLabel } from '../lib/trusts';
 import { resolveRegion, useScope, withScope } from '../lib/scope';
 import './PressurePage.css';
@@ -113,6 +114,8 @@ export function PressurePage() {
           in that month.
         </p>
       </header>
+
+      <PageBriefing page="pressure" />
 
       {scope.kind !== 'national' && (
         <p className="fine pressure-scope-note">

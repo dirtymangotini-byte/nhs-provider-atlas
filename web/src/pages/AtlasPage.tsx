@@ -1,12 +1,14 @@
 import { useQuery } from '@tanstack/react-query';
 import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { fetchCoverage, fetchDirectoryIndex, loadDirectoryRegion } from '../api/client';
 import { HeadlineStrip } from '../components/HeadlineStrip';
 import { Legend } from '../components/Legend';
 import { MapView } from '../components/MapView';
+import { PageBriefing } from '../components/PageBriefing';
 import { formatNumber, groupFor } from '../lib/format';
 import { parseBbox } from '../lib/filters';
+import { REGIONS } from '../lib/scope';
 import { useDebouncedValue } from '../lib/useDebounced';
 
 const MAP_LIMIT = 500;
@@ -14,7 +16,11 @@ const MAP_LIMIT = 500;
 export function AtlasPage() {
   const [bbox, setBbox] = useState('');
   const debouncedBbox = useDebouncedValue(bbox, 400);
-  const [region, setRegion] = useState('');
+  const [params] = useSearchParams();
+  const [region, setRegion] = useState(() => {
+    const short = params.get('region');
+    return REGIONS.find((item) => item.code === short)?.slug ?? '';
+  });
   const [hidden, setHidden] = useState<Set<string>>(new Set());
 
   const { data: coverage } = useQuery({ queryKey: ['coverage'], queryFn: fetchCoverage });
@@ -101,6 +107,10 @@ export function AtlasPage() {
           </select>
         </div>
       </section>
+
+      <div className="container">
+        <PageBriefing page="atlas" />
+      </div>
 
       <section className="map-section" aria-label="Map of providers">
         <div className="container map-caption">

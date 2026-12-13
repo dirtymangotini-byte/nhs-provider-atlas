@@ -143,6 +143,64 @@ export type DirectoryIndex = {
 };
 
 /** [id, name, postcode, region, type, parent trust code] */
+export type BriefingLine = {
+  text: string;
+  link: string;
+  action: string;
+};
+
+export type PageBriefingData = {
+  scope: string;
+  period: string;
+  bullets: BriefingLine[];
+};
+
+export type BriefingsPayload = {
+  generated: string | null;
+  method: string;
+  pages: Record<string, { scopes: Record<string, PageBriefingData> }>;
+};
+
+export type ChoiceOption = {
+  id: string;
+  sector: 'nhs' | 'independent';
+  provider_code: string;
+  provider_name: string;
+  site_name: string;
+  provider_type: string;
+  rankable: boolean;
+  postcode: string | null;
+  lat: number;
+  lon: number;
+  region: string | null;
+  rtt_18_weeks: number | null;
+  rtt_period: string | null;
+  diagnostics_6_weeks: number | null;
+  diagnostics_period: string | null;
+  median_wait_weeks: number | null;
+  weeks_source: string | null;
+  measure_note: string | null;
+  source: string;
+};
+
+export type ChoicesPayload = {
+  generated: string | null;
+  method: string;
+  rule: string;
+  source: Record<string, string>;
+  period: Record<string, string>;
+  limits: string[];
+  counts: {
+    options: number;
+    nhs_sites: number;
+    independent_providers: number;
+    measured_options: number;
+    independent_measured: number;
+    independent_without_measures: number;
+  };
+  options: ChoiceOption[];
+};
+
 export type ScopeSearchRow = [
   number,
   string,

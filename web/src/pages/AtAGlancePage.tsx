@@ -13,6 +13,7 @@ import {
   YAxis,
 } from 'recharts';
 import { fetchGlance, fetchSiteIndex, fetchSystem, fetchTrust } from '../api/client';
+import { PageBriefing } from '../components/PageBriefing';
 import type {
   GlanceMeasure,
   Scatter as ScatterData,
@@ -252,6 +253,8 @@ function ScopedSystem({ data, month }: { data: SystemDetail; month: string | nul
         </p>
       </header>
 
+      <PageBriefing page="at-a-glance" />
+
       <p className="fine">
         <Link to="/at-a-glance?scope=national">← Back to the national picture</Link>
       </p>
@@ -398,6 +401,8 @@ function ScopedTrust({ data, month }: { data: TrustDetail; month: string | null 
           its monthly pressure score.
         </p>
       </header>
+
+      <PageBriefing page="at-a-glance" />
 
       <p className="fine">
         <Link to="/at-a-glance?scope=national">← Back to the national picture</Link>
@@ -652,6 +657,8 @@ export function AtAGlancePage() {
           variation. A point outside them is a real change.
         </p>
       </header>
+
+      <PageBriefing page="at-a-glance" />
 
       <p className="fine">
         <Link to="/international">How does the UK compare internationally? See How England compares →</Link>
