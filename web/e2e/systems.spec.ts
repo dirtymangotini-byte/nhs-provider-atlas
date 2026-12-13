@@ -40,7 +40,7 @@ test('systems, freshness and the trust extras are on the static build', async ({
   await expect(page.getByLabel('Patients who left without being seen')).toContainText('Not held');
 
   // Oversight mapping on the standards page.
-  await nav.getByRole('link', { name: 'Standards' }).click();
+  await nav.getByRole('link', { name: 'Standards', exact: true }).click();
   await expect(page.getByRole('heading', { name: /Oversight Framework mapping/ })).toBeVisible({
     timeout: 30_000,
   });

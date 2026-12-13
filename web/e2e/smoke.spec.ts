@@ -100,7 +100,7 @@ test('static build serves the trust, standards, postcode, downloads and API page
   await expect(page.locator('.back')).toBeVisible();
 
   // Standards: all three rules, with a ranked table each.
-  await nav.getByRole('link', { name: 'Standards' }).click();
+  await nav.getByRole('link', { name: 'Standards', exact: true }).click();
   await expect(page.getByRole('heading', { name: /How far is each trust/ })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'A&E seen within 4 hours' })).toBeVisible({
     timeout: 30_000,
