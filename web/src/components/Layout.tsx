@@ -4,6 +4,7 @@ import { NavLink, Outlet, useLocation, useSearchParams } from 'react-router-dom'
 import { fetchMeta, mode } from '../api/client';
 import { rememberArea } from '../lib/lastArea';
 import { readScope, withScope } from '../lib/scope';
+import { APP_BUILD_DATE, APP_COMMIT, APP_VERSION, buildDateLabel } from '../lib/version';
 import { ScopeBar } from './ScopeBar';
 import { VersionBadge } from './VersionBadge';
 
@@ -191,6 +192,9 @@ export function Layout() {
           <NavLink to="/my-views">My views</NavLink> · <NavLink to="/watchlist">Watchlist</NavLink>{' '}
           · <NavLink to="/offline">Offline</NavLink> ·{' '}
           <NavLink to="/accessibility">Accessibility</NavLink>
+        </p>
+        <p className="fine footer-version">
+          Provider Atlas v{APP_VERSION} · commit {APP_COMMIT} · built {buildDateLabel(APP_BUILD_DATE)}
         </p>
         <p className="fine">
           Postcode coordinates from postcodes.io (ONS Postcode Directory). Contains OS data &copy; Crown

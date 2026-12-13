@@ -43,6 +43,9 @@ export function EvidenceButton({
   const [open, setOpen] = useState(false);
   const [status, setStatus] = useState('');
   const closeRef = useRef<HTMLButtonElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLElement>(null);
+  const wasOpen = useRef(false);
   const titleId = useId();
   const noteId = useId();
   const { data: manifest } = useQuery({
@@ -58,11 +61,33 @@ export function EvidenceButton({
   useEffect(() => {
     if (!open) {
       setStatus('');
+      if (wasOpen.current) triggerRef.current?.focus();
+      wasOpen.current = false;
       return;
     }
+    wasOpen.current = true;
     closeRef.current?.focus();
     function onKeyDown(event: KeyboardEvent) {
-      if (event.key === 'Escape') setOpen(false);
+      if (event.key === 'Escape') {
+        setOpen(false);
+        return;
+      }
+      if (event.key !== 'Tab' || !panelRef.current) return;
+      const focusable = Array.from(
+        panelRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      ).filter((element) => element.offsetParent !== null);
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     }
     document.addEventListener('keydown', onKeyDown);
     return () => document.removeEventListener('keydown', onKeyDown);
@@ -71,6 +96,7 @@ export function EvidenceButton({
   return (
     <>
       <button
+        ref={triggerRef}
         type="button"
         className="evidence-trigger"
         aria-haspopup="dialog"
@@ -89,6 +115,7 @@ export function EvidenceButton({
           }}
         >
           <section
+            ref={panelRef}
             className="evidence-panel"
             role="dialog"
             aria-modal="true"

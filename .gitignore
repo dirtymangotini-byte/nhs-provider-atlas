@@ -35,3 +35,7 @@ web/screenshots/
 
 # Signal output is generated at build time from the committed trust files.
 samples/public/data/signals/
+
+# Local push key for this chat. Never commit it.
+nhs-atlas-deploy-key
+nhs-atlas-deploy-key.pub

@@ -88,12 +88,19 @@ describe('EvidenceButton', () => {
     expect(screen.getByRole('button', { name: 'Copy citation' })).toBeVisible();
   });
 
-  it('closes with Escape', () => {
+  it('does not take focus when it mounts', () => {
     renderButton();
-    fireEvent.click(screen.getByRole('button', { name: /Cite: A&E within four hours/ }));
+    expect(screen.getByRole('button', { name: /Cite: A&E within four hours/ })).not.toHaveFocus();
+  });
+
+  it('closes with Escape and returns focus to the trigger', () => {
+    renderButton();
+    const trigger = screen.getByRole('button', { name: /Cite: A&E within four hours/ });
+    fireEvent.click(trigger);
     expect(screen.getByRole('dialog')).toBeVisible();
 
     fireEvent.keyDown(document, { key: 'Escape' });
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(trigger).toHaveFocus();
   });
 });

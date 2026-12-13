@@ -34,6 +34,24 @@ export type AtlasSnapshot = {
 const NOT_HELD_NOTE =
   'A null or missing field means the atlas does not hold that value. The atlas does not infer it.';
 
+export const VIEW_SNAPSHOT_KEY = 'atlas.changeDigest.snapshots.v1';
+
+export function readViewSnapshots(): Record<string, AtlasSnapshot> {
+  if (typeof window === 'undefined') return {};
+  try {
+    const parsed = JSON.parse(window.localStorage.getItem(VIEW_SNAPSHOT_KEY) ?? '{}') as unknown;
+    return parsed && typeof parsed === 'object' ? (parsed as Record<string, AtlasSnapshot>) : {};
+  } catch {
+    return {};
+  }
+}
+
+export function writeViewSnapshot(viewId: string, snapshot: AtlasSnapshot): void {
+  if (typeof window === 'undefined') return;
+  const next = { ...readViewSnapshots(), [viewId]: snapshot };
+  window.localStorage.setItem(VIEW_SNAPSHOT_KEY, JSON.stringify(next));
+}
+
 export function evidencePayload(
   figure: EvidenceFigure,
   atlas: ManifestAtlas | null = null,
@@ -134,6 +152,15 @@ export function figureSlug(figure: EvidenceFigure): string {
       .replace(/[^a-z0-9]+/g, '-')
       .replace(/^-|-$/g, '') || 'atlas-figure'
   );
+}
+
+export async function recordViewSnapshot(viewId: string): Promise<AtlasSnapshot> {
+  const snapshot = await captureAtlasSnapshot();
+  writeViewSnapshot(viewId, snapshot);
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new Event('atlas:change-snapshots'));
+  }
+  return snapshot;
 }
 
 export async function captureAtlasSnapshot(): Promise<AtlasSnapshot> {

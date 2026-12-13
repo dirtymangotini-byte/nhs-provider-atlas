@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test('skip link and menu work from the keyboard', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/#/');
   await page.keyboard.press('Tab');
   const skip = page.getByRole('link', { name: 'Skip to content' });
@@ -24,7 +25,7 @@ test('skip link and menu work from the keyboard', async ({ page }) => {
 
 test('home and a dense table page reflow at 320px without page scroll', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 });
-  for (const route of ['/', '/at-a-glance']) {
+  for (const route of ['/', '/at-a-glance', '/community']) {
     await page.goto(`/#${route}`);
     await expect(page.locator('h1').first()).toBeVisible();
     const overflow = await page.evaluate(

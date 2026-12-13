@@ -96,9 +96,9 @@ export function TravelTime({ origin, destinations, onState }: Props) {
       </div>
 
       <p className="fine travel-privacy">
-        Only when you ask, this browser sends the postcode coordinate and the trust coordinates to
-        the public OSRM demo routing service. No postcode or personal data is sent. A route is an
-        estimate. It does not include waiting, parking or live traffic.
+        Only when you ask, this browser sends the origin coordinate and the trust coordinates to
+        the public OSRM demo routing service. No postcode text, name or account data is sent. A
+        route is an estimate. It does not include waiting, parking or live traffic.
       </p>
 
       {status !== 'idle' && (

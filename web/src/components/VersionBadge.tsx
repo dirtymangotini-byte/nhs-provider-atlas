@@ -29,10 +29,10 @@ export function VersionBadge() {
         className="version-badge"
         aria-expanded={open}
         aria-haspopup="dialog"
-        aria-label={`Version ${APP_VERSION}, commit ${APP_COMMIT}`}
+        aria-label={`v${APP_VERSION} ${APP_COMMIT}, app version and commit`}
         onClick={() => setOpen(true)}
       >
-        <span>v{APP_VERSION}</span>
+        <span>v{APP_VERSION}</span>{' '}
         <span className="version-hash">{APP_COMMIT}</span>
       </button>
 

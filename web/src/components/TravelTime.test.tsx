@@ -48,7 +48,7 @@ describe('TravelTime', () => {
   it('shows the car, privacy and straight-line limits', () => {
     render(<TravelTime origin={origin} destinations={destinations} />);
     expect(screen.getByText(/Car only/)).toBeTruthy();
-    expect(screen.getByText(/No postcode or personal data is sent/)).toBeTruthy();
+    expect(screen.getByText(/No postcode text, name or account data is sent/)).toBeTruthy();
     expect(screen.getByText(/does not include waiting, parking or live traffic/)).toBeTruthy();
   });
 });

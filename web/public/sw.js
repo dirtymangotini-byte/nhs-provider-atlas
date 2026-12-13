@@ -35,13 +35,27 @@ self.addEventListener('activate', (event) => {
 });
 
 function isCacheable(response) {
-  return Boolean(response) && response.ok && response.type === 'basic';
+  if (!response || !response.ok || response.type !== 'basic') return false;
+  const length = Number(response.headers.get('content-length'));
+  return !Number.isFinite(length) || length <= 2_000_000;
+}
+
+function isLargeDataPath(pathname) {
+  return (
+    pathname.includes('/data/directory/') ||
+    pathname.includes('/downloads/') ||
+    pathname.includes('/data/search/')
+  );
 }
 
 async function cacheResponse(request, response) {
   if (!isCacheable(response)) return;
-  const cache = await caches.open(CACHE_NAME);
-  await cache.put(request, response.clone());
+  try {
+    const cache = await caches.open(CACHE_NAME);
+    await cache.put(request, response.clone());
+  } catch {
+    // The cache is best effort. A full quota must not replace a live response.
+  }
 }
 
 async function navigationFallback(request) {
@@ -77,7 +91,9 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
 
   // The worker and the web manifest are tiny; they need no runtime copy.
-  if (url.pathname.endsWith('/sw.js')) return;
+  // The full directory and downloads can be tens of megabytes, so they stay
+  // out of the cache. The page says what is and is not available offline.
+  if (url.pathname.endsWith('/sw.js') || isLargeDataPath(url.pathname)) return;
 
   event.respondWith(
     (async () => {

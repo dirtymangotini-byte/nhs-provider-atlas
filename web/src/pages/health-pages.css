@@ -169,6 +169,11 @@
   font-size: 12px;
 }
 
+.health-page .table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
 .health-section {
   display: flex;
   flex-direction: column;

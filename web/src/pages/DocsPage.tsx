@@ -42,7 +42,7 @@ export function DocsPage() {
         <h2>From a published file to a page</h2>
         <ol className="docs-steps">
           <li>
-            <b>Ingest.</b> A parser reads a published NHS England file into the local DuckDB
+            <b>Ingest.</b> A parser reads a published NHS England file into the local SQLite
             database. The file is cached under <span className="mono">data/cache/</span>, which is
             never committed.
           </li>
@@ -87,7 +87,7 @@ export function DocsPage() {
           to the publication, not to the atlas.
         </p>
         <p className="fine">
-          The manifest is at <a href="/data/manifest.json">/data/manifest.json</a>. Each CSV has a
+          The manifest is at <a href={`${import.meta.env.BASE_URL}data/manifest.json`}>data/manifest.json</a>. Each CSV has a
           companion <span className="mono">.meta.json</span> file with the same build stamp and
           checksum.
         </p>
@@ -165,7 +165,7 @@ export function DocsPage() {
         </p>
         <p>
           The <Link to="/dictionary">metric dictionary</Link> and{' '}
-          <a href="/api/openapi.json">OpenAPI contract</a> describe the static files. The files are
+          <a href={`${import.meta.env.BASE_URL}api/openapi.json`}>OpenAPI contract</a> describe the static files. The files are
           published with the site; no API server is hosted. The <Link to="/offline">offline field
           kit</Link> caches pages and data that you have opened. Map tiles and unvisited data still
           need a network.

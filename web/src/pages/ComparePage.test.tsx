@@ -135,6 +135,19 @@ describe('ComparePage', () => {
     expect(screen.queryByRole('table')).not.toBeInTheDocument();
   });
 
+  it('keeps keyboard focus in the group builder when renaming and deleting', async () => {
+    renderPage();
+    await screen.findByRole('table');
+    fireEvent.change(screen.getByLabelText('Group name'), { target: { value: 'Acute group' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Save group' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Rename' }));
+    expect(screen.getByLabelText('New name for Acute group')).toHaveFocus();
+    fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+    expect(screen.getByRole('button', { name: 'Rename' })).toHaveFocus();
+    fireEvent.click(screen.getByRole('button', { name: 'Delete' }));
+    expect(screen.getByText('Save this peer group')).toHaveFocus();
+  });
+
   it('saves and applies a local group', async () => {
     renderPage();
     await screen.findByRole('table');

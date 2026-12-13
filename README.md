@@ -316,7 +316,7 @@ builds and deploys `web/dist` on push to `main`
 
 ## Known limits
 
-- **14 of 65 statistics work areas have a parser.** The other 51 have no profile
+- **18 of 65 statistics work areas have a parser.** The other 47 have no profile
   yet; their files are catalogued but not loaded. The downloads page says so in
   plain words.
 - **No CQC rating at trust level.** The CQC rates locations; no NHS trust head
@@ -408,7 +408,7 @@ builds and deploys `web/dist` on push to `main`
   arithmetic. Neither accounts for winter, strikes or policy changes.
 - **It is not a causal model.** The scatters show a pattern between trusts; they
   do not show that one thing causes the other.
-- **It is not complete.** 14 of 65 statistics work areas are loaded. Measures
+- **It is not complete.** 18 of 65 statistics work areas are loaded. Measures
   that cannot be computed from the files we hold are shown greyed with the file
   that would supply them, not filled in.
 - **The international page is context, not a trust measure.** It uses OECD

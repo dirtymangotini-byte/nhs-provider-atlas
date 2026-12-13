@@ -3,15 +3,17 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { fetchGlance, fetchManifest, fetchSources } from '../api/client';
 import type { Glance, ManifestPayload, Sources } from '../api/types';
-import { captureAtlasSnapshot, type AtlasSnapshot } from '../lib/evidence';
+import {
+  readViewSnapshots,
+  recordViewSnapshot,
+  type AtlasSnapshot,
+} from '../lib/evidence';
 import {
   listSavedViews,
   subscribeSavedViews,
   type SavedView,
 } from '../lib/savedViews';
 import '../pages/EvidencePage.css';
-
-const SNAPSHOT_KEY = 'atlas.changeDigest.snapshots.v1';
 
 type SavedViewWithSnapshot = SavedView & { snapshot?: AtlasSnapshot };
 
@@ -21,20 +23,6 @@ export type SnapshotComparison = {
   newPeriods: { key: string; after: string }[];
   refreshChanges: { key: string; before: string; after: string }[];
 };
-
-function readSnapshots(): Record<string, AtlasSnapshot> {
-  if (typeof window === 'undefined') return {};
-  try {
-    const parsed = JSON.parse(window.localStorage.getItem(SNAPSHOT_KEY) ?? '{}') as unknown;
-    return parsed && typeof parsed === 'object' ? (parsed as Record<string, AtlasSnapshot>) : {};
-  } catch {
-    return {};
-  }
-}
-
-function writeSnapshots(value: Record<string, AtlasSnapshot>): void {
-  window.localStorage.setItem(SNAPSHOT_KEY, JSON.stringify(value));
-}
 
 export function compareSnapshots(
   saved: AtlasSnapshot,
@@ -107,14 +95,6 @@ function listChanges(
   return `${label}: ${shown}${more}.`;
 }
 
-export async function recordDigestSnapshot(viewId: string): Promise<AtlasSnapshot> {
-  const snapshot = await captureAtlasSnapshot();
-  const next = { ...readSnapshots(), [viewId]: snapshot };
-  writeSnapshots(next);
-  window.dispatchEvent(new Event('atlas:change-snapshots'));
-  return snapshot;
-}
-
 export function ChangeDigest() {
   const [views, setViews] = useState<SavedViewWithSnapshot[]>([]);
   const [snapshots, setSnapshots] = useState<Record<string, AtlasSnapshot>>({});
@@ -143,7 +123,7 @@ export function ChangeDigest() {
   useEffect(() => {
     const sync = () => {
       setViews(listSavedViews() as SavedViewWithSnapshot[]);
-      setSnapshots(readSnapshots());
+      setSnapshots(readViewSnapshots());
     };
     sync();
     window.addEventListener('atlas:change-snapshots', sync);
@@ -163,8 +143,8 @@ export function ChangeDigest() {
     setBusy(view.id);
     setMessage('');
     try {
-      await recordDigestSnapshot(view.id);
-      setSnapshots(readSnapshots());
+      await recordViewSnapshot(view.id);
+      setSnapshots(readViewSnapshots());
       setMessage(`Snapshot recorded for “${view.name}”. It stays in this browser.`);
     } catch {
       setMessage('The snapshot could not be recorded. Check the data files and try again.');

@@ -11,7 +11,7 @@ This record covers the NHS Provider Atlas static site at version 1.13.0. It reco
 - Viewports: 390 × 844 and desktop.
 - Command: `cd web && npx playwright test e2e/accessibility.spec.ts`.
 - A violation fails the run. The route list is in `web/src/lib/accessibility.ts`.
-- The latest green CI run reported zero automated A or AA violations.
+- The latest automated run at 390px and 1024px reported zero automated A or AA violations.
 
 The automated run covers 52 routes. Dynamic detail routes outside the list are not covered. They are a known gap, not a pass.
 

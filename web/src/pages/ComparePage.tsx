@@ -1,5 +1,5 @@
 import { useQueries, useQuery } from '@tanstack/react-query';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { fetchSiteIndex, fetchTrust } from '../api/client';
 import type { SiteMeasure, TrustDetail } from '../api/types';
@@ -69,6 +69,9 @@ export function ComparePage() {
   const [renamingId, setRenamingId] = useState<string | null>(null);
   const [renameValue, setRenameValue] = useState('');
   const [notice, setNotice] = useState('');
+  const renameInputRef = useRef<HTMLInputElement>(null);
+  const renameReturnRef = useRef<string | null>(null);
+  const focusSaveTitleRef = useRef(false);
 
   const { data: index, isPending, isError } = useQuery({
     queryKey: ['site-index'],
@@ -185,11 +188,34 @@ export function ComparePage() {
     setNotice(`Saved “${saved.name}” in this browser.`);
   };
 
+  // Keep the keyboard in place: the rename input takes focus when it opens,
+  // and the Rename button takes it back when the row returns.
+  useEffect(() => {
+    if (renamingId) {
+      renameInputRef.current?.focus();
+      renameInputRef.current?.select();
+      return;
+    }
+    const id = renameReturnRef.current;
+    if (id) {
+      renameReturnRef.current = null;
+      document.querySelector<HTMLButtonElement>(`[data-rename-group="${id}"]`)?.focus();
+    }
+  }, [renamingId]);
+
+  // A deleted group takes its buttons with it, so focus the section title.
+  useEffect(() => {
+    if (!focusSaveTitleRef.current) return;
+    focusSaveTitleRef.current = false;
+    document.getElementById('compare-save-title')?.focus();
+  }, [groups]);
+
   const renameGroup = (group: SavedCompareGroup) => {
     if (!renameCompareGroup(group.id, renameValue)) {
       setNotice('The group could not be renamed.');
       return;
     }
+    renameReturnRef.current = group.id;
     setGroups(listCompareGroups());
     setRenamingId(null);
     setRenameValue('');
@@ -198,6 +224,7 @@ export function ComparePage() {
 
   const removeGroup = (group: SavedCompareGroup) => {
     deleteCompareGroup(group.id);
+    focusSaveTitleRef.current = true;
     setGroups(listCompareGroups());
     setNotice(`Deleted “${group.name}”.`);
   };
@@ -365,7 +392,7 @@ export function ComparePage() {
       <section className="compare-save" aria-labelledby="compare-save-title">
         <div className="compare-section-head">
           <div>
-            <p className="label" id="compare-save-title">
+            <p className="label" id="compare-save-title" tabIndex={-1}>
               Save this peer group
             </p>
             <p className="fine">Stored in this browser only. No account and no server copy.</p>
@@ -397,6 +424,7 @@ export function ComparePage() {
                   {renamingId === group.id ? (
                     <span className="compare-rename">
                       <input
+                        ref={renameInputRef}
                         value={renameValue}
                         onChange={(event) => setRenameValue(event.target.value)}
                         aria-label={`New name for ${group.name}`}
@@ -408,6 +436,7 @@ export function ComparePage() {
                         type="button"
                         className="button-link"
                         onClick={() => {
+                          renameReturnRef.current = group.id;
                           setRenamingId(null);
                           setRenameValue('');
                         }}
@@ -432,6 +461,7 @@ export function ComparePage() {
                   <button
                     type="button"
                     className="button-link"
+                    data-rename-group={group.id}
                     onClick={() => {
                       setRenamingId(group.id);
                       setRenameValue(group.name);

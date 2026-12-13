@@ -13,7 +13,7 @@ describe('VersionBadge', () => {
 
     render(<VersionBadge />);
     const button = screen.getByRole('button', {
-      name: new RegExp(`Version ${pkg.version.replaceAll('.', '\\.')}`),
+      name: new RegExp(`^v${pkg.version.replaceAll('.', '\\.')} `),
     });
     expect(button).toHaveTextContent(`v${pkg.version}`);
   });
@@ -22,7 +22,7 @@ describe('VersionBadge', () => {
     render(<VersionBadge />);
     fireEvent.click(
       screen.getByRole('button', {
-        name: new RegExp(`Version ${pkg.version.replaceAll('.', '\\.')}`),
+        name: new RegExp(`^v${pkg.version.replaceAll('.', '\\.')} `),
       }),
     );
 

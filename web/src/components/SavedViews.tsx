@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { recordDigestSnapshot } from './ChangeDigest';
+import { recordViewSnapshot } from '../lib/evidence';
 import {
   deleteView,
   exportSavedViews,
@@ -37,7 +37,7 @@ export function SaveViewForm({ url }: { url?: string }) {
         event.preventDefault();
         const created = saveView({ name, note, url: target });
         if (!created) return;
-        void recordDigestSnapshot(created.id).catch(() => undefined);
+        void recordViewSnapshot(created.id).catch(() => undefined);
         setName('');
         setNote('');
         setSaved(true);
