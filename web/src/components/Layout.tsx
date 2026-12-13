@@ -194,7 +194,7 @@ export function Layout() {
           <NavLink to="/accessibility">Accessibility</NavLink>
         </p>
         <p className="fine footer-version">
-          Provider Atlas v{APP_VERSION} · commit {APP_COMMIT} · built {buildDateLabel(APP_BUILD_DATE)}
+          Provider Atlas v{APP_VERSION} · app build {APP_COMMIT} · built {buildDateLabel(APP_BUILD_DATE)}
         </p>
         <p className="fine">
           Postcode coordinates from postcodes.io (ONS Postcode Directory). Contains OS data &copy; Crown

@@ -12,6 +12,15 @@ def manifest() -> dict:
     return governance.build(PUBLIC, DOWNLOADS)
 
 
+def test_committed_manifest_version_matches_the_app_version():
+    committed = json.loads((PUBLIC / "manifest.json").read_text(encoding="utf-8"))
+    app = json.loads((ROOT / "web" / "package.json").read_text(encoding="utf-8"))
+    assert committed["atlas"]["version"] == app["version"], (
+        "The committed manifest version does not match the app version. "
+        "Run scripts/export_manifest.py for this release."
+    )
+
+
 def test_every_public_file_has_a_checksum_and_metadata():
     payload = manifest()
     files = {row["id"]: row for row in payload["files"]}

@@ -61,7 +61,7 @@ export function ManifestPage() {
         <div>
           <span className="label">Atlas version</span>
           <b className="mono">v{data.atlas.version}</b>
-          <span className="fine">Commit {data.atlas.commit}</span>
+          <span className="fine">Data build {data.atlas.commit}</span>
         </div>
         <div>
           <span className="label">Build id</span>
