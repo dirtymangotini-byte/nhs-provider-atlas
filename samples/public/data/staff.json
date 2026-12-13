@@ -1,0 +1,2909 @@
+{
+ "generated": "2026-12-13",
+ "ambition": {
+  "value": 4.1,
+  "unit": "%",
+  "label": "Lowest recorded national average, about 4.1%",
+  "text": "Providers must set out how they intend to support the 10 Year Health Plan ambition to reduce sickness absence rates to the lowest recorded national average level (approximately 4.1%).",
+  "source": {
+   "label": "NHS England, Medium Term Planning Framework 2026/27 to 2028/29",
+   "url": "https://www.england.nhs.uk/long-read/medium-term-planning-framework-delivering-change-together-2026-27-to-2028-29",
+   "published": "2025-10-24",
+   "fetched": "2026-12-13"
+  }
+ },
+ "sources": {
+  "sickness": {
+   "label": "NHS England Digital, NHS Sickness Absence Rates, July 2026",
+   "url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-sickness-absence-rates/july-2026",
+   "published": "2026-08-27",
+   "fetched": "2026-12-13"
+  },
+  "survey": {
+   "label": "NHS Oversight Framework Q1 2026/27 trust data files (staff survey scores)",
+   "url": "https://www.england.nhs.uk/wp-content/uploads/2026/10/nhs-oversight-framework-acute-trust-data-q1-2026-27-v3.csv",
+   "published": "2026-09-10",
+   "fetched": "2026-12-13"
+  }
+ },
+ "survey_measures": [
+  {
+   "key": "engagement",
+   "label": "Staff engagement",
+   "unit": "out of 10",
+   "median": 6.8
+  },
+  {
+   "key": "advocacy",
+   "label": "Staff advocacy",
+   "unit": "out of 10",
+   "median": 6.67
+  },
+  {
+   "key": "raising_concerns",
+   "label": "Raising concerns",
+   "unit": "out of 10",
+   "median": 6.32
+  },
+  {
+   "key": "nets",
+   "label": "Education and training",
+   "unit": "%",
+   "median": 76.34
+  }
+ ],
+ "national": {
+  "sickness": 5.5,
+  "sickness_period": "2026-07",
+  "survey_year": "2025"
+ },
+ "rows": [
+  {
+   "code": "RX8",
+   "name": "Yorkshire Ambulance Service NHS Trust",
+   "type": "nhs_trust",
+   "sickness": 7.85,
+   "sickness_period": "2026-07",
+   "gap": 3.8,
+   "survey": {
+    "engagement": 6.29,
+    "advocacy": 6.67,
+    "raising_concerns": 6.27,
+    "nets": 82.65
+   }
+  },
+  {
+   "code": "RW5",
+   "name": "Lancashire & South Cumbria NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 7.77,
+   "sickness_period": "2026-07",
+   "gap": 3.7,
+   "survey": {
+    "engagement": 6.8,
+    "advocacy": 6.63,
+    "raising_concerns": 6.5,
+    "nets": 81.83
+   }
+  },
+  {
+   "code": "RW4",
+   "name": "Mersey Care NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 7.73,
+   "sickness_period": "2026-07",
+   "gap": 3.6,
+   "survey": {
+    "engagement": 6.99,
+    "advocacy": 6.83,
+    "raising_concerns": 6.83,
+    "nets": 81.12
+   }
+  },
+  {
+   "code": "RYC",
+   "name": "East of England Ambulance Service NHS Trust",
+   "type": "nhs_trust",
+   "sickness": 7.69,
+   "sickness_period": "2026-07",
+   "gap": 3.6,
+   "survey": {
+    "engagement": 5.63,
+    "advocacy": 5.55,
+    "raising_concerns": 5.54,
+    "nets": 76.93
+   }
+  },
+  {
+   "code": "RXV",
+   "name": "Greater Manchester Mental Health NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 7.64,
+   "sickness_period": "2026-07",
+   "gap": 3.5,
+   "survey": {
+    "engagement": 6.67,
+    "advocacy": 6.27,
+    "raising_concerns": 6.35,
+    "nets": 83.91
+   }
+  },
+  {
+   "code": "RX3",
+   "name": "Tees, ESK and Wear Valleys NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 7.64,
+   "sickness_period": "2026-07",
+   "gap": 3.5,
+   "survey": {
+    "engagement": 6.87,
+    "advocacy": 6.68,
+    "raising_concerns": 6.65,
+    "nets": 84.68
+   }
+  },
+  {
+   "code": "RHA",
+   "name": "Nottinghamshire Healthcare NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 7.62,
+   "sickness_period": "2026-07",
+   "gap": 3.5,
+   "survey": {
+    "engagement": 6.42,
+    "advocacy": 5.94,
+    "raising_concerns": 6.06,
+    "nets": 79.2
+   }
+  },
+  {
+   "code": "RYW",
+   "name": "Birmingham Community Healthcare NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 7.6,
+   "sickness_period": "2026-07",
+   "gap": 3.5,
+   "survey": {
+    "engagement": 6.89,
+    "advocacy": 6.87,
+    "raising_concerns": 6.6,
+    "nets": 80.19
+   }
+  },
+  {
+   "code": "RXL",
+   "name": "Blackpool Teaching Hospitals NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 7.58,
+   "sickness_period": "2026-07",
+   "gap": 3.5,
+   "survey": {
+    "engagement": 6.37,
+    "advocacy": 5.84,
+    "raising_concerns": 6.01,
+    "nets": 73.27
+   }
+  },
+  {
+   "code": "RXE",
+   "name": "Rotherham Doncaster and South Humber NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 7.58,
+   "sickness_period": "2026-07",
+   "gap": 3.5,
+   "survey": {
+    "engagement": 6.81,
+    "advocacy": 6.59,
+    "raising_concerns": 6.47,
+    "nets": 80.44
+   }
+  },
+  {
+   "code": "RX7",
+   "name": "North West Ambulance Service NHS Trust",
+   "type": "nhs_trust",
+   "sickness": 7.52,
+   "sickness_period": "2026-07",
+   "gap": 3.4,
+   "survey": {
+    "engagement": 6.06,
+    "advocacy": 6.46,
+    "raising_concerns": 6.15,
+    "nets": 84.31
+   }
+  },
+  {
+   "code": "RYG",
+   "name": "Coventry and Warwickshire Partnership NHS Trust",
+   "type": "nhs_trust",
+   "sickness": 7.36,
+   "sickness_period": "2026-07",
+   "gap": 3.3,
+   "survey": {
+    "engagement": 6.78,
+    "advocacy": 6.51,
+    "raising_concerns": 6.44,
+    "nets": 82.4
+   }
+  },
+  {
+   "code": "RX6",
+   "name": "North East Ambulance Service NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 7.29,
+   "sickness_period": "2026-07",
+   "gap": 3.2,
+   "survey": {
+    "engagement": 6.08,
+    "advocacy": 6.47,
+    "raising_concerns": 6.13,
+    "nets": 92.03
+   }
+  },
+  {
+   "code": "RX9",
+   "name": "East Midlands Ambulance Service NHS Trust",
+   "type": "nhs_trust",
+   "sickness": 7.26,
+   "sickness_period": "2026-07",
+   "gap": 3.2,
+   "survey": {
+    "engagement": 5.9,
+    "advocacy": 6.1,
+    "raising_concerns": 5.93,
+    "nets": 77.19
+   }
+  },
+  {
+   "code": "TAD",
+   "name": "Bradford District Care NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 7.18,
+   "sickness_period": "2026-07",
+   "gap": 3.1,
+   "survey": {
+    "engagement": 7.06,
+    "advocacy": 7.0,
+    "raising_concerns": 6.8,
+    "nets": 85.32
+   }
+  },
+  {
+   "code": "RGD",
+   "name": "Leeds and York Partnership NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 7.17,
+   "sickness_period": "2026-07",
+   "gap": 3.1,
+   "survey": {
+    "engagement": 6.92,
+    "advocacy": 6.9,
+    "raising_concerns": 6.65,
+    "nets": 84.0
+   }
+  },
+  {
+   "code": "RRU",
+   "name": "London Ambulance Service NHS Trust",
+   "type": "nhs_trust",
+   "sickness": 7.13,
+   "sickness_period": "2026-07",
+   "gap": 3.0,
+   "survey": {
+    "engagement": 5.93,
+    "advocacy": 6.13,
+    "raising_concerns": 6.0,
+    "nets": 84.74
+   }
+  },
+  {
+   "code": "RYE",
+   "name": "South Central Ambulance Service NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 7.09,
+   "sickness_period": "2026-07",
+   "gap": 3.0,
+   "survey": {
+    "engagement": 5.6,
+    "advocacy": 5.54,
+    "raising_concerns": 5.68,
+    "nets": 75.23
+   }
+  },
+  {
+   "code": "RYD",
+   "name": "South East Coast Ambulance Service NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 7.07,
+   "sickness_period": "2026-07",
+   "gap": 3.0,
+   "survey": {
+    "engagement": 5.98,
+    "advocacy": 6.23,
+    "raising_concerns": 5.96,
+    "nets": 74.83
+   }
+  },
+  {
+   "code": "RLY",
+   "name": "North Staffordshire Combined Healthcare NHS Trust",
+   "type": "nhs_trust",
+   "sickness": 7.0,
+   "sickness_period": "2026-07",
+   "gap": 2.9,
+   "survey": {
+    "engagement": 7.32,
+    "advocacy": 7.44,
+    "raising_concerns": 6.93,
+    "nets": 80.76
+   }
+  },
+  {
+   "code": "RMY",
+   "name": "Norfolk and Suffolk NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 6.97,
+   "sickness_period": "2026-07",
+   "gap": 2.9,
+   "survey": {
+    "engagement": 6.37,
+    "advocacy": 5.82,
+    "raising_concerns": 5.83,
+    "nets": 81.18
+   }
+  },
+  {
+   "code": "RXA",
+   "name": "Cheshire and Wirral Partnership NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 6.93,
+   "sickness_period": "2026-07",
+   "gap": 2.8,
+   "survey": {
+    "engagement": 7.04,
+    "advocacy": 7.07,
+    "raising_concerns": 6.81,
+    "nets": 80.25
+   }
+  },
+  {
+   "code": "RM3",
+   "name": "Northern Care Alliance NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 6.93,
+   "sickness_period": "2026-07",
+   "gap": 2.8,
+   "survey": {
+    "engagement": 6.6,
+    "advocacy": 6.38,
+    "raising_concerns": 6.32,
+    "nets": 78.14
+   }
+  },
+  {
+   "code": "REP",
+   "name": "Liverpool Women'S NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 6.92,
+   "sickness_period": "2026-07",
+   "gap": 2.8,
+   "survey": {
+    "engagement": 6.65,
+    "advocacy": 6.69,
+    "raising_concerns": 6.32,
+    "nets": 79.07
+   }
+  },
+  {
+   "code": "RY6",
+   "name": "Leeds Community Healthcare NHS Trust",
+   "type": "nhs_trust",
+   "sickness": 6.91,
+   "sickness_period": "2026-07",
+   "gap": 2.8,
+   "survey": {
+    "engagement": 6.92,
+    "advocacy": 6.95,
+    "raising_concerns": 7.01,
+    "nets": 81.14
+   }
+  },
+  {
+   "code": "RXF",
+   "name": "MID Yorkshire Teaching NHS Trust",
+   "type": "nhs_trust",
+   "sickness": 6.87,
+   "sickness_period": "2026-07",
+   "gap": 2.8,
+   "survey": {
+    "engagement": 6.52,
+    "advocacy": 6.16,
+    "raising_concerns": 6.2,
+    "nets": 75.95
+   }
+  },
+  {
+   "code": "RAE",
+   "name": "Bradford Teaching Hospitals NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 6.79,
+   "sickness_period": "2026-07",
+   "gap": 2.7,
+   "survey": {
+    "engagement": 6.95,
+    "advocacy": 6.76,
+    "raising_concerns": 6.42,
+    "nets": 74.25
+   }
+  },
+  {
+   "code": "RXM",
+   "name": "Derbyshire Healthcare NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 6.74,
+   "sickness_period": "2026-07",
+   "gap": 2.6,
+   "survey": {
+    "engagement": 7.02,
+    "advocacy": 6.82,
+    "raising_concerns": 6.64,
+    "nets": 79.36
+   }
+  },
+  {
+   "code": "RBQ",
+   "name": "Liverpool Heart and Chest Hospital NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 6.74,
+   "sickness_period": "2026-07",
+   "gap": 2.6,
+   "survey": {
+    "engagement": 7.54,
+    "advocacy": 8.17,
+    "raising_concerns": 7.36,
+    "nets": 89.71
+   }
+  },
+  {
+   "code": "RP1",
+   "name": "Northamptonshire Healthcare NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 6.74,
+   "sickness_period": "2026-07",
+   "gap": 2.6,
+   "survey": {
+    "engagement": 7.17,
+    "advocacy": 7.16,
+    "raising_concerns": 6.85,
+    "nets": 86.61
+   }
+  },
+  {
+   "code": "RX4",
+   "name": "Cumbria, Northumberland, Tyne and Wear NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 6.73,
+   "sickness_period": "2026-07",
+   "gap": 2.6,
+   "survey": {
+    "engagement": 6.84,
+    "advocacy": 6.7,
+    "raising_concerns": 6.54,
+    "nets": 79.43
+   }
+  },
+  {
+   "code": "RVW",
+   "name": "North Tees and Hartlepool NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 6.73,
+   "sickness_period": "2026-07",
+   "gap": 2.6,
+   "survey": {
+    "engagement": 6.74,
+    "advocacy": 6.75,
+    "raising_concerns": 6.47,
+    "nets": 76.07
+   }
+  },
+  {
+   "code": "RBK",
+   "name": "Walsall Healthcare NHS Trust",
+   "type": "nhs_trust",
+   "sickness": 6.73,
+   "sickness_period": "2026-07",
+   "gap": 2.6,
+   "survey": {
+    "engagement": 6.54,
+    "advocacy": 6.19,
+    "raising_concerns": 6.07,
+    "nets": 74.78
+   }
+  },
+  {
+   "code": "RXR",
+   "name": "East Lancashire Hospitals NHS Trust",
+   "type": "nhs_trust",
+   "sickness": 6.71,
+   "sickness_period": "2026-07",
+   "gap": 2.6,
+   "survey": {
+    "engagement": 6.32,
+    "advocacy": 5.89,
+    "raising_concerns": 6.06,
+    "nets": 73.64
+   }
+  },
+  {
+   "code": "RBS",
+   "name": "Alder HEY Children'S NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 6.69,
+   "sickness_period": "2026-07",
+   "gap": 2.6,
+   "survey": {
+    "engagement": 7.1,
+    "advocacy": 7.56,
+    "raising_concerns": 6.85,
+    "nets": 82.98
+   }
+  },
+  {
+   "code": "TAJ",
+   "name": "Black Country Healthcare NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 6.64,
+   "sickness_period": "2026-07",
+   "gap": 2.5,
+   "survey": {
+    "engagement": 6.58,
+    "advocacy": 6.25,
+    "raising_concerns": 6.15,
+    "nets": 81.86
+   }
+  },
+  {
+   "code": "RFF",
+   "name": "Barnsley Hospital NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 6.6,
+   "sickness_period": "2026-07",
+   "gap": 2.5,
+   "survey": {
+    "engagement": 6.98,
+    "advocacy": 6.89,
+    "raising_concerns": 6.67,
+    "nets": 79.5
+   }
+  },
+  {
+   "code": "RXP",
+   "name": "County Durham and Darlington NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 6.58,
+   "sickness_period": "2026-07",
+   "gap": 2.5,
+   "survey": {
+    "engagement": 6.51,
+    "advocacy": 6.07,
+    "raising_concerns": 6.18,
+    "nets": 77.32
+   }
+  },
+  {
+   "code": "TAH",
+   "name": "Sheffield Health Partnership University NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 6.57,
+   "sickness_period": "2026-07",
+   "gap": 2.5,
+   "survey": {
+    "engagement": 6.7,
+    "advocacy": 6.32,
+    "raising_concerns": 6.32,
+    "nets": 80.0
+   }
+  },
+  {
+   "code": "RXT",
+   "name": "Birmingham and Solihull Mental Health NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 6.51,
+   "sickness_period": "2026-07",
+   "gap": 2.4,
+   "survey": {
+    "engagement": 7.1,
+    "advocacy": 6.9,
+    "raising_concerns": 6.46,
+    "nets": 79.03
+   }
+  },
+  {
+   "code": "RJ8",
+   "name": "Cornwall Partnership NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 6.49,
+   "sickness_period": "2026-07",
+   "gap": 2.4,
+   "survey": {
+    "engagement": 6.94,
+    "advocacy": 6.8,
+    "raising_concerns": 6.54,
+    "nets": 72.35
+   }
+  },
+  {
+   "code": "RT2",
+   "name": "Pennine Care NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 6.49,
+   "sickness_period": "2026-07",
+   "gap": 2.4,
+   "survey": {
+    "engagement": 6.91,
+    "advocacy": 6.73,
+    "raising_concerns": 6.52,
+    "nets": 79.46
+   }
+  },
+  {
+   "code": "RRE",
+   "name": "Midlands Partnership University NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 6.46,
+   "sickness_period": "2026-07",
+   "gap": 2.4,
+   "survey": {
+    "engagement": 7.32,
+    "advocacy": 7.5,
+    "raising_concerns": 7.13,
+    "nets": 81.36
+   }
+  },
+  {
+   "code": "RTR",
+   "name": "South Tees Hospitals NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 6.38,
+   "sickness_period": "2026-07",
+   "gap": 2.3,
+   "survey": {
+    "engagement": 6.55,
+    "advocacy": 6.36,
+    "raising_concerns": 6.13,
+    "nets": 79.1
+   }
+  },
+  {
+   "code": "RY8",
+   "name": "Derbyshire Community Health Services NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 6.35,
+   "sickness_period": "2026-07",
+   "gap": 2.2,
+   "survey": {
+    "engagement": 7.09,
+    "advocacy": 7.39,
+    "raising_concerns": 7.06,
+    "nets": 80.8
+   }
+  },
+  {
+   "code": "RWV",
+   "name": "Devon Partnership NHS Trust",
+   "type": "nhs_trust",
+   "sickness": 6.34,
+   "sickness_period": "2026-07",
+   "gap": 2.2,
+   "survey": {
+    "engagement": 6.81,
+    "advocacy": 6.55,
+    "raising_concerns": 6.52,
+    "nets": 76.38
+   }
+  },
+  {
+   "code": "RWK",
+   "name": "East London NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 6.31,
+   "sickness_period": "2026-07",
+   "gap": 2.2,
+   "survey": {
+    "engagement": 7.1,
+    "advocacy": 7.07,
+    "raising_concerns": 6.69,
+    "nets": 77.63
+   }
+  },
+  {
+   "code": "R0A",
+   "name": "Manchester University NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 6.31,
+   "sickness_period": "2026-07",
+   "gap": 2.2,
+   "survey": {
+    "engagement": 6.73,
+    "advocacy": 6.65,
+    "raising_concerns": 6.41,
+    "nets": 77.72
+   }
+  },
+  {
+   "code": "RXN",
+   "name": "Lancashire Teaching Hospitals NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 6.25,
+   "sickness_period": "2026-07",
+   "gap": 2.2,
+   "survey": {
+    "engagement": 6.49,
+    "advocacy": 5.88,
+    "raising_concerns": 6.09,
+    "nets": 76.33
+   }
+  },
+  {
+   "code": "RY7",
+   "name": "Wirral Community Health and Care NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 6.23,
+   "sickness_period": "2026-07",
+   "gap": 2.1,
+   "survey": {
+    "engagement": 6.85,
+    "advocacy": 6.91,
+    "raising_concerns": 6.9,
+    "nets": 85.27
+   }
+  },
+  {
+   "code": "RRF",
+   "name": "Wrightington, Wigan and Leigh NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 6.16,
+   "sickness_period": "2026-07",
+   "gap": 2.1,
+   "survey": {
+    "engagement": 6.73,
+    "advocacy": 6.43,
+    "raising_concerns": 6.3,
+    "nets": 74.49
+   }
+  },
+  {
+   "code": "RT5",
+   "name": "Leicestershire Partnership NHS Trust",
+   "type": "nhs_trust",
+   "sickness": 6.12,
+   "sickness_period": "2026-07",
+   "gap": 2.0,
+   "survey": {
+    "engagement": 7.12,
+    "advocacy": 7.07,
+    "raising_concerns": 6.93,
+    "nets": 80.68
+   }
+  },
+  {
+   "code": "RXK",
+   "name": "Sandwell and West Birmingham Hospitals NHS Trust",
+   "type": "nhs_trust",
+   "sickness": 6.12,
+   "sickness_period": "2026-07",
+   "gap": 2.0,
+   "survey": {
+    "engagement": 6.49,
+    "advocacy": 6.18,
+    "raising_concerns": 6.22,
+    "nets": 71.41
+   }
+  },
+  {
+   "code": "RP5",
+   "name": "Doncaster and Bassetlaw Teaching Hospitals NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 6.11,
+   "sickness_period": "2026-07",
+   "gap": 2.0,
+   "survey": {
+    "engagement": 6.68,
+    "advocacy": 6.46,
+    "raising_concerns": 6.33,
+    "nets": 71.6
+   }
+  },
+  {
+   "code": "REM",
+   "name": "Liverpool University Hospitals NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 6.09,
+   "sickness_period": "2026-07",
+   "gap": 2.0,
+   "survey": {
+    "engagement": 6.49,
+    "advocacy": 6.48,
+    "raising_concerns": 6.24,
+    "nets": 79.1
+   }
+  },
+  {
+   "code": "RWW",
+   "name": "Warrington and Halton Teaching Hospitals NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 6.09,
+   "sickness_period": "2026-07",
+   "gap": 2.0,
+   "survey": {
+    "engagement": 6.64,
+    "advocacy": 6.17,
+    "raising_concerns": 6.28,
+    "nets": 69.14
+   }
+  },
+  {
+   "code": "RMP",
+   "name": "Tameside and Glossop Integrated Care NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 6.08,
+   "sickness_period": "2026-07",
+   "gap": 2.0,
+   "survey": {
+    "engagement": 6.68,
+    "advocacy": 6.37,
+    "raising_concerns": 6.28,
+    "nets": 70.15
+   }
+  },
+  {
+   "code": "RWD",
+   "name": "United Lincolnshire Teaching Hospitals NHS Trust",
+   "type": "nhs_trust",
+   "sickness": 6.05,
+   "sickness_period": "2026-07",
+   "gap": 2.0,
+   "survey": {
+    "engagement": 6.42,
+    "advocacy": 5.84,
+    "raising_concerns": 5.93,
+    "nets": 65.81
+   }
+  },
+  {
+   "code": "RD8",
+   "name": "Milton Keynes University Hospital NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 6.04,
+   "sickness_period": "2026-07",
+   "gap": 1.9,
+   "survey": {
+    "engagement": 7.02,
+    "advocacy": 6.97,
+    "raising_concerns": 6.47,
+    "nets": 74.88
+   }
+  },
+  {
+   "code": "R0B",
+   "name": "South Tyneside and Sunderland NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 6.04,
+   "sickness_period": "2026-07",
+   "gap": 1.9,
+   "survey": {
+    "engagement": 6.8,
+    "advocacy": 6.75,
+    "raising_concerns": 6.55,
+    "nets": 79.49
+   }
+  },
+  {
+   "code": "RFR",
+   "name": "THE Rotherham NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 6.04,
+   "sickness_period": "2026-07",
+   "gap": 1.9,
+   "survey": {
+    "engagement": 6.92,
+    "advocacy": 6.74,
+    "raising_concerns": 6.71,
+    "nets": 76.78
+   }
+  },
+  {
+   "code": "RRK",
+   "name": "University Hospitals Birmingham NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 6.02,
+   "sickness_period": "2026-07",
+   "gap": 1.9,
+   "survey": {
+    "engagement": 6.62,
+    "advocacy": 6.4,
+    "raising_concerns": 6.1,
+    "nets": 73.56
+   }
+  },
+  {
+   "code": "RFS",
+   "name": "Chesterfield Royal Hospital NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 6.0,
+   "sickness_period": "2026-07",
+   "gap": 1.9,
+   "survey": {
+    "engagement": 6.8,
+    "advocacy": 6.77,
+    "raising_concerns": 6.63,
+    "nets": 72.57
+   }
+  },
+  {
+   "code": "RX2",
+   "name": "Sussex Partnership NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 6.0,
+   "sickness_period": "2026-07",
+   "gap": 1.9,
+   "survey": {
+    "engagement": 6.49,
+    "advocacy": 5.96,
+    "raising_concerns": 6.11,
+    "nets": 82.22
+   }
+  },
+  {
+   "code": "RWY",
+   "name": "Calderdale and Huddersfield NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 5.97,
+   "sickness_period": "2026-07",
+   "gap": 1.9,
+   "survey": {
+    "engagement": 6.92,
+    "advocacy": 6.91,
+    "raising_concerns": 6.52,
+    "nets": 78.22
+   }
+  },
+  {
+   "code": "RTX",
+   "name": "University Hospitals of Morecambe BAY NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 5.97,
+   "sickness_period": "2026-07",
+   "gap": 1.9,
+   "survey": {
+    "engagement": 6.43,
+    "advocacy": 5.86,
+    "raising_concerns": 5.86,
+    "nets": 74.48
+   }
+  },
+  {
+   "code": "RCB",
+   "name": "York and Scarborough Teaching Hospitals NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 5.93,
+   "sickness_period": "2026-07",
+   "gap": 1.8,
+   "survey": {
+    "engagement": 6.51,
+    "advocacy": 5.99,
+    "raising_concerns": 6.0,
+    "nets": 75.25
+   }
+  },
+  {
+   "code": "R1L",
+   "name": "Essex Partnership University NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 5.91,
+   "sickness_period": "2026-07",
+   "gap": 1.8,
+   "survey": {
+    "engagement": 7.02,
+    "advocacy": 6.8,
+    "raising_concerns": 6.56,
+    "nets": 78.71
+   }
+  },
+  {
+   "code": "RY5",
+   "name": "Lincolnshire Community Health Services NHS Trust",
+   "type": "nhs_trust",
+   "sickness": 5.89,
+   "sickness_period": "2026-07",
+   "gap": 1.8,
+   "survey": {
+    "engagement": 6.75,
+    "advocacy": 6.62,
+    "raising_concerns": 6.56,
+    "nets": 90.31
+   }
+  },
+  {
+   "code": "RY3",
+   "name": "Norfolk Community Health and Care NHS Trust",
+   "type": "nhs_trust",
+   "sickness": 5.88,
+   "sickness_period": "2026-07",
+   "gap": 1.8,
+   "survey": {
+    "engagement": 7.22,
+    "advocacy": 7.4,
+    "raising_concerns": 7.11,
+    "nets": 88.52
+   }
+  },
+  {
+   "code": "RBL",
+   "name": "Wirral University Teaching Hospital NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 5.87,
+   "sickness_period": "2026-07",
+   "gap": 1.8,
+   "survey": {
+    "engagement": 6.35,
+    "advocacy": 5.94,
+    "raising_concerns": 6.01,
+    "nets": 80.34
+   }
+  },
+  {
+   "code": "RV9",
+   "name": "Humber Teaching NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 5.85,
+   "sickness_period": "2026-07",
+   "gap": 1.8,
+   "survey": {
+    "engagement": 7.15,
+    "advocacy": 7.31,
+    "raising_concerns": 6.94,
+    "nets": 79.9
+   }
+  },
+  {
+   "code": "RBT",
+   "name": "MID Cheshire Hospitals NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 5.84,
+   "sickness_period": "2026-07",
+   "gap": 1.7,
+   "survey": {
+    "engagement": 6.96,
+    "advocacy": 6.84,
+    "raising_concerns": 6.7,
+    "nets": 79.22
+   }
+  },
+  {
+   "code": "RAT",
+   "name": "North East London NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 5.83,
+   "sickness_period": "2026-07",
+   "gap": 1.7,
+   "survey": {
+    "engagement": 7.04,
+    "advocacy": 7.05,
+    "raising_concerns": 6.73,
+    "nets": 83.61
+   }
+  },
+  {
+   "code": "R1D",
+   "name": "Shropshire Community Health NHS Trust",
+   "type": "nhs_trust",
+   "sickness": 5.83,
+   "sickness_period": "2026-07",
+   "gap": 1.7,
+   "survey": {
+    "engagement": 6.91,
+    "advocacy": 6.81,
+    "raising_concerns": 6.48,
+    "nets": 74.08
+   }
+  },
+  {
+   "code": "RX1",
+   "name": "Nottingham University Hospitals NHS Trust",
+   "type": "nhs_trust",
+   "sickness": 5.8,
+   "sickness_period": "2026-07",
+   "gap": 1.7,
+   "survey": {
+    "engagement": 6.56,
+    "advocacy": 6.37,
+    "raising_concerns": 6.23,
+    "nets": 73.65
+   }
+  },
+  {
+   "code": "RYF",
+   "name": "South Western Ambulance Service NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 5.8,
+   "sickness_period": "2026-07",
+   "gap": 1.7,
+   "survey": {
+    "engagement": 5.74,
+    "advocacy": 5.75,
+    "raising_concerns": 5.72,
+    "nets": 83.59
+   }
+  },
+  {
+   "code": "RNN",
+   "name": "North Cumbria Integrated Care NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 5.79,
+   "sickness_period": "2026-07",
+   "gap": 1.7,
+   "survey": {
+    "engagement": 6.49,
+    "advocacy": 5.92,
+    "raising_concerns": 6.04,
+    "nets": 76.15
+   }
+  },
+  {
+   "code": "RTD",
+   "name": "THE Newcastle Upon Tyne Hospitals NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 5.79,
+   "sickness_period": "2026-07",
+   "gap": 1.7,
+   "survey": {
+    "engagement": 6.72,
+    "advocacy": 6.85,
+    "raising_concerns": 6.27,
+    "nets": 78.1
+   }
+  },
+  {
+   "code": "R1F",
+   "name": "Isle of Wight NHS Trust",
+   "type": "nhs_trust",
+   "sickness": 5.78,
+   "sickness_period": "2026-07",
+   "gap": 1.7,
+   "survey": {
+    "engagement": 6.37,
+    "advocacy": 5.89,
+    "raising_concerns": 5.98,
+    "nets": 74.5
+   }
+  },
+  {
+   "code": "RNA",
+   "name": "THE Dudley Group NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 5.78,
+   "sickness_period": "2026-07",
+   "gap": 1.7,
+   "survey": {
+    "engagement": 6.46,
+    "advocacy": 6.16,
+    "raising_concerns": 6.09,
+    "nets": 75.43
+   }
+  },
+  {
+   "code": "RCX",
+   "name": "THE Queen Elizabeth Hospital, King'S Lynn, NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 5.78,
+   "sickness_period": "2026-07",
+   "gap": 1.7,
+   "survey": {
+    "engagement": 6.17,
+    "advocacy": 5.27,
+    "raising_concerns": 5.43,
+    "nets": 74.03
+   }
+  },
+  {
+   "code": "RYX",
+   "name": "Central London Community Healthcare NHS Trust",
+   "type": "nhs_trust",
+   "sickness": 5.77,
+   "sickness_period": "2026-07",
+   "gap": 1.7,
+   "survey": {
+    "engagement": 7.18,
+    "advocacy": 7.26,
+    "raising_concerns": 6.81,
+    "nets": 78.55
+   }
+  },
+  {
+   "code": "RDY",
+   "name": "Dorset Healthcare University NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 5.76,
+   "sickness_period": "2026-07",
+   "gap": 1.7,
+   "survey": {
+    "engagement": 7.11,
+    "advocacy": 7.22,
+    "raising_concerns": 6.85,
+    "nets": 87.5
+   }
+  },
+  {
+   "code": "RJC",
+   "name": "South Warwickshire University NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 5.76,
+   "sickness_period": "2026-07",
+   "gap": 1.7,
+   "survey": {
+    "engagement": 7.26,
+    "advocacy": 7.51,
+    "raising_concerns": 6.89,
+    "nets": 77.98
+   }
+  },
+  {
+   "code": "RLT",
+   "name": "George Eliot Hospital NHS Trust",
+   "type": "nhs_trust",
+   "sickness": 5.75,
+   "sickness_period": "2026-07",
+   "gap": 1.7,
+   "survey": {
+    "engagement": 6.95,
+    "advocacy": 6.86,
+    "raising_concerns": 6.46,
+    "nets": 71.09
+   }
+  },
+  {
+   "code": "RTG",
+   "name": "University Hospitals of Derby and Burton NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 5.75,
+   "sickness_period": "2026-07",
+   "gap": 1.7,
+   "survey": {
+    "engagement": 6.53,
+    "advocacy": 6.28,
+    "raising_concerns": 6.12,
+    "nets": 74.49
+   }
+  },
+  {
+   "code": "R1A",
+   "name": "Herefordshire and Worcestershire Health and Care NHS Trust",
+   "type": "nhs_trust",
+   "sickness": 5.73,
+   "sickness_period": "2026-07",
+   "gap": 1.6,
+   "survey": {
+    "engagement": 7.07,
+    "advocacy": 6.97,
+    "raising_concerns": 6.63,
+    "nets": 82.4
+   }
+  },
+  {
+   "code": "RWJ",
+   "name": "Stockport NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 5.73,
+   "sickness_period": "2026-07",
+   "gap": 1.6,
+   "survey": {
+    "engagement": 6.85,
+    "advocacy": 6.68,
+    "raising_concerns": 6.49,
+    "nets": 77.28
+   }
+  },
+  {
+   "code": "RJR",
+   "name": "Countess of Chester Hospital NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 5.69,
+   "sickness_period": "2026-07",
+   "gap": 1.6,
+   "survey": {
+    "engagement": 6.27,
+    "advocacy": 5.79,
+    "raising_concerns": 5.81,
+    "nets": 74.38
+   }
+  },
+  {
+   "code": "RPA",
+   "name": "Medway NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 5.69,
+   "sickness_period": "2026-07",
+   "gap": 1.6,
+   "survey": {
+    "engagement": 6.49,
+    "advocacy": 6.07,
+    "raising_concerns": 5.83,
+    "nets": 70.11
+   }
+  },
+  {
+   "code": "RRJ",
+   "name": "THE Royal Orthopaedic Hospital NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 5.69,
+   "sickness_period": "2026-07",
+   "gap": 1.6,
+   "survey": {
+    "engagement": 7.0,
+    "advocacy": 7.48,
+    "raising_concerns": 6.6,
+    "nets": 86.09
+   }
+  },
+  {
+   "code": "RXC",
+   "name": "East Sussex Healthcare NHS Trust",
+   "type": "nhs_trust",
+   "sickness": 5.68,
+   "sickness_period": "2026-07",
+   "gap": 1.6,
+   "survey": {
+    "engagement": 6.67,
+    "advocacy": 6.53,
+    "raising_concerns": 6.25,
+    "nets": 72.64
+   }
+  },
+  {
+   "code": "REF",
+   "name": "Royal Cornwall Hospitals NHS Trust",
+   "type": "nhs_trust",
+   "sickness": 5.67,
+   "sickness_period": "2026-07",
+   "gap": 1.6,
+   "survey": {
+    "engagement": 6.27,
+    "advocacy": 5.59,
+    "raising_concerns": 5.86,
+    "nets": 81.17
+   }
+  },
+  {
+   "code": "RWP",
+   "name": "Worcestershire Acute Hospitals NHS Trust",
+   "type": "nhs_trust",
+   "sickness": 5.66,
+   "sickness_period": "2026-07",
+   "gap": 1.6,
+   "survey": {
+    "engagement": 6.84,
+    "advocacy": 6.6,
+    "raising_concerns": 6.47,
+    "nets": 76.74
+   }
+  },
+  {
+   "code": "RMC",
+   "name": "Bolton NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 5.64,
+   "sickness_period": "2026-07",
+   "gap": 1.5,
+   "survey": {
+    "engagement": 6.49,
+    "advocacy": 6.01,
+    "raising_concerns": 6.23,
+    "nets": 79.45
+   }
+  },
+  {
+   "code": "RJ6",
+   "name": "Croydon Health Services NHS Trust",
+   "type": "nhs_trust",
+   "sickness": 5.64,
+   "sickness_period": "2026-07",
+   "gap": 1.5,
+   "survey": {
+    "engagement": 6.81,
+    "advocacy": 6.49,
+    "raising_concerns": 6.17,
+    "nets": 78.37
+   }
+  },
+  {
+   "code": "RW1",
+   "name": "Hampshire and Isle of Wight Healthcare NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 5.64,
+   "sickness_period": "2026-07",
+   "gap": 1.5,
+   "survey": {
+    "engagement": 6.87,
+    "advocacy": 6.75,
+    "raising_concerns": 6.68,
+    "nets": 82.96
+   }
+  },
+  {
+   "code": "RVR",
+   "name": "Epsom and ST Helier University Hospitals NHS Trust",
+   "type": "nhs_trust",
+   "sickness": 5.63,
+   "sickness_period": "2026-07",
+   "gap": 1.5,
+   "survey": {
+    "engagement": 6.81,
+    "advocacy": 6.63,
+    "raising_concerns": 6.29,
+    "nets": 68.93
+   }
+  },
+  {
+   "code": "RJE",
+   "name": "University Hospitals of North Midlands NHS Trust",
+   "type": "nhs_trust",
+   "sickness": 5.63,
+   "sickness_period": "2026-07",
+   "gap": 1.5,
+   "survey": {
+    "engagement": 6.67,
+    "advocacy": 6.63,
+    "raising_concerns": 6.17,
+    "nets": 73.54
+   }
+  },
+  {
+   "code": "RAS",
+   "name": "THE Hillingdon Hospitals NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 5.59,
+   "sickness_period": "2026-07",
+   "gap": 1.5,
+   "survey": {
+    "engagement": 6.69,
+    "advocacy": 6.3,
+    "raising_concerns": 6.23,
+    "nets": 76.36
+   }
+  },
+  {
+   "code": "RP7",
+   "name": "Lincolnshire Partnership NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 5.58,
+   "sickness_period": "2026-07",
+   "gap": 1.5,
+   "survey": {
+    "engagement": 6.98,
+    "advocacy": 6.89,
+    "raising_concerns": 6.62,
+    "nets": 77.09
+   }
+  },
+  {
+   "code": "RJN",
+   "name": "East Cheshire NHS Trust",
+   "type": "nhs_trust",
+   "sickness": 5.56,
+   "sickness_period": "2026-07",
+   "gap": 1.5,
+   "survey": {
+    "engagement": 6.82,
+    "advocacy": 6.55,
+    "raising_concerns": 6.34,
+    "nets": 74.2
+   }
+  },
+  {
+   "code": "RTQ",
+   "name": "Gloucestershire Health and Care NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 5.56,
+   "sickness_period": "2026-07",
+   "gap": 1.5,
+   "survey": {
+    "engagement": 7.12,
+    "advocacy": 7.2,
+    "raising_concerns": 6.69,
+    "nets": 84.58
+   }
+  },
+  {
+   "code": "RWR",
+   "name": "Hertfordshire Partnership University NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 5.56,
+   "sickness_period": "2026-07",
+   "gap": 1.5,
+   "survey": {
+    "engagement": 7.24,
+    "advocacy": 7.33,
+    "raising_concerns": 6.85,
+    "nets": 80.38
+   }
+  },
+  {
+   "code": "RQX",
+   "name": "Homerton Healthcare NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 5.53,
+   "sickness_period": "2026-07",
+   "gap": 1.4,
+   "survey": {
+    "engagement": 6.98,
+    "advocacy": 7.24,
+    "raising_concerns": 6.54,
+    "nets": 79.98
+   }
+  },
+  {
+   "code": "RXG",
+   "name": "South West Yorkshire Partnership NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 5.51,
+   "sickness_period": "2026-07",
+   "gap": 1.4,
+   "survey": {
+    "engagement": 7.17,
+    "advocacy": 7.27,
+    "raising_concerns": 6.86,
+    "nets": 82.13
+   }
+  },
+  {
+   "code": "RCU",
+   "name": "Sheffield Children'S NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 5.49,
+   "sickness_period": "2026-07",
+   "gap": 1.4,
+   "survey": {
+    "engagement": 7.14,
+    "advocacy": 7.53,
+    "raising_concerns": 6.7,
+    "nets": 78.07
+   }
+  },
+  {
+   "code": "RA9",
+   "name": "Torbay and South Devon NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 5.48,
+   "sickness_period": "2026-07",
+   "gap": 1.4,
+   "survey": {
+    "engagement": 6.72,
+    "advocacy": 6.46,
+    "raising_concerns": 6.21,
+    "nets": 76.61
+   }
+  },
+  {
+   "code": "RJL",
+   "name": "Northern Lincolnshire and Goole NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 5.46,
+   "sickness_period": "2026-07",
+   "gap": 1.4,
+   "survey": {
+    "engagement": 6.46,
+    "advocacy": 6.03,
+    "raising_concerns": 6.09,
+    "nets": 64.44
+   }
+  },
+  {
+   "code": "RGN",
+   "name": "North West Anglia NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 5.45,
+   "sickness_period": "2026-07",
+   "gap": 1.4,
+   "survey": {
+    "engagement": 6.28,
+    "advocacy": 5.88,
+    "raising_concerns": 5.79,
+    "nets": 68.33
+   }
+  },
+  {
+   "code": "RJ2",
+   "name": "Lewisham and Greenwich NHS Trust",
+   "type": "nhs_trust",
+   "sickness": 5.42,
+   "sickness_period": "2026-07",
+   "gap": 1.3,
+   "survey": {
+    "engagement": 6.85,
+    "advocacy": 6.78,
+    "raising_concerns": 6.46,
+    "nets": 72.06
+   }
+  },
+  {
+   "code": "RKB",
+   "name": "University Hospitals Coventry and Warwickshire NHS Trust",
+   "type": "nhs_trust",
+   "sickness": 5.41,
+   "sickness_period": "2026-07",
+   "gap": 1.3,
+   "survey": {
+    "engagement": 6.74,
+    "advocacy": 6.51,
+    "raising_concerns": 6.27,
+    "nets": 69.44
+   }
+  },
+  {
+   "code": "RL4",
+   "name": "THE Royal Wolverhampton NHS Trust",
+   "type": "nhs_trust",
+   "sickness": 5.39,
+   "sickness_period": "2026-07",
+   "gap": 1.3,
+   "survey": {
+    "engagement": 6.4,
+    "advocacy": 6.18,
+    "raising_concerns": 6.04,
+    "nets": 75.65
+   }
+  },
+  {
+   "code": "RDR",
+   "name": "Sussex Community NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 5.38,
+   "sickness_period": "2026-07",
+   "gap": 1.3,
+   "survey": {
+    "engagement": 7.22,
+    "advocacy": 7.36,
+    "raising_concerns": 7.07,
+    "nets": 81.35
+   }
+  },
+  {
+   "code": "RCF",
+   "name": "Airedale NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 5.33,
+   "sickness_period": "2026-07",
+   "gap": 1.2,
+   "survey": {
+    "engagement": 6.56,
+    "advocacy": 6.14,
+    "raising_concerns": 6.13,
+    "nets": 78.85
+   }
+  },
+  {
+   "code": "RXW",
+   "name": "THE Shrewsbury and Telford Hospital NHS Trust",
+   "type": "nhs_trust",
+   "sickness": 5.33,
+   "sickness_period": "2026-07",
+   "gap": 1.2,
+   "survey": {
+    "engagement": 6.5,
+    "advocacy": 5.97,
+    "raising_concerns": 6.0,
+    "nets": 76.66
+   }
+  },
+  {
+   "code": "RR8",
+   "name": "Leeds Teaching Hospitals NHS Trust",
+   "type": "nhs_trust",
+   "sickness": 5.32,
+   "sickness_period": "2026-07",
+   "gap": 1.2,
+   "survey": {
+    "engagement": 6.72,
+    "advocacy": 6.63,
+    "raising_concerns": 6.31,
+    "nets": 72.35
+   }
+  },
+  {
+   "code": "RGP",
+   "name": "James Paget University Hospitals NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 5.31,
+   "sickness_period": "2026-07",
+   "gap": 1.2,
+   "survey": {
+    "engagement": 6.59,
+    "advocacy": 6.37,
+    "raising_concerns": 6.09,
+    "nets": 65.95
+   }
+  },
+  {
+   "code": "REN",
+   "name": "THE Clatterbridge Cancer Centre NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 5.31,
+   "sickness_period": "2026-07",
+   "gap": 1.2,
+   "survey": {
+    "engagement": 7.22,
+    "advocacy": 7.71,
+    "raising_concerns": 7.18,
+    "nets": 89.04
+   }
+  },
+  {
+   "code": "RK5",
+   "name": "Sherwood Forest Hospitals NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 5.29,
+   "sickness_period": "2026-07",
+   "gap": 1.2,
+   "survey": {
+    "engagement": 6.72,
+    "advocacy": 6.69,
+    "raising_concerns": 6.4,
+    "nets": 78.53
+   }
+  },
+  {
+   "code": "RKL",
+   "name": "West London NHS Trust",
+   "type": "nhs_trust",
+   "sickness": 5.29,
+   "sickness_period": "2026-07",
+   "gap": 1.2,
+   "survey": {
+    "engagement": 7.26,
+    "advocacy": 7.28,
+    "raising_concerns": 6.77,
+    "nets": 81.07
+   }
+  },
+  {
+   "code": "RPG",
+   "name": "Oxleas NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 5.24,
+   "sickness_period": "2026-07",
+   "gap": 1.1,
+   "survey": {
+    "engagement": 7.32,
+    "advocacy": 7.45,
+    "raising_concerns": 6.87,
+    "nets": 81.59
+   }
+  },
+  {
+   "code": "RET",
+   "name": "THE Walton Centre NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 5.24,
+   "sickness_period": "2026-07",
+   "gap": 1.1,
+   "survey": {
+    "engagement": 7.19,
+    "advocacy": 7.67,
+    "raising_concerns": 6.66,
+    "nets": 80.78
+   }
+  },
+  {
+   "code": "RK9",
+   "name": "University Hospitals Plymouth NHS Trust",
+   "type": "nhs_trust",
+   "sickness": 5.24,
+   "sickness_period": "2026-07",
+   "gap": 1.1,
+   "survey": {
+    "engagement": 6.6,
+    "advocacy": 6.28,
+    "raising_concerns": 6.17,
+    "nets": 76.52
+   }
+  },
+  {
+   "code": "RF4",
+   "name": "Barking, Havering and Redbridge University Hospitals NHS Trust",
+   "type": "nhs_trust",
+   "sickness": 5.22,
+   "sickness_period": "2026-07",
+   "gap": 1.1,
+   "survey": {
+    "engagement": 6.75,
+    "advocacy": 6.4,
+    "raising_concerns": 6.16,
+    "nets": 70.4
+   }
+  },
+  {
+   "code": "RR7",
+   "name": "Gateshead Health NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 5.22,
+   "sickness_period": "2026-07",
+   "gap": 1.1,
+   "survey": {
+    "engagement": 6.46,
+    "advocacy": 6.34,
+    "raising_concerns": 6.19,
+    "nets": 74.06
+   }
+  },
+  {
+   "code": "RQ3",
+   "name": "Birmingham Women'S and Children'S NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 5.21,
+   "sickness_period": "2026-07",
+   "gap": 1.1,
+   "survey": {
+    "engagement": 6.87,
+    "advocacy": 7.04,
+    "raising_concerns": 6.44,
+    "nets": 76.87
+   }
+  },
+  {
+   "code": "RCD",
+   "name": "Harrogate and District NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 5.2,
+   "sickness_period": "2026-07",
+   "gap": 1.1,
+   "survey": {
+    "engagement": 7.07,
+    "advocacy": 7.14,
+    "raising_concerns": 6.87,
+    "nets": 81.26
+   }
+  },
+  {
+   "code": "RXY",
+   "name": "Kent and Medway Mental Health NHS Trust",
+   "type": "nhs_trust",
+   "sickness": 5.19,
+   "sickness_period": "2026-07",
+   "gap": 1.1,
+   "survey": {
+    "engagement": 6.65,
+    "advocacy": 6.25,
+    "raising_concerns": 6.31,
+    "nets": 79.98
+   }
+  },
+  {
+   "code": "RNU",
+   "name": "Oxford Health NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 5.19,
+   "sickness_period": "2026-07",
+   "gap": 1.1,
+   "survey": {
+    "engagement": 7.21,
+    "advocacy": 7.36,
+    "raising_concerns": 6.96,
+    "nets": 82.33
+   }
+  },
+  {
+   "code": "RHQ",
+   "name": "Sheffield Teaching Hospitals NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 5.18,
+   "sickness_period": "2026-07",
+   "gap": 1.1,
+   "survey": {
+    "engagement": 6.66,
+    "advocacy": 6.68,
+    "raising_concerns": 6.37,
+    "nets": 76.92
+   }
+  },
+  {
+   "code": "RD1",
+   "name": "Royal United Hospitals Bath NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 5.15,
+   "sickness_period": "2026-07",
+   "gap": 1.1,
+   "survey": {
+    "engagement": 6.83,
+    "advocacy": 6.66,
+    "raising_concerns": 6.28,
+    "nets": 83.74
+   }
+  },
+  {
+   "code": "RH5",
+   "name": "Somerset NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 5.14,
+   "sickness_period": "2026-07",
+   "gap": 1.0,
+   "survey": {
+    "engagement": 6.94,
+    "advocacy": 6.85,
+    "raising_concerns": 6.59,
+    "nets": 78.46
+   }
+  },
+  {
+   "code": "RJ7",
+   "name": "ST George'S University Hospitals NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 5.13,
+   "sickness_period": "2026-07",
+   "gap": 1.0,
+   "survey": {
+    "engagement": 6.81,
+    "advocacy": 6.74,
+    "raising_concerns": 6.18,
+    "nets": 77.54
+   }
+  },
+  {
+   "code": "RH8",
+   "name": "Royal Devon University Healthcare NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 5.09,
+   "sickness_period": "2026-07",
+   "gap": 1.0,
+   "survey": {
+    "engagement": 6.85,
+    "advocacy": 6.88,
+    "raising_concerns": 6.51,
+    "nets": 78.48
+   }
+  },
+  {
+   "code": "RBV",
+   "name": "THE Christie NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 5.07,
+   "sickness_period": "2026-07",
+   "gap": 1.0,
+   "survey": {
+    "engagement": 7.44,
+    "advocacy": 8.07,
+    "raising_concerns": 6.94,
+    "nets": 81.54
+   }
+  },
+  {
+   "code": "RTF",
+   "name": "Northumbria Healthcare NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 5.05,
+   "sickness_period": "2026-07",
+   "gap": 1.0,
+   "survey": {
+    "engagement": 7.14,
+    "advocacy": 7.52,
+    "raising_concerns": 7.02,
+    "nets": 82.08
+   }
+  },
+  {
+   "code": "RNS",
+   "name": "Northampton General Hospital NHS Trust",
+   "type": "nhs_trust",
+   "sickness": 5.04,
+   "sickness_period": "2026-07",
+   "gap": 0.9,
+   "survey": {
+    "engagement": 6.55,
+    "advocacy": 6.19,
+    "raising_concerns": 6.01,
+    "nets": 69.39
+   }
+  },
+  {
+   "code": "RVV",
+   "name": "East Kent Hospitals University NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 5.02,
+   "sickness_period": "2026-07",
+   "gap": 0.9,
+   "survey": {
+    "engagement": 6.22,
+    "advocacy": 5.63,
+    "raising_concerns": 5.74,
+    "nets": 72.14
+   }
+  },
+  {
+   "code": "RNQ",
+   "name": "Kettering General Hospital NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 5.02,
+   "sickness_period": "2026-07",
+   "gap": 0.9,
+   "survey": {
+    "engagement": 6.44,
+    "advocacy": 6.07,
+    "raising_concerns": 5.97,
+    "nets": 71.56
+   }
+  },
+  {
+   "code": "RDE",
+   "name": "East Suffolk and North Essex NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 5.0,
+   "sickness_period": "2026-07",
+   "gap": 0.9,
+   "survey": {
+    "engagement": 6.58,
+    "advocacy": 6.26,
+    "raising_concerns": 6.15,
+    "nets": 72.57
+   }
+  },
+  {
+   "code": "R1K",
+   "name": "London North West University Healthcare NHS Trust",
+   "type": "nhs_trust",
+   "sickness": 5.0,
+   "sickness_period": "2026-07",
+   "gap": 0.9,
+   "survey": {
+    "engagement": 6.87,
+    "advocacy": 6.7,
+    "raising_concerns": 6.36,
+    "nets": 74.25
+   }
+  },
+  {
+   "code": "RYA",
+   "name": "West Midlands Ambulance Service University NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 4.97,
+   "sickness_period": "2026-07",
+   "gap": 0.9,
+   "survey": {
+    "engagement": 5.49,
+    "advocacy": 5.66,
+    "raising_concerns": 5.78,
+    "nets": 73.77
+   }
+  },
+  {
+   "code": "RP6",
+   "name": "Moorfields EYE Hospital NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 4.95,
+   "sickness_period": "2026-07",
+   "gap": 0.9,
+   "survey": {
+    "engagement": 7.06,
+    "advocacy": 7.47,
+    "raising_concerns": 6.41,
+    "nets": 82.8
+   }
+  },
+  {
+   "code": "RNZ",
+   "name": "Salisbury NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 4.93,
+   "sickness_period": "2026-07",
+   "gap": 0.8,
+   "survey": {
+    "engagement": 6.87,
+    "advocacy": 6.63,
+    "raising_concerns": 6.33,
+    "nets": 81.12
+   }
+  },
+  {
+   "code": "RT1",
+   "name": "Cambridgeshire and Peterborough NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 4.9,
+   "sickness_period": "2026-07",
+   "gap": 0.8,
+   "survey": {
+    "engagement": 6.88,
+    "advocacy": 6.69,
+    "raising_concerns": 6.56,
+    "nets": 78.18
+   }
+  },
+  {
+   "code": "RYJ",
+   "name": "Imperial College Healthcare NHS Trust",
+   "type": "nhs_trust",
+   "sickness": 4.9,
+   "sickness_period": "2026-07",
+   "gap": 0.8,
+   "survey": {
+    "engagement": 7.08,
+    "advocacy": 7.33,
+    "raising_concerns": 6.62,
+    "nets": 76.35
+   }
+  },
+  {
+   "code": "RBD",
+   "name": "Dorset County Hospital NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 4.89,
+   "sickness_period": "2026-07",
+   "gap": 0.8,
+   "survey": {
+    "engagement": 6.92,
+    "advocacy": 6.75,
+    "raising_concerns": 6.46,
+    "nets": 82.23
+   }
+  },
+  {
+   "code": "R0D",
+   "name": "University Hospitals Dorset NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 4.86,
+   "sickness_period": "2026-07",
+   "gap": 0.8,
+   "survey": {
+    "engagement": 6.83,
+    "advocacy": 6.73,
+    "raising_concerns": 6.47,
+    "nets": 77.94
+   }
+  },
+  {
+   "code": "RWE",
+   "name": "University Hospitals of Leicester NHS Trust",
+   "type": "nhs_trust",
+   "sickness": 4.85,
+   "sickness_period": "2026-07",
+   "gap": 0.8,
+   "survey": {
+    "engagement": 6.87,
+    "advocacy": 6.7,
+    "raising_concerns": 6.47,
+    "nets": 73.55
+   }
+  },
+  {
+   "code": "RWH",
+   "name": "East and North Hertfordshire Teaching NHS Trust",
+   "type": "nhs_trust",
+   "sickness": 4.8,
+   "sickness_period": "2026-07",
+   "gap": 0.7,
+   "survey": {
+    "engagement": 6.83,
+    "advocacy": 6.68,
+    "raising_concerns": 6.28,
+    "nets": 71.35
+   }
+  },
+  {
+   "code": "RJ1",
+   "name": "Guy'S and ST Thomas' NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 4.79,
+   "sickness_period": "2026-07",
+   "gap": 0.7,
+   "survey": {
+    "engagement": 7.28,
+    "advocacy": 7.67,
+    "raising_concerns": 6.88,
+    "nets": 77.4
+   }
+  },
+  {
+   "code": "RQY",
+   "name": "South West London and ST George'S Mental Health NHS Trust",
+   "type": "nhs_trust",
+   "sickness": 4.78,
+   "sickness_period": "2026-07",
+   "gap": 0.7,
+   "survey": {
+    "engagement": 7.1,
+    "advocacy": 7.13,
+    "raising_concerns": 6.66,
+    "nets": 82.27
+   }
+  },
+  {
+   "code": "R1H",
+   "name": "Barts Health NHS Trust",
+   "type": "nhs_trust",
+   "sickness": 4.77,
+   "sickness_period": "2026-07",
+   "gap": 0.7,
+   "survey": {
+    "engagement": 6.83,
+    "advocacy": 6.84,
+    "raising_concerns": 6.32,
+    "nets": 75.17
+   }
+  },
+  {
+   "code": "RTE",
+   "name": "Gloucestershire Hospitals NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 4.77,
+   "sickness_period": "2026-07",
+   "gap": 0.7,
+   "survey": {
+    "engagement": 6.43,
+    "advocacy": 6.01,
+    "raising_concerns": 5.9,
+    "nets": 78.66
+   }
+  },
+  {
+   "code": "RWX",
+   "name": "Berkshire Healthcare NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 4.74,
+   "sickness_period": "2026-07",
+   "gap": 0.6,
+   "survey": {
+    "engagement": 7.48,
+    "advocacy": 7.75,
+    "raising_concerns": 7.26,
+    "nets": 86.13
+   }
+  },
+  {
+   "code": "RAX",
+   "name": "Kingston and Richmond NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 4.74,
+   "sickness_period": "2026-07",
+   "gap": 0.6,
+   "survey": {
+    "engagement": 6.95,
+    "advocacy": 7.06,
+    "raising_concerns": 6.45,
+    "nets": 75.12
+   }
+  },
+  {
+   "code": "RP4",
+   "name": "Great Ormond Street Hospital for Children NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 4.73,
+   "sickness_period": "2026-07",
+   "gap": 0.6,
+   "survey": {
+    "engagement": 7.02,
+    "advocacy": 7.42,
+    "raising_concerns": 6.41,
+    "nets": 79.92
+   }
+  },
+  {
+   "code": "RN3",
+   "name": "Great Western Hospitals NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 4.73,
+   "sickness_period": "2026-07",
+   "gap": 0.6,
+   "survey": {
+    "engagement": 6.81,
+    "advocacy": 6.59,
+    "raising_concerns": 6.39,
+    "nets": 80.84
+   }
+  },
+  {
+   "code": "RVN",
+   "name": "Avon and Wiltshire Mental Health Partnership NHS Trust",
+   "type": "nhs_trust",
+   "sickness": 4.72,
+   "sickness_period": "2026-07",
+   "gap": 0.6,
+   "survey": {
+    "engagement": 7.06,
+    "advocacy": 6.86,
+    "raising_concerns": 6.59,
+    "nets": 83.99
+   }
+  },
+  {
+   "code": "RA7",
+   "name": "University Hospitals Bristol and Weston NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 4.7,
+   "sickness_period": "2026-07",
+   "gap": 0.6,
+   "survey": {
+    "engagement": 7.07,
+    "advocacy": 7.2,
+    "raising_concerns": 6.69,
+    "nets": 78.21
+   }
+  },
+  {
+   "code": "RAL",
+   "name": "Royal Free London NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 4.69,
+   "sickness_period": "2026-07",
+   "gap": 0.6,
+   "survey": {
+    "engagement": 6.9,
+    "advocacy": 6.85,
+    "raising_concerns": 6.35,
+    "nets": 74.35
+   }
+  },
+  {
+   "code": "RWF",
+   "name": "Maidstone and Tunbridge Wells NHS Trust",
+   "type": "nhs_trust",
+   "sickness": 4.67,
+   "sickness_period": "2026-07",
+   "gap": 0.6,
+   "survey": {
+    "engagement": 6.9,
+    "advocacy": 6.92,
+    "raising_concerns": 6.44,
+    "nets": 78.63
+   }
+  },
+  {
+   "code": "RC9",
+   "name": "Bedfordshire Hospitals NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 4.66,
+   "sickness_period": "2026-07",
+   "gap": 0.6,
+   "survey": {
+    "engagement": 6.83,
+    "advocacy": 6.66,
+    "raising_concerns": 6.26,
+    "nets": 70.92
+   }
+  },
+  {
+   "code": "RM1",
+   "name": "Norfolk and Norwich University Hospitals NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 4.66,
+   "sickness_period": "2026-07",
+   "gap": 0.6,
+   "survey": {
+    "engagement": 6.17,
+    "advocacy": 5.7,
+    "raising_concerns": 5.76,
+    "nets": 73.2
+   }
+  },
+  {
+   "code": "RTP",
+   "name": "Surrey and Sussex Healthcare NHS Trust",
+   "type": "nhs_trust",
+   "sickness": 4.66,
+   "sickness_period": "2026-07",
+   "gap": 0.6,
+   "survey": {
+    "engagement": 6.84,
+    "advocacy": 6.71,
+    "raising_concerns": 6.33,
+    "nets": 71.34
+   }
+  },
+  {
+   "code": "RGR",
+   "name": "West Suffolk NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 4.65,
+   "sickness_period": "2026-07",
+   "gap": 0.6,
+   "survey": {
+    "engagement": 6.43,
+    "advocacy": 6.07,
+    "raising_concerns": 5.95,
+    "nets": 79.2
+   }
+  },
+  {
+   "code": "RY4",
+   "name": "Hertfordshire Community NHS Trust",
+   "type": "nhs_trust",
+   "sickness": 4.64,
+   "sickness_period": "2026-07",
+   "gap": 0.5,
+   "survey": {
+    "engagement": 7.23,
+    "advocacy": 7.42,
+    "raising_concerns": 7.14,
+    "nets": 82.13
+   }
+  },
+  {
+   "code": "RYY",
+   "name": "Kent Community Health NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 4.64,
+   "sickness_period": "2026-07",
+   "gap": 0.5,
+   "survey": {
+    "engagement": 7.25,
+    "advocacy": 7.53,
+    "raising_concerns": 7.23,
+    "nets": 80.87
+   }
+  },
+  {
+   "code": "RHU",
+   "name": "Portsmouth Hospitals University NHS Trust",
+   "type": "nhs_trust",
+   "sickness": 4.62,
+   "sickness_period": "2026-07",
+   "gap": 0.5,
+   "survey": {
+    "engagement": 6.55,
+    "advocacy": 6.08,
+    "raising_concerns": 6.16,
+    "nets": 75.84
+   }
+  },
+  {
+   "code": "RKE",
+   "name": "Whittington Health NHS Trust",
+   "type": "nhs_trust",
+   "sickness": 4.59,
+   "sickness_period": "2026-07",
+   "gap": 0.5,
+   "survey": {
+    "engagement": 7.06,
+    "advocacy": 7.05,
+    "raising_concerns": 6.53,
+    "nets": 81.3
+   }
+  },
+  {
+   "code": "RN7",
+   "name": "Dartford and Gravesham NHS Trust",
+   "type": "nhs_trust",
+   "sickness": 4.58,
+   "sickness_period": "2026-07",
+   "gap": 0.5,
+   "survey": {
+    "engagement": 6.83,
+    "advocacy": 6.67,
+    "raising_concerns": 6.37,
+    "nets": 77.18
+   }
+  },
+  {
+   "code": "RJZ",
+   "name": "King'S College Hospital NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 4.57,
+   "sickness_period": "2026-07",
+   "gap": 0.5,
+   "survey": {
+    "engagement": 6.68,
+    "advocacy": 6.62,
+    "raising_concerns": 6.18,
+    "nets": 74.97
+   }
+  },
+  {
+   "code": "RN5",
+   "name": "Hampshire Hospitals NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 4.56,
+   "sickness_period": "2026-07",
+   "gap": 0.5,
+   "survey": {
+    "engagement": 6.9,
+    "advocacy": 6.76,
+    "raising_concerns": 6.33,
+    "nets": 75.65
+   }
+  },
+  {
+   "code": "RBN",
+   "name": "Mersey and West Lancashire Teaching Hospitals NHS Trust",
+   "type": "nhs_trust",
+   "sickness": 4.56,
+   "sickness_period": "2026-07",
+   "gap": 0.5,
+   "survey": {
+    "engagement": 6.75,
+    "advocacy": 6.83,
+    "raising_concerns": 6.42,
+    "nets": 76.76
+   }
+  },
+  {
+   "code": "RQM",
+   "name": "Chelsea and Westminster Hospital NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 4.54,
+   "sickness_period": "2026-07",
+   "gap": 0.4,
+   "survey": {
+    "engagement": 7.12,
+    "advocacy": 7.42,
+    "raising_concerns": 6.68,
+    "nets": 72.26
+   }
+  },
+  {
+   "code": "RQW",
+   "name": "THE Princess Alexandra Hospital NHS Trust",
+   "type": "nhs_trust",
+   "sickness": 4.54,
+   "sickness_period": "2026-07",
+   "gap": 0.4,
+   "survey": {
+    "engagement": 6.56,
+    "advocacy": 5.98,
+    "raising_concerns": 6.09,
+    "nets": 73.08
+   }
+  },
+  {
+   "code": "RLQ",
+   "name": "WYE Valley NHS Trust",
+   "type": "nhs_trust",
+   "sickness": 4.53,
+   "sickness_period": "2026-07",
+   "gap": 0.4,
+   "survey": {
+    "engagement": 7.07,
+    "advocacy": 6.7,
+    "raising_concerns": 6.57,
+    "nets": 76.94
+   }
+  },
+  {
+   "code": "RXX",
+   "name": "Surrey and Borders Partnership NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 4.52,
+   "sickness_period": "2026-07",
+   "gap": 0.4,
+   "survey": {
+    "engagement": 7.05,
+    "advocacy": 7.01,
+    "raising_concerns": 6.66,
+    "nets": 80.53
+   }
+  },
+  {
+   "code": "RWA",
+   "name": "Hull University Teaching Hospitals NHS Trust",
+   "type": "nhs_trust",
+   "sickness": 4.47,
+   "sickness_period": "2026-07",
+   "gap": 0.4,
+   "survey": {
+    "engagement": 6.4,
+    "advocacy": 5.92,
+    "raising_concerns": 6.04,
+    "nets": 71.47
+   }
+  },
+  {
+   "code": "RYR",
+   "name": "University Hospitals Sussex NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 4.46,
+   "sickness_period": "2026-07",
+   "gap": 0.4,
+   "survey": {
+    "engagement": 6.68,
+    "advocacy": 6.38,
+    "raising_concerns": 6.09,
+    "nets": 75.95
+   }
+  },
+  {
+   "code": "RAJ",
+   "name": "MID and South Essex NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 4.43,
+   "sickness_period": "2026-07",
+   "gap": 0.3,
+   "survey": {
+    "engagement": 5.92,
+    "advocacy": 5.17,
+    "raising_concerns": 5.44,
+    "nets": 71.23
+   }
+  },
+  {
+   "code": "RTH",
+   "name": "Oxford University Hospitals NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 4.43,
+   "sickness_period": "2026-07",
+   "gap": 0.3,
+   "survey": {
+    "engagement": 6.85,
+    "advocacy": 6.79,
+    "raising_concerns": 6.31,
+    "nets": 77.18
+   }
+  },
+  {
+   "code": "RV5",
+   "name": "South London and Maudsley NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 4.39,
+   "sickness_period": "2026-07",
+   "gap": 0.3,
+   "survey": {
+    "engagement": 6.98,
+    "advocacy": 6.8,
+    "raising_concerns": 6.45,
+    "nets": 79.61
+   }
+  },
+  {
+   "code": "RL1",
+   "name": "THE Robert Jones and Agnes Hunt Orthopaedic Hospital NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 4.36,
+   "sickness_period": "2026-07",
+   "gap": 0.3,
+   "survey": {
+    "engagement": 7.04,
+    "advocacy": 7.63,
+    "raising_concerns": 6.36,
+    "nets": 91.25
+   }
+  },
+  {
+   "code": "G6V2S",
+   "name": "North London NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 4.35,
+   "sickness_period": "2026-07",
+   "gap": 0.2,
+   "survey": {
+    "engagement": 6.59,
+    "advocacy": 6.21,
+    "raising_concerns": 5.99,
+    "nets": 80.29
+   }
+  },
+  {
+   "code": "RRV",
+   "name": "University College London Hospitals NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 4.33,
+   "sickness_period": "2026-07",
+   "gap": 0.2,
+   "survey": {
+    "engagement": 7.36,
+    "advocacy": 7.89,
+    "raising_concerns": 6.83,
+    "nets": 83.82
+   }
+  },
+  {
+   "code": "RXQ",
+   "name": "Buckinghamshire Healthcare NHS Trust",
+   "type": "nhs_trust",
+   "sickness": 4.31,
+   "sickness_period": "2026-07",
+   "gap": 0.2,
+   "survey": {
+    "engagement": 7.0,
+    "advocacy": 6.9,
+    "raising_concerns": 6.58,
+    "nets": 75.94
+   }
+  },
+  {
+   "code": "RV3",
+   "name": "Central and North West London NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 4.22,
+   "sickness_period": "2026-07",
+   "gap": 0.1,
+   "survey": {
+    "engagement": 7.13,
+    "advocacy": 7.13,
+    "raising_concerns": 6.68,
+    "nets": 80.21
+   }
+  },
+  {
+   "code": "RAN",
+   "name": "Royal National Orthopaedic Hospital NHS Trust",
+   "type": "nhs_trust",
+   "sickness": 4.21,
+   "sickness_period": "2026-07",
+   "gap": 0.1,
+   "survey": {
+    "engagement": 7.36,
+    "advocacy": 7.79,
+    "raising_concerns": 6.84,
+    "nets": 73.85
+   }
+  },
+  {
+   "code": "RHM",
+   "name": "University Hospital Southampton NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 4.2,
+   "sickness_period": "2026-07",
+   "gap": 0.1,
+   "survey": {
+    "engagement": 6.74,
+    "advocacy": 6.74,
+    "raising_concerns": 6.32,
+    "nets": 76.58
+   }
+  },
+  {
+   "code": "RGT",
+   "name": "Cambridge University Hospitals NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 4.09,
+   "sickness_period": "2026-07",
+   "gap": -0.0,
+   "survey": {
+    "engagement": 6.9,
+    "advocacy": 6.98,
+    "raising_concerns": 6.37,
+    "nets": 70.99
+   }
+  },
+  {
+   "code": "RWG",
+   "name": "West Hertfordshire Teaching Hospitals NHS Trust",
+   "type": "nhs_trust",
+   "sickness": 4.06,
+   "sickness_period": "2026-07",
+   "gap": -0.0,
+   "survey": {
+    "engagement": 6.84,
+    "advocacy": 6.65,
+    "raising_concerns": 6.37,
+    "nets": 72.57
+   }
+  },
+  {
+   "code": "RTK",
+   "name": "Ashford and ST Peter'S Hospitals NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 3.91,
+   "sickness_period": "2026-07",
+   "gap": -0.2,
+   "survey": {
+    "engagement": 7.02,
+    "advocacy": 6.82,
+    "raising_concerns": 6.44,
+    "nets": 73.22
+   }
+  },
+  {
+   "code": "RPY",
+   "name": "THE Royal Marsden NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 3.86,
+   "sickness_period": "2026-07",
+   "gap": -0.2,
+   "survey": {
+    "engagement": 7.4,
+    "advocacy": 8.06,
+    "raising_concerns": 6.86,
+    "nets": 86.39
+   }
+  },
+  {
+   "code": "RGM",
+   "name": "Royal Papworth Hospital NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 3.85,
+   "sickness_period": "2026-07",
+   "gap": -0.2,
+   "survey": {
+    "engagement": 7.33,
+    "advocacy": 7.92,
+    "raising_concerns": 6.56,
+    "nets": 78.43
+   }
+  },
+  {
+   "code": "RPC",
+   "name": "Queen Victoria Hospital NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 3.81,
+   "sickness_period": "2026-07",
+   "gap": -0.3,
+   "survey": {
+    "engagement": 7.08,
+    "advocacy": 7.49,
+    "raising_concerns": 6.47,
+    "nets": 88.21
+   }
+  },
+  {
+   "code": "RA2",
+   "name": "Royal Surrey NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 3.54,
+   "sickness_period": "2026-07",
+   "gap": -0.6,
+   "survey": {
+    "engagement": 7.26,
+    "advocacy": 7.49,
+    "raising_concerns": 6.8,
+    "nets": 79.61
+   }
+  },
+  {
+   "code": "RDU",
+   "name": "Frimley Health NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 3.38,
+   "sickness_period": "2026-07",
+   "gap": -0.7,
+   "survey": {
+    "engagement": 7.13,
+    "advocacy": 7.19,
+    "raising_concerns": 6.69,
+    "nets": 78.91
+   }
+  },
+  {
+   "code": "RHW",
+   "name": "Royal Berkshire NHS Foundation Trust",
+   "type": "nhs_trust",
+   "sickness": 3.14,
+   "sickness_period": "2026-07",
+   "gap": -1.0,
+   "survey": {
+    "engagement": 7.34,
+    "advocacy": 7.54,
+    "raising_concerns": 6.94,
+    "nets": 75.8
+   }
+  },
+  {
+   "code": "RVJ",
+   "name": "North Bristol NHS Trust",
+   "type": "nhs_trust",
+   "sickness": null,
+   "sickness_period": null,
+   "gap": null,
+   "survey": {
+    "engagement": 7.09,
+    "advocacy": 7.25,
+    "raising_concerns": 6.61,
+    "nets": 81.1
+   }
+  }
+ ],
+ "not_held": [
+  {
+   "key": "survey",
+   "label": "Staff survey scores",
+   "why": "Not held for 0 trust-measure cells in this list. A trust with no published score for a measure is shown as not held, never as zero."
+  },
+  {
+   "key": "sickness",
+   "label": "Sickness absence rate",
+   "why": "Not held for 1 trusts in this list. The July 2026 sickness file has no rate for them."
+  }
+ ],
+ "limits": [
+  "The 4.1% is a national ambition for the NHS, not a target set for each trust. A trust above it has not necessarily failed.",
+  "The sickness rate is for one month, July 2026. It moves with winter, leave and outbreaks.",
+  "Staff survey scores are from the 2025 survey and cover four measures, not the whole survey.",
+  "The survey score is out of 10 and is not a percentage of staff. A higher score is better.",
+  "These figures do not show why staff are absent or why a score changed."
+ ]
+}

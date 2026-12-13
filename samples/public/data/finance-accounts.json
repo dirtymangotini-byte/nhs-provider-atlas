@@ -1,0 +1,3330 @@
+{
+ "generated": "2026-12-13",
+ "year": "2024/25",
+ "accounts_note": "These are audited annual accounts for 1 April 2024 to 31 March 2025, not a monthly finance return. The plan variance is the one exception: it is the framework's in-year position for June 2026 and is labelled with its own period.",
+ "sources": {
+  "accounts": {
+   "label": "NHS England, TAC data in providers' 2024/25 accounts",
+   "url": "https://www.england.nhs.uk/financial-accounting-and-reporting/nhs-providers-tac-data-publications",
+   "published": "2026-04-01",
+   "fetched": "2026-12-13"
+  },
+  "framework": {
+   "label": "NHS Oversight Framework Q1 2026/27 trust data files",
+   "url": "https://www.england.nhs.uk/wp-content/uploads/2026/10/nhs-oversight-framework-acute-trust-data-q1-2026-27-v3.csv",
+   "urls": [
+    "https://www.england.nhs.uk/wp-content/uploads/2026/10/nhs-oversight-framework-acute-trust-data-q1-2026-27-v3.csv",
+    "https://www.england.nhs.uk/wp-content/uploads/2026/10/nhs-oversight-framework-ambulance-trust-data-q1-2026-27-v3.csv",
+    "https://www.england.nhs.uk/wp-content/uploads/2026/10/nhs-oversight-framework-mental-health-and-community-trust-data-q1-2026-27-v3.csv"
+   ],
+   "fetched": "2026-12-12",
+   "url_labels": [
+    "Acute",
+    "Ambulance",
+    "Mental health and community"
+   ]
+  }
+ },
+ "summary": {
+  "providers": 207,
+  "income": 141147.7,
+  "pay": 91630.3,
+  "agency": 2060.5,
+  "agency_share": 2.2,
+  "surplus": -3189.9
+ },
+ "rows": [
+  {
+   "code": "RJ1",
+   "name": "Guy'S and ST Thomas' NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 3170.6,
+   "pay": 1806.4,
+   "agency": 24.9,
+   "agency_share": 1.4,
+   "surplus": -25.5,
+   "variance_plan": {
+    "value": 0.01,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "R0A",
+   "name": "Manchester University NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 3099.2,
+   "pay": 1902.1,
+   "agency": 13.2,
+   "agency_share": 0.7,
+   "surplus": -19.9,
+   "variance_plan": {
+    "value": 0.03,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "R1H",
+   "name": "Barts Health NHS Trust",
+   "type": "nhs_trust",
+   "income": 2652.1,
+   "pay": 1608.2,
+   "agency": 39.4,
+   "agency_share": 2.5,
+   "surplus": -46.1,
+   "variance_plan": {
+    "value": -1.26,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RR8",
+   "name": "Leeds Teaching Hospitals NHS Trust",
+   "type": "nhs_trust",
+   "income": 2124.7,
+   "pay": 1245.2,
+   "agency": 7.4,
+   "agency_share": 0.6,
+   "surplus": -17.4,
+   "variance_plan": {
+    "value": -0.56,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RM3",
+   "name": "Northern Care Alliance NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 2013.2,
+   "pay": 1221.8,
+   "agency": 13.2,
+   "agency_share": 1.1,
+   "surplus": -70.8,
+   "variance_plan": {
+    "value": 0.010000000000000009,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RJZ",
+   "name": "King'S College Hospital NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 1936.4,
+   "pay": 1108.5,
+   "agency": 8.2,
+   "agency_share": 0.7,
+   "surplus": -38.0,
+   "variance_plan": {
+    "value": 1.48,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RX1",
+   "name": "Nottingham University Hospitals NHS Trust",
+   "type": "nhs_trust",
+   "income": 1884.7,
+   "pay": 1204.3,
+   "agency": 16.7,
+   "agency_share": 1.4,
+   "surplus": 1.1,
+   "variance_plan": {
+    "value": -3.06,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RAL",
+   "name": "Royal Free London NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 1877.6,
+   "pay": 1056.7,
+   "agency": 31.3,
+   "agency_share": 3.0,
+   "surplus": 118.8,
+   "variance_plan": {
+    "value": 0.0,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RYJ",
+   "name": "Imperial College Healthcare NHS Trust",
+   "type": "nhs_trust",
+   "income": 1875.5,
+   "pay": 1173.0,
+   "agency": 14.4,
+   "agency_share": 1.2,
+   "surplus": -29.6,
+   "variance_plan": {
+    "value": 0.01,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RWE",
+   "name": "University Hospitals of Leicester NHS Trust",
+   "type": "nhs_trust",
+   "income": 1785.8,
+   "pay": 1147.0,
+   "agency": 12.6,
+   "agency_share": 1.1,
+   "surplus": -77.8,
+   "variance_plan": {
+    "value": 0.029999999999999805,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RRV",
+   "name": "University College London Hospitals NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 1779.9,
+   "pay": 914.9,
+   "agency": 9.5,
+   "agency_share": 1.0,
+   "surplus": 19.1,
+   "variance_plan": {
+    "value": 0.0,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RTD",
+   "name": "THE Newcastle Upon Tyne Hospitals NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 1772.7,
+   "pay": 987.1,
+   "agency": 7.1,
+   "agency_share": 0.7,
+   "surplus": -1.7,
+   "variance_plan": {
+    "value": 0.0,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RHQ",
+   "name": "Sheffield Teaching Hospitals NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 1765.0,
+   "pay": 1077.6,
+   "agency": 4.6,
+   "agency_share": 0.4,
+   "surplus": -0.6,
+   "variance_plan": {
+    "value": -0.28,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RTH",
+   "name": "Oxford University Hospitals NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 1752.5,
+   "pay": 1012.1,
+   "agency": 7.5,
+   "agency_share": 0.7,
+   "surplus": 3.9,
+   "variance_plan": {
+    "value": 0.07,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RAJ",
+   "name": "MID and South Essex NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 1702.6,
+   "pay": 1098.7,
+   "agency": 16.9,
+   "agency_share": 1.5,
+   "surplus": -42.0,
+   "variance_plan": {
+    "value": -2.76,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RYR",
+   "name": "University Hospitals Sussex NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 1698.4,
+   "pay": 1125.1,
+   "agency": 35.0,
+   "agency_share": 3.1,
+   "surplus": -41.4,
+   "variance_plan": {
+    "value": 0.0,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RGT",
+   "name": "Cambridge University Hospitals NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 1627.2,
+   "pay": 901.7,
+   "agency": 5.5,
+   "agency_share": 0.6,
+   "surplus": -14.5,
+   "variance_plan": {
+    "value": 0.01,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RHM",
+   "name": "University Hospital Southampton NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 1454.0,
+   "pay": 847.5,
+   "agency": 5.3,
+   "agency_share": 0.6,
+   "surplus": -23.2,
+   "variance_plan": {
+    "value": 0.009999999999999898,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "REM",
+   "name": "Liverpool University Hospitals NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 1377.1,
+   "pay": 946.5,
+   "agency": 11.2,
+   "agency_share": 1.2,
+   "surplus": -171.0,
+   "variance_plan": {
+    "value": -1.6800000000000002,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RTG",
+   "name": "University Hospitals of Derby and Burton NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 1351.9,
+   "pay": 880.7,
+   "agency": 14.2,
+   "agency_share": 1.6,
+   "surplus": -11.7,
+   "variance_plan": {
+    "value": 0.0,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RA7",
+   "name": "University Hospitals Bristol and Weston NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 1346.8,
+   "pay": 828.4,
+   "agency": 12.7,
+   "agency_share": 1.5,
+   "surplus": -48.5,
+   "variance_plan": {
+    "value": 0.02,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RJ7",
+   "name": "ST George'S University Hospitals NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 1328.2,
+   "pay": 830.4,
+   "agency": 12.8,
+   "agency_share": 1.5,
+   "surplus": -14.2,
+   "variance_plan": {
+    "value": 0.0,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RJE",
+   "name": "University Hospitals of North Midlands NHS Trust",
+   "type": "nhs_trust",
+   "income": 1292.9,
+   "pay": 788.8,
+   "agency": 18.7,
+   "agency_share": 2.4,
+   "surplus": -11.7,
+   "variance_plan": {
+    "value": -1.85,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RDE",
+   "name": "East Suffolk and North Essex NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 1219.4,
+   "pay": 739.7,
+   "agency": 15.4,
+   "agency_share": 2.1,
+   "surplus": -38.6,
+   "variance_plan": {
+    "value": -1.36,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RH8",
+   "name": "Royal Devon University Healthcare NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 1215.3,
+   "pay": 780.0,
+   "agency": 13.8,
+   "agency_share": 1.8,
+   "surplus": -29.8,
+   "variance_plan": {
+    "value": 0.0,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RH5",
+   "name": "Somerset NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 1163.5,
+   "pay": 804.8,
+   "agency": 28.9,
+   "agency_share": 3.6,
+   "surplus": -28.6,
+   "variance_plan": {
+    "value": 0.0,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RKB",
+   "name": "University Hospitals Coventry and Warwickshire NHS Trust",
+   "type": "nhs_trust",
+   "income": 1125.5,
+   "pay": 671.6,
+   "agency": 15.4,
+   "agency_share": 2.3,
+   "surplus": -17.7,
+   "variance_plan": {
+    "value": -0.98,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RDU",
+   "name": "Frimley Health NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 1121.3,
+   "pay": 730.7,
+   "agency": 20.7,
+   "agency_share": 2.8,
+   "surplus": -11.4,
+   "variance_plan": {
+    "value": 0.0,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "R1K",
+   "name": "London North West University Healthcare NHS Trust",
+   "type": "nhs_trust",
+   "income": 1114.4,
+   "pay": 719.4,
+   "agency": 9.6,
+   "agency_share": 1.3,
+   "surplus": -46.1,
+   "variance_plan": {
+    "value": 0.01,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RVV",
+   "name": "East Kent Hospitals University NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 1104.3,
+   "pay": 725.8,
+   "agency": 34.9,
+   "agency_share": 4.8,
+   "surplus": -16.3,
+   "variance_plan": {
+    "value": 0.009999999999999787,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RK9",
+   "name": "University Hospitals Plymouth NHS Trust",
+   "type": "nhs_trust",
+   "income": 1092.2,
+   "pay": 648.7,
+   "agency": 4.2,
+   "agency_share": 0.6,
+   "surplus": -52.3,
+   "variance_plan": {
+    "value": 0.0,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RM1",
+   "name": "Norfolk and Norwich University Hospitals NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 1083.2,
+   "pay": 612.6,
+   "agency": 11.9,
+   "agency_share": 1.9,
+   "surplus": -13.2,
+   "variance_plan": {
+    "value": 0.04,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RVJ",
+   "name": "North Bristol NHS Trust",
+   "type": "nhs_trust",
+   "income": 1051.0,
+   "pay": 643.3,
+   "agency": 8.9,
+   "agency_share": 1.4,
+   "surplus": -29.2,
+   "variance_plan": {
+    "value": 0.01,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RTR",
+   "name": "South Tees Hospitals NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 1041.9,
+   "pay": 623.1,
+   "agency": 4.5,
+   "agency_share": 0.7,
+   "surplus": -17.9,
+   "variance_plan": {
+    "value": 0.0,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RL4",
+   "name": "THE Royal Wolverhampton NHS Trust",
+   "type": "nhs_trust",
+   "income": 1041.4,
+   "pay": 675.5,
+   "agency": 5.7,
+   "agency_share": 0.8,
+   "surplus": -12.4,
+   "variance_plan": {
+    "value": 0.0,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RQM",
+   "name": "Chelsea and Westminster Hospital NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 1036.3,
+   "pay": 615.5,
+   "agency": 8.8,
+   "agency_share": 1.4,
+   "surplus": -5.2,
+   "variance_plan": {
+    "value": 0.03,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RF4",
+   "name": "Barking, Havering and Redbridge University Hospitals NHS Trust",
+   "type": "nhs_trust",
+   "income": 1006.9,
+   "pay": 667.6,
+   "agency": 17.7,
+   "agency_share": 2.6,
+   "surplus": -31.8,
+   "variance_plan": {
+    "value": -2.8999999999999995,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RBN",
+   "name": "Mersey and West Lancashire Teaching Hospitals NHS Trust",
+   "type": "nhs_trust",
+   "income": 1000.2,
+   "pay": 670.7,
+   "agency": 22.0,
+   "agency_share": 3.3,
+   "surplus": -48.1,
+   "variance_plan": {
+    "value": 0.010000000000000009,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RWA",
+   "name": "Hull University Teaching Hospitals NHS Trust",
+   "type": "nhs_trust",
+   "income": 992.6,
+   "pay": 579.1,
+   "agency": 14.8,
+   "agency_share": 2.6,
+   "surplus": -10.3,
+   "variance_plan": {
+    "value": -3.4000000000000004,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RHU",
+   "name": "Portsmouth Hospitals University NHS Trust",
+   "type": "nhs_trust",
+   "income": 959.0,
+   "pay": 551.3,
+   "agency": 5.6,
+   "agency_share": 1.0,
+   "surplus": -51.8,
+   "variance_plan": {
+    "value": 0.0,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "R0D",
+   "name": "University Hospitals Dorset NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 912.2,
+   "pay": 614.1,
+   "agency": 13.6,
+   "agency_share": 2.2,
+   "surplus": -79.1,
+   "variance_plan": {
+    "value": 0.01,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RC9",
+   "name": "Bedfordshire Hospitals NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 911.2,
+   "pay": 600.9,
+   "agency": 19.4,
+   "agency_share": 3.2,
+   "surplus": -8.4,
+   "variance_plan": {
+    "value": -1.54,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RJ2",
+   "name": "Lewisham and Greenwich NHS Trust",
+   "type": "nhs_trust",
+   "income": 908.1,
+   "pay": 580.5,
+   "agency": 19.2,
+   "agency_share": 3.3,
+   "surplus": -4.1,
+   "variance_plan": {
+    "value": 0.0,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RWD",
+   "name": "United Lincolnshire Teaching Hospitals NHS Trust",
+   "type": "nhs_trust",
+   "income": 899.6,
+   "pay": 622.6,
+   "agency": 23.9,
+   "agency_share": 3.8,
+   "surplus": -28.6,
+   "variance_plan": {
+    "value": 0.01,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RCB",
+   "name": "York and Scarborough Teaching Hospitals NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 894.6,
+   "pay": 591.7,
+   "agency": 14.8,
+   "agency_share": 2.5,
+   "surplus": -38.0,
+   "variance_plan": {
+    "value": -1.33,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RTF",
+   "name": "Northumbria Healthcare NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 882.0,
+   "pay": 550.8,
+   "agency": 3.3,
+   "agency_share": 0.6,
+   "surplus": -29.9,
+   "variance_plan": {
+    "value": 0.04999999999999999,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RTE",
+   "name": "Gloucestershire Hospitals NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 867.9,
+   "pay": 547.1,
+   "agency": 13.5,
+   "agency_share": 2.5,
+   "surplus": -28.3,
+   "variance_plan": {
+    "value": 0.16,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RXN",
+   "name": "Lancashire Teaching Hospitals NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 866.5,
+   "pay": 601.3,
+   "agency": 9.9,
+   "agency_share": 1.6,
+   "surplus": -57.7,
+   "variance_plan": {
+    "value": 0.030000000000000027,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RXF",
+   "name": "MID Yorkshire Teaching NHS Trust",
+   "type": "nhs_trust",
+   "income": 860.0,
+   "pay": 578.8,
+   "agency": 14.5,
+   "agency_share": 2.5,
+   "surplus": -28.3,
+   "variance_plan": {
+    "value": -2.31,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RV3",
+   "name": "Central and North West London NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 835.3,
+   "pay": 604.2,
+   "agency": 17.9,
+   "agency_share": 3.0,
+   "surplus": -1.6,
+   "variance_plan": {
+    "value": 0.03,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RWF",
+   "name": "Maidstone and Tunbridge Wells NHS Trust",
+   "type": "nhs_trust",
+   "income": 831.0,
+   "pay": 522.6,
+   "agency": 12.1,
+   "agency_share": 2.3,
+   "surplus": -13.6,
+   "variance_plan": {
+    "value": 0.01,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RXR",
+   "name": "East Lancashire Hospitals NHS Trust",
+   "type": "nhs_trust",
+   "income": 829.4,
+   "pay": 613.8,
+   "agency": 9.8,
+   "agency_share": 1.6,
+   "surplus": -45.5,
+   "variance_plan": {
+    "value": 1.3200000000000003,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "R0B",
+   "name": "South Tyneside and Sunderland NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 818.9,
+   "pay": 566.2,
+   "agency": 8.2,
+   "agency_share": 1.5,
+   "surplus": -15.4,
+   "variance_plan": {
+    "value": 0.0,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RXK",
+   "name": "Sandwell and West Birmingham Hospitals NHS Trust",
+   "type": "nhs_trust",
+   "income": 817.8,
+   "pay": 515.0,
+   "agency": 17.6,
+   "agency_share": 3.4,
+   "surplus": -155.8,
+   "variance_plan": {
+    "value": -0.6299999999999999,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RWP",
+   "name": "Worcestershire Acute Hospitals NHS Trust",
+   "type": "nhs_trust",
+   "income": 807.3,
+   "pay": 497.6,
+   "agency": 35.0,
+   "agency_share": 7.0,
+   "surplus": -0.6,
+   "variance_plan": {
+    "value": -1.0599999999999996,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RW4",
+   "name": "Mersey Care NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 802.7,
+   "pay": 618.4,
+   "agency": 15.3,
+   "agency_share": 2.5,
+   "surplus": -36.8,
+   "variance_plan": {
+    "value": 0.04999999999999999,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RW1",
+   "name": "Hampshire and Isle of Wight Healthcare NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 780.9,
+   "pay": 582.3,
+   "agency": 32.8,
+   "agency_share": 5.6,
+   "surplus": 154.5,
+   "variance_plan": {
+    "value": 0.0,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RGN",
+   "name": "North West Anglia NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 780.9,
+   "pay": 497.2,
+   "agency": 11.4,
+   "agency_share": 2.3,
+   "surplus": -17.5,
+   "variance_plan": {
+    "value": 0.02,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RP4",
+   "name": "Great Ormond Street Hospital for Children NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 775.8,
+   "pay": 467.8,
+   "agency": 6.1,
+   "agency_share": 1.3,
+   "surplus": 1.7,
+   "variance_plan": {
+    "value": -0.02,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RXP",
+   "name": "County Durham and Darlington NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 764.9,
+   "pay": 499.5,
+   "agency": 11.6,
+   "agency_share": 2.3,
+   "surplus": 3.4,
+   "variance_plan": {
+    "value": -2.2300000000000004,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RVR",
+   "name": "Epsom and ST Helier University Hospitals NHS Trust",
+   "type": "nhs_trust",
+   "income": 761.4,
+   "pay": 523.8,
+   "agency": 12.7,
+   "agency_share": 2.4,
+   "surplus": -60.9,
+   "variance_plan": {
+    "value": 0.0,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RRU",
+   "name": "London Ambulance Service NHS Trust",
+   "type": "nhs_trust",
+   "income": 756.0,
+   "pay": 572.8,
+   "agency": 13.2,
+   "agency_share": 2.3,
+   "surplus": -2.3,
+   "variance_plan": {
+    "value": 1.32,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RHA",
+   "name": "Nottinghamshire Healthcare NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 747.3,
+   "pay": 515.5,
+   "agency": 13.7,
+   "agency_share": 2.7,
+   "surplus": -16.6,
+   "variance_plan": {
+    "value": -2.71,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RWK",
+   "name": "East London NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 743.7,
+   "pay": 543.3,
+   "agency": 19.9,
+   "agency_share": 3.7,
+   "surplus": -15.1,
+   "variance_plan": {
+    "value": 0.03,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RRE",
+   "name": "Midlands Partnership University NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 741.0,
+   "pay": 525.8,
+   "agency": 8.8,
+   "agency_share": 1.7,
+   "surplus": 9.9,
+   "variance_plan": {
+    "value": 0.0,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "REF",
+   "name": "Royal Cornwall Hospitals NHS Trust",
+   "type": "nhs_trust",
+   "income": 733.5,
+   "pay": 462.9,
+   "agency": 14.8,
+   "agency_share": 3.2,
+   "surplus": -11.0,
+   "variance_plan": {
+    "value": 0.01,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RXT",
+   "name": "Birmingham and Solihull Mental Health NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 732.4,
+   "pay": 314.5,
+   "agency": 5.0,
+   "agency_share": 1.6,
+   "surplus": 7.0,
+   "variance_plan": {
+    "value": -0.97,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RXL",
+   "name": "Blackpool Teaching Hospitals NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 729.8,
+   "pay": 510.0,
+   "agency": 28.3,
+   "agency_share": 5.5,
+   "surplus": -24.3,
+   "variance_plan": {
+    "value": -2.2100000000000004,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RA9",
+   "name": "Torbay and South Devon NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 729.3,
+   "pay": 392.8,
+   "agency": 9.1,
+   "agency_share": 2.3,
+   "surplus": -48.7,
+   "variance_plan": {
+    "value": 0.0,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RXW",
+   "name": "THE Shrewsbury and Telford Hospital NHS Trust",
+   "type": "nhs_trust",
+   "income": 724.1,
+   "pay": 504.1,
+   "agency": 19.7,
+   "agency_share": 3.9,
+   "surplus": -24.0,
+   "variance_plan": {
+    "value": -1.4399999999999995,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RXC",
+   "name": "East Sussex Healthcare NHS Trust",
+   "type": "nhs_trust",
+   "income": 720.9,
+   "pay": 483.7,
+   "agency": 8.2,
+   "agency_share": 1.7,
+   "surplus": -33.3,
+   "variance_plan": {
+    "value": 0.0,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RWH",
+   "name": "East and North Hertfordshire Teaching NHS Trust",
+   "type": "nhs_trust",
+   "income": 717.3,
+   "pay": 454.3,
+   "agency": 11.1,
+   "agency_share": 2.4,
+   "surplus": -9.1,
+   "variance_plan": {
+    "value": 0.0,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RXQ",
+   "name": "Buckinghamshire Healthcare NHS Trust",
+   "type": "nhs_trust",
+   "income": 709.9,
+   "pay": 442.4,
+   "agency": 6.2,
+   "agency_share": 1.4,
+   "surplus": -10.9,
+   "variance_plan": {
+    "value": 0.010000000000000009,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RN5",
+   "name": "Hampshire Hospitals NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 702.7,
+   "pay": 489.4,
+   "agency": 7.3,
+   "agency_share": 1.5,
+   "surplus": -28.0,
+   "variance_plan": {
+    "value": 0.0,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RV5",
+   "name": "South London and Maudsley NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 701.1,
+   "pay": 495.8,
+   "agency": 19.1,
+   "agency_share": 3.9,
+   "surplus": 1.6,
+   "variance_plan": {
+    "value": 0.02,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RPY",
+   "name": "THE Royal Marsden NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 694.3,
+   "pay": 368.6,
+   "agency": 4.0,
+   "agency_share": 1.1,
+   "surplus": -0.1,
+   "variance_plan": {
+    "value": 0.0,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RNU",
+   "name": "Oxford Health NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 693.2,
+   "pay": 417.8,
+   "agency": 23.7,
+   "agency_share": 5.7,
+   "surplus": 2.0,
+   "variance_plan": {
+    "value": 0.19,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RHW",
+   "name": "Royal Berkshire NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 673.9,
+   "pay": 417.7,
+   "agency": 3.8,
+   "agency_share": 0.9,
+   "surplus": -30.3,
+   "variance_plan": {
+    "value": 0.0,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RAT",
+   "name": "North East London NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 666.1,
+   "pay": 532.6,
+   "agency": 32.6,
+   "agency_share": 6.1,
+   "surplus": -20.5,
+   "variance_plan": {
+    "value": 0.0,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RAE",
+   "name": "Bradford Teaching Hospitals NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 656.9,
+   "pay": 431.3,
+   "agency": 6.3,
+   "agency_share": 1.5,
+   "surplus": -13.3,
+   "variance_plan": {
+    "value": -0.96,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RX4",
+   "name": "Cumbria, Northumberland, Tyne and Wear NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 646.8,
+   "pay": 471.8,
+   "agency": 8.8,
+   "agency_share": 1.9,
+   "surplus": -5.0,
+   "variance_plan": {
+    "value": 0.1,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RWY",
+   "name": "Calderdale and Huddersfield NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 635.5,
+   "pay": 408.2,
+   "agency": 7.1,
+   "agency_share": 1.7,
+   "surplus": -26.5,
+   "variance_plan": {
+    "value": -5.080000000000001,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RP5",
+   "name": "Doncaster and Bassetlaw Teaching Hospitals NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 632.1,
+   "pay": 421.6,
+   "agency": 13.4,
+   "agency_share": 3.2,
+   "surplus": -32.6,
+   "variance_plan": {
+    "value": -2.51,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RA2",
+   "name": "Royal Surrey NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 624.6,
+   "pay": 364.8,
+   "agency": 7.5,
+   "agency_share": 2.1,
+   "surplus": -4.1,
+   "variance_plan": {
+    "value": 0.0,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RNA",
+   "name": "THE Dudley Group NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 622.5,
+   "pay": 404.1,
+   "agency": 2.8,
+   "agency_share": 0.7,
+   "surplus": -16.0,
+   "variance_plan": {
+    "value": 0.039999999999999813,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RNN",
+   "name": "North Cumbria Integrated Care NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 619.8,
+   "pay": 422.9,
+   "agency": 9.1,
+   "agency_share": 2.2,
+   "surplus": -44.8,
+   "variance_plan": {
+    "value": -2.8000000000000003,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RD1",
+   "name": "Royal United Hospitals Bath NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 618.9,
+   "pay": 393.7,
+   "agency": 5.1,
+   "agency_share": 1.3,
+   "surplus": -3.3,
+   "variance_plan": {
+    "value": -1.77,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RJL",
+   "name": "Northern Lincolnshire and Goole NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 614.6,
+   "pay": 422.0,
+   "agency": 16.4,
+   "agency_share": 3.9,
+   "surplus": -13.2,
+   "variance_plan": {
+    "value": -1.2199999999999998,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RW5",
+   "name": "Lancashire & South Cumbria NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 614.3,
+   "pay": 446.1,
+   "agency": 16.5,
+   "agency_share": 3.7,
+   "surplus": 13.1,
+   "variance_plan": {
+    "value": -0.77,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "R1L",
+   "name": "Essex Partnership University NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 608.7,
+   "pay": 416.6,
+   "agency": 16.5,
+   "agency_share": 4.0,
+   "surplus": -38.5,
+   "variance_plan": {
+    "value": -0.9299999999999999,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RTX",
+   "name": "University Hospitals of Morecambe BAY NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 602.5,
+   "pay": 434.0,
+   "agency": 9.9,
+   "agency_share": 2.3,
+   "surplus": -36.6,
+   "variance_plan": {
+    "value": -1.44,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RWG",
+   "name": "West Hertfordshire Teaching Hospitals NHS Trust",
+   "type": "nhs_trust",
+   "income": 598.1,
+   "pay": 394.4,
+   "agency": 8.9,
+   "agency_share": 2.3,
+   "surplus": -53.9,
+   "variance_plan": {
+    "value": 0.01,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RK5",
+   "name": "Sherwood Forest Hospitals NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 582.1,
+   "pay": 365.1,
+   "agency": 13.7,
+   "agency_share": 3.8,
+   "surplus": -4.8,
+   "variance_plan": {
+    "value": -3.07,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RRF",
+   "name": "Wrightington, Wigan and Leigh NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 581.2,
+   "pay": 412.9,
+   "agency": 9.7,
+   "agency_share": 2.3,
+   "surplus": -28.4,
+   "variance_plan": {
+    "value": -0.54,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RNS",
+   "name": "Northampton General Hospital NHS Trust",
+   "type": "nhs_trust",
+   "income": 574.6,
+   "pay": 408.3,
+   "agency": 21.4,
+   "agency_share": 5.2,
+   "surplus": -24.5,
+   "variance_plan": {
+    "value": 0.129999999999999,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RN3",
+   "name": "Great Western Hospitals NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 565.0,
+   "pay": 348.1,
+   "agency": 5.6,
+   "agency_share": 1.6,
+   "surplus": -14.0,
+   "variance_plan": {
+    "value": -4.76,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RXV",
+   "name": "Greater Manchester Mental Health NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 558.7,
+   "pay": 443.2,
+   "agency": 17.9,
+   "agency_share": 4.0,
+   "surplus": -115.3,
+   "variance_plan": {
+    "value": -1.14,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RX2",
+   "name": "Sussex Partnership NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 556.3,
+   "pay": 347.9,
+   "agency": 22.0,
+   "agency_share": 6.3,
+   "surplus": -2.3,
+   "variance_plan": {
+    "value": 0.0,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RX7",
+   "name": "North West Ambulance Service NHS Trust",
+   "type": "nhs_trust",
+   "income": 554.8,
+   "pay": 410.8,
+   "agency": 0.4,
+   "agency_share": 0.1,
+   "surplus": 5.2,
+   "variance_plan": {
+    "value": 0.65,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RX3",
+   "name": "Tees, ESK and Wear Valleys NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 550.5,
+   "pay": 455.2,
+   "agency": 11.6,
+   "agency_share": 2.5,
+   "surplus": -19.7,
+   "variance_plan": {
+    "value": 1.32,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RBV",
+   "name": "THE Christie NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 543.2,
+   "pay": 245.8,
+   "agency": 2.5,
+   "agency_share": 1.0,
+   "surplus": -1.2,
+   "variance_plan": {
+    "value": 0.030000000000000027,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RKL",
+   "name": "West London NHS Trust",
+   "type": "nhs_trust",
+   "income": 541.2,
+   "pay": 378.8,
+   "agency": 15.1,
+   "agency_share": 4.0,
+   "surplus": -3.9,
+   "variance_plan": {
+    "value": 0.0,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RBL",
+   "name": "Wirral University Teaching Hospital NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 539.5,
+   "pay": 389.2,
+   "agency": 9.5,
+   "agency_share": 2.4,
+   "surplus": -15.6,
+   "variance_plan": {
+    "value": 0.019999999999999574,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RPG",
+   "name": "Oxleas NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 535.6,
+   "pay": 327.8,
+   "agency": 16.9,
+   "agency_share": 5.2,
+   "surplus": -10.3,
+   "variance_plan": {
+    "value": 0.020000000000000004,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RMC",
+   "name": "Bolton NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 530.7,
+   "pay": 388.7,
+   "agency": 8.1,
+   "agency_share": 2.1,
+   "surplus": -8.9,
+   "variance_plan": {
+    "value": 0.020000000000000018,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RTP",
+   "name": "Surrey and Sussex Healthcare NHS Trust",
+   "type": "nhs_trust",
+   "income": 522.0,
+   "pay": 356.7,
+   "agency": 15.8,
+   "agency_share": 4.4,
+   "surplus": -12.0,
+   "variance_plan": {
+    "value": -1.1199999999999997,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RPA",
+   "name": "Medway NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 519.2,
+   "pay": 350.0,
+   "agency": 5.2,
+   "agency_share": 1.5,
+   "surplus": -17.1,
+   "variance_plan": {
+    "value": 0.009999999999999787,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RWJ",
+   "name": "Stockport NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 515.0,
+   "pay": 372.1,
+   "agency": 9.4,
+   "agency_share": 2.5,
+   "surplus": -19.0,
+   "variance_plan": {
+    "value": 0.010000000000001563,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RJC",
+   "name": "South Warwickshire University NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 513.2,
+   "pay": 339.0,
+   "agency": 9.5,
+   "agency_share": 2.8,
+   "surplus": -15.0,
+   "variance_plan": {
+    "value": 0.0,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RQX",
+   "name": "Homerton Healthcare NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 506.5,
+   "pay": 346.1,
+   "agency": 9.5,
+   "agency_share": 2.7,
+   "surplus": -15.4,
+   "variance_plan": {
+    "value": -0.45999999999999996,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RAX",
+   "name": "Kingston and Richmond NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 506.5,
+   "pay": 328.4,
+   "agency": 9.9,
+   "agency_share": 3.0,
+   "surplus": 43.8,
+   "variance_plan": {
+    "value": 0.0,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RKE",
+   "name": "Whittington Health NHS Trust",
+   "type": "nhs_trust",
+   "income": 500.4,
+   "pay": 373.1,
+   "agency": 13.2,
+   "agency_share": 3.5,
+   "surplus": -16.6,
+   "variance_plan": {
+    "value": -1.27,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RYC",
+   "name": "East of England Ambulance Service NHS Trust",
+   "type": "nhs_trust",
+   "income": 496.6,
+   "pay": 369.2,
+   "agency": 4.7,
+   "agency_share": 1.3,
+   "surplus": 1.9,
+   "variance_plan": {
+    "value": 0.38999999999999996,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RTK",
+   "name": "Ashford and ST Peter'S Hospitals NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 492.9,
+   "pay": 336.0,
+   "agency": 9.3,
+   "agency_share": 2.8,
+   "surplus": -19.3,
+   "variance_plan": {
+    "value": 0.0,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RN7",
+   "name": "Dartford and Gravesham NHS Trust",
+   "type": "nhs_trust",
+   "income": 488.5,
+   "pay": 303.2,
+   "agency": 4.6,
+   "agency_share": 1.5,
+   "surplus": -2.9,
+   "variance_plan": {
+    "value": 0.0,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RVW",
+   "name": "North Tees and Hartlepool NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 486.7,
+   "pay": 327.9,
+   "agency": 4.4,
+   "agency_share": 1.3,
+   "surplus": 5.5,
+   "variance_plan": {
+    "value": 0.0,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RBK",
+   "name": "Walsall Healthcare NHS Trust",
+   "type": "nhs_trust",
+   "income": 482.2,
+   "pay": 312.3,
+   "agency": 4.6,
+   "agency_share": 1.5,
+   "surplus": -10.9,
+   "variance_plan": {
+    "value": 0.009999999999999787,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RNQ",
+   "name": "Kettering General Hospital NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 461.5,
+   "pay": 326.1,
+   "agency": 13.2,
+   "agency_share": 4.1,
+   "surplus": -20.8,
+   "variance_plan": {
+    "value": -0.06999999999999851,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RWR",
+   "name": "Hertfordshire Partnership University NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 460.0,
+   "pay": 274.1,
+   "agency": 5.8,
+   "agency_share": 2.1,
+   "surplus": -9.2,
+   "variance_plan": {
+    "value": 0.0,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RYA",
+   "name": "West Midlands Ambulance Service University NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 456.6,
+   "pay": 353.2,
+   "agency": 0.0,
+   "agency_share": 0.0,
+   "surplus": 0.0,
+   "variance_plan": {
+    "value": 0.19,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RBS",
+   "name": "Alder HEY Children'S NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 454.5,
+   "pay": 288.6,
+   "agency": 1.3,
+   "agency_share": 0.5,
+   "surplus": -9.9,
+   "variance_plan": {
+    "value": 0.0,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RT5",
+   "name": "Leicestershire Partnership NHS Trust",
+   "type": "nhs_trust",
+   "income": 453.3,
+   "pay": 371.1,
+   "agency": 21.0,
+   "agency_share": 5.7,
+   "surplus": -13.2,
+   "variance_plan": {
+    "value": 0.0,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RBT",
+   "name": "MID Cheshire Hospitals NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 447.8,
+   "pay": 329.4,
+   "agency": 16.0,
+   "agency_share": 4.9,
+   "surplus": -23.6,
+   "variance_plan": {
+    "value": 0.010000000000000675,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RX8",
+   "name": "Yorkshire Ambulance Service NHS Trust",
+   "type": "nhs_trust",
+   "income": 447.8,
+   "pay": 346.6,
+   "agency": 5.1,
+   "agency_share": 1.5,
+   "surplus": -0.4,
+   "variance_plan": {
+    "value": 0.21,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RD8",
+   "name": "Milton Keynes University Hospital NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 444.5,
+   "pay": 279.0,
+   "agency": 9.1,
+   "agency_share": 3.3,
+   "surplus": -0.9,
+   "variance_plan": {
+    "value": 0.0,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RR7",
+   "name": "Gateshead Health NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 443.8,
+   "pay": 293.8,
+   "agency": 1.8,
+   "agency_share": 0.6,
+   "surplus": -2.6,
+   "variance_plan": {
+    "value": -2.33,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "G6V2S",
+   "name": "North London NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 435.8,
+   "pay": 293.6,
+   "agency": 10.0,
+   "agency_share": 3.4,
+   "surplus": 268.7,
+   "variance_plan": {
+    "value": -0.23,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RWV",
+   "name": "Devon Partnership NHS Trust",
+   "type": "nhs_trust",
+   "income": 435.7,
+   "pay": 219.0,
+   "agency": 10.7,
+   "agency_share": 4.9,
+   "surplus": -0.1,
+   "variance_plan": {
+    "value": 0.0,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RYF",
+   "name": "South Western Ambulance Service NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 435.4,
+   "pay": 313.7,
+   "agency": 0.6,
+   "agency_share": 0.2,
+   "surplus": -0.6,
+   "variance_plan": {
+    "value": 0.0,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RYX",
+   "name": "Central London Community Healthcare NHS Trust",
+   "type": "nhs_trust",
+   "income": 434.6,
+   "pay": 321.2,
+   "agency": 3.6,
+   "agency_share": 1.1,
+   "surplus": -0.4,
+   "variance_plan": {
+    "value": 0.0,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RAS",
+   "name": "THE Hillingdon Hospitals NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 432.4,
+   "pay": 293.8,
+   "agency": 12.4,
+   "agency_share": 4.2,
+   "surplus": -34.8,
+   "variance_plan": {
+    "value": 0.01,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RXG",
+   "name": "South West Yorkshire Partnership NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 430.5,
+   "pay": 296.3,
+   "agency": 6.4,
+   "agency_share": 2.2,
+   "surplus": -5.4,
+   "variance_plan": {
+    "value": 0.01,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RQW",
+   "name": "THE Princess Alexandra Hospital NHS Trust",
+   "type": "nhs_trust",
+   "income": 430.0,
+   "pay": 294.6,
+   "agency": 9.5,
+   "agency_share": 3.2,
+   "surplus": -8.3,
+   "variance_plan": {
+    "value": -0.8999999999999997,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RFS",
+   "name": "Chesterfield Royal Hospital NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 428.1,
+   "pay": 294.5,
+   "agency": 11.6,
+   "agency_share": 3.9,
+   "surplus": -3.4,
+   "variance_plan": {
+    "value": 0.04999999999999982,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RGR",
+   "name": "West Suffolk NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 428.0,
+   "pay": 313.4,
+   "agency": 3.3,
+   "agency_share": 1.0,
+   "surplus": -33.1,
+   "variance_plan": {
+    "value": -0.56,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RDY",
+   "name": "Dorset Healthcare University NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 419.2,
+   "pay": 329.7,
+   "agency": 9.2,
+   "agency_share": 2.8,
+   "surplus": -1.0,
+   "variance_plan": {
+    "value": 0.010000000000000009,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RNZ",
+   "name": "Salisbury NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 416.9,
+   "pay": 272.0,
+   "agency": 6.9,
+   "agency_share": 2.5,
+   "surplus": -13.2,
+   "variance_plan": {
+    "value": 0.04999999999999982,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RJR",
+   "name": "Countess of Chester Hospital NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 410.0,
+   "pay": 294.9,
+   "agency": 4.2,
+   "agency_share": 1.4,
+   "surplus": -9.2,
+   "variance_plan": {
+    "value": 0.0,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RFR",
+   "name": "THE Rotherham NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 408.0,
+   "pay": 278.6,
+   "agency": 1.3,
+   "agency_share": 0.5,
+   "surplus": -0.8,
+   "variance_plan": {
+    "value": -1.07,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RAP",
+   "name": "North Middlesex University Hospital Nhs Trust",
+   "type": "",
+   "income": 405.9,
+   "pay": 269.4,
+   "agency": 9.0,
+   "agency_share": 3.3,
+   "surplus": -140.4,
+   "variance_plan": null
+  },
+  {
+   "code": "RWX",
+   "name": "Berkshire Healthcare NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 404.5,
+   "pay": 310.9,
+   "agency": 7.8,
+   "agency_share": 2.5,
+   "surplus": 5.0,
+   "variance_plan": {
+    "value": 0.0,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RYW",
+   "name": "Birmingham Community Healthcare NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 403.3,
+   "pay": 280.5,
+   "agency": 7.0,
+   "agency_share": 2.5,
+   "surplus": -1.7,
+   "variance_plan": {
+    "value": -0.34,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RCD",
+   "name": "Harrogate and District NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 401.9,
+   "pay": 295.1,
+   "agency": 3.9,
+   "agency_share": 1.3,
+   "surplus": -0.5,
+   "variance_plan": {
+    "value": -7.42,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RVN",
+   "name": "Avon and Wiltshire Mental Health Partnership NHS Trust",
+   "type": "nhs_trust",
+   "income": 395.0,
+   "pay": 312.1,
+   "agency": 21.4,
+   "agency_share": 6.9,
+   "surplus": -0.9,
+   "variance_plan": {
+    "value": 0.0,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RLQ",
+   "name": "WYE Valley NHS Trust",
+   "type": "nhs_trust",
+   "income": 393.5,
+   "pay": 248.3,
+   "agency": 12.1,
+   "agency_share": 4.9,
+   "surplus": -2.6,
+   "variance_plan": {
+    "value": -0.4500000000000002,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RWW",
+   "name": "Warrington and Halton Teaching Hospitals NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 392.0,
+   "pay": 295.4,
+   "agency": 3.7,
+   "agency_share": 1.3,
+   "surplus": -23.5,
+   "variance_plan": {
+    "value": -0.7700000000000005,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RP1",
+   "name": "Northamptonshire Healthcare NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 388.8,
+   "pay": 269.9,
+   "agency": 7.9,
+   "agency_share": 2.9,
+   "surplus": -1.8,
+   "variance_plan": {
+    "value": 0.66,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RMY",
+   "name": "Norfolk and Suffolk NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 388.5,
+   "pay": 306.6,
+   "agency": 9.1,
+   "agency_share": 3.0,
+   "surplus": -23.3,
+   "variance_plan": {
+    "value": 0.010000000000000009,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RMP",
+   "name": "Tameside and Glossop Integrated Care NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 377.5,
+   "pay": 270.9,
+   "agency": 3.9,
+   "agency_share": 1.4,
+   "surplus": -12.4,
+   "variance_plan": {
+    "value": 0.0,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "TAJ",
+   "name": "Black Country Healthcare NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 374.7,
+   "pay": 252.2,
+   "agency": 7.8,
+   "agency_share": 3.1,
+   "surplus": -27.7,
+   "variance_plan": {
+    "value": 0.02,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RT1",
+   "name": "Cambridgeshire and Peterborough NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 366.6,
+   "pay": 279.3,
+   "agency": 6.6,
+   "agency_share": 2.4,
+   "surplus": 1.2,
+   "variance_plan": {
+    "value": -0.14,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RP6",
+   "name": "Moorfields EYE Hospital NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 365.7,
+   "pay": 202.9,
+   "agency": 6.1,
+   "agency_share": 3.0,
+   "surplus": 19.8,
+   "variance_plan": {
+    "value": 0.55,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RYD",
+   "name": "South East Coast Ambulance Service NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 365.2,
+   "pay": 275.3,
+   "agency": 3.0,
+   "agency_share": 1.1,
+   "surplus": 0.7,
+   "variance_plan": {
+    "value": 0.0,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RGP",
+   "name": "James Paget University Hospitals NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 363.0,
+   "pay": 250.3,
+   "agency": 8.5,
+   "agency_share": 3.4,
+   "surplus": -15.8,
+   "variance_plan": {
+    "value": 0.3500000000000001,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RFF",
+   "name": "Barnsley Hospital NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 359.6,
+   "pay": 261.8,
+   "agency": 10.6,
+   "agency_share": 4.0,
+   "surplus": 1.0,
+   "variance_plan": {
+    "value": -1.03,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RBD",
+   "name": "Dorset County Hospital NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 353.3,
+   "pay": 223.8,
+   "agency": 6.5,
+   "agency_share": 2.9,
+   "surplus": 13.0,
+   "variance_plan": {
+    "value": -0.20999999999999996,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RQY",
+   "name": "South West London and ST George'S Mental Health NHS Trust",
+   "type": "nhs_trust",
+   "income": 352.9,
+   "pay": 236.9,
+   "agency": 6.5,
+   "agency_share": 2.8,
+   "surplus": 1.9,
+   "variance_plan": {
+    "value": 0.0,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RDR",
+   "name": "Sussex Community NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 351.4,
+   "pay": 277.2,
+   "agency": 6.9,
+   "agency_share": 2.5,
+   "surplus": -0.6,
+   "variance_plan": {
+    "value": 0.0,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RXX",
+   "name": "Surrey and Borders Partnership NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 344.7,
+   "pay": 241.8,
+   "agency": 17.9,
+   "agency_share": 7.4,
+   "surplus": -9.5,
+   "variance_plan": {
+    "value": 0.05,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RCU",
+   "name": "Sheffield Children'S NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 344.4,
+   "pay": 237.7,
+   "agency": 2.1,
+   "agency_share": 0.9,
+   "surplus": -4.1,
+   "variance_plan": {
+    "value": -0.88,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RT2",
+   "name": "Pennine Care NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 336.2,
+   "pay": 259.2,
+   "agency": 11.5,
+   "agency_share": 4.5,
+   "surplus": 3.5,
+   "variance_plan": {
+    "value": 0.01,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RGM",
+   "name": "Royal Papworth Hospital NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 335.8,
+   "pay": 156.9,
+   "agency": 3.6,
+   "agency_share": 2.3,
+   "surplus": -1.1,
+   "variance_plan": {
+    "value": 0.0,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RYE",
+   "name": "South Central Ambulance Service NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 334.6,
+   "pay": 237.0,
+   "agency": 2.4,
+   "agency_share": 1.0,
+   "surplus": -1.1,
+   "variance_plan": {
+    "value": 0.01,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RX9",
+   "name": "East Midlands Ambulance Service NHS Trust",
+   "type": "nhs_trust",
+   "income": 331.6,
+   "pay": 240.6,
+   "agency": 1.0,
+   "agency_share": 0.4,
+   "surplus": 0.0,
+   "variance_plan": {
+    "value": 0.18,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RTQ",
+   "name": "Gloucestershire Health and Care NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 331.5,
+   "pay": 247.7,
+   "agency": 5.1,
+   "agency_share": 2.1,
+   "surplus": -4.4,
+   "variance_plan": {
+    "value": 0.02,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RYY",
+   "name": "Kent Community Health NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 325.7,
+   "pay": 246.7,
+   "agency": 2.0,
+   "agency_share": 0.8,
+   "surplus": 2.4,
+   "variance_plan": {
+    "value": 0.05,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RCX",
+   "name": "THE Queen Elizabeth Hospital, King'S Lynn, NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 325.4,
+   "pay": 252.2,
+   "agency": 8.9,
+   "agency_share": 3.5,
+   "surplus": -83.1,
+   "variance_plan": {
+    "value": -1.33,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "REN",
+   "name": "THE Clatterbridge Cancer Centre NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 321.3,
+   "pay": 123.2,
+   "agency": 1.4,
+   "agency_share": 1.1,
+   "surplus": 0.5,
+   "variance_plan": {
+    "value": 0.0,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RJ8",
+   "name": "Cornwall Partnership NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 315.1,
+   "pay": 243.2,
+   "agency": 5.3,
+   "agency_share": 2.2,
+   "surplus": -12.6,
+   "variance_plan": {
+    "value": 0.0,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RCF",
+   "name": "Airedale NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 310.8,
+   "pay": 229.9,
+   "agency": 9.9,
+   "agency_share": 4.3,
+   "surplus": -35.2,
+   "variance_plan": {
+    "value": -3.6100000000000003,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "R1A",
+   "name": "Herefordshire and Worcestershire Health and Care NHS Trust",
+   "type": "nhs_trust",
+   "income": 301.7,
+   "pay": 245.5,
+   "agency": 10.1,
+   "agency_share": 4.1,
+   "surplus": -7.1,
+   "variance_plan": {
+    "value": 0.0,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RXY",
+   "name": "Kent and Medway Mental Health NHS Trust",
+   "type": "nhs_trust",
+   "income": 300.5,
+   "pay": 230.2,
+   "agency": 6.9,
+   "agency_share": 3.0,
+   "surplus": 2.8,
+   "variance_plan": {
+    "value": 0.0,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RXA",
+   "name": "Cheshire and Wirral Partnership NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 296.6,
+   "pay": 233.8,
+   "agency": 7.3,
+   "agency_share": 3.1,
+   "surplus": 0.6,
+   "variance_plan": {
+    "value": 0.02,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RYG",
+   "name": "Coventry and Warwickshire Partnership NHS Trust",
+   "type": "nhs_trust",
+   "income": 293.0,
+   "pay": 233.6,
+   "agency": 10.5,
+   "agency_share": 4.5,
+   "surplus": 2.3,
+   "variance_plan": {
+    "value": 0.02,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "R1F",
+   "name": "Isle of Wight NHS Trust",
+   "type": "nhs_trust",
+   "income": 282.7,
+   "pay": 190.6,
+   "agency": 7.2,
+   "agency_share": 3.8,
+   "surplus": -31.6,
+   "variance_plan": {
+    "value": 0.0,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RLT",
+   "name": "George Eliot Hospital NHS Trust",
+   "type": "nhs_trust",
+   "income": 280.8,
+   "pay": 199.7,
+   "agency": 4.7,
+   "agency_share": 2.4,
+   "surplus": -10.2,
+   "variance_plan": {
+    "value": 0.01,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RV9",
+   "name": "Humber Teaching NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 277.9,
+   "pay": 181.7,
+   "agency": 5.5,
+   "agency_share": 3.0,
+   "surplus": -4.3,
+   "variance_plan": {
+    "value": 0.0,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RGD",
+   "name": "Leeds and York Partnership NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 277.4,
+   "pay": 201.9,
+   "agency": 8.4,
+   "agency_share": 4.2,
+   "surplus": 4.4,
+   "variance_plan": {
+    "value": 0.06,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RBQ",
+   "name": "Liverpool Heart and Chest Hospital NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 269.0,
+   "pay": 126.2,
+   "agency": 0.5,
+   "agency_share": 0.4,
+   "surplus": 10.9,
+   "variance_plan": {
+    "value": 0.020000000000000018,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RRP",
+   "name": "Barnet, Enfield And Haringey Mental Health Nhs Trust",
+   "type": "",
+   "income": 263.3,
+   "pay": 143.1,
+   "agency": 9.8,
+   "agency_share": 6.8,
+   "surplus": -272.4,
+   "variance_plan": null
+  },
+  {
+   "code": "RXM",
+   "name": "Derbyshire Healthcare NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 251.4,
+   "pay": 181.0,
+   "agency": 5.1,
+   "agency_share": 2.8,
+   "surplus": -25.3,
+   "variance_plan": {
+    "value": -0.45,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RXE",
+   "name": "Rotherham Doncaster and South Humber NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 249.1,
+   "pay": 199.6,
+   "agency": 3.0,
+   "agency_share": 1.5,
+   "surplus": -1.0,
+   "variance_plan": {
+    "value": 0.09,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RY8",
+   "name": "Derbyshire Community Health Services NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 246.8,
+   "pay": 193.4,
+   "agency": 1.8,
+   "agency_share": 0.9,
+   "surplus": -2.8,
+   "variance_plan": {
+    "value": 0.0,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RX6",
+   "name": "North East Ambulance Service NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 244.5,
+   "pay": 172.8,
+   "agency": 0.6,
+   "agency_share": 0.3,
+   "surplus": -0.2,
+   "variance_plan": {
+    "value": 0.12,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RY6",
+   "name": "Leeds Community Healthcare NHS Trust",
+   "type": "nhs_trust",
+   "income": 238.2,
+   "pay": 169.0,
+   "agency": 2.4,
+   "agency_share": 1.4,
+   "surplus": 1.9,
+   "variance_plan": {
+    "value": 0.26,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RJN",
+   "name": "East Cheshire NHS Trust",
+   "type": "nhs_trust",
+   "income": 235.9,
+   "pay": 165.0,
+   "agency": 6.2,
+   "agency_share": 3.7,
+   "surplus": -6.9,
+   "variance_plan": {
+    "value": 0.009999999999999787,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "TAD",
+   "name": "Bradford District Care NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 233.3,
+   "pay": 183.0,
+   "agency": 5.3,
+   "agency_share": 2.9,
+   "surplus": -8.6,
+   "variance_plan": {
+    "value": 0.02,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RAN",
+   "name": "Royal National Orthopaedic Hospital NHS Trust",
+   "type": "nhs_trust",
+   "income": 225.1,
+   "pay": 133.9,
+   "agency": 4.2,
+   "agency_share": 3.2,
+   "surplus": -7.2,
+   "variance_plan": {
+    "value": 0.05,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RET",
+   "name": "THE Walton Centre NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 213.3,
+   "pay": 107.0,
+   "agency": 0.8,
+   "agency_share": 0.7,
+   "surplus": 6.8,
+   "variance_plan": {
+    "value": 0.030000000000000027,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RP7",
+   "name": "Lincolnshire Partnership NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 193.7,
+   "pay": 157.1,
+   "agency": 4.0,
+   "agency_share": 2.5,
+   "surplus": 0.8,
+   "variance_plan": {
+    "value": 0.0,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RYV",
+   "name": "Cambridgeshire Community Services Nhs Trust",
+   "type": "",
+   "income": 180.1,
+   "pay": 127.4,
+   "agency": 1.8,
+   "agency_share": 1.4,
+   "surplus": -5.0,
+   "variance_plan": null
+  },
+  {
+   "code": "RLY",
+   "name": "North Staffordshire Combined Healthcare NHS Trust",
+   "type": "nhs_trust",
+   "income": 179.5,
+   "pay": 106.3,
+   "agency": 2.7,
+   "agency_share": 2.5,
+   "surplus": 2.1,
+   "variance_plan": {
+    "value": 0.08000000000000002,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "TAH",
+   "name": "Sheffield Health Partnership University NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 179.1,
+   "pay": 140.4,
+   "agency": 3.2,
+   "agency_share": 2.2,
+   "surplus": 0.1,
+   "variance_plan": {
+    "value": -0.65,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "REP",
+   "name": "Liverpool Women'S NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 178.7,
+   "pay": 118.3,
+   "agency": 0.8,
+   "agency_share": 0.7,
+   "surplus": -25.8,
+   "variance_plan": {
+    "value": 0.010000000000001563,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RY3",
+   "name": "Norfolk Community Health and Care NHS Trust",
+   "type": "nhs_trust",
+   "income": 178.5,
+   "pay": 126.6,
+   "agency": 1.4,
+   "agency_share": 1.1,
+   "surplus": -7.6,
+   "variance_plan": {
+    "value": 0.02,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RY4",
+   "name": "Hertfordshire Community NHS Trust",
+   "type": "nhs_trust",
+   "income": 170.6,
+   "pay": 130.1,
+   "agency": 2.8,
+   "agency_share": 2.2,
+   "surplus": -0.7,
+   "variance_plan": {
+    "value": 0.0,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RL1",
+   "name": "THE Robert Jones and Agnes Hunt Orthopaedic Hospital NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 167.3,
+   "pay": 106.1,
+   "agency": 2.3,
+   "agency_share": 2.2,
+   "surplus": -2.6,
+   "variance_plan": {
+    "value": 0.07,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RY5",
+   "name": "Lincolnshire Community Health Services NHS Trust",
+   "type": "nhs_trust",
+   "income": 155.0,
+   "pay": 113.4,
+   "agency": 1.4,
+   "agency_share": 1.2,
+   "surplus": 0.0,
+   "variance_plan": {
+    "value": 0.44,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RRJ",
+   "name": "THE Royal Orthopaedic Hospital NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 150.4,
+   "pay": 86.0,
+   "agency": 2.3,
+   "agency_share": 2.6,
+   "surplus": -2.1,
+   "variance_plan": {
+    "value": 0.1,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "R1C",
+   "name": "Solent Nhs Trust",
+   "type": "",
+   "income": 140.7,
+   "pay": 106.6,
+   "agency": 2.3,
+   "agency_share": 2.2,
+   "surplus": -120.3,
+   "variance_plan": null
+  },
+  {
+   "code": "R1D",
+   "name": "Shropshire Community Health NHS Trust",
+   "type": "nhs_trust",
+   "income": 132.8,
+   "pay": 93.4,
+   "agency": 4.9,
+   "agency_share": 5.3,
+   "surplus": 3.1,
+   "variance_plan": {
+    "value": 0.8,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RPC",
+   "name": "Queen Victoria Hospital NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 117.5,
+   "pay": 79.6,
+   "agency": 3.8,
+   "agency_share": 4.7,
+   "surplus": 0.1,
+   "variance_plan": {
+    "value": 0.01,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RY7",
+   "name": "Wirral Community Health and Care NHS Foundation Trust",
+   "type": "nhs_trust",
+   "income": 115.5,
+   "pay": 84.2,
+   "agency": 0.9,
+   "agency_share": 1.0,
+   "surplus": 7.0,
+   "variance_plan": {
+    "value": 1.0,
+    "unit": "% of income",
+    "period": "Jun-26",
+    "source": "NHS Oversight Framework Q1 2026/27 trust data files"
+   }
+  },
+  {
+   "code": "RY2",
+   "name": "Bridgewater Community Healthcare Nhs Foundation Trust",
+   "type": "",
+   "income": 107.6,
+   "pay": 77.6,
+   "agency": 1.8,
+   "agency_share": 2.3,
+   "surplus": -1.2,
+   "variance_plan": null
+  },
+  {
+   "code": "RNK",
+   "name": "Tavistock And Portman Nhs Foundation Trust",
+   "type": "",
+   "income": 70.5,
+   "pay": 54.5,
+   "agency": 1.1,
+   "agency_share": 2.0,
+   "surplus": -2.2,
+   "variance_plan": null
+  },
+  {
+   "code": "RY9",
+   "name": "Hounslow And Richmond Community Healthcare Nhs Trust",
+   "type": "",
+   "income": 62.4,
+   "pay": 30.5,
+   "agency": 1.1,
+   "agency_share": 3.8,
+   "surplus": -46.6,
+   "variance_plan": null
+  },
+  {
+   "code": "RYK",
+   "name": "Dudley Integrated Health And Care Nhs Trust",
+   "type": "",
+   "income": 11.8,
+   "pay": 9.5,
+   "agency": 0.2,
+   "agency_share": 1.8,
+   "surplus": -2.6,
+   "variance_plan": null
+  }
+ ],
+ "not_held": [
+  {
+   "key": "variance",
+   "label": "Plan variance for every trust",
+   "why": "Not held for 8 trusts. The framework file has no in-year variance for them, and the annual accounts do not publish a plan."
+  },
+  {
+   "key": "croydon",
+   "label": "Croydon Health Services NHS Trust",
+   "why": "NHS England excludes this trust from the 2024/25 TAC file because its accounts were not final at publication."
+  }
+ ],
+ "limits": [
+  "The annual accounts are a snapshot of one year. They do not show this year's run rate.",
+  "Income and pay are accounting totals. They are not the same as the money a trust receives for activity.",
+  "Agency share counts agency and contract staff cost as a share of total staff costs. It is not a count of staff.",
+  "The plan variance is a June 2026 in-year figure from the Oversight Framework, not an annual outturn against plan.",
+  "A surplus or deficit includes impairment and other accounting items. It is not a cash balance.",
+  "The TAC file leaves out consolidation adjustments. The sum of trusts does not equal the consolidated provider accounts."
+ ]
+}

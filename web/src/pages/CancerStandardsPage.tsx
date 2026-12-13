@@ -62,7 +62,7 @@ export function CancerStandardsPage() {
   return (
     <div className="container page cs-page">
       <header className="page-head">
-        <p className="eyebrow">Cancer standards · September 2026</p>
+        <p className="eyebrow">2026/27 programme</p>
         <h1 className="display">Three cancer standards, side by side</h1>
         <p className="lede">
           The 28-day faster diagnosis, 31-day treatment and 62-day referral to treatment

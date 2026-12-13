@@ -73,7 +73,7 @@ export function HandoverDelaysPage() {
   return (
     <div className="container page hd-page">
       <header className="page-head">
-        <p className="eyebrow">Handover delays</p>
+        <p className="eyebrow">2026/27 programme</p>
         <h1 className="display">Where an ambulance waits to hand over</h1>
         <p className="lede">
           Handovers at every NHS trust in the ambulance collection, for the fortnight from{' '}

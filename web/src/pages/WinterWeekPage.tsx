@@ -147,7 +147,7 @@ export function WinterWeekPage() {
   return (
     <div className="container page wnt-page">
       <header className="page-head">
-        <p className="eyebrow">Winter week</p>
+        <p className="eyebrow">2026/27 programme</p>
         <h1 className="display">This week against the last three winters</h1>
         <p className="lede">
           {data ? weekLabel(data.week_end) : 'The latest winter week'}: bed occupancy, flu,

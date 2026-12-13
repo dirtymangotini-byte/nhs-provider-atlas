@@ -487,7 +487,7 @@ export function TrustPage({ code: given }: { code?: string } = {}) {
           </p>
           <p className="fine">
             {data.finance.badge.period} published segment. The clinical and operational scores are
-            unchanged and still shown. <Link to="/finance">See the rule and the peer table</Link>.
+            unchanged and still shown. <Link to="/finance/oversight">See the rule and the peer table</Link>.
           </p>
         </section>
       )}

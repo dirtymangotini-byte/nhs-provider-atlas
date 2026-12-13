@@ -653,7 +653,7 @@ export function HubPage() {
                 <p>See planned and actual finance, and the rule behind every finance-held segment.</p>
               </div>
             </div>
-            <Link className="button-link journey-entry" to="/finance">
+            <Link className="button-link journey-entry" to="/finance/oversight">
               Open the finance view →
             </Link>
           </article>

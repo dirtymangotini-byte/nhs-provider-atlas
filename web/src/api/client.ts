@@ -7,6 +7,12 @@ import type {
   WinterWeek,
 } from './programme2-types';
 import type {
+  Estate,
+  FinanceAccounts,
+  SegmentChanges,
+  Staff,
+} from './programme3-types';
+import type {
   BriefingsPayload,
   CapacityPayload,
   Catchments,
@@ -334,6 +340,22 @@ export async function fetchCancerStandards(): Promise<CancerStandards> {
 
 export async function fetchHandoverDelays(): Promise<HandoverDelays> {
   return getJson<HandoverDelays>(`${PUBLIC_BASE}handover-delays.json?v=${APP_VERSION}`);
+}
+
+export async function fetchSegmentChanges(): Promise<SegmentChanges> {
+  return getJson<SegmentChanges>(`${PUBLIC_BASE}segment-changes.json?v=${APP_VERSION}`);
+}
+
+export async function fetchStaff(): Promise<Staff> {
+  return getJson<Staff>(`${PUBLIC_BASE}staff.json?v=${APP_VERSION}`);
+}
+
+export async function fetchFinanceAccounts(): Promise<FinanceAccounts> {
+  return getJson<FinanceAccounts>(`${PUBLIC_BASE}finance-accounts.json?v=${APP_VERSION}`);
+}
+
+export async function fetchEstate(): Promise<Estate> {
+  return getJson<Estate>(`${PUBLIC_BASE}estate.json?v=${APP_VERSION}`);
 }
 
 export async function fetchExceptions(): Promise<ExceptionsPayload> {

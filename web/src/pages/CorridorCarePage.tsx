@@ -166,7 +166,7 @@ export function CorridorCarePage() {
   if (isPending) {
     return (
       <div className="container page">
-        <p className="eyebrow">Corridor care</p>
+        <p className="eyebrow">2026/27 programme</p>
         <p className="lede">Loading the November 2026 collection…</p>
       </div>
     );
@@ -175,7 +175,7 @@ export function CorridorCarePage() {
   if (isError || !data) {
     return (
       <div className="container page">
-        <p className="eyebrow">Corridor care</p>
+        <p className="eyebrow">2026/27 programme</p>
         <h1 className="display">The corridor care file did not load.</h1>
         <p className="lede">
           The page needs <span className="mono">corridor-care.json</span>. Open the{' '}
@@ -190,7 +190,7 @@ export function CorridorCarePage() {
   return (
     <div className="container page corridor-page">
       <header className="page-head">
-        <p className="eyebrow">Corridor care</p>
+        <p className="eyebrow">2026/27 programme</p>
         <h1 className="display">Corridor care in emergency departments</h1>
         <p className="lede">
           {data.definition} The collection began in {monthLabel(data.collection_start)}. This page

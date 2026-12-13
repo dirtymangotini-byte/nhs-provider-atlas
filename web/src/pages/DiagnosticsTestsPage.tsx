@@ -62,7 +62,7 @@ export function DiagnosticsTestsPage() {
   return (
     <div className="container page dt-page">
       <header className="page-head">
-        <p className="eyebrow">Diagnostics by test type</p>
+        <p className="eyebrow">2026/27 programme</p>
         <h1 className="display">Which test explains each trust&apos;s six-week gap?</h1>
         <p className="lede">
           The DM01 collection reports the diagnostic waiting list and the number waiting six

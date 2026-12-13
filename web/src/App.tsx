@@ -24,6 +24,10 @@ import { WinterWeekPage } from './pages/WinterWeekPage';
 import { DiagnosticsTestsPage } from './pages/DiagnosticsTestsPage';
 import { CancerStandardsPage } from './pages/CancerStandardsPage';
 import { HandoverDelaysPage } from './pages/HandoverDelaysPage';
+import { SegmentChangesPage } from './pages/SegmentChangesPage';
+import { StaffPage } from './pages/StaffPage';
+import { FinanceAccountsPage } from './pages/FinanceAccountsPage';
+import { EstatePage } from './pages/EstatePage';
 import { DocsPage } from './pages/DocsPage';
 import { DownloadsPage } from './pages/DownloadsPage';
 import { EvidencePage } from './pages/EvidencePage';
@@ -99,7 +103,8 @@ export function App() {
         <Route path="exceptions/:code/:measure" element={<ExceptionDetailPage />} />
         <Route path="coupling" element={<CouplingPage />} />
         <Route path="escalation" element={<EscalationPage />} />
-        <Route path="finance" element={<FinancePage />} />
+        <Route path="finance" element={<FinanceAccountsPage />} />
+        <Route path="finance/oversight" element={<FinancePage />} />
         <Route path="workforce" element={<WorkforcePage />} />
         <Route path="trusts/:code/brief" element={<BriefPage />} />
         <Route path="flow" element={<FlowPage />} />
@@ -130,6 +135,9 @@ export function App() {
         <Route path="diagnostics-tests" element={<DiagnosticsTestsPage />} />
         <Route path="cancer-standards" element={<CancerStandardsPage />} />
         <Route path="handover-delays" element={<HandoverDelaysPage />} />
+        <Route path="segment-changes" element={<SegmentChangesPage />} />
+        <Route path="staff" element={<StaffPage />} />
+        <Route path="estate" element={<EstatePage />} />
         <Route path="postcode" element={<PostcodePage />} />
         <Route path="downloads" element={<DownloadsPage />} />
         <Route path="manifest" element={<ManifestPage />} />

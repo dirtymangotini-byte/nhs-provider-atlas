@@ -60,6 +60,10 @@ export const CHANGELOG: ChangelogEntry[] = [
     version: '1.15',
     text: 'Winter and access: the same winter week against last year and the three-year range, DM01 six-week gaps by diagnostic test, the 28, 31 and 62-day cancer standards side by side, and ambulance handovers with the 60-minute rule and a 45-minute line.',
   },
+  {
+    version: '1.16',
+    text: 'Segments, staff, money and estate: recalculation of both quarters on the 2026/27 thresholds, sickness against the national 4.1% ambition, four staff survey measures, audited annual accounts with the plan variance dated separately, and the ERIC backlog with its high-risk share.',
+  },
 ];
 
 export function buildDateLabel(iso: string): string {

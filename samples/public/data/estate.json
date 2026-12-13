@@ -1,0 +1,1878 @@
+{
+ "generated": "2026-12-13",
+ "year": "2025/26",
+ "source": {
+  "label": "NHS England Digital, Estates Returns Information Collection 2025/26",
+  "url": "https://digital.nhs.uk/data-and-information/publications/statistical/estates-returns-information-collection/summary-page-and-dataset-for-eric-2025-26",
+  "published": "2026-10-15",
+  "fetched": "2026-12-13"
+ },
+ "national": {
+  "backlog": 17.35,
+  "high": 3.71,
+  "high_share": 21.4,
+  "trusts": 205
+ },
+ "definition": "Backlog maintenance is work that should already have been done. The figure is the estimated cost to restore buildings to a defined condition based on assessed risk. It excludes planned maintenance.",
+ "rows": [
+  {
+   "code": "RYJ",
+   "name": "Imperial College Healthcare NHS Trust",
+   "type": "nhs_trust",
+   "backlog": 992.0,
+   "high": 491.1,
+   "high_share": 49.5,
+   "share_of_national": 5.72
+  },
+  {
+   "code": "R1H",
+   "name": "Barts Health NHS Trust",
+   "type": "nhs_trust",
+   "backlog": 585.4,
+   "high": 188.5,
+   "high_share": 32.2,
+   "share_of_national": 3.37
+  },
+  {
+   "code": "RJ1",
+   "name": "Guy'S and ST Thomas' NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 555.7,
+   "high": 19.1,
+   "high_share": 3.4,
+   "share_of_national": 3.2
+  },
+  {
+   "code": "R1K",
+   "name": "London North West University Healthcare NHS Trust",
+   "type": "nhs_trust",
+   "backlog": 471.8,
+   "high": 60.2,
+   "high_share": 12.8,
+   "share_of_national": 2.72
+  },
+  {
+   "code": "RX1",
+   "name": "Nottingham University Hospitals NHS Trust",
+   "type": "nhs_trust",
+   "backlog": 458.8,
+   "high": 7.4,
+   "high_share": 1.6,
+   "share_of_national": 2.65
+  },
+  {
+   "code": "RRK",
+   "name": "University Hospitals Birmingham NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 454.4,
+   "high": 144.1,
+   "high_share": 31.7,
+   "share_of_national": 2.62
+  },
+  {
+   "code": "RTH",
+   "name": "Oxford University Hospitals NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 322.1,
+   "high": 66.8,
+   "high_share": 20.7,
+   "share_of_national": 1.86
+  },
+  {
+   "code": "RR8",
+   "name": "Leeds Teaching Hospitals NHS Trust",
+   "type": "nhs_trust",
+   "backlog": 301.9,
+   "high": 6.6,
+   "high_share": 2.2,
+   "share_of_national": 1.74
+  },
+  {
+   "code": "RCF",
+   "name": "Airedale NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 294.1,
+   "high": 273.1,
+   "high_share": 92.9,
+   "share_of_national": 1.7
+  },
+  {
+   "code": "R0A",
+   "name": "Manchester University NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 287.4,
+   "high": 1.3,
+   "high_share": 0.4,
+   "share_of_national": 1.66
+  },
+  {
+   "code": "RRV",
+   "name": "University College London Hospitals NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 281.5,
+   "high": 156.5,
+   "high_share": 55.6,
+   "share_of_national": 1.62
+  },
+  {
+   "code": "RGT",
+   "name": "Cambridge University Hospitals NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 281.4,
+   "high": 70.3,
+   "high_share": 25.0,
+   "share_of_national": 1.62
+  },
+  {
+   "code": "RVV",
+   "name": "East Kent Hospitals University NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 268.5,
+   "high": 87.7,
+   "high_share": 32.7,
+   "share_of_national": 1.55
+  },
+  {
+   "code": "RXQ",
+   "name": "Buckinghamshire Healthcare NHS Trust",
+   "type": "nhs_trust",
+   "backlog": 263.7,
+   "high": 133.6,
+   "high_share": 50.7,
+   "share_of_national": 1.52
+  },
+  {
+   "code": "RCB",
+   "name": "York and Scarborough Teaching Hospitals NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 217.1,
+   "high": 3.9,
+   "high_share": 1.8,
+   "share_of_national": 1.25
+  },
+  {
+   "code": "RHM",
+   "name": "University Hospital Southampton NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 207.4,
+   "high": 9.6,
+   "high_share": 4.6,
+   "share_of_national": 1.2
+  },
+  {
+   "code": "R1L",
+   "name": "Essex Partnership University NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 203.9,
+   "high": 0.0,
+   "high_share": 0.0,
+   "share_of_national": 1.18
+  },
+  {
+   "code": "RXK",
+   "name": "Sandwell and West Birmingham Hospitals NHS Trust",
+   "type": "nhs_trust",
+   "backlog": 196.9,
+   "high": 3.8,
+   "high_share": 1.9,
+   "share_of_national": 1.14
+  },
+  {
+   "code": "RHQ",
+   "name": "Sheffield Teaching Hospitals NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 190.0,
+   "high": 8.1,
+   "high_share": 4.2,
+   "share_of_national": 1.1
+  },
+  {
+   "code": "RXC",
+   "name": "East Sussex Healthcare NHS Trust",
+   "type": "nhs_trust",
+   "backlog": 189.6,
+   "high": 6.5,
+   "high_share": 3.4,
+   "share_of_national": 1.09
+  },
+  {
+   "code": "RAL",
+   "name": "Royal Free London NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 187.7,
+   "high": 105.9,
+   "high_share": 56.4,
+   "share_of_national": 1.08
+  },
+  {
+   "code": "RJ6",
+   "name": "Croydon Health Services NHS Trust",
+   "type": "nhs_trust",
+   "backlog": 186.8,
+   "high": 133.1,
+   "high_share": 71.3,
+   "share_of_national": 1.08
+  },
+  {
+   "code": "RC9",
+   "name": "Bedfordshire Hospitals NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 183.6,
+   "high": 74.1,
+   "high_share": 40.3,
+   "share_of_national": 1.06
+  },
+  {
+   "code": "RTD",
+   "name": "THE Newcastle Upon Tyne Hospitals NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 183.3,
+   "high": 71.9,
+   "high_share": 39.2,
+   "share_of_national": 1.06
+  },
+  {
+   "code": "RH8",
+   "name": "Royal Devon University Healthcare NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 183.1,
+   "high": 14.8,
+   "high_share": 8.1,
+   "share_of_national": 1.06
+  },
+  {
+   "code": "RKE",
+   "name": "Whittington Health NHS Trust",
+   "type": "nhs_trust",
+   "backlog": 182.4,
+   "high": 100.0,
+   "high_share": 54.8,
+   "share_of_national": 1.05
+  },
+  {
+   "code": "RQX",
+   "name": "Homerton Healthcare NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 181.3,
+   "high": 52.4,
+   "high_share": 28.9,
+   "share_of_national": 1.05
+  },
+  {
+   "code": "RVW",
+   "name": "North Tees and Hartlepool NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 180.2,
+   "high": 40.6,
+   "high_share": 22.5,
+   "share_of_national": 1.04
+  },
+  {
+   "code": "RDE",
+   "name": "East Suffolk and North Essex NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 179.9,
+   "high": 53.1,
+   "high_share": 29.5,
+   "share_of_national": 1.04
+  },
+  {
+   "code": "RHW",
+   "name": "Royal Berkshire NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 175.3,
+   "high": 49.1,
+   "high_share": 28.0,
+   "share_of_national": 1.01
+  },
+  {
+   "code": "RYR",
+   "name": "University Hospitals Sussex NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 174.6,
+   "high": 0.8,
+   "high_share": 0.5,
+   "share_of_national": 1.01
+  },
+  {
+   "code": "RV5",
+   "name": "South London and Maudsley NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 173.9,
+   "high": 11.7,
+   "high_share": 6.7,
+   "share_of_national": 1.0
+  },
+  {
+   "code": "RWG",
+   "name": "West Hertfordshire Teaching Hospitals NHS Trust",
+   "type": "nhs_trust",
+   "backlog": 168.2,
+   "high": 2.7,
+   "high_share": 1.6,
+   "share_of_national": 0.97
+  },
+  {
+   "code": "RP5",
+   "name": "Doncaster and Bassetlaw Teaching Hospitals NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 162.5,
+   "high": 14.5,
+   "high_share": 8.9,
+   "share_of_national": 0.94
+  },
+  {
+   "code": "RWE",
+   "name": "University Hospitals of Leicester NHS Trust",
+   "type": "nhs_trust",
+   "backlog": 162.1,
+   "high": 20.7,
+   "high_share": 12.8,
+   "share_of_national": 0.93
+  },
+  {
+   "code": "R0D",
+   "name": "University Hospitals Dorset NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 146.4,
+   "high": 0.7,
+   "high_share": 0.5,
+   "share_of_national": 0.84
+  },
+  {
+   "code": "RVR",
+   "name": "Epsom and ST Helier University Hospitals NHS Trust",
+   "type": "nhs_trust",
+   "backlog": 142.2,
+   "high": 64.6,
+   "high_share": 45.5,
+   "share_of_national": 0.82
+  },
+  {
+   "code": "RAS",
+   "name": "THE Hillingdon Hospitals NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 142.2,
+   "high": 78.5,
+   "high_share": 55.2,
+   "share_of_national": 0.82
+  },
+  {
+   "code": "RJ2",
+   "name": "Lewisham and Greenwich NHS Trust",
+   "type": "nhs_trust",
+   "backlog": 140.0,
+   "high": 10.0,
+   "high_share": 7.1,
+   "share_of_national": 0.81
+  },
+  {
+   "code": "RCX",
+   "name": "THE Queen Elizabeth Hospital, King'S Lynn, NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 138.4,
+   "high": 79.8,
+   "high_share": 57.6,
+   "share_of_national": 0.8
+  },
+  {
+   "code": "RWD",
+   "name": "United Lincolnshire Teaching Hospitals NHS Trust",
+   "type": "nhs_trust",
+   "backlog": 130.8,
+   "high": 1.3,
+   "high_share": 1.0,
+   "share_of_national": 0.75
+  },
+  {
+   "code": "RN5",
+   "name": "Hampshire Hospitals NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 129.9,
+   "high": 11.8,
+   "high_share": 9.1,
+   "share_of_national": 0.75
+  },
+  {
+   "code": "RPA",
+   "name": "Medway NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 129.7,
+   "high": 0.2,
+   "high_share": 0.2,
+   "share_of_national": 0.75
+  },
+  {
+   "code": "RM3",
+   "name": "Northern Care Alliance NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 123.1,
+   "high": 4.7,
+   "high_share": 3.8,
+   "share_of_national": 0.71
+  },
+  {
+   "code": "RA7",
+   "name": "University Hospitals Bristol and Weston NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 120.8,
+   "high": 37.6,
+   "high_share": 31.1,
+   "share_of_national": 0.7
+  },
+  {
+   "code": "RGR",
+   "name": "West Suffolk NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 119.7,
+   "high": 77.7,
+   "high_share": 64.9,
+   "share_of_national": 0.69
+  },
+  {
+   "code": "RH5",
+   "name": "Somerset NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 118.2,
+   "high": 7.5,
+   "high_share": 6.3,
+   "share_of_national": 0.68
+  },
+  {
+   "code": "RMC",
+   "name": "Bolton NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 115.1,
+   "high": 10.6,
+   "high_share": 9.2,
+   "share_of_national": 0.66
+  },
+  {
+   "code": "RGP",
+   "name": "James Paget University Hospitals NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 112.2,
+   "high": 84.4,
+   "high_share": 75.2,
+   "share_of_national": 0.65
+  },
+  {
+   "code": "RDU",
+   "name": "Frimley Health NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 110.3,
+   "high": 8.4,
+   "high_share": 7.7,
+   "share_of_national": 0.64
+  },
+  {
+   "code": "RJ7",
+   "name": "ST George'S University Hospitals NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 107.7,
+   "high": 22.8,
+   "high_share": 21.2,
+   "share_of_national": 0.62
+  },
+  {
+   "code": "RAE",
+   "name": "Bradford Teaching Hospitals NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 101.2,
+   "high": 13.0,
+   "high_share": 12.9,
+   "share_of_national": 0.58
+  },
+  {
+   "code": "RTE",
+   "name": "Gloucestershire Hospitals NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 95.0,
+   "high": 4.8,
+   "high_share": 5.1,
+   "share_of_national": 0.55
+  },
+  {
+   "code": "RTP",
+   "name": "Surrey and Sussex Healthcare NHS Trust",
+   "type": "nhs_trust",
+   "backlog": 94.7,
+   "high": 21.0,
+   "high_share": 22.2,
+   "share_of_national": 0.55
+  },
+  {
+   "code": "RWA",
+   "name": "Hull University Teaching Hospitals NHS Trust",
+   "type": "nhs_trust",
+   "backlog": 94.6,
+   "high": 16.8,
+   "high_share": 17.8,
+   "share_of_national": 0.55
+  },
+  {
+   "code": "RNZ",
+   "name": "Salisbury NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 93.0,
+   "high": 0.0,
+   "high_share": 0.0,
+   "share_of_national": 0.54
+  },
+  {
+   "code": "RTX",
+   "name": "University Hospitals of Morecambe BAY NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 92.0,
+   "high": 0.0,
+   "high_share": 0.0,
+   "share_of_national": 0.53
+  },
+  {
+   "code": "RTK",
+   "name": "Ashford and ST Peter'S Hospitals NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 89.0,
+   "high": 10.1,
+   "high_share": 11.4,
+   "share_of_national": 0.51
+  },
+  {
+   "code": "R0B",
+   "name": "South Tyneside and Sunderland NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 89.0,
+   "high": 3.5,
+   "high_share": 3.9,
+   "share_of_national": 0.51
+  },
+  {
+   "code": "RXF",
+   "name": "MID Yorkshire Teaching NHS Trust",
+   "type": "nhs_trust",
+   "backlog": 88.3,
+   "high": 3.3,
+   "high_share": 3.7,
+   "share_of_national": 0.51
+  },
+  {
+   "code": "RMP",
+   "name": "Tameside and Glossop Integrated Care NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 87.2,
+   "high": 29.6,
+   "high_share": 33.9,
+   "share_of_national": 0.5
+  },
+  {
+   "code": "RK9",
+   "name": "University Hospitals Plymouth NHS Trust",
+   "type": "nhs_trust",
+   "backlog": 82.8,
+   "high": 13.6,
+   "high_share": 16.4,
+   "share_of_national": 0.48
+  },
+  {
+   "code": "RNN",
+   "name": "North Cumbria Integrated Care NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 82.4,
+   "high": 6.4,
+   "high_share": 7.8,
+   "share_of_national": 0.48
+  },
+  {
+   "code": "RAJ",
+   "name": "MID and South Essex NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 79.5,
+   "high": 23.5,
+   "high_share": 29.5,
+   "share_of_national": 0.46
+  },
+  {
+   "code": "RTG",
+   "name": "University Hospitals of Derby and Burton NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 78.3,
+   "high": 10.2,
+   "high_share": 13.0,
+   "share_of_national": 0.45
+  },
+  {
+   "code": "RBT",
+   "name": "MID Cheshire Hospitals NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 78.2,
+   "high": 0.2,
+   "high_share": 0.2,
+   "share_of_national": 0.45
+  },
+  {
+   "code": "RD1",
+   "name": "Royal United Hospitals Bath NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 76.9,
+   "high": 19.8,
+   "high_share": 25.7,
+   "share_of_national": 0.44
+  },
+  {
+   "code": "RCU",
+   "name": "Sheffield Children'S NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 74.9,
+   "high": 0.1,
+   "high_share": 0.1,
+   "share_of_national": 0.43
+  },
+  {
+   "code": "RJZ",
+   "name": "King'S College Hospital NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 74.4,
+   "high": 1.0,
+   "high_share": 1.3,
+   "share_of_national": 0.43
+  },
+  {
+   "code": "RR7",
+   "name": "Gateshead Health NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 74.1,
+   "high": 16.1,
+   "high_share": 21.8,
+   "share_of_national": 0.43
+  },
+  {
+   "code": "RWJ",
+   "name": "Stockport NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 71.5,
+   "high": 4.2,
+   "high_share": 5.9,
+   "share_of_national": 0.41
+  },
+  {
+   "code": "RGN",
+   "name": "North West Anglia NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 71.4,
+   "high": 7.9,
+   "high_share": 11.1,
+   "share_of_national": 0.41
+  },
+  {
+   "code": "RA9",
+   "name": "Torbay and South Devon NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 70.6,
+   "high": 2.0,
+   "high_share": 2.9,
+   "share_of_national": 0.41
+  },
+  {
+   "code": "RL4",
+   "name": "THE Royal Wolverhampton NHS Trust",
+   "type": "nhs_trust",
+   "backlog": 67.6,
+   "high": 17.4,
+   "high_share": 25.7,
+   "share_of_national": 0.39
+  },
+  {
+   "code": "RBL",
+   "name": "Wirral University Teaching Hospital NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 67.4,
+   "high": 20.9,
+   "high_share": 31.0,
+   "share_of_national": 0.39
+  },
+  {
+   "code": "RRF",
+   "name": "Wrightington, Wigan and Leigh NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 67.2,
+   "high": 13.9,
+   "high_share": 20.7,
+   "share_of_national": 0.39
+  },
+  {
+   "code": "REF",
+   "name": "Royal Cornwall Hospitals NHS Trust",
+   "type": "nhs_trust",
+   "backlog": 66.3,
+   "high": 0.3,
+   "high_share": 0.4,
+   "share_of_national": 0.38
+  },
+  {
+   "code": "RWP",
+   "name": "Worcestershire Acute Hospitals NHS Trust",
+   "type": "nhs_trust",
+   "backlog": 65.7,
+   "high": 5.7,
+   "high_share": 8.7,
+   "share_of_national": 0.38
+  },
+  {
+   "code": "RQ3",
+   "name": "Birmingham Women'S and Children'S NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 65.4,
+   "high": 12.3,
+   "high_share": 18.7,
+   "share_of_national": 0.38
+  },
+  {
+   "code": "RQW",
+   "name": "THE Princess Alexandra Hospital NHS Trust",
+   "type": "nhs_trust",
+   "backlog": 65.0,
+   "high": 15.8,
+   "high_share": 24.3,
+   "share_of_national": 0.37
+  },
+  {
+   "code": "REM",
+   "name": "Liverpool University Hospitals NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 64.9,
+   "high": 0.0,
+   "high_share": 0.0,
+   "share_of_national": 0.37
+  },
+  {
+   "code": "RXN",
+   "name": "Lancashire Teaching Hospitals NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 64.2,
+   "high": 4.3,
+   "high_share": 6.6,
+   "share_of_national": 0.37
+  },
+  {
+   "code": "RTF",
+   "name": "Northumbria Healthcare NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 63.6,
+   "high": 2.7,
+   "high_share": 4.3,
+   "share_of_national": 0.37
+  },
+  {
+   "code": "TAD",
+   "name": "Bradford District Care NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 61.6,
+   "high": 2.8,
+   "high_share": 4.6,
+   "share_of_national": 0.35
+  },
+  {
+   "code": "RJL",
+   "name": "Northern Lincolnshire and Goole NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 60.5,
+   "high": 6.8,
+   "high_share": 11.3,
+   "share_of_national": 0.35
+  },
+  {
+   "code": "RXR",
+   "name": "East Lancashire Hospitals NHS Trust",
+   "type": "nhs_trust",
+   "backlog": 60.4,
+   "high": 2.0,
+   "high_share": 3.2,
+   "share_of_national": 0.35
+  },
+  {
+   "code": "RXW",
+   "name": "THE Shrewsbury and Telford Hospital NHS Trust",
+   "type": "nhs_trust",
+   "backlog": 60.2,
+   "high": 2.3,
+   "high_share": 3.8,
+   "share_of_national": 0.35
+  },
+  {
+   "code": "RVJ",
+   "name": "North Bristol NHS Trust",
+   "type": "nhs_trust",
+   "backlog": 59.2,
+   "high": 14.1,
+   "high_share": 23.8,
+   "share_of_national": 0.34
+  },
+  {
+   "code": "RJE",
+   "name": "University Hospitals of North Midlands NHS Trust",
+   "type": "nhs_trust",
+   "backlog": 57.8,
+   "high": 0.0,
+   "high_share": 0.0,
+   "share_of_national": 0.33
+  },
+  {
+   "code": "RJC",
+   "name": "South Warwickshire University NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 57.5,
+   "high": 22.0,
+   "high_share": 38.2,
+   "share_of_national": 0.33
+  },
+  {
+   "code": "RF4",
+   "name": "Barking, Havering and Redbridge University Hospitals NHS Trust",
+   "type": "nhs_trust",
+   "backlog": 57.4,
+   "high": 0.0,
+   "high_share": 0.1,
+   "share_of_national": 0.33
+  },
+  {
+   "code": "RWH",
+   "name": "East and North Hertfordshire Teaching NHS Trust",
+   "type": "nhs_trust",
+   "backlog": 55.8,
+   "high": 1.1,
+   "high_share": 2.1,
+   "share_of_national": 0.32
+  },
+  {
+   "code": "RBD",
+   "name": "Dorset County Hospital NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 55.3,
+   "high": 3.4,
+   "high_share": 6.1,
+   "share_of_national": 0.32
+  },
+  {
+   "code": "RNQ",
+   "name": "Kettering General Hospital NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 55.3,
+   "high": 0.2,
+   "high_share": 0.4,
+   "share_of_national": 0.32
+  },
+  {
+   "code": "RYE",
+   "name": "South Central Ambulance Service NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 55.2,
+   "high": 24.9,
+   "high_share": 45.1,
+   "share_of_national": 0.32
+  },
+  {
+   "code": "RV3",
+   "name": "Central and North West London NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 52.4,
+   "high": 12.6,
+   "high_share": 24.0,
+   "share_of_national": 0.3
+  },
+  {
+   "code": "RFS",
+   "name": "Chesterfield Royal Hospital NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 52.2,
+   "high": 0.6,
+   "high_share": 1.1,
+   "share_of_national": 0.3
+  },
+  {
+   "code": "RPY",
+   "name": "THE Royal Marsden NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 51.8,
+   "high": 0.4,
+   "high_share": 0.7,
+   "share_of_national": 0.3
+  },
+  {
+   "code": "RWY",
+   "name": "Calderdale and Huddersfield NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 51.5,
+   "high": 4.7,
+   "high_share": 9.1,
+   "share_of_national": 0.3
+  },
+  {
+   "code": "RA2",
+   "name": "Royal Surrey NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 51.4,
+   "high": 0.0,
+   "high_share": 0.0,
+   "share_of_national": 0.3
+  },
+  {
+   "code": "RNS",
+   "name": "Northampton General Hospital NHS Trust",
+   "type": "nhs_trust",
+   "backlog": 48.9,
+   "high": 0.0,
+   "high_share": 0.0,
+   "share_of_national": 0.28
+  },
+  {
+   "code": "RW1",
+   "name": "Hampshire and Isle of Wight Healthcare NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 48.6,
+   "high": 0.3,
+   "high_share": 0.6,
+   "share_of_national": 0.28
+  },
+  {
+   "code": "RJR",
+   "name": "Countess of Chester Hospital NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 48.5,
+   "high": 11.3,
+   "high_share": 23.3,
+   "share_of_national": 0.28
+  },
+  {
+   "code": "RRE",
+   "name": "Midlands Partnership University NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 48.5,
+   "high": 18.8,
+   "high_share": 38.8,
+   "share_of_national": 0.28
+  },
+  {
+   "code": "RDY",
+   "name": "Dorset Healthcare University NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 47.9,
+   "high": 3.8,
+   "high_share": 7.9,
+   "share_of_national": 0.28
+  },
+  {
+   "code": "RWF",
+   "name": "Maidstone and Tunbridge Wells NHS Trust",
+   "type": "nhs_trust",
+   "backlog": 47.8,
+   "high": 5.5,
+   "high_share": 11.4,
+   "share_of_national": 0.28
+  },
+  {
+   "code": "RWW",
+   "name": "Warrington and Halton Teaching Hospitals NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 45.9,
+   "high": 3.3,
+   "high_share": 7.3,
+   "share_of_national": 0.26
+  },
+  {
+   "code": "RHA",
+   "name": "Nottinghamshire Healthcare NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 45.6,
+   "high": 13.3,
+   "high_share": 29.2,
+   "share_of_national": 0.26
+  },
+  {
+   "code": "REN",
+   "name": "THE Clatterbridge Cancer Centre NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 45.5,
+   "high": 9.5,
+   "high_share": 20.9,
+   "share_of_national": 0.26
+  },
+  {
+   "code": "RX2",
+   "name": "Sussex Partnership NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 45.1,
+   "high": 0.0,
+   "high_share": 0.0,
+   "share_of_national": 0.26
+  },
+  {
+   "code": "RYG",
+   "name": "Coventry and Warwickshire Partnership NHS Trust",
+   "type": "nhs_trust",
+   "backlog": 44.8,
+   "high": 13.1,
+   "high_share": 29.2,
+   "share_of_national": 0.26
+  },
+  {
+   "code": "RXP",
+   "name": "County Durham and Darlington NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 44.6,
+   "high": 3.4,
+   "high_share": 7.5,
+   "share_of_national": 0.26
+  },
+  {
+   "code": "RKL",
+   "name": "West London NHS Trust",
+   "type": "nhs_trust",
+   "backlog": 44.0,
+   "high": 0.1,
+   "high_share": 0.2,
+   "share_of_national": 0.25
+  },
+  {
+   "code": "RTR",
+   "name": "South Tees Hospitals NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 43.2,
+   "high": 3.0,
+   "high_share": 6.9,
+   "share_of_national": 0.25
+  },
+  {
+   "code": "R1A",
+   "name": "Herefordshire and Worcestershire Health and Care NHS Trust",
+   "type": "nhs_trust",
+   "backlog": 42.7,
+   "high": 7.6,
+   "high_share": 17.9,
+   "share_of_national": 0.25
+  },
+  {
+   "code": "R1F",
+   "name": "Isle of Wight NHS Trust",
+   "type": "nhs_trust",
+   "backlog": 41.0,
+   "high": 0.9,
+   "high_share": 2.2,
+   "share_of_national": 0.24
+  },
+  {
+   "code": "RAX",
+   "name": "Kingston and Richmond NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 40.2,
+   "high": 28.7,
+   "high_share": 71.5,
+   "share_of_national": 0.23
+  },
+  {
+   "code": "RCD",
+   "name": "Harrogate and District NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 37.4,
+   "high": 18.0,
+   "high_share": 48.1,
+   "share_of_national": 0.22
+  },
+  {
+   "code": "RNU",
+   "name": "Oxford Health NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 37.4,
+   "high": 19.2,
+   "high_share": 51.3,
+   "share_of_national": 0.22
+  },
+  {
+   "code": "G6V2S",
+   "name": "North London NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 37.3,
+   "high": 0.3,
+   "high_share": 0.9,
+   "share_of_national": 0.22
+  },
+  {
+   "code": "RL1",
+   "name": "THE Robert Jones and Agnes Hunt Orthopaedic Hospital NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 36.6,
+   "high": 1.9,
+   "high_share": 5.2,
+   "share_of_national": 0.21
+  },
+  {
+   "code": "RXL",
+   "name": "Blackpool Teaching Hospitals NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 34.2,
+   "high": 2.6,
+   "high_share": 7.6,
+   "share_of_national": 0.2
+  },
+  {
+   "code": "RD8",
+   "name": "Milton Keynes University Hospital NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 33.9,
+   "high": 7.4,
+   "high_share": 21.7,
+   "share_of_national": 0.2
+  },
+  {
+   "code": "RAN",
+   "name": "Royal National Orthopaedic Hospital NHS Trust",
+   "type": "nhs_trust",
+   "backlog": 33.2,
+   "high": 6.2,
+   "high_share": 18.8,
+   "share_of_national": 0.19
+  },
+  {
+   "code": "RBK",
+   "name": "Walsall Healthcare NHS Trust",
+   "type": "nhs_trust",
+   "backlog": 32.0,
+   "high": 2.3,
+   "high_share": 7.2,
+   "share_of_national": 0.18
+  },
+  {
+   "code": "RWK",
+   "name": "East London NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 31.6,
+   "high": 8.0,
+   "high_share": 25.2,
+   "share_of_national": 0.18
+  },
+  {
+   "code": "RM1",
+   "name": "Norfolk and Norwich University Hospitals NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 30.5,
+   "high": 10.6,
+   "high_share": 34.7,
+   "share_of_national": 0.18
+  },
+  {
+   "code": "RYY",
+   "name": "Kent Community Health NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 30.1,
+   "high": 2.7,
+   "high_share": 9.1,
+   "share_of_national": 0.17
+  },
+  {
+   "code": "RRU",
+   "name": "London Ambulance Service NHS Trust",
+   "type": "nhs_trust",
+   "backlog": 29.9,
+   "high": 0.0,
+   "high_share": 0.0,
+   "share_of_national": 0.17
+  },
+  {
+   "code": "RPG",
+   "name": "Oxleas NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 29.8,
+   "high": 18.7,
+   "high_share": 62.8,
+   "share_of_national": 0.17
+  },
+  {
+   "code": "RV9",
+   "name": "Humber Teaching NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 28.9,
+   "high": 0.1,
+   "high_share": 0.4,
+   "share_of_national": 0.17
+  },
+  {
+   "code": "RXV",
+   "name": "Greater Manchester Mental Health NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 28.8,
+   "high": 0.0,
+   "high_share": 0.0,
+   "share_of_national": 0.17
+  },
+  {
+   "code": "RQM",
+   "name": "Chelsea and Westminster Hospital NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 28.7,
+   "high": 0.0,
+   "high_share": 0.0,
+   "share_of_national": 0.17
+  },
+  {
+   "code": "RT2",
+   "name": "Pennine Care NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 27.7,
+   "high": 1.1,
+   "high_share": 4.0,
+   "share_of_national": 0.16
+  },
+  {
+   "code": "RT5",
+   "name": "Leicestershire Partnership NHS Trust",
+   "type": "nhs_trust",
+   "backlog": 27.6,
+   "high": 6.8,
+   "high_share": 24.4,
+   "share_of_national": 0.16
+  },
+  {
+   "code": "RW4",
+   "name": "Mersey Care NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 27.1,
+   "high": 0.0,
+   "high_share": 0.0,
+   "share_of_national": 0.16
+  },
+  {
+   "code": "RN7",
+   "name": "Dartford and Gravesham NHS Trust",
+   "type": "nhs_trust",
+   "backlog": 25.8,
+   "high": 23.7,
+   "high_share": 91.9,
+   "share_of_national": 0.15
+  },
+  {
+   "code": "RFF",
+   "name": "Barnsley Hospital NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 25.3,
+   "high": 2.8,
+   "high_share": 11.2,
+   "share_of_national": 0.15
+  },
+  {
+   "code": "RW5",
+   "name": "Lancashire & South Cumbria NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 25.3,
+   "high": 2.1,
+   "high_share": 8.3,
+   "share_of_national": 0.15
+  },
+  {
+   "code": "RX9",
+   "name": "East Midlands Ambulance Service NHS Trust",
+   "type": "nhs_trust",
+   "backlog": 24.0,
+   "high": 1.0,
+   "high_share": 4.3,
+   "share_of_national": 0.14
+  },
+  {
+   "code": "RKB",
+   "name": "University Hospitals Coventry and Warwickshire NHS Trust",
+   "type": "nhs_trust",
+   "backlog": 23.8,
+   "high": 0.3,
+   "high_share": 1.1,
+   "share_of_national": 0.14
+  },
+  {
+   "code": "RY8",
+   "name": "Derbyshire Community Health Services NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 22.3,
+   "high": 1.4,
+   "high_share": 6.3,
+   "share_of_national": 0.13
+  },
+  {
+   "code": "RY3",
+   "name": "Norfolk Community Health and Care NHS Trust",
+   "type": "nhs_trust",
+   "backlog": 21.8,
+   "high": 0.4,
+   "high_share": 1.8,
+   "share_of_national": 0.13
+  },
+  {
+   "code": "RPC",
+   "name": "Queen Victoria Hospital NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 21.4,
+   "high": 6.8,
+   "high_share": 31.8,
+   "share_of_national": 0.12
+  },
+  {
+   "code": "RWV",
+   "name": "Devon Partnership NHS Trust",
+   "type": "nhs_trust",
+   "backlog": 21.1,
+   "high": 0.0,
+   "high_share": 0.1,
+   "share_of_national": 0.12
+  },
+  {
+   "code": "RVN",
+   "name": "Avon and Wiltshire Mental Health Partnership NHS Trust",
+   "type": "nhs_trust",
+   "backlog": 20.1,
+   "high": 0.8,
+   "high_share": 4.0,
+   "share_of_national": 0.12
+  },
+  {
+   "code": "RBN",
+   "name": "Mersey and West Lancashire Teaching Hospitals NHS Trust",
+   "type": "nhs_trust",
+   "backlog": 20.0,
+   "high": 0.6,
+   "high_share": 2.9,
+   "share_of_national": 0.12
+  },
+  {
+   "code": "RFR",
+   "name": "THE Rotherham NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 19.9,
+   "high": 0.1,
+   "high_share": 0.3,
+   "share_of_national": 0.11
+  },
+  {
+   "code": "RXX",
+   "name": "Surrey and Borders Partnership NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 19.8,
+   "high": 0.0,
+   "high_share": 0.0,
+   "share_of_national": 0.11
+  },
+  {
+   "code": "RX7",
+   "name": "North West Ambulance Service NHS Trust",
+   "type": "nhs_trust",
+   "backlog": 19.5,
+   "high": 0.1,
+   "high_share": 0.7,
+   "share_of_national": 0.11
+  },
+  {
+   "code": "RXT",
+   "name": "Birmingham and Solihull Mental Health NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 18.8,
+   "high": 0.3,
+   "high_share": 1.4,
+   "share_of_national": 0.11
+  },
+  {
+   "code": "RBV",
+   "name": "THE Christie NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 18.0,
+   "high": 0.3,
+   "high_share": 1.4,
+   "share_of_national": 0.1
+  },
+  {
+   "code": "RXE",
+   "name": "Rotherham Doncaster and South Humber NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 17.9,
+   "high": 0.0,
+   "high_share": 0.0,
+   "share_of_national": 0.1
+  },
+  {
+   "code": "TAH",
+   "name": "Sheffield Health Partnership University NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 17.6,
+   "high": 2.2,
+   "high_share": 12.6,
+   "share_of_national": 0.1
+  },
+  {
+   "code": "RJN",
+   "name": "East Cheshire NHS Trust",
+   "type": "nhs_trust",
+   "backlog": 17.0,
+   "high": 0.5,
+   "high_share": 2.8,
+   "share_of_national": 0.1
+  },
+  {
+   "code": "RLT",
+   "name": "George Eliot Hospital NHS Trust",
+   "type": "nhs_trust",
+   "backlog": 17.0,
+   "high": 0.9,
+   "high_share": 5.5,
+   "share_of_national": 0.1
+  },
+  {
+   "code": "RYV",
+   "name": "Cambridgeshire Community Services Nhs Trust",
+   "type": "",
+   "backlog": 16.8,
+   "high": 4.0,
+   "high_share": 23.7,
+   "share_of_national": 0.1
+  },
+  {
+   "code": "RYC",
+   "name": "East of England Ambulance Service NHS Trust",
+   "type": "nhs_trust",
+   "backlog": 16.8,
+   "high": 3.8,
+   "high_share": 22.9,
+   "share_of_national": 0.1
+  },
+  {
+   "code": "RXY",
+   "name": "Kent and Medway Mental Health NHS Trust",
+   "type": "nhs_trust",
+   "backlog": 16.0,
+   "high": 0.2,
+   "high_share": 1.4,
+   "share_of_national": 0.09
+  },
+  {
+   "code": "RYF",
+   "name": "South Western Ambulance Service NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 16.0,
+   "high": 2.4,
+   "high_share": 14.8,
+   "share_of_national": 0.09
+  },
+  {
+   "code": "RDR",
+   "name": "Sussex Community NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 16.0,
+   "high": 0.0,
+   "high_share": 0.0,
+   "share_of_national": 0.09
+  },
+  {
+   "code": "RX3",
+   "name": "Tees, ESK and Wear Valleys NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 15.5,
+   "high": 13.3,
+   "high_share": 85.8,
+   "share_of_national": 0.09
+  },
+  {
+   "code": "RBQ",
+   "name": "Liverpool Heart and Chest Hospital NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 15.1,
+   "high": 3.7,
+   "high_share": 24.5,
+   "share_of_national": 0.09
+  },
+  {
+   "code": "RP7",
+   "name": "Lincolnshire Partnership NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 14.7,
+   "high": 0.3,
+   "high_share": 2.1,
+   "share_of_national": 0.08
+  },
+  {
+   "code": "RP4",
+   "name": "Great Ormond Street Hospital for Children NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 14.5,
+   "high": 0.1,
+   "high_share": 0.4,
+   "share_of_national": 0.08
+  },
+  {
+   "code": "RX8",
+   "name": "Yorkshire Ambulance Service NHS Trust",
+   "type": "nhs_trust",
+   "backlog": 14.1,
+   "high": 0.2,
+   "high_share": 1.2,
+   "share_of_national": 0.08
+  },
+  {
+   "code": "RXM",
+   "name": "Derbyshire Healthcare NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 13.2,
+   "high": 0.4,
+   "high_share": 2.7,
+   "share_of_national": 0.08
+  },
+  {
+   "code": "RTQ",
+   "name": "Gloucestershire Health and Care NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 12.8,
+   "high": 0.0,
+   "high_share": 0.3,
+   "share_of_national": 0.07
+  },
+  {
+   "code": "RXG",
+   "name": "South West Yorkshire Partnership NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 12.0,
+   "high": 3.2,
+   "high_share": 26.5,
+   "share_of_national": 0.07
+  },
+  {
+   "code": "RMY",
+   "name": "Norfolk and Suffolk NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 11.6,
+   "high": 0.0,
+   "high_share": 0.3,
+   "share_of_national": 0.07
+  },
+  {
+   "code": "TAJ",
+   "name": "Black Country Healthcare NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 11.2,
+   "high": 8.4,
+   "high_share": 74.7,
+   "share_of_national": 0.06
+  },
+  {
+   "code": "RX4",
+   "name": "Cumbria, Northumberland, Tyne and Wear NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 11.0,
+   "high": 2.9,
+   "high_share": 26.5,
+   "share_of_national": 0.06
+  },
+  {
+   "code": "REP",
+   "name": "Liverpool Women'S NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 10.8,
+   "high": 0.0,
+   "high_share": 0.0,
+   "share_of_national": 0.06
+  },
+  {
+   "code": "RNK",
+   "name": "Tavistock And Portman Nhs Foundation Trust",
+   "type": "",
+   "backlog": 10.4,
+   "high": 0.1,
+   "high_share": 0.6,
+   "share_of_national": 0.06
+  },
+  {
+   "code": "RET",
+   "name": "THE Walton Centre NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 10.2,
+   "high": 0.0,
+   "high_share": 0.0,
+   "share_of_national": 0.06
+  },
+  {
+   "code": "RQY",
+   "name": "South West London and ST George'S Mental Health NHS Trust",
+   "type": "nhs_trust",
+   "backlog": 9.6,
+   "high": 0.0,
+   "high_share": 0.0,
+   "share_of_national": 0.06
+  },
+  {
+   "code": "RBS",
+   "name": "Alder HEY Children'S NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 8.5,
+   "high": 2.0,
+   "high_share": 23.5,
+   "share_of_national": 0.05
+  },
+  {
+   "code": "RT1",
+   "name": "Cambridgeshire and Peterborough NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 8.5,
+   "high": 2.0,
+   "high_share": 23.0,
+   "share_of_national": 0.05
+  },
+  {
+   "code": "RN3",
+   "name": "Great Western Hospitals NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 8.2,
+   "high": 0.2,
+   "high_share": 2.7,
+   "share_of_national": 0.05
+  },
+  {
+   "code": "R1D",
+   "name": "Shropshire Community Health NHS Trust",
+   "type": "nhs_trust",
+   "backlog": 8.2,
+   "high": 0.0,
+   "high_share": 0.2,
+   "share_of_national": 0.05
+  },
+  {
+   "code": "RGD",
+   "name": "Leeds and York Partnership NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 8.0,
+   "high": 0.0,
+   "high_share": 0.5,
+   "share_of_national": 0.05
+  },
+  {
+   "code": "RYD",
+   "name": "South East Coast Ambulance Service NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 7.3,
+   "high": 0.1,
+   "high_share": 0.9,
+   "share_of_national": 0.04
+  },
+  {
+   "code": "RRJ",
+   "name": "THE Royal Orthopaedic Hospital NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 7.0,
+   "high": 0.0,
+   "high_share": 0.0,
+   "share_of_national": 0.04
+  },
+  {
+   "code": "RYW",
+   "name": "Birmingham Community Healthcare NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 6.0,
+   "high": 0.0,
+   "high_share": 0.0,
+   "share_of_national": 0.03
+  },
+  {
+   "code": "RYX",
+   "name": "Central London Community Healthcare NHS Trust",
+   "type": "nhs_trust",
+   "backlog": 6.0,
+   "high": 0.0,
+   "high_share": 0.0,
+   "share_of_national": 0.03
+  },
+  {
+   "code": "RP6",
+   "name": "Moorfields EYE Hospital NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 5.9,
+   "high": 0.1,
+   "high_share": 1.5,
+   "share_of_national": 0.03
+  },
+  {
+   "code": "RXA",
+   "name": "Cheshire and Wirral Partnership NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 5.5,
+   "high": 0.8,
+   "high_share": 14.5,
+   "share_of_national": 0.03
+  },
+  {
+   "code": "RJ8",
+   "name": "Cornwall Partnership NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 4.9,
+   "high": 0.1,
+   "high_share": 1.8,
+   "share_of_national": 0.03
+  },
+  {
+   "code": "RAT",
+   "name": "North East London NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 4.6,
+   "high": 0.0,
+   "high_share": 0.0,
+   "share_of_national": 0.03
+  },
+  {
+   "code": "RWR",
+   "name": "Hertfordshire Partnership University NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 4.4,
+   "high": 3.4,
+   "high_share": 76.6,
+   "share_of_national": 0.03
+  },
+  {
+   "code": "RY6",
+   "name": "Leeds Community Healthcare NHS Trust",
+   "type": "nhs_trust",
+   "backlog": 4.3,
+   "high": 0.0,
+   "high_share": 0.0,
+   "share_of_national": 0.02
+  },
+  {
+   "code": "RLQ",
+   "name": "WYE Valley NHS Trust",
+   "type": "nhs_trust",
+   "backlog": 3.9,
+   "high": 0.6,
+   "high_share": 16.6,
+   "share_of_national": 0.02
+  },
+  {
+   "code": "RWX",
+   "name": "Berkshire Healthcare NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 3.6,
+   "high": 0.0,
+   "high_share": 0.0,
+   "share_of_national": 0.02
+  },
+  {
+   "code": "RLY",
+   "name": "North Staffordshire Combined Healthcare NHS Trust",
+   "type": "nhs_trust",
+   "backlog": 3.0,
+   "high": 0.3,
+   "high_share": 10.2,
+   "share_of_national": 0.02
+  },
+  {
+   "code": "RX6",
+   "name": "North East Ambulance Service NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 2.9,
+   "high": 0.7,
+   "high_share": 24.6,
+   "share_of_national": 0.02
+  },
+  {
+   "code": "RHU",
+   "name": "Portsmouth Hospitals University NHS Trust",
+   "type": "nhs_trust",
+   "backlog": 2.5,
+   "high": 0.0,
+   "high_share": 0.0,
+   "share_of_national": 0.01
+  },
+  {
+   "code": "RP1",
+   "name": "Northamptonshire Healthcare NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 2.4,
+   "high": 0.0,
+   "high_share": 0.0,
+   "share_of_national": 0.01
+  },
+  {
+   "code": "RY4",
+   "name": "Hertfordshire Community NHS Trust",
+   "type": "nhs_trust",
+   "backlog": 1.4,
+   "high": 0.0,
+   "high_share": 0.0,
+   "share_of_national": 0.01
+  },
+  {
+   "code": "RY2",
+   "name": "Bridgewater Community Healthcare Nhs Foundation Trust",
+   "type": "",
+   "backlog": 0.7,
+   "high": 0.0,
+   "high_share": 0.0,
+   "share_of_national": 0.0
+  },
+  {
+   "code": "RY5",
+   "name": "Lincolnshire Community Health Services NHS Trust",
+   "type": "nhs_trust",
+   "backlog": 0.6,
+   "high": 0.0,
+   "high_share": 0.7,
+   "share_of_national": 0.0
+  },
+  {
+   "code": "RY7",
+   "name": "Wirral Community Health and Care NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 0.3,
+   "high": 0.2,
+   "high_share": 53.8,
+   "share_of_national": 0.0
+  },
+  {
+   "code": "RYA",
+   "name": "West Midlands Ambulance Service University NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 0.2,
+   "high": 0.0,
+   "high_share": 0.0,
+   "share_of_national": 0.0
+  },
+  {
+   "code": "RGM",
+   "name": "Royal Papworth Hospital NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 0.0,
+   "high": 0.0,
+   "high_share": null,
+   "share_of_national": 0.0
+  },
+  {
+   "code": "RK5",
+   "name": "Sherwood Forest Hospitals NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 0.0,
+   "high": 0.0,
+   "high_share": null,
+   "share_of_national": 0.0
+  },
+  {
+   "code": "RNA",
+   "name": "THE Dudley Group NHS Foundation Trust",
+   "type": "nhs_trust",
+   "backlog": 0.0,
+   "high": 0.0,
+   "high_share": null,
+   "share_of_national": 0.0
+  }
+ ],
+ "not_held": [
+  {
+   "key": "missing",
+   "label": "Trusts with no ERIC backlog figure",
+   "why": "Not held. ERIC publishes only the trusts that returned the collection."
+  }
+ ],
+ "limits": [
+  "A backlog figure is not a bill that must be paid this year. It is an estimate of the cost to clear work that is already overdue.",
+  "It is not a measure of how unsafe a building is. The risk categories are an assessment, not an inspection finding.",
+  "The figure covers buildings and fixed equipment. It does not cover equipment, digital systems or staff.",
+  "Trusts assess their own estate. Two similar buildings can carry different figures.",
+  "ERIC is one year. It does not show whether the backlog is rising or falling at a trust."
+ ]
+}

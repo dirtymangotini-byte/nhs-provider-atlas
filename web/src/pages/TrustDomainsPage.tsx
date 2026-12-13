@@ -169,7 +169,7 @@ export function TrustDomainsPage() {
               {data.financial_override.fetched
                 ? ` · fetched ${data.financial_override.fetched}`
                 : ''}
-              . <Link to="/finance">See the rule and the peer table</Link>.
+              . <Link to="/finance/oversight">See the rule and the peer table</Link>.
             </>
           )}
         </p>

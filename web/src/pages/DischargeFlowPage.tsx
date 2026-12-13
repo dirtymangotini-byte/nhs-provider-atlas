@@ -117,7 +117,7 @@ export function DischargeFlowPage() {
   if (isPending) {
     return (
       <div className="container page">
-        <p className="eyebrow">Discharge and bed flow</p>
+        <p className="eyebrow">2026/27 programme</p>
         <p className="lede">Loading the discharge figures…</p>
       </div>
     );
@@ -126,7 +126,7 @@ export function DischargeFlowPage() {
   if (isError || !data) {
     return (
       <div className="container page">
-        <p className="eyebrow">Discharge and bed flow</p>
+        <p className="eyebrow">2026/27 programme</p>
         <h1 className="display">The discharge file is not available.</h1>
         <p className="lede">Rebuild the public data and run the programme export.</p>
       </div>
@@ -136,7 +136,7 @@ export function DischargeFlowPage() {
   return (
     <div className="container page dis-page">
       <header className="page-head">
-        <p className="eyebrow">Discharge and bed flow</p>
+        <p className="eyebrow">2026/27 programme</p>
         <h1 className="display">Where delayed discharge holds a bed</h1>
         <p className="lede">
           Bed days lost to delayed discharge, the share of discharges that are late, and the cost

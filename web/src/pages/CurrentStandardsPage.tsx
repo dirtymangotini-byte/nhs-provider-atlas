@@ -94,7 +94,7 @@ export function CurrentStandardsPage() {
   return (
     <div className="container page std27-page">
       <header className="page-head">
-        <p className="eyebrow">2026/27 floors</p>
+        <p className="eyebrow">2026/27 programme</p>
         <h1 className="display">How far is each trust from the 2026/27 floor?</h1>
         <p className="lede">
           The 2026/27 planning framework sets a floor for each of these measures. Below, every

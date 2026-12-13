@@ -1,0 +1,111 @@
+.p3-source {
+  margin: 0 0 1.25rem;
+  max-width: 62rem;
+}
+
+.p3-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1rem;
+  margin: 0 0 1.75rem;
+}
+
+.p3-card {
+  border: 1px solid var(--rule, #d8d5cc);
+  border-radius: 0.25rem;
+  padding: 1rem;
+  background: var(--paper, #fff);
+  min-width: 0;
+}
+
+.p3-card .eyebrow {
+  margin: 0 0 0.35rem;
+}
+
+.p3-card-value {
+  font-family: var(--display, Georgia, serif);
+  font-size: 1.9rem;
+  line-height: 1.05;
+  margin: 0 0 0.35rem;
+}
+
+.p3-card-note {
+  margin: 0;
+  color: var(--muted, #5f5c55);
+  font-size: 0.85rem;
+}
+
+.p3-note {
+  border-left: 3px solid var(--accent, #0b6b5b);
+  padding: 0.6rem 0.8rem;
+  margin: 0 0 1.25rem;
+  background: var(--wash, #f4f2ec);
+  max-width: 60rem;
+}
+
+.p3-section {
+  margin: 0 0 2rem;
+}
+
+.p3-section h2 {
+  margin: 0 0 0.35rem;
+}
+
+.p3-section .fine {
+  margin: 0 0 0.75rem;
+  max-width: 55rem;
+}
+
+.p3-table {
+  min-width: 48rem;
+}
+
+.p3-table th,
+.p3-table td {
+  vertical-align: top;
+}
+
+.p3-nowrap {
+  white-space: nowrap;
+}
+
+.p3-caption {
+  text-align: left;
+  padding: 0 0 0.5rem;
+  color: var(--muted, #5f5c55);
+  font-size: 0.85rem;
+}
+
+.p3-bad {
+  color: var(--bad, #8a1f1f);
+}
+
+.p3-good {
+  color: var(--good, #0b6b5b);
+}
+
+.p3-limits {
+  border-top: 1px solid var(--rule, #d8d5cc);
+  padding-top: 1rem;
+  margin-top: 1rem;
+}
+
+.p3-limits h2 {
+  margin: 0 0 0.5rem;
+}
+
+.p3-limits ul {
+  margin: 0;
+  padding-left: 1.2rem;
+  max-width: 55rem;
+}
+
+.p3-limits li {
+  margin: 0 0 0.5rem;
+}
+
+@media (max-width: 560px) {
+  .p3-card-value {
+    font-size: 1.55rem;
+  }
+}
