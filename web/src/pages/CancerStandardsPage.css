@@ -1,0 +1,159 @@
+.cs-page {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(28px, 4vw, 44px);
+}
+
+.cs-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  border-top: 1px solid var(--ink);
+  padding-top: var(--space-3);
+}
+
+.cs-card {
+  border: 1px solid var(--rule);
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.cs-card-title {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  font-weight: 600;
+}
+
+.cs-card-value {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(30px, 4vw, 42px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.cs-card-line {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.cs-card-source {
+  margin: 0;
+  font-size: 12px;
+  color: var(--ink-3);
+  overflow-wrap: anywhere;
+}
+
+.cs-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  border-top: 1px solid var(--rule);
+  padding-top: var(--space-3);
+  min-width: 0;
+}
+
+.cs-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  flex-wrap: wrap;
+}
+
+.cs-title {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: var(--text-xl);
+  line-height: 1.14;
+  letter-spacing: -0.012em;
+  margin: 0;
+}
+
+.cs-count {
+  margin: 0;
+  max-width: 52ch;
+}
+
+.cs-table th {
+  white-space: normal;
+  vertical-align: bottom;
+}
+
+.cs-table td,
+.cs-table th {
+  padding-right: 12px;
+}
+
+.cs-nowrap {
+  white-space: nowrap;
+}
+
+.cs-table .evidence-trigger {
+  margin-left: 6px;
+}
+
+.cs-caption {
+  caption-side: top;
+  text-align: left;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  font-weight: 600;
+  padding: 0 0 8px;
+}
+
+.cs-note {
+  margin: 0;
+  max-width: 78ch;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.cs-limits ul {
+  max-width: 78ch;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 0;
+}
+
+.cs-limits li {
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.cs-source {
+  margin: 0;
+  max-width: 90ch;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 900px) {
+  .cs-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .cs-table {
+    font-size: 12px;
+  }
+
+  .cs-caption {
+    font-size: 9px;
+  }
+
+  .cs-card {
+    padding: var(--space-2);
+  }
+}

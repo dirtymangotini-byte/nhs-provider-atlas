@@ -56,6 +56,10 @@ export const CHANGELOG: ChangelogEntry[] = [
     version: '1.14',
     text: '2026/27 floors and patient flow: the published 2026/27 floors with each trust gap and the monthly improvement needed, the November corridor care collection with the published A to D groups, and discharge bed days with the NAO method. Missing measures say so.',
   },
+  {
+    version: '1.15',
+    text: 'Winter and access: the same winter week against last year and the three-year range, DM01 six-week gaps by diagnostic test, the 28, 31 and 62-day cancer standards side by side, and ambulance handovers with the 60-minute rule and a 45-minute line.',
+  },
 ];
 
 export function buildDateLabel(iso: string): string {

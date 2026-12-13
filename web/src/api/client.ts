@@ -1,6 +1,12 @@
 import { APP_VERSION } from '../lib/version';
 import type { CorridorCare, DischargeFlow, Standards2027 } from './programme-types';
 import type {
+  CancerStandards,
+  DiagnosticsTests,
+  HandoverDelays,
+  WinterWeek,
+} from './programme2-types';
+import type {
   BriefingsPayload,
   CapacityPayload,
   Catchments,
@@ -312,6 +318,22 @@ export async function fetchCorridorCare(): Promise<CorridorCare> {
 
 export async function fetchDischargeFlow(): Promise<DischargeFlow> {
   return getJson<DischargeFlow>(`${PUBLIC_BASE}discharge-flow.json?v=${APP_VERSION}`);
+}
+
+export async function fetchWinterWeek(): Promise<WinterWeek> {
+  return getJson<WinterWeek>(`${PUBLIC_BASE}winter-week.json?v=${APP_VERSION}`);
+}
+
+export async function fetchDiagnosticsTests(): Promise<DiagnosticsTests> {
+  return getJson<DiagnosticsTests>(`${PUBLIC_BASE}diagnostics-tests.json?v=${APP_VERSION}`);
+}
+
+export async function fetchCancerStandards(): Promise<CancerStandards> {
+  return getJson<CancerStandards>(`${PUBLIC_BASE}cancer-standards.json?v=${APP_VERSION}`);
+}
+
+export async function fetchHandoverDelays(): Promise<HandoverDelays> {
+  return getJson<HandoverDelays>(`${PUBLIC_BASE}handover-delays.json?v=${APP_VERSION}`);
 }
 
 export async function fetchExceptions(): Promise<ExceptionsPayload> {

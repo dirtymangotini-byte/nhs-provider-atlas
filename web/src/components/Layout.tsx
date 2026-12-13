@@ -24,6 +24,10 @@ const NAV_GROUPS = [
       ['Standards floors', '/standards-2027'],
       ['Corridor care', '/corridor-care'],
       ['Discharge flow', '/discharge-flow'],
+      ['Winter week', '/winter-week'],
+      ['Diagnostic tests', '/diagnostics-tests'],
+      ['Cancer standards', '/cancer-standards'],
+      ['Handover delays', '/handover-delays'],
     ],
   },
   {

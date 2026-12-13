@@ -20,6 +20,10 @@ import { CorridorCarePage } from './pages/CorridorCarePage';
 import { CoveragePage } from './pages/CoveragePage';
 import { CurrentStandardsPage } from './pages/CurrentStandardsPage';
 import { DischargeFlowPage } from './pages/DischargeFlowPage';
+import { WinterWeekPage } from './pages/WinterWeekPage';
+import { DiagnosticsTestsPage } from './pages/DiagnosticsTestsPage';
+import { CancerStandardsPage } from './pages/CancerStandardsPage';
+import { HandoverDelaysPage } from './pages/HandoverDelaysPage';
 import { DocsPage } from './pages/DocsPage';
 import { DownloadsPage } from './pages/DownloadsPage';
 import { EvidencePage } from './pages/EvidencePage';
@@ -122,6 +126,10 @@ export function App() {
         <Route path="standards-2027" element={<CurrentStandardsPage />} />
         <Route path="corridor-care" element={<CorridorCarePage />} />
         <Route path="discharge-flow" element={<DischargeFlowPage />} />
+        <Route path="winter-week" element={<WinterWeekPage />} />
+        <Route path="diagnostics-tests" element={<DiagnosticsTestsPage />} />
+        <Route path="cancer-standards" element={<CancerStandardsPage />} />
+        <Route path="handover-delays" element={<HandoverDelaysPage />} />
         <Route path="postcode" element={<PostcodePage />} />
         <Route path="downloads" element={<DownloadsPage />} />
         <Route path="manifest" element={<ManifestPage />} />

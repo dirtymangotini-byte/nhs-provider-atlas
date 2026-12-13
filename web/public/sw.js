@@ -12,7 +12,7 @@
  */
 
 const CACHE_PREFIX = 'atlas-runtime-';
-const CACHE_NAME = 'atlas-runtime-v1.14.0';
+const CACHE_NAME = 'atlas-runtime-v1.15.0';
 const CLEAR_MESSAGE = 'CLEAR_ATLAS_CACHE';
 const CLEARED_MESSAGE = 'ATLAS_CACHE_CLEARED';
 

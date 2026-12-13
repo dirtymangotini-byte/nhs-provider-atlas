@@ -1,0 +1,125 @@
+.wnt-source {
+  margin: 0 0 1.5rem;
+  max-width: 60rem;
+}
+
+.wnt-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1rem;
+  margin: 0 0 2rem;
+}
+
+.wnt-card {
+  border: 1px solid var(--rule, #d8d5cc);
+  border-radius: 0.25rem;
+  padding: 1rem;
+  background: var(--paper, #fff);
+  min-width: 0;
+}
+
+.wnt-card .eyebrow {
+  margin: 0 0 0.35rem;
+}
+
+.wnt-card-value {
+  font-family: var(--display, Georgia, serif);
+  font-size: 2rem;
+  line-height: 1.05;
+  margin: 0 0 0.75rem;
+}
+
+.wnt-card-list {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0 0 0.85rem;
+  font-size: 0.9rem;
+}
+
+.wnt-card-list div {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.1rem;
+}
+
+.wnt-card-list dt {
+  color: var(--muted, #5f5c55);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.wnt-card-list dd {
+  margin: 0;
+}
+
+.wnt-section {
+  margin: 0 0 2.25rem;
+}
+
+.wnt-section-head {
+  margin: 0 0 0.75rem;
+}
+
+.wnt-section-head h2 {
+  margin: 0 0 0.25rem;
+}
+
+.wnt-section-head .fine {
+  margin: 0;
+  max-width: 52rem;
+}
+
+.wnt-note {
+  border-left: 3px solid var(--accent, #0b6b5b);
+  padding: 0.5rem 0.75rem;
+  margin: 0 0 0.75rem;
+  background: var(--wash, #f4f2ec);
+  max-width: 52rem;
+}
+
+.wnt-table {
+  min-width: 46rem;
+}
+
+.wnt-table th,
+.wnt-table td {
+  vertical-align: top;
+}
+
+.wnt-nowrap {
+  white-space: nowrap;
+}
+
+.wnt-caption {
+  text-align: left;
+  padding: 0 0 0.5rem;
+  color: var(--muted, #5f5c55);
+  font-size: 0.85rem;
+}
+
+.wnt-limits {
+  border-top: 1px solid var(--rule, #d8d5cc);
+  padding-top: 1rem;
+  margin-top: 1rem;
+}
+
+.wnt-limits h2 {
+  margin: 0 0 0.5rem;
+}
+
+.wnt-limits ul {
+  margin: 0;
+  padding-left: 1.2rem;
+  max-width: 52rem;
+}
+
+.wnt-limits li {
+  margin: 0 0 0.5rem;
+}
+
+@media (max-width: 560px) {
+  .wnt-card-value {
+    font-size: 1.6rem;
+  }
+}
