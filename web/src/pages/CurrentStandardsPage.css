@@ -1,0 +1,131 @@
+.std27-page {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(28px, 4vw, 44px);
+}
+
+.std27-controls {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px 24px;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--ink);
+  padding-top: var(--space-3);
+}
+
+.std27-controls .field {
+  flex: 0 1 360px;
+  max-width: 100%;
+}
+
+.std27-target {
+  margin: 0;
+}
+
+.std27-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  border-top: 1px solid var(--rule);
+  padding-top: var(--space-3);
+}
+
+.std27-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 20px;
+  flex-wrap: wrap;
+}
+
+.std27-title {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: var(--text-xl);
+  line-height: 1.14;
+  letter-spacing: -0.012em;
+  margin: 0;
+}
+
+.std27-source {
+  max-width: 78ch;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.std27-caption {
+  caption-side: top;
+  text-align: left;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  font-weight: 600;
+  padding: 0 0 8px;
+}
+
+.std27-table .table-wrap {
+  max-width: 100%;
+}
+
+.std27-table th {
+  white-space: normal;
+  vertical-align: bottom;
+}
+
+.std27-nowrap {
+  white-space: nowrap;
+}
+
+.std27-table tr.std27-met td {
+  background: var(--accent-soft);
+}
+
+.std27-not-held {
+  border: 1px solid var(--ink);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 74ch;
+}
+
+.std27-not-held p {
+  margin: 0;
+}
+
+.std27-limits {
+  border-top: 1px solid var(--ink);
+  padding-top: var(--space-3);
+}
+
+.std27-limits ul {
+  max-width: 78ch;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.std27-limits li {
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+@media (max-width: 720px) {
+  .std27-controls .field {
+    flex: 1 1 100%;
+  }
+
+  .std27-table .results-table {
+    font-size: 12px;
+  }
+
+  .std27-caption {
+    font-size: 9px;
+  }
+
+  .std27-not-held {
+    padding: var(--space-3);
+  }
+}

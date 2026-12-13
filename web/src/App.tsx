@@ -16,7 +16,10 @@ import { CapacityPage } from './pages/CapacityPage';
 import { CouplingPage } from './pages/CouplingPage';
 import { CommunityPage } from './pages/CommunityPage';
 import { ComparePage } from './pages/ComparePage';
+import { CorridorCarePage } from './pages/CorridorCarePage';
 import { CoveragePage } from './pages/CoveragePage';
+import { CurrentStandardsPage } from './pages/CurrentStandardsPage';
+import { DischargeFlowPage } from './pages/DischargeFlowPage';
 import { DocsPage } from './pages/DocsPage';
 import { DownloadsPage } from './pages/DownloadsPage';
 import { EvidencePage } from './pages/EvidencePage';
@@ -116,6 +119,9 @@ export function App() {
         <Route path="watch" element={<WatchPage />} />
         <Route path="international" element={<InternationalPage />} />
         <Route path="standards" element={<StandardsPage />} />
+        <Route path="standards-2027" element={<CurrentStandardsPage />} />
+        <Route path="corridor-care" element={<CorridorCarePage />} />
+        <Route path="discharge-flow" element={<DischargeFlowPage />} />
         <Route path="postcode" element={<PostcodePage />} />
         <Route path="downloads" element={<DownloadsPage />} />
         <Route path="manifest" element={<ManifestPage />} />

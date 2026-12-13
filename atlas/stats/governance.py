@@ -190,6 +190,28 @@ def metric_entries(public_dir: Path, meta: dict[str, Any], atlas: dict[str, str]
                 "atlas": atlas,
                 "manifest_entry": "data/nof.json",
             }
+    registry_path = public_dir / "programme-metrics.json"
+    if registry_path.exists():
+        registry = json.loads(registry_path.read_text(encoding="utf-8"))
+        for metric in registry.get("metrics", []):
+            key = metric.get("id")
+            if not key or key in entries:
+                continue
+            entries[key] = {
+                "id": key,
+                "name": metric.get("name") or key,
+                "unit": metric.get("unit") or "not stated",
+                "numerator": metric.get("numerator") or key,
+                "denominator": metric.get("denominator") or "Not stated in the source; see the source publication.",
+                "source_publication": metric.get("source_publication") or "NHS England",
+                "source_url": metric.get("source_url") or "",
+                "period": metric.get("period") or "No period: metric not held",
+                "fetched_at": atlas["built_at"],
+                "transform": TRANSFORM,
+                "suppression": SUPPRESSION,
+                "atlas": atlas,
+                "manifest_entry": metric.get("manifest_entry") or "data/index.json",
+            }
     return sorted(entries.values(), key=lambda row: row["id"])
 
 

@@ -1,0 +1,168 @@
+.corr-warning {
+  border-left: 3px solid var(--accent);
+  background: var(--paper-2);
+  padding: 10px 14px;
+  margin: var(--space-4) 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.corr-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+  margin: var(--space-4) 0;
+}
+
+.corr-stat {
+  background: var(--paper);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-start;
+}
+
+.corr-stat .label {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.corr-stat b {
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 1;
+}
+
+.corr-stat .fine {
+  line-height: 1.4;
+}
+
+.corr-stat .evidence-trigger {
+  margin-top: 4px;
+}
+
+.corr-caption {
+  caption-side: top;
+  text-align: left;
+  color: var(--muted);
+  font-size: 12px;
+  padding: 0 0 8px;
+  line-height: 1.45;
+}
+
+.corr-table {
+  min-width: 820px;
+}
+
+.corr-table td,
+.corr-table th,
+.corr-group-table td,
+.corr-group-table th,
+.corr-history-table td,
+.corr-history-table th {
+  vertical-align: top;
+}
+
+.corr-filter {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: var(--space-4) 0 10px;
+}
+
+.corr-filter .field {
+  min-width: 220px;
+}
+
+.corr-not-held,
+.corr-limits {
+  margin: var(--space-5) 0;
+}
+
+.corr-not-held ul,
+.corr-limits ul {
+  margin: 8px 0 0;
+  padding-left: 20px;
+}
+
+.corr-not-held li,
+.corr-limits li {
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+.corr-foot {
+  border-top: 1px solid var(--rule);
+  padding-top: 10px;
+}
+
+@media (max-width: 980px) {
+  .corr-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .corr-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .corr-stat b {
+    font-size: 24px;
+  }
+
+  .corr-table,
+  .corr-group-table,
+  .corr-history-table {
+    min-width: 0;
+  }
+
+  .corr-table thead,
+  .corr-history-table thead {
+    display: none;
+  }
+
+  .corr-table tbody {
+    display: grid;
+    gap: 8px;
+  }
+
+  .corr-table tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 1px solid var(--rule);
+    padding: 10px;
+    gap: 6px 10px;
+  }
+
+  .corr-table th[scope='row'] {
+    grid-column: 1 / -1;
+    border: 0;
+    padding: 0;
+  }
+
+  .corr-table td {
+    border: 0;
+    padding: 3px 0;
+  }
+
+  .corr-table td::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .corr-filter .field {
+    min-width: 0;
+    width: 100%;
+  }
+}

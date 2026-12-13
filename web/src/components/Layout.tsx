@@ -19,6 +19,14 @@ const NAV_GROUPS = [
     ],
   },
   {
+    title: '2026/27 programme',
+    links: [
+      ['Standards floors', '/standards-2027'],
+      ['Corridor care', '/corridor-care'],
+      ['Discharge flow', '/discharge-flow'],
+    ],
+  },
+  {
     title: 'More views',
     links: [
       ['At a glance', '/at-a-glance'],

@@ -1,0 +1,133 @@
+.dis-page {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(28px, 4vw, 44px);
+}
+
+.dis-nao {
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  padding: var(--space-4) 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 78ch;
+}
+
+.dis-nao h2,
+.dis-table-head h2,
+.dis-not-held-block h2,
+.dis-page section > h2 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: var(--text-xl);
+  line-height: 1.12;
+  letter-spacing: -0.012em;
+  margin: 0;
+}
+
+.dis-nao ul {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 4px;
+}
+
+.dis-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+
+.dis-summary article {
+  padding: var(--space-4) var(--space-4) var(--space-4) 0;
+  border-right: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dis-summary article:last-child {
+  border-right: 0;
+}
+
+.dis-summary b {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.dis-table-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 20px;
+  flex-wrap: wrap;
+  margin-bottom: var(--space-3);
+}
+
+.dis-caption {
+  caption-side: top;
+  text-align: left;
+  font-size: 12px;
+  color: var(--ink-3);
+  padding-bottom: 8px;
+}
+
+.dis-table {
+  min-width: 760px;
+}
+
+.dis-table td.num {
+  white-space: nowrap;
+}
+
+.dis-table .evidence-trigger {
+  margin-left: 8px;
+}
+
+.dis-not-held {
+  color: var(--ink-3);
+  font-size: 13px;
+}
+
+.dis-not-held-block dl {
+  display: grid;
+  gap: 12px;
+  margin: var(--space-3) 0 0;
+}
+
+.dis-not-held-block dt {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.dis-not-held-block dd {
+  margin: 2px 0 0;
+  font-size: 14px;
+  color: var(--ink-2);
+  max-width: 70ch;
+}
+
+.dis-limits {
+  margin: var(--space-3) 0 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 8px;
+  max-width: 78ch;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+@media (max-width: 560px) {
+  .dis-summary article {
+    border-right: 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .dis-summary article:last-child {
+    border-bottom: 0;
+  }
+}

@@ -211,7 +211,7 @@ export function ScopeBar() {
   };
 
   return (
-    <div className="scope-bar" aria-label="Scope">
+    <div className="scope-bar" role="region" aria-label="Scope">
       <div className="scope-inner">
         <nav className="scope-crumbs" aria-label="Current scope">
           {crumbs.map((crumb, index) => (

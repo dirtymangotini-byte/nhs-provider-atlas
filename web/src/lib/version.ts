@@ -52,6 +52,10 @@ export const CHANGELOG: ChangelogEntry[] = [
     version: '1.13',
     text: 'Evidence and reach: figure citations, a local change digest, comparison groups, source health, a public gap register, a primary and community view, provider and boundary change pages, a static API contract and metric dictionary, an offline field kit, drive times, and a wider accessibility gate.',
   },
+  {
+    version: '1.14',
+    text: '2026/27 floors and patient flow: the published 2026/27 floors with each trust gap and the monthly improvement needed, the November corridor care collection with the published A to D groups, and discharge bed days with the NAO method. Missing measures say so.',
+  },
 ];
 
 export function buildDateLabel(iso: string): string {

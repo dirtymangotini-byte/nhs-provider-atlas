@@ -1,4 +1,5 @@
 import { APP_VERSION } from '../lib/version';
+import type { CorridorCare, DischargeFlow, Standards2027 } from './programme-types';
 import type {
   BriefingsPayload,
   CapacityPayload,
@@ -299,6 +300,18 @@ export async function fetchCatchments(): Promise<Catchments> {
 
 export async function fetchCapacity(): Promise<CapacityPayload> {
   return getJson<CapacityPayload>(`${PUBLIC_BASE}capacity.json`);
+}
+
+export async function fetchStandards2027(): Promise<Standards2027> {
+  return getJson<Standards2027>(`${PUBLIC_BASE}standards-2027.json?v=${APP_VERSION}`);
+}
+
+export async function fetchCorridorCare(): Promise<CorridorCare> {
+  return getJson<CorridorCare>(`${PUBLIC_BASE}corridor-care.json?v=${APP_VERSION}`);
+}
+
+export async function fetchDischargeFlow(): Promise<DischargeFlow> {
+  return getJson<DischargeFlow>(`${PUBLIC_BASE}discharge-flow.json?v=${APP_VERSION}`);
 }
 
 export async function fetchExceptions(): Promise<ExceptionsPayload> {
