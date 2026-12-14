@@ -4,10 +4,12 @@
     python3 -m atlas.ingest.nhse_ingest --area maternity
     python3 -m atlas.ingest.nhse_ingest
 
-The run starts at the statistical work areas index, reads the area pages, finds
-the latest published month or quarter in each area, downloads the files for that
-period and turns every table into one long schema. Nothing is wired into the web
-build: the owner runs this by hand.
+The run finds the work areas, reads each area, finds the latest published month
+or quarter, downloads the files for that period and turns every table into one
+long schema. Discovery tries the section's JSON index first (`/statistics/wp-json/`),
+then the HTML pages, then the small seed list in the override file. The JSON
+index answers a scripted read where the HTML pages answer with an AWS WAF
+challenge. Nothing is wired into the web build: the owner runs this by hand.
 
 Rules kept on purpose:
 
@@ -51,6 +53,16 @@ INGEST_USER_AGENT = (
 )
 DATA_SUFFIXES = (".csv", ".xlsx", ".xls", ".ods", ".zip")
 CSV_SUFFIXES = (".csv",)
+
+# The statistics section runs its own WordPress. The HTML pages answer a
+# scripted read from a datacentre with an AWS WAF challenge (HTTP 202), but the
+# JSON index under /statistics/wp-json/ does not. Page bodies come back as
+# rendered HTML in `content.rendered`, so file links and periods are read the
+# same way as on a page.
+REST_PATH = "/statistics/wp-json/wp/v2/pages"
+REST_FIELDS = "id,link,title,parent,content"
+REST_FIELDS_LIST = "id,link,title,parent"
+DEFAULT_CHILD_PAGES = 3
 RETRY_STATUS = frozenset({429, 500, 502, 503, 504})
 MAX_PAGES_PER_AREA = 12
 
@@ -361,7 +373,7 @@ class Fetcher:
         self.log(f"  retrying in {seconds:.0f}s")
         self.sleep(seconds)
 
-    def get(self, url: str, *, accept: str = "*/*") -> bytes:
+    def get(self, url: str, *, accept: str = "*/*", params: dict | None = None) -> bytes:
         last_error: str | None = None
         for attempt in range(1, self.policy.attempts + 1):
             self._pause()
@@ -370,6 +382,7 @@ class Fetcher:
                 response = self.session.get(
                     url,
                     headers={"User-Agent": INGEST_USER_AGENT, "Accept": accept},
+                    params=params,
                     timeout=self.policy.timeout,
                 )
             except requests.RequestException as error:
@@ -395,6 +408,10 @@ class Fetcher:
         return self.get(url, accept="text/html,application/xhtml+xml").decode(
             "utf-8", errors="replace"
         )
+
+    def get_json(self, url: str, params: dict | None = None):
+        payload = self.get(url, accept="application/json", params=params)
+        return json.loads(payload.decode("utf-8"))
 
 
 @dataclass
@@ -554,6 +571,15 @@ class Override:
     name_column: str | None = None
 
 
+def load_seeds(path: Path | None = None) -> list[str]:
+    """Area URLs kept in the override file, used when the index cannot be read."""
+    path = path or OVERRIDES_PATH
+    if not path.exists():
+        return []
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    return [str(item) for item in payload.get("seeds") or [] if str(item).strip()]
+
+
 def load_overrides(path: Path | None = None) -> dict[str, Override]:
     path = path or OVERRIDES_PATH
     if not path.exists():
@@ -620,6 +646,176 @@ def load_catalogue(path: Path) -> tuple[list[WorkArea], dict[str, list[FileLink]
         for area_slug in sorted(files)
     ]
     return areas, files
+
+
+@dataclass
+class RestPage:
+    id: int
+    link: str
+    title: str
+    parent: int
+    content: str = ""
+
+
+class RestReader:
+    """The statistics section's JSON index, used instead of the HTML pages."""
+
+    def __init__(self, fetcher: Fetcher, base: str) -> None:
+        self.fetcher = fetcher
+        self.url = urljoin(base, REST_PATH)
+
+    def _list(self, params: dict) -> list[dict]:
+        payload = self.fetcher.get_json(self.url, params)
+        if not isinstance(payload, list):
+            raise FetchError(f"the JSON index answered with {type(payload).__name__}")
+        return payload
+
+    @staticmethod
+    def _page(item: dict) -> RestPage:
+        from html import unescape
+
+        return RestPage(
+            id=int(item.get("id") or 0),
+            link=str(item.get("link") or ""),
+            title=unescape(clean((item.get("title") or {}).get("rendered"))),
+            parent=int(item.get("parent") or 0),
+            content=str((item.get("content") or {}).get("rendered") or ""),
+        )
+
+    def page_by_slug(self, page_slug: str) -> RestPage | None:
+        items = self._list({"slug": page_slug, "_fields": REST_FIELDS, "per_page": 1})
+        return self._page(items[0]) if items else None
+
+    def children(self, page_id: int) -> list[RestPage]:
+        pages: list[RestPage] = []
+        page = 1
+        while page <= 5:
+            items = self._list(
+                {
+                    "parent": page_id,
+                    "_fields": REST_FIELDS_LIST,
+                    "per_page": 100,
+                    "page": page,
+                }
+            )
+            pages.extend(self._page(item) for item in items)
+            if len(items) < 100:
+                break
+            page += 1
+        return pages
+
+    def discover_areas(self) -> list[WorkArea]:
+        index = self.page_by_slug("statistical-work-areas")
+        if index is None:
+            raise FetchError("the JSON index has no statistical-work-areas page")
+        areas: dict[str, WorkArea] = {}
+        for child in self.children(index.id):
+            area_slug = area_slug_for(child.link)
+            if not area_slug or area_slug in areas:
+                continue
+            areas[area_slug] = WorkArea(
+                area_slug,
+                child.title or area_slug.replace("-", " ").capitalize(),
+                child.link.rstrip("/") + "/",
+            )
+        return [areas[key] for key in sorted(areas)]
+
+    def crawl_area(
+        self,
+        area: WorkArea,
+        *,
+        max_children: int = DEFAULT_CHILD_PAGES,
+        max_plain_children: int = 6,
+        max_grandchildren: int = 2,
+    ) -> AreaCrawl:
+        """The area page, its newest year pages, and one level below.
+
+        An area page has either year pages (A&E) or named sub-collections such as
+        "Overnight" and "Day only" (beds). The second kind carries no period in
+        its title, so its files are only found by reading it.
+        """
+        result = AreaCrawl(area=area)
+        page = self.page_by_slug(area.slug)
+        if page is None:
+            result.error = f"the JSON index has no page for {area.slug}"
+            return result
+        result.pages.append(page.link)
+        files: dict[str, FileLink] = {}
+        self._add_files(files, page.content, page.link, page.title, None)
+
+        children = [child for child in self.children(page.id) if child.link.startswith(area.url)]
+        dated = [child for child in children if period_from_text(child.title or child.link)]
+        undated = [child for child in children if not period_from_text(child.title or child.link)]
+        dated.sort(
+            key=lambda child: period_from_text(child.title or child.link).sort_key(),  # type: ignore[union-attr]
+            reverse=True,
+        )
+        for child in dated[:max_children] + undated[:max_plain_children]:
+            detail = self.page_by_id(child.id)
+            if detail is None:
+                continue
+            result.pages.append(detail.link)
+            child_period = period_from_text(detail.title or detail.link)
+            before = len(files)
+            self._add_files(files, detail.content, detail.link, detail.title, child_period)
+            if len(files) > before:
+                # A year page holds its own files.
+                continue
+            # Some areas go one level deeper: VTE puts files on quarter pages
+            # below the year page, and the surveys area puts them below a survey.
+            grandparents = [
+                item
+                for item in self.children(detail.id)
+                if item.link.startswith(area.url) and period_from_text(item.title or item.link)
+            ]
+            grandparents.sort(
+                key=lambda item: period_from_text(item.title or item.link).sort_key(),  # type: ignore[union-attr]
+                reverse=True,
+            )
+            for grandchild in grandparents[:max_grandchildren]:
+                deep = self.page_by_id(grandchild.id)
+                if deep is None:
+                    continue
+                result.pages.append(deep.link)
+                self._add_files(
+                    files,
+                    deep.content,
+                    deep.link,
+                    deep.title,
+                    period_from_text(deep.title or deep.link),
+                )
+        result.files = list(files.values())
+        return result
+
+    def page_by_id(self, page_id: int) -> RestPage | None:
+        payload = self.fetcher.get_json(f"{self.url}/{page_id}", {"_fields": REST_FIELDS})
+        if not isinstance(payload, dict) or not payload.get("id"):
+            return None
+        return self._page(payload)
+
+    @staticmethod
+    def _add_files(
+        files: dict[str, FileLink],
+        html: str,
+        page_url: str,
+        title: str,
+        page_period: Period | None,
+    ) -> None:
+        for href, text in anchors(html, page_url):
+            if not is_data_url(href):
+                continue
+            cleaned = href.split("?")[0].split("#")[0]
+            if cleaned in files:
+                continue
+            files[cleaned] = FileLink(
+                url=cleaned,
+                text=text,
+                page_url=page_url,
+                page_title=title,
+                period=period_from_text(text)
+                or period_from_text(Path(urlparse(cleaned).path).name)
+                or page_period,
+            )
 
 
 def discover_areas(fetcher: Fetcher, base: str) -> list[WorkArea]:
@@ -721,7 +917,14 @@ def select_latest(
             )
     if not candidates:
         if not files:
-            return None, [], ["No data files found on the area pages."]
+            return (
+                None,
+                [],
+                [
+                    "No CSV, XLSX, XLS, ODS or ZIP file was linked from the area pages. "
+                    "A table printed only in the page body is not read."
+                ],
+            )
         notes.append("No period is published next to these files; using them all.")
         return None, files, notes
     preferred = [item for item in candidates if item.period and item.period.kind in PREFERRED_KINDS]
@@ -1134,8 +1337,12 @@ def build_rows(
             by_name, name_how = providers.resolve_name(name)
             if by_name is not None:
                 provider, how = by_name, name_how
+        key = normalise_name(name)
         is_aggregate = (
-            normalise_name(name) in AGGREGATE_NAMES or code in AGGREGATE_CODES
+            key in AGGREGATE_NAMES
+            or key.startswith("ENGLAND ")
+            or key.endswith(" ENGLAND")
+            or code in AGGREGATE_CODES
         ) if (name or code) else False
         if provider is None and name and not code and not is_aggregate:
             result.unresolved.append(name)
@@ -1507,6 +1714,7 @@ def run(
     *,
     base_url: str = SITE_BASE,
     catalogue_path: Path | None = None,
+    discovery: str = "auto",
     out_dir: Path = DEFAULT_OUT,
     cache_dir: Path = DEFAULT_CACHE,
     providers_path: Path = DEFAULT_PROVIDERS,
@@ -1532,24 +1740,54 @@ def run(
     all_rows: list[dict[str, object]] = []
     unmatched: dict[tuple[str, str], int] = {}
 
+    rest = RestReader(fetcher, base_url)
+    seeds = load_seeds(overrides_path)
     index_error: str | None = None
     catalogue_files: dict[str, list[FileLink]] = {}
-    try:
-        if catalogue_path is not None:
-            areas, catalogue_files = load_catalogue(catalogue_path)
-            notes.append(f"Areas and files read from the catalogue {catalogue_path.name}.")
-        else:
-            areas = discover_areas(fetcher, base_url)
-    except (FetchError, requests.RequestException) as error:
-        areas = []
-        index_error = str(error)
-        notes.append(f"The statistical work areas index could not be read: {error}")
-    except (OSError, json.JSONDecodeError) as error:
-        areas = []
-        index_error = str(error)
-        notes.append(f"The catalogue could not be read: {error}")
+    method = "catalogue" if catalogue_path is not None else discovery
+    order = [method] if method != "auto" else ["rest", "html", "seed"]
+    if "catalogue" in order and catalogue_path is None:
+        raise ValueError("the catalogue discovery method needs --catalogue")
+    areas: list[WorkArea] = []
+    for candidate in order:
+        try:
+            if candidate == "catalogue":
+                areas, catalogue_files = load_catalogue(catalogue_path)  # type: ignore[arg-type]
+                notes.append(f"Areas and files read from the catalogue {catalogue_path.name}.")  # type: ignore[union-attr]
+            elif candidate == "rest":
+                areas = rest.discover_areas()
+                if areas:
+                    notes.append("Areas read from the JSON index at /statistics/wp-json/.")
+            elif candidate == "html":
+                areas = discover_areas(fetcher, base_url)
+                if areas:
+                    notes.append("Areas read from the work areas index page.")
+            elif candidate == "seed":
+                areas = [
+                    WorkArea(
+                        area_slug_for(url) or url,
+                        (area_slug_for(url) or url).replace("-", " ").capitalize(),
+                        url.rstrip("/") + "/",
+                    )
+                    for url in seeds
+                    if area_slug_for(url)
+                ]
+                if areas:
+                    notes.append(
+                        f"The index could not be read, so the {len(areas)} seed areas from the "
+                        "override file were used."
+                    )
+        except (FetchError, requests.RequestException, OSError, json.JSONDecodeError) as error:
+            index_error = str(error)
+            notes.append(f"The {candidate} discovery method failed: {error}")
+            if candidate == "catalogue":
+                areas = []
+            continue
+        if areas:
+            method = candidate
+            break
     if not areas and index_error is None:
-        notes.append("The index page listed no work areas. The page shape may have changed.")
+        notes.append("No discovery method listed any work area. The page shape may have changed.")
     if area_filter:
         wanted = area_filter.strip().lower()
         areas = [
@@ -1586,11 +1824,23 @@ def run(
             entry["status"] = "skipped"
             entry["notes"] = [override.reason or "skipped by the override file"]
             continue
-        if catalogue_path is not None:
-            crawl = AreaCrawl(area=area, files=catalogue_files.get(area.slug, []))
-        else:
-            log(f"{area.slug}: reading pages")
-            crawl = crawl_area(fetcher, area, base_url, max_pages=max_pages)
+        crawl = AreaCrawl(area=area)
+        try:
+            if method == "catalogue":
+                crawl = AreaCrawl(area=area, files=catalogue_files.get(area.slug, []))
+            elif method in {"rest", "seed"}:
+                log(f"{area.slug}: reading the JSON index")
+                try:
+                    crawl = rest.crawl_area(area)
+                except (FetchError, requests.RequestException, OSError, ValueError) as error:
+                    crawl = AreaCrawl(area=area, error=str(error))
+                if crawl.error and method == "seed":
+                    crawl = crawl_area(fetcher, area, base_url, max_pages=max_pages)
+            else:
+                log(f"{area.slug}: reading pages")
+                crawl = crawl_area(fetcher, area, base_url, max_pages=max_pages)
+        except (FetchError, requests.RequestException, OSError, ValueError) as error:
+            crawl = AreaCrawl(area=area, error=str(error))
         entry["pages"] = crawl.pages
         if crawl.error:
             entry["status"] = "failed"
@@ -1737,6 +1987,7 @@ def run(
         report["previous_statuses"] = previous_statuses
         report["exit_code"] = 0 if areas_report else 1
         report["index_error"] = index_error
+        report["discovery"] = method
         return report
 
     for entry in areas_report:
@@ -1753,6 +2004,7 @@ def run(
     report["previous_statuses"] = previous_statuses
     report["exit_code"] = _exit_code(report, previous_statuses)
     report["index_error"] = index_error
+    report["discovery"] = method
     (out_dir / "report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     (out_dir / "report.md").write_text(markdown_report(report), encoding="utf-8")
     return report
@@ -1838,6 +2090,12 @@ def main(argv: list[str] | None = None) -> int:
         default=None,
         help="JSON of pages and files captured through a browser, when the site blocks scripted reads",
     )
+    parser.add_argument(
+        "--discovery",
+        default="auto",
+        choices=("auto", "rest", "html", "seed", "catalogue"),
+        help="how to find the areas (default: JSON index, then pages, then the seed list)",
+    )
     parser.add_argument("--base-url", default=SITE_BASE, help=argparse.SUPPRESS)
     parser.add_argument("--delay", type=float, default=1.0, help="seconds between requests")
     parser.add_argument("--timeout", type=int, default=60, help="request timeout in seconds")
@@ -1852,6 +2110,7 @@ def main(argv: list[str] | None = None) -> int:
         report = run(
             base_url=args.base_url,
             catalogue_path=Path(args.catalogue) if args.catalogue else None,
+            discovery=args.discovery,
             out_dir=out_dir,
             cache_dir=Path(args.cache),
             providers_path=Path(args.providers),

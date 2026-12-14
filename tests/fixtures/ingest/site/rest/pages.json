@@ -1,0 +1,36 @@
+{
+  "pages": [
+    {
+      "id": 1,
+      "slug": "statistical-work-areas",
+      "title": "Statistical work areas",
+      "parent": 0,
+      "link": "/statistics/statistical-work-areas/",
+      "content": ""
+    },
+    {
+      "id": 2,
+      "slug": "maternity",
+      "title": "Maternity",
+      "parent": 1,
+      "link": "/statistics/statistical-work-areas/maternity/",
+      "content": ""
+    },
+    {
+      "id": 3,
+      "slug": "maternity-2026-27",
+      "title": "Maternity 2026/27",
+      "parent": 2,
+      "link": "/statistics/statistical-work-areas/maternity/maternity-2026-27/",
+      "content": "rest/maternity-2026-27.html"
+    },
+    {
+      "id": 4,
+      "slug": "maternity-2025-26",
+      "title": "Maternity 2025/26",
+      "parent": 2,
+      "link": "/statistics/statistical-work-areas/maternity/maternity-2025-26/",
+      "content": "rest/maternity-2025-26.html"
+    }
+  ]
+}

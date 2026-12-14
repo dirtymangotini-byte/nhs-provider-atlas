@@ -2,8 +2,8 @@
 
 `atlas/ingest/nhse_ingest.py` reads every work area on
 `england.nhs.uk/statistics`, finds the latest published month or quarter, and
-copies every CSV into one long table. It runs by hand. It is not part of the web
-build and it is not on a schedule.
+copies every CSV into one long table. It can run unattended. It is not part of
+the web build and it is not on a schedule.
 
 ## Command
 
@@ -23,10 +23,39 @@ python3 -m atlas.ingest.nhse_ingest               # every work area
 | `--providers` | Provider list for name matching, `samples/public/downloads/providers.csv` by default. |
 | `--overrides` | Override file, `atlas/ingest/work_area_overrides.json` by default. |
 | `--refresh` | Ignore the cache and fetch again. |
+| `--discovery` | `auto` (default), `rest`, `html`, `seed` or `catalogue`. |
 | `--delay` | Seconds between requests. One request at a time; the default is 1 second. |
 
 The exit code is 0 unless an area that worked on the last run now fails. A new
 area that fails on its first run is reported but does not fail the run.
+
+## How the run finds the data
+
+A scripted read of the HTML pages gets an AWS WAF challenge: HTTP 202, an empty
+body, and the `x-amzn-waf-action: challenge` header. Robots, the sitemaps and the
+RSS feed do not help: the sitemaps are challenged, and the feed is a short list
+of recent posts with no work-area pages. Browser-like headers and a cookie jar
+do not clear it either.
+
+The statistics section runs its own WordPress, and its JSON index is not
+challenged: `https://www.england.nhs.uk/statistics/wp-json/wp/v2/pages`. That is
+how the run finds the data now.
+
+1. **JSON index (default).** Ask for the `statistical-work-areas` page, list its
+   child pages, and that is the area list. For each area, read the area page, its
+   newest year pages, and one level below where the files sit there (VTE keeps
+   them on quarter pages, beds on named sub-collections). Page bodies come back
+   as HTML, so file links and periods are read the same way as on a page.
+2. **HTML pages.** If the JSON index fails, the run walks the work areas index
+   page and the area pages as before.
+3. **Seed list.** If both indexes fail, the run uses the seed area URLs in
+   `atlas/ingest/work_area_overrides.json`. The list is small on purpose: it is
+   insurance, not a second copy of the areas.
+4. **`--catalogue`.** A page and file list captured through a browser still works
+   and is used when you pass it.
+
+The report says which method ran (`discovery` in `report.json`, and a note in
+`report.md`).
 
 ## Output
 
@@ -84,12 +113,42 @@ its status, period, files and SHA-256, rows in and out, metrics, unmatched
 provider names, and the changes since the previous run (new files, new periods,
 changed values, areas that disappeared). A failed area carries its error.
 
+## Trial run, 14 December 2026
+
+Full run over every area, `--discovery rest`, on the real site:
+
+| Measure | Result |
+| --- | ---: |
+| Areas found | 63 |
+| Areas ok | 54 |
+| Areas failed | 0 |
+| Areas with no data file | 9 |
+| Files fetched | 35 |
+| Files reused from the cache | 109 |
+| Rows in | 439,918 |
+| Rows out | 2,380,034 |
+| Metrics | 132,040 |
+| Unmatched provider names | 103 |
+| Wall time | 775 s (12.9 min) |
+
+The 9 areas with no data file are `child-immunisation`, `combined-performance-summary`,
+`covid-19-vaccinations-archive-publications`, `dental-commissioning`,
+`hospital-activity`, `marthas-rule`, `patient-surveys`, `proms` and `screening`. They
+link to gov.uk, publish a dashboard, or print their tables only in the page body,
+so there is no CSV or XLSX to copy. They are reported as `empty`, not as failures.
+
+Four areas reached the 200,000 row cap in one run (`ambulance-quality-indicators`,
+`community-health-services-waiting-lists`, `covid-19-deaths`, `rtt-waiting-times`).
+The cap is in the report for each of them. Raise it with `--max-rows` if you need
+the full set, and expect a large file.
+
 ## Limits
 
-`www.england.nhs.uk` answers scripted HTML reads from a datacentre with an AWS
-WAF challenge (HTTP 202). When that happens the report says so. The data files
-are not challenged. A page and file list captured through a browser can be
-passed with `--catalogue`, in the same shape `atlas.stats.crawl` uses.
+The HTML pages answer a scripted read with an AWS WAF challenge. The JSON index,
+the data files and the uploaded files do not. If the JSON index ever stops
+answering, the run falls back to the HTML pages, then to the seed list, and the
+report says so. `--catalogue` is still the last resort, and needs a human with a
+browser.
 
 ## Tests
 

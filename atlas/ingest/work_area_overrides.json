@@ -1,4 +1,19 @@
 {
   "$comment": "Overrides for a work area that needs special handling. Keys are the slugs from the statistical work areas index. Available fields: skip (true drops the area), reason (shown in the report), period_type (month, quarter, year or week), file_pattern (regular expression on the file name), dataset (name to use instead of the file name), provider_column and name_column (compact column headings, e.g. OrgCode). Keep this file small: add an entry only when a page cannot be read as published.",
+  "$seed_comment": "Seed areas, used only when both the JSON index and the work areas index page cannot be read. This list is deliberately small: it is insurance against an index page that changes shape or a blocked index, not a second copy of the area list. The run discovers the normal list from the site, and says in the report when it falls back to these.",
+  "seeds": [
+    "https://www.england.nhs.uk/statistics/statistical-work-areas/ae-waiting-times-and-activity/",
+    "https://www.england.nhs.uk/statistics/statistical-work-areas/bed-availability-and-occupancy/",
+    "https://www.england.nhs.uk/statistics/statistical-work-areas/cancer-waiting-times/",
+    "https://www.england.nhs.uk/statistics/statistical-work-areas/rtt-waiting-times/",
+    "https://www.england.nhs.uk/statistics/statistical-work-areas/diagnostic-waiting-times-and-activity/",
+    "https://www.england.nhs.uk/statistics/statistical-work-areas/ambulance-quality-indicators/",
+    "https://www.england.nhs.uk/statistics/statistical-work-areas/critical-care-capacity/",
+    "https://www.england.nhs.uk/statistics/statistical-work-areas/discharge-delays/",
+    "https://www.england.nhs.uk/statistics/statistical-work-areas/cancelled-elective-operations/",
+    "https://www.england.nhs.uk/statistics/statistical-work-areas/community-health-services-waiting-lists/",
+    "https://www.england.nhs.uk/statistics/statistical-work-areas/diagnostic-imaging-dataset/",
+    "https://www.england.nhs.uk/statistics/statistical-work-areas/patient-safety/"
+  ],
   "areas": {}
 }

@@ -12,6 +12,7 @@ import shutil
 import threading
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.parse import parse_qsl, urlparse
 
 import pytest
 
@@ -33,13 +34,72 @@ CANCER_XLSX = (
 
 class Handler(SimpleHTTPRequestHandler):
     hits: list[str] = []
+    fail_rest = False
 
     def do_GET(self) -> None:  # noqa: N802 - the base class name
         Handler.hits.append(self.path)
+        if self.path.split("?", 1)[0].startswith("/statistics/wp-json/wp/v2/pages"):
+            self._serve_rest()
+            return
         super().do_GET()
 
     def log_message(self, *args: object) -> None:
         pass
+
+    def _json(self, payload: object, status: int = 200) -> None:
+        body = json.dumps(payload).encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def _serve_rest(self) -> None:
+        if Handler.fail_rest:
+            self.send_error(500)
+            return
+        parsed = urlparse(self.path)
+        params = dict(parse_qsl(parsed.query))
+        base = f"http://{self.headers.get('Host')}"
+        root = Path(self.directory or ".")
+        catalogue = json.loads((root / "rest" / "pages.json").read_text(encoding="utf-8"))
+
+        def render(page: dict) -> dict:
+            content = ""
+            if page.get("content"):
+                content = (root / page["content"]).read_text(encoding="utf-8")
+            item = {
+                "id": page["id"],
+                "link": base + page["link"],
+                "title": {"rendered": page["title"]},
+                "parent": page["parent"],
+                "content": {"rendered": content},
+            }
+            fields = params.get("_fields")
+            if fields:
+                wanted = set(fields.split(","))
+                item = {key: value for key, value in item.items() if key in wanted}
+            return item
+
+        tail = parsed.path.rsplit("/pages", 1)[-1].strip("/")
+        if tail:
+            page = next((p for p in catalogue["pages"] if str(p["id"]) == tail), None)
+            if page is None:
+                self._json({"code": "rest_post_invalid_id"}, status=404)
+                return
+            self._json(render(page))
+            return
+        if params.get("slug"):
+            page = next((p for p in catalogue["pages"] if p["slug"] == params["slug"]), None)
+            self._json([render(page)] if page else [])
+            return
+        if params.get("parent"):
+            children = [
+                p for p in catalogue["pages"] if str(p["parent"]) == str(params["parent"])
+            ]
+            self._json([render(page) for page in children])
+            return
+        self._json([])
 
 
 @pytest.fixture(name="site")
@@ -48,6 +108,7 @@ def site_fixture(tmp_path: Path):
     root = tmp_path / "site"
     shutil.copytree(SITE, root)
     Handler.hits.clear()
+    Handler.fail_rest = False
     handler = functools.partial(Handler, directory=str(root))
     server = ThreadingHTTPServer(("127.0.0.1", 0), handler)
     thread = threading.Thread(target=server.serve_forever, daemon=True)
@@ -69,6 +130,7 @@ def providers_fixture() -> ingest.Providers:
 def run(base: str, tmp_path: Path, **kwargs):
     options = {
         "base_url": base,
+        "discovery": "html",
         "out_dir": tmp_path / "out",
         "cache_dir": tmp_path / "cache",
         "providers_path": PROVIDERS,
@@ -354,6 +416,64 @@ def test_the_change_detector_spots_a_changed_value_and_a_new_period(site, tmp_pa
     assert changes["new_files"]
     assert changes["changed_values"]
     assert any("1260" in str(item) or "1300" in str(item) for item in changes["changed_values"][0]["examples"])
+
+
+def test_the_json_index_discovers_areas_without_the_html_pages(site, tmp_path: Path) -> None:
+    base, _ = site
+    report = run(base, tmp_path, discovery="auto")
+
+    assert report["discovery"] == "rest"
+    assert [area["slug"] for area in report["areas"]] == ["maternity"]
+    maternity = report["areas"][0]
+    assert maternity["period"]["label"] == "August 2026"
+    assert maternity["rows_out"] == 4
+    # The file list comes from the year page in the index, not the area page HTML.
+    assert not any(
+        hit.startswith("/statistics/statistical-work-areas/maternity/")
+        and not hit.endswith(".csv")
+        for hit in Handler.hits
+    )
+    assert any(hit.startswith("/statistics/wp-json/wp/v2/pages") for hit in Handler.hits)
+
+
+def test_the_html_pages_are_used_when_the_json_index_fails(site, tmp_path: Path) -> None:
+    base, _ = site
+    Handler.fail_rest = True
+    report = run(base, tmp_path, discovery="auto")
+
+    assert report["discovery"] == "html"
+    assert len(report["areas"]) == 3
+    assert any("rest discovery method failed" in note for note in report["notes"])
+
+
+def test_seed_areas_carry_the_run_when_both_indexes_fail(site, tmp_path: Path) -> None:
+    base, root = site
+    Handler.fail_rest = True
+    (root / "statistics/statistical-work-areas/index.html").unlink()
+    overrides = tmp_path / "overrides.json"
+    overrides.write_text(
+        json.dumps(
+            {
+                "seeds": [
+                    f"{base}/statistics/statistical-work-areas/maternity/",
+                ],
+                "areas": {},
+            }
+        ),
+        encoding="utf-8",
+    )
+    report = run(base, tmp_path, discovery="seed", overrides_path=overrides)
+
+    assert report["discovery"] == "seed"
+    assert [area["slug"] for area in report["areas"]] == ["maternity"]
+    assert report["areas"][0]["rows_out"] == 4
+
+
+def test_the_seed_list_needs_the_index_to_fail_with_auto(site, tmp_path: Path) -> None:
+    base, _ = site
+    report = run(base, tmp_path, discovery="auto")
+    # The JSON index answers here, so the seed list is not touched.
+    assert report["discovery"] == "rest"
 
 
 def test_a_browser_catalogue_can_stand_in_for_the_index(site, tmp_path: Path) -> None:
