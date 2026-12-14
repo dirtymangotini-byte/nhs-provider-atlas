@@ -1,0 +1,3 @@
+ReportingPeriodStartDate,ReportingPeriodEndDate,Dimension,Org_Level,Org_Code,Org_Name,Measure,Count_Of,Final_value
+01/07/2026,31/07/2026,TotalBabies,Provider,R0A,MANCHESTER UNIVERSITY NHS FOUNDATION TRUST,,Babies,1200
+01/07/2026,31/07/2026,TotalDeliveries,Provider,R0A,MANCHESTER UNIVERSITY NHS FOUNDATION TRUST,,Women,1190

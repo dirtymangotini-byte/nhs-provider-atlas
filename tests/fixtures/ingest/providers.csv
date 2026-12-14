@@ -1,0 +1,5 @@
+id,name,type,sector,record_kind,ods_code,cqc_location_id,address1,address2,address3,town,postcode,region,status,lat,lon,rating
+297819,FIRST STEP IAPT,nhs_site,NHS,organisation,RX40C,,2A TYNEFIELD DRIVE,,,PENRITH,CA11 8JA,North East and Yorkshire,active,54.657968,-2.743964,
+262353,AIREDALE NHS FOUNDATION TRUST,nhs_trust,NHS,organisation,RCF,,AIREDALE GENERAL HOSPITAL,SKIPTON ROAD,STEETON,KEIGHLEY,BD20 6TD,North East and Yorkshire,active,53.897957,-1.962729,
+262309,SOUTH TYNESIDE AND SUNDERLAND NHS FOUNDATION TRUST,nhs_trust,NHS,organisation,R0B,,SUNDERLAND ROYAL HOSPITAL,KAYLL ROAD,,SUNDERLAND,SR4 7TP,North East and Yorkshire,active,54.902214,-1.410327,
+262308,MANCHESTER UNIVERSITY NHS FOUNDATION TRUST,nhs_trust,NHS,organisation,R0A,,COBBETT HOUSE,OXFORD ROAD,,MANCHESTER,M13 9WL,North West,active,53.462452,-2.227709,

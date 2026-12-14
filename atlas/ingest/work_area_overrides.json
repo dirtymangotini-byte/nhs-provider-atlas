@@ -1,0 +1,4 @@
+{
+  "$comment": "Overrides for a work area that needs special handling. Keys are the slugs from the statistical work areas index. Available fields: skip (true drops the area), reason (shown in the report), period_type (month, quarter, year or week), file_pattern (regular expression on the file name), dataset (name to use instead of the file name), provider_column and name_column (compact column headings, e.g. OrgCode). Keep this file small: add an entry only when a page cannot be read as published.",
+  "areas": {}
+}
