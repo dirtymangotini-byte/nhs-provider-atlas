@@ -8,6 +8,7 @@ import { EvidenceButton } from '../components/EvidenceButton';
 import { OccupancyBand } from '../components/OccupancyBand';
 import { RatingBadge } from '../components/RatingBadge';
 import { SpcChart } from '../components/SpcChart';
+import { TrustProgramme } from '../components/TrustProgramme';
 import { TrustSites } from '../components/TrustSites';
 import { TrustTrend } from '../components/TrustTrend';
 import { formatNumber, providerTypeLabel, statusLabel, typeLabel } from '../lib/format';
@@ -18,7 +19,6 @@ import {
   directionTone,
   formatDelta,
   formatFigure,
-  gapText,
   periodLabel,
   periodRangeLabel,
 } from '../lib/trusts';
@@ -466,7 +466,7 @@ export function TrustPage({ code: given }: { code?: string } = {}) {
 
       <p className="trust-actions">
         <Link className="button-link" to={`/trusts/${data.code}/brief`}>
-          Print a one-page brief →
+          Print the trust brief →
         </Link>
         {data.pressure && (
           <span className="fine">
@@ -824,44 +824,7 @@ export function TrustPage({ code: given }: { code?: string } = {}) {
         </section>
       )}
 
-      <section className="trust-standards" aria-label="Standards">
-        <div className="chart-title">
-          <h2 className="label">Standards</h2>
-          <span className="fine">Gap in percentage points</span>
-        </div>
-        {data.standards.length === 0 ? (
-          <p className="muted">No standard applies to the figures held for this trust.</p>
-        ) : (
-          <div className="table-wrap" tabIndex={0}>
-            <table className="results-table">
-              <thead>
-                <tr>
-                  <th scope="col">Standard</th>
-                  <th scope="col">This trust</th>
-                  <th scope="col">Gap</th>
-                </tr>
-              </thead>
-              <tbody>
-                {data.standards.map((standard) => (
-                  <tr key={standard.key}>
-                    <td className="name-cell">
-                      {standard.label}
-                      <span className="subline">{standard.basis}</span>
-                    </td>
-                    <td>{formatFigure(standard.value, standard.unit)}</td>
-                    <td>
-                      {gapText(standard.gap, standard.threshold, standard.unit)}
-                      <span className={`glance-chip ${standard.met ? 'good' : 'bad'}`}>
-                        {standard.met ? 'met' : 'not met'}
-                      </span>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </section>
+      <TrustProgramme code={data.code} standards={data.standards} measures={data.measures} />
 
       {pathMeasures.length > 0 && (
         <section className="trust-standards trust-path" aria-label="Path to the standard">

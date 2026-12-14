@@ -36,12 +36,12 @@ test('flow, pressure and a printable brief are on the static build', async ({ pa
   await page.getByLabel('Search trusts').fill('');
   await expect(page.locator('.pressure-table tbody tr')).toHaveCount(before);
 
-  // Brief: reached from a trust page, fits the page and offers print.
+  // Brief: reached from a trust page and offers print.
   await page.goto('/#/trusts/R0A');
   await expect(page.getByRole('heading', { name: 'Manchester University NHS Foundation Trust' })).toBeVisible({
     timeout: 15_000,
   });
-  await page.getByRole('link', { name: /Print a one-page brief/ }).click();
+  await page.getByRole('link', { name: /Print the trust brief/ }).click();
   await expect(page.getByRole('heading', { name: 'Latest month and the year before' })).toBeVisible();
   await expect(page.locator('.brief-table thead')).toContainText('Same month last year');
   await expect(page.getByRole('heading', { name: 'The three biggest movers' })).toBeVisible();

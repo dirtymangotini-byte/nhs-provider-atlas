@@ -157,7 +157,7 @@ test('a site opens its own scope and breadcrumbs up through its trust', async ({
   ).toBeVisible();
 });
 
-test('the brief uses the print stylesheet and fits A4', async ({ page }) => {
+test('the brief uses the print stylesheet and fits the A4 width', async ({ page }) => {
   await page.setViewportSize({ width: 794, height: 1123 });
   await page.emulateMedia({ media: 'print' });
   await page.goto('/#/trusts/R0A/brief');

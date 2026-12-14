@@ -8,6 +8,14 @@ import { BriefPage } from './BriefPage';
 
 vi.mock('../api/client', () => ({
   fetchTrust: vi.fn(),
+  fetchSources: vi.fn(() =>
+    Promise.resolve({ work_areas: [], measures: [], nof: {}, generated: '', note: '' }),
+  ),
+  fetchSegmentChanges: vi.fn(() => Promise.reject(new Error('no programme file in test'))),
+  fetchStaff: vi.fn(() => Promise.reject(new Error('no programme file in test'))),
+  fetchFinanceAccounts: vi.fn(() => Promise.reject(new Error('no programme file in test'))),
+  fetchEstate: vi.fn(() => Promise.reject(new Error('no programme file in test'))),
+  fetchManifest: vi.fn(),
 }));
 
 const detail: TrustDetail = {

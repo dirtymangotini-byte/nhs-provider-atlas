@@ -3,7 +3,13 @@ import { render, screen, within } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { TrustDetail } from '../api/types';
-import { fetchTrust } from '../api/client';
+import {
+  fetchEstate,
+  fetchFinanceAccounts,
+  fetchSegmentChanges,
+  fetchStaff,
+  fetchTrust,
+} from '../api/client';
 import { TrustPage } from './TrustPage';
 
 vi.mock('../api/client', () => ({
@@ -11,8 +17,127 @@ vi.mock('../api/client', () => ({
   fetchSources: vi.fn(() =>
     Promise.resolve({ work_areas: [], measures: [], nof: {}, generated: '', note: '' }),
   ),
+  fetchSegmentChanges: vi.fn(),
+  fetchStaff: vi.fn(),
+  fetchFinanceAccounts: vi.fn(),
+  fetchEstate: vi.fn(),
   fetchManifest: vi.fn(),
 }));
+
+const programmeSource = {
+  label: 'Programme test source',
+  url: 'https://example.test/programme',
+  published: '2026-09-10',
+  fetched: '2026-12-13',
+};
+
+const segmentPayload = {
+  generated: '2026-12-13',
+  window: {
+    before: { label: 'Q4 2025/26', start: '2026-01-01', end: '2026-03-31', published: '2026-06-11' },
+    after: { label: 'Q1 2026/27', start: '2026-04-01', end: '2026-06-30', published: '2026-09-10' },
+  },
+  sources: [programmeSource, programmeSource],
+  method: programmeSource,
+  summary_source: programmeSource,
+  thresholds: [1.94, 2.34, 2.77],
+  confidence: { held: false, levels: [95], why: 'Not published for this window.' },
+  summary: {
+    matched: 1,
+    improved: 1,
+    deteriorated: 0,
+    unchanged: 0,
+    crossed: 1,
+    missing_after: 0,
+    recalculated: true,
+  },
+  rows: [
+    {
+      code: 'R0A',
+      name: 'Manchester University NHS Foundation Trust',
+      type: 'Acute trust',
+      score_before: 2.51,
+      score_after: 2.2,
+      segment_before: 3,
+      segment_after: 2,
+      published_before: 3,
+      direction: 'improved',
+      thresholds_crossed: [2.34],
+      deficit_before: false,
+      deficit_after: false,
+      confidence: null,
+    },
+  ],
+  not_held: [],
+  limits: [],
+};
+
+const staffPayload = {
+  generated: '2026-12-13',
+  ambition: { value: 4.1, unit: '%', label: 'About 4.1%', text: 'The ambition.', source: programmeSource },
+  sources: { sickness: programmeSource, survey: programmeSource },
+  survey_measures: [
+    { key: 'engagement', label: 'Staff engagement', unit: 'out of 10', median: 6.8 },
+  ],
+  national: { sickness: 5.5, sickness_period: '2026-07', survey_year: '2025' },
+  rows: [
+    {
+      code: 'R0A',
+      name: 'Manchester University NHS Foundation Trust',
+      type: 'nhs_trust',
+      sickness: 4.2,
+      sickness_period: '2026-07',
+      gap: 0.1,
+      survey: { engagement: 7.1 },
+    },
+  ],
+  not_held: [],
+  limits: [],
+};
+
+const financePayload = {
+  generated: '2026-12-13',
+  year: '2024/25',
+  accounts_note: 'These are annual accounts.',
+  sources: { accounts: programmeSource, framework: programmeSource },
+  summary: { providers: 1, income: 734.5, pay: 600, agency: 20, agency_share: 3.3, surplus: -10 },
+  rows: [
+    {
+      code: 'R0A',
+      name: 'Manchester University NHS Foundation Trust',
+      type: 'nhs_trust',
+      income: 734.5,
+      pay: 600,
+      agency: 20,
+      agency_share: 3.3,
+      surplus: -10,
+      variance_plan: null,
+    },
+  ],
+  not_held: [],
+  limits: [],
+};
+
+const estatePayload = {
+  generated: '2026-12-13',
+  year: '2025/26',
+  source: programmeSource,
+  national: { backlog: 17.35, high: 3.71, high_share: 21.4, trusts: 1 },
+  definition: 'Backlog is overdue work.',
+  rows: [
+    {
+      code: 'R0A',
+      name: 'Manchester University NHS Foundation Trust',
+      type: 'nhs_trust',
+      backlog: 12.3,
+      high: 4.5,
+      high_share: 36.6,
+      share_of_national: 0.7,
+    },
+  ],
+  not_held: [],
+  limits: [],
+};
 
 class ResizeObserverStub {
   observe() {}
@@ -143,6 +268,10 @@ function renderPage() {
 describe('TrustPage insight additions', () => {
   beforeEach(() => {
     vi.mocked(fetchTrust).mockResolvedValue(detail);
+    vi.mocked(fetchSegmentChanges).mockResolvedValue(segmentPayload as never);
+    vi.mocked(fetchStaff).mockResolvedValue(staffPayload as never);
+    vi.mocked(fetchFinanceAccounts).mockResolvedValue(financePayload as never);
+    vi.mocked(fetchEstate).mockResolvedValue(estatePayload as never);
   });
 
   it('links to the ICB and the region', async () => {
@@ -174,6 +303,19 @@ describe('TrustPage insight additions', () => {
     expect(within(section).getByText(/about 10 months/)).toBeVisible();
     expect(within(section).getByText(/percentage points a month/)).toBeVisible();
     expect(within(section).getAllByText(/not a forecast/).length).toBeGreaterThan(0);
+  });
+
+  it('shows the programme figures with a period and source beside each', async () => {
+    renderPage();
+    const section = await screen.findByLabelText('2026/27 programme figures');
+    expect(await within(section).findByText('Segment 2')).toBeVisible();
+    expect(within(section).getByText('£734.5m')).toBeVisible();
+    expect(within(section).getByText('£12.3m')).toBeVisible();
+    expect(within(section).getAllByText('Q1 2026/27, 1 April 2026 to 30 June 2026').length).toBeGreaterThan(0);
+    expect(within(section).getAllByText('2024/25').length).toBeGreaterThan(0);
+    expect(within(section).getAllByText('Programme test source').length).toBeGreaterThan(0);
+    expect(within(section).getAllByText(/published 10 September 2026/).length).toBeGreaterThan(0);
+    expect(within(section).getByText(/points below the 92% standard/)).toBeVisible();
   });
 
   it('shows a not-held card without a made-up figure', async () => {

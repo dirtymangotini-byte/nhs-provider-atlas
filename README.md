@@ -154,9 +154,10 @@ written into the same committed JSON files; the browser only draws them.
 - **Peers** (trust pages): percentile inside a size band (monthly A&E
   attendances) next to the national figure, so a small trust is not judged
   against a large one.
-- **Brief** (`#/trusts/<code>/brief`): one printable A4 page with two plain
-  lines on what moved, latest / previous / same month last year for every
-  measure, and the three biggest movers. It prints without the site header.
+- **Brief** (`#/trusts/<code>/brief`): a printable brief with two plain lines
+  on what moved, latest / previous / same month last year for every measure,
+  the three biggest movers, and the 2026/27 programme figures with their own
+  period and source. It prints without the site header.
 - **Elective backlog** (`#/at-a-glance`, trust pages): the waiting list, the
   share waiting over 52 weeks, and the straight-line time to clear at the
   current rate, labelled as an estimate.

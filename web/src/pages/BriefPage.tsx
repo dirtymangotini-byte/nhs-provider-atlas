@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { Link, useParams } from 'react-router-dom';
 import { fetchTrust } from '../api/client';
+import { TrustProgramme } from '../components/TrustProgramme';
 import { briefRowsWithYear, formatSigned, moverSentence } from '../lib/insight';
 import { formatFigure, periodLabel } from '../lib/trusts';
 import './BriefPage.css';
@@ -53,7 +54,7 @@ export function BriefPage() {
       </div>
 
       <header className="brief-head">
-        <p className="eyebrow">One-page brief</p>
+        <p className="eyebrow">Trust brief</p>
         <h1 className="display">{data.name}</h1>
         <p className="brief-meta">
           {code} · {data.region ?? 'England'} · {periodLabel(brief?.period ?? null)}
@@ -141,6 +142,13 @@ export function BriefPage() {
               </ol>
             )}
           </section>
+
+          <TrustProgramme
+            code={data.code}
+            standards={data.standards}
+            measures={data.measures}
+            compact
+          />
 
           <footer className="brief-foot">
             <p className="fine">{brief.note}</p>

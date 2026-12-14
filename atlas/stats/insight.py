@@ -3,7 +3,7 @@
 This module turns the monthly series into the things an operations manager
 actually reads: SPC charts with control limits, funnel plots that account for
 size, an OPEL-style monthly pressure score, a patient-flow chain, peer
-percentiles, an elective backlog estimate and a one-page trust brief.
+percentiles, an elective backlog estimate and a printable trust brief.
 
 Every number is computed from the facts table. Nothing is estimated except the
 straight-line time to clear the waiting list, which is labelled as such.
