@@ -61,6 +61,7 @@ export const AUTOMATED_ROUTES = [
   '/evidence?trust=R0A',
   '/compare',
   '/source-health',
+  '/statistics',
   '/gaps',
   '/community',
   '/changes',

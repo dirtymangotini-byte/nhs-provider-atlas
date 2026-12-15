@@ -68,6 +68,7 @@ const NAV_GROUPS = [
       ['International', '/international'],
       ['Coverage', '/coverage'],
       ['Source health', '/source-health'],
+      ['NHS statistics', '/statistics'],
       ['Data gaps', '/gaps'],
       ['Boundaries', '/boundaries'],
       ['Dictionary', '/dictionary'],

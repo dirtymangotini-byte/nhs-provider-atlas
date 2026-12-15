@@ -56,6 +56,7 @@ import { PostcodePage } from './pages/PostcodePage';
 import { ProviderPage } from './pages/ProviderPage';
 import { SignalsPage } from './pages/SignalsPage';
 import { SourceHealthPage } from './pages/SourceHealthPage';
+import { StatisticsPage } from './pages/StatisticsPage';
 import { StandardsPage } from './pages/StandardsPage';
 import { StylePage } from './pages/StylePage';
 import { TrustDomainsPage } from './pages/TrustDomainsPage';
@@ -116,6 +117,7 @@ export function App() {
         <Route path="systems/:code" element={<SystemDetailPage />} />
         <Route path="freshness" element={<FreshnessPage />} />
         <Route path="source-health" element={<SourceHealthPage />} />
+        <Route path="statistics" element={<StatisticsPage />} />
         <Route path="gaps" element={<GapsPage />} />
         <Route path="community" element={<CommunityPage />} />
         <Route path="compare" element={<ComparePage />} />

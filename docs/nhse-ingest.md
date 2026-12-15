@@ -2,8 +2,9 @@
 
 `atlas/ingest/nhse_ingest.py` reads every work area on
 `england.nhs.uk/statistics`, finds the latest published month or quarter, and
-copies every CSV into one long table. It can run unattended. It is not part of
-the web build and it is not on a schedule.
+copies every CSV into one long table. It runs unattended each month in the
+workflow `.github/workflows/nhse-ingest.yml`, and the site shows the last run on
+the statistics page (`/statistics`).
 
 ## Command
 
@@ -16,6 +17,7 @@ python3 -m atlas.ingest.nhse_ingest               # every work area
 | Flag | What it does |
 | --- | --- |
 | `--dry-run` | Reads the pages, lists areas, periods and files, downloads nothing and writes no output. |
+| `--no-csv` | Counts rows and metrics and writes the report and state, but does not write the area CSV files or `all.csv`. The monthly workflow uses this to fit the runner disk. |
 | `--area` | Runs one work area, by slug or part of its name. |
 | `--catalogue` | Uses a JSON page and file list captured through a browser. |
 | `--out` | Output folder, `data/ingest` by default. |
@@ -57,12 +59,48 @@ how the run finds the data now.
 The report says which method ran (`discovery` in `report.json`, and a note in
 `report.md`).
 
+## Schedule and workflow
+
+`.github/workflows/nhse-ingest.yml` runs the ingest on the 15th of each month at
+06:00 UTC (early morning in the UK), and can be started by hand with
+`workflow_dispatch`.
+
+1. The job restores the download cache with `actions/cache`, and unpacks the last
+   run state from `data/ingest/state.json.gz` in git.
+2. It runs `python -m atlas.ingest.nhse_ingest --no-csv`. Row counts, metrics,
+   the report and the state are still built in full; only the CSV row files are
+   left out, because a full run writes 23 GB and a GitHub runner does not have
+   that disk. Local runs without `--no-csv` write the CSV files as before.
+3. `python scripts/export_nhse.py` turns `data/ingest/report.json` into
+   `samples/public/data/nhse-statistics.json`, the file the site page reads.
+4. The job commits `data/ingest/report.json`, `data/ingest/report.md`,
+   `data/ingest/state.json.gz` and `samples/public/data/nhse-statistics.json` to
+   `main`, but only when one of them changed. The download cache and the CSV row
+   files are never committed.
+5. When the job commits, it starts the Pages workflow with
+   `gh workflow run pages.yml`, because a push made with the job token does not
+   trigger other workflows.
+6. `python scripts/nhse_run_check.py` reads the report. A run needs attention
+   when the ingest exits non-zero (a regression), the report lists a failed
+   work area, or an area from the previous run is missing. Then the job opens an
+   issue (or comments on the open one), adds a `::error::` line, and fails.
+   The refreshed report and state are still committed, so the next run compares
+   against this one and the site shows the failed status.
+
+The run report is also written to the workflow job summary.
+
 ## Output
 
-- `data/ingest/<area>/<period>.csv`: one long CSV per area.
-- `data/ingest/all.csv`: every area in one file.
-- `data/ingest/report.json` and `report.md`: the run report.
-- `data/ingest/state.json`: what the next run compares against.
+- `data/ingest/<area>/<period>.csv`: one long CSV per area (local runs only;
+  not committed, and not written with `--no-csv`).
+- `data/ingest/all.csv`: every area in one file (same).
+- `data/ingest/report.json` and `report.md`: the run report. Committed by the
+  monthly workflow.
+- `data/ingest/state.json`: what the next run compares against. The workflow
+  commits it compressed as `data/ingest/state.json.gz` (about 11 MB, not 78 MB)
+  and unpacks it before the next run.
+- `samples/public/data/nhse-statistics.json`: the compact report the site's
+  statistics page reads. Built by `scripts/export_nhse.py`.
 
 Rows are written to the area file and to `all.csv` as each source file is
 read. No area is held in memory, so no area is cut short. Only the metric
@@ -167,10 +205,20 @@ answering, the run falls back to the HTML pages, then to the seed list, and the
 report says so. `--catalogue` is still the last resort, and needs a human with a
 browser.
 
+## The statistics page
+
+The site page `/statistics` ("NHS statistics" in the Reference menu) shows the
+last run: totals, the status of every work area, the latest period, rows and
+metrics, a link to the newest source file with its fetch date and SHA-256, the
+changes since the previous run, and the provider names that matched no code. It
+reads `samples/public/data/nhse-statistics.json`, which the Pages build copies
+with the other committed data. Every figure comes from the run report. A work
+area with no data file is shown as "not held", never as 0.
+
 ## Tests
 
 ```bash
-python3 -m pytest tests/test_nhse_ingest.py
+python3 -m pytest tests/test_nhse_ingest.py tests/test_nhse_export.py
 ```
 
 The tests use real small CSV excerpts in `tests/fixtures/ingest`, and a fake

@@ -554,3 +554,35 @@ def test_a_failure_on_a_first_run_does_not_fail_the_cron(site, tmp_path: Path) -
     report = run(base, tmp_path)
     assert report["areas"]
     assert report["exit_code"] == 0
+
+
+def test_no_csv_counts_the_rows_and_writes_the_report_and_state_only(
+    site, tmp_path: Path
+) -> None:
+    base, _ = site
+    report = run(base, tmp_path, write_csv=False)
+    out = tmp_path / "out"
+
+    # The row counts and the metric digest are still real.
+    maternity = next(area for area in report["areas"] if area["slug"] == "maternity")
+    assert maternity["rows_out"] == 4
+    assert maternity["metrics"] > 0
+    assert report["totals"]["rows_out"] == sum(area["rows_out"] for area in report["areas"])
+    assert report["totals"]["rows_out"] > 0
+    assert any("--no-csv" in note for note in report["notes"])
+
+    # The report and state are written; no CSV row file is.
+    assert (out / "report.json").exists()
+    assert (out / "report.md").exists()
+    assert (out / "state.json").exists()
+    assert not (out / "all.csv").exists()
+    assert not list(out.glob("*/*.csv"))
+
+
+def test_the_area_csv_matches_the_counted_rows_when_csv_is_on(site, tmp_path: Path) -> None:
+    base, _ = site
+    report = run(base, tmp_path)
+    out = tmp_path / "out"
+    maternity = next(area for area in report["areas"] if area["slug"] == "maternity")
+    lines = (out / "maternity" / "2026-08-01.csv").read_text(encoding="utf-8").splitlines()
+    assert maternity["rows_out"] == len(lines) - 1

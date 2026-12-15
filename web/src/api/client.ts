@@ -1,4 +1,5 @@
 import { APP_VERSION } from '../lib/version';
+import type { NhseStatistics } from './nhse-types';
 import type { CorridorCare, DischargeFlow, Standards2027 } from './programme-types';
 import type {
   CancerStandards,
@@ -304,6 +305,10 @@ export async function fetchChoices(): Promise<ChoicesPayload> {
 
 export async function fetchSources(): Promise<Sources> {
   return getJson<Sources>(`${PUBLIC_BASE}sources.json`);
+}
+
+export async function fetchNhseStatistics(): Promise<NhseStatistics> {
+  return getJson<NhseStatistics>(`${PUBLIC_BASE}nhse-statistics.json?v=${APP_VERSION}`);
 }
 
 export async function fetchCatchments(): Promise<Catchments> {

@@ -1776,6 +1776,7 @@ def run(
     overrides_path: Path | None = None,
     area_filter: str | None = None,
     dry_run: bool = False,
+    write_csv: bool = True,
     refresh: bool = False,
     policy: FetchPolicy | None = None,
     max_pages: int = MAX_PAGES_PER_AREA,
@@ -1793,7 +1794,11 @@ def run(
     areas_report: list[dict[str, object]] = []
     area_samples: dict[str, dict[str, list[tuple[str, str]]]] = {}
     unmatched: dict[tuple[str, str], int] = {}
-    combined_writer = None if dry_run else CsvRowWriter(out_dir / "all.csv")
+    combined_writer = None if dry_run or not write_csv else CsvRowWriter(out_dir / "all.csv")
+    if not dry_run and not write_csv:
+        notes.append(
+            "CSV row files were not written (--no-csv); this run wrote the report and state only."
+        )
 
     rest = RestReader(fetcher, base_url)
     seeds = load_seeds(overrides_path)
@@ -1923,11 +1928,18 @@ def run(
             continue
 
         period_label = period.file_key if period else "latest"
-        area_writer = None if dry_run else CsvRowWriter(out_dir / area.slug / f"{period_label}.csv")
+        area_writer = (
+            None
+            if dry_run or not write_csv
+            else CsvRowWriter(out_dir / area.slug / f"{period_label}.csv")
+        )
         grouped: dict[str, list[tuple[str, str]]] = {}
+        written = 0
 
         def keep(row: dict[str, object]) -> None:
             """Send each finished row to the area file, all.csv and the digest."""
+            nonlocal written
+            written += 1
             if area_writer is not None:
                 area_writer.write_row(row)
             if combined_writer is not None:
@@ -1998,7 +2010,7 @@ def run(
         if area_writer is not None:
             area_writer.close()
         area_samples[area.slug] = grouped
-        entry["rows_out"] = area_writer.count if area_writer is not None else 0
+        entry["rows_out"] = written
         entry["metrics"] = len(grouped)
         log(
             f"  {entry['status']}: {entry['rows_out']:,} rows, {entry['metrics']} metrics, "
@@ -2136,6 +2148,11 @@ def main(argv: list[str] | None = None) -> int:
         description="Discover and ingest every NHS England statistics work area.",
     )
     parser.add_argument("--dry-run", action="store_true", help="discover and report only")
+    parser.add_argument(
+        "--no-csv",
+        action="store_true",
+        help="do not write the area CSV files or all.csv; write the report and state only",
+    )
     parser.add_argument("--area", help="run one work area (slug or part of its name)")
     parser.add_argument("--out", default=str(DEFAULT_OUT), help="output folder")
     parser.add_argument("--cache", default=str(DEFAULT_CACHE), help="download cache folder")
@@ -2172,6 +2189,7 @@ def main(argv: list[str] | None = None) -> int:
             overrides_path=Path(args.overrides) if args.overrides else None,
             area_filter=args.area,
             dry_run=args.dry_run,
+            write_csv=not args.no_csv,
             refresh=args.refresh,
             policy=policy,
             max_pages=args.max_pages,

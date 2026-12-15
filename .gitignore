@@ -1,5 +1,13 @@
 # Downloads and generated databases never go in git.
-data/
+# The ingest run report and the compressed run state are committed so each
+# monthly run can be compared with the last one; the CSV rows and the download
+# cache stay out of git.
+data/*
+!data/ingest/
+data/ingest/*
+!data/ingest/report.json
+!data/ingest/report.md
+!data/ingest/state.json.gz
 !samples/public/data/
 !samples/public/data/**
 !samples/public/downloads/

@@ -45,6 +45,7 @@ const PHONE_ROUTES = [
   '/watchlist',
   '/docs',
   '/freshness',
+  '/statistics',
   '/api',
   '/style',
 ];

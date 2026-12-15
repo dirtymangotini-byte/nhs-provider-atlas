@@ -1,0 +1,156 @@
+name: Monthly NHS England statistics
+
+on:
+  schedule:
+    # 06:00 UTC on the 15th: early morning in the UK, after NHS England
+    # publishes its monthly statistics.
+    - cron: "0 6 15 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+concurrency:
+  group: nhse-statistics-ingest
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install the Python package
+        run: pip install -e .
+
+      - name: Restore the download cache
+        uses: actions/cache@v4
+        with:
+          path: data/ingest/cache
+          key: nhse-ingest-cache-${{ github.run_id }}
+          restore-keys: |
+            nhse-ingest-cache-
+
+      - name: Restore the last run state from git
+        run: |
+          if [ -f data/ingest/state.json.gz ]; then
+            gunzip -c data/ingest/state.json.gz > data/ingest/state.json
+            echo "Restored data/ingest/state.json from data/ingest/state.json.gz"
+          else
+            echo "No earlier state.json.gz in git; this run starts a new baseline"
+          fi
+
+      - name: Show free disk space
+        run: df -h /
+
+      - name: Run the NHS England statistics ingest
+        id: ingest
+        run: |
+          set +e
+          python -m atlas.ingest.nhse_ingest --no-csv
+          code=$?
+          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+          set -e
+          echo "Ingest exit code: $code"
+
+      - name: Export the site statistics file
+        run: |
+          if [ -f data/ingest/report.json ]; then
+            python scripts/export_nhse.py
+          else
+            echo "::warning::No report.json was written; the site statistics file was not updated."
+          fi
+
+      - name: Add the run report to the job summary
+        if: always()
+        run: |
+          {
+            echo "# NHS England statistics ingest"
+            echo
+            echo "- Workflow run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+            echo "- Ingest exit code: ${{ steps.ingest.outputs.exit_code }}"
+            echo
+            if [ -f data/ingest/report.md ]; then
+              cat data/ingest/report.md
+            else
+              echo "The ingest did not write a report."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Compress the run state
+        run: |
+          if [ -f data/ingest/state.json ]; then
+            gzip -9 -c data/ingest/state.json > data/ingest/state.json.gz
+          fi
+
+      - name: Commit the refreshed outputs to main when they change
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for file in \
+            data/ingest/report.json \
+            data/ingest/report.md \
+            data/ingest/state.json.gz \
+            samples/public/data/nhse-statistics.json; do
+            if [ -f "$file" ]; then
+              git add "$file"
+            fi
+          done
+          if git diff --cached --quiet; then
+            echo "No change to the ingest outputs; nothing to commit."
+            echo "committed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git commit -m "Refresh the NHS England statistics ingest ($(date -u +%Y-%m-%d))"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          echo "committed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Start the Pages build
+        if: steps.commit.outputs.committed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main
+
+      - name: Check the run result
+        id: verdict
+        run: |
+          code="${{ steps.ingest.outputs.exit_code }}"
+          python scripts/nhse_run_check.py \
+            --report data/ingest/report.json \
+            --exit-code "${code:-1}" \
+            --body /tmp/nhse-issue.md \
+            --github-output "$GITHUB_OUTPUT" \
+            --run-url "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" || true
+
+      - name: Open an issue for a failed run
+        if: steps.verdict.outputs.failed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="NHS England statistics ingest failed ($(date -u +%Y-%m-%d))"
+          existing=$(gh issue list --state open --search "NHS England statistics ingest failed in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body-file /tmp/nhse-issue.md
+            echo "Commented on issue #$existing"
+          else
+            gh issue create --title "$title" --body-file /tmp/nhse-issue.md
+          fi
+
+      - name: Fail the job when the run needs attention
+        if: steps.verdict.outputs.failed == 'true'
+        run: |
+          echo "::error::The NHS England statistics ingest needs attention: ${{ steps.verdict.outputs.reasons }}"
+          exit 1

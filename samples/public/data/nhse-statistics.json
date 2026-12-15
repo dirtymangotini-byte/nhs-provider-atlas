@@ -1,0 +1,2146 @@
+{
+ "generated": "2026-12-14T23:31:42+00:00",
+ "status": "ok",
+ "run": {
+  "run_id": "2026-12-14T22:53:18+00:00-11c1fb",
+  "started_at": "2026-12-14T22:53:18+00:00",
+  "finished_at": "2026-12-14T23:31:42+00:00",
+  "seconds": 2304.2,
+  "base_url": "https://www.england.nhs.uk",
+  "discovery": "rest",
+  "exit_code": 0,
+  "regression": false
+ },
+ "totals": {
+  "areas": 63,
+  "ok": 54,
+  "failed": 0,
+  "empty": 9,
+  "skipped": 0,
+  "files_fetched": 7,
+  "files_cached": 156,
+  "files_skipped": 0,
+  "rows_in": 556566,
+  "rows_out": 10299366,
+  "metrics": 302559,
+  "unmatched": 103
+ },
+ "failed": [],
+ "changes": {
+  "new_files": 19,
+  "new_periods": 0,
+  "changed_values": 8154,
+  "areas_missing": []
+ },
+ "notes": [
+  "Areas read from the JSON index at /statistics/wp-json/."
+ ],
+ "areas": [
+  {
+   "slug": "2-hour-urgent-community-response",
+   "name": "Urgent Community Response",
+   "url": "https://www.england.nhs.uk/statistics/statistical-work-areas/2-hour-urgent-community-response/",
+   "status": "ok",
+   "error": null,
+   "period": null,
+   "period_kind": null,
+   "period_start": null,
+   "period_end": null,
+   "files": 5,
+   "rows_in": 3155,
+   "rows_out": 29083,
+   "metrics": 55,
+   "notes": [
+    "No period is published next to these files; using them all."
+   ],
+   "latest_file": {
+    "file_name": "Urgent-Community-Response-Performance-Metrics_2026-27_October.xlsx",
+    "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/Urgent-Community-Response-Performance-Metrics_2026-27_October.xlsx",
+    "format": "xlsx",
+    "bytes": 677969,
+    "sha256": "f449e1943138578de6d4435afcc2caf9cdc81300c75daf894dc2cccb8c5361e0",
+    "fetched_at": "2026-12-14T12:29:56+00:00",
+    "from_cache": true
+   }
+  },
+  {
+   "slug": "acute-provider-table",
+   "name": "Acute provider table",
+   "url": "https://www.england.nhs.uk/statistics/statistical-work-areas/acute-provider-table/",
+   "status": "ok",
+   "error": null,
+   "period": "December 2026",
+   "period_kind": "month",
+   "period_start": "2026-12-01",
+   "period_end": "2026-12-31",
+   "files": 2,
+   "rows_in": 14173,
+   "rows_out": 14695,
+   "metrics": 112,
+   "notes": [],
+   "latest_file": {
+    "file_name": "acute-provider-timeseries-december-2026.csv",
+    "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/acute-provider-timeseries-december-2026.csv",
+    "format": "csv",
+    "bytes": 1531646,
+    "sha256": "16705b2dae6ae7ecc671e85286d8f85780b910f45999a0ebb8bd6bfbdf646321",
+    "fetched_at": "2026-12-14T12:30:04+00:00",
+    "from_cache": true
+   }
+  },
+  {
+   "slug": "ae-waiting-times-and-activity",
+   "name": "A&E Attendances and Emergency Admissions",
+   "url": "https://www.england.nhs.uk/statistics/statistical-work-areas/ae-waiting-times-and-activity/",
+   "status": "ok",
+   "error": null,
+   "period": "November 2026",
+   "period_kind": "month",
+   "period_start": "2026-11-01",
+   "period_end": "2026-11-30",
+   "files": 5,
+   "rows_in": 9084,
+   "rows_out": 106648,
+   "metrics": 802,
+   "notes": [
+    "1 file(s) have no published period. They are skipped rather than given a period that the page does not state."
+   ],
+   "latest_file": {
+    "file_name": "ECDS_Performance_Provisional_Nov_2026_093431_NLPR4T.xlsx",
+    "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/ECDS_Performance_Provisional_Nov_2026_093431_NLPR4T.xlsx",
+    "format": "xlsx",
+    "bytes": 187823,
+    "sha256": "58e278cbf4257305fc2f92c395d7c1c4fb3f5b760978f5f07080bbbfbd0e2176",
+    "fetched_at": "2026-12-14T12:30:16+00:00",
+    "from_cache": true
+   }
+  },
+  {
+   "slug": "ambulance-quality-indicators",
+   "name": "Ambulance Quality Indicators",
+   "url": "https://www.england.nhs.uk/statistics/statistical-work-areas/ambulance-quality-indicators/",
+   "status": "ok",
+   "error": null,
+   "period": "November 2026",
+   "period_kind": "month",
+   "period_start": "2026-11-01",
+   "period_end": "2026-11-30",
+   "files": 3,
+   "rows_in": 3448,
+   "rows_out": 258409,
+   "metrics": 12155,
+   "notes": [
+    "2 file(s) have no published period. They are skipped rather than given a period that the page does not state."
+   ],
+   "latest_file": {
+    "file_name": "DAC-Handovers-Nov-2026-kq0j4.xlsx",
+    "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/DAC-Handovers-Nov-2026-kq0j4.xlsx",
+    "format": "xlsx",
+    "bytes": 109222,
+    "sha256": "822bde93351dd4e9d46d46e4cc21708126474d65822ebc60422fbb871dd153dc",
+    "fetched_at": "2026-12-14T22:00:05+00:00",
+    "from_cache": true
+   }
+  },
+  {
+   "slug": "bed-availability-and-occupancy",
+   "name": "Bed Availability and Occupancy",
+   "url": "https://www.england.nhs.uk/statistics/statistical-work-areas/bed-availability-and-occupancy/",
+   "status": "ok",
+   "error": null,
+   "period": "Q2 2026/27",
+   "period_kind": "quarter",
+   "period_start": "2026-07-01",
+   "period_end": "2026-09-30",
+   "files": 3,
+   "rows_in": 865,
+   "rows_out": 34251,
+   "metrics": 833,
+   "notes": [
+    "6 file(s) have no published period. They are skipped rather than given a period that the page does not state."
+   ],
+   "latest_file": {
+    "file_name": "NHS-organisations-in-England-Quarter-2-2026-27-Overnight.xlsx",
+    "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/11/NHS-organisations-in-England-Quarter-2-2026-27-Overnight.xlsx",
+    "format": "xlsx",
+    "bytes": 137980,
+    "sha256": "d83cc1a9e4f5e84c812013ea8ca9aaa4804761d3f0dabcdff60889b6deed7a45",
+    "fetched_at": "2026-12-14T12:46:36+00:00",
+    "from_cache": true
+   }
+  },
+  {
+   "slug": "cancelled-elective-operations",
+   "name": "Cancelled Elective Operations",
+   "url": "https://www.england.nhs.uk/statistics/statistical-work-areas/cancelled-elective-operations/",
+   "status": "ok",
+   "error": null,
+   "period": "Q2 2026/27",
+   "period_kind": "quarter",
+   "period_start": "2026-07-01",
+   "period_end": "2026-09-30",
+   "files": 3,
+   "rows_in": 429,
+   "rows_out": 1333,
+   "metrics": 54,
+   "notes": [
+    "42 file(s) have no published period. They are skipped rather than given a period that the page does not state."
+   ],
+   "latest_file": {
+    "file_name": "Q2-2026-27-Cancelled-Operations-NqJ6W.xlsx",
+    "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/11/Q2-2026-27-Cancelled-Operations-NqJ6W.xlsx",
+    "format": "xlsx",
+    "bytes": 185262,
+    "sha256": "2f383db5c02b12e1520f83687892ce7e5bec732c2999db8f9795100e11e02a71",
+    "fetched_at": "2026-12-14T12:46:43+00:00",
+    "from_cache": true
+   }
+  },
+  {
+   "slug": "cancer-waiting-times",
+   "name": "Cancer Waiting Times",
+   "url": "https://www.england.nhs.uk/statistics/statistical-work-areas/cancer-waiting-times/",
+   "status": "ok",
+   "error": null,
+   "period": "November 2026",
+   "period_kind": "month",
+   "period_start": "2026-11-01",
+   "period_end": "2026-11-30",
+   "files": 1,
+   "rows_in": 0,
+   "rows_out": 0,
+   "metrics": 0,
+   "notes": [
+    "1 file(s) have no published period. They are skipped rather than given a period that the page does not state."
+   ],
+   "latest_file": {
+    "file_name": "Technical-note-on-tumour-classifications-in-31-and-62-day-combined-standards-Nov26-update.xlsx",
+    "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/11/Technical-note-on-tumour-classifications-in-31-and-62-day-combined-standards-Nov26-update.xlsx",
+    "format": "xlsx",
+    "bytes": 20116,
+    "sha256": "675bfd7d001e56287260e4bac9bb11359c99fbbaa4eb54cda7b9d2f93316eee1",
+    "fetched_at": "2026-12-14T12:30:46+00:00",
+    "from_cache": true
+   }
+  },
+  {
+   "slug": "child-immunisation",
+   "name": "Vaccinations: Child Immunisation",
+   "url": "https://www.england.nhs.uk/statistics/statistical-work-areas/child-immunisation/",
+   "status": "empty",
+   "error": null,
+   "period": null,
+   "period_kind": null,
+   "period_start": null,
+   "period_end": null,
+   "files": 0,
+   "rows_in": 0,
+   "rows_out": 0,
+   "metrics": 0,
+   "notes": [
+    "No CSV, XLSX, XLS, ODS or ZIP file was linked from the area pages. A table printed only in the page body is not read.",
+    "no data files for the latest period"
+   ],
+   "latest_file": null
+  },
+  {
+   "slug": "combined-performance-summary",
+   "name": "(Discontinued) Combined Performance Summary",
+   "url": "https://www.england.nhs.uk/statistics/statistical-work-areas/combined-performance-summary/",
+   "status": "empty",
+   "error": null,
+   "period": null,
+   "period_kind": null,
+   "period_start": null,
+   "period_end": null,
+   "files": 0,
+   "rows_in": 0,
+   "rows_out": 0,
+   "metrics": 0,
+   "notes": [
+    "No CSV, XLSX, XLS, ODS or ZIP file was linked from the area pages. A table printed only in the page body is not read.",
+    "no data files for the latest period"
+   ],
+   "latest_file": null
+  },
+  {
+   "slug": "community-bed-audit",
+   "name": "Community Bed Audit",
+   "url": "https://www.england.nhs.uk/statistics/statistical-work-areas/community-bed-audit/",
+   "status": "ok",
+   "error": null,
+   "period": "March 2026",
+   "period_kind": "month",
+   "period_start": "2026-03-01",
+   "period_end": "2026-03-31",
+   "files": 1,
+   "rows_in": 204,
+   "rows_out": 1396,
+   "metrics": 231,
+   "notes": [],
+   "latest_file": {
+    "file_name": "Community-Bed-Audit-4th-March-2026-v2.xlsx",
+    "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/06/Community-Bed-Audit-4th-March-2026-v2.xlsx",
+    "format": "xlsx",
+    "bytes": 80249,
+    "sha256": "c31d6aa9296ffcae8da0a4ef43fff3e5116c12c185480d19a5ffa0679dd14357",
+    "fetched_at": "2026-12-14T12:30:53+00:00",
+    "from_cache": true
+   }
+  },
+  {
+   "slug": "community-health-services-waiting-lists",
+   "name": "Community health services waiting lists",
+   "url": "https://www.england.nhs.uk/statistics/statistical-work-areas/community-health-services-waiting-lists/",
+   "status": "ok",
+   "error": null,
+   "period": "2026/27",
+   "period_kind": "year",
+   "period_start": "2026-04-01",
+   "period_end": "2027-03-31",
+   "files": 7,
+   "rows_in": 12737,
+   "rows_out": 222519,
+   "metrics": 202,
+   "notes": [],
+   "latest_file": {
+    "file_name": "Community-health-services-waiting-lists-2026-27-October.xlsx",
+    "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/Community-health-services-waiting-lists-2026-27-October.xlsx",
+    "format": "xlsx",
+    "bytes": 1427241,
+    "sha256": "c5fd2d4afaf82ddcc50e9b7f8c50bf5b324d0ac3e84c2638468ce4f8dd4bc144",
+    "fetched_at": "2026-12-14T12:30:56+00:00",
+    "from_cache": true
+   }
+  },
+  {
+   "slug": "corridor-care-urgent-and-emergency-care-daily-situation-reports",
+   "name": "Corridor Care - Urgent and Emergency Care Daily Situation Reports",
+   "url": "https://www.england.nhs.uk/statistics/statistical-work-areas/corridor-care-urgent-and-emergency-care-daily-situation-reports/",
+   "status": "ok",
+   "error": null,
+   "period": "2026",
+   "period_kind": "year",
+   "period_start": "2026-01-01",
+   "period_end": "2026-12-31",
+   "files": 14,
+   "rows_in": 158038,
+   "rows_out": 188805,
+   "metrics": 686,
+   "notes": [],
+   "latest_file": {
+    "file_name": "Corridor-Care-Publication-2026.11-November-prov-v1-csv.csv",
+    "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/Corridor-Care-Publication-2026.11-November-prov-v1-csv.csv",
+    "format": "csv",
+    "bytes": 3141606,
+    "sha256": "99f4aaf46facc7510254bffeb83e737271a1a94725c770b91af9ee492c7b8dff",
+    "fetched_at": "2026-12-14T12:31:45+00:00",
+    "from_cache": true
+   }
+  },
+  {
+   "slug": "covid-19-deaths",
+   "name": "(Discontinued) COVID-19 Deaths",
+   "url": "https://www.england.nhs.uk/statistics/statistical-work-areas/covid-19-deaths/",
+   "status": "ok",
+   "error": null,
+   "period": "March 2023",
+   "period_kind": "month",
+   "period_start": "2023-03-01",
+   "period_end": "2023-03-31",
+   "files": 6,
+   "rows_in": 7651,
+   "rows_out": 646080,
+   "metrics": 28029,
+   "notes": [
+    "1 file(s) have no published period. They are skipped rather than given a period that the page does not state."
+   ],
+   "latest_file": {
+    "file_name": "COVID-19-total-announced-deaths-02-March-2023-supplementary-file.xlsx",
+    "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2023/03/COVID-19-total-announced-deaths-02-March-2023-supplementary-file.xlsx",
+    "format": "xlsx",
+    "bytes": 201314,
+    "sha256": "739150cff99c3b938e8ba7b09a8c0937a9bf261fc3c391c4d38ccb879b4b2229",
+    "fetched_at": "2026-12-14T22:02:58+00:00",
+    "from_cache": true
+   }
+  },
+  {
+   "slug": "covid-19-hospital-activity",
+   "name": "COVID-19 Hospital Activity",
+   "url": "https://www.england.nhs.uk/statistics/statistical-work-areas/covid-19-hospital-activity/",
+   "status": "ok",
+   "error": null,
+   "period": "November 2026",
+   "period_kind": "month",
+   "period_start": "2026-11-01",
+   "period_end": "2026-11-30",
+   "files": 1,
+   "rows_in": 282,
+   "rows_out": 8460,
+   "metrics": 240,
+   "notes": [],
+   "latest_file": {
+    "file_name": "Covid-Publication-fkopbg-10-12-2026-1.xlsx",
+    "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/Covid-Publication-fkopbg-10-12-2026-1.xlsx",
+    "format": "xlsx",
+    "bytes": 64021,
+    "sha256": "99a00caa6860228b6a73a8d7b385ef41ad38b8cb7c976cc3ee2cf0fae196d91c",
+    "fetched_at": "2026-12-14T12:32:19+00:00",
+    "from_cache": true
+   }
+  },
+  {
+   "slug": "covid-19-post-covid-assessment-service",
+   "name": "(Discontinued) COVID-19 Post-Covid Assessment Service",
+   "url": "https://www.england.nhs.uk/statistics/statistical-work-areas/covid-19-post-covid-assessment-service/",
+   "status": "ok",
+   "error": null,
+   "period": "February 2024",
+   "period_kind": "month",
+   "period_start": "2024-02-01",
+   "period_end": "2024-02-29",
+   "files": 1,
+   "rows_in": 77,
+   "rows_out": 359,
+   "metrics": 311,
+   "notes": [],
+   "latest_file": {
+    "file_name": "Long_Covid_01022024-29022024.xlsx",
+    "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2024/04/Long_Covid_01022024-29022024.xlsx",
+    "format": "xlsx",
+    "bytes": 54519,
+    "sha256": "ed50b3935d59583b4dc913f574c52004b46f26d4e4814f69b6f37de1c46df442",
+    "fetched_at": "2026-12-14T12:32:22+00:00",
+    "from_cache": true
+   }
+  },
+  {
+   "slug": "covid-19-vaccinations",
+   "name": "Vaccinations: COVID-19",
+   "url": "https://www.england.nhs.uk/statistics/statistical-work-areas/covid-19-vaccinations/",
+   "status": "ok",
+   "error": null,
+   "period": "December 2026",
+   "period_kind": "month",
+   "period_start": "2026-12-01",
+   "period_end": "2026-12-31",
+   "files": 3,
+   "rows_in": 1247,
+   "rows_out": 2387,
+   "metrics": 60,
+   "notes": [
+    "4 file(s) have no published period. They are skipped rather than given a period that the page does not state."
+   ],
+   "latest_file": {
+    "file_name": "Autumn-Winter-2026-27-Monthly-COVID-Flu-vaccinations-10-December-2026.xlsx",
+    "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/Autumn-Winter-2026-27-Monthly-COVID-Flu-vaccinations-10-December-2026.xlsx",
+    "format": "xlsx",
+    "bytes": 139082,
+    "sha256": "3bf15dcd9bc9eebb2da5af267b3b042222883d06217c7097ec07252b2ba3a51c",
+    "fetched_at": "2026-12-14T12:32:27+00:00",
+    "from_cache": true
+   }
+  },
+  {
+   "slug": "covid-19-vaccinations-archive-publications",
+   "name": "COVID-19 vaccinations archive publications",
+   "url": "https://www.england.nhs.uk/statistics/statistical-work-areas/covid-19-vaccinations-archive-publications/",
+   "status": "empty",
+   "error": null,
+   "period": null,
+   "period_kind": null,
+   "period_start": null,
+   "period_end": null,
+   "files": 0,
+   "rows_in": 0,
+   "rows_out": 0,
+   "metrics": 0,
+   "notes": [
+    "No CSV, XLSX, XLS, ODS or ZIP file was linked from the area pages. A table printed only in the page body is not read.",
+    "no data files for the latest period"
+   ],
+   "latest_file": null
+  },
+  {
+   "slug": "covid-therapeutics-antivirals-and-neutralising-monoclonal-antibodies",
+   "name": "COVID-19 Therapeutics (antivirals, neutralising monoclonal antibodies and interleukin 6 inhibitors)",
+   "url": "https://www.england.nhs.uk/statistics/statistical-work-areas/covid-therapeutics-antivirals-and-neutralising-monoclonal-antibodies/",
+   "status": "ok",
+   "error": null,
+   "period": "July 2023",
+   "period_kind": "month",
+   "period_start": "2023-07-01",
+   "period_end": "2023-07-31",
+   "files": 2,
+   "rows_in": 598,
+   "rows_out": 14487,
+   "metrics": 89,
+   "notes": [],
+   "latest_file": {
+    "file_name": "2023-07-10-COVID-Therapeutics-Data-Release-July-2023-3.xlsx",
+    "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2023/07/2023-07-10-COVID-Therapeutics-Data-Release-July-2023-3.xlsx",
+    "format": "xlsx",
+    "bytes": 78415,
+    "sha256": "cfffb0d637e7d0b023cb88e374d65ec60e7303da9ea5151e09e2b4e708bedc96",
+    "fetched_at": "2026-12-14T12:32:33+00:00",
+    "from_cache": true
+   }
+  },
+  {
+   "slug": "critical-care-capacity",
+   "name": "(Discontinued) Critical Care Bed Capacity and Urgent Operations Cancelled",
+   "url": "https://www.england.nhs.uk/statistics/statistical-work-areas/critical-care-capacity/",
+   "status": "ok",
+   "error": null,
+   "period": "February 2020",
+   "period_kind": "month",
+   "period_start": "2020-02-01",
+   "period_end": "2020-02-29",
+   "files": 1,
+   "rows_in": 234,
+   "rows_out": 1380,
+   "metrics": 12,
+   "notes": [],
+   "latest_file": {
+    "file_name": "MSitRep-Timeseries-February-2020-alHTC.xls",
+    "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2020/04/MSitRep-Timeseries-February-2020-alHTC.xls",
+    "format": "xls",
+    "bytes": 71168,
+    "sha256": "36d60e8e52b41e19646f872f10720682d5e28459d52e99b5eabc912170bed2b6",
+    "fetched_at": "2026-12-14T12:32:39+00:00",
+    "from_cache": true
+   }
+  },
+  {
+   "slug": "cyped-waiting-times",
+   "name": "Mental health: children and young people with an eating disorder waiting times",
+   "url": "https://www.england.nhs.uk/statistics/statistical-work-areas/cyped-waiting-times/",
+   "status": "ok",
+   "error": null,
+   "period": "Q4 2022/23",
+   "period_kind": "quarter",
+   "period_start": "2023-01-01",
+   "period_end": "2023-03-31",
+   "files": 3,
+   "rows_in": 80,
+   "rows_out": 802,
+   "metrics": 208,
+   "notes": [
+    "14 file(s) have no published period. They are skipped rather than given a period that the page does not state."
+   ],
+   "latest_file": {
+    "file_name": "CYPED-Publication-Q4-2022-23-Provider-SubICB-new-codes-V2-1.xlsx",
+    "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2023/06/CYPED-Publication-Q4-2022-23-Provider-SubICB-new-codes-V2-1.xlsx",
+    "format": "xlsx",
+    "bytes": 81206,
+    "sha256": "ce2aa1422dd4ccdfa423a384508642ade8d74cdd516d9a7eee553bbd2ce9a1d5",
+    "fetched_at": "2026-12-14T12:32:44+00:00",
+    "from_cache": true
+   }
+  },
+  {
+   "slug": "delayed-transfers-of-care",
+   "name": "(Discontinued) Delayed Transfers of Care",
+   "url": "https://www.england.nhs.uk/statistics/statistical-work-areas/delayed-transfers-of-care/",
+   "status": "ok",
+   "error": null,
+   "period": "February 2020",
+   "period_kind": "month",
+   "period_start": "2020-02-01",
+   "period_end": "2020-02-29",
+   "files": 2,
+   "rows_in": 971,
+   "rows_out": 32678,
+   "metrics": 3175,
+   "notes": [],
+   "latest_file": {
+    "file_name": "DTOC-England-Timeseries-February-2020-4W5PA.xls",
+    "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2020/09/DTOC-England-Timeseries-February-2020-4W5PA.xls",
+    "format": "xls",
+    "bytes": 158720,
+    "sha256": "c0fccf12fa46594cb293cea5819872d20ff395cdd2317041100a9140cbc68c46",
+    "fetched_at": "2026-12-14T12:32:51+00:00",
+    "from_cache": true
+   }
+  },
+  {
+   "slug": "dementia",
+   "name": "(Discontinued) Dementia Assessment and Referral",
+   "url": "https://www.england.nhs.uk/statistics/statistical-work-areas/dementia/",
+   "status": "ok",
+   "error": null,
+   "period": "February 2020",
+   "period_kind": "month",
+   "period_start": "2020-02-01",
+   "period_end": "2020-02-29",
+   "files": 2,
+   "rows_in": 284,
+   "rows_out": 2238,
+   "metrics": 7,
+   "notes": [],
+   "latest_file": {
+    "file_name": "Dementia-Data-Collection-February-2020-CSV-16KB.csv",
+    "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2020/05/Dementia-Data-Collection-February-2020-CSV-16KB.csv",
+    "format": "csv",
+    "bytes": 14683,
+    "sha256": "f76f4c4c3483a92d8c01998eafd0425b6d86a1048f7655f9c7b8260ab70b7b2e",
+    "fetched_at": "2026-12-14T12:32:58+00:00",
+    "from_cache": true
+   }
+  },
+  {
+   "slug": "dental-commissioning",
+   "name": "Dental commissioning",
+   "url": "https://www.england.nhs.uk/statistics/statistical-work-areas/dental-commissioning/",
+   "status": "empty",
+   "error": null,
+   "period": null,
+   "period_kind": null,
+   "period_start": null,
+   "period_end": null,
+   "files": 0,
+   "rows_in": 0,
+   "rows_out": 0,
+   "metrics": 0,
+   "notes": [
+    "No CSV, XLSX, XLS, ODS or ZIP file was linked from the area pages. A table printed only in the page body is not read.",
+    "no data files for the latest period"
+   ],
+   "latest_file": null
+  },
+  {
+   "slug": "dental-workforce",
+   "name": "Dental Workforce",
+   "url": "https://www.england.nhs.uk/statistics/statistical-work-areas/dental-workforce/",
+   "status": "ok",
+   "error": null,
+   "period": "December 2024",
+   "period_kind": "month",
+   "period_start": "2024-12-01",
+   "period_end": "2024-12-31",
+   "files": 1,
+   "rows_in": 2160,
+   "rows_out": 16952,
+   "metrics": 2887,
+   "notes": [],
+   "latest_file": {
+    "file_name": "Dental-Workforce-Publication-December-2024.xlsx",
+    "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2025/07/Dental-Workforce-Publication-December-2024.xlsx",
+    "format": "xlsx",
+    "bytes": 1045171,
+    "sha256": "20f8c098c1a24fd4ac7d8fe98c3ef73d67f343b35924fbc618e800853d442d1d",
+    "fetched_at": "2026-12-14T12:33:03+00:00",
+    "from_cache": true
+   }
+  },
+  {
+   "slug": "diagnostic-imaging-dataset",
+   "name": "Diagnostic Imaging",
+   "url": "https://www.england.nhs.uk/statistics/statistical-work-areas/diagnostic-imaging-dataset/",
+   "status": "ok",
+   "error": null,
+   "period": "November 2026",
+   "period_kind": "month",
+   "period_start": "2026-11-01",
+   "period_end": "2026-11-30",
+   "files": 2,
+   "rows_in": 1833,
+   "rows_out": 9056,
+   "metrics": 1835,
+   "notes": [
+    "8 file(s) have no published period. They are skipped rather than given a period that the page does not state."
+   ],
+   "latest_file": {
+    "file_name": "Coverage-Completeness-Data-Quality-Summary-2026-11-26-XLSX-248KB-1.xlsx",
+    "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/11/Coverage-Completeness-Data-Quality-Summary-2026-11-26-XLSX-248KB-1.xlsx",
+    "format": "xlsx",
+    "bytes": 253008,
+    "sha256": "abb11d8b6525534225bf4c40eb9e15a88fbde011c758b075ef8f03f1e406289a",
+    "fetched_at": "2026-12-14T12:33:10+00:00",
+    "from_cache": true
+   }
+  },
+  {
+   "slug": "diagnostics-waiting-times-and-activity",
+   "name": "Diagnostic Waiting Times and Activity",
+   "url": "https://www.england.nhs.uk/statistics/statistical-work-areas/diagnostics-waiting-times-and-activity/",
+   "status": "ok",
+   "error": null,
+   "period": "June 2026",
+   "period_kind": "month",
+   "period_start": "2026-06-01",
+   "period_end": "2026-06-30",
+   "files": 1,
+   "rows_in": 145,
+   "rows_out": 145,
+   "metrics": 21,
+   "notes": [
+    "17 file(s) have no published period. They are skipped rather than given a period that the page does not state."
+   ],
+   "latest_file": {
+    "file_name": "CDC-Diagnostic-test-types-2026-27.xlsx",
+    "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/06/CDC-Diagnostic-test-types-2026-27.xlsx",
+    "format": "xlsx",
+    "bytes": 23054,
+    "sha256": "2b062b636a551598617b2777205f939eefd200f8287913e4d8d1086e589f468a",
+    "fetched_at": "2026-12-14T12:49:09+00:00",
+    "from_cache": true
+   }
+  },
+  {
+   "slug": "direct-access-audiology",
+   "name": "(Discontinued) Direct Access Audiology",
+   "url": "https://www.england.nhs.uk/statistics/statistical-work-areas/direct-access-audiology/",
+   "status": "ok",
+   "error": null,
+   "period": "February 2020",
+   "period_kind": "month",
+   "period_start": "2020-02-01",
+   "period_end": "2020-02-29",
+   "files": 4,
+   "rows_in": 3339,
+   "rows_out": 177337,
+   "metrics": 15999,
+   "notes": [
+    "146 file(s) have no published period. They are skipped rather than given a period that the page does not state."
+   ],
+   "latest_file": {
+    "file_name": "ADWT-Direct-Access-Audiology-Waiting-Times-Data-Feb20-CSV-1062K.csv",
+    "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2020/04/ADWT-Direct-Access-Audiology-Waiting-Times-Data-Feb20-CSV-1062K.csv",
+    "format": "csv",
+    "bytes": 1086597,
+    "sha256": "da0bae3513526255ec5802b31a87cffa0302db17c41ebe3dadc158533b4836ab",
+    "fetched_at": "2026-12-14T12:49:16+00:00",
+    "from_cache": true
+   }
+  },
+  {
+   "slug": "discharge-delays",
+   "name": "Discharge Delays",
+   "url": "https://www.england.nhs.uk/statistics/statistical-work-areas/discharge-delays/",
+   "status": "ok",
+   "error": null,
+   "period": "November 2026",
+   "period_kind": "month",
+   "period_start": "2026-11-01",
+   "period_end": "2026-11-30",
+   "files": 2,
+   "rows_in": 43840,
+   "rows_out": 86329,
+   "metrics": 2245,
+   "notes": [
+    "5 file(s) have no published period. They are skipped rather than given a period that the page does not state."
+   ],
+   "latest_file": {
+    "file_name": "Daily-discharge-sitrep-monthly-data-webfile-08-CSV-nov26.csv",
+    "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/Daily-discharge-sitrep-monthly-data-webfile-08-CSV-nov26.csv",
+    "format": "csv",
+    "bytes": 10311732,
+    "sha256": "77af2b484d964b9560e0e2c6f20c36f445addec364db75c01561dc72b3ccf3b3",
+    "fetched_at": "2026-12-14T12:49:38+00:00",
+    "from_cache": true
+   }
+  },
+  {
+   "slug": "discharge-delays-acute-data",
+   "name": "Discharge delays (Acute)",
+   "url": "https://www.england.nhs.uk/statistics/statistical-work-areas/discharge-delays-acute-data/",
+   "status": "ok",
+   "error": null,
+   "period": "October 2024",
+   "period_kind": "month",
+   "period_start": "2024-10-01",
+   "period_end": "2024-10-31",
+   "files": 2,
+   "rows_in": 26741,
+   "rows_out": 53225,
+   "metrics": 1501,
+   "notes": [
+    "2 file(s) have no published period. They are skipped rather than given a period that the page does not state."
+   ],
+   "latest_file": {
+    "file_name": "Daily-discharge-sitrep-monthly-data-webfile-October2024-csv.csv",
+    "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2024/11/Daily-discharge-sitrep-monthly-data-webfile-October2024-csv.csv",
+    "format": "csv",
+    "bytes": 6038770,
+    "sha256": "ca45c267b3c92d88877300036b5ca3056f65ff2f4abf813d6943201e9ec4b080",
+    "fetched_at": "2026-12-14T12:33:21+00:00",
+    "from_cache": true
+   }
+  },
+  {
+   "slug": "discharge-delays-community-data",
+   "name": "(Discontinued) Discharge delays (community)",
+   "url": "https://www.england.nhs.uk/statistics/statistical-work-areas/discharge-delays-community-data/",
+   "status": "ok",
+   "error": null,
+   "period": "July 2024",
+   "period_kind": "month",
+   "period_start": "2024-07-01",
+   "period_end": "2024-07-31",
+   "files": 1,
+   "rows_in": 851,
+   "rows_out": 22125,
+   "metrics": 10,
+   "notes": [],
+   "latest_file": {
+    "file_name": "Community-discharge-sitrep-monthly-data-webfile-July2024-Revised.xlsx",
+    "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2024/09/Community-discharge-sitrep-monthly-data-webfile-July2024-Revised.xlsx",
+    "format": "xlsx",
+    "bytes": 226561,
+    "sha256": "ddab275b944e7978a62fd6f79b516e82d7513c9399d40a0cd62de21689657459",
+    "fetched_at": "2026-12-14T12:33:27+00:00",
+    "from_cache": true
+   }
+  },
+  {
+   "slug": "eip-waiting-times",
+   "name": "(Discontinued) Early Intervention in Psychosis Waiting Times",
+   "url": "https://www.england.nhs.uk/statistics/statistical-work-areas/eip-waiting-times/",
+   "status": "ok",
+   "error": null,
+   "period": "September 2019",
+   "period_kind": "month",
+   "period_start": "2019-09-01",
+   "period_end": "2019-09-30",
+   "files": 3,
+   "rows_in": 612,
+   "rows_out": 3088,
+   "metrics": 257,
+   "notes": [],
+   "latest_file": {
+    "file_name": "EIP-Publication-Sep19-XLS-.xls",
+    "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2019/11/EIP-Publication-Sep19-XLS-.xls",
+    "format": "xls",
+    "bytes": 168960,
+    "sha256": "d65686f156e883be7b2f22f5fc6a35cabeadc25b316aae81eb817d0a49994890",
+    "fetched_at": "2026-12-14T12:33:32+00:00",
+    "from_cache": true
+   }
+  },
+  {
+   "slug": "extended-access-general-practice",
+   "name": "(Discontinued) GP Extended Access",
+   "url": "https://www.england.nhs.uk/statistics/statistical-work-areas/extended-access-general-practice/",
+   "status": "ok",
+   "error": null,
+   "period": "September 2018",
+   "period_kind": "month",
+   "period_start": "2018-09-01",
+   "period_end": "2018-09-30",
+   "files": 2,
+   "rows_in": 14724,
+   "rows_out": 38316,
+   "metrics": 6067,
+   "notes": [],
+   "latest_file": {
+    "file_name": "GP-Extended-Access-Data-September-2018-V1.0.csv",
+    "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2018/11/GP-Extended-Access-Data-September-2018-V1.0.csv",
+    "format": "csv",
+    "bytes": 1781586,
+    "sha256": "35e5c39eea73c851c874b361c8a46f3c334c91a8d25313cd35d97f673e98ef84",
+    "fetched_at": "2026-12-14T12:33:42+00:00",
+    "from_cache": true
+   }
+  },
+  {
+   "slug": "flu-vaccinations",
+   "name": "Vaccinations: Flu",
+   "url": "https://www.england.nhs.uk/statistics/statistical-work-areas/flu-vaccinations/",
+   "status": "ok",
+   "error": null,
+   "period": "December 2026",
+   "period_kind": "month",
+   "period_start": "2026-12-01",
+   "period_end": "2026-12-31",
+   "files": 4,
+   "rows_in": 671,
+   "rows_out": 1480,
+   "metrics": 45,
+   "notes": [],
+   "latest_file": {
+    "file_name": "Flu-vaccinations-for-frontline-healthcare-workers-3-December-2026.xlsx",
+    "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/Flu-vaccinations-for-frontline-healthcare-workers-3-December-2026.xlsx",
+    "format": "xlsx",
+    "bytes": 99343,
+    "sha256": "8d6f7f8812074fb82d8b6f290c1a5efa0598b30958bf8eccba625aa8f5bbec8c",
+    "fetched_at": "2026-12-14T12:33:50+00:00",
+    "from_cache": true
+   }
+  },
+  {
+   "slug": "genomic-testing-activity",
+   "name": "Genomic Testing activity",
+   "url": "https://www.england.nhs.uk/statistics/statistical-work-areas/genomic-testing-activity/",
+   "status": "ok",
+   "error": null,
+   "period": null,
+   "period_kind": null,
+   "period_start": null,
+   "period_end": null,
+   "files": 5,
+   "rows_in": 1558,
+   "rows_out": 12396,
+   "metrics": 2278,
+   "notes": [
+    "No period is published next to these files; using them all."
+   ],
+   "latest_file": {
+    "file_name": "Genomics-performance-data-Q2-26-27.xlsx",
+    "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/Genomics-performance-data-Q2-26-27.xlsx",
+    "format": "xlsx",
+    "bytes": 204011,
+    "sha256": "714e73bcebf7cb6700ee9e4eb0936d5a721b725317e8518f27491704bedb8d6c",
+    "fetched_at": "2026-12-14T12:33:53+00:00",
+    "from_cache": true
+   }
+  },
+  {
+   "slug": "health-visitors",
+   "name": "Health Visitors",
+   "url": "https://www.england.nhs.uk/statistics/statistical-work-areas/health-visitors/",
+   "status": "ok",
+   "error": null,
+   "period": "September 2015",
+   "period_kind": "month",
+   "period_start": "2015-09-01",
+   "period_end": "2015-09-30",
+   "files": 1,
+   "rows_in": 142,
+   "rows_out": 355,
+   "metrics": 9,
+   "notes": [
+    "2 file(s) have no published period. They are skipped rather than given a period that the page does not state."
+   ],
+   "latest_file": {
+    "file_name": "September-20151.xlsx",
+    "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2015/01/September-20151.xlsx",
+    "format": "xlsx",
+    "bytes": 29520,
+    "sha256": "f1b786cab2ff5803ec41caeb7f819b16962f76f05c614ae3a893ecb38722c02b",
+    "fetched_at": "2026-12-14T12:50:14+00:00",
+    "from_cache": true
+   }
+  },
+  {
+   "slug": "hospital-activity",
+   "name": "(Discontinued) Hospital Activity",
+   "url": "https://www.england.nhs.uk/statistics/statistical-work-areas/hospital-activity/",
+   "status": "empty",
+   "error": null,
+   "period": null,
+   "period_kind": null,
+   "period_start": null,
+   "period_end": null,
+   "files": 0,
+   "rows_in": 0,
+   "rows_out": 0,
+   "metrics": 0,
+   "notes": [
+    "No CSV, XLSX, XLS, ODS or ZIP file was linked from the area pages. A table printed only in the page body is not read.",
+    "no data files for the latest period"
+   ],
+   "latest_file": null
+  },
+  {
+   "slug": "integrated-performance-measures-monitoring",
+   "name": "(Discontinued) Integrated Performance Measures Monitoring",
+   "url": "https://www.england.nhs.uk/statistics/statistical-work-areas/integrated-performance-measures-monitoring/",
+   "status": "ok",
+   "error": null,
+   "period": "Q4 2012/13",
+   "period_kind": "quarter",
+   "period_start": "2013-01-01",
+   "period_end": "2013-03-31",
+   "files": 5,
+   "rows_in": 823,
+   "rows_out": 3782,
+   "metrics": 484,
+   "notes": [],
+   "latest_file": {
+    "file_name": "TIA-Web-file-Q4-2012-13.xls",
+    "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2013/04/TIA-Web-file-Q4-2012-13.xls",
+    "format": "xls",
+    "bytes": 59392,
+    "sha256": "0d36afe8fd4e481e001b5b6979ce79c8beb50244835d83401f252a4c240715f4",
+    "fetched_at": "2026-12-14T12:50:32+00:00",
+    "from_cache": true
+   }
+  },
+  {
+   "slug": "intermediate-care",
+   "name": "Intermediate Care",
+   "url": "https://www.england.nhs.uk/statistics/statistical-work-areas/intermediate-care/",
+   "status": "ok",
+   "error": null,
+   "period": "November 2026",
+   "period_kind": "month",
+   "period_start": "2026-11-01",
+   "period_end": "2026-11-30",
+   "files": 1,
+   "rows_in": 1622,
+   "rows_out": 86083,
+   "metrics": 4144,
+   "notes": [],
+   "latest_file": {
+    "file_name": "Intermediate-care-monthly-data-November-2026.xlsx",
+    "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/Intermediate-care-monthly-data-November-2026.xlsx",
+    "format": "xlsx",
+    "bytes": 599073,
+    "sha256": "272829d037e9c376c38c91a8929e23d6a160d7bfb92ed927cb2535b7461e9156",
+    "fetched_at": "2026-12-14T12:34:06+00:00",
+    "from_cache": true
+   }
+  },
+  {
+   "slug": "iucadc-new-from-april-2021",
+   "name": "Integrated Urgent Care",
+   "url": "https://www.england.nhs.uk/statistics/statistical-work-areas/iucadc-new-from-april-2021/",
+   "status": "ok",
+   "error": null,
+   "period": "November 2026",
+   "period_kind": "month",
+   "period_start": "2026-11-01",
+   "period_end": "2026-11-30",
+   "files": 4,
+   "rows_in": 100006,
+   "rows_out": 190214,
+   "metrics": 1248,
+   "notes": [
+    "1 file(s) have no published period. They are skipped rather than given a period that the page does not state."
+   ],
+   "latest_file": {
+    "file_name": "111-online-metrics-November-2026.xlsx",
+    "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/111-online-metrics-November-2026.xlsx",
+    "format": "xlsx",
+    "bytes": 55547,
+    "sha256": "c9d066445aa9e8b2e485c21a76d3cf75ad81cb9a13133dc973660374046b740b",
+    "fetched_at": "2026-12-14T12:51:03+00:00",
+    "from_cache": true
+   }
+  },
+  {
+   "slug": "marthas-rule",
+   "name": "Martha’s Rule",
+   "url": "https://www.england.nhs.uk/statistics/statistical-work-areas/marthas-rule/",
+   "status": "empty",
+   "error": null,
+   "period": null,
+   "period_kind": null,
+   "period_start": null,
+   "period_end": null,
+   "files": 0,
+   "rows_in": 0,
+   "rows_out": 0,
+   "metrics": 0,
+   "notes": [
+    "No CSV, XLSX, XLS, ODS or ZIP file was linked from the area pages. A table printed only in the page body is not read.",
+    "no data files for the latest period"
+   ],
+   "latest_file": null
+  },
+  {
+   "slug": "maternity-and-breastfeeding",
+   "name": "(Discontinued) Maternity and Breastfeeding",
+   "url": "https://www.england.nhs.uk/statistics/statistical-work-areas/maternity-and-breastfeeding/",
+   "status": "ok",
+   "error": null,
+   "period": "Q4 2016/17",
+   "period_kind": "quarter",
+   "period_start": "2017-01-01",
+   "period_end": "2017-03-31",
+   "files": 2,
+   "rows_in": 2533,
+   "rows_out": 41979,
+   "metrics": 1244,
+   "notes": [],
+   "latest_file": {
+    "file_name": "12-Week-Risk-Assessment-201617-Q4.xlsx",
+    "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2014/03/12-Week-Risk-Assessment-201617-Q4.xlsx",
+    "format": "xlsx",
+    "bytes": 846558,
+    "sha256": "81fd963c5ffba5e6c491ad2770a52d7a7dee8f79f8cd81c63fbda9c9d28987fd",
+    "fetched_at": "2026-12-14T12:34:26+00:00",
+    "from_cache": true
+   }
+  },
+  {
+   "slug": "mental-health-community-teams-activity",
+   "name": "(Discontinued) Mental Health Community Teams Activity",
+   "url": "https://www.england.nhs.uk/statistics/statistical-work-areas/mental-health-community-teams-activity/",
+   "status": "ok",
+   "error": null,
+   "period": "Q3 2019/20",
+   "period_kind": "quarter",
+   "period_start": "2019-10-01",
+   "period_end": "2019-12-31",
+   "files": 3,
+   "rows_in": 1063,
+   "rows_out": 4894,
+   "metrics": 286,
+   "notes": [],
+   "latest_file": {
+    "file_name": "MH-Community-Teams-Activity-2019-20-Q3-CSV-149KB.csv",
+    "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2020/02/MH-Community-Teams-Activity-2019-20-Q3-CSV-149KB.csv",
+    "format": "csv",
+    "bytes": 152373,
+    "sha256": "9b404eb97a578abf6282cbd0d2590ad4c930b3fe052301c9ad7be1e9b6e79228",
+    "fetched_at": "2026-12-14T12:34:31+00:00",
+    "from_cache": true
+   }
+  },
+  {
+   "slug": "mixed-sex-accommodation",
+   "name": "Mixed-sex accommodation",
+   "url": "https://www.england.nhs.uk/statistics/statistical-work-areas/mixed-sex-accommodation/",
+   "status": "ok",
+   "error": null,
+   "period": "October 2026",
+   "period_kind": "month",
+   "period_start": "2026-10-01",
+   "period_end": "2026-10-31",
+   "files": 1,
+   "rows_in": 695,
+   "rows_out": 1728,
+   "metrics": 88,
+   "notes": [],
+   "latest_file": {
+    "file_name": "MSA-October-2026-OVbdt.xlsx",
+    "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/MSA-October-2026-OVbdt.xlsx",
+    "format": "xlsx",
+    "bytes": 62002,
+    "sha256": "dc9328d25ef53a308d03b6f7df50c5e762feda7239d4b93f53b0a029cbbd1534",
+    "fetched_at": "2026-12-14T12:51:22+00:00",
+    "from_cache": true
+   }
+  },
+  {
+   "slug": "national-wheelchair",
+   "name": "Wheelchair data collection",
+   "url": "https://www.england.nhs.uk/statistics/statistical-work-areas/national-wheelchair/",
+   "status": "ok",
+   "error": null,
+   "period": "September 2026",
+   "period_kind": "month",
+   "period_start": "2026-09-01",
+   "period_end": "2026-09-30",
+   "files": 2,
+   "rows_in": 219,
+   "rows_out": 3058,
+   "metrics": 629,
+   "notes": [],
+   "latest_file": {
+    "file_name": "National-Wheelchair-Collection-Results-Data-July-to-September-2026-1.csv",
+    "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/11/National-Wheelchair-Collection-Results-Data-July-to-September-2026-1.csv",
+    "format": "csv",
+    "bytes": 8284,
+    "sha256": "7fec76c00dfce6c2237a9ce7ae44963f259587a6caa999331a08101826d5d29a",
+    "fetched_at": "2026-12-14T12:34:53+00:00",
+    "from_cache": true
+   }
+  },
+  {
+   "slug": "nhs-chc-fnc",
+   "name": "Continuing Healthcare and NHS-funded Nursing Care",
+   "url": "https://www.england.nhs.uk/statistics/statistical-work-areas/nhs-chc-fnc/",
+   "status": "ok",
+   "error": null,
+   "period": "Q2 2026/27",
+   "period_kind": "quarter",
+   "period_start": "2026-07-01",
+   "period_end": "2026-09-30",
+   "files": 2,
+   "rows_in": 1231,
+   "rows_out": 26237,
+   "metrics": 49,
+   "notes": [
+    "1 file(s) have no published period. They are skipped rather than given a period that the page does not state."
+   ],
+   "latest_file": {
+    "file_name": "AACCDS-CHC-and-FNC-Quarterly-Data-Q2-2026-2027-5fHTF-2.xlsx",
+    "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/11/AACCDS-CHC-and-FNC-Quarterly-Data-Q2-2026-2027-5fHTF-2.xlsx",
+    "format": "xlsx",
+    "bytes": 232569,
+    "sha256": "661439fd214173214fde729b61f87a48a263bacf7aed57bbd20f337a32750e50",
+    "fetched_at": "2026-12-14T12:34:59+00:00",
+    "from_cache": true
+   }
+  },
+  {
+   "slug": "outpatient-referrals",
+   "name": "(Discontinued) Referral for Outpatient",
+   "url": "https://www.england.nhs.uk/statistics/statistical-work-areas/outpatient-referrals/",
+   "status": "ok",
+   "error": null,
+   "period": "March 2024",
+   "period_kind": "month",
+   "period_start": "2024-03-01",
+   "period_end": "2024-03-31",
+   "files": 3,
+   "rows_in": 766,
+   "rows_out": 2918,
+   "metrics": 750,
+   "notes": [],
+   "latest_file": {
+    "file_name": "MRR_Prov-Web-file-March-2024-59834.xlsx",
+    "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2024/05/MRR_Prov-Web-file-March-2024-59834.xlsx",
+    "format": "xlsx",
+    "bytes": 61723,
+    "sha256": "7b828c7a468eefa902c221257a170e3baccff2c8ca60d39295328009dcf9c813",
+    "fetched_at": "2026-12-14T12:51:52+00:00",
+    "from_cache": true
+   }
+  },
+  {
+   "slug": "outpatient-transformation",
+   "name": "Outpatient Recovery and Transformation",
+   "url": "https://www.england.nhs.uk/statistics/statistical-work-areas/outpatient-transformation/",
+   "status": "ok",
+   "error": null,
+   "period": "April 2026",
+   "period_kind": "month",
+   "period_start": "2026-04-01",
+   "period_end": "2026-04-30",
+   "files": 1,
+   "rows_in": 169,
+   "rows_out": 1055,
+   "metrics": 26,
+   "notes": [
+    "3 file(s) have no published period. They are skipped rather than given a period that the page does not state."
+   ],
+   "latest_file": {
+    "file_name": "ICB-specialist-advice-activity-from-April-2026.xlsx",
+    "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/ICB-specialist-advice-activity-from-April-2026.xlsx",
+    "format": "xlsx",
+    "bytes": 83835,
+    "sha256": "9ab8806bd6943d7168b86353fe04bb18dfc884b8b9da84a477602a63d7a78ba5",
+    "fetched_at": "2026-12-14T12:51:57+00:00",
+    "from_cache": true
+   }
+  },
+  {
+   "slug": "pat-exp",
+   "name": "(Discontinued) Patient Experience Scores Overall",
+   "url": "https://www.england.nhs.uk/statistics/statistical-work-areas/pat-exp/",
+   "status": "ok",
+   "error": null,
+   "period": null,
+   "period_kind": null,
+   "period_start": null,
+   "period_end": null,
+   "files": 2,
+   "rows_in": 900,
+   "rows_out": 119716,
+   "metrics": 15985,
+   "notes": [
+    "No period is published next to these files; using them all."
+   ],
+   "latest_file": {
+    "file_name": "csv-MH1920-1.csv",
+    "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2019/11/csv-MH1920-1.csv",
+    "format": "csv",
+    "bytes": 152525,
+    "sha256": "14090edd327bbe898b86b9806e16c389411fdb437491588e8971b669ce1eb206",
+    "fetched_at": "2026-12-14T12:52:08+00:00",
+    "from_cache": true
+   }
+  },
+  {
+   "slug": "patient-safety",
+   "name": "Patient safety",
+   "url": "https://www.england.nhs.uk/statistics/statistical-work-areas/patient-safety/",
+   "status": "ok",
+   "error": null,
+   "period": "Q2 2026/27",
+   "period_kind": "quarter",
+   "period_start": "2026-07-01",
+   "period_end": "2026-09-30",
+   "files": 6,
+   "rows_in": 434,
+   "rows_out": 560,
+   "metrics": 39,
+   "notes": [
+    "2 file(s) have no published period. They are skipped rather than given a period that the page does not state."
+   ],
+   "latest_file": {
+    "file_name": "Patient-Safety-Event-Data-Quarterly-Publication-NHS-Trust-Level-Data-2026_27_Q2.csv",
+    "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/Patient-Safety-Event-Data-Quarterly-Publication-NHS-Trust-Level-Data-2026_27_Q2.csv",
+    "format": "csv",
+    "bytes": 39054,
+    "sha256": "3e029aaf7363229d5e340f46db1c4c20dbcf66c29bca34e06d71c1d40cd7f134",
+    "fetched_at": "2026-12-14T12:52:25+00:00",
+    "from_cache": true
+   }
+  },
+  {
+   "slug": "patient-surveys",
+   "name": "National patient and staff surveys",
+   "url": "https://www.england.nhs.uk/statistics/statistical-work-areas/patient-surveys/",
+   "status": "empty",
+   "error": null,
+   "period": null,
+   "period_kind": null,
+   "period_start": null,
+   "period_end": null,
+   "files": 0,
+   "rows_in": 0,
+   "rows_out": 0,
+   "metrics": 0,
+   "notes": [
+    "No CSV, XLSX, XLS, ODS or ZIP file was linked from the area pages. A table printed only in the page body is not read.",
+    "no data files for the latest period"
+   ],
+   "latest_file": null
+  },
+  {
+   "slug": "polio-vaccinations-in-london-region",
+   "name": "Vaccinations: Polio",
+   "url": "https://www.england.nhs.uk/statistics/statistical-work-areas/polio-vaccinations-in-london-region/",
+   "status": "ok",
+   "error": null,
+   "period": "April 2023",
+   "period_kind": "month",
+   "period_start": "2023-04-01",
+   "period_end": "2023-04-30",
+   "files": 2,
+   "rows_in": 26,
+   "rows_out": 2,
+   "metrics": 1,
+   "notes": [],
+   "latest_file": {
+    "file_name": "Polio-vaccinations-6-April-2023.xlsx",
+    "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2023/04/Polio-vaccinations-6-April-2023.xlsx",
+    "format": "xlsx",
+    "bytes": 69010,
+    "sha256": "aaa35cf32ae573379a3c3f20ab392da65d30896fcd22146ac475d16a2dbcfb6a",
+    "fetched_at": "2026-12-14T12:35:19+00:00",
+    "from_cache": true
+   }
+  },
+  {
+   "slug": "proms",
+   "name": "Patient Reported Outcome Measures (PROMs)",
+   "url": "https://www.england.nhs.uk/statistics/statistical-work-areas/proms/",
+   "status": "empty",
+   "error": null,
+   "period": null,
+   "period_kind": null,
+   "period_start": null,
+   "period_end": null,
+   "files": 0,
+   "rows_in": 0,
+   "rows_out": 0,
+   "metrics": 0,
+   "notes": [
+    "No CSV, XLSX, XLS, ODS or ZIP file was linked from the area pages. A table printed only in the page body is not read.",
+    "no data files for the latest period"
+   ],
+   "latest_file": null
+  },
+  {
+   "slug": "rtt-waiting-times",
+   "name": "Referral to Treatment (RTT) Waiting Times",
+   "url": "https://www.england.nhs.uk/statistics/statistical-work-areas/rtt-waiting-times/",
+   "status": "ok",
+   "error": null,
+   "period": "October 2026",
+   "period_kind": "month",
+   "period_start": "2026-10-01",
+   "period_end": "2026-10-31",
+   "files": 17,
+   "rows_in": 122537,
+   "rows_out": 7592324,
+   "metrics": 187867,
+   "notes": [
+    "6 file(s) have no published period. They are skipped rather than given a period that the page does not state."
+   ],
+   "latest_file": {
+    "file_name": "WLMDS-Demographics-Timeseries-to-25-October-2026-v1.csv",
+    "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/WLMDS-Demographics-Timeseries-to-25-October-2026-v1.csv",
+    "format": "csv",
+    "bytes": 311664,
+    "sha256": "829e412d8739b759d8309e8034d9baa1bf49cf7cd57b1f615630b13238ddf239",
+    "fetched_at": "2026-12-14T23:30:39+00:00",
+    "from_cache": false
+   }
+  },
+  {
+   "slug": "screening",
+   "name": "Screening",
+   "url": "https://www.england.nhs.uk/statistics/statistical-work-areas/screening/",
+   "status": "empty",
+   "error": null,
+   "period": null,
+   "period_kind": null,
+   "period_start": null,
+   "period_end": null,
+   "files": 0,
+   "rows_in": 0,
+   "rows_out": 0,
+   "metrics": 0,
+   "notes": [
+    "No CSV, XLSX, XLS, ODS or ZIP file was linked from the area pages. A table printed only in the page body is not read.",
+    "no data files for the latest period"
+   ],
+   "latest_file": null
+  },
+  {
+   "slug": "serious-mental-illness-smi",
+   "name": "Mental health: physical health checks for people with severe mental illness",
+   "url": "https://www.england.nhs.uk/statistics/statistical-work-areas/serious-mental-illness-smi/",
+   "status": "ok",
+   "error": null,
+   "period": "Q4 2023/24",
+   "period_kind": "quarter",
+   "period_start": "2024-01-01",
+   "period_end": "2024-03-31",
+   "files": 1,
+   "rows_in": 385,
+   "rows_out": 2658,
+   "metrics": 129,
+   "notes": [
+    "1 file(s) have no published period. They are skipped rather than given a period that the page does not state."
+   ],
+   "latest_file": {
+    "file_name": "PH-SMI-Q4-2023-24.xlsx",
+    "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2024/05/PH-SMI-Q4-2023-24.xlsx",
+    "format": "xlsx",
+    "bytes": 326047,
+    "sha256": "41acbac78a51b18cf6962a4bcf4bc9deb809c80fe45ac9438752bfc7ee929a2b",
+    "fetched_at": "2026-12-14T12:38:39+00:00",
+    "from_cache": true
+   }
+  },
+  {
+   "slug": "supplementary-information",
+   "name": "Supplementary information",
+   "url": "https://www.england.nhs.uk/statistics/statistical-work-areas/supplementary-information/",
+   "status": "ok",
+   "error": null,
+   "period": "April 2026",
+   "period_kind": "month",
+   "period_start": "2026-04-01",
+   "period_end": "2026-04-30",
+   "files": 1,
+   "rows_in": 12,
+   "rows_out": 96,
+   "metrics": 13,
+   "notes": [
+    "65 file(s) have no published period. They are skipped rather than given a period that the page does not state."
+   ],
+   "latest_file": {
+    "file_name": "Impact-assessment-of-the-amount-of-hospital-activity-delivered-during-the-April-2026-Resident-Doctors-industrial-action.xlsx",
+    "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/05/Impact-assessment-of-the-amount-of-hospital-activity-delivered-during-the-April-2026-Resident-Doctors-industrial-action.xlsx",
+    "format": "xlsx",
+    "bytes": 22449,
+    "sha256": "f6f349c7cf2560bdbbf7f894a99fad2fe5e915595292d8ae5e4532f8f4eabca8",
+    "fetched_at": "2026-12-14T12:38:42+00:00",
+    "from_cache": true
+   }
+  },
+  {
+   "slug": "uec-sitrep",
+   "name": "Urgent and Emergency Care Daily Situation Reports",
+   "url": "https://www.england.nhs.uk/statistics/statistical-work-areas/uec-sitrep/",
+   "status": "ok",
+   "error": null,
+   "period": "2026/27",
+   "period_kind": "year",
+   "period_start": "2026-04-01",
+   "period_end": "2027-03-31",
+   "files": 4,
+   "rows_in": 6444,
+   "rows_out": 144031,
+   "metrics": 4327,
+   "notes": [],
+   "latest_file": {
+    "file_name": "Web-File-Timeseries-Acute-Discharges-Sd86th.xlsx",
+    "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/Web-File-Timeseries-Acute-Discharges-Sd86th.xlsx",
+    "format": "xlsx",
+    "bytes": 118581,
+    "sha256": "6078a3f54a93c31d1b75b377b514a16fe354be30b13e5a29509fc4829cf1b191",
+    "fetched_at": "2026-12-14T12:38:54+00:00",
+    "from_cache": true
+   }
+  },
+  {
+   "slug": "vaccinations-for-mpox",
+   "name": "Vaccinations: Mpox",
+   "url": "https://www.england.nhs.uk/statistics/statistical-work-areas/vaccinations-for-mpox/",
+   "status": "ok",
+   "error": null,
+   "period": "September 2023",
+   "period_kind": "month",
+   "period_start": "2023-09-01",
+   "period_end": "2023-09-30",
+   "files": 4,
+   "rows_in": 68,
+   "rows_out": 64,
+   "metrics": 16,
+   "notes": [
+    "1 file(s) have no published period. They are skipped rather than given a period that the page does not state."
+   ],
+   "latest_file": {
+    "file_name": "MVA-vaccinations-7-September-2023.xlsx",
+    "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2023/09/MVA-vaccinations-7-September-2023.xlsx",
+    "format": "xlsx",
+    "bytes": 69984,
+    "sha256": "daa47a6b1d8799ddeea1e101433146a14d2cefccf1e8b66d1705735ef9aad58a",
+    "fetched_at": "2026-12-14T12:39:00+00:00",
+    "from_cache": true
+   }
+  },
+  {
+   "slug": "vaccinations-menb",
+   "name": "Vaccinations: MenB",
+   "url": "https://www.england.nhs.uk/statistics/statistical-work-areas/vaccinations-menb/",
+   "status": "ok",
+   "error": null,
+   "period": "December 2026",
+   "period_kind": "month",
+   "period_start": "2026-12-01",
+   "period_end": "2026-12-31",
+   "files": 1,
+   "rows_in": 63,
+   "rows_out": 155,
+   "metrics": 5,
+   "notes": [],
+   "latest_file": {
+    "file_name": "MenB-vaccinations-10-December-2026.xlsx",
+    "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/MenB-vaccinations-10-December-2026.xlsx",
+    "format": "xlsx",
+    "bytes": 106380,
+    "sha256": "9b8141591aa36c50eb3a553270eacbc1ff44c8fd78ca32e294530d0ba837ba25",
+    "fetched_at": "2026-12-14T12:39:03+00:00",
+    "from_cache": true
+   }
+  },
+  {
+   "slug": "vaccinations-rsv",
+   "name": "Vaccinations: RSV",
+   "url": "https://www.england.nhs.uk/statistics/statistical-work-areas/vaccinations-rsv/",
+   "status": "ok",
+   "error": null,
+   "period": "December 2026",
+   "period_kind": "month",
+   "period_start": "2026-12-01",
+   "period_end": "2026-12-31",
+   "files": 2,
+   "rows_in": 446,
+   "rows_out": 1903,
+   "metrics": 27,
+   "notes": [],
+   "latest_file": {
+    "file_name": "RSV-vaccinations-3-December-2026.xlsx",
+    "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/RSV-vaccinations-3-December-2026.xlsx",
+    "format": "xlsx",
+    "bytes": 217937,
+    "sha256": "e29b4f1b7b8c7cf31c0806e430fae4efff5b929baf1a881e0528e38fa509473e",
+    "fetched_at": "2026-12-14T12:39:07+00:00",
+    "from_cache": true
+   }
+  },
+  {
+   "slug": "virtual-ward",
+   "name": "Virtual Ward",
+   "url": "https://www.england.nhs.uk/statistics/statistical-work-areas/virtual-ward/",
+   "status": "ok",
+   "error": null,
+   "period": "November 2026",
+   "period_kind": "month",
+   "period_start": "2026-11-01",
+   "period_end": "2026-11-30",
+   "files": 1,
+   "rows_in": 209,
+   "rows_out": 644,
+   "metrics": 45,
+   "notes": [],
+   "latest_file": {
+    "file_name": "Monthly-Virtual-Ward-Nov2026_XN31j.xlsx",
+    "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/Monthly-Virtual-Ward-Nov2026_XN31j.xlsx",
+    "format": "xlsx",
+    "bytes": 45404,
+    "sha256": "61ef3a73934b513cd5b074411497cd906fadaba2b39d8d967ff4cb90a9a1fde2",
+    "fetched_at": "2026-12-14T12:39:10+00:00",
+    "from_cache": true
+   }
+  },
+  {
+   "slug": "vte",
+   "name": "Venous thromboembolism (VTE) risk assessment",
+   "url": "https://www.england.nhs.uk/statistics/statistical-work-areas/vte/",
+   "status": "ok",
+   "error": null,
+   "period": "August 2026",
+   "period_kind": "month",
+   "period_start": "2026-08-01",
+   "period_end": "2026-08-31",
+   "files": 1,
+   "rows_in": 846,
+   "rows_out": 2538,
+   "metrics": 159,
+   "notes": [],
+   "latest_file": {
+    "file_name": "VTE-Risk-Assessment-2025-26-Quarter-4.csv",
+    "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/08/VTE-Risk-Assessment-2025-26-Quarter-4.csv",
+    "format": "csv",
+    "bytes": 160701,
+    "sha256": "fd9a8bb246372c1319bcc97f3b0e0a618775e707903d3a8d5a228c30264fdc4c",
+    "fetched_at": "2026-12-14T12:56:40+00:00",
+    "from_cache": true
+   }
+  },
+  {
+   "slug": "winter-daily-sitreps",
+   "name": "(Discontinued) Winter Daily Situation Reports",
+   "url": "https://www.england.nhs.uk/statistics/statistical-work-areas/winter-daily-sitreps/",
+   "status": "ok",
+   "error": null,
+   "period": "February 2020",
+   "period_kind": "month",
+   "period_start": "2020-02-01",
+   "period_end": "2020-02-29",
+   "files": 4,
+   "rows_in": 4896,
+   "rows_out": 85913,
+   "metrics": 4583,
+   "notes": [],
+   "latest_file": {
+    "file_name": "Winter-SitRep-Acute-Web-File-24-February-2020-1-March-2020-1.xlsx",
+    "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2020/03/Winter-SitRep-Acute-Web-File-24-February-2020-1-March-2020-1.xlsx",
+    "format": "xlsx",
+    "bytes": 192453,
+    "sha256": "884478165b59cd3907b7c18b8d5b858a6dd5dc86ff933aa4ec364770e721c84b",
+    "fetched_at": "2026-12-14T12:39:21+00:00",
+    "from_cache": true
+   }
+  }
+ ],
+ "unmatched": {
+  "count": 103,
+  "names": [
+   {
+    "area": "maternity-and-breastfeeding",
+    "name": "1 RED CELLS MEAN THAT THE NUMBER OF MATERNITIES DOES NOT MEET VALIDATION CRITERIA SEE DEFINITIONS SHEET FOR DETAILS",
+    "rows": 8
+   },
+   {
+    "area": "maternity-and-breastfeeding",
+    "name": "2 BLANK CELLS MEAN THAT DATA DO NOT MEET VALIDATION CRITERIA SEE DEFINITIONS SHEET FOR DETAILS",
+    "rows": 8
+   },
+   {
+    "area": "community-health-services-waiting-lists",
+    "name": "BIRMINGHAM AND SOLIHULL",
+    "rows": 7
+   },
+   {
+    "area": "community-health-services-waiting-lists",
+    "name": "BLACK COUNTRY",
+    "rows": 7
+   },
+   {
+    "area": "community-health-services-waiting-lists",
+    "name": "BRISTOL NORTH SOMERSET AND SOUTH GLOUCESTERSHIRE",
+    "rows": 7
+   },
+   {
+    "area": "community-health-services-waiting-lists",
+    "name": "CENTRAL EAST",
+    "rows": 7
+   },
+   {
+    "area": "community-health-services-waiting-lists",
+    "name": "CHESHIRE AND MERSEYSIDE",
+    "rows": 7
+   },
+   {
+    "area": "community-health-services-waiting-lists",
+    "name": "CORNWALL AND THE ISLES OF SCILLY",
+    "rows": 7
+   },
+   {
+    "area": "community-health-services-waiting-lists",
+    "name": "COVENTRY AND WARWICKSHIRE",
+    "rows": 7
+   },
+   {
+    "area": "community-health-services-waiting-lists",
+    "name": "DEVON",
+    "rows": 7
+   },
+   {
+    "area": "community-health-services-waiting-lists",
+    "name": "DORSET",
+    "rows": 7
+   },
+   {
+    "area": "community-health-services-waiting-lists",
+    "name": "ESSEX",
+    "rows": 7
+   },
+   {
+    "area": "community-health-services-waiting-lists",
+    "name": "GLOUCESTERSHIRE",
+    "rows": 7
+   },
+   {
+    "area": "community-health-services-waiting-lists",
+    "name": "GREATER MANCHESTER",
+    "rows": 7
+   },
+   {
+    "area": "community-health-services-waiting-lists",
+    "name": "HAMPSHIRE AND ISLE OF WIGHT",
+    "rows": 7
+   },
+   {
+    "area": "community-health-services-waiting-lists",
+    "name": "HEREFORDSHIRE AND WORCESTERSHIRE",
+    "rows": 7
+   },
+   {
+    "area": "community-health-services-waiting-lists",
+    "name": "KENT AND MEDWAY",
+    "rows": 7
+   },
+   {
+    "area": "community-health-services-waiting-lists",
+    "name": "LEICESTER LEICESTERSHIRE AND RUTLAND",
+    "rows": 7
+   },
+   {
+    "area": "community-health-services-waiting-lists",
+    "name": "LINCOLNSHIRE",
+    "rows": 7
+   },
+   {
+    "area": "community-health-services-waiting-lists",
+    "name": "MIDLANDS",
+    "rows": 7
+   },
+   {
+    "area": "community-health-services-waiting-lists",
+    "name": "NORTH EAST AND NORTH CUMBRIA",
+    "rows": 7
+   },
+   {
+    "area": "community-health-services-waiting-lists",
+    "name": "NORTH WEST",
+    "rows": 7
+   },
+   {
+    "area": "community-health-services-waiting-lists",
+    "name": "NORTHAMPTONSHIRE",
+    "rows": 7
+   },
+   {
+    "area": "community-health-services-waiting-lists",
+    "name": "NOTTINGHAM AND NOTTINGHAMSHIRE",
+    "rows": 7
+   },
+   {
+    "area": "community-health-services-waiting-lists",
+    "name": "SHROPSHIRE TELFORD AND WREKIN",
+    "rows": 7
+   },
+   {
+    "area": "community-health-services-waiting-lists",
+    "name": "SOUTH EAST",
+    "rows": 7
+   },
+   {
+    "area": "community-health-services-waiting-lists",
+    "name": "SOUTH WEST",
+    "rows": 7
+   },
+   {
+    "area": "community-health-services-waiting-lists",
+    "name": "SOUTH WEST LONDON",
+    "rows": 7
+   },
+   {
+    "area": "community-health-services-waiting-lists",
+    "name": "SOUTH YORKSHIRE",
+    "rows": 7
+   },
+   {
+    "area": "community-health-services-waiting-lists",
+    "name": "STAFFORDSHIRE AND STOKE ON TRENT",
+    "rows": 7
+   },
+   {
+    "area": "community-health-services-waiting-lists",
+    "name": "SURREY AND SUSSEX",
+    "rows": 7
+   },
+   {
+    "area": "community-health-services-waiting-lists",
+    "name": "THAMES VALLEY",
+    "rows": 7
+   },
+   {
+    "area": "community-health-services-waiting-lists",
+    "name": "WEST AND NORTH LONDON",
+    "rows": 7
+   },
+   {
+    "area": "community-health-services-waiting-lists",
+    "name": "WEST YORKSHIRE",
+    "rows": 7
+   },
+   {
+    "area": "maternity-and-breastfeeding",
+    "name": "1 AN ESTIMATE OF THE NUMBER OF WOMEN WHO DELIVERED AND WOULD HAVE BEEN DUE THE 12 WEEK 6 DAY ASSESSMENT IN THE REPORTING QUARTER",
+    "rows": 4
+   },
+   {
+    "area": "maternity-and-breastfeeding",
+    "name": "3 SHADED CELLS MEAN THAT PERCENTAGE OF MOTHERS WHOSE BREASTFEEDING STATUS WAS RECORDED FALLS SHORT OF DATA QUALITY STANDARD OF 95",
+    "rows": 4
+   },
+   {
+    "area": "maternity-and-breastfeeding",
+    "name": "SEE DATA QUALITY NOTE FOR EXPLANATION",
+    "rows": 4
+   },
+   {
+    "area": "pat-exp",
+    "name": "RE ANALYSED FOR COMPARISON WITH 2011 12",
+    "rows": 3
+   },
+   {
+    "area": "pat-exp",
+    "name": "UNSUITABLE FOR COMPARISON WITH 2011 12",
+    "rows": 3
+   },
+   {
+    "area": "covid-19-hospital-activity",
+    "name": "MIDLANDS",
+    "rows": 2
+   },
+   {
+    "area": "covid-19-hospital-activity",
+    "name": "NORTH WEST",
+    "rows": 2
+   },
+   {
+    "area": "covid-19-hospital-activity",
+    "name": "SOUTH EAST",
+    "rows": 2
+   },
+   {
+    "area": "covid-19-hospital-activity",
+    "name": "SOUTH WEST",
+    "rows": 2
+   },
+   {
+    "area": "maternity-and-breastfeeding",
+    "name": "3 ENGLAND ACTUALS AND PERCENTAGES ARE CALCULATED INCLUDING THE DATA FROM THOSE CCGS WHO HAVE FAILED THE VALIDATION CRITERIA",
+    "rows": 2
+   },
+   {
+    "area": "maternity-and-breastfeeding",
+    "name": "3 NUMBER OF WOMEN SEEN AFTER 12 WEEKS AND 6 DAYS OF PREGNANCY IS DEFINED AS NUMBER OF WOMEN SEEN ANY TIME DURING PREGNANCY MINUS NUMBER OF WOMEN SEEN BY 12 WEEKS AND 6 DAYS OF PREGNANCY",
+    "rows": 2
+   },
+   {
+    "area": "maternity-and-breastfeeding",
+    "name": "4 AREA TEAM AND ENGLAND ACTUALS AND PERCENTAGES ARE CALCULATED INCLUDING THE DATA FROM THOSE CCGS WHO HAVE FAILED THE VALIDATION CRITERIA",
+    "rows": 2
+   },
+   {
+    "area": "maternity-and-breastfeeding",
+    "name": "4 CONFIDENCE INTERVALS NOT APPLICABLE FOR VALUES OVER 100",
+    "rows": 2
+   },
+   {
+    "area": "maternity-and-breastfeeding",
+    "name": "4 DATA FOR MATERNITIES BETWEEN 1 5 HAS BEEN SUPPRESSED AND REPLACED WITH IN THE DATA COLUMNS",
+    "rows": 2
+   },
+   {
+    "area": "maternity-and-breastfeeding",
+    "name": "4 NUMBER OF WOMEN SEEN AFTER 12 WEEKS AND 6 DAYS OF PREGNANCY IS DEFINED AS NUMBER OF WOMEN SEEN ANY TIME DURING PREGNANCY MINUS NUMBER OF WOMEN SEEN BY 12 WEEKS AND 6 DAYS OF PREGNANCY",
+    "rows": 2
+   },
+   {
+    "area": "maternity-and-breastfeeding",
+    "name": "6 DATA BETWEEN 1 5 HAS BEEN SUPPRESSED AND REPLACED WITH IN THE DATA COLUMNS",
+    "rows": 2
+   },
+   {
+    "area": "maternity-and-breastfeeding",
+    "name": "5 DATA BETWEEN 1 5 HAS BEEN SUPPRESSED AND REPLACED WITH IN THE DATA COLUMNS",
+    "rows": 1
+   },
+   {
+    "area": "maternity-and-breastfeeding",
+    "name": "5 DATA FOR MATERNITIES BETWEEN 1 5 HAS BEEN SUPPRESSED AND REPLACED WITH IN THE DATA COLUMNS",
+    "rows": 1
+   },
+   {
+    "area": "pat-exp",
+    "name": "10",
+    "rows": 1
+   },
+   {
+    "area": "pat-exp",
+    "name": "11",
+    "rows": 1
+   },
+   {
+    "area": "pat-exp",
+    "name": "12",
+    "rows": 1
+   },
+   {
+    "area": "pat-exp",
+    "name": "13",
+    "rows": 1
+   },
+   {
+    "area": "pat-exp",
+    "name": "14",
+    "rows": 1
+   },
+   {
+    "area": "pat-exp",
+    "name": "15",
+    "rows": 1
+   },
+   {
+    "area": "pat-exp",
+    "name": "16",
+    "rows": 1
+   },
+   {
+    "area": "pat-exp",
+    "name": "17",
+    "rows": 1
+   },
+   {
+    "area": "pat-exp",
+    "name": "18",
+    "rows": 1
+   },
+   {
+    "area": "pat-exp",
+    "name": "19",
+    "rows": 1
+   },
+   {
+    "area": "pat-exp",
+    "name": "2",
+    "rows": 1
+   },
+   {
+    "area": "pat-exp",
+    "name": "20",
+    "rows": 1
+   },
+   {
+    "area": "pat-exp",
+    "name": "21",
+    "rows": 1
+   },
+   {
+    "area": "pat-exp",
+    "name": "22",
+    "rows": 1
+   },
+   {
+    "area": "pat-exp",
+    "name": "23",
+    "rows": 1
+   },
+   {
+    "area": "pat-exp",
+    "name": "24",
+    "rows": 1
+   },
+   {
+    "area": "pat-exp",
+    "name": "3",
+    "rows": 1
+   },
+   {
+    "area": "pat-exp",
+    "name": "4",
+    "rows": 1
+   },
+   {
+    "area": "pat-exp",
+    "name": "5",
+    "rows": 1
+   },
+   {
+    "area": "pat-exp",
+    "name": "6",
+    "rows": 1
+   },
+   {
+    "area": "pat-exp",
+    "name": "7",
+    "rows": 1
+   },
+   {
+    "area": "pat-exp",
+    "name": "8",
+    "rows": 1
+   },
+   {
+    "area": "pat-exp",
+    "name": "9",
+    "rows": 1
+   },
+   {
+    "area": "virtual-ward",
+    "name": "BATH AND NORTH EAST SOMERSET SWINDON AND WILTSHIRE INTEGRATED CARE BOARD",
+    "rows": 1
+   },
+   {
+    "area": "virtual-ward",
+    "name": "BLACK COUNTRY INTEGRATED CARE BOARD",
+    "rows": 1
+   },
+   {
+    "area": "virtual-ward",
+    "name": "BRISTOL NORTH SOMERSET AND SOUTH GLOUCESTERSHIRE INTEGRATED CARE BOARD",
+    "rows": 1
+   },
+   {
+    "area": "virtual-ward",
+    "name": "CENTRAL EAST INTEGRATED CARE BOARD",
+    "rows": 1
+   },
+   {
+    "area": "virtual-ward",
+    "name": "CHESHIRE AND MERSEYSIDE INTEGRATED CARE BOARD",
+    "rows": 1
+   },
+   {
+    "area": "virtual-ward",
+    "name": "CORNWALL AND THE ISLES OF SCILLY INTEGRATED CARE BOARD",
+    "rows": 1
+   },
+   {
+    "area": "virtual-ward",
+    "name": "DERBY AND DERBYSHIRE INTEGRATED CARE BOARD",
+    "rows": 1
+   },
+   {
+    "area": "virtual-ward",
+    "name": "DEVON INTEGRATED CARE BOARD",
+    "rows": 1
+   },
+   {
+    "area": "virtual-ward",
+    "name": "DORSET INTEGRATED CARE BOARD",
+    "rows": 1
+   },
+   {
+    "area": "virtual-ward",
+    "name": "ESSEX INTEGRATED CARE BOARD",
+    "rows": 1
+   },
+   {
+    "area": "virtual-ward",
+    "name": "GLOUCESTERSHIRE INTEGRATED CARE BOARD",
+    "rows": 1
+   },
+   {
+    "area": "virtual-ward",
+    "name": "GREATER MANCHESTER INTEGRATED CARE BOARD",
+    "rows": 1
+   },
+   {
+    "area": "virtual-ward",
+    "name": "HAMPSHIRE AND ISLE OF WIGHT INTEGRATED CARE BOARD",
+    "rows": 1
+   },
+   {
+    "area": "virtual-ward",
+    "name": "HUMBER AND NORTH YORKSHIRE INTEGRATED CARE BOARD",
+    "rows": 1
+   },
+   {
+    "area": "virtual-ward",
+    "name": "KENT AND MEDWAY INTEGRATED CARE BOARD",
+    "rows": 1
+   },
+   {
+    "area": "virtual-ward",
+    "name": "LANCASHIRE AND SOUTH CUMBRIA INTEGRATED CARE BOARD",
+    "rows": 1
+   },
+   {
+    "area": "virtual-ward",
+    "name": "LINCOLNSHIRE INTEGRATED CARE BOARD",
+    "rows": 1
+   },
+   {
+    "area": "virtual-ward",
+    "name": "NORTH EAST AND NORTH CUMBRIA INTEGRATED CARE BOARD",
+    "rows": 1
+   },
+   {
+    "area": "virtual-ward",
+    "name": "NORTH EAST LONDON INTEGRATED CARE BOARD",
+    "rows": 1
+   },
+   {
+    "area": "virtual-ward",
+    "name": "NORTHAMPTONSHIRE INTEGRATED CARE BOARD",
+    "rows": 1
+   },
+   {
+    "area": "virtual-ward",
+    "name": "SHROPSHIRE TELFORD AND WREKIN INTEGRATED CARE BOARD",
+    "rows": 1
+   },
+   {
+    "area": "virtual-ward",
+    "name": "SOUTH WEST LONDON INTEGRATED CARE BOARD",
+    "rows": 1
+   },
+   {
+    "area": "virtual-ward",
+    "name": "SOUTH YORKSHIRE INTEGRATED CARE BOARD",
+    "rows": 1
+   },
+   {
+    "area": "virtual-ward",
+    "name": "STAFFORDSHIRE AND STOKE ON TRENT INTEGRATED CARE BOARD",
+    "rows": 1
+   },
+   {
+    "area": "virtual-ward",
+    "name": "SURREY AND SUSSEX INTEGRATED CARE BOARD",
+    "rows": 1
+   },
+   {
+    "area": "virtual-ward",
+    "name": "THAMES VALLEY INTEGRATED CARE BOARD",
+    "rows": 1
+   },
+   {
+    "area": "virtual-ward",
+    "name": "WEST AND NORTH LONDON INTEGRATED CARE BOARD",
+    "rows": 1
+   },
+   {
+    "area": "virtual-ward",
+    "name": "WEST YORKSHIRE INTEGRATED CARE BOARD",
+    "rows": 1
+   }
+  ]
+ },
+ "source": {
+  "title": "NHS England statistics",
+  "site": "https://www.england.nhs.uk",
+  "licence": "Open Government Licence v3.0",
+  "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+ }
+}
