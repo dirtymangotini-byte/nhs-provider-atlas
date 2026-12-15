@@ -64,6 +64,11 @@ The report says which method ran (`discovery` in `report.json`, and a note in
 - `data/ingest/report.json` and `report.md`: the run report.
 - `data/ingest/state.json`: what the next run compares against.
 
+Rows are written to the area file and to `all.csv` as each source file is
+read. No area is held in memory, so no area is cut short. Only the metric
+digest and a small sample of each metric stay in memory for the next run to
+compare against.
+
 The cache holds `data/ingest/cache/<area>/<period>/<file name>` and a `.meta.json`
 sidecar with the URL, SHA-256, size and fetch time. A file with the same URL and
 SHA-256 is not fetched again. Downloads are one at a time with a pause, a clear
@@ -123,13 +128,16 @@ Full run over every area, `--discovery rest`, on the real site:
 | Areas ok | 54 |
 | Areas failed | 0 |
 | Areas with no data file | 9 |
-| Files fetched | 35 |
-| Files reused from the cache | 109 |
-| Rows in | 439,918 |
-| Rows out | 2,380,034 |
-| Metrics | 132,040 |
+| Files fetched | 7 |
+| Files reused from the cache | 156 |
+| Rows in | 556,566 |
+| Rows out | 10,299,366 |
+| Metrics | 302,559 |
 | Unmatched provider names | 103 |
-| Wall time | 775 s (12.9 min) |
+| Wall time | 2,304 s (38.4 min) |
+
+The run wrote 23 GB in all: 11 GB in the area files and 12 GB in `all.csv`.
+Memory peaked at about 1.5 GB, because rows go to disk as they are built.
 
 The 9 areas with no data file are `child-immunisation`, `combined-performance-summary`,
 `covid-19-vaccinations-archive-publications`, `dental-commissioning`,
@@ -137,10 +145,19 @@ The 9 areas with no data file are `child-immunisation`, `combined-performance-su
 link to gov.uk, publish a dashboard, or print their tables only in the page body,
 so there is no CSV or XLSX to copy. They are reported as `empty`, not as failures.
 
-Four areas reached the 200,000 row cap in one run (`ambulance-quality-indicators`,
-`community-health-services-waiting-lists`, `covid-19-deaths`, `rtt-waiting-times`).
-The cap is in the report for each of them. Raise it with `--max-rows` if you need
-the full set, and expect a large file.
+Rows are streamed to disk per area, so the four largest areas are written whole.
+An earlier run cut each of them at 200,000 rows. These are the true counts:
+
+| Area | Rows | File size | Files |
+| --- | ---: | ---: | ---: |
+| `rtt-waiting-times` | 7,592,324 | 9.10 GB | 17 |
+| `covid-19-deaths` | 646,080 | 0.56 GB | 6 |
+| `ambulance-quality-indicators` | 258,409 | 0.24 GB | 3 |
+| `community-health-services-waiting-lists` | 222,519 | 0.39 GB | 7 |
+
+`rtt-waiting-times` is much larger than the earlier run showed. That run read 5
+files for the month. The RTT page now lists 17 files for October 2026, so the
+area holds 7,592,324 rows. The report held no cap note: nothing was cut.
 
 ## Limits
 
