@@ -30,6 +30,7 @@ import json
 import re
 import sys
 import time
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -1228,6 +1229,7 @@ def unit_for(header: str) -> str | None:
 class TableResult:
     rows: list[dict[str, object]] = field(default_factory=list)
     rows_in: int = 0
+    rows_out: int = 0
     metrics: list[str] = field(default_factory=list)
     not_reported: dict[str, int] = field(default_factory=dict)
     ignored_columns: list[str] = field(default_factory=list)
@@ -1262,8 +1264,13 @@ def build_rows(
     context: FileContext,
     providers: Providers,
     override: Override | None = None,
+    emit: Callable[[dict[str, object]], None] | None = None,
 ) -> TableResult:
-    """Turn one published table into tidy long rows. Never invents a value."""
+    """Turn one published table into tidy long rows. Never invents a value.
+
+    `emit` takes each row as it is built, so a huge table never becomes one
+    list in memory. Without it the rows are kept in `result.rows`.
+    """
     override = override or Override()
     result = TableResult()
     header = [clean(label) for label in table.header]
@@ -1427,30 +1434,33 @@ def build_rows(
                 ),
                 "value_as_published": clean(cell_value),
             }
-            result.rows.append(
-                {
-                    "provider_ods": provider_ods,
-                    "provider_name": provider_name,
-                    "provider_type": provider_type,
-                    "region": region,
-                    "icb": icb,
-                    "area": context.area,
-                    "dataset": context.dataset,
-                    "metric_id": metric_id,
-                    "metric_name": metric_label,
-                    "period_start": row_period.start.isoformat() if row_period and row_period.start else None,
-                    "period_end": row_period.end.isoformat() if row_period and row_period.end else None,
-                    "period_type": row_period.kind if row_period else None,
-                    "value": number,
-                    "unit": unit,
-                    "numerator": None,
-                    "denominator": None,
-                    "source_url": context.source_url,
-                    "source_file_sha256": context.sha256,
-                    "fetched_at": context.fetched_at,
-                    "raw_column_map": json.dumps(raw_map, ensure_ascii=False, sort_keys=True),
-                }
-            )
+            row_out = {
+                "provider_ods": provider_ods,
+                "provider_name": provider_name,
+                "provider_type": provider_type,
+                "region": region,
+                "icb": icb,
+                "area": context.area,
+                "dataset": context.dataset,
+                "metric_id": metric_id,
+                "metric_name": metric_label,
+                "period_start": row_period.start.isoformat() if row_period and row_period.start else None,
+                "period_end": row_period.end.isoformat() if row_period and row_period.end else None,
+                "period_type": row_period.kind if row_period else None,
+                "value": number,
+                "unit": unit,
+                "numerator": None,
+                "denominator": None,
+                "source_url": context.source_url,
+                "source_file_sha256": context.sha256,
+                "fetched_at": context.fetched_at,
+                "raw_column_map": json.dumps(raw_map, ensure_ascii=False, sort_keys=True),
+            }
+            result.rows_out += 1
+            if emit is None:
+                result.rows.append(row_out)
+            else:
+                emit(row_out)
             if metric_id not in result.metrics:
                 result.metrics.append(metric_id)
     return result
@@ -1498,6 +1508,7 @@ def transform_file(
     context: FileContext,
     providers: Providers,
     override: Override | None = None,
+    emit: Callable[[dict[str, object]], None] | None = None,
 ) -> TableResult:
     """Read every table in a file and join the results."""
     combined = TableResult()
@@ -1507,9 +1518,11 @@ def transform_file(
         combined.ignored_columns.append(f"could not read {path.name}: {error}")
         return combined
     for table in tables:
-        result = build_rows(table, context, providers, override)
-        combined.rows.extend(result.rows)
+        result = build_rows(table, context, providers, override, emit)
+        if emit is None:
+            combined.rows.extend(result.rows)
         combined.rows_in += result.rows_in
+        combined.rows_out += result.rows_out
         for metric in result.metrics:
             if metric not in combined.metrics:
                 combined.metrics.append(metric)
@@ -1525,13 +1538,27 @@ def transform_file(
 # --------------------------------------------------------------------------- #
 
 
-def metric_state(rows: list[dict[str, object]]) -> dict[str, dict[str, object]]:
-    """A digest and a small sample for each metric, so runs can be compared."""
-    grouped: dict[str, list[tuple[str, str]]] = {}
+def add_metric_value(
+    grouped: dict[str, list[tuple[str, str]]], row: dict[str, object]
+) -> None:
+    """Keep one metric value for the digest, not the whole row."""
+    key = str(row["metric_id"])
+    provider = clean(row.get("provider_ods")) or clean(row.get("provider_name"))
+    grouped.setdefault(key, []).append((provider, repr(row["value"])))
+
+
+def group_metric_values(
+    grouped: dict[str, list[tuple[str, str]]], rows: Iterable[dict[str, object]]
+) -> None:
+    """Add rows to a metric group, so a run keeps the digest without the rows."""
     for row in rows:
-        key = str(row["metric_id"])
-        provider = clean(row.get("provider_ods")) or clean(row.get("provider_name"))
-        grouped.setdefault(key, []).append((provider, repr(row["value"])))
+        add_metric_value(grouped, row)
+
+
+def state_from_grouped(
+    grouped: dict[str, list[tuple[str, str]]],
+) -> dict[str, dict[str, object]]:
+    """A digest and a small sample for each metric, so runs can be compared."""
     state: dict[str, dict[str, object]] = {}
     for metric, values in grouped.items():
         values.sort()
@@ -1618,13 +1645,41 @@ def compare_state(previous: dict, current: dict) -> dict[str, object]:
 # --------------------------------------------------------------------------- #
 
 
-def write_rows(path: Path, rows: list[dict[str, object]]) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fieldnames=list(SCHEMA_COLUMNS))
-        writer.writeheader()
+class CsvRowWriter:
+    """Write rows to a CSV as they arrive, so an area is never held in memory.
+
+    The file is opened on the first row, or on `close()` when no row arrived, so
+    an area with no rows still gets a file with the header. Nothing is capped.
+    """
+
+    def __init__(self, path: Path) -> None:
+        self.path = path
+        self.count = 0
+        self._handle = None
+        self._writer: csv.DictWriter | None = None
+
+    def _open(self) -> None:
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        self._handle = self.path.open("w", newline="", encoding="utf-8")
+        self._writer = csv.DictWriter(self._handle, fieldnames=list(SCHEMA_COLUMNS))
+        self._writer.writeheader()
+
+    def write_row(self, row: dict[str, object]) -> None:
+        if self._writer is None:
+            self._open()
+        self._writer.writerow({column: row.get(column) for column in SCHEMA_COLUMNS})
+        self.count += 1
+
+    def write(self, rows: Iterable[dict[str, object]]) -> None:
         for row in rows:
-            writer.writerow({column: row.get(column) for column in SCHEMA_COLUMNS})
+            self.write_row(row)
+
+    def close(self) -> None:
+        if self._writer is None:
+            self._open()
+        if self._handle is not None:
+            self._handle.close()
+            self._handle = None
 
 
 def markdown_report(report: dict[str, object]) -> str:
@@ -1724,7 +1779,6 @@ def run(
     refresh: bool = False,
     policy: FetchPolicy | None = None,
     max_pages: int = MAX_PAGES_PER_AREA,
-    max_rows: int = 200_000,
     fetcher: Fetcher | None = None,
     log=None,
 ) -> dict[str, object]:
@@ -1737,8 +1791,9 @@ def run(
     cache = FileCache(cache_dir)
     notes: list[str] = []
     areas_report: list[dict[str, object]] = []
-    all_rows: list[dict[str, object]] = []
+    area_samples: dict[str, dict[str, list[tuple[str, str]]]] = {}
     unmatched: dict[tuple[str, str], int] = {}
+    combined_writer = None if dry_run else CsvRowWriter(out_dir / "all.csv")
 
     rest = RestReader(fetcher, base_url)
     seeds = load_seeds(overrides_path)
@@ -1867,7 +1922,18 @@ def run(
                 )
             continue
 
-        area_rows: list[dict[str, object]] = []
+        period_label = period.file_key if period else "latest"
+        area_writer = None if dry_run else CsvRowWriter(out_dir / area.slug / f"{period_label}.csv")
+        grouped: dict[str, list[tuple[str, str]]] = {}
+
+        def keep(row: dict[str, object]) -> None:
+            """Send each finished row to the area file, all.csv and the digest."""
+            if area_writer is not None:
+                area_writer.write_row(row)
+            if combined_writer is not None:
+                combined_writer.write_row(row)
+            add_metric_value(grouped, row)
+
         for item in files:
             file_entry: dict[str, object] = {
                 "url": item.url,
@@ -1906,9 +1972,9 @@ def run(
                 fetched_at=cached.fetched_at,
                 period=item.period or period,
             )
-            result = transform_file(cached.path, context, providers, override)
+            result = transform_file(cached.path, context, providers, override, keep)
             file_entry["rows_in"] = result.rows_in
-            file_entry["rows_out"] = len(result.rows)
+            file_entry["rows_out"] = result.rows_out
             file_entry["metrics"] = len(result.metrics)
             file_entry["not_reported"] = result.not_reported
             if result.ignored_columns:
@@ -1917,13 +1983,8 @@ def run(
                 key = (area.slug, normalise_name(name) or name)
                 unmatched[key] = unmatched.get(key, 0) + 1
             entry["rows_in"] = int(entry["rows_in"]) + result.rows_in
-            area_rows.extend(result.rows)
-            if len(area_rows) > max_rows:
-                area_rows = area_rows[:max_rows]
-                entry["notes"].append(
-                    f"Stopped at the {max_rows:,} row cap; the area holds more rows."
-                )
-                break
+            # The rows were written as they were built, so even the largest area
+            # is written whole. Only its metric digest and samples stay in memory.
         for item in skipped:
             entry["files"].append(
                 {
@@ -1934,15 +1995,18 @@ def run(
                     "note": item["reason"],
                 }
             )
-        entry["rows_out"] = len(area_rows)
-        entry["metrics"] = len({row["metric_id"] for row in area_rows})
-        all_rows.extend(area_rows)
+        if area_writer is not None:
+            area_writer.close()
+        area_samples[area.slug] = grouped
+        entry["rows_out"] = area_writer.count if area_writer is not None else 0
+        entry["metrics"] = len(grouped)
         log(
-            f"  {entry['status']}: {len(area_rows):,} rows, {entry['metrics']} metrics, "
+            f"  {entry['status']}: {entry['rows_out']:,} rows, {entry['metrics']} metrics, "
             f"{entry['rows_in']:,} source rows"
         )
 
-    combined = out_dir / "all.csv"
+    if combined_writer is not None:
+        combined_writer.close()
     previous_state: dict = {}
     state_path = out_dir / "state.json"
     if state_path.exists():
@@ -1954,7 +2018,6 @@ def run(
     for entry in areas_report:
         if entry["status"] in {"skipped", "empty"}:
             continue
-        rows = [row for row in all_rows if row["area"] == entry["slug"]]
         current_state["areas"][entry["slug"]] = {
             "status": entry["status"],
             "period": (entry["period"] or {}).get("label") if entry["period"] else None,
@@ -1963,7 +2026,7 @@ def run(
                 for item in entry["files"]
                 if item.get("status") == "ok"
             },
-            "metrics": metric_state(rows),
+            "metrics": state_from_grouped(area_samples.get(entry["slug"], {})),
         }
 
     changes = compare_state(previous_state, current_state)
@@ -1990,13 +2053,6 @@ def run(
         report["discovery"] = method
         return report
 
-    for entry in areas_report:
-        if entry["status"] in {"skipped", "empty"}:
-            continue
-        rows = [row for row in all_rows if row["area"] == entry["slug"]]
-        period_label = (entry["period"] or {}).get("file_key") if entry["period"] else "latest"
-        write_rows(out_dir / entry["slug"] / f"{period_label or 'latest'}.csv", rows)
-    write_rows(combined, all_rows)
     state_path.parent.mkdir(parents=True, exist_ok=True)
     state_path.write_text(json.dumps(current_state, indent=2), encoding="utf-8")
 
@@ -2100,7 +2156,6 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--delay", type=float, default=1.0, help="seconds between requests")
     parser.add_argument("--timeout", type=int, default=60, help="request timeout in seconds")
     parser.add_argument("--max-pages", type=int, default=MAX_PAGES_PER_AREA)
-    parser.add_argument("--max-rows", type=int, default=200_000)
     parser.add_argument("--refresh", action="store_true", help="ignore the cache")
     args = parser.parse_args(argv)
 
@@ -2120,7 +2175,6 @@ def main(argv: list[str] | None = None) -> int:
             refresh=args.refresh,
             policy=policy,
             max_pages=args.max_pages,
-            max_rows=args.max_rows,
         )
     except ValueError as error:
         print(f"error: {error}", file=sys.stderr)
