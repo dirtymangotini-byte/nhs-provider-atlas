@@ -224,6 +224,15 @@ export function FreshnessStrip() {
             {formatCount(source.rows)} rows shown are not the full total.
           </p>
         ))}
+      {data.sources
+        .filter((source) => (source.files_capped ?? 0) > 0)
+        .map((source) => (
+          <p className="health-note published-cap-note" key={`file-cap-${source.key}`}>
+            <b>{source.label} tidy cap:</b> {formatCount(source.files_capped)} files reached the{' '}
+            {formatCount(source.file_row_cap)}-row per-file cap. Their remaining rows were not
+            parsed or counted, so the {formatCount(source.rows)} rows shown do not include them.
+          </p>
+        ))}
     </section>
   );
 }

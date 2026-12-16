@@ -1,10 +1,10 @@
 {
-  "generated": "2026-12-16T03:22:22+00:00",
-  "manifest_run_date": "2026-12-16T02:44:41Z",
+  "generated": "2026-12-16T08:59:14+00:00",
+  "manifest_run_date": "2026-12-16T08:36:31Z",
   "source": {
     "key": "nhs-england",
     "label": "NHS England",
-    "rows": 17450977,
+    "rows": 17451511,
     "datasets": 103,
     "files": 82
   },
@@ -83,7 +83,7 @@
     },
     {
       "area": "ae-waiting-times-and-activity",
-      "rows": 104106,
+      "rows": 104507,
       "files": 1,
       "datasets": 5,
       "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/ECDS_Activity_Provisional_Nov_2026_133329_BOTJJI.xlsx",
@@ -147,7 +147,7 @@
     },
     {
       "area": "winter-daily-sitreps",
-      "rows": 21237,
+      "rows": 21370,
       "files": 1,
       "datasets": 1,
       "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2020/03/Winter-SitRep-Acute-Web-File-24-February-2020-1-March-2020-1.xlsx",

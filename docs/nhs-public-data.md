@@ -5,6 +5,10 @@ A separate repository, [`dirtymangotini-byte/nhs-public-data`](https://github.co
 tidy Parquet layer, a raw layer and a manifest. This repository takes that data
 and presents it on the static site.
 
+The current snapshot is pipeline run `2026-12-16T08:36:31Z`. It holds
+**63,748,598 rows** across **444 datasets**, **7 sources** and **215 Parquet
+files** (195,820,747 bytes).
+
 ## Loader
 
 `atlas/ingest/nhs_public_data.py` is the loader.
@@ -27,7 +31,8 @@ What it does:
    checks its size and SHA-256 against the manifest. A mismatch stops the run.
 4. Builds small typed JSON files in `samples/public/data/nhs-public/`:
    - `overview.json`: the freshness strip, source totals, all 444 datasets and
-     their last fetch date, the gaps, and the join results.
+     their last fetch date, the gaps, the report summary counts and the join
+     results.
    - `ukhsa.json`: healthcare-associated infections, notifiable diseases,
      MenACWY, Td/IPV and HPV vaccine coverage.
    - `fingertips.json`: OHID Fingertips Mortality Profile indicators by local
@@ -37,8 +42,9 @@ What it does:
    - `nhsbsa.json`: hospital prescribing by trust, community pharmacy items by
      ICB, and adult flu vaccine doses by region.
    - `nhs-england.json`: the NHS England areas held by Part 1.
-   - `nhs-digital.json`: NHS Digital totals, row cap, third-party mirror notes,
-     licence, series with rows and empty series, all datasets and gaps.
+   - `nhs-digital.json`: NHS Digital totals, the per-file tidy cap, the
+     formerly blocked file that now parses, the discovery mirror notes, licence,
+     large files, series with rows and empty series, all datasets and gaps.
 
 The cache is `data/cache/nhs-public-data/` and is never committed. The loader
 verifies every cached file on each run, so a changed file is downloaded again.
@@ -47,18 +53,31 @@ verifies every cached file on each run, so a changed file is downloaded again.
 
 | Route | What it shows |
 | --- | --- |
-| `#/published` | Freshness strip, source totals, gaps, join results and the searchable catalogue of all 444 datasets with rows, source and last fetch. |
+| `#/published` | Freshness strip, source totals, report summary and limits, gaps, join results and the searchable catalogue of all 444 datasets with rows, source and last fetch. |
 | `#/published/ukhsa` | UKHSA healthcare-associated infections by month and organism, notifiable diseases by region, and MenACWY, Td/IPV and HPV coverage by NHS England region. |
 | `#/published/fingertips` | OHID Fingertips Mortality Profile indicators for 153 local authorities and General Practice profile indicators for 42 ICBs. |
 | `#/published/ons` | ONS healthy life expectancy by area, older local authority life expectancy, weekly deaths by region and suicides. |
 | `#/published/nhsbsa` | NHSBSA hospital prescribing by trust joined to the atlas trust directory, community pharmacy items by ICB, and pharmacy flu vaccine doses by region. |
 | `#/published/nhs-england` | The NHS England work areas, rows and files held by Part 1, with links to the existing atlas pages. |
-| `#/published/nhs-digital` | NHS Digital rows (4,000,000 at the pipeline row cap, with 260,205 rows not added), 137 datasets, 20 series with rows and empty series, the third-party mirror note, OGL licence, fetch date and gaps. |
+| `#/published/nhs-digital` | NHS Digital: 36,612,531 rows across 137 datasets and 20 series (19 with rows, 1 empty). The old 4,000,000 source row cap is gone. Each file has a tidy cap of 1,000,000 rows; 20 files reached it and their remaining rows were not parsed or counted. The formerly blocked `CSV data pack 2023-24 (V2).zip` (23,100,557 bytes) now downloads through Playwright and parses. The file guard is 1,024 MB. Shows the discovery mirror note, OGL licence, large files, fetch date and remaining gaps. |
 
 Every figure carries its period, source URL and fetch date. An older period is
 marked with an "Older period" label. A missing row says "not held"; it is never
 shown as zero. The existing programme pages, figures and their meanings are
 unchanged.
+
+## Source totals
+
+| Source | Rows | Datasets | Parquet parts |
+| --- | ---: | ---: | ---: |
+| NHS England | 17,451,511 | 103 | 82 |
+| CQC | 396,140 | 2 | 2 |
+| NHSBSA | 8,465,465 | 67 | 29 |
+| ONS | 476,136 | 17 | 1 |
+| UKHSA | 260,000 | 10 | 10 |
+| OHID Fingertips | 86,815 | 108 | 5 |
+| NHS Digital | 36,612,531 | 137 | 86 |
+| **Total** | **63,748,598** | **444** | **215** |
 
 ## Joins
 
@@ -69,11 +88,13 @@ unchanged.
   trust. Exact codes match directly; a published code ending in `00` matches the
   3-character trust code with `00` removed. The 3 unmatched codes stay in the
   table with no atlas link and are named on the page.
-- **NHS Digital:** 202 of 1,752 distinct `org_code` values match an atlas trust
-  across 5 areas (120,792 rows): NHS workforce statistics (202 trusts), A&E
-  (153), admitted patient care (123), out-of-area placements (87) and talking
-  therapies (50). The atlas shows the join result and does not add these rows
-  into trust totals.
+- **NHS Digital:** 202 of 52,722 distinct `org_code` values matched an atlas
+  trust across 8 areas (1,556,464 rows): NHS workforce statistics (202 trusts,
+  516,963 rows), community services statistics (126, 725,408), A&E (153,
+  210,275), admitted patient care (169, 66,908), outpatient activity (147,
+  10,199), out-of-area placements (87, 87), mental health services (73, 14,800)
+  and talking therapies (50, 11,824). All 202 atlas trusts appear. The atlas
+  shows the join result and does not add these rows into trust totals.
 - **No trust join possible:** UKHSA notifiable diseases and vaccine coverage,
   OHID Fingertips indicators, ONS files, NHSBSA pharmacy dispensing and flu
   vaccination rows, and most NHS Digital rows are published by region, ICB,
@@ -92,31 +113,53 @@ unchanged.
 2. Runs the loader against the current manifest.
 3. Commits `samples/public/data/nhs-public/` to `main` only when a file changed,
    and starts the Pages workflow with `gh workflow run pages.yml`.
-4. When the loader stops (including a manifest schema change), it writes the
-   error to the job summary, opens or comments on an issue titled "Published data
-   refresh failed", prints a `::error::` line and fails the job. The previously
-   committed site files stay unchanged.
+4. When the loader stops (including a manifest or report schema change), it
+   writes the error to the job summary, opens or comments on an issue titled
+   "Published data refresh failed", prints a `::error::` line and fails the job.
+   The previously committed site files stay unchanged.
 
 ## Known gaps
 
-- The NHS Digital collection hit its 4,000,000 row cap. 260,205 rows were not
-  added, so 4,000,000 is not the full total. Discovery and downloads ran through
-  a headless browser against OpenPrescribing's public mirror
-  (`https://nhsd-proxy.openprescribing.net`); the mirror's future availability
-  is not guaranteed. Recorded source URLs point at digital.nhs.uk and files
-  download from files.digital.nhs.uk.
-- One NHS Digital file is blocked: `CSV data pack 2023-24 (V2).zip` returned
-  HTTP 503. Six files were over the 50 MB guard and skipped. Five files had no
-  numeric metric columns and are empty. 51 downloaded files were not parsed at
-  the row cap. The monthly A&E attendances series has no data files on its NHS
-  Digital edition page and points to NHS England.
-- The ONS mid-year population estimate is skipped by the pipeline because the
-  CSV is 68 MB, over its file guard.
-- One NHS England workbook (`cyped-waiting-times`, Q4 2022-23) fails to parse.
-- The ONS avoidable mortality file repeats rows with the same labels and no
+- **Per-file tidy cap:** each NHS Digital file now has a tidy cap of 1,000,000
+  rows. 20 files reached it. Their remaining rows were not parsed or counted,
+  so the 36,612,531 NHS Digital rows shown do not include those rows. The old
+  4,000,000 source row cap is gone and the report has no source-level row cap.
+- **Formerly blocked file:** `CSV data pack 2023-24 (V2).zip` (23,100,557
+  bytes) now downloads through Playwright and parses, stopping at the
+  1,000,000-row tidy cap. The final run blocked 0 files and 0 pages.
+- **Large files:** the NHS Digital file guard is 1,024 MB. All 6 files over
+  50 MB downloaded in full, including `AE_2526_ECDS_pla_output.csv` (60,846,489
+  bytes, 189,821 rows parsed) and `PCN_GRANULAR.csv` (64,505,577 bytes, 341,143
+  rows parsed). Four other large files stopped at the 1,000,000-row tidy cap.
+- **Discovery mirror:** discovery used the public OpenPrescribing mirror
+  (`https://nhsd-proxy.openprescribing.net`) for 42 pages. It is a third-party
+  service and its future availability is not guaranteed. Direct digital.nhs.uk
+  pages returned an interactive Cloudflare challenge from GitHub-hosted
+  runners; no CAPTCHA was clicked. Recorded source URLs stay on digital.nhs.uk
+  and data files download direct from files.digital.nhs.uk.
+- **Monthly A&E series:** not on NHS Digital. It comes from NHS England as
+  `ae-waiting-times-and-activity` (November 2026, 104,507 rows, 5 files in this
+  snapshot). The NHS Digital edition page has no CSV, XLSX, XLS, ODS or ZIP
+  data files.
+- **No numeric values:** 4 NHS Digital files have no numeric values. They are
+  genuinely empty at source, not fetch failures.
+- **Other sources still use a 50 MB guard:** the ONS mid-year population CSV
+  (68,413,226 bytes) is skipped. 83 NHSBSA resources are over the guard across
+  NHS Dental Statistics England 2025/26 (9), Prescription Cost Analysis annual
+  (24), Prescription Cost Analysis monthly (25) and Dispensing Practices
+  dispensing data (25).
+- **Invalid XML workbook:** one NHS England XLSX fails to parse:
+  `CYPED-Publication-Q4-2022-23-Provider-SubICB-new-codes-V2-1.xlsx`. Its
+  workbook XML is invalid per the report.
+- **No published period:** 272 NHS England files state no published period and
+  are skipped rather than given a guessed date.
+- **Cells left out:** 13,903,035 cells across all sources are left out rather
+  than invented because they are blank, hold a marker or are not a number.
+  NHS Digital files account for 7,160,682 of these cells.
+- **ONS avoidable mortality:** the file repeats rows with the same labels and no
   distinguishing row name. The atlas does not pick one, so it shows no avoidable
   mortality figure and says so.
-- Not every table in every published area is shown yet. The catalogue on
+- **Not every table in every published area is shown yet.** The catalogue on
   `#/published` lists all 444 datasets; the pages above show the main series
   from each source.
 

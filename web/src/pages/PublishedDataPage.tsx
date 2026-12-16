@@ -9,8 +9,8 @@ import './PublishedPages.css';
 const STATUS_LABEL: Record<string, string> = {
   ok: 'Held',
   failed: 'Failed to parse',
-  empty: 'No numeric rows',
-  skipped_oversize: 'Skipped: too large',
+  empty: 'No numeric values',
+  skipped_oversize: 'Over 50 MB guard',
 };
 
 export function PublishedDataPage() {
@@ -58,6 +58,8 @@ export function PublishedDataPage() {
 
   const manifest = data.manifest;
   const joins = data.joins;
+  const summary = data.report_summary;
+  const ndFileCap = data.sources.find((source) => source.key === 'nhs-digital')?.file_row_cap;
 
   return (
     <div className="container page health-page published-page">
@@ -138,6 +140,64 @@ export function PublishedDataPage() {
         </div>
       </section>
 
+      {summary && (
+        <section className="published-section" aria-label="Pipeline totals and limits">
+          <div className="published-section-head">
+            <h2 className="label">Pipeline totals and limits</h2>
+            <span className="fine">
+              {formatCount(summary.files_total)} source files in the report
+            </span>
+          </div>
+          <div className="published-grid">
+            <div className="published-card">
+              <b>{formatCount(summary.gaps_total)}</b>
+              <span>Cells left out</span>
+              <small>
+                Blank cells, markers and non-numbers stay missing. They are not shown as zero or
+                invented.
+              </small>
+            </div>
+            <div className="published-card">
+              <b>{formatCount(summary.files_blocked)}</b>
+              <span>Blocked files</span>
+              <small>Files the pipeline could not fetch in the final run.</small>
+            </div>
+            <div className="published-card">
+              <b>{formatCount(summary.files_capped)}</b>
+              <span>Files at tidy cap</span>
+              <small>
+                NHS Digital files stopped at the{' '}
+                {ndFileCap ? `${formatCount(ndFileCap)}-row` : 'per-file'} tidy cap. Their
+                remaining rows were not parsed or counted.
+              </small>
+            </div>
+            <div className="published-card">
+              <b>{formatCount(summary.files_skipped_no_period)}</b>
+              <span>Files with no published period</span>
+              <small>Skipped, not given a guessed date.</small>
+            </div>
+          </div>
+          <p className="health-note">
+            The report also records {formatCount(summary.files_failed)} failed file and{' '}
+            {formatCount(summary.files_empty)} NHS Digital files with no numeric values. They are
+            genuinely empty at source, not fetch failures. Gaps below list every dataset that
+            failed, is empty, or was skipped, including files over the 50 MB guard on other
+            sources.
+            {summary.gaps_top.length > 0 && (
+              <>
+                {' '}
+                Top cells left out:{' '}
+                {summary.gaps_top
+                  .slice(0, 4)
+                  .map((item) => `${item.reason} (${formatCount(item.count)})`)
+                  .join('; ')}
+                .
+              </>
+            )}
+          </p>
+        </section>
+      )}
+
       <section className="published-section" aria-label="Gaps in the published data">
         <div className="published-section-head">
           <h2 className="label">What is still missing</h2>
@@ -167,7 +227,7 @@ export function PublishedDataPage() {
               {gap.url && (
                 <p className="fine">
                   <a href={gap.url} target="_blank" rel="noreferrer">
-                    Source file
+                    {gap.url_label ?? 'Source file'}
                   </a>
                 </p>
               )}
@@ -367,6 +427,11 @@ export function PublishedDataPage() {
           <a href={manifest.manifest_url} target="_blank" rel="noreferrer">
             Manifest JSON
           </a>
+          {manifest.report_url && (
+            <a href={manifest.report_url} target="_blank" rel="noreferrer">
+              Pipeline report JSON
+            </a>
+          )}
           <Link to="/statistics">NHS England statistics ingest</Link>
           <Link to="/gaps">Data-gap register</Link>
           <Link to="/freshness">Dataset freshness</Link>

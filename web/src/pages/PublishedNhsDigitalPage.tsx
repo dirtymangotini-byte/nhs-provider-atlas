@@ -16,15 +16,17 @@ const SERIES_STATUS: Record<string, string> = {
   empty: 'Empty',
 };
 
-function datasetStatus(dataset: { status: string; note: string }): string {
-  if (dataset.status === 'ok') return 'With rows';
-  if (dataset.status === 'empty') {
-    return dataset.note.toLowerCase().includes('row cap')
-      ? 'Row cap reached'
-      : 'No numeric rows';
+function datasetStatus(
+  dataset: { status: string; capped: boolean },
+  cap: number | null,
+): string {
+  if (dataset.capped) {
+    return cap ? `Capped at ${formatCount(cap)}` : 'At per-file tidy cap';
   }
-  if (dataset.status === 'skipped_oversize') return 'Skipped: too large';
-  if (dataset.status === 'failed') return 'Blocked: HTTP 503';
+  if (dataset.status === 'ok') return 'With rows';
+  if (dataset.status === 'empty') return 'No numeric values at source';
+  if (dataset.status === 'skipped_oversize') return 'Skipped: over 50 MB guard';
+  if (dataset.status === 'failed') return 'Failed to parse';
   return dataset.status;
 }
 
@@ -60,7 +62,14 @@ export function PublishedNhsDigitalPage() {
   const blocked = data.gaps.blocked;
   const oversize = data.gaps.oversize;
   const emptyNoNumeric = data.gaps.empty_no_numeric;
+  const cappedFiles = data.gaps.capped_files;
   const seriesEmpty = data.gaps.series_empty;
+  const cap = source.file_row_cap;
+  const capLabel = cap ? formatCount(cap) : 'per-file';
+  const guardLabel =
+    source.file_size_guard_mb !== null
+      ? `${formatCount(source.file_size_guard_mb)} MB`
+      : 'higher than 50 MB';
 
   return (
     <div className="container page health-page published-page">
@@ -69,10 +78,12 @@ export function PublishedNhsDigitalPage() {
         <h1 className="display">NHS Digital rows in the separate pipeline</h1>
         <p className="lede health-intro">
           NHS Digital is one of the sources collected by the separate{' '}
-          <span className="mono">nhs-public-data</span> pipeline. The pipeline read its
-          publication pages through a public third-party mirror and stopped at a 4,000,000 row
-          cap. Every figure keeps its source link, fetch date and licence. Missing files and
-          empty series are listed as gaps.
+          <span className="mono">nhs-public-data</span> pipeline. This run holds{' '}
+          {formatCount(source.rows)} rows across {formatCount(source.datasets)} datasets and{' '}
+          {formatCount(source.series_total)} series ({formatCount(source.series_with_rows)} with
+          rows, {formatCount(source.series_empty)} empty). The old 4,000,000 source row cap is
+          gone. Each file now stops at a tidy cap of {capLabel} rows. Every figure keeps its source
+          link, fetch date and licence.
         </p>
       </header>
 
@@ -88,20 +99,21 @@ export function PublishedNhsDigitalPage() {
         <div className="published-grid">
           <div className="published-card">
             <b>{formatCount(source.rows)}</b>
-            <span>Rows held (at the row cap)</span>
+            <span>Rows held</span>
             <small>
-              {source.rows_capped !== null
-                ? `${formatCount(source.rows_capped)} rows were not added; this is not the full total`
-                : 'Row cap figure not held'}
+              {source.files_capped > 0
+                ? `No source row cap. ${formatCount(source.files_capped)} files stopped at the ${capLabel}-row tidy cap; their remaining rows were not parsed or counted.`
+                : 'No source row cap.'}
             </small>
           </div>
           <div className="published-card">
             <b>{formatCount(source.datasets)}</b>
             <span>Datasets</span>
             <small>
-              {formatCount(source.datasets_ok)} with rows, {formatCount(source.datasets_empty)}{' '}
-              empty, {formatCount(source.datasets_skipped_oversize)} over guard,{' '}
-              {formatCount(source.datasets_failed)} blocked
+              {formatCount(source.datasets_with_rows)} with rows,{' '}
+              {formatCount(source.datasets_empty)} with no numeric values at source,{' '}
+              {formatCount(source.datasets_skipped_oversize)} over guard,{' '}
+              {formatCount(source.datasets_failed)} failed
             </small>
           </div>
           <div className="published-card">
@@ -145,28 +157,54 @@ export function PublishedNhsDigitalPage() {
         </p>
 
         <div className="published-gaps">
+          {data.resolved_blocked && (
+            <div className="published-gap">
+              <b>Formerly blocked file now downloads and parses</b>
+              <p>
+                {data.resolved_blocked.file_name} (
+                {formatCount(data.resolved_blocked.file_bytes)} bytes) now downloads through
+                Playwright and parses.{' '}
+                {formatCount(source.files_blocked)} files and {formatCount(source.series_blocked)}{' '}
+                pages were blocked in this run.
+              </p>
+              <p>
+                It holds {formatCount(data.resolved_blocked.rows)} tidy rows and stops at the{' '}
+                {capLabel}-row tidy cap, so its remaining rows are not parsed or counted.
+              </p>
+              <p className="fine">
+                {data.resolved_blocked.url && (
+                  <a href={data.resolved_blocked.url} target="_blank" rel="noreferrer">
+                    Formerly blocked file
+                  </a>
+                )}
+                {data.resolved_blocked.url && ' · '}
+                Fetch date in the manifest: {formatDateTime(source.last_fetch)} · Licence:{' '}
+                {source.license}
+              </p>
+            </div>
+          )}
+
           <div className="published-gap">
             <b>
-              Row cap reached
-              {source.rows_capped !== null
-                ? `: ${formatCount(source.rows_capped)} rows were not added`
-                : ''}
+              Per-file tidy cap: {formatCount(source.files_capped)} files stopped at {capLabel}{' '}
+              rows
             </b>
             <p>
-              {source.rows_capped !== null
-                ? `The collection hit its ${formatCount(source.row_cap)} row cap for NHS Digital, so ${formatCount(source.rows_capped)} rows were not added. The ${formatCount(source.rows)} rows shown are not the full total.`
-                : 'The published report did not give a row cap figure for NHS Digital. No full total is shown.'}
+              The old 4,000,000 source row cap is gone. Each NHS Digital file now has a tidy cap of{' '}
+              {capLabel} rows. {formatCount(source.files_capped)} files reached it, so their
+              remaining rows were not parsed or counted. The {formatCount(source.rows)} rows shown
+              do not include those unparsed rows.
             </p>
             <p className="fine">
-              Fetch date in the manifest: {formatDateTime(source.last_fetch)} · Licence:{' '}
-              {source.license}
+              Threshold from the pipeline report: {capLabel} rows per file. Fetch date in the
+              manifest: {formatDateTime(source.last_fetch)} · Licence: {source.license}
             </p>
           </div>
+
           <div className="published-gap">
-            <b>Data came through a third-party mirror</b>
+            <b>Discovery came through a third-party mirror; files download direct</b>
             <p>
-              Discovery and downloads ran through a headless browser against the public
-              OpenPrescribing mirror of NHS Digital publications (
+              Discovery used the public OpenPrescribing mirror of NHS Digital publications (
               <a
                 href={source.discovery_proxy?.base ?? 'https://nhsd-proxy.openprescribing.net'}
                 target="_blank"
@@ -174,12 +212,16 @@ export function PublishedNhsDigitalPage() {
               >
                 {source.discovery_proxy?.base ?? 'https://nhsd-proxy.openprescribing.net'}
               </a>
-              ). Direct digital.nhs.uk pages returned an interactive Cloudflare challenge from
-              GitHub-hosted runners. No CAPTCHA was clicked. The mirror is a third-party service
-              and its future availability is not guaranteed.
+              ) for{' '}
+              {source.discovery_proxy?.pages !== undefined
+                ? `${formatCount(source.discovery_proxy.pages)} pages`
+                : 'discovery'}
+              . The mirror is a third-party service and its future availability is not guaranteed.
+              Direct digital.nhs.uk pages returned an interactive Cloudflare challenge from
+              GitHub-hosted runners. No CAPTCHA was clicked.
             </p>
             <p>
-              Recorded source URLs still point at digital.nhs.uk, and data files download from
+              Recorded source URLs stay on digital.nhs.uk. Data files download direct from
               files.digital.nhs.uk.
             </p>
             <p className="fine">
@@ -188,6 +230,73 @@ export function PublishedNhsDigitalPage() {
               {formatCount(source.browser_requests)}
             </p>
           </div>
+
+          {source.cells_left_out > 0 && (
+            <div className="published-gap">
+              <b>{formatCount(source.cells_left_out)} NHS Digital cells were left out, not invented</b>
+              <p>
+                {source.all_sources_cells_left_out !== null && (
+                  <>
+                    Across all sources, the pipeline left out{' '}
+                    {formatCount(source.all_sources_cells_left_out)} cells.{' '}
+                  </>
+                )}
+                In NHS Digital files, missing cells stay missing and are not shown as zero.
+              </p>
+              {source.cells_left_out_reasons.length > 0 && (
+                <p className="fine">
+                  Largest NHS Digital reasons:{' '}
+                  {source.cells_left_out_reasons
+                    .slice(0, 4)
+                    .map((item) => `${item.reason} (${formatCount(item.count)})`)
+                    .join('; ')}
+                  .
+                </p>
+              )}
+            </div>
+          )}
+
+          {emptyNoNumeric.length > 0 && (
+            <div className="published-gap">
+              <b>{formatCount(emptyNoNumeric.length)} files have no numeric values at source</b>
+              <p>
+                These files are genuinely empty at source, not fetch failures. They downloaded and
+                parsed, but hold only metadata, notes or text with no numeric metric columns. They
+                are listed under gaps and in the dataset table below.
+              </p>
+            </div>
+          )}
+
+          {data.large_files.length > 0 && (
+            <div className="published-gap">
+              <b>
+                File guard: {guardLabel} · all {formatCount(data.large_files.length)} files over 50
+                MB downloaded in full
+              </b>
+              <p>
+                Other sources still use a 50 MB guard. The NHS Digital guard is {guardLabel}, so
+                these files downloaded in full. A file can still stop at the {capLabel}-row tidy
+                cap.
+              </p>
+              <ul className="published-list">
+                {data.large_files.map((file) => (
+                  <li key={file.file_name}>
+                    {file.url ? (
+                      <a href={file.url} target="_blank" rel="noreferrer">
+                        {file.file_name}
+                      </a>
+                    ) : (
+                      file.file_name
+                    )}{' '}
+                    ({formatCount(file.file_bytes)} bytes) —{' '}
+                    {file.capped
+                      ? `stopped at the ${capLabel}-row tidy cap`
+                      : `parsed ${formatCount(file.rows)} rows`}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
       </section>
 
@@ -200,9 +309,9 @@ export function PublishedNhsDigitalPage() {
           </span>
         </div>
         <p className="health-note">
-          A series is one publication collected by the pipeline. Rows are the published counts
-          in the tidy Parquet layer. An empty series has no rows in this run; the reason is shown
-          in the gaps below.
+          A series is one publication collected by the pipeline. Rows are the published counts in
+          the tidy Parquet layer. An empty series has no rows in this run; the reason is shown in
+          its notes and in the gaps below.
         </p>
         <div className="table-wrap" tabIndex={0} role="region" aria-label="NHS Digital series">
           <table className="results-table health-table published-table">
@@ -214,10 +323,16 @@ export function PublishedNhsDigitalPage() {
               <tr>
                 <th scope="col">Series</th>
                 <th scope="col">Status</th>
-                <th scope="col" className="num">Rows</th>
-                <th scope="col" className="num">Datasets</th>
+                <th scope="col" className="num">
+                  Rows
+                </th>
+                <th scope="col" className="num">
+                  Datasets
+                </th>
                 <th scope="col">Period</th>
-                <th scope="col" className="num">Files found</th>
+                <th scope="col" className="num">
+                  Files found
+                </th>
                 <th scope="col">Source</th>
               </tr>
             </thead>
@@ -285,9 +400,9 @@ export function PublishedNhsDigitalPage() {
           <h2 className="label">NHS Digital gaps in this run</h2>
           <span className="fine">
             {formatCount(blocked.length)} blocked · {formatCount(oversize.length)} over guard ·{' '}
-            {formatCount(emptyNoNumeric.length)} no numeric ·{' '}
-            {formatCount(data.gaps.row_cap_not_parsed.count)} at cap ·{' '}
-            {formatCount(seriesEmpty.length)} empty series
+            {formatCount(emptyNoNumeric.length)} no numeric values ·{' '}
+            {formatCount(cappedFiles.length)} at per-file cap · {formatCount(seriesEmpty.length)}{' '}
+            empty series
           </span>
         </div>
         <div className="published-gaps">
@@ -315,21 +430,40 @@ export function PublishedNhsDigitalPage() {
             </div>
           ))}
 
-          <div className="published-gap">
-            <b>
-              Downloaded but not parsed at the row cap:{' '}
-              {formatCount(data.gaps.row_cap_not_parsed.count)} files
-            </b>
-            <p>{data.gaps.row_cap_not_parsed.note}</p>
-            <p className="fine">
-              The dataset table below marks each of these files with its area, period, source
-              link and status.
-            </p>
-          </div>
+          {cappedFiles.length > 0 && (
+            <div className="published-gap">
+              <b>
+                Stopped at the {capLabel}-row tidy cap: {formatCount(cappedFiles.length)} files
+              </b>
+              <p>
+                Each NHS Digital file has a tidy cap of {capLabel} rows. These files reached it.
+                Their remaining rows were not parsed or counted, so the rows shown for them are not
+                the full file content.
+              </p>
+              <ul className="published-list">
+                {cappedFiles.map((item) => (
+                  <li key={`${item.dataset}-${item.url}`}>
+                    {item.url ? (
+                      <a href={item.url} target="_blank" rel="noreferrer">
+                        {item.file_name}
+                      </a>
+                    ) : (
+                      item.file_name
+                    )}{' '}
+                    · {item.area ?? 'NHS Digital'} · {formatCount(item.rows)} rows
+                  </li>
+                ))}
+              </ul>
+              <p className="fine">
+                Threshold from the pipeline report: {capLabel} rows per file. The dataset table
+                below marks each of these files with its area, period, source link and status.
+              </p>
+            </div>
+          )}
 
           {oversize.map((item) => (
             <div className="published-gap" key={`oversize-${item.dataset}-${item.url}`}>
-              <b>Over the 50 MB file guard: {item.file_name}</b>
+              <b>Over the file guard: {item.file_name}</b>
               <p>{item.note}</p>
               <p className="fine">
                 {item.area ?? 'NHS Digital'} · {item.dataset ?? 'not held'} ·{' '}
@@ -356,7 +490,9 @@ export function PublishedNhsDigitalPage() {
 
           {emptyNoNumeric.map((item) => (
             <div className="published-gap" key={`empty-${item.dataset}-${item.url}`}>
-              <b>Empty, no numeric metric columns: {item.file_name}</b>
+              <b>
+                No numeric values at source (not a fetch failure): {item.file_name}
+              </b>
               <p>{item.note}</p>
               <p className="fine">
                 {item.area ?? 'NHS Digital'} · {item.dataset ?? 'not held'} ·{' '}
@@ -396,8 +532,8 @@ export function PublishedNhsDigitalPage() {
           ))}
         </div>
         <p className="health-note">
-          These rows are missing. The atlas does not fill them and does not present the capped
-          total as complete.
+          These rows are missing. The atlas does not fill them and does not present capped or
+          unparsed rows as complete.
         </p>
       </section>
 
@@ -408,8 +544,10 @@ export function PublishedNhsDigitalPage() {
         </div>
         <p className="health-note">
           One row per dataset in the manifest. Rows are the published tidy row counts; a 0 is a
-          published empty file, not an estimate. Source links open the digital.nhs.uk publication
-          page and the files.digital.nhs.uk data file.
+          file with no numeric values at source, not a fetch failure or an estimate. A file at{' '}
+          {capLabel} rows stopped at the per-file tidy cap, so the rest of it was not parsed or
+          counted. Source links open the digital.nhs.uk publication page and the
+          files.digital.nhs.uk data file.
         </p>
         <div
           className="table-wrap"
@@ -427,7 +565,9 @@ export function PublishedNhsDigitalPage() {
                 <th scope="col">Dataset</th>
                 <th scope="col">Area</th>
                 <th scope="col">Period</th>
-                <th scope="col" className="num">Rows</th>
+                <th scope="col" className="num">
+                  Rows
+                </th>
                 <th scope="col">Status</th>
                 <th scope="col">Last fetch</th>
                 <th scope="col">Source links</th>
@@ -450,7 +590,7 @@ export function PublishedNhsDigitalPage() {
                         dataset.status === 'ok' ? 'is-current' : 'is-not-held'
                       }`}
                     >
-                      {datasetStatus(dataset)}
+                      {datasetStatus(dataset, cap)}
                     </span>
                   </td>
                   <td className="health-date">{formatDate(dataset.last_fetch)}</td>

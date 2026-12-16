@@ -5,6 +5,7 @@ export type NhsPublicManifest = {
   license: string;
   repo_url: string;
   manifest_url: string;
+  report_url?: string;
   dataset_format: string;
   raw_format: string;
   dataset_sha256: string;
@@ -32,6 +33,28 @@ export type NhsPublicSource = {
   row_cap?: number | null;
   rows_capped?: number | null;
   blocked_count?: number | null;
+  file_row_cap?: number | null;
+  files_capped?: number | null;
+  file_size_guard_mb?: number | null;
+};
+
+export type NhsPublicReportSummary = {
+  datasets_total: number;
+  datasets_ok: number;
+  datasets_not_ok: number;
+  files_total: number;
+  files_downloaded: number;
+  files_cached: number;
+  files_failed: number;
+  files_blocked: number;
+  files_capped: number;
+  files_empty: number;
+  files_skipped_oversize: number;
+  files_skipped_no_period: number;
+  requests_made: number;
+  gaps_total: number;
+  sources_capped: number;
+  gaps_top: { reason: string; count: number }[];
 };
 
 export type NhsPublicDataset = {
@@ -60,6 +83,7 @@ export type NhsPublicGap = {
   title: string;
   note: string;
   url: string | null;
+  url_label?: string | null;
 };
 
 export type NhsPublicTrustJoin = {
@@ -109,6 +133,7 @@ export type NhsPublicOverview = {
     trusts_in_atlas: number;
     source_rows: Record<string, number>;
   };
+  report_summary?: NhsPublicReportSummary | null;
   source_labels: Record<string, string>;
   source_long_names: Record<string, string>;
 };
@@ -444,6 +469,7 @@ export type NhsPublicNhsDigitalDataset = {
   area_url: string | null;
   file_name: string;
   file_bytes: number | null;
+  capped: boolean;
   last_fetch: string | null;
 };
 
@@ -453,6 +479,7 @@ export type NhsPublicNhsDigitalFile = {
   period: string | null;
   file_name: string;
   file_bytes?: number | null;
+  rows?: number | null;
   note: string;
   url: string | null;
   source_url: string | null;
@@ -482,6 +509,14 @@ export type NhsPublicNhsDigital = {
     datasets_failed: number;
     row_cap: number | null;
     rows_capped: number | null;
+    file_row_cap: number | null;
+    files_capped: number;
+    file_size_guard_mb: number | null;
+    files_blocked: number;
+    series_blocked: number;
+    cells_left_out: number;
+    cells_left_out_reasons: { reason: string; count: number }[];
+    all_sources_cells_left_out: number | null;
     license: string;
     license_url: string | null;
     method: string | null;
@@ -498,6 +533,22 @@ export type NhsPublicNhsDigital = {
   notes: string[];
   series: NhsPublicNhsDigitalSeries[];
   datasets: NhsPublicNhsDigitalDataset[];
+  large_files: {
+    file_name: string;
+    file_bytes: number;
+    rows: number;
+    status: string;
+    capped: boolean;
+    url: string | null;
+  }[];
+  resolved_blocked: {
+    file_name: string;
+    file_bytes: number;
+    rows: number;
+    status: string;
+    note: string;
+    url: string | null;
+  } | null;
   gaps: {
     blocked: {
       area: string | null;
@@ -512,7 +563,7 @@ export type NhsPublicNhsDigital = {
     }[];
     oversize: NhsPublicNhsDigitalFile[];
     empty_no_numeric: NhsPublicNhsDigitalFile[];
-    row_cap_not_parsed: { count: number; note: string };
+    capped_files: NhsPublicNhsDigitalFile[];
     series_empty: {
       slug: string;
       title: string | null;

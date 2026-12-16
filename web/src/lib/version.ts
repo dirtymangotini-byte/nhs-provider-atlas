@@ -68,6 +68,10 @@ export const CHANGELOG: ChangelogEntry[] = [
     version: '1.17',
     text: 'Published data grows to 444 datasets: NHS Digital through its third-party mirror, with the row cap, empty series and missing files stated plainly alongside the other sources.',
   },
+  {
+    version: '1.18',
+    text: 'Published data doubles to 63,748,598 rows: NHS Digital reaches 36,612,531 rows with the source row cap gone, the blocked file now parses, and the per-file tidy cap, closed gaps and remaining limits are stated plainly.',
+  },
 ];
 
 export function buildDateLabel(iso: string): string {
