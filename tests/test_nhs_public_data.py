@@ -381,3 +381,153 @@ def test_build_all_keeps_real_rows_and_join_result(tmp_path: Path) -> None:
     # No rows for the other areas: the builder writes empty lists, not invented figures.
     assert payloads["ukhsa"]["healthcare_infections"]["monthly"] == []
     assert payloads["ons"]["healthy_life_expectancy"]["rows"] == []
+    assert (out / "nhs-digital.json").exists()
+    assert payloads["nhs-digital"]["source"]["rows"] == 0
+
+
+def test_read_report_validates_shape(tmp_path: Path) -> None:
+    assert loader._read_report(str(tmp_path / "manifest.json")) == {}
+    manifest = tmp_path / "manifest.json"
+    manifest.write_text("{}", encoding="utf-8")
+    (tmp_path / "report.json").write_text('{"sources": "not a list"}', encoding="utf-8")
+    with pytest.raises(loader.ReportSchemaError, match="'sources' list"):
+        loader._read_report(str(manifest))
+
+
+def test_nhs_digital_builder_keeps_cap_mirror_licence_and_gaps(tmp_path: Path) -> None:
+    manifest, _ = _fixture(tmp_path)
+    manifest["sources"]["nhs-digital"] = {
+        "status": "ok",
+        "rows": 100,
+        "datasets": 2,
+        "periods": ["2026-10"],
+        "notes": [],
+        "license": "Open Government Licence v3.0 (OGL)",
+        "method": "playwright-chromium",
+    }
+    manifest["datasets"].extend(
+        [
+            {
+                "source": "nhs-digital",
+                "area": "series-ok",
+                "dataset": "ok-file",
+                "period": "2026-10",
+                "rows": 100,
+                "metrics": 2,
+                "status": "ok",
+                "note": "",
+                "source_urls": ["https://files.digital.nhs.uk/ok.csv"],
+                "area_url": "https://digital.nhs.uk/series-ok",
+                "license": "Open Government Licence v3.0 (OGL)",
+            },
+            {
+                "source": "nhs-digital",
+                "area": "series-failed",
+                "dataset": "csv-data-pack-2023-24-v2",
+                "period": "2023-24",
+                "rows": 0,
+                "metrics": 0,
+                "status": "failed",
+                "note": "HTTP 503 browser challenge or access block",
+                "source_urls": [
+                    "https://files.digital.nhs.uk/4D/088189/CSV%20data%20pack%202023-24%20%28V2%29.zip"
+                ],
+                "area_url": "https://digital.nhs.uk/adult-social-care/2023-24",
+            },
+        ]
+    )
+    manifest["raw_files"] = [
+        {
+            "source": "nhs-digital",
+            "url": "https://files.digital.nhs.uk/ok.csv",
+            "fetched_at": "2026-12-16T02:44:40Z",
+            "area": "series-ok",
+        }
+    ]
+    report = {
+        "sources": [
+            {
+                "source": "nhs-digital",
+                "rows": 100,
+                "datasets_recorded": 2,
+                "row_cap": 100,
+                "rows_capped": 42,
+                "license": "Open Government Licence v3.0 (OGL)",
+                "method": "playwright-chromium",
+                "url": "https://digital.nhs.uk/data-and-information/publications/statistical",
+                "discovery_proxy": {
+                    "base": "https://nhsd-proxy.openprescribing.net",
+                    "pages": 42,
+                },
+                "browser_requests": 311,
+                "blocked": [
+                    {
+                        "url": "https://files.digital.nhs.uk/4D/088189/CSV%20data%20pack%202023-24%20%28V2%29.zip",
+                        "reason": "HTTP 503 browser challenge or access block",
+                    }
+                ],
+                "files": [
+                    {
+                        "url": "https://files.digital.nhs.uk/4D/088189/CSV%20data%20pack%202023-24%20%28V2%29.zip",
+                        "file_name": "CSV%20data%20pack%202023-24%20%28V2%29.zip",
+                        "status": "failed",
+                        "bytes": 0,
+                        "series": "series-failed",
+                    }
+                ],
+                "series": [
+                    {
+                        "slug": "series-ok",
+                        "title": "Series with rows",
+                        "work_area": "test",
+                        "series_url": "https://digital.nhs.uk/series-ok",
+                        "edition_url": "https://digital.nhs.uk/series-ok/2026-10",
+                        "period": "2026-10",
+                        "status": "ok",
+                        "rows": 100,
+                        "files_found": 1,
+                        "notes": [],
+                    },
+                    {
+                        "slug": "nhse-ae-attendances-and-emergency-admissions",
+                        "title": "A&E Attendances and Emergency Admissions",
+                        "work_area": "hospital-activity",
+                        "series_url": "https://digital.nhs.uk/ae",
+                        "edition_url": "https://digital.nhs.uk/ae/feb-2026",
+                        "period": "2026-02",
+                        "status": "empty",
+                        "rows": 0,
+                        "files_found": 0,
+                        "notes": [],
+                    },
+                ],
+            }
+        ]
+    }
+
+    payload = loader.build_nhs_digital(manifest, report)
+    source = payload["source"]
+    assert source["rows"] == 100
+    assert source["row_cap"] == 100
+    assert source["rows_capped"] == 42
+    assert source["license"] == "Open Government Licence v3.0 (OGL)"
+    assert source["last_fetch"] == "2026-12-16T02:44:40Z"
+    assert source["series_with_rows"] == 1
+    assert source["series_empty"] == 1
+    assert any("OpenPrescribing mirror" in note for note in payload["notes"])
+    assert any("future availability is not guaranteed" in note for note in payload["notes"])
+    assert payload["gaps"]["blocked"][0]["title"] == "CSV data pack 2023-24 (V2).zip returned HTTP 503"
+    assert len(payload["gaps"]["series_empty"]) == 1
+    assert "points to NHS England" in payload["gaps"]["series_empty"][0]["note"]
+    assert payload["datasets"][0]["last_fetch"] == "2026-12-16T02:44:40Z"
+
+    # The overview carries the cap fields and adds the no-file series gap from the report.
+    overview = loader.build_overview(
+        manifest, loader.fetch_files(manifest, str(tmp_path), tmp_path / "cache"), loader._trust_directory(), report
+    )
+    nd_source = next(item for item in overview["sources"] if item["key"] == "nhs-digital")
+    assert nd_source["rows"] == 100
+    assert nd_source["row_cap"] == 100
+    assert nd_source["rows_capped"] == 42
+    assert any(gap["kind"] == "series_empty" for gap in overview["gaps"])
+    assert any("future availability is not guaranteed" in note for note in nd_source["notes"])

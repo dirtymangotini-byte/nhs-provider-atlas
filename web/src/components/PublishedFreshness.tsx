@@ -214,6 +214,16 @@ export function FreshnessStrip() {
           </li>
         ))}
       </ul>
+      {data.sources
+        .filter((source) => (source.rows_capped ?? 0) > 0)
+        .map((source) => (
+          <p className="health-note published-cap-note" key={`cap-${source.key}`}>
+            <b>{source.label} row cap:</b> The collection hit its{' '}
+            {formatCount(source.row_cap)} row cap for {source.label}, so{' '}
+            {formatCount(source.rows_capped)} rows were not added. The{' '}
+            {formatCount(source.rows)} rows shown are not the full total.
+          </p>
+        ))}
     </section>
   );
 }

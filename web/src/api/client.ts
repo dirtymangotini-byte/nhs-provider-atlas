@@ -4,6 +4,7 @@ import type {
   NhsPublicFingertips,
   NhsPublicNhsbsa,
   NhsPublicNhsEngland,
+  NhsPublicNhsDigital,
   NhsPublicOns,
   NhsPublicOverview,
   NhsPublicUkhsa,
@@ -341,6 +342,10 @@ export async function fetchNhsPublicNhsbsa(): Promise<NhsPublicNhsbsa> {
 
 export async function fetchNhsPublicNhsEngland(): Promise<NhsPublicNhsEngland> {
   return getJson<NhsPublicNhsEngland>(`${PUBLIC_BASE}nhs-public/nhs-england.json?v=${APP_VERSION}`);
+}
+
+export async function fetchNhsPublicNhsDigital(): Promise<NhsPublicNhsDigital> {
+  return getJson<NhsPublicNhsDigital>(`${PUBLIC_BASE}nhs-public/nhs-digital.json?v=${APP_VERSION}`);
 }
 
 export async function fetchCatchments(): Promise<Catchments> {

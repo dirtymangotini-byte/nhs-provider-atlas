@@ -149,11 +149,20 @@
   margin-bottom: 5px;
 }
 
+.published-gaps {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
 .published-gap {
   border-left: 3px solid var(--rule-strong);
   padding: 8px 12px;
   background: var(--paper-raised);
   max-width: 82ch;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .published-gap b {

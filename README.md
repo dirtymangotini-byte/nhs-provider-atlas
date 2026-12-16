@@ -416,14 +416,17 @@ builds and deploys `web/dist` on push to `main`
   that cannot be computed from the files we hold are shown greyed with the file
   that would supply them, not filled in.
 - **Published data comes from a separate pipeline.** The `nhs-public-data`
-  repository collects UKHSA, OHID Fingertips, ONS, NHSBSA and NHS England data.
-  The routes under `#/published` present its real rows with source links and
-  fetch dates, a freshness strip and honest gaps. It does not reword or replace
-  the existing pages. The loader checks the manifest schema and file SHA-256
-  before use; see [`docs/nhs-public-data.md`](docs/nhs-public-data.md). Trust
-  joins work for UKHSA infection rows (133 of 133 codes) and NHSBSA hospital
-  prescribing (185 of 188 codes); area-only sources say plainly that no trust
-  join is possible.
+  repository collects UKHSA, OHID Fingertips, ONS, NHSBSA, NHS Digital and NHS
+  England data: 31,134,182 rows across 444 datasets. The routes under
+  `#/published` present its real rows with source links and fetch dates, a
+  freshness strip and honest gaps. NHS Digital is capped at 4,000,000 rows
+  with 260,205 rows not added, and came through a third-party mirror; the page
+  says so plainly. It does not reword or replace the existing pages. The loader
+  checks the manifest and report schema and file SHA-256 before use; see
+  [`docs/nhs-public-data.md`](docs/nhs-public-data.md). Trust joins work for
+  UKHSA infection rows (133 of 133 codes), NHSBSA hospital prescribing (185 of
+  188 codes) and 5 NHS Digital areas (202 of 1,752 org codes, covering all 202
+  atlas trusts); area-only sources say plainly that no trust join is possible.
 - **The international page is context, not a trust measure.** It uses OECD
   Health at a Glance 2025 figures for 2023. The note reports the United Kingdom,
   not England alone, so the page says United Kingdom. It covers five measures

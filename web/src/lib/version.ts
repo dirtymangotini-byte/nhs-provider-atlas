@@ -64,6 +64,10 @@ export const CHANGELOG: ChangelogEntry[] = [
     version: '1.16',
     text: 'Segments, staff, money and estate: recalculation of both quarters on the 2026/27 thresholds, sickness against the national 4.1% ambition, four staff survey measures, audited annual accounts with the plan variance dated separately, and the ERIC backlog with its high-risk share.',
   },
+  {
+    version: '1.17',
+    text: 'Published data grows to 444 datasets: NHS Digital through its third-party mirror, with the row cap, empty series and missing files stated plainly alongside the other sources.',
+  },
 ];
 
 export function buildDateLabel(iso: string): string {

@@ -99,7 +99,11 @@ export function PublishedDataPage() {
               {data.sources.map((source) => (
                 <tr key={source.key}>
                   <th scope="row" className="health-name">
-                    {source.label}
+                    {source.key === 'nhs-digital' ? (
+                      <Link to="/published/nhs-digital">{source.label}</Link>
+                    ) : (
+                      source.label
+                    )}
                     <span className="subline">{source.long_name}</span>
                     {source.error && <span className="subline">{source.error}</span>}
                   </th>
@@ -145,7 +149,10 @@ export function PublishedDataPage() {
         </p>
         <div className="published-gaps">
           {data.gaps.map((gap) => (
-            <div className="published-gap" key={`${gap.kind}-${gap.source}-${gap.area ?? gap.title}`}>
+            <div
+              className="published-gap"
+              key={`${gap.kind}-${gap.source}-${gap.area ?? ''}-${gap.dataset ?? gap.title}`}
+            >
               <b>
                 {gap.title}
                 {gap.source_label ? ` · ${gap.source_label}` : ''}
@@ -198,6 +205,24 @@ export function PublishedDataPage() {
             </p>
           )}
         </div>
+        {joins.nhs_digital && (
+          <div className="published-join">
+            <b>
+              NHS Digital: {joins.nhs_digital.matched} of {joins.nhs_digital.codes_in_data}{' '}
+              org codes matched
+            </b>
+            <p>{joins.nhs_digital.method}</p>
+            <p>{joins.nhs_digital.note}</p>
+            {joins.nhs_digital.areas.length > 0 && (
+              <p className="fine">
+                Matched areas:{' '}
+                {joins.nhs_digital.areas
+                  .map((area) => `${area.area} (${area.matched})`)
+                  .join(', ')}
+              </p>
+            )}
+          </div>
+        )}
         <div className="published-join">
           <b>Where a trust join is not possible</b>
           <ul className="published-list">
@@ -214,6 +239,7 @@ export function PublishedDataPage() {
           <Link to="/published/fingertips">OHID Fingertips profiles</Link>
           <Link to="/published/ons">ONS mortality and life expectancy</Link>
           <Link to="/published/nhs-england">NHS England series</Link>
+          <Link to="/published/nhs-digital">NHS Digital series</Link>
         </p>
       </section>
 

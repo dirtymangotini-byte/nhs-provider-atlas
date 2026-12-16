@@ -52,6 +52,7 @@ const PHONE_ROUTES = [
   '/published/ons',
   '/published/nhsbsa',
   '/published/nhs-england',
+  '/published/nhs-digital',
   '/api',
   '/style',
 ];

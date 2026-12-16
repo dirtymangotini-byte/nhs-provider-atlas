@@ -27,6 +27,11 @@ export type NhsPublicSource = {
   latest_period: string | null;
   oldest_period: string | null;
   last_fetch: string | null;
+  license?: string | null;
+  method?: string | null;
+  row_cap?: number | null;
+  rows_capped?: number | null;
+  blocked_count?: number | null;
 };
 
 export type NhsPublicDataset = {
@@ -78,6 +83,23 @@ export type NhsPublicOverview = {
     trust_directory: number;
     hcai: NhsPublicTrustJoin;
     hospital_prescribing: NhsPublicTrustJoin;
+    nhs_digital?: {
+      source: string;
+      rows_with_org_code: number;
+      codes_in_data: number;
+      matched: number;
+      unmatched: number;
+      rows_with_matched_code: number;
+      areas: {
+        area: string;
+        rows: number;
+        codes_in_data: number;
+        matched: number;
+        rows_with_matched_code: number;
+      }[];
+      method: string;
+      note: string;
+    };
     no_trust_join: { source: string; reason: string }[];
   };
   totals: {
@@ -385,4 +407,119 @@ export type NhsPublicNhsEngland = {
   }[];
   failed: { area: string | null; dataset: string | null; period: string | null; error: string; url: string | null }[];
   note: string;
+};
+
+export type NhsPublicNhsDigitalSeries = {
+  slug: string;
+  title: string;
+  work_area: string | null;
+  series_url: string | null;
+  edition_url: string | null;
+  edition_title: string | null;
+  period: string | null;
+  update_rhythm: string | null;
+  status: string;
+  rows: number;
+  files_found: number;
+  notes: string[];
+  error: string | null;
+  datasets: number;
+  datasets_with_rows: number;
+  datasets_empty: number;
+  datasets_skipped_oversize: number;
+  datasets_failed: number;
+  file_statuses: Record<string, number>;
+  last_fetch: string | null;
+};
+
+export type NhsPublicNhsDigitalDataset = {
+  area: string | null;
+  dataset: string | null;
+  period: string | null;
+  rows: number;
+  metrics: number;
+  status: string;
+  note: string;
+  source_urls: string[];
+  area_url: string | null;
+  file_name: string;
+  file_bytes: number | null;
+  last_fetch: string | null;
+};
+
+export type NhsPublicNhsDigitalFile = {
+  area: string | null;
+  dataset: string | null;
+  period: string | null;
+  file_name: string;
+  file_bytes?: number | null;
+  note: string;
+  url: string | null;
+  source_url: string | null;
+};
+
+export type NhsPublicNhsDigital = {
+  generated: string;
+  manifest_run_date: string;
+  source: {
+    key: string;
+    label: string;
+    long_name: string;
+    status: string;
+    rows: number;
+    datasets: number;
+    parquet_files: number;
+    areas: number;
+    series_total: number;
+    series_with_rows: number;
+    series_empty: number;
+    datasets_with_rows: number;
+    datasets_ok: number;
+    datasets_empty: number;
+    datasets_empty_no_numeric: number;
+    datasets_row_cap: number;
+    datasets_skipped_oversize: number;
+    datasets_failed: number;
+    row_cap: number | null;
+    rows_capped: number | null;
+    license: string;
+    license_url: string | null;
+    method: string | null;
+    update_rhythm: string | null;
+    discovery_proxy: { base: string; pages: number } | null;
+    browser_requests: number | null;
+    last_fetch: string | null;
+    manifest_run_date: string | null;
+    publication_url: string | null;
+    manifest_url: string;
+    report_url: string;
+    repo_url: string;
+  };
+  notes: string[];
+  series: NhsPublicNhsDigitalSeries[];
+  datasets: NhsPublicNhsDigitalDataset[];
+  gaps: {
+    blocked: {
+      area: string | null;
+      dataset: string | null;
+      period: string | null;
+      file_name: string;
+      title: string;
+      note: string;
+      reason: string;
+      url: string | null;
+      source_url: string | null;
+    }[];
+    oversize: NhsPublicNhsDigitalFile[];
+    empty_no_numeric: NhsPublicNhsDigitalFile[];
+    row_cap_not_parsed: { count: number; note: string };
+    series_empty: {
+      slug: string;
+      title: string | null;
+      period: string | null;
+      files_found: number;
+      note: string;
+      url: string | null;
+    }[];
+  };
 };

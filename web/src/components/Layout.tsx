@@ -67,6 +67,7 @@ const NAV_GROUPS = [
       ['ONS mortality', '/published/ons'],
       ['NHSBSA prescribing', '/published/nhsbsa'],
       ['NHS England series', '/published/nhs-england'],
+      ['NHS Digital series', '/published/nhs-digital'],
     ],
   },
   {

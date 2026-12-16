@@ -1,19 +1,19 @@
 {
-  "generated": "2026-12-16T01:30:45+00:00",
+  "generated": "2026-12-16T03:04:21+00:00",
   "manifest": {
     "name": "nhs-public-data",
     "version": 1,
-    "run_date": "2026-12-16T00:51:40Z",
+    "run_date": "2026-12-16T02:44:41Z",
     "license": "MIT",
     "repo_url": "https://github.com/dirtymangotini-byte/nhs-public-data",
     "manifest_url": "https://raw.githubusercontent.com/dirtymangotini-byte/nhs-public-data/main/data/manifest.json",
     "dataset_format": "Parquet (zstd), one tidy long dataset partitioned by source and area",
     "raw_format": "Original downloaded files, one folder per source and period, with a .source.json sidecar",
-    "dataset_sha256": "8ad9fc78bfd0e5707d481aa9e5cef0d104c27407a4fa5bdda618f891a4ecfc83",
-    "dataset_bytes": 56082892,
-    "dataset_file_count": 129,
-    "raw_file_count": 258,
-    "rows": 27134182,
+    "dataset_sha256": "c970f8258668dda1d5629688a849fee43eaf0c9ca3431fc4118235c4ce7b10f5",
+    "dataset_bytes": 72871443,
+    "dataset_file_count": 151,
+    "raw_file_count": 388,
+    "rows": 31134182,
     "source_count": 7
   },
   "sources": [
@@ -28,7 +28,12 @@
       "error": null,
       "latest_period": "2026-27 Q2",
       "oldest_period": "2012-13 Q4",
-      "last_fetch": "2026-12-15T22:42:32Z"
+      "last_fetch": "2026-12-15T22:42:32Z",
+      "license": null,
+      "method": null,
+      "row_cap": 20000000,
+      "rows_capped": null,
+      "blocked_count": 0
     },
     {
       "key": "cqc",
@@ -41,7 +46,12 @@
       "error": null,
       "latest_period": "2026-12-09",
       "oldest_period": "2026-12-01",
-      "last_fetch": "2026-12-15T22:42:36Z"
+      "last_fetch": "2026-12-15T22:42:36Z",
+      "license": null,
+      "method": null,
+      "row_cap": 1000000,
+      "rows_capped": null,
+      "blocked_count": 0
     },
     {
       "key": "nhsbsa",
@@ -54,7 +64,12 @@
       "error": null,
       "latest_period": "2027 Q2",
       "oldest_period": "2015",
-      "last_fetch": "2026-12-15T22:48:42Z"
+      "last_fetch": "2026-12-15T22:48:42Z",
+      "license": null,
+      "method": null,
+      "row_cap": 10000000,
+      "rows_capped": null,
+      "blocked_count": 0
     },
     {
       "key": "ons",
@@ -67,7 +82,12 @@
       "error": null,
       "latest_period": "2026-W25",
       "oldest_period": "2011-12",
-      "last_fetch": "2026-12-16T00:47:50Z"
+      "last_fetch": "2026-12-16T00:47:50Z",
+      "license": null,
+      "method": null,
+      "row_cap": 1000000,
+      "rows_capped": null,
+      "blocked_count": 0
     },
     {
       "key": "ukhsa",
@@ -80,7 +100,12 @@
       "error": null,
       "latest_period": "2026-27",
       "oldest_period": "2024",
-      "last_fetch": "2026-12-16T00:50:35Z"
+      "last_fetch": "2026-12-16T00:50:35Z",
+      "license": null,
+      "method": null,
+      "row_cap": 1500000,
+      "rows_capped": null,
+      "blocked_count": 0
     },
     {
       "key": "ohid-fingertips",
@@ -93,22 +118,38 @@
       "error": null,
       "latest_period": "2026 Q2",
       "oldest_period": "2014",
-      "last_fetch": "2026-12-16T00:51:38Z"
+      "last_fetch": "2026-12-16T02:35:13Z",
+      "license": null,
+      "method": null,
+      "row_cap": 1500000,
+      "rows_capped": null,
+      "blocked_count": 0
     },
     {
       "key": "nhs-digital",
       "label": "NHS Digital",
       "long_name": "NHS Digital",
-      "status": "unsourceable",
-      "rows": 0,
-      "datasets": 0,
+      "status": "ok",
+      "rows": 4000000,
+      "datasets": 137,
       "notes": [
-        "Blocked by a browser challenge (Cloudflare/WAF). Cannot be reached unattended; listed as unsourceable."
+        "Discovery and downloads use one headless Chromium session (Playwright); other sources keep the plain HTTP fetcher.",
+        "Data is published under the Open Government Licence v3.0 (OGL).",
+        "The direct Cloudflare challenge did not clear; discovery read 42 page(s) through the public NHSD mirror https://nhsd-proxy.openprescribing.net in the same Chromium session. Recorded source URLs remain digital.nhs.uk URLs.",
+        "1 blocked item(s) recorded; see blocked list and docs/sources.md.",
+        "row cap reached; 260,205 rows were not added",
+        "Row cap reached: 260,205 rows were not added, so the published row count is not the full total.",
+        "The public OpenPrescribing mirror is a third-party service; its future availability is not guaranteed."
       ],
-      "error": "HTTP 403 for https://digital.nhs.uk/data-and-information/publications/statistical",
-      "latest_period": null,
-      "oldest_period": null,
-      "last_fetch": null
+      "error": null,
+      "latest_period": "2026-10-31",
+      "oldest_period": "2007-2017",
+      "last_fetch": "2026-12-16T02:44:40Z",
+      "license": "Open Government Licence v3.0 (OGL)",
+      "method": "playwright-chromium",
+      "row_cap": 4000000,
+      "rows_capped": 260205,
+      "blocked_count": 1
     }
   ],
   "datasets": [
@@ -143,6 +184,2198 @@
       ],
       "area_url": null,
       "last_fetch": "2026-12-15T22:42:36Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "adult-social-care-activity-and-finance-report",
+      "dataset": "ascfr-and-salt-data-tables-2023-24",
+      "period": "2023-24",
+      "rows": 39602,
+      "metrics": 185,
+      "status": "ok",
+      "note": "Title: no numeric metric columns; Contents: no numeric metric columns; Notes and Definitions: no numeric metric columns",
+      "source_urls": [
+        "https://files.digital.nhs.uk/21/38468F/ASCFR%20and%20SALT%20Data%20Tables%202023-24.xlsx"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/adult-social-care-activity-and-finance-report/2023-24",
+      "last_fetch": "2026-12-16T02:39:30Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "adult-social-care-activity-and-finance-report",
+      "dataset": "ascfr-nce-data-tables-2023-24",
+      "period": "2023-24",
+      "rows": 11083,
+      "metrics": 41,
+      "status": "ok",
+      "note": "Title: no numeric metric columns; Contents: no numeric metric columns",
+      "source_urls": [
+        "https://files.digital.nhs.uk/9A/7B417A/ASCFR%20%28NCE%29%20Data%20Tables%202023-24.xlsx"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/adult-social-care-activity-and-finance-report/2023-24",
+      "last_fetch": "2026-12-16T02:39:05Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "adult-social-care-activity-and-finance-report",
+      "dataset": "csv-data-pack-2023-24-v2",
+      "period": "2023-24",
+      "rows": 0,
+      "metrics": 0,
+      "status": "failed",
+      "note": "HTTP 503 browser challenge or access block for https://files.digital.nhs.uk/4D/088189/CSV%20data%20pack%202023-24%20%28V2%29.zip",
+      "source_urls": [
+        "https://files.digital.nhs.uk/4D/088189/CSV%20data%20pack%202023-24%20%28V2%29.zip"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/adult-social-care-activity-and-finance-report/2023-24",
+      "last_fetch": null
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "adult-social-care-activity-and-finance-report",
+      "dataset": "data-quality-summary-2023-24",
+      "period": "2023-24",
+      "rows": 0,
+      "metrics": 0,
+      "status": "empty",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "source_urls": [
+        "https://files.digital.nhs.uk/D9/4B05F6/Data%20Quality%20Summary%202023-24.xlsx"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/adult-social-care-activity-and-finance-report/2023-24",
+      "last_fetch": "2026-12-16T02:42:11Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "adult-social-care-activity-and-finance-report",
+      "dataset": "user-numbers-time-series-2023-24",
+      "period": "2023-24",
+      "rows": 296,
+      "metrics": 22,
+      "status": "ok",
+      "note": "Contents: no numeric metric columns; Information: no header row found",
+      "source_urls": [
+        "https://files.digital.nhs.uk/36/70A1DF/User%20Numbers%20Time%20series%202023-24.xlsx"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/adult-social-care-activity-and-finance-report/2023-24",
+      "last_fetch": "2026-12-16T02:38:40Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "appointments-in-general-practice",
+      "dataset": "appointments-gp-actual-duration-csv-oct-26",
+      "period": "2026-10",
+      "rows": 330892,
+      "metrics": 1,
+      "status": "ok",
+      "note": "",
+      "source_urls": [
+        "https://files.digital.nhs.uk/1D/E45919/Appointments_GP_Actual_Duration_CSV_Oct_26.zip"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/appointments-in-general-practice/october-2026",
+      "last_fetch": "2026-12-16T02:41:39Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "appointments-in-general-practice",
+      "dataset": "appointments-gp-daily-csv-oct-26",
+      "period": "2026-10",
+      "rows": 0,
+      "metrics": 0,
+      "status": "skipped_oversize",
+      "note": "over the 50 MB file guard; listed as a gap (file is 55401449 bytes, over the 52428800 byte limit)",
+      "source_urls": [
+        "https://files.digital.nhs.uk/ED/E0EA85/Appointments_GP_Daily_CSV_Oct_26.zip"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/appointments-in-general-practice/october-2026",
+      "last_fetch": null
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "appointments-in-general-practice",
+      "dataset": "appointments-gp-national-categories-csv-oct-26",
+      "period": "2026-10",
+      "rows": 0,
+      "metrics": 0,
+      "status": "empty",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "source_urls": [
+        "https://files.digital.nhs.uk/3A/5C65B7/Appointments_GP_National_Categories_CSV_Oct_26.zip"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/appointments-in-general-practice/october-2026",
+      "last_fetch": "2026-12-16T02:43:34Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "appointments-in-general-practice",
+      "dataset": "appointments-gp-regional-csv-oct-26",
+      "period": "2026-10",
+      "rows": 0,
+      "metrics": 0,
+      "status": "empty",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "source_urls": [
+        "https://files.digital.nhs.uk/50/D19C9C/Appointments_GP_Regional_CSV_Oct_26.zip"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/appointments-in-general-practice/october-2026",
+      "last_fetch": "2026-12-16T02:42:08Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "appointments-in-general-practice",
+      "dataset": "appointments-gp-sds-role-csv-oct-26",
+      "period": "2026-10",
+      "rows": 408015,
+      "metrics": 1,
+      "status": "ok",
+      "note": "",
+      "source_urls": [
+        "https://files.digital.nhs.uk/DF/5F4B14/Appointments_GP_SDS_Role_CSV_Oct_26.zip"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/appointments-in-general-practice/october-2026",
+      "last_fetch": "2026-12-16T02:40:37Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "appointments-in-general-practice",
+      "dataset": "gp-appointment-publication-summary-october-2026",
+      "period": "2026-10",
+      "rows": 27262,
+      "metrics": 159,
+      "status": "ok",
+      "note": "Title sheet: no header row found; Official Statistics in Developm: no numeric metric columns; PCN Information: no numeric metric columns; Data Quality: no numeric metric columns",
+      "source_urls": [
+        "https://files.digital.nhs.uk/D0/5E2685/GP_Appointment_Publication_Summary_October_2026.xlsx"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/appointments-in-general-practice/october-2026",
+      "last_fetch": "2026-12-16T02:39:11Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "appointments-in-general-practice",
+      "dataset": "gpad-annex1-practice-level-breakdown-summary-october-2026",
+      "period": "2026-10",
+      "rows": 0,
+      "metrics": 0,
+      "status": "empty",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "source_urls": [
+        "https://files.digital.nhs.uk/E5/1B793E/GPAD_Annex1_Practice_Level_Breakdown_Summary_October_2026.xlsx"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/appointments-in-general-practice/october-2026",
+      "last_fetch": "2026-12-16T02:42:50Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "appointments-in-general-practice",
+      "dataset": "national-overview",
+      "period": "2026-10",
+      "rows": 0,
+      "metrics": 0,
+      "status": "empty",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "source_urls": [
+        "https://files.digital.nhs.uk/C6/20B72B/National_Overview.csv"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/appointments-in-general-practice/october-2026",
+      "last_fetch": "2026-12-16T02:42:32Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "appointments-in-general-practice",
+      "dataset": "nims-covid-vaccine-counts-oct-26",
+      "period": "2026-10",
+      "rows": 2371,
+      "metrics": 1,
+      "status": "ok",
+      "note": "",
+      "source_urls": [
+        "https://files.digital.nhs.uk/D3/BC6710/NIMS%20Covid%20Vaccine%20counts_Oct_26.csv"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/appointments-in-general-practice/october-2026",
+      "last_fetch": "2026-12-16T02:38:33Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "appointments-in-general-practice",
+      "dataset": "pcn-granular",
+      "period": "2026-10",
+      "rows": 0,
+      "metrics": 0,
+      "status": "skipped_oversize",
+      "note": "over the 50 MB file guard; listed as a gap (file is 64505577 bytes, over the 52428800 byte limit)",
+      "source_urls": [
+        "https://files.digital.nhs.uk/31/50E15C/PCN_GRANULAR.csv"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/appointments-in-general-practice/october-2026",
+      "last_fetch": null
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "appointments-in-general-practice",
+      "dataset": "practice-level-crosstab-oct-26",
+      "period": "2026-10",
+      "rows": 0,
+      "metrics": 0,
+      "status": "empty",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "source_urls": [
+        "https://files.digital.nhs.uk/83/F0D40D/Practice_Level_Crosstab_Oct_26.zip"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/appointments-in-general-practice/october-2026",
+      "last_fetch": "2026-12-16T02:43:44Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "community-services-statistics-for-children-young-people-and-adults",
+      "dataset": "csds-exp-metadata-v3-2",
+      "period": "2026-09",
+      "rows": 0,
+      "metrics": 0,
+      "status": "empty",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "source_urls": [
+        "https://files.digital.nhs.uk/0C/7E779B/csds-exp-metadata-v3-2.xlsx"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/community-services-statistics-for-children-young-people-and-adults/september-2026",
+      "last_fetch": "2026-12-16T02:44:36Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "community-services-statistics-for-children-young-people-and-adults",
+      "dataset": "csds-oct26-exp-prov-data",
+      "period": "2026-09",
+      "rows": 0,
+      "metrics": 0,
+      "status": "empty",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "source_urls": [
+        "https://files.digital.nhs.uk/38/BA0840/csds-oct26-exp-prov-data.zip"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/community-services-statistics-for-children-young-people-and-adults/september-2026",
+      "last_fetch": "2026-12-16T02:44:40Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "community-services-statistics-for-children-young-people-and-adults",
+      "dataset": "csds-sep26-exp-core-data",
+      "period": "2026-09",
+      "rows": 0,
+      "metrics": 0,
+      "status": "empty",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "source_urls": [
+        "https://files.digital.nhs.uk/5B/94EA24/csds-sep26-exp-core-data.zip"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/community-services-statistics-for-children-young-people-and-adults/september-2026",
+      "last_fetch": "2026-12-16T02:44:29Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "community-services-statistics-for-children-young-people-and-adults",
+      "dataset": "csds-sep26-exp-dq",
+      "period": "2026-09",
+      "rows": 0,
+      "metrics": 0,
+      "status": "empty",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "source_urls": [
+        "https://files.digital.nhs.uk/76/4B97AB/csds-sep26-exp-dq.csv"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/community-services-statistics-for-children-young-people-and-adults/september-2026",
+      "last_fetch": "2026-12-16T02:44:34Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "community-services-statistics-for-children-young-people-and-adults",
+      "dataset": "csds-sep26-exp-hv-data",
+      "period": "2026-09",
+      "rows": 0,
+      "metrics": 0,
+      "status": "empty",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "source_urls": [
+        "https://files.digital.nhs.uk/1D/98B480/csds-sep26-exp-hv-data.csv"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/community-services-statistics-for-children-young-people-and-adults/september-2026",
+      "last_fetch": "2026-12-16T02:44:31Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "general-and-personal-medical-services",
+      "dataset": "gpw-bulletin-tables-october-2026",
+      "period": "2026-10-31",
+      "rows": 105184,
+      "metrics": 425,
+      "status": "ok",
+      "note": "Title and Contents: no numeric metric columns",
+      "source_urls": [
+        "https://files.digital.nhs.uk/6D/D106A3/GPW%20Bulletin%20Tables%20-%20October%202026.xlsx"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/general-and-personal-medical-services/31-october-2026",
+      "last_fetch": "2026-12-16T02:39:51Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "general-and-personal-medical-services",
+      "dataset": "gpwindividualcsv-102026",
+      "period": "2026-10-31",
+      "rows": 0,
+      "metrics": 0,
+      "status": "empty",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "source_urls": [
+        "https://files.digital.nhs.uk/D1/49505A/GPWIndividualCSV.102026.zip"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/general-and-personal-medical-services/31-october-2026",
+      "last_fetch": "2026-12-16T02:42:07Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "general-and-personal-medical-services",
+      "dataset": "gpwpracticecsv-102026",
+      "period": "2026-10-31",
+      "rows": 0,
+      "metrics": 0,
+      "status": "empty",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "source_urls": [
+        "https://files.digital.nhs.uk/4E/5C99DF/GPWPracticeCSV.102026.zip"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/general-and-personal-medical-services/31-october-2026",
+      "last_fetch": "2026-12-16T02:42:29Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "general-ophthalmic-services-activity-statistics",
+      "dataset": "gene-opht-serv-acti-eng-year-eng-mar-20-ann-a",
+      "period": "2020-03-31",
+      "rows": 696,
+      "metrics": 28,
+      "status": "ok",
+      "note": "Title sheet: no header row found; Data Quality: no header row found; Figure 1.1: no header row found; Figure 2.1: no header row found; Figure 3.1: no header row found",
+      "source_urls": [
+        "https://files.digital.nhs.uk/DA/D976DD/gene-opht-serv-acti-eng-year-eng-mar-20-ann-a.xlsx"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/general-ophthalmic-services-activity-statistics/england-year-ending-31-march-2020",
+      "last_fetch": "2026-12-16T02:38:05Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "hospital-accident--emergency-activity",
+      "dataset": "ae-2526-acci-emer-workforce-data",
+      "period": "2025-26",
+      "rows": 3077,
+      "metrics": 7,
+      "status": "ok",
+      "note": "Title Sheet: no numeric metric columns",
+      "source_urls": [
+        "https://files.digital.nhs.uk/B7/0D0AA5/AE_2526%20acci-emer-workforce-data.xlsx"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-accident--emergency-activity/2025-26",
+      "last_fetch": "2026-12-16T02:38:31Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "hospital-accident--emergency-activity",
+      "dataset": "ae-2526-ecds-open-data-csv",
+      "period": "2025-26",
+      "rows": 0,
+      "metrics": 0,
+      "status": "empty",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "source_urls": [
+        "https://files.digital.nhs.uk/C0/04ACD8/AE_2526_ECDS_open_data_csv.csv"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-accident--emergency-activity/2025-26",
+      "last_fetch": "2026-12-16T02:44:15Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "hospital-accident--emergency-activity",
+      "dataset": "ae-2526-ecds-pla-output",
+      "period": "2025-26",
+      "rows": 0,
+      "metrics": 0,
+      "status": "skipped_oversize",
+      "note": "over the 50 MB file guard; listed as a gap (file is 60846489 bytes, over the 52428800 byte limit)",
+      "source_urls": [
+        "https://files.digital.nhs.uk/A4/F3A6CF/AE_2526_ECDS_pla_output.csv"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-accident--emergency-activity/2025-26",
+      "last_fetch": null
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "hospital-accident--emergency-activity",
+      "dataset": "ae-2526-metadata",
+      "period": "2025-26",
+      "rows": 0,
+      "metrics": 0,
+      "status": "empty",
+      "note": "Front Sheet: no header row found; Version History: no numeric metric columns; Table Descriptions: no numeric metric columns; Technical Descriptions: no numeric metric columns; Column Descriptions-csv: no numeric metric columns; Measure Descriptions-PLA: no numeric metric columns; CQI Descriptions: no numeric metric columns",
+      "source_urls": [
+        "https://files.digital.nhs.uk/D2/087EB2/AE_2526_Metadata.xlsx"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-accident--emergency-activity/2025-26",
+      "last_fetch": "2026-12-16T02:37:54Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "hospital-accident--emergency-activity",
+      "dataset": "ae2526-cqi-open-data-ar",
+      "period": "2025-26",
+      "rows": 0,
+      "metrics": 0,
+      "status": "empty",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "source_urls": [
+        "https://files.digital.nhs.uk/96/785BF6/AE2526_CQI_Open_Data_AR.csv"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-accident--emergency-activity/2025-26",
+      "last_fetch": "2026-12-16T02:42:02Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "hospital-accident--emergency-activity",
+      "dataset": "ae2526-ecds-msitae-tables",
+      "period": "2025-26",
+      "rows": 3666,
+      "metrics": 116,
+      "status": "ok",
+      "note": "Title Page: no numeric metric columns; Table 7: no numeric metric columns; Notes: no numeric metric columns",
+      "source_urls": [
+        "https://files.digital.nhs.uk/08/D5507A/AE2526_ECDS_MSitAE_Tables.xlsx"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-accident--emergency-activity/2025-26",
+      "last_fetch": "2026-12-16T02:38:39Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "hospital-accident--emergency-activity",
+      "dataset": "ae2526-ecds-national-data-tables",
+      "period": "2025-26",
+      "rows": 0,
+      "metrics": 0,
+      "status": "empty",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "source_urls": [
+        "https://files.digital.nhs.uk/70/666D19/AE2526_ECDS_National_Data_Tables.xlsx"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-accident--emergency-activity/2025-26",
+      "last_fetch": "2026-12-16T02:43:27Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "hospital-accident--emergency-activity",
+      "dataset": "ae2526-ecds-summary-report-tables",
+      "period": "2025-26",
+      "rows": 426,
+      "metrics": 11,
+      "status": "ok",
+      "note": "Title Page: no numeric metric columns",
+      "source_urls": [
+        "https://files.digital.nhs.uk/36/B35E68/AE2526_ECDS_Summary_Report_Tables.xlsx"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-accident--emergency-activity/2025-26",
+      "last_fetch": "2026-12-16T02:37:57Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "hospital-accident--emergency-activity",
+      "dataset": "ae2526-home-nations-comparison",
+      "period": "2025-26",
+      "rows": 28,
+      "metrics": 10,
+      "status": "ok",
+      "note": "Title sheet: no header row found",
+      "source_urls": [
+        "https://files.digital.nhs.uk/D8/B72BED/AE2526_Home_Nations_Comparison.xlsx"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-accident--emergency-activity/2025-26",
+      "last_fetch": "2026-12-16T02:37:44Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "hospital-admitted-patient-care-activity",
+      "dataset": "hosp-epis-stat-admi-acc-2025-26-tab",
+      "period": "2025-26",
+      "rows": 2587,
+      "metrics": 47,
+      "status": "ok",
+      "note": "Title Sheet: no header row found; Contents: no header row found",
+      "source_urls": [
+        "https://files.digital.nhs.uk/76/9F1338/hosp-epis-stat-admi-acc-2025-26-tab.xlsx"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-admitted-patient-care-activity/2025-26",
+      "last_fetch": "2026-12-16T02:38:24Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "hospital-admitted-patient-care-activity",
+      "dataset": "hosp-epis-stat-admi-demog-2025-26-tab",
+      "period": "2025-26",
+      "rows": 1290,
+      "metrics": 43,
+      "status": "ok",
+      "note": "Demographic Introduction: no numeric metric columns",
+      "source_urls": [
+        "https://files.digital.nhs.uk/FE/D3D518/hosp-epis-stat-admi-demog-2025-26-tab.xlsx"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-admitted-patient-care-activity/2025-26",
+      "last_fetch": "2026-12-16T02:38:01Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "hospital-admitted-patient-care-activity",
+      "dataset": "hosp-epis-stat-admi-diag-2025-26",
+      "period": "2025-26",
+      "rows": 0,
+      "metrics": 0,
+      "status": "empty",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "source_urls": [
+        "https://files.digital.nhs.uk/8B/C76110/hosp-epis-stat-admi-diag-2025-26.csv"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-admitted-patient-care-activity/2025-26",
+      "last_fetch": "2026-12-16T02:43:56Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "hospital-admitted-patient-care-activity",
+      "dataset": "hosp-epis-stat-admi-diag-imd-2025-26-tab",
+      "period": "2025-26",
+      "rows": 0,
+      "metrics": 0,
+      "status": "empty",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "source_urls": [
+        "https://files.digital.nhs.uk/93/0AF1FC/hosp-epis-stat-admi-diag-imd-2025-26-tab.xlsx"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-admitted-patient-care-activity/2025-26",
+      "last_fetch": "2026-12-16T02:42:56Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "hospital-admitted-patient-care-activity",
+      "dataset": "hosp-epis-stat-admi-ext-cause-2025-26-tab",
+      "period": "2025-26",
+      "rows": 15836,
+      "metrics": 43,
+      "status": "ok",
+      "note": "",
+      "source_urls": [
+        "https://files.digital.nhs.uk/7C/C66AF4/hosp-epis-stat-admi-ext-cause-2025-26-tab.xlsx"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-admitted-patient-care-activity/2025-26",
+      "last_fetch": "2026-12-16T02:38:21Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "hospital-admitted-patient-care-activity",
+      "dataset": "hosp-epis-stat-admi-hosp-prov-2025-26-tab",
+      "period": "2025-26",
+      "rows": 23635,
+      "metrics": 43,
+      "status": "ok",
+      "note": "",
+      "source_urls": [
+        "https://files.digital.nhs.uk/65/079AF5/hosp-epis-stat-admi-hosp-prov-2025-26-tab.xlsx"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-admitted-patient-care-activity/2025-26",
+      "last_fetch": "2026-12-16T02:38:48Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "hospital-admitted-patient-care-activity",
+      "dataset": "hosp-epis-stat-admi-icb-2025-26-tab",
+      "period": "2025-26",
+      "rows": 6946,
+      "metrics": 171,
+      "status": "ok",
+      "note": "",
+      "source_urls": [
+        "https://files.digital.nhs.uk/F6/E2DEA4/hosp-epis-stat-admi-icb-2025-26-tab.xlsx"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-admitted-patient-care-activity/2025-26",
+      "last_fetch": "2026-12-16T02:38:11Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "hospital-admitted-patient-care-activity",
+      "dataset": "hosp-epis-stat-admi-metadata-2025-26",
+      "period": "2025-26",
+      "rows": 88,
+      "metrics": 2,
+      "status": "ok",
+      "note": "Front Sheet: no header row found; Table Descriptions: no numeric metric columns; Column Descriptions: no numeric metric columns; Column Descriptions-csv: no numeric metric columns",
+      "source_urls": [
+        "https://files.digital.nhs.uk/75/F4E659/hosp-epis-stat-admi-metadata-2025-26.xlsx"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-admitted-patient-care-activity/2025-26",
+      "last_fetch": "2026-12-16T02:37:52Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "hospital-admitted-patient-care-activity",
+      "dataset": "hosp-epis-stat-admi-oth-2025-26",
+      "period": "2025-26",
+      "rows": 31590,
+      "metrics": 5,
+      "status": "ok",
+      "note": "",
+      "source_urls": [
+        "https://files.digital.nhs.uk/23/3E51F8/hosp-epis-stat-admi-oth-2025-26.csv"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-admitted-patient-care-activity/2025-26",
+      "last_fetch": "2026-12-16T02:39:47Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "hospital-admitted-patient-care-activity",
+      "dataset": "hosp-epis-stat-admi-pla-2025-26",
+      "period": "2025-26",
+      "rows": 0,
+      "metrics": 0,
+      "status": "empty",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "source_urls": [
+        "https://files.digital.nhs.uk/59/6F78FA/hosp-epis-stat-admi-pla-2025-26.csv"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-admitted-patient-care-activity/2025-26",
+      "last_fetch": "2026-12-16T02:42:47Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "hospital-admitted-patient-care-activity",
+      "dataset": "hosp-epis-stat-admi-proc-2025-26",
+      "period": "2025-26",
+      "rows": 0,
+      "metrics": 0,
+      "status": "empty",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "source_urls": [
+        "https://files.digital.nhs.uk/F8/2E9779/hosp-epis-stat-admi-proc-2025-26.csv"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-admitted-patient-care-activity/2025-26",
+      "last_fetch": "2026-12-16T02:43:30Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "hospital-admitted-patient-care-activity",
+      "dataset": "hosp-epis-stat-admi-proc-2025-26-tab",
+      "period": "2025-26",
+      "rows": 0,
+      "metrics": 0,
+      "status": "empty",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "source_urls": [
+        "https://files.digital.nhs.uk/42/F2F800/hosp-epis-stat-admi-proc-2025-26-tab.xlsx"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-admitted-patient-care-activity/2025-26",
+      "last_fetch": "2026-12-16T02:42:20Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "hospital-admitted-patient-care-activity",
+      "dataset": "hosp-epis-stat-admi-spec-2025-26-tab",
+      "period": "2025-26",
+      "rows": 11470,
+      "metrics": 45,
+      "status": "ok",
+      "note": "Specialty Introduction: no numeric metric columns",
+      "source_urls": [
+        "https://files.digital.nhs.uk/5A/DD47E9/hosp-epis-stat-admi-spec-2025-26-tab.xlsx"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-admitted-patient-care-activity/2025-26",
+      "last_fetch": "2026-12-16T02:38:43Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "hospital-admitted-patient-care-activity",
+      "dataset": "hosp-epis-stat-admi-summary-tabs-2025-26",
+      "period": "2025-26",
+      "rows": 340,
+      "metrics": 20,
+      "status": "ok",
+      "note": "Title sheet: no header row found; Contents: no numeric metric columns",
+      "source_urls": [
+        "https://files.digital.nhs.uk/94/B80261/hosp-epis-stat-admi-summary-tabs-2025-26.xlsx"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-admitted-patient-care-activity/2025-26",
+      "last_fetch": "2026-12-16T02:37:59Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "hospital-outpatient-activity",
+      "dataset": "hosp-epis-stat-outp-all-atte-2025-26-tab",
+      "period": "2025-26",
+      "rows": 7098,
+      "metrics": 26,
+      "status": "ok",
+      "note": "Introduction: no header row found",
+      "source_urls": [
+        "https://files.digital.nhs.uk/D7/CFF2DE/hosp-epis-stat-outp-all-atte-2025-26-tab.xlsx"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-outpatient-activity/2025-26",
+      "last_fetch": "2026-12-16T02:38:09Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "hospital-outpatient-activity",
+      "dataset": "hosp-epis-stat-outp-all-firs-atte-2025-26-data",
+      "period": "2025-26",
+      "rows": 12674,
+      "metrics": 75,
+      "status": "ok",
+      "note": "",
+      "source_urls": [
+        "https://files.digital.nhs.uk/BC/881240/hosp-epis-stat-outp-all-firs-atte-2025-26-data.csv"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-outpatient-activity/2025-26",
+      "last_fetch": "2026-12-16T02:39:49Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "hospital-outpatient-activity",
+      "dataset": "hosp-epis-stat-outp-eth-imd-dec-2025-26-data",
+      "period": "2025-26",
+      "rows": 210,
+      "metrics": 210,
+      "status": "ok",
+      "note": "",
+      "source_urls": [
+        "https://files.digital.nhs.uk/41/3F7E90/hosp-epis-stat-outp-eth-imd-dec-2025-26-data.csv"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-outpatient-activity/2025-26",
+      "last_fetch": "2026-12-16T02:37:32Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "hospital-outpatient-activity",
+      "dataset": "hosp-epis-stat-outp-ethn-cat-2025-26-tab",
+      "period": "2025-26",
+      "rows": 133,
+      "metrics": 7,
+      "status": "ok",
+      "note": "",
+      "source_urls": [
+        "https://files.digital.nhs.uk/55/13532A/hosp-epis-stat-outp-ethn-cat-2025-26-tab.xlsx"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-outpatient-activity/2025-26",
+      "last_fetch": "2026-12-16T02:37:40Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "hospital-outpatient-activity",
+      "dataset": "hosp-epis-stat-outp-first-atte-2025-26-tab",
+      "period": "2025-26",
+      "rows": 7020,
+      "metrics": 26,
+      "status": "ok",
+      "note": "Introduction: no header row found",
+      "source_urls": [
+        "https://files.digital.nhs.uk/31/46E736/hosp-epis-stat-outp-first-atte-2025-26-tab.xlsx"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-outpatient-activity/2025-26",
+      "last_fetch": "2026-12-16T02:38:13Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "hospital-outpatient-activity",
+      "dataset": "hosp-epis-stat-outp-imd-dec-2025-26-tab",
+      "period": "2025-26",
+      "rows": 84,
+      "metrics": 7,
+      "status": "ok",
+      "note": "",
+      "source_urls": [
+        "https://files.digital.nhs.uk/47/4D30F2/hosp-epis-stat-outp-imd-dec-2025-26-tab.xlsx"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-outpatient-activity/2025-26",
+      "last_fetch": "2026-12-16T02:37:41Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "hospital-outpatient-activity",
+      "dataset": "hosp-epis-stat-outp-main-proc-2025-26-tab",
+      "period": "2025-26",
+      "rows": 33902,
+      "metrics": 8,
+      "status": "ok",
+      "note": "",
+      "source_urls": [
+        "https://files.digital.nhs.uk/D9/81DF29/hosp-epis-stat-outp-main-proc-2025-26-tab.xlsx"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-outpatient-activity/2025-26",
+      "last_fetch": "2026-12-16T02:39:03Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "hospital-outpatient-activity",
+      "dataset": "hosp-epis-stat-outp-main-spec-2025-26-tab",
+      "period": "2025-26",
+      "rows": 728,
+      "metrics": 8,
+      "status": "ok",
+      "note": "",
+      "source_urls": [
+        "https://files.digital.nhs.uk/EA/F0B796/hosp-epis-stat-outp-main-spec-2025-26-tab.xlsx"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-outpatient-activity/2025-26",
+      "last_fetch": "2026-12-16T02:37:43Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "hospital-outpatient-activity",
+      "dataset": "hosp-epis-stat-outp-main-spec-tret-spec-2025-26-data",
+      "period": "2025-26",
+      "rows": 1956,
+      "metrics": 8,
+      "status": "ok",
+      "note": "",
+      "source_urls": [
+        "https://files.digital.nhs.uk/CD/310341/hosp-epis-stat-outp-main-spec-tret_spec-2025-26-data.csv"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-outpatient-activity/2025-26",
+      "last_fetch": "2026-12-16T02:38:41Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "hospital-outpatient-activity",
+      "dataset": "hosp-epis-stat-outp-meta-2025-26-tab",
+      "period": "2025-26",
+      "rows": 4,
+      "metrics": 1,
+      "status": "ok",
+      "note": "Front Sheet: no header row found; Table Descriptions: no numeric metric columns; Column Descriptions: no numeric metric columns; Column Descriptions-csv: no numeric metric columns; Measure Description-PLA: no numeric metric columns",
+      "source_urls": [
+        "https://files.digital.nhs.uk/15/578BB6/hosp-epis-stat-outp-meta-2025-26-tab.xlsx"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-outpatient-activity/2025-26",
+      "last_fetch": "2026-12-16T02:37:56Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "hospital-outpatient-activity",
+      "dataset": "hosp-epis-stat-outp-pla-2025-26-tab",
+      "period": "2025-26",
+      "rows": 0,
+      "metrics": 0,
+      "status": "empty",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "source_urls": [
+        "https://files.digital.nhs.uk/5D/654D5E/hosp-epis-stat-outp-pla-2025-26-tab.csv"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-outpatient-activity/2025-26",
+      "last_fetch": "2026-12-16T02:42:49Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "hospital-outpatient-activity",
+      "dataset": "hosp-epis-stat-outp-prim-diag-2025-26-tab",
+      "period": "2025-26",
+      "rows": 59208,
+      "metrics": 8,
+      "status": "ok",
+      "note": "",
+      "source_urls": [
+        "https://files.digital.nhs.uk/C3/CC4BE1/hosp-epis-stat-outp-prim-diag-2025-26-tab.xlsx"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-outpatient-activity/2025-26",
+      "last_fetch": "2026-12-16T02:39:13Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "hospital-outpatient-activity",
+      "dataset": "hosp-epis-stat-outp-prim-diag-main-proc-2025-26-data",
+      "period": "2025-26",
+      "rows": 0,
+      "metrics": 0,
+      "status": "empty",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "source_urls": [
+        "https://files.digital.nhs.uk/42/EC1267/hosp-epis-stat-outp-prim-diag-main-proc-2025-26-data.csv"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-outpatient-activity/2025-26",
+      "last_fetch": "2026-12-16T02:42:48Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "hospital-outpatient-activity",
+      "dataset": "hosp-epis-stat-outp-rep-tabs-2025-26-tab",
+      "period": "2025-26",
+      "rows": 406,
+      "metrics": 38,
+      "status": "ok",
+      "note": "Title sheet: no header row found; Contents: no numeric metric columns",
+      "source_urls": [
+        "https://files.digital.nhs.uk/3A/DC44DE/hosp-epis-stat-outp-rep-tabs-2025-26-tab.xlsx"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-outpatient-activity/2025-26",
+      "last_fetch": "2026-12-16T02:38:14Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "hospital-outpatient-activity",
+      "dataset": "hosp-epis-stat-outp-trea-spec-2025-26-tab",
+      "period": "2025-26",
+      "rows": 1416,
+      "metrics": 8,
+      "status": "ok",
+      "note": "",
+      "source_urls": [
+        "https://files.digital.nhs.uk/3C/2BC565/hosp-epis-stat-outp-trea-spec-2025-26-tab.xlsx"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-outpatient-activity/2025-26",
+      "last_fetch": "2026-12-16T02:37:46Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "mental-health-services-monthly-statistics",
+      "dataset": "dq-coverage-octperf-2026",
+      "period": "2026-10",
+      "rows": 0,
+      "metrics": 0,
+      "status": "empty",
+      "note": "csv: no numeric metric columns",
+      "source_urls": [
+        "https://files.digital.nhs.uk/99/E7935A/DQ_coverage_OctPerf_2026.csv"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/mental-health-services-monthly-statistics/performance-october-2026",
+      "last_fetch": "2026-12-16T02:40:36Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "mental-health-services-monthly-statistics",
+      "dataset": "dq-vodim-octperf-2026",
+      "period": "2026-10",
+      "rows": 0,
+      "metrics": 0,
+      "status": "empty",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "source_urls": [
+        "https://files.digital.nhs.uk/1A/24B355/DQ_vodim_OctPerf_2026.csv"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/mental-health-services-monthly-statistics/performance-october-2026",
+      "last_fetch": "2026-12-16T02:43:24Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "mental-health-services-monthly-statistics",
+      "dataset": "mhsds-ascof-octperf-2026",
+      "period": "2026-10",
+      "rows": 45475,
+      "metrics": 4,
+      "status": "ok",
+      "note": "",
+      "source_urls": [
+        "https://files.digital.nhs.uk/01/60DDE5/MHSDS%20ASCOF_OctPerf_2026.zip"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/mental-health-services-monthly-statistics/performance-october-2026",
+      "last_fetch": "2026-12-16T02:39:19Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "mental-health-services-monthly-statistics",
+      "dataset": "mhsds-combined-backlog-metrics-perf-oct-2026",
+      "period": "2026-10",
+      "rows": 368,
+      "metrics": 6,
+      "status": "ok",
+      "note": "",
+      "source_urls": [
+        "https://files.digital.nhs.uk/9C/9B3D5C/MHSDS%20Combined_Backlog_metrics_Perf_Oct_2026.zip"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/mental-health-services-monthly-statistics/performance-october-2026",
+      "last_fetch": "2026-12-16T02:37:31Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "mental-health-services-monthly-statistics",
+      "dataset": "mhsds-data-4ww-octperf-2026",
+      "period": "2026-10",
+      "rows": 49246,
+      "metrics": 13,
+      "status": "ok",
+      "note": "",
+      "source_urls": [
+        "https://files.digital.nhs.uk/37/5966F4/MHSDS%20Data_4WW_OctPerf_2026.zip"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/mental-health-services-monthly-statistics/performance-october-2026",
+      "last_fetch": "2026-12-16T02:39:32Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "mental-health-services-monthly-statistics",
+      "dataset": "mhsds-data-oaps-octperf-2026",
+      "period": "2026-10",
+      "rows": 0,
+      "metrics": 0,
+      "status": "empty",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "source_urls": [
+        "https://files.digital.nhs.uk/65/822A18/MHSDS%20Data_OAPs_OctPerf_2026.zip"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/mental-health-services-monthly-statistics/performance-october-2026",
+      "last_fetch": "2026-12-16T02:42:28Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "mental-health-services-monthly-statistics",
+      "dataset": "mhsds-data-octperf-2026",
+      "period": "2026-10",
+      "rows": 0,
+      "metrics": 0,
+      "status": "empty",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "source_urls": [
+        "https://files.digital.nhs.uk/68/5BC959/MHSDS%20Data_OctPerf_2026.zip"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/mental-health-services-monthly-statistics/performance-october-2026",
+      "last_fetch": "2026-12-16T02:42:04Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "mental-health-services-monthly-statistics",
+      "dataset": "mhsds-data-rstr-oct2026-prf",
+      "period": "2026-10",
+      "rows": 115835,
+      "metrics": 145,
+      "status": "ok",
+      "note": "",
+      "source_urls": [
+        "https://files.digital.nhs.uk/F3/D3C1D6/MHSDS%20Data_Rstr_Oct2026_Prf.zip"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/mental-health-services-monthly-statistics/performance-october-2026",
+      "last_fetch": "2026-12-16T02:40:17Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "mental-health-services-monthly-statistics",
+      "dataset": "mhsds-dq-prov-comms-oct26",
+      "period": "2026-10",
+      "rows": 0,
+      "metrics": 0,
+      "status": "empty",
+      "note": "csv: no numeric metric columns",
+      "source_urls": [
+        "https://files.digital.nhs.uk/71/B10594/MHSDS_DQ_prov_comms_Oct26.csv"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/mental-health-services-monthly-statistics/performance-october-2026",
+      "last_fetch": "2026-12-16T02:37:29Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "mental-health-services-monthly-statistics",
+      "dataset": "mhsds-oaps-time-series-apr-2023-oct-2026-perf",
+      "period": "2026-10",
+      "rows": 0,
+      "metrics": 0,
+      "status": "empty",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "source_urls": [
+        "https://files.digital.nhs.uk/DE/F96AD6/MHSDS%20OAPs_Time_Series_Apr_2023_Oct_2026_Perf.zip"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/mental-health-services-monthly-statistics/performance-october-2026",
+      "last_fetch": "2026-12-16T02:42:21Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "mental-health-services-monthly-statistics",
+      "dataset": "mhsds-time-series-data-apr-2016-oct-perf-2026",
+      "period": "2026-10",
+      "rows": 0,
+      "metrics": 0,
+      "status": "empty",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "source_urls": [
+        "https://files.digital.nhs.uk/99/9DFB5B/MHSDS%20Time_Series_data_Apr_2016_Oct_Perf_2026.zip"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/mental-health-services-monthly-statistics/performance-october-2026",
+      "last_fetch": "2026-12-16T02:44:06Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "nhs-dental-statistics",
+      "dataset": "corrected-contractor-v-code-mapping",
+      "period": "2022-23",
+      "rows": 12474,
+      "metrics": 1,
+      "status": "ok",
+      "note": "",
+      "source_urls": [
+        "https://files.digital.nhs.uk/1C/30DF26/Corrected%20contractor%20V%20code%20mapping.csv"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-dental-statistics/2022-23-annual-report",
+      "last_fetch": "2026-12-16T02:39:08Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "nhs-dental-statistics",
+      "dataset": "dental-activity-201819-202223",
+      "period": "2022-23",
+      "rows": 0,
+      "metrics": 0,
+      "status": "empty",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "source_urls": [
+        "https://files.digital.nhs.uk/F0/8E411F/dental_activity_201819_202223.zip"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-dental-statistics/2022-23-annual-report",
+      "last_fetch": "2026-12-16T02:44:11Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "nhs-dental-statistics",
+      "dataset": "dental-geographical-breakdown-22-23-v2-0",
+      "period": "2022-23",
+      "rows": 14994,
+      "metrics": 15,
+      "status": "ok",
+      "note": "Title sheet: no numeric metric columns; Notes: no numeric metric columns",
+      "source_urls": [
+        "https://files.digital.nhs.uk/26/2D0FEF/dental_geographical_breakdown_22_23_v2.0.xlsx"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-dental-statistics/2022-23-annual-report",
+      "last_fetch": "2026-12-16T02:39:26Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "nhs-dental-statistics",
+      "dataset": "dental-mapping-2023-v2",
+      "period": "2022-23",
+      "rows": 0,
+      "metrics": 0,
+      "status": "empty",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "source_urls": [
+        "https://files.digital.nhs.uk/47/8A88C0/dental_mapping_2023_v2.csv"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-dental-statistics/2022-23-annual-report",
+      "last_fetch": "2026-12-16T02:43:15Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "nhs-dental-statistics",
+      "dataset": "dental-metadata-202223",
+      "period": "2022-23",
+      "rows": 9,
+      "metrics": 5,
+      "status": "ok",
+      "note": "dental_mapping: no numeric metric columns; dental_patients_seen: no numeric metric columns; dental_workforce: no numeric metric columns; dental_joiners_leavers: no numeric metric columns",
+      "source_urls": [
+        "https://files.digital.nhs.uk/C6/EF8759/dental_metadata_202223.xlsx"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-dental-statistics/2022-23-annual-report",
+      "last_fetch": "2026-12-16T02:37:34Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "nhs-dental-statistics",
+      "dataset": "dental-national-overview-22-23-v2-0",
+      "period": "2022-23",
+      "rows": 4402,
+      "metrics": 32,
+      "status": "ok",
+      "note": "Title sheet: no numeric metric columns; Notes: no numeric metric columns",
+      "source_urls": [
+        "https://files.digital.nhs.uk/C3/2740AF/dental_national_overview_22_23_v2.0.xlsx"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-dental-statistics/2022-23-annual-report",
+      "last_fetch": "2026-12-16T02:38:56Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "nhs-dental-statistics",
+      "dataset": "dental-patients-seen-201819-202324-v2",
+      "period": "2022-23",
+      "rows": 0,
+      "metrics": 0,
+      "status": "skipped_oversize",
+      "note": "over the 50 MB file guard; listed as a gap (file is 89202738 bytes, over the 52428800 byte limit)",
+      "source_urls": [
+        "https://files.digital.nhs.uk/80/CC5AD6/dental_patients_seen_201819_202324_v2.zip"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-dental-statistics/2022-23-annual-report",
+      "last_fetch": null
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "nhs-dental-statistics",
+      "dataset": "dental-workforce-201819-202223",
+      "period": "2022-23",
+      "rows": 28152,
+      "metrics": 1,
+      "status": "ok",
+      "note": "",
+      "source_urls": [
+        "https://files.digital.nhs.uk/37/882F48/dental_workforce_201819_202223.zip"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-dental-statistics/2022-23-annual-report",
+      "last_fetch": "2026-12-16T02:38:26Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "nhs-dental-statistics",
+      "dataset": "geo-dental-activity-201819-202223-v2",
+      "period": "2022-23",
+      "rows": 567189,
+      "metrics": 3,
+      "status": "ok",
+      "note": "",
+      "source_urls": [
+        "https://files.digital.nhs.uk/C8/73A2C6/geo_dental_activity_201819_202223_v2.zip"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-dental-statistics/2022-23-annual-report",
+      "last_fetch": "2026-12-16T02:40:49Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "nhs-dental-statistics",
+      "dataset": "geo-dental-charges-201819-202223-v2",
+      "period": "2022-23",
+      "rows": 8235,
+      "metrics": 1,
+      "status": "ok",
+      "note": "",
+      "source_urls": [
+        "https://files.digital.nhs.uk/A7/C3FAD2/geo_dental_charges_201819_202223_v2.zip"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-dental-statistics/2022-23-annual-report",
+      "last_fetch": "2026-12-16T02:38:08Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "nhs-dental-statistics",
+      "dataset": "geo-dental-clinical-201819-2022223-v2",
+      "period": "2022-23",
+      "rows": 0,
+      "metrics": 0,
+      "status": "empty",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "source_urls": [
+        "https://files.digital.nhs.uk/23/087109/geo_dental_clinical_201819_2022223_v2.zip"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-dental-statistics/2022-23-annual-report",
+      "last_fetch": "2026-12-16T02:43:41Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "nhs-dental-statistics",
+      "dataset": "geo-dental-orthodontic-201819-202223-v2",
+      "period": "2022-23",
+      "rows": 1791,
+      "metrics": 1,
+      "status": "ok",
+      "note": "",
+      "source_urls": [
+        "https://files.digital.nhs.uk/38/B3323E/geo_dental_orthodontic_201819_202223_v2.zip"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-dental-statistics/2022-23-annual-report",
+      "last_fetch": "2026-12-16T02:37:36Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "nhs-dental-statistics",
+      "dataset": "geo-dental-patients-seen-201819-202324-v2",
+      "period": "2022-23",
+      "rows": 0,
+      "metrics": 0,
+      "status": "empty",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "source_urls": [
+        "https://files.digital.nhs.uk/D4/F683BC/geo_dental_patients_seen_201819_202324_v2.zip"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-dental-statistics/2022-23-annual-report",
+      "last_fetch": "2026-12-16T02:42:35Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "nhs-dental-statistics",
+      "dataset": "geo-dental-population-2019-2020",
+      "period": "2022-23",
+      "rows": 29356,
+      "metrics": 2,
+      "status": "ok",
+      "note": "",
+      "source_urls": [
+        "https://files.digital.nhs.uk/DB/B6907D/geo_dental_population_2019_2020.zip"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-dental-statistics/2022-23-annual-report",
+      "last_fetch": "2026-12-16T02:38:29Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "nhs-dental-statistics",
+      "dataset": "nhs-dent-stats-22-23-workforce",
+      "period": "2022-23",
+      "rows": 4895,
+      "metrics": 67,
+      "status": "ok",
+      "note": "Title sheet: no numeric metric columns; Notes: no numeric metric columns",
+      "source_urls": [
+        "https://files.digital.nhs.uk/94/E54172/nhs-dent-stats-22-23-workforce.xlsx"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-dental-statistics/2022-23-annual-report",
+      "last_fetch": "2026-12-16T02:38:17Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "nhs-outcomes-framework",
+      "dataset": "nhs-of-indicators-data-source-links-v2-2",
+      "period": "2025-02",
+      "rows": 24,
+      "metrics": 2,
+      "status": "ok",
+      "note": "Title sheet: no numeric metric columns",
+      "source_urls": [
+        "https://files.digital.nhs.uk/34/6AAFEB/NHS%20OF%20Indicators%20-%20Data%20Source%20Links%20v2.2.xlsx"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-outcomes-framework/february-2025",
+      "last_fetch": "2026-12-16T02:37:48Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "nhs-outcomes-framework",
+      "dataset": "nhs-out-fram-feb-25-csv",
+      "period": "2025-02",
+      "rows": 0,
+      "metrics": 0,
+      "status": "empty",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "source_urls": [
+        "https://files.digital.nhs.uk/F8/54FE91/nhs-out-fram-feb-25-csv.zip"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-outcomes-framework/february-2025",
+      "last_fetch": "2026-12-16T02:42:43Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "nhs-outcomes-framework",
+      "dataset": "nhs-out-fram-feb-25-xlsx",
+      "period": "2025-02",
+      "rows": 0,
+      "metrics": 0,
+      "status": "empty",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "source_urls": [
+        "https://files.digital.nhs.uk/03/3E72A7/nhs-out-fram-feb-25-xlsx.zip"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-outcomes-framework/february-2025",
+      "last_fetch": "2026-12-16T02:43:53Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "nhs-staff-earnings-estimates",
+      "dataset": "monthly-earnings-by-afc-band-and-grade-step-to-september-2026-nhs-support-organisations-and-central-bodies-csv",
+      "period": "2026-09",
+      "rows": 33860,
+      "metrics": 4,
+      "status": "ok",
+      "note": "",
+      "source_urls": [
+        "https://files.digital.nhs.uk/53/7672BF/Monthly%20Earnings%20by%20AfC%20band%20and%20grade%20step%20to%20September%202026%2C%20NHS%20Support%20Organisations%20and%20Central%20Bodies%2C%20CSV.csv"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-staff-earnings-estimates/september-2026",
+      "last_fetch": "2026-12-16T02:39:23Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "nhs-staff-earnings-estimates",
+      "dataset": "monthly-earnings-by-afc-band-and-grade-step-to-september-2026-nhs-trusts-and-other-core-orgs-csv",
+      "period": "2026-09",
+      "rows": 73685,
+      "metrics": 4,
+      "status": "ok",
+      "note": "",
+      "source_urls": [
+        "https://files.digital.nhs.uk/E2/5356C9/Monthly%20Earnings%20by%20AfC%20band%20and%20grade%20step%20to%20September%202026%2C%20NHS%20Trusts%20and%20other%20core%20orgs%2C%20CSV.csv"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-staff-earnings-estimates/september-2026",
+      "last_fetch": "2026-12-16T02:41:21Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "nhs-staff-earnings-estimates",
+      "dataset": "monthly-earnings-estimates-to-september-2026-nhs-support-orgs-and-central-bodies-csv",
+      "period": "2026-09",
+      "rows": 0,
+      "metrics": 0,
+      "status": "empty",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "source_urls": [
+        "https://files.digital.nhs.uk/BD/87C181/Monthly%20Earnings%20Estimates%20to%20September%202026%2C%20NHS%20Support%20Orgs%20and%20Central%20Bodies%2C%20CSV.csv"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-staff-earnings-estimates/september-2026",
+      "last_fetch": "2026-12-16T02:42:25Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "nhs-staff-earnings-estimates",
+      "dataset": "monthly-earnings-estimates-to-september-2026-nhs-trusts-and-other-core-orgs-csv",
+      "period": "2026-09",
+      "rows": 0,
+      "metrics": 0,
+      "status": "empty",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "source_urls": [
+        "https://files.digital.nhs.uk/BE/2A4328/Monthly%20Earnings%20Estimates%20to%20September%202026%2C%20NHS%20Trusts%20and%20other%20core%20orgs%2C%20CSV.csv"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-staff-earnings-estimates/september-2026",
+      "last_fetch": "2026-12-16T02:42:38Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "nhs-staff-earnings-estimates",
+      "dataset": "monthly-non-basic-pay-to-september-2026-nhs-support-orgs-and-central-bodies-csv",
+      "period": "2026-09",
+      "rows": 74859,
+      "metrics": 3,
+      "status": "ok",
+      "note": "",
+      "source_urls": [
+        "https://files.digital.nhs.uk/A2/D39EF2/Monthly%20Non%20Basic%20Pay%20to%20September%202026%2C%20NHS%20Support%20Orgs%20and%20Central%20Bodies%2C%20CSV.csv"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-staff-earnings-estimates/september-2026",
+      "last_fetch": "2026-12-16T02:41:17Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "nhs-staff-earnings-estimates",
+      "dataset": "monthly-non-basic-pay-to-september-2026-nhs-trusts-and-other-core-orgs-csv",
+      "period": "2026-09",
+      "rows": 0,
+      "metrics": 0,
+      "status": "empty",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "source_urls": [
+        "https://files.digital.nhs.uk/97/E9245E/Monthly%20Non%20Basic%20Pay%20to%20September%202026%2C%20NHS%20Trusts%20and%20other%20core%20orgs%2C%20CSV.csv"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-staff-earnings-estimates/september-2026",
+      "last_fetch": "2026-12-16T02:41:56Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "nhs-staff-earnings-estimates",
+      "dataset": "nhs-staff-annual-earnings-estimates-to-september-2026-nhs-support-orgs-and-central-bodies-tables",
+      "period": "2026-09",
+      "rows": 19116,
+      "metrics": 229,
+      "status": "ok",
+      "note": "Title sheet: no numeric metric columns",
+      "source_urls": [
+        "https://files.digital.nhs.uk/15/1A7B26/NHS%20Staff%20Annual%20Earnings%20Estimates%20to%20September%202026%2C%20NHS%20Support%20Orgs%20and%20Central%20Bodies%2C%20Tables.xlsx"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-staff-earnings-estimates/september-2026",
+      "last_fetch": "2026-12-16T02:38:50Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "nhs-staff-earnings-estimates",
+      "dataset": "nhs-staff-annual-earnings-estimates-to-september-2026-nhs-trusts-and-other-core-orgs-tables",
+      "period": "2026-09",
+      "rows": 23614,
+      "metrics": 231,
+      "status": "ok",
+      "note": "Title sheet: no numeric metric columns",
+      "source_urls": [
+        "https://files.digital.nhs.uk/38/63D166/NHS%20Staff%20Annual%20Earnings%20Estimates%20to%20September%202026%2C%20NHS%20Trusts%20and%20other%20core%20orgs%2C%20Tables.xlsx"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-staff-earnings-estimates/september-2026",
+      "last_fetch": "2026-12-16T02:38:59Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "nhs-talking-therapies-monthly-statistics-including-employment-advisors",
+      "dataset": "nhstalkingtherapies-dq-oct-2026-performance",
+      "period": "2026-10",
+      "rows": 42329,
+      "metrics": 3,
+      "status": "ok",
+      "note": "",
+      "source_urls": [
+        "https://files.digital.nhs.uk/10/08E1CB/nhstalkingtherapies_dq_oct_2026_performance.csv"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-talking-therapies-monthly-statistics-including-employment-advisors/performance-october-2026",
+      "last_fetch": "2026-12-16T02:41:37Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "nhs-talking-therapies-monthly-statistics-including-employment-advisors",
+      "dataset": "nhstalkingtherapies-month-oct-2026-activity-performance",
+      "period": "2026-10",
+      "rows": 0,
+      "metrics": 0,
+      "status": "empty",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "source_urls": [
+        "https://files.digital.nhs.uk/35/7567CA/nhstalkingtherapies_month_oct_2026_activity_performance.csv"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-talking-therapies-monthly-statistics-including-employment-advisors/performance-october-2026",
+      "last_fetch": "2026-12-16T02:44:20Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "nhs-talking-therapies-monthly-statistics-including-employment-advisors",
+      "dataset": "nhstalkingtherapies-month-oct-2026-ea-performance",
+      "period": "2026-10",
+      "rows": 0,
+      "metrics": 0,
+      "status": "empty",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "source_urls": [
+        "https://files.digital.nhs.uk/F6/049063/nhstalkingtherapies_month_oct_2026_ea_performance.csv"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-talking-therapies-monthly-statistics-including-employment-advisors/performance-october-2026",
+      "last_fetch": "2026-12-16T02:43:37Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "nhs-talking-therapies-monthly-statistics-including-employment-advisors",
+      "dataset": "nhstalkingtherapies-rolling-quarterly-aug-sep-oct-2026",
+      "period": "2026-10",
+      "rows": 540,
+      "metrics": 1,
+      "status": "ok",
+      "note": "",
+      "source_urls": [
+        "https://files.digital.nhs.uk/06/281354/nhstalkingtherapies_rolling_quarterly_aug_sep_oct_2026.csv"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-talking-therapies-monthly-statistics-including-employment-advisors/performance-october-2026",
+      "last_fetch": "2026-12-16T02:38:46Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "nhs-talking-therapies-monthly-statistics-including-employment-advisors",
+      "dataset": "nhstalkingtherapies-time-series-oct-2025-oct-2026-key-measures",
+      "period": "2026-10",
+      "rows": 0,
+      "metrics": 0,
+      "status": "empty",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "source_urls": [
+        "https://files.digital.nhs.uk/4F/7FE260/nhstalkingtherapies_time_series_oct_2025_oct_2026_key_measures.csv"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-talking-therapies-monthly-statistics-including-employment-advisors/performance-october-2026",
+      "last_fetch": "2026-12-16T02:44:00Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "nhs-workforce-statistics",
+      "dataset": "nhs-hchs-workforce-statistics-data-quality-annex-september-2026",
+      "period": "2026-09",
+      "rows": 0,
+      "metrics": 0,
+      "status": "empty",
+      "note": "Title sheet: no header row found; Notes and definitions: no numeric metric columns; DQ Annex - Core NHS: no numeric metric columns; DQ Annex - Wider NHS: no numeric metric columns",
+      "source_urls": [
+        "https://files.digital.nhs.uk/79/8C71F1/NHS%20HCHS%20Workforce%20Statistics%20-%20Data%20Quality%20Annex%2C%20September%202026.xlsx"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-workforce-statistics/september-2026",
+      "last_fetch": "2026-12-16T02:38:34Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "nhs-workforce-statistics",
+      "dataset": "nhs-hchs-workforce-statistics-reasons-for-leaving-data-tables-september-2026",
+      "period": "2026-09",
+      "rows": 2435,
+      "metrics": 62,
+      "status": "ok",
+      "note": "Title sheet: no header row found",
+      "source_urls": [
+        "https://files.digital.nhs.uk/94/E4EE8F/NHS%20HCHS%20Workforce%20Statistics%2C%20Reasons%20for%20Leaving%20-%20data%20tables%2C%20September%202026.xlsx"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-workforce-statistics/september-2026",
+      "last_fetch": "2026-12-16T02:37:39Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "nhs-workforce-statistics",
+      "dataset": "nhs-hchs-workforce-statistics-support-organisations-and-central-bodies-csv-data-files-september-2026",
+      "period": "2026-09",
+      "rows": 0,
+      "metrics": 0,
+      "status": "empty",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "source_urls": [
+        "https://files.digital.nhs.uk/93/9007D8/NHS%20HCHS%20Workforce%20Statistics%2C%20Support%20organisations%20and%20central%20bodies%20-%20CSV%20data%20files%2C%20September%202026.zip"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-workforce-statistics/september-2026",
+      "last_fetch": "2026-12-16T02:42:22Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "nhs-workforce-statistics",
+      "dataset": "nhs-hchs-workforce-statistics-support-organisations-and-central-bodies-data-tables-september-2026",
+      "period": "2026-09",
+      "rows": 20305,
+      "metrics": 255,
+      "status": "ok",
+      "note": "",
+      "source_urls": [
+        "https://files.digital.nhs.uk/6E/50246C/NHS%20HCHS%20Workforce%20Statistics%2C%20Support%20organisations%20and%20central%20bodies%20-%20data%20tables%2C%20September%202026.xlsx"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-workforce-statistics/september-2026",
+      "last_fetch": "2026-12-16T02:38:36Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "nhs-workforce-statistics",
+      "dataset": "nhs-hchs-workforce-statistics-trusts-and-core-organisations-csv-data-files-september-2026",
+      "period": "2026-09",
+      "rows": 0,
+      "metrics": 0,
+      "status": "empty",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "source_urls": [
+        "https://files.digital.nhs.uk/47/42926B/NHS%20HCHS%20Workforce%20Statistics%2C%20Trusts%20and%20core%20organisations%20-%20CSV%20data%20files%2C%20September%202026.zip"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-workforce-statistics/september-2026",
+      "last_fetch": "2026-12-16T02:44:02Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "nhs-workforce-statistics",
+      "dataset": "nhs-hchs-workforce-statistics-trusts-and-core-organisations-data-tables-september-2026",
+      "period": "2026-09",
+      "rows": 0,
+      "metrics": 0,
+      "status": "empty",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "source_urls": [
+        "https://files.digital.nhs.uk/A7/3B8037/NHS%20HCHS%20Workforce%20Statistics%2C%20Trusts%20and%20core%20organisations%20-%20data%20tables%2C%20September%202026.xlsx"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-workforce-statistics/september-2026",
+      "last_fetch": "2026-12-16T02:43:01Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "nhs-workforce-statistics",
+      "dataset": "nhs-hchs-workforce-statistics-turnover-benchmarking-csv-data-files-september-2026",
+      "period": "2026-09",
+      "rows": 39474,
+      "metrics": 2,
+      "status": "ok",
+      "note": "",
+      "source_urls": [
+        "https://files.digital.nhs.uk/F3/619530/NHS%20HCHS%20Workforce%20Statistics%2C%20Turnover%20benchmarking%20-%20CSV%20data%20files%2C%20September%202026.zip"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-workforce-statistics/september-2026",
+      "last_fetch": "2026-12-16T02:38:52Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "nhs-workforce-statistics",
+      "dataset": "nhs-hchs-workforce-statistics-turnover-benchmarking-data-tables-september-2026",
+      "period": "2026-09",
+      "rows": 77385,
+      "metrics": 15,
+      "status": "ok",
+      "note": "Contents: no numeric metric columns",
+      "source_urls": [
+        "https://files.digital.nhs.uk/81/D0280B/NHS%20HCHS%20Workforce%20Statistics%2C%20Turnover%20benchmarking%20-%20data%20tables%2C%20September%202026.xlsx"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-workforce-statistics/september-2026",
+      "last_fetch": "2026-12-16T02:39:57Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "nhs-workforce-statistics",
+      "dataset": "nhs-hchs-workforce-statistics-turnover-csv-data-files-september-2026",
+      "period": "2026-09",
+      "rows": 424470,
+      "metrics": 2,
+      "status": "ok",
+      "note": "",
+      "source_urls": [
+        "https://files.digital.nhs.uk/0A/D6A7BD/NHS%20HCHS%20Workforce%20Statistics%2C%20Turnover%20-%20CSV%20data%20files%2C%20September%202026.zip"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-workforce-statistics/september-2026",
+      "last_fetch": "2026-12-16T02:41:02Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "nhs-workforce-statistics",
+      "dataset": "nhs-hchs-workforce-statistics-turnover-data-tables-september-2026",
+      "period": "2026-09",
+      "rows": 129676,
+      "metrics": 15,
+      "status": "ok",
+      "note": "Contents: no numeric metric columns",
+      "source_urls": [
+        "https://files.digital.nhs.uk/99/7DB4D6/NHS%20HCHS%20Workforce%20Statistics%2C%20Turnover%20-%20data%20tables%2C%20September%202026.xlsx"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-workforce-statistics/september-2026",
+      "last_fetch": "2026-12-16T02:40:58Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "out-of-area-placements-in-mental-health-services",
+      "dataset": "oaps-additional-data-mar-2024",
+      "period": "2024-03",
+      "rows": 67389,
+      "metrics": 46,
+      "status": "ok",
+      "note": "Title sheet: no header row found; Notes and definitions: no header row found",
+      "source_urls": [
+        "https://files.digital.nhs.uk/48/DD6FBE/oaps-additional-data-mar-2024.xlsx"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/out-of-area-placements-in-mental-health-services/march-2024",
+      "last_fetch": "2026-12-16T02:39:40Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "out-of-area-placements-in-mental-health-services",
+      "dataset": "oaps-open-data-mar-2024",
+      "period": "2024-03",
+      "rows": 0,
+      "metrics": 0,
+      "status": "empty",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "source_urls": [
+        "https://files.digital.nhs.uk/32/0B358C/oaps-open-data-mar-2024.csv"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/out-of-area-placements-in-mental-health-services/march-2024",
+      "last_fetch": "2026-12-16T02:43:21Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "practice-level-prescribing-data",
+      "dataset": "2019-12-dec",
+      "period": "2019-12",
+      "rows": 0,
+      "metrics": 0,
+      "status": "skipped_oversize",
+      "note": "over the 50 MB file guard; listed as a gap (file is 214337948 bytes, over the 52428800 byte limit)",
+      "source_urls": [
+        "https://files.digital.nhs.uk/5A/CA6C2E/2019_12_Dec.zip"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/practice-level-prescribing-data/december-2019",
+      "last_fetch": null
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "practice-level-prescribing-data",
+      "dataset": "t201912addr-bnft",
+      "period": "2019-12",
+      "rows": 9323,
+      "metrics": 1,
+      "status": "ok",
+      "note": "",
+      "source_urls": [
+        "https://files.digital.nhs.uk/9E/27E72D/T201912ADDR%20BNFT.csv"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/practice-level-prescribing-data/december-2019",
+      "last_fetch": "2026-12-16T02:39:45Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "practice-level-prescribing-data",
+      "dataset": "t201912chem-subs",
+      "period": "2019-12",
+      "rows": 0,
+      "metrics": 0,
+      "status": "empty",
+      "note": "csv: no numeric metric columns",
+      "source_urls": [
+        "https://files.digital.nhs.uk/5A/F7A49D/T201912CHEM%20SUBS.csv"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/practice-level-prescribing-data/december-2019",
+      "last_fetch": "2026-12-16T02:38:03Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "practice-level-prescribing-data",
+      "dataset": "t201912pdpi-bnft",
+      "period": "2019-12",
+      "rows": 0,
+      "metrics": 0,
+      "status": "skipped_oversize",
+      "note": "over the 50 MB file guard; listed as a gap (file is 776786604 bytes, over the 52428800 byte limit)",
+      "source_urls": [
+        "https://files.digital.nhs.uk/82/4A18B0/T201912PDPI%20BNFT.csv"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/practice-level-prescribing-data/december-2019",
+      "last_fetch": null
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "prescribing-costs-in-hospitals-and-the-community",
+      "dataset": "hosp-pres-eng-201920-tables",
+      "period": "2019-20",
+      "rows": 141,
+      "metrics": 11,
+      "status": "ok",
+      "note": "Title Sheet: no numeric metric columns; Contents: no numeric metric columns; Notes and Definitions: no header row found",
+      "source_urls": [
+        "https://files.digital.nhs.uk/BC/4BAAC9/hosp-pres-eng-201920-tables.xlsx"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/prescribing-costs-in-hospitals-and-the-community/2019-2020",
+      "last_fetch": "2026-12-16T02:37:50Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "prescriptions-dispensed-in-the-community",
+      "dataset": "pditc-2017-appendix-tables",
+      "period": "2007-2017",
+      "rows": 2588,
+      "metrics": 56,
+      "status": "ok",
+      "note": "Titlesheet: no numeric metric columns; Contents: no numeric metric columns; Table 7: no numeric metric columns",
+      "source_urls": [
+        "https://files.digital.nhs.uk/14/832F9A/PDitC_2017_Appendix_Tables.xls"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/prescriptions-dispensed-in-the-community/prescriptions-dispensed-in-the-community-england---2007---2017",
+      "last_fetch": "2026-12-16T02:38:19Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data",
+      "dataset": "qof-2526-icb-prev-ach-pca-v2",
+      "period": "2025-26",
+      "rows": 28945,
+      "metrics": 172,
+      "status": "ok",
+      "note": "Title sheet: no numeric metric columns",
+      "source_urls": [
+        "https://files.digital.nhs.uk/1D/50473B/qof-2526-icb-prev-ach-pca-v2.xlsx"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data/2025-26",
+      "last_fetch": "2026-12-16T02:39:16Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data",
+      "dataset": "qof-2526-nat-reg-prev-ach-pca-v2",
+      "period": "2025-26",
+      "rows": 6433,
+      "metrics": 172,
+      "status": "ok",
+      "note": "Title sheet: no numeric metric columns",
+      "source_urls": [
+        "https://files.digital.nhs.uk/B4/19DC2E/qof-2526-nat-reg-prev-ach-pca-v2.xlsx"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data/2025-26",
+      "last_fetch": "2026-12-16T02:39:01Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data",
+      "dataset": "qof-2526-prac-dom-ach",
+      "period": "2025-26",
+      "rows": 0,
+      "metrics": 0,
+      "status": "empty",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "source_urls": [
+        "https://files.digital.nhs.uk/CA/0125DE/qof-2526-prac-dom-ach.xlsx"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data/2025-26",
+      "last_fetch": "2026-12-16T02:42:14Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data",
+      "dataset": "qof-2526-prac-dom-pca-v2",
+      "period": "2025-26",
+      "rows": 0,
+      "metrics": 0,
+      "status": "empty",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "source_urls": [
+        "https://files.digital.nhs.uk/71/0D8460/qof-2526-prac-dom-pca-v2.xlsx"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data/2025-26",
+      "last_fetch": "2026-12-16T02:42:17Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data",
+      "dataset": "qof-2526-prac-prev-ach-pca-cv-v2",
+      "period": "2025-26",
+      "rows": 0,
+      "metrics": 0,
+      "status": "empty",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "source_urls": [
+        "https://files.digital.nhs.uk/95/4E4F5A/qof-2526-prac-prev-ach-pca-cv-v2.xlsx"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data/2025-26",
+      "last_fetch": "2026-12-16T02:43:18Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data",
+      "dataset": "qof-2526-prac-prev-ach-pca-gyn",
+      "period": "2025-26",
+      "rows": 172026,
+      "metrics": 28,
+      "status": "ok",
+      "note": "Title sheet: no numeric metric columns; Notes and definitions: no numeric metric columns",
+      "source_urls": [
+        "https://files.digital.nhs.uk/18/EE1C09/qof-2526-prac-prev-ach-pca-gyn.xlsx"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data/2025-26",
+      "last_fetch": "2026-12-16T02:40:11Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data",
+      "dataset": "qof-2526-prac-prev-ach-pca-hd",
+      "period": "2025-26",
+      "rows": 0,
+      "metrics": 0,
+      "status": "empty",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "source_urls": [
+        "https://files.digital.nhs.uk/BF/2D77AA/qof-2526-prac-prev-ach-pca-hd.xlsx"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data/2025-26",
+      "last_fetch": "2026-12-16T02:42:53Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data",
+      "dataset": "qof-2526-prac-prev-ach-pca-ls",
+      "period": "2025-26",
+      "rows": 264187,
+      "metrics": 40,
+      "status": "ok",
+      "note": "Title sheet: no numeric metric columns; Notes and definitions: no numeric metric columns",
+      "source_urls": [
+        "https://files.digital.nhs.uk/49/BCDC28/qof-2526-prac-prev-ach-pca-ls.xlsx"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data/2025-26",
+      "last_fetch": "2026-12-16T02:41:25Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data",
+      "dataset": "qof-2526-prac-prev-ach-pca-ms",
+      "period": "2025-26",
+      "rows": 135136,
+      "metrics": 14,
+      "status": "ok",
+      "note": "Title sheet: no numeric metric columns; Notes and definitions: no numeric metric columns",
+      "source_urls": [
+        "https://files.digital.nhs.uk/D4/0128EF/qof-2526-prac-prev-ach-pca-ms.xlsx"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data/2025-26",
+      "last_fetch": "2026-12-16T02:40:06Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data",
+      "dataset": "qof-2526-prac-prev-ach-pca-neu",
+      "period": "2025-26",
+      "rows": 0,
+      "metrics": 0,
+      "status": "empty",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "source_urls": [
+        "https://files.digital.nhs.uk/53/CFB19C/qof-2526-prac-prev-ach-pca-neu.xlsx"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data/2025-26",
+      "last_fetch": "2026-12-16T02:42:41Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data",
+      "dataset": "qof-2526-prac-prev-ach-pca-resp",
+      "period": "2025-26",
+      "rows": 0,
+      "metrics": 0,
+      "status": "empty",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "source_urls": [
+        "https://files.digital.nhs.uk/14/9E27A9/qof-2526-prac-prev-ach-pca-resp.xlsx"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data/2025-26",
+      "last_fetch": "2026-12-16T02:41:59Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data",
+      "dataset": "qof-2526-prac-prev-ach-pca-vi",
+      "period": "2025-26",
+      "rows": 233195,
+      "metrics": 38,
+      "status": "ok",
+      "note": "Title sheet: no numeric metric columns; Notes and definitions: no numeric metric columns",
+      "source_urls": [
+        "https://files.digital.nhs.uk/70/31D487/qof-2526-prac-prev-ach-pca-vi.xlsx"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data/2025-26",
+      "last_fetch": "2026-12-16T02:41:32Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data",
+      "dataset": "qof-2526-sicbl-prev-ach-pca-v2",
+      "period": "2025-26",
+      "rows": 85225,
+      "metrics": 172,
+      "status": "ok",
+      "note": "Title sheet: no numeric metric columns",
+      "source_urls": [
+        "https://files.digital.nhs.uk/09/104761/qof-2526-sicbl-prev-ach-pca-v2.xlsx"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data/2025-26",
+      "last_fetch": "2026-12-16T02:40:01Z"
+    },
+    {
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data",
+      "dataset": "qof-2526-v2",
+      "period": "2025-26",
+      "rows": 0,
+      "metrics": 0,
+      "status": "empty",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "source_urls": [
+        "https://files.digital.nhs.uk/05/37C52B/QOF_2526_v2.zip"
+      ],
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data/2025-26",
+      "last_fetch": "2026-12-16T02:42:59Z"
     },
     {
       "source": "nhs-england",
@@ -2878,7 +5111,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=20&group_id=1938132970&area_type_id=221&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=20",
-      "last_fetch": "2026-12-16T00:51:37Z"
+      "last_fetch": "2026-12-16T02:35:12Z"
     },
     {
       "source": "ohid-fingertips",
@@ -2894,7 +5127,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=20&group_id=1938132829&area_type_id=221&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=20",
-      "last_fetch": "2026-12-16T00:51:32Z"
+      "last_fetch": "2026-12-16T02:35:07Z"
     },
     {
       "source": "ohid-fingertips",
@@ -2910,7 +5143,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=20&group_id=1938132829&area_type_id=221&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=20",
-      "last_fetch": "2026-12-16T00:51:32Z"
+      "last_fetch": "2026-12-16T02:35:07Z"
     },
     {
       "source": "ohid-fingertips",
@@ -2926,7 +5159,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=20&group_id=3000008&area_type_id=221&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=20",
-      "last_fetch": "2026-12-16T00:51:33Z"
+      "last_fetch": "2026-12-16T02:35:07Z"
     },
     {
       "source": "ohid-fingertips",
@@ -2942,7 +5175,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=20&group_id=3000009&area_type_id=221&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=20",
-      "last_fetch": "2026-12-16T00:51:34Z"
+      "last_fetch": "2026-12-16T02:35:08Z"
     },
     {
       "source": "ohid-fingertips",
@@ -2958,7 +5191,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=20&group_id=3000009&area_type_id=221&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=20",
-      "last_fetch": "2026-12-16T00:51:34Z"
+      "last_fetch": "2026-12-16T02:35:08Z"
     },
     {
       "source": "ohid-fingertips",
@@ -2974,7 +5207,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=20&group_id=3000010&area_type_id=221&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=20",
-      "last_fetch": "2026-12-16T00:51:34Z"
+      "last_fetch": "2026-12-16T02:35:09Z"
     },
     {
       "source": "ohid-fingertips",
@@ -2990,7 +5223,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=20&group_id=3000010&area_type_id=221&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=20",
-      "last_fetch": "2026-12-16T00:51:34Z"
+      "last_fetch": "2026-12-16T02:35:09Z"
     },
     {
       "source": "ohid-fingertips",
@@ -3006,7 +5239,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=20&group_id=3000007&area_type_id=221&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=20",
-      "last_fetch": "2026-12-16T00:51:33Z"
+      "last_fetch": "2026-12-16T02:35:07Z"
     },
     {
       "source": "ohid-fingertips",
@@ -3022,7 +5255,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=20&group_id=2000002&area_type_id=221&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=20",
-      "last_fetch": "2026-12-16T00:51:35Z"
+      "last_fetch": "2026-12-16T02:35:09Z"
     },
     {
       "source": "ohid-fingertips",
@@ -3038,7 +5271,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=20&group_id=2000002&area_type_id=221&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=20",
-      "last_fetch": "2026-12-16T00:51:35Z"
+      "last_fetch": "2026-12-16T02:35:09Z"
     },
     {
       "source": "ohid-fingertips",
@@ -3054,7 +5287,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=20&group_id=1938133477&area_type_id=221&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=20",
-      "last_fetch": "2026-12-16T00:51:36Z"
+      "last_fetch": "2026-12-16T02:35:10Z"
     },
     {
       "source": "ohid-fingertips",
@@ -3070,7 +5303,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=20&group_id=2000003&area_type_id=221&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=20",
-      "last_fetch": "2026-12-16T00:51:36Z"
+      "last_fetch": "2026-12-16T02:35:10Z"
     },
     {
       "source": "ohid-fingertips",
@@ -3086,7 +5319,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=20&group_id=2000003&area_type_id=221&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=20",
-      "last_fetch": "2026-12-16T00:51:36Z"
+      "last_fetch": "2026-12-16T02:35:10Z"
     },
     {
       "source": "ohid-fingertips",
@@ -3102,7 +5335,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=20&group_id=2000005&area_type_id=221&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=20",
-      "last_fetch": "2026-12-16T00:51:32Z"
+      "last_fetch": "2026-12-16T02:35:06Z"
     },
     {
       "source": "ohid-fingertips",
@@ -3118,7 +5351,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=20&group_id=2000005&area_type_id=221&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=20",
-      "last_fetch": "2026-12-16T00:51:32Z"
+      "last_fetch": "2026-12-16T02:35:06Z"
     },
     {
       "source": "ohid-fingertips",
@@ -3134,7 +5367,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=20&group_id=2000005&area_type_id=221&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=20",
-      "last_fetch": "2026-12-16T00:51:32Z"
+      "last_fetch": "2026-12-16T02:35:06Z"
     },
     {
       "source": "ohid-fingertips",
@@ -3150,7 +5383,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=20&group_id=2000004&area_type_id=221&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=20",
-      "last_fetch": "2026-12-16T00:51:37Z"
+      "last_fetch": "2026-12-16T02:35:11Z"
     },
     {
       "source": "ohid-fingertips",
@@ -3166,7 +5399,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=20&group_id=2000006&area_type_id=221&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=20",
-      "last_fetch": "2026-12-16T00:51:37Z"
+      "last_fetch": "2026-12-16T02:35:12Z"
     },
     {
       "source": "ohid-fingertips",
@@ -3182,7 +5415,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=20&group_id=2000006&area_type_id=221&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=20",
-      "last_fetch": "2026-12-16T00:51:37Z"
+      "last_fetch": "2026-12-16T02:35:12Z"
     },
     {
       "source": "ohid-fingertips",
@@ -3198,7 +5431,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=20&group_id=1938133380&area_type_id=221&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=20",
-      "last_fetch": "2026-12-16T00:51:38Z"
+      "last_fetch": "2026-12-16T02:35:13Z"
     },
     {
       "source": "ohid-fingertips",
@@ -3214,7 +5447,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=125&group_id=1938133413&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=125",
-      "last_fetch": "2026-12-16T00:50:45Z"
+      "last_fetch": "2026-12-16T02:34:28Z"
     },
     {
       "source": "ohid-fingertips",
@@ -3230,7 +5463,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=125&group_id=1938133413&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=125",
-      "last_fetch": "2026-12-16T00:50:45Z"
+      "last_fetch": "2026-12-16T02:34:28Z"
     },
     {
       "source": "ohid-fingertips",
@@ -3246,7 +5479,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=125&group_id=1938133413&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=125",
-      "last_fetch": "2026-12-16T00:50:45Z"
+      "last_fetch": "2026-12-16T02:34:28Z"
     },
     {
       "source": "ohid-fingertips",
@@ -3262,7 +5495,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=125&group_id=1938133056&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=125",
-      "last_fetch": "2026-12-16T00:50:47Z"
+      "last_fetch": "2026-12-16T02:34:30Z"
     },
     {
       "source": "ohid-fingertips",
@@ -3278,7 +5511,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=125&group_id=1938133056&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=125",
-      "last_fetch": "2026-12-16T00:50:47Z"
+      "last_fetch": "2026-12-16T02:34:30Z"
     },
     {
       "source": "ohid-fingertips",
@@ -3294,7 +5527,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=125&group_id=1938133056&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=125",
-      "last_fetch": "2026-12-16T00:50:47Z"
+      "last_fetch": "2026-12-16T02:34:30Z"
     },
     {
       "source": "ohid-fingertips",
@@ -3310,7 +5543,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=125&group_id=1938133056&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=125",
-      "last_fetch": "2026-12-16T00:50:47Z"
+      "last_fetch": "2026-12-16T02:34:30Z"
     },
     {
       "source": "ohid-fingertips",
@@ -3326,7 +5559,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=125&group_id=1938133436&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=125",
-      "last_fetch": "2026-12-16T00:50:47Z"
+      "last_fetch": "2026-12-16T02:34:30Z"
     },
     {
       "source": "ohid-fingertips",
@@ -3342,7 +5575,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=125&group_id=1938133421&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=125",
-      "last_fetch": "2026-12-16T00:50:49Z"
+      "last_fetch": "2026-12-16T02:34:31Z"
     },
     {
       "source": "ohid-fingertips",
@@ -3358,7 +5591,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=125&group_id=1938133421&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=125",
-      "last_fetch": "2026-12-16T00:50:49Z"
+      "last_fetch": "2026-12-16T02:34:31Z"
     },
     {
       "source": "ohid-fingertips",
@@ -3374,7 +5607,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=125&group_id=1938133422&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=125",
-      "last_fetch": "2026-12-16T00:50:50Z"
+      "last_fetch": "2026-12-16T02:34:32Z"
     },
     {
       "source": "ohid-fingertips",
@@ -3390,7 +5623,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=125&group_id=1938133422&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=125",
-      "last_fetch": "2026-12-16T00:50:50Z"
+      "last_fetch": "2026-12-16T02:34:32Z"
     },
     {
       "source": "ohid-fingertips",
@@ -3406,7 +5639,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=125&group_id=1938133422&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=125",
-      "last_fetch": "2026-12-16T00:50:50Z"
+      "last_fetch": "2026-12-16T02:34:32Z"
     },
     {
       "source": "ohid-fingertips",
@@ -3422,7 +5655,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=125&group_id=1938133422&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=125",
-      "last_fetch": "2026-12-16T00:50:50Z"
+      "last_fetch": "2026-12-16T02:34:32Z"
     },
     {
       "source": "ohid-fingertips",
@@ -3438,7 +5671,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=125&group_id=1938133462&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=125",
-      "last_fetch": "2026-12-16T00:51:04Z"
+      "last_fetch": "2026-12-16T02:34:41Z"
     },
     {
       "source": "ohid-fingertips",
@@ -3454,7 +5687,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=125&group_id=1938133462&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=125",
-      "last_fetch": "2026-12-16T00:51:04Z"
+      "last_fetch": "2026-12-16T02:34:41Z"
     },
     {
       "source": "ohid-fingertips",
@@ -3470,7 +5703,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=125&group_id=1938133423&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=125",
-      "last_fetch": "2026-12-16T00:50:51Z"
+      "last_fetch": "2026-12-16T02:34:32Z"
     },
     {
       "source": "ohid-fingertips",
@@ -3486,7 +5719,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=125&group_id=1938133423&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=125",
-      "last_fetch": "2026-12-16T00:50:51Z"
+      "last_fetch": "2026-12-16T02:34:32Z"
     },
     {
       "source": "ohid-fingertips",
@@ -3502,7 +5735,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=125&group_id=1938133423&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=125",
-      "last_fetch": "2026-12-16T00:50:51Z"
+      "last_fetch": "2026-12-16T02:34:32Z"
     },
     {
       "source": "ohid-fingertips",
@@ -3518,7 +5751,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=125&group_id=1938133426&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=125",
-      "last_fetch": "2026-12-16T00:50:59Z"
+      "last_fetch": "2026-12-16T02:34:38Z"
     },
     {
       "source": "ohid-fingertips",
@@ -3534,7 +5767,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=125&group_id=1938133426&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=125",
-      "last_fetch": "2026-12-16T00:50:59Z"
+      "last_fetch": "2026-12-16T02:34:38Z"
     },
     {
       "source": "ohid-fingertips",
@@ -3550,7 +5783,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=125&group_id=1938133058&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=125",
-      "last_fetch": "2026-12-16T00:51:03Z"
+      "last_fetch": "2026-12-16T02:34:40Z"
     },
     {
       "source": "ohid-fingertips",
@@ -3566,7 +5799,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=125&group_id=1938133058&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=125",
-      "last_fetch": "2026-12-16T00:51:03Z"
+      "last_fetch": "2026-12-16T02:34:40Z"
     },
     {
       "source": "ohid-fingertips",
@@ -3582,7 +5815,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=125&group_id=1938133058&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=125",
-      "last_fetch": "2026-12-16T00:51:03Z"
+      "last_fetch": "2026-12-16T02:34:40Z"
     },
     {
       "source": "ohid-fingertips",
@@ -3598,7 +5831,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=125&group_id=1938133058&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=125",
-      "last_fetch": "2026-12-16T00:51:03Z"
+      "last_fetch": "2026-12-16T02:34:40Z"
     },
     {
       "source": "ohid-fingertips",
@@ -3614,7 +5847,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=125&group_id=1938133425&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=125",
-      "last_fetch": "2026-12-16T00:50:53Z"
+      "last_fetch": "2026-12-16T02:34:33Z"
     },
     {
       "source": "ohid-fingertips",
@@ -3630,7 +5863,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=125&group_id=1938133425&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=125",
-      "last_fetch": "2026-12-16T00:50:53Z"
+      "last_fetch": "2026-12-16T02:34:33Z"
     },
     {
       "source": "ohid-fingertips",
@@ -3646,7 +5879,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=125&group_id=1938133424&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=125",
-      "last_fetch": "2026-12-16T00:50:57Z"
+      "last_fetch": "2026-12-16T02:34:37Z"
     },
     {
       "source": "ohid-fingertips",
@@ -3662,7 +5895,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=125&group_id=1938133424&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=125",
-      "last_fetch": "2026-12-16T00:50:57Z"
+      "last_fetch": "2026-12-16T02:34:37Z"
     },
     {
       "source": "ohid-fingertips",
@@ -3678,7 +5911,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=125&group_id=1938133424&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=125",
-      "last_fetch": "2026-12-16T00:50:57Z"
+      "last_fetch": "2026-12-16T02:34:37Z"
     },
     {
       "source": "ohid-fingertips",
@@ -3694,7 +5927,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=125&group_id=1938133009&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=125",
-      "last_fetch": "2026-12-16T00:50:42Z"
+      "last_fetch": "2026-12-16T02:34:27Z"
     },
     {
       "source": "ohid-fingertips",
@@ -3710,7 +5943,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=125&group_id=1938133009&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=125",
-      "last_fetch": "2026-12-16T00:50:42Z"
+      "last_fetch": "2026-12-16T02:34:27Z"
     },
     {
       "source": "ohid-fingertips",
@@ -3726,7 +5959,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=32&group_id=1938133368&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=32",
-      "last_fetch": "2026-12-16T00:51:11Z"
+      "last_fetch": "2026-12-16T02:34:48Z"
     },
     {
       "source": "ohid-fingertips",
@@ -3742,7 +5975,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=32&group_id=1938133368&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=32",
-      "last_fetch": "2026-12-16T00:51:11Z"
+      "last_fetch": "2026-12-16T02:34:48Z"
     },
     {
       "source": "ohid-fingertips",
@@ -3758,7 +5991,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=32&group_id=8000011&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=32",
-      "last_fetch": "2026-12-16T00:51:07Z"
+      "last_fetch": "2026-12-16T02:34:44Z"
     },
     {
       "source": "ohid-fingertips",
@@ -3774,7 +6007,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=32&group_id=8000011&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=32",
-      "last_fetch": "2026-12-16T00:51:07Z"
+      "last_fetch": "2026-12-16T02:34:44Z"
     },
     {
       "source": "ohid-fingertips",
@@ -3790,7 +6023,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=32&group_id=1938133288&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=32",
-      "last_fetch": "2026-12-16T00:51:08Z"
+      "last_fetch": "2026-12-16T02:34:44Z"
     },
     {
       "source": "ohid-fingertips",
@@ -3806,7 +6039,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=32&group_id=1938133441&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=32",
-      "last_fetch": "2026-12-16T00:51:08Z"
+      "last_fetch": "2026-12-16T02:34:46Z"
     },
     {
       "source": "ohid-fingertips",
@@ -3822,7 +6055,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=32&group_id=1938133435&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=32",
-      "last_fetch": "2026-12-16T00:51:09Z"
+      "last_fetch": "2026-12-16T02:34:46Z"
     },
     {
       "source": "ohid-fingertips",
@@ -3838,7 +6071,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=32&group_id=8000022&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=32",
-      "last_fetch": "2026-12-16T00:51:10Z"
+      "last_fetch": "2026-12-16T02:34:47Z"
     },
     {
       "source": "ohid-fingertips",
@@ -3854,7 +6087,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=32&group_id=1938133449&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=32",
-      "last_fetch": "2026-12-16T00:51:12Z"
+      "last_fetch": "2026-12-16T02:34:49Z"
     },
     {
       "source": "ohid-fingertips",
@@ -3870,7 +6103,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=32&group_id=1938133448&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=32",
-      "last_fetch": "2026-12-16T00:51:11Z"
+      "last_fetch": "2026-12-16T02:34:48Z"
     },
     {
       "source": "ohid-fingertips",
@@ -3886,7 +6119,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=32&group_id=1938133219&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=32",
-      "last_fetch": "2026-12-16T00:51:10Z"
+      "last_fetch": "2026-12-16T02:34:47Z"
     },
     {
       "source": "ohid-fingertips",
@@ -3902,7 +6135,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=32&group_id=1938133219&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=32",
-      "last_fetch": "2026-12-16T00:51:10Z"
+      "last_fetch": "2026-12-16T02:34:47Z"
     },
     {
       "source": "ohid-fingertips",
@@ -3918,7 +6151,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=45&group_id=1938133286&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=45",
-      "last_fetch": "2026-12-16T00:51:18Z"
+      "last_fetch": "2026-12-16T02:34:54Z"
     },
     {
       "source": "ohid-fingertips",
@@ -3934,7 +6167,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=45&group_id=1938133286&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=45",
-      "last_fetch": "2026-12-16T00:51:18Z"
+      "last_fetch": "2026-12-16T02:34:54Z"
     },
     {
       "source": "ohid-fingertips",
@@ -3950,7 +6183,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=45&group_id=1938133286&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=45",
-      "last_fetch": "2026-12-16T00:51:18Z"
+      "last_fetch": "2026-12-16T02:34:54Z"
     },
     {
       "source": "ohid-fingertips",
@@ -3966,7 +6199,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=45&group_id=8000057&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=45",
-      "last_fetch": "2026-12-16T00:51:15Z"
+      "last_fetch": "2026-12-16T02:34:51Z"
     },
     {
       "source": "ohid-fingertips",
@@ -3982,7 +6215,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=45&group_id=8000057&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=45",
-      "last_fetch": "2026-12-16T00:51:15Z"
+      "last_fetch": "2026-12-16T02:34:51Z"
     },
     {
       "source": "ohid-fingertips",
@@ -3998,7 +6231,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=45&group_id=8000057&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=45",
-      "last_fetch": "2026-12-16T00:51:15Z"
+      "last_fetch": "2026-12-16T02:34:51Z"
     },
     {
       "source": "ohid-fingertips",
@@ -4014,7 +6247,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=45&group_id=8000057&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=45",
-      "last_fetch": "2026-12-16T00:51:15Z"
+      "last_fetch": "2026-12-16T02:34:51Z"
     },
     {
       "source": "ohid-fingertips",
@@ -4030,7 +6263,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=45&group_id=8000059&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=45",
-      "last_fetch": "2026-12-16T00:51:21Z"
+      "last_fetch": "2026-12-16T02:34:55Z"
     },
     {
       "source": "ohid-fingertips",
@@ -4046,7 +6279,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=45&group_id=8000059&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=45",
-      "last_fetch": "2026-12-16T00:51:21Z"
+      "last_fetch": "2026-12-16T02:34:55Z"
     },
     {
       "source": "ohid-fingertips",
@@ -4062,7 +6295,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=45&group_id=8000035&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=45",
-      "last_fetch": "2026-12-16T00:51:17Z"
+      "last_fetch": "2026-12-16T02:34:52Z"
     },
     {
       "source": "ohid-fingertips",
@@ -4078,7 +6311,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=45&group_id=8000035&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=45",
-      "last_fetch": "2026-12-16T00:51:17Z"
+      "last_fetch": "2026-12-16T02:34:52Z"
     },
     {
       "source": "ohid-fingertips",
@@ -4094,7 +6327,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=45&group_id=8000036&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=45",
-      "last_fetch": "2026-12-16T00:51:22Z"
+      "last_fetch": "2026-12-16T02:34:56Z"
     },
     {
       "source": "ohid-fingertips",
@@ -4110,7 +6343,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=45&group_id=8000036&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=45",
-      "last_fetch": "2026-12-16T00:51:22Z"
+      "last_fetch": "2026-12-16T02:34:56Z"
     },
     {
       "source": "ohid-fingertips",
@@ -4126,7 +6359,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=45&group_id=8000037&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=45",
-      "last_fetch": "2026-12-16T00:51:23Z"
+      "last_fetch": "2026-12-16T02:34:56Z"
     },
     {
       "source": "ohid-fingertips",
@@ -4142,7 +6375,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=45&group_id=8000037&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=45",
-      "last_fetch": "2026-12-16T00:51:23Z"
+      "last_fetch": "2026-12-16T02:34:56Z"
     },
     {
       "source": "ohid-fingertips",
@@ -4158,7 +6391,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=45&group_id=8000037&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=45",
-      "last_fetch": "2026-12-16T00:51:23Z"
+      "last_fetch": "2026-12-16T02:34:56Z"
     },
     {
       "source": "ohid-fingertips",
@@ -4174,7 +6407,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=45&group_id=8000037&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=45",
-      "last_fetch": "2026-12-16T00:51:23Z"
+      "last_fetch": "2026-12-16T02:34:56Z"
     },
     {
       "source": "ohid-fingertips",
@@ -4190,7 +6423,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=130&group_id=1938133073&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=130",
-      "last_fetch": "2026-12-16T00:51:28Z"
+      "last_fetch": "2026-12-16T02:35:01Z"
     },
     {
       "source": "ohid-fingertips",
@@ -4206,7 +6439,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=130&group_id=1938133073&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=130",
-      "last_fetch": "2026-12-16T00:51:28Z"
+      "last_fetch": "2026-12-16T02:35:01Z"
     },
     {
       "source": "ohid-fingertips",
@@ -4222,7 +6455,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=130&group_id=1938133073&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=130",
-      "last_fetch": "2026-12-16T00:51:28Z"
+      "last_fetch": "2026-12-16T02:35:01Z"
     },
     {
       "source": "ohid-fingertips",
@@ -4238,7 +6471,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=130&group_id=1938133073&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=130",
-      "last_fetch": "2026-12-16T00:51:28Z"
+      "last_fetch": "2026-12-16T02:35:01Z"
     },
     {
       "source": "ohid-fingertips",
@@ -4254,7 +6487,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=130&group_id=1938133071&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=130",
-      "last_fetch": "2026-12-16T00:51:29Z"
+      "last_fetch": "2026-12-16T02:35:02Z"
     },
     {
       "source": "ohid-fingertips",
@@ -4270,7 +6503,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=130&group_id=1938133071&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=130",
-      "last_fetch": "2026-12-16T00:51:29Z"
+      "last_fetch": "2026-12-16T02:35:02Z"
     },
     {
       "source": "ohid-fingertips",
@@ -4286,7 +6519,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=130&group_id=1938133071&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=130",
-      "last_fetch": "2026-12-16T00:51:29Z"
+      "last_fetch": "2026-12-16T02:35:02Z"
     },
     {
       "source": "ohid-fingertips",
@@ -4302,7 +6535,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=130&group_id=1938133490&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=130",
-      "last_fetch": "2026-12-16T00:51:29Z"
+      "last_fetch": "2026-12-16T02:35:04Z"
     },
     {
       "source": "ohid-fingertips",
@@ -4318,7 +6551,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=130&group_id=1938133045&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=130",
-      "last_fetch": "2026-12-16T00:51:28Z"
+      "last_fetch": "2026-12-16T02:35:01Z"
     },
     {
       "source": "ohid-fingertips",
@@ -4334,7 +6567,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=130&group_id=1938133045&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=130",
-      "last_fetch": "2026-12-16T00:51:28Z"
+      "last_fetch": "2026-12-16T02:35:01Z"
     },
     {
       "source": "ohid-fingertips",
@@ -4350,7 +6583,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=130&group_id=1938133045&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=130",
-      "last_fetch": "2026-12-16T00:51:28Z"
+      "last_fetch": "2026-12-16T02:35:01Z"
     },
     {
       "source": "ohid-fingertips",
@@ -4366,7 +6599,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=130&group_id=1938133119&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=130",
-      "last_fetch": "2026-12-16T00:51:30Z"
+      "last_fetch": "2026-12-16T02:35:04Z"
     },
     {
       "source": "ohid-fingertips",
@@ -4382,7 +6615,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=130&group_id=1938133119&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=130",
-      "last_fetch": "2026-12-16T00:51:30Z"
+      "last_fetch": "2026-12-16T02:35:04Z"
     },
     {
       "source": "ohid-fingertips",
@@ -4398,7 +6631,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=130&group_id=1938133119&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=130",
-      "last_fetch": "2026-12-16T00:51:30Z"
+      "last_fetch": "2026-12-16T02:35:04Z"
     },
     {
       "source": "ohid-fingertips",
@@ -4414,7 +6647,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=130&group_id=1938133043&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=130",
-      "last_fetch": "2026-12-16T00:51:25Z"
+      "last_fetch": "2026-12-16T02:34:59Z"
     },
     {
       "source": "ohid-fingertips",
@@ -4430,7 +6663,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=130&group_id=1938133043&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=130",
-      "last_fetch": "2026-12-16T00:51:25Z"
+      "last_fetch": "2026-12-16T02:34:59Z"
     },
     {
       "source": "ohid-fingertips",
@@ -4446,7 +6679,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=130&group_id=1938133043&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=130",
-      "last_fetch": "2026-12-16T00:51:25Z"
+      "last_fetch": "2026-12-16T02:34:59Z"
     },
     {
       "source": "ohid-fingertips",
@@ -4462,7 +6695,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=130&group_id=1938133043&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=130",
-      "last_fetch": "2026-12-16T00:51:25Z"
+      "last_fetch": "2026-12-16T02:34:59Z"
     },
     {
       "source": "ohid-fingertips",
@@ -4478,7 +6711,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=130&group_id=1938133043&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=130",
-      "last_fetch": "2026-12-16T00:51:25Z"
+      "last_fetch": "2026-12-16T02:34:59Z"
     },
     {
       "source": "ohid-fingertips",
@@ -4494,7 +6727,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=130&group_id=1938133042&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=130",
-      "last_fetch": "2026-12-16T00:51:26Z"
+      "last_fetch": "2026-12-16T02:35:00Z"
     },
     {
       "source": "ohid-fingertips",
@@ -4510,7 +6743,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=130&group_id=1938133042&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=130",
-      "last_fetch": "2026-12-16T00:51:26Z"
+      "last_fetch": "2026-12-16T02:35:00Z"
     },
     {
       "source": "ohid-fingertips",
@@ -4526,7 +6759,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=130&group_id=1938133042&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=130",
-      "last_fetch": "2026-12-16T00:51:26Z"
+      "last_fetch": "2026-12-16T02:35:00Z"
     },
     {
       "source": "ohid-fingertips",
@@ -4542,7 +6775,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=130&group_id=1938133042&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=130",
-      "last_fetch": "2026-12-16T00:51:26Z"
+      "last_fetch": "2026-12-16T02:35:00Z"
     },
     {
       "source": "ohid-fingertips",
@@ -4558,7 +6791,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=130&group_id=1938133042&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=130",
-      "last_fetch": "2026-12-16T00:51:26Z"
+      "last_fetch": "2026-12-16T02:35:00Z"
     },
     {
       "source": "ohid-fingertips",
@@ -4574,7 +6807,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=130&group_id=1938133042&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=130",
-      "last_fetch": "2026-12-16T00:51:26Z"
+      "last_fetch": "2026-12-16T02:35:00Z"
     },
     {
       "source": "ohid-fingertips",
@@ -4590,7 +6823,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=130&group_id=1938133042&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=130",
-      "last_fetch": "2026-12-16T00:51:26Z"
+      "last_fetch": "2026-12-16T02:35:00Z"
     },
     {
       "source": "ons",
@@ -5040,16 +7273,760 @@
   ],
   "gaps": [
     {
-      "kind": "unsourceable",
+      "kind": "failed",
       "source": "nhs-digital",
       "source_label": "NHS Digital",
-      "area": null,
-      "dataset": null,
-      "period": null,
-      "status": "not held",
-      "title": "NHS Digital is not held",
-      "note": "Blocked by a browser challenge (Cloudflare/WAF). Cannot be reached unattended; listed as unsourceable.",
-      "url": "https://digital.nhs.uk/data-and-information/publications/statistical"
+      "area": "adult-social-care-activity-and-finance-report",
+      "dataset": "csv-data-pack-2023-24-v2",
+      "period": "2023-24",
+      "status": "failed",
+      "title": "Blocked: HTTP 503",
+      "note": "HTTP 503 browser challenge or access block for https://files.digital.nhs.uk/4D/088189/CSV%20data%20pack%202023-24%20%28V2%29.zip",
+      "url": "https://files.digital.nhs.uk/4D/088189/CSV%20data%20pack%202023-24%20%28V2%29.zip"
+    },
+    {
+      "kind": "empty",
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "adult-social-care-activity-and-finance-report",
+      "dataset": "data-quality-summary-2023-24",
+      "period": "2023-24",
+      "status": "empty",
+      "title": "Downloaded but not parsed: row cap reached",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "url": "https://files.digital.nhs.uk/D9/4B05F6/Data%20Quality%20Summary%202023-24.xlsx"
+    },
+    {
+      "kind": "skipped_oversize",
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "appointments-in-general-practice",
+      "dataset": "appointments-gp-daily-csv-oct-26",
+      "period": "2026-10",
+      "status": "skipped_oversize",
+      "title": "Skipped: file is too large",
+      "note": "over the 50 MB file guard; listed as a gap (file is 55401449 bytes, over the 52428800 byte limit)",
+      "url": "https://files.digital.nhs.uk/ED/E0EA85/Appointments_GP_Daily_CSV_Oct_26.zip"
+    },
+    {
+      "kind": "empty",
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "appointments-in-general-practice",
+      "dataset": "appointments-gp-national-categories-csv-oct-26",
+      "period": "2026-10",
+      "status": "empty",
+      "title": "Downloaded but not parsed: row cap reached",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "url": "https://files.digital.nhs.uk/3A/5C65B7/Appointments_GP_National_Categories_CSV_Oct_26.zip"
+    },
+    {
+      "kind": "empty",
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "appointments-in-general-practice",
+      "dataset": "appointments-gp-regional-csv-oct-26",
+      "period": "2026-10",
+      "status": "empty",
+      "title": "Downloaded but not parsed: row cap reached",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "url": "https://files.digital.nhs.uk/50/D19C9C/Appointments_GP_Regional_CSV_Oct_26.zip"
+    },
+    {
+      "kind": "empty",
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "appointments-in-general-practice",
+      "dataset": "gpad-annex1-practice-level-breakdown-summary-october-2026",
+      "period": "2026-10",
+      "status": "empty",
+      "title": "Downloaded but not parsed: row cap reached",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "url": "https://files.digital.nhs.uk/E5/1B793E/GPAD_Annex1_Practice_Level_Breakdown_Summary_October_2026.xlsx"
+    },
+    {
+      "kind": "empty",
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "appointments-in-general-practice",
+      "dataset": "national-overview",
+      "period": "2026-10",
+      "status": "empty",
+      "title": "Downloaded but not parsed: row cap reached",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "url": "https://files.digital.nhs.uk/C6/20B72B/National_Overview.csv"
+    },
+    {
+      "kind": "skipped_oversize",
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "appointments-in-general-practice",
+      "dataset": "pcn-granular",
+      "period": "2026-10",
+      "status": "skipped_oversize",
+      "title": "Skipped: file is too large",
+      "note": "over the 50 MB file guard; listed as a gap (file is 64505577 bytes, over the 52428800 byte limit)",
+      "url": "https://files.digital.nhs.uk/31/50E15C/PCN_GRANULAR.csv"
+    },
+    {
+      "kind": "empty",
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "appointments-in-general-practice",
+      "dataset": "practice-level-crosstab-oct-26",
+      "period": "2026-10",
+      "status": "empty",
+      "title": "Downloaded but not parsed: row cap reached",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "url": "https://files.digital.nhs.uk/83/F0D40D/Practice_Level_Crosstab_Oct_26.zip"
+    },
+    {
+      "kind": "empty",
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "community-services-statistics-for-children-young-people-and-adults",
+      "dataset": "csds-exp-metadata-v3-2",
+      "period": "2026-09",
+      "status": "empty",
+      "title": "Downloaded but not parsed: row cap reached",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "url": "https://files.digital.nhs.uk/0C/7E779B/csds-exp-metadata-v3-2.xlsx"
+    },
+    {
+      "kind": "empty",
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "community-services-statistics-for-children-young-people-and-adults",
+      "dataset": "csds-oct26-exp-prov-data",
+      "period": "2026-09",
+      "status": "empty",
+      "title": "Downloaded but not parsed: row cap reached",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "url": "https://files.digital.nhs.uk/38/BA0840/csds-oct26-exp-prov-data.zip"
+    },
+    {
+      "kind": "empty",
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "community-services-statistics-for-children-young-people-and-adults",
+      "dataset": "csds-sep26-exp-core-data",
+      "period": "2026-09",
+      "status": "empty",
+      "title": "Downloaded but not parsed: row cap reached",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "url": "https://files.digital.nhs.uk/5B/94EA24/csds-sep26-exp-core-data.zip"
+    },
+    {
+      "kind": "empty",
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "community-services-statistics-for-children-young-people-and-adults",
+      "dataset": "csds-sep26-exp-dq",
+      "period": "2026-09",
+      "status": "empty",
+      "title": "Downloaded but not parsed: row cap reached",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "url": "https://files.digital.nhs.uk/76/4B97AB/csds-sep26-exp-dq.csv"
+    },
+    {
+      "kind": "empty",
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "community-services-statistics-for-children-young-people-and-adults",
+      "dataset": "csds-sep26-exp-hv-data",
+      "period": "2026-09",
+      "status": "empty",
+      "title": "Downloaded but not parsed: row cap reached",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "url": "https://files.digital.nhs.uk/1D/98B480/csds-sep26-exp-hv-data.csv"
+    },
+    {
+      "kind": "empty",
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "general-and-personal-medical-services",
+      "dataset": "gpwindividualcsv-102026",
+      "period": "2026-10-31",
+      "status": "empty",
+      "title": "Downloaded but not parsed: row cap reached",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "url": "https://files.digital.nhs.uk/D1/49505A/GPWIndividualCSV.102026.zip"
+    },
+    {
+      "kind": "empty",
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "general-and-personal-medical-services",
+      "dataset": "gpwpracticecsv-102026",
+      "period": "2026-10-31",
+      "status": "empty",
+      "title": "Downloaded but not parsed: row cap reached",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "url": "https://files.digital.nhs.uk/4E/5C99DF/GPWPracticeCSV.102026.zip"
+    },
+    {
+      "kind": "empty",
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "hospital-accident--emergency-activity",
+      "dataset": "ae-2526-ecds-open-data-csv",
+      "period": "2025-26",
+      "status": "empty",
+      "title": "Downloaded but not parsed: row cap reached",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "url": "https://files.digital.nhs.uk/C0/04ACD8/AE_2526_ECDS_open_data_csv.csv"
+    },
+    {
+      "kind": "skipped_oversize",
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "hospital-accident--emergency-activity",
+      "dataset": "ae-2526-ecds-pla-output",
+      "period": "2025-26",
+      "status": "skipped_oversize",
+      "title": "Skipped: file is too large",
+      "note": "over the 50 MB file guard; listed as a gap (file is 60846489 bytes, over the 52428800 byte limit)",
+      "url": "https://files.digital.nhs.uk/A4/F3A6CF/AE_2526_ECDS_pla_output.csv"
+    },
+    {
+      "kind": "empty",
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "hospital-accident--emergency-activity",
+      "dataset": "ae-2526-metadata",
+      "period": "2025-26",
+      "status": "empty",
+      "title": "No numeric metric columns",
+      "note": "Front Sheet: no header row found; Version History: no numeric metric columns; Table Descriptions: no numeric metric columns; Technical Descriptions: no numeric metric columns; Column Descriptions-csv: no numeric metric columns; Measure Descriptions-PLA: no numeric metric columns; CQI Descriptions: no numeric metric columns",
+      "url": "https://files.digital.nhs.uk/D2/087EB2/AE_2526_Metadata.xlsx"
+    },
+    {
+      "kind": "empty",
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "hospital-accident--emergency-activity",
+      "dataset": "ae2526-cqi-open-data-ar",
+      "period": "2025-26",
+      "status": "empty",
+      "title": "Downloaded but not parsed: row cap reached",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "url": "https://files.digital.nhs.uk/96/785BF6/AE2526_CQI_Open_Data_AR.csv"
+    },
+    {
+      "kind": "empty",
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "hospital-accident--emergency-activity",
+      "dataset": "ae2526-ecds-national-data-tables",
+      "period": "2025-26",
+      "status": "empty",
+      "title": "Downloaded but not parsed: row cap reached",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "url": "https://files.digital.nhs.uk/70/666D19/AE2526_ECDS_National_Data_Tables.xlsx"
+    },
+    {
+      "kind": "empty",
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "hospital-admitted-patient-care-activity",
+      "dataset": "hosp-epis-stat-admi-diag-2025-26",
+      "period": "2025-26",
+      "status": "empty",
+      "title": "Downloaded but not parsed: row cap reached",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "url": "https://files.digital.nhs.uk/8B/C76110/hosp-epis-stat-admi-diag-2025-26.csv"
+    },
+    {
+      "kind": "empty",
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "hospital-admitted-patient-care-activity",
+      "dataset": "hosp-epis-stat-admi-diag-imd-2025-26-tab",
+      "period": "2025-26",
+      "status": "empty",
+      "title": "Downloaded but not parsed: row cap reached",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "url": "https://files.digital.nhs.uk/93/0AF1FC/hosp-epis-stat-admi-diag-imd-2025-26-tab.xlsx"
+    },
+    {
+      "kind": "empty",
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "hospital-admitted-patient-care-activity",
+      "dataset": "hosp-epis-stat-admi-pla-2025-26",
+      "period": "2025-26",
+      "status": "empty",
+      "title": "Downloaded but not parsed: row cap reached",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "url": "https://files.digital.nhs.uk/59/6F78FA/hosp-epis-stat-admi-pla-2025-26.csv"
+    },
+    {
+      "kind": "empty",
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "hospital-admitted-patient-care-activity",
+      "dataset": "hosp-epis-stat-admi-proc-2025-26",
+      "period": "2025-26",
+      "status": "empty",
+      "title": "Downloaded but not parsed: row cap reached",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "url": "https://files.digital.nhs.uk/F8/2E9779/hosp-epis-stat-admi-proc-2025-26.csv"
+    },
+    {
+      "kind": "empty",
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "hospital-admitted-patient-care-activity",
+      "dataset": "hosp-epis-stat-admi-proc-2025-26-tab",
+      "period": "2025-26",
+      "status": "empty",
+      "title": "Downloaded but not parsed: row cap reached",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "url": "https://files.digital.nhs.uk/42/F2F800/hosp-epis-stat-admi-proc-2025-26-tab.xlsx"
+    },
+    {
+      "kind": "empty",
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "hospital-outpatient-activity",
+      "dataset": "hosp-epis-stat-outp-pla-2025-26-tab",
+      "period": "2025-26",
+      "status": "empty",
+      "title": "Downloaded but not parsed: row cap reached",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "url": "https://files.digital.nhs.uk/5D/654D5E/hosp-epis-stat-outp-pla-2025-26-tab.csv"
+    },
+    {
+      "kind": "empty",
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "hospital-outpatient-activity",
+      "dataset": "hosp-epis-stat-outp-prim-diag-main-proc-2025-26-data",
+      "period": "2025-26",
+      "status": "empty",
+      "title": "Downloaded but not parsed: row cap reached",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "url": "https://files.digital.nhs.uk/42/EC1267/hosp-epis-stat-outp-prim-diag-main-proc-2025-26-data.csv"
+    },
+    {
+      "kind": "empty",
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "mental-health-services-monthly-statistics",
+      "dataset": "dq-coverage-octperf-2026",
+      "period": "2026-10",
+      "status": "empty",
+      "title": "No numeric metric columns",
+      "note": "csv: no numeric metric columns",
+      "url": "https://files.digital.nhs.uk/99/E7935A/DQ_coverage_OctPerf_2026.csv"
+    },
+    {
+      "kind": "empty",
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "mental-health-services-monthly-statistics",
+      "dataset": "dq-vodim-octperf-2026",
+      "period": "2026-10",
+      "status": "empty",
+      "title": "Downloaded but not parsed: row cap reached",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "url": "https://files.digital.nhs.uk/1A/24B355/DQ_vodim_OctPerf_2026.csv"
+    },
+    {
+      "kind": "empty",
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "mental-health-services-monthly-statistics",
+      "dataset": "mhsds-data-oaps-octperf-2026",
+      "period": "2026-10",
+      "status": "empty",
+      "title": "Downloaded but not parsed: row cap reached",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "url": "https://files.digital.nhs.uk/65/822A18/MHSDS%20Data_OAPs_OctPerf_2026.zip"
+    },
+    {
+      "kind": "empty",
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "mental-health-services-monthly-statistics",
+      "dataset": "mhsds-data-octperf-2026",
+      "period": "2026-10",
+      "status": "empty",
+      "title": "Downloaded but not parsed: row cap reached",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "url": "https://files.digital.nhs.uk/68/5BC959/MHSDS%20Data_OctPerf_2026.zip"
+    },
+    {
+      "kind": "empty",
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "mental-health-services-monthly-statistics",
+      "dataset": "mhsds-dq-prov-comms-oct26",
+      "period": "2026-10",
+      "status": "empty",
+      "title": "No numeric metric columns",
+      "note": "csv: no numeric metric columns",
+      "url": "https://files.digital.nhs.uk/71/B10594/MHSDS_DQ_prov_comms_Oct26.csv"
+    },
+    {
+      "kind": "empty",
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "mental-health-services-monthly-statistics",
+      "dataset": "mhsds-oaps-time-series-apr-2023-oct-2026-perf",
+      "period": "2026-10",
+      "status": "empty",
+      "title": "Downloaded but not parsed: row cap reached",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "url": "https://files.digital.nhs.uk/DE/F96AD6/MHSDS%20OAPs_Time_Series_Apr_2023_Oct_2026_Perf.zip"
+    },
+    {
+      "kind": "empty",
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "mental-health-services-monthly-statistics",
+      "dataset": "mhsds-time-series-data-apr-2016-oct-perf-2026",
+      "period": "2026-10",
+      "status": "empty",
+      "title": "Downloaded but not parsed: row cap reached",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "url": "https://files.digital.nhs.uk/99/9DFB5B/MHSDS%20Time_Series_data_Apr_2016_Oct_Perf_2026.zip"
+    },
+    {
+      "kind": "empty",
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "nhs-dental-statistics",
+      "dataset": "dental-activity-201819-202223",
+      "period": "2022-23",
+      "status": "empty",
+      "title": "Downloaded but not parsed: row cap reached",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "url": "https://files.digital.nhs.uk/F0/8E411F/dental_activity_201819_202223.zip"
+    },
+    {
+      "kind": "empty",
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "nhs-dental-statistics",
+      "dataset": "dental-mapping-2023-v2",
+      "period": "2022-23",
+      "status": "empty",
+      "title": "Downloaded but not parsed: row cap reached",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "url": "https://files.digital.nhs.uk/47/8A88C0/dental_mapping_2023_v2.csv"
+    },
+    {
+      "kind": "skipped_oversize",
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "nhs-dental-statistics",
+      "dataset": "dental-patients-seen-201819-202324-v2",
+      "period": "2022-23",
+      "status": "skipped_oversize",
+      "title": "Skipped: file is too large",
+      "note": "over the 50 MB file guard; listed as a gap (file is 89202738 bytes, over the 52428800 byte limit)",
+      "url": "https://files.digital.nhs.uk/80/CC5AD6/dental_patients_seen_201819_202324_v2.zip"
+    },
+    {
+      "kind": "empty",
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "nhs-dental-statistics",
+      "dataset": "geo-dental-clinical-201819-2022223-v2",
+      "period": "2022-23",
+      "status": "empty",
+      "title": "Downloaded but not parsed: row cap reached",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "url": "https://files.digital.nhs.uk/23/087109/geo_dental_clinical_201819_2022223_v2.zip"
+    },
+    {
+      "kind": "empty",
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "nhs-dental-statistics",
+      "dataset": "geo-dental-patients-seen-201819-202324-v2",
+      "period": "2022-23",
+      "status": "empty",
+      "title": "Downloaded but not parsed: row cap reached",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "url": "https://files.digital.nhs.uk/D4/F683BC/geo_dental_patients_seen_201819_202324_v2.zip"
+    },
+    {
+      "kind": "empty",
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "nhs-outcomes-framework",
+      "dataset": "nhs-out-fram-feb-25-csv",
+      "period": "2025-02",
+      "status": "empty",
+      "title": "Downloaded but not parsed: row cap reached",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "url": "https://files.digital.nhs.uk/F8/54FE91/nhs-out-fram-feb-25-csv.zip"
+    },
+    {
+      "kind": "empty",
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "nhs-outcomes-framework",
+      "dataset": "nhs-out-fram-feb-25-xlsx",
+      "period": "2025-02",
+      "status": "empty",
+      "title": "Downloaded but not parsed: row cap reached",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "url": "https://files.digital.nhs.uk/03/3E72A7/nhs-out-fram-feb-25-xlsx.zip"
+    },
+    {
+      "kind": "empty",
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "nhs-staff-earnings-estimates",
+      "dataset": "monthly-earnings-estimates-to-september-2026-nhs-support-orgs-and-central-bodies-csv",
+      "period": "2026-09",
+      "status": "empty",
+      "title": "Downloaded but not parsed: row cap reached",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "url": "https://files.digital.nhs.uk/BD/87C181/Monthly%20Earnings%20Estimates%20to%20September%202026%2C%20NHS%20Support%20Orgs%20and%20Central%20Bodies%2C%20CSV.csv"
+    },
+    {
+      "kind": "empty",
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "nhs-staff-earnings-estimates",
+      "dataset": "monthly-earnings-estimates-to-september-2026-nhs-trusts-and-other-core-orgs-csv",
+      "period": "2026-09",
+      "status": "empty",
+      "title": "Downloaded but not parsed: row cap reached",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "url": "https://files.digital.nhs.uk/BE/2A4328/Monthly%20Earnings%20Estimates%20to%20September%202026%2C%20NHS%20Trusts%20and%20other%20core%20orgs%2C%20CSV.csv"
+    },
+    {
+      "kind": "empty",
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "nhs-staff-earnings-estimates",
+      "dataset": "monthly-non-basic-pay-to-september-2026-nhs-trusts-and-other-core-orgs-csv",
+      "period": "2026-09",
+      "status": "empty",
+      "title": "Downloaded but not parsed: row cap reached",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "url": "https://files.digital.nhs.uk/97/E9245E/Monthly%20Non%20Basic%20Pay%20to%20September%202026%2C%20NHS%20Trusts%20and%20other%20core%20orgs%2C%20CSV.csv"
+    },
+    {
+      "kind": "empty",
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "nhs-talking-therapies-monthly-statistics-including-employment-advisors",
+      "dataset": "nhstalkingtherapies-month-oct-2026-activity-performance",
+      "period": "2026-10",
+      "status": "empty",
+      "title": "Downloaded but not parsed: row cap reached",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "url": "https://files.digital.nhs.uk/35/7567CA/nhstalkingtherapies_month_oct_2026_activity_performance.csv"
+    },
+    {
+      "kind": "empty",
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "nhs-talking-therapies-monthly-statistics-including-employment-advisors",
+      "dataset": "nhstalkingtherapies-month-oct-2026-ea-performance",
+      "period": "2026-10",
+      "status": "empty",
+      "title": "Downloaded but not parsed: row cap reached",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "url": "https://files.digital.nhs.uk/F6/049063/nhstalkingtherapies_month_oct_2026_ea_performance.csv"
+    },
+    {
+      "kind": "empty",
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "nhs-talking-therapies-monthly-statistics-including-employment-advisors",
+      "dataset": "nhstalkingtherapies-time-series-oct-2025-oct-2026-key-measures",
+      "period": "2026-10",
+      "status": "empty",
+      "title": "Downloaded but not parsed: row cap reached",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "url": "https://files.digital.nhs.uk/4F/7FE260/nhstalkingtherapies_time_series_oct_2025_oct_2026_key_measures.csv"
+    },
+    {
+      "kind": "empty",
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "nhs-workforce-statistics",
+      "dataset": "nhs-hchs-workforce-statistics-data-quality-annex-september-2026",
+      "period": "2026-09",
+      "status": "empty",
+      "title": "No numeric metric columns",
+      "note": "Title sheet: no header row found; Notes and definitions: no numeric metric columns; DQ Annex - Core NHS: no numeric metric columns; DQ Annex - Wider NHS: no numeric metric columns",
+      "url": "https://files.digital.nhs.uk/79/8C71F1/NHS%20HCHS%20Workforce%20Statistics%20-%20Data%20Quality%20Annex%2C%20September%202026.xlsx"
+    },
+    {
+      "kind": "empty",
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "nhs-workforce-statistics",
+      "dataset": "nhs-hchs-workforce-statistics-support-organisations-and-central-bodies-csv-data-files-september-2026",
+      "period": "2026-09",
+      "status": "empty",
+      "title": "Downloaded but not parsed: row cap reached",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "url": "https://files.digital.nhs.uk/93/9007D8/NHS%20HCHS%20Workforce%20Statistics%2C%20Support%20organisations%20and%20central%20bodies%20-%20CSV%20data%20files%2C%20September%202026.zip"
+    },
+    {
+      "kind": "empty",
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "nhs-workforce-statistics",
+      "dataset": "nhs-hchs-workforce-statistics-trusts-and-core-organisations-csv-data-files-september-2026",
+      "period": "2026-09",
+      "status": "empty",
+      "title": "Downloaded but not parsed: row cap reached",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "url": "https://files.digital.nhs.uk/47/42926B/NHS%20HCHS%20Workforce%20Statistics%2C%20Trusts%20and%20core%20organisations%20-%20CSV%20data%20files%2C%20September%202026.zip"
+    },
+    {
+      "kind": "empty",
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "nhs-workforce-statistics",
+      "dataset": "nhs-hchs-workforce-statistics-trusts-and-core-organisations-data-tables-september-2026",
+      "period": "2026-09",
+      "status": "empty",
+      "title": "Downloaded but not parsed: row cap reached",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "url": "https://files.digital.nhs.uk/A7/3B8037/NHS%20HCHS%20Workforce%20Statistics%2C%20Trusts%20and%20core%20organisations%20-%20data%20tables%2C%20September%202026.xlsx"
+    },
+    {
+      "kind": "empty",
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "out-of-area-placements-in-mental-health-services",
+      "dataset": "oaps-open-data-mar-2024",
+      "period": "2024-03",
+      "status": "empty",
+      "title": "Downloaded but not parsed: row cap reached",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "url": "https://files.digital.nhs.uk/32/0B358C/oaps-open-data-mar-2024.csv"
+    },
+    {
+      "kind": "skipped_oversize",
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "practice-level-prescribing-data",
+      "dataset": "2019-12-dec",
+      "period": "2019-12",
+      "status": "skipped_oversize",
+      "title": "Skipped: file is too large",
+      "note": "over the 50 MB file guard; listed as a gap (file is 214337948 bytes, over the 52428800 byte limit)",
+      "url": "https://files.digital.nhs.uk/5A/CA6C2E/2019_12_Dec.zip"
+    },
+    {
+      "kind": "empty",
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "practice-level-prescribing-data",
+      "dataset": "t201912chem-subs",
+      "period": "2019-12",
+      "status": "empty",
+      "title": "No numeric metric columns",
+      "note": "csv: no numeric metric columns",
+      "url": "https://files.digital.nhs.uk/5A/F7A49D/T201912CHEM%20SUBS.csv"
+    },
+    {
+      "kind": "skipped_oversize",
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "practice-level-prescribing-data",
+      "dataset": "t201912pdpi-bnft",
+      "period": "2019-12",
+      "status": "skipped_oversize",
+      "title": "Skipped: file is too large",
+      "note": "over the 50 MB file guard; listed as a gap (file is 776786604 bytes, over the 52428800 byte limit)",
+      "url": "https://files.digital.nhs.uk/82/4A18B0/T201912PDPI%20BNFT.csv"
+    },
+    {
+      "kind": "empty",
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data",
+      "dataset": "qof-2526-prac-dom-ach",
+      "period": "2025-26",
+      "status": "empty",
+      "title": "Downloaded but not parsed: row cap reached",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "url": "https://files.digital.nhs.uk/CA/0125DE/qof-2526-prac-dom-ach.xlsx"
+    },
+    {
+      "kind": "empty",
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data",
+      "dataset": "qof-2526-prac-dom-pca-v2",
+      "period": "2025-26",
+      "status": "empty",
+      "title": "Downloaded but not parsed: row cap reached",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "url": "https://files.digital.nhs.uk/71/0D8460/qof-2526-prac-dom-pca-v2.xlsx"
+    },
+    {
+      "kind": "empty",
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data",
+      "dataset": "qof-2526-prac-prev-ach-pca-cv-v2",
+      "period": "2025-26",
+      "status": "empty",
+      "title": "Downloaded but not parsed: row cap reached",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "url": "https://files.digital.nhs.uk/95/4E4F5A/qof-2526-prac-prev-ach-pca-cv-v2.xlsx"
+    },
+    {
+      "kind": "empty",
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data",
+      "dataset": "qof-2526-prac-prev-ach-pca-hd",
+      "period": "2025-26",
+      "status": "empty",
+      "title": "Downloaded but not parsed: row cap reached",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "url": "https://files.digital.nhs.uk/BF/2D77AA/qof-2526-prac-prev-ach-pca-hd.xlsx"
+    },
+    {
+      "kind": "empty",
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data",
+      "dataset": "qof-2526-prac-prev-ach-pca-neu",
+      "period": "2025-26",
+      "status": "empty",
+      "title": "Downloaded but not parsed: row cap reached",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "url": "https://files.digital.nhs.uk/53/CFB19C/qof-2526-prac-prev-ach-pca-neu.xlsx"
+    },
+    {
+      "kind": "empty",
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data",
+      "dataset": "qof-2526-prac-prev-ach-pca-resp",
+      "period": "2025-26",
+      "status": "empty",
+      "title": "Downloaded but not parsed: row cap reached",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "url": "https://files.digital.nhs.uk/14/9E27A9/qof-2526-prac-prev-ach-pca-resp.xlsx"
+    },
+    {
+      "kind": "empty",
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data",
+      "dataset": "qof-2526-v2",
+      "period": "2025-26",
+      "status": "empty",
+      "title": "Downloaded but not parsed: row cap reached",
+      "note": "source row cap reached; raw file downloaded, rows not parsed",
+      "url": "https://files.digital.nhs.uk/05/37C52B/QOF_2526_v2.zip"
     },
     {
       "kind": "failed",
@@ -5071,7 +8048,7 @@
       "dataset": "IUC ADC Glossary v4",
       "period": "2026-04-01/2027-03-31",
       "status": "empty",
-      "title": "No numeric rows",
+      "title": "No numeric metric columns",
       "note": "IUC ADC Glossary: no numeric metric columns",
       "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2025/05/IUC-ADC-Glossary-v4.xlsx"
     },
@@ -5083,7 +8060,7 @@
       "dataset": "DATA_DICTIONARY_NEW_PATIENT_PREMIUM",
       "period": "",
       "status": "empty",
-      "title": "No numeric rows",
+      "title": "No numeric metric columns",
       "note": "csv: no numeric metric columns",
       "url": "https://opendata.nhsbsa.net/dataset/8281d80d-6b51-42dc-a0cf-d0176c524e50/resource/db88d655-377e-4d1c-a76b-35de4e7b879f/download/data_dictionary_new_patient_premium.csv"
     },
@@ -5098,6 +8075,18 @@
       "title": "Skipped: file is too large",
       "note": "CSV is 68413226 bytes, over the file guard",
       "url": "https://download.ons.gov.uk/downloads/datasets/mid-year-pop-est/editions/mid-2022-england-wales/versions/3.csv"
+    },
+    {
+      "kind": "series_empty",
+      "source": "nhs-digital",
+      "source_label": "NHS Digital",
+      "area": "nhse-ae-attendances-and-emergency-admissions",
+      "dataset": "A&E Attendances and Emergency Admissions",
+      "period": "2026-02",
+      "status": "not held",
+      "title": "No data files: A&E Attendances and Emergency Admissions",
+      "note": "The monthly A&E attendances series has no data files on its NHS Digital edition page and points to NHS England. The pipeline found no CSV, XLSX, XLS, ODS or ZIP file links on the latest edition page.",
+      "url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhse-ae-attendances-and-emergency-admissions/for-february-2026"
     }
   ],
   "joins": {
@@ -5125,6 +8114,53 @@
       "method": "Exact ODS trust code, or a 3-character trust code with the published '00' suffix removed. No other code is guessed.",
       "note": "185 of 188 published codes matched an atlas trust. 3 codes stayed unmatched."
     },
+    "nhs_digital": {
+      "source": "nhs-digital",
+      "rows_with_org_code": 4000000,
+      "codes_in_data": 1752,
+      "matched": 202,
+      "unmatched": 1550,
+      "rows_with_matched_code": 120792,
+      "areas": [
+        {
+          "area": "nhs-workforce-statistics",
+          "rows": 693745,
+          "codes_in_data": 269,
+          "matched": 202,
+          "rows_with_matched_code": 102662
+        },
+        {
+          "area": "hospital-accident--emergency-activity",
+          "rows": 7197,
+          "codes_in_data": 248,
+          "matched": 153,
+          "rows_with_matched_code": 4657
+        },
+        {
+          "area": "hospital-admitted-patient-care-activity",
+          "rows": 93782,
+          "codes_in_data": 717,
+          "matched": 123,
+          "rows_with_matched_code": 1562
+        },
+        {
+          "area": "out-of-area-placements-in-mental-health-services",
+          "rows": 67389,
+          "codes_in_data": 483,
+          "matched": 87,
+          "rows_with_matched_code": 87
+        },
+        {
+          "area": "nhs-talking-therapies-monthly-statistics-including-employment-advisors",
+          "rows": 42869,
+          "codes_in_data": 211,
+          "matched": 50,
+          "rows_with_matched_code": 11824
+        }
+      ],
+      "method": "Exact match of the published org_code to an atlas trust code. No other code is guessed.",
+      "note": "202 of 1752 distinct org codes matched an atlas trust across 5 areas (120,792 rows). Every atlas trust appears in the matched codes. The other codes are sites, providers or other organisations. The atlas shows the join result and does not add these rows into trust totals."
+    },
     "no_trust_join": [
       {
         "source": "ukhsa",
@@ -5141,16 +8177,21 @@
       {
         "source": "nhsbsa",
         "reason": "Pharmacy dispensing and flu vaccination rows have ICB, region or contractor names, not a trust code."
+      },
+      {
+        "source": "nhs-digital",
+        "reason": "Most NHS Digital rows are published by area, provider, ICB or local authority. Only the areas listed under the NHS Digital join carry org codes that match atlas trusts, and their rows are not added into trust totals."
       }
     ]
   },
   "totals": {
-    "datasets": 307,
-    "datasets_ok": 303,
-    "datasets_with_rows": 303,
+    "datasets": 444,
+    "datasets_ok": 377,
+    "datasets_with_rows": 377,
     "trusts_in_atlas": 202,
     "source_rows": {
       "cqc": 396140,
+      "nhs-digital": 4000000,
       "nhs-england": 17450977,
       "nhsbsa": 8465465,
       "ohid-fingertips": 86815,

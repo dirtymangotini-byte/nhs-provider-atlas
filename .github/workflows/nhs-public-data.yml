@@ -54,7 +54,7 @@ jobs:
           echo "exit_code=$code" >> "$GITHUB_OUTPUT"
           set -e
           if [ "$code" -eq 2 ]; then
-            echo "::error::Manifest schema changed. The loader stopped before writing new files. Update atlas/ingest/nhs_public_data.py and tests/test_nhs_public_data.py."
+            echo "::error::Manifest or report schema changed. The loader stopped before writing new files. Update atlas/ingest/nhs_public_data.py and tests/test_nhs_public_data.py."
           elif [ "$code" -ne 0 ]; then
             echo "::error::Published data loader failed with exit code $code."
           fi
@@ -115,7 +115,7 @@ jobs:
             echo '```'
             echo
             if [ "${{ steps.load.outputs.exit_code }}" = "2" ]; then
-              echo "The manifest schema changed. The site files were left unchanged so no bad data is published. Update atlas/ingest/nhs_public_data.py and tests/test_nhs_public_data.py to match the new manifest."
+              echo "The manifest or report schema changed. The site files were left unchanged so no bad data is published. Update atlas/ingest/nhs_public_data.py and tests/test_nhs_public_data.py to match the new schema."
             else
               echo "The site files were left unchanged. Check the workflow log and the manifest in the nhs-public-data repository."
             fi

@@ -31,6 +31,7 @@ from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterable
+from urllib.parse import unquote, urlparse
 
 import pyarrow as pa
 import pyarrow.compute as pc
@@ -44,6 +45,11 @@ DEFAULT_MANIFEST_URL = (
     "nhs-public-data/main/data/manifest.json"
 )
 REPO_URL = "https://github.com/dirtymangotini-byte/nhs-public-data"
+DEFAULT_REPORT_URL = (
+    "https://raw.githubusercontent.com/dirtymangotini-byte/"
+    "nhs-public-data/main/data/report.json"
+)
+OGL_URL = "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
 DEFAULT_CACHE = ROOT / "data" / "cache" / "nhs-public-data"
 DEFAULT_OUT = ROOT / "samples" / "public" / "data" / "nhs-public"
 TRUST_DIR = ROOT / "samples" / "public" / "data" / "trusts"
@@ -160,6 +166,10 @@ class DownloadError(RuntimeError):
     """A manifest file could not be downloaded or failed its checksum."""
 
 
+class ReportSchemaError(RuntimeError):
+    """The published report.json no longer matches the shape this loader expects."""
+
+
 def _sha256(path: Path) -> str:
     digest = hashlib.sha256()
     with path.open("rb") as handle:
@@ -261,6 +271,50 @@ def _read_manifest(source: str) -> dict[str, Any]:
         data = json.loads(Path(source).read_text(encoding="utf-8"))
     validate_manifest(data)
     return data
+
+
+def _read_report(manifest_source: str) -> dict[str, Any]:
+    """Read data/report.json from the same published folder as the manifest.
+
+    The report carries the pipeline's per-series detail, row cap and blocked
+    file reasons. A local test manifest can omit report.json; the builders then
+    use only what the manifest itself holds.
+    """
+
+    if manifest_source.startswith(("http://", "https://")):
+        report_url = manifest_source.rsplit("/", 1)[0] + "/report.json"
+        response = requests.get(report_url, timeout=60)
+        response.raise_for_status()
+        data = response.json()
+    else:
+        candidate = Path(manifest_source).resolve().parent / "report.json"
+        if not candidate.exists():
+            return {}
+        data = json.loads(candidate.read_text(encoding="utf-8"))
+    if not isinstance(data, dict) or not isinstance(data.get("sources"), list):
+        raise ReportSchemaError(
+            "The published report.json schema changed: expected a JSON object "
+            "with a 'sources' list."
+        )
+    return data
+
+
+def _report_sources(report: dict[str, Any] | None) -> dict[str, dict[str, Any]]:
+    sources: dict[str, dict[str, Any]] = {}
+    for item in (report or {}).get("sources") or []:
+        if isinstance(item, dict) and item.get("source"):
+            sources[str(item["source"])] = item
+    return sources
+
+
+def _file_name_from_url(url: str | None) -> str:
+    if not url:
+        return "not held"
+    try:
+        name = unquote(Path(urlparse(url).path).name)
+    except ValueError:
+        name = str(url)
+    return name or str(url)
 
 
 def _download_parquet(entry: dict[str, Any], base_url: str, cache_dir: Path) -> Path:
@@ -475,7 +529,9 @@ def build_overview(
     manifest: dict[str, Any],
     dataset_files: dict[str, Path],
     trusts: dict[str, str],
+    report: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
+    report_sources = _report_sources(report)
     raw_files = [item for item in manifest.get("raw_files") or [] if isinstance(item, dict)]
     by_url = _latest_fetch_by_url(manifest)
     source_fetch: dict[str, str] = {}
@@ -497,6 +553,19 @@ def build_overview(
         if not isinstance(info, dict):
             continue
         periods = [str(item) for item in (info.get("periods") or [])]
+        rep = report_sources.get(key) or {}
+        notes = list(info.get("notes") or [])
+        if key == "nhs-digital":
+            capped = rep.get("rows_capped")
+            if capped:
+                notes.append(
+                    f"Row cap reached: {int(capped):,} rows were not added, so the "
+                    "published row count is not the full total."
+                )
+            notes.append(
+                "The public OpenPrescribing mirror is a third-party service; its "
+                "future availability is not guaranteed."
+            )
         sources.append(
             {
                 "key": key,
@@ -505,11 +574,16 @@ def build_overview(
                 "status": info.get("status") or "unknown",
                 "rows": int(info.get("rows") or 0),
                 "datasets": int(info.get("datasets") or source_datasets.get(key, 0)),
-                "notes": list(info.get("notes") or []),
+                "notes": notes,
                 "error": info.get("error"),
                 "latest_period": max(periods) if periods else None,
                 "oldest_period": min(periods) if periods else None,
                 "last_fetch": source_fetch.get(key),
+                "license": info.get("license") or rep.get("license"),
+                "method": info.get("method") or rep.get("method"),
+                "row_cap": int(rep["row_cap"]) if rep.get("row_cap") else None,
+                "rows_capped": int(rep["rows_capped"]) if rep.get("rows_capped") else None,
+                "blocked_count": len(rep.get("blocked") or []) if rep else None,
             }
         )
 
@@ -562,6 +636,15 @@ def build_overview(
             "failed": "Failed to parse",
             "empty": "No numeric rows",
         }
+        note_lower = str(dataset["note"] or "").lower()
+        if dataset["status"] == "empty" and "row cap" in note_lower:
+            title = "Downloaded but not parsed: row cap reached"
+        elif dataset["status"] == "empty":
+            title = "No numeric metric columns"
+        elif dataset["status"] == "failed" and "503" in note_lower:
+            title = "Blocked: HTTP 503"
+        else:
+            title = title_map.get(dataset["status"], dataset["status"])
         gaps.append(
             {
                 "kind": dataset["status"],
@@ -571,11 +654,37 @@ def build_overview(
                 "dataset": dataset["dataset"],
                 "period": dataset["period"],
                 "status": dataset["status"],
-                "title": title_map.get(dataset["status"], dataset["status"]),
+                "title": title,
                 "note": dataset["note"],
                 "url": dataset["source_urls"][0] if dataset["source_urls"] else None,
             }
         )
+
+    # A series with no data files has no tidy dataset row, so add it as a gap
+    # from the report's series list. This is how the monthly A&E series appears.
+    for series in (report_sources.get("nhs-digital") or {}).get("series") or []:
+        if not isinstance(series, dict):
+            continue
+        if int(series.get("rows") or 0) == 0 and int(series.get("files_found") or 0) == 0:
+            title = str(series.get("title") or series.get("slug") or "Series")
+            gaps.append(
+                {
+                    "kind": "series_empty",
+                    "source": "nhs-digital",
+                    "source_label": SOURCE_LABELS.get("nhs-digital", "NHS Digital"),
+                    "area": series.get("slug"),
+                    "dataset": title,
+                    "period": series.get("period"),
+                    "status": "not held",
+                    "title": f"No data files: {title}",
+                    "note": (
+                        "The monthly A&E attendances series has no data files on its NHS "
+                        "Digital edition page and points to NHS England. The pipeline found "
+                        "no CSV, XLSX, XLS, ODS or ZIP file links on the latest edition page."
+                    ),
+                    "url": series.get("edition_url") or series.get("series_url"),
+                }
+            )
 
     joins = build_joins(manifest, dataset_files, trusts)
 
@@ -619,6 +728,65 @@ def build_joins(
     trusts: dict[str, str],
 ) -> dict[str, Any]:
     """Test real joins to the atlas trust directory and report failures plainly."""
+
+    # NHS Digital files: check published org codes against atlas trust codes.
+    nd_codes: set[str] = set()
+    nd_matched: set[str] = set()
+    nd_matched_rows = 0
+    nd_rows = 0
+    nd_area_data: dict[str, dict[str, Any]] = {}
+    for entry in manifest.get("dataset_files") or []:
+        if entry.get("source") != "nhs-digital":
+            continue
+        path = dataset_files.get(str(entry.get("path")))
+        if not path:
+            continue
+        area = str(entry.get("area") or "")
+        bucket = nd_area_data.setdefault(
+            area,
+            {"rows": 0, "codes": set(), "matched": set(), "rows_with_matched_code": 0},
+        )
+        bucket["rows"] += int(entry.get("rows") or 0)
+        table = pq.read_table(path, columns=["org_code"])
+        raw_codes = table["org_code"].cast(pa.string()).to_pylist()
+        for raw in raw_codes:
+            nd_rows += 1
+            code = str(raw or "").strip().upper()
+            if not code:
+                continue
+            nd_codes.add(code)
+            bucket["codes"].add(code)
+            if code in trusts:
+                nd_matched.add(code)
+                bucket["matched"].add(code)
+                nd_matched_rows += 1
+                bucket["rows_with_matched_code"] += 1
+    nd_areas = [
+        {
+            "area": area,
+            "rows": int(bucket["rows"]),
+            "codes_in_data": len(bucket["codes"]),
+            "matched": len(bucket["matched"]),
+            "rows_with_matched_code": int(bucket["rows_with_matched_code"]),
+        }
+        for area, bucket in nd_area_data.items()
+        if bucket["matched"]
+    ]
+    nd_areas.sort(key=lambda item: (-item["matched"], item["area"]))
+    nd_unmatched = len(nd_codes) - len(nd_matched)
+    if nd_areas:
+        nd_note = (
+            f"{len(nd_matched)} of {len(nd_codes)} distinct org codes matched an atlas "
+            f"trust across {len(nd_areas)} areas ({nd_matched_rows:,} rows). "
+        )
+        if len(nd_matched) == len(trusts):
+            nd_note += "Every atlas trust appears in the matched codes. "
+        nd_note += (
+            "The other codes are sites, providers or other organisations. The atlas shows "
+            "the join result and does not add these rows into trust totals."
+        )
+    else:
+        nd_note = "No NHS Digital Parquet files in this run."
 
     hcai_files = [
         dataset_files[str(entry["path"])]
@@ -693,6 +861,17 @@ def build_joins(
                 f"trust. {len(hos_unmatched)} codes stayed unmatched."
             ),
         },
+        "nhs_digital": {
+            "source": "nhs-digital",
+            "rows_with_org_code": nd_rows,
+            "codes_in_data": len(nd_codes),
+            "matched": len(nd_matched),
+            "unmatched": nd_unmatched,
+            "rows_with_matched_code": nd_matched_rows,
+            "areas": nd_areas,
+            "method": "Exact match of the published org_code to an atlas trust code. No other code is guessed.",
+            "note": nd_note,
+        },
         "no_trust_join": [
             {
                 "source": "ukhsa",
@@ -709,6 +888,10 @@ def build_joins(
             {
                 "source": "nhsbsa",
                 "reason": "Pharmacy dispensing and flu vaccination rows have ICB, region or contractor names, not a trust code.",
+            },
+            {
+                "source": "nhs-digital",
+                "reason": "Most NHS Digital rows are published by area, provider, ICB or local authority. Only the areas listed under the NHS Digital join carry org codes that match atlas trusts, and their rows are not added into trust totals.",
             },
         ],
     }
@@ -1716,21 +1899,279 @@ def build_nhs_england(manifest: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def build_nhs_digital(
+    manifest: dict[str, Any], report: dict[str, Any] | None = None
+) -> dict[str, Any]:
+    report = report or {}
+    report_sources = _report_sources(report)
+    rep = report_sources.get("nhs-digital") or {}
+    manifest_source = (manifest.get("sources") or {}).get("nhs-digital") or {}
+    raw_files = [item for item in manifest.get("raw_files") or [] if isinstance(item, dict)]
+    by_url = _latest_fetch_by_url(manifest)
+    raw_entries = [raw for raw in raw_files if raw.get("source") == "nhs-digital"]
+    fetched = [str(raw.get("fetched_at")) for raw in raw_entries if raw.get("fetched_at")]
+    last_fetch = max(fetched) if fetched else None
+    report_files = [item for item in rep.get("files") or [] if isinstance(item, dict)]
+    files_by_url = {str(item.get("url")): item for item in report_files if item.get("url")}
+
+    datasets: list[dict[str, Any]] = []
+    status_counts: Counter[str] = Counter()
+    for dataset in manifest.get("datasets") or []:
+        if not isinstance(dataset, dict) or dataset.get("source") != "nhs-digital":
+            continue
+        urls = [str(url) for url in (dataset.get("source_urls") or []) if url]
+        first_url = urls[0] if urls else None
+        status = str(dataset.get("status") or "unknown")
+        status_counts[status] += 1
+        rep_file = files_by_url.get(first_url or "") or {}
+        datasets.append(
+            {
+                "area": dataset.get("area"),
+                "dataset": dataset.get("dataset"),
+                "period": dataset.get("period"),
+                "rows": int(dataset.get("rows") or 0),
+                "metrics": int(dataset.get("metrics") or 0),
+                "status": status,
+                "note": dataset.get("note") or "",
+                "source_urls": urls,
+                "area_url": dataset.get("area_url") or None,
+                "file_name": _file_name_from_url(first_url),
+                "file_bytes": int(rep_file["bytes"]) if rep_file.get("bytes") is not None else None,
+                "last_fetch": _last_fetch_for_dataset(dataset, by_url, raw_files),
+            }
+        )
+    datasets.sort(key=lambda item: (-item["rows"], str(item["area"]), str(item["dataset"])))
+
+    series: list[dict[str, Any]] = []
+    for entry in rep.get("series") or []:
+        if not isinstance(entry, dict):
+            continue
+        slug = str(entry.get("slug") or "")
+        area_datasets = [item for item in datasets if item.get("area") == slug]
+        series_files = [item for item in report_files if item.get("series") == slug]
+        file_statuses = Counter(str(item.get("status") or "unknown") for item in series_files)
+        series.append(
+            {
+                "slug": slug,
+                "title": entry.get("title") or slug,
+                "work_area": entry.get("work_area"),
+                "series_url": entry.get("series_url"),
+                "edition_url": entry.get("edition_url"),
+                "edition_title": entry.get("edition_title"),
+                "period": entry.get("period"),
+                "update_rhythm": entry.get("update_rhythm"),
+                "status": entry.get("status") or "unknown",
+                "rows": int(entry.get("rows") or 0),
+                "files_found": int(entry.get("files_found") or len(series_files)),
+                "notes": list(entry.get("notes") or []),
+                "error": entry.get("error"),
+                "datasets": len(area_datasets),
+                "datasets_with_rows": sum(1 for item in area_datasets if item["status"] == "ok"),
+                "datasets_empty": sum(1 for item in area_datasets if item["status"] == "empty"),
+                "datasets_skipped_oversize": sum(
+                    1 for item in area_datasets if item["status"] == "skipped_oversize"
+                ),
+                "datasets_failed": sum(1 for item in area_datasets if item["status"] == "failed"),
+                "file_statuses": dict(file_statuses),
+                "last_fetch": last_fetch,
+            }
+        )
+    series.sort(key=lambda item: (-item["rows"], str(item["title"])))
+
+    blocked_files: list[dict[str, Any]] = []
+    for item in datasets:
+        if item["status"] != "failed":
+            continue
+        url = item["source_urls"][0] if item["source_urls"] else None
+        file_name = item.get("file_name") or _file_name_from_url(url)
+        note = str(item.get("note") or "")
+        reason = note
+        for blocked in rep.get("blocked") or []:
+            if isinstance(blocked, dict) and blocked.get("url") == url:
+                reason = str(blocked.get("reason") or note)
+                break
+        title = f"{file_name} returned HTTP 503" if "503" in reason else file_name
+        blocked_files.append(
+            {
+                "area": item.get("area"),
+                "dataset": item.get("dataset"),
+                "period": item.get("period"),
+                "file_name": file_name,
+                "title": title,
+                "note": note,
+                "reason": reason,
+                "url": url,
+                "source_url": item.get("area_url"),
+            }
+        )
+
+    oversize: list[dict[str, Any]] = []
+    empty_no_numeric: list[dict[str, Any]] = []
+    row_cap_not_parsed: list[dict[str, Any]] = []
+    for item in datasets:
+        if item["status"] not in ("skipped_oversize", "empty"):
+            continue
+        url = item["source_urls"][0] if item["source_urls"] else None
+        brief = {
+            "area": item.get("area"),
+            "dataset": item.get("dataset"),
+            "period": item.get("period"),
+            "file_name": item.get("file_name") or _file_name_from_url(url),
+            "file_bytes": item.get("file_bytes"),
+            "note": item.get("note") or "",
+            "url": url,
+            "source_url": item.get("area_url"),
+        }
+        if item["status"] == "skipped_oversize":
+            oversize.append(brief)
+        elif "row cap" in str(item.get("note") or "").lower():
+            row_cap_not_parsed.append(brief)
+        else:
+            empty_no_numeric.append(brief)
+
+    series_empty: list[dict[str, Any]] = []
+    for item in series:
+        if item["rows"] != 0:
+            continue
+        slug = str(item.get("slug") or "")
+        files_found = int(item.get("files_found") or 0)
+        if slug == "nhse-ae-attendances-and-emergency-admissions":
+            note = (
+                "The monthly A&E attendances series has no data files on its NHS Digital "
+                "edition page and points to NHS England. The pipeline found no CSV, XLSX, "
+                "XLS, ODS or ZIP file links on the latest edition page."
+            )
+        elif files_found == 0:
+            note = (
+                "This series has no data files on its NHS Digital edition page. The "
+                "pipeline found no CSV, XLSX, XLS, ODS or ZIP file links on the latest "
+                "edition page."
+            )
+        else:
+            note = (
+                f"All {files_found} published files were downloaded but not parsed because "
+                "the source row cap was reached."
+            )
+        series_empty.append(
+            {
+                "slug": slug,
+                "title": item.get("title"),
+                "period": item.get("period"),
+                "files_found": files_found,
+                "note": note,
+                "url": item.get("edition_url") or item.get("series_url"),
+            }
+        )
+
+    rows = int(manifest_source.get("rows") or 0)
+    row_cap = int(rep["row_cap"]) if rep.get("row_cap") else None
+    rows_capped = int(rep["rows_capped"]) if rep.get("rows_capped") else None
+    license_name = manifest_source.get("license") or rep.get("license") or "not held"
+    notes = []
+    if row_cap is not None and rows_capped is not None:
+        notes.append(
+            f"The collection hit its {row_cap:,} row cap for NHS Digital, so {rows_capped:,} "
+            f"rows were not added. The {rows:,} rows shown are not the full total."
+        )
+    else:
+        notes.append(
+            "The published report did not give a row cap figure for NHS Digital. No full "
+            "total is shown."
+        )
+    notes.append(
+        "Discovery and downloads ran through a headless browser against the public "
+        "OpenPrescribing mirror of NHS Digital publications "
+        "(https://nhsd-proxy.openprescribing.net). Direct digital.nhs.uk pages returned "
+        "an interactive Cloudflare challenge from GitHub-hosted runners. No CAPTCHA was "
+        "clicked. The mirror is a third-party service and its future availability is not "
+        "guaranteed."
+    )
+    notes.append(
+        "Recorded source URLs still point at digital.nhs.uk, and data files download "
+        "from files.digital.nhs.uk."
+    )
+    if license_name != "not held":
+        notes.append(f"NHS Digital data is published under the {license_name}.")
+
+    parquet_files = sum(
+        1
+        for entry in manifest.get("dataset_files") or []
+        if entry.get("source") == "nhs-digital"
+    )
+    return {
+        "generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "manifest_run_date": manifest.get("run_date"),
+        "source": {
+            "key": "nhs-digital",
+            "label": SOURCE_LABELS.get("nhs-digital", "NHS Digital"),
+            "long_name": SOURCE_LONG_NAMES.get("nhs-digital", "NHS Digital"),
+            "status": manifest_source.get("status") or "unknown",
+            "rows": rows,
+            "datasets": int(manifest_source.get("datasets") or len(datasets)),
+            "parquet_files": parquet_files,
+            "areas": len({str(item.get("area")) for item in datasets if item.get("area")}),
+            "series_total": len(series),
+            "series_with_rows": sum(1 for item in series if item["rows"] > 0),
+            "series_empty": sum(1 for item in series if item["rows"] == 0),
+            "datasets_with_rows": sum(1 for item in datasets if item["rows"] > 0),
+            "datasets_ok": status_counts.get("ok", 0),
+            "datasets_empty": status_counts.get("empty", 0),
+            "datasets_empty_no_numeric": len(empty_no_numeric),
+            "datasets_row_cap": len(row_cap_not_parsed),
+            "datasets_skipped_oversize": status_counts.get("skipped_oversize", 0),
+            "datasets_failed": status_counts.get("failed", 0),
+            "row_cap": row_cap,
+            "rows_capped": rows_capped,
+            "license": license_name,
+            "license_url": OGL_URL if license_name != "not held" else None,
+            "method": manifest_source.get("method") or rep.get("method"),
+            "update_rhythm": manifest_source.get("update_rhythm") or rep.get("update_rhythm"),
+            "discovery_proxy": rep.get("discovery_proxy"),
+            "browser_requests": rep.get("browser_requests"),
+            "last_fetch": last_fetch,
+            "manifest_run_date": manifest.get("run_date"),
+            "publication_url": rep.get("url")
+            or "https://digital.nhs.uk/data-and-information/publications/statistical",
+            "manifest_url": DEFAULT_MANIFEST_URL,
+            "report_url": DEFAULT_REPORT_URL,
+            "repo_url": REPO_URL,
+        },
+        "notes": notes,
+        "series": series,
+        "datasets": datasets,
+        "gaps": {
+            "blocked": blocked_files,
+            "oversize": oversize,
+            "empty_no_numeric": empty_no_numeric,
+            "row_cap_not_parsed": {
+                "count": len(row_cap_not_parsed),
+                "note": (
+                    "These files were downloaded but not parsed because the pipeline hit "
+                    "the NHS Digital row cap."
+                ),
+            },
+            "series_empty": series_empty,
+        },
+    }
+
+
 def build_all(
     manifest: dict[str, Any],
     dataset_files: dict[str, Path],
     out_dir: Path,
+    report: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Build every site payload and write the JSON files."""
 
     trusts = _trust_directory()
     payloads = {
-        "overview": build_overview(manifest, dataset_files, trusts),
+        "overview": build_overview(manifest, dataset_files, trusts, report),
         "ukhsa": build_ukhsa(manifest, dataset_files),
         "fingertips": build_fingertips(manifest, dataset_files),
         "ons": build_ons(manifest, dataset_files),
         "nhsbsa": build_nhsbsa(manifest, dataset_files),
         "nhs-england": build_nhs_england(manifest),
+        "nhs-digital": build_nhs_digital(manifest, report),
     }
     out_dir.mkdir(parents=True, exist_ok=True)
     for name, payload in payloads.items():
@@ -1766,6 +2207,15 @@ def main(argv: list[str] | None = None) -> int:
     if args.check_only:
         return 0
 
+    try:
+        report = _read_report(args.manifest)
+    except ReportSchemaError as exc:
+        print(f"REPORT SCHEMA ERROR: {exc}", file=sys.stderr)
+        return 2
+    except Exception as exc:
+        print(f"ERROR: could not read the published report: {exc}", file=sys.stderr)
+        return 1
+
     base_url = args.base_url or _base_url_from_manifest(args.manifest)
     cache_dir = Path(args.cache)
     try:
@@ -1774,7 +2224,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"DOWNLOAD ERROR: {exc}", file=sys.stderr)
         return 3
 
-    payloads = build_all(manifest, files, Path(args.out))
+    payloads = build_all(manifest, files, Path(args.out), report)
     for name, payload in payloads.items():
         size = (Path(args.out) / f"{name}.json").stat().st_size
         print(f"Wrote {name}.json ({size:,} bytes)")

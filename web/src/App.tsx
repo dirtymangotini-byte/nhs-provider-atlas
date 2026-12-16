@@ -57,6 +57,7 @@ import { PublishedDataPage } from './pages/PublishedDataPage';
 import { PublishedFingertipsPage } from './pages/PublishedFingertipsPage';
 import { PublishedNhsbsaPage } from './pages/PublishedNhsbsaPage';
 import { PublishedNhsEnglandPage } from './pages/PublishedNhsEnglandPage';
+import { PublishedNhsDigitalPage } from './pages/PublishedNhsDigitalPage';
 import { PublishedOnsPage } from './pages/PublishedOnsPage';
 import { PublishedUkhsaPage } from './pages/PublishedUkhsaPage';
 import { ProviderPage } from './pages/ProviderPage';
@@ -130,6 +131,7 @@ export function App() {
         <Route path="published/ons" element={<PublishedOnsPage />} />
         <Route path="published/nhsbsa" element={<PublishedNhsbsaPage />} />
         <Route path="published/nhs-england" element={<PublishedNhsEnglandPage />} />
+        <Route path="published/nhs-digital" element={<PublishedNhsDigitalPage />} />
         <Route path="gaps" element={<GapsPage />} />
         <Route path="community" element={<CommunityPage />} />
         <Route path="compare" element={<ComparePage />} />
