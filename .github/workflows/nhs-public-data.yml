@@ -1,0 +1,136 @@
+name: Monthly published data refresh
+
+on:
+  schedule:
+    # 09:00 UTC on the 15th: after the separate pipeline publishes its monthly
+    # manifest and after the NHS England statistics ingest starts at 06:00 UTC.
+    - cron: "0 9 15 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+concurrency:
+  group: nhs-public-data-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install the Python package
+        run: pip install -e .
+
+      - name: Restore the Parquet cache
+        uses: actions/cache@v4
+        with:
+          path: data/cache/nhs-public-data
+          key: nhs-public-parquet-${{ github.run_id }}
+          restore-keys: |
+            nhs-public-parquet-
+
+      - name: Read the manifest and build the site files
+        id: load
+        run: |
+          set +e
+          python -m atlas.ingest.nhs_public_data \
+            --out samples/public/data/nhs-public \
+            --cache data/cache/nhs-public-data > /tmp/nhs-public.log 2>&1
+          code=$?
+          cat /tmp/nhs-public.log
+          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+          set -e
+          if [ "$code" -eq 2 ]; then
+            echo "::error::Manifest schema changed. The loader stopped before writing new files. Update atlas/ingest/nhs_public_data.py and tests/test_nhs_public_data.py."
+          elif [ "$code" -ne 0 ]; then
+            echo "::error::Published data loader failed with exit code $code."
+          fi
+
+      - name: Add the run report to the job summary
+        if: always()
+        run: |
+          {
+            echo "# Published data refresh"
+            echo
+            echo "- Workflow run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+            echo "- Loader exit code: ${{ steps.load.outputs.exit_code }}"
+            echo
+            echo '```'
+            tail -n 80 /tmp/nhs-public.log || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit the refreshed site files to main when they change
+        id: commit
+        if: steps.load.outputs.exit_code == '0'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add samples/public/data/nhs-public
+          if git diff --cached --quiet; then
+            echo "No change to the published data files; nothing to commit."
+            echo "committed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git commit -m "Refresh the published data pages ($(date -u +%Y-%m-%d))"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          echo "committed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Start the Pages build
+        if: steps.commit.outputs.committed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main
+
+      - name: Open an issue for a failed refresh
+        if: steps.load.outputs.exit_code != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          body=/tmp/nhs-public-issue.md
+          {
+            echo "The monthly published data refresh stopped with exit code ${{ steps.load.outputs.exit_code }}."
+            echo
+            echo "- Workflow run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+            echo "- Manifest: https://raw.githubusercontent.com/dirtymangotini-byte/nhs-public-data/main/data/manifest.json"
+            echo
+            echo "## Loader output"
+            echo
+            echo '```'
+            tail -n 80 /tmp/nhs-public.log || true
+            echo '```'
+            echo
+            if [ "${{ steps.load.outputs.exit_code }}" = "2" ]; then
+              echo "The manifest schema changed. The site files were left unchanged so no bad data is published. Update atlas/ingest/nhs_public_data.py and tests/test_nhs_public_data.py to match the new manifest."
+            else
+              echo "The site files were left unchanged. Check the workflow log and the manifest in the nhs-public-data repository."
+            fi
+          } > "$body"
+          title="Published data refresh failed ($(date -u +%Y-%m-%d))"
+          existing=$(gh issue list --state open --search "Published data refresh failed in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body-file "$body"
+            echo "Commented on issue #$existing"
+          else
+            gh issue create --title "$title" --body-file "$body"
+          fi
+
+      - name: Fail the job when the refresh needs attention
+        if: steps.load.outputs.exit_code != '0'
+        run: |
+          echo "::error::Published data refresh failed with exit code ${{ steps.load.outputs.exit_code }}. The site files were left unchanged. See the job log and the open issue."
+          exit 1

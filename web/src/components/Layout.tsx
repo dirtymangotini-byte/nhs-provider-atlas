@@ -59,6 +59,17 @@ const NAV_GROUPS = [
     ],
   },
   {
+    title: 'Published data',
+    links: [
+      ['All published data', '/published'],
+      ['UKHSA health', '/published/ukhsa'],
+      ['Fingertips profiles', '/published/fingertips'],
+      ['ONS mortality', '/published/ons'],
+      ['NHSBSA prescribing', '/published/nhsbsa'],
+      ['NHS England series', '/published/nhs-england'],
+    ],
+  },
+  {
     title: 'Reference',
     links: [
       ['Metrics', '/metrics'],

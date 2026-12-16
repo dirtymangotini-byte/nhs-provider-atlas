@@ -53,6 +53,12 @@ import { ExceptionDetailPage } from './pages/ExceptionDetailPage';
 import { ExceptionsPage } from './pages/ExceptionsPage';
 import { ExplorePage } from './pages/ExplorePage';
 import { PostcodePage } from './pages/PostcodePage';
+import { PublishedDataPage } from './pages/PublishedDataPage';
+import { PublishedFingertipsPage } from './pages/PublishedFingertipsPage';
+import { PublishedNhsbsaPage } from './pages/PublishedNhsbsaPage';
+import { PublishedNhsEnglandPage } from './pages/PublishedNhsEnglandPage';
+import { PublishedOnsPage } from './pages/PublishedOnsPage';
+import { PublishedUkhsaPage } from './pages/PublishedUkhsaPage';
 import { ProviderPage } from './pages/ProviderPage';
 import { SignalsPage } from './pages/SignalsPage';
 import { SourceHealthPage } from './pages/SourceHealthPage';
@@ -118,6 +124,12 @@ export function App() {
         <Route path="freshness" element={<FreshnessPage />} />
         <Route path="source-health" element={<SourceHealthPage />} />
         <Route path="statistics" element={<StatisticsPage />} />
+        <Route path="published" element={<PublishedDataPage />} />
+        <Route path="published/ukhsa" element={<PublishedUkhsaPage />} />
+        <Route path="published/fingertips" element={<PublishedFingertipsPage />} />
+        <Route path="published/ons" element={<PublishedOnsPage />} />
+        <Route path="published/nhsbsa" element={<PublishedNhsbsaPage />} />
+        <Route path="published/nhs-england" element={<PublishedNhsEnglandPage />} />
         <Route path="gaps" element={<GapsPage />} />
         <Route path="community" element={<CommunityPage />} />
         <Route path="compare" element={<ComparePage />} />

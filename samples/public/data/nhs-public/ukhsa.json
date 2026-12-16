@@ -1,0 +1,2000 @@
+{
+  "generated": "2026-12-16T01:10:17+00:00",
+  "manifest_run_date": "2026-12-16T00:51:40Z",
+  "healthcare_infections": {
+    "area": "healthcare-associated-infections",
+    "dataset": "ukhsa-hcai-monthly",
+    "period": "October 2026",
+    "collections": [
+      "C. difficile",
+      "E. coli",
+      "Klebsiella spp",
+      "MRSA",
+      "MSSA",
+      "Pseudomonas aeruginosa"
+    ],
+    "monthly": [
+      {
+        "period": "2025-10",
+        "label": "October 2025",
+        "collections": [
+          {
+            "name": "C. difficile",
+            "value": 1558.0
+          },
+          {
+            "name": "E. coli",
+            "value": 3859.0
+          },
+          {
+            "name": "Klebsiella spp",
+            "value": 1218.0
+          },
+          {
+            "name": "MRSA",
+            "value": 88.0
+          },
+          {
+            "name": "MSSA",
+            "value": 1235.0
+          },
+          {
+            "name": "Pseudomonas aeruginosa",
+            "value": 423.0
+          }
+        ]
+      },
+      {
+        "period": "2025-11",
+        "label": "November 2025",
+        "collections": [
+          {
+            "name": "C. difficile",
+            "value": 1338.0
+          },
+          {
+            "name": "E. coli",
+            "value": 3609.0
+          },
+          {
+            "name": "Klebsiella spp",
+            "value": 1185.0
+          },
+          {
+            "name": "MRSA",
+            "value": 101.0
+          },
+          {
+            "name": "MSSA",
+            "value": 1128.0
+          },
+          {
+            "name": "Pseudomonas aeruginosa",
+            "value": 420.0
+          }
+        ]
+      },
+      {
+        "period": "2025-12",
+        "label": "December 2025",
+        "collections": [
+          {
+            "name": "C. difficile",
+            "value": 1241.0
+          },
+          {
+            "name": "E. coli",
+            "value": 3529.0
+          },
+          {
+            "name": "Klebsiella spp",
+            "value": 1166.0
+          },
+          {
+            "name": "MRSA",
+            "value": 82.0
+          },
+          {
+            "name": "MSSA",
+            "value": 1172.0
+          },
+          {
+            "name": "Pseudomonas aeruginosa",
+            "value": 416.0
+          }
+        ]
+      },
+      {
+        "period": "2026-01",
+        "label": "January 2026",
+        "collections": [
+          {
+            "name": "C. difficile",
+            "value": 1336.0
+          },
+          {
+            "name": "E. coli",
+            "value": 3482.0
+          },
+          {
+            "name": "Klebsiella spp",
+            "value": 1131.0
+          },
+          {
+            "name": "MRSA",
+            "value": 113.0
+          },
+          {
+            "name": "MSSA",
+            "value": 1241.0
+          },
+          {
+            "name": "Pseudomonas aeruginosa",
+            "value": 362.0
+          }
+        ]
+      },
+      {
+        "period": "2026-02",
+        "label": "February 2026",
+        "collections": [
+          {
+            "name": "C. difficile",
+            "value": 1217.0
+          },
+          {
+            "name": "E. coli",
+            "value": 3278.0
+          },
+          {
+            "name": "Klebsiella spp",
+            "value": 1017.0
+          },
+          {
+            "name": "MRSA",
+            "value": 98.0
+          },
+          {
+            "name": "MSSA",
+            "value": 1079.0
+          },
+          {
+            "name": "Pseudomonas aeruginosa",
+            "value": 343.0
+          }
+        ]
+      },
+      {
+        "period": "2026-03",
+        "label": "March 2026",
+        "collections": [
+          {
+            "name": "C. difficile",
+            "value": 1424.0
+          },
+          {
+            "name": "E. coli",
+            "value": 3702.0
+          },
+          {
+            "name": "Klebsiella spp",
+            "value": 1154.0
+          },
+          {
+            "name": "MRSA",
+            "value": 89.0
+          },
+          {
+            "name": "MSSA",
+            "value": 1142.0
+          },
+          {
+            "name": "Pseudomonas aeruginosa",
+            "value": 358.0
+          }
+        ]
+      },
+      {
+        "period": "2026-04",
+        "label": "April 2026",
+        "collections": [
+          {
+            "name": "C. difficile",
+            "value": 1440.0
+          },
+          {
+            "name": "E. coli",
+            "value": 3683.0
+          },
+          {
+            "name": "Klebsiella spp",
+            "value": 1107.0
+          },
+          {
+            "name": "MRSA",
+            "value": 68.0
+          },
+          {
+            "name": "MSSA",
+            "value": 1152.0
+          },
+          {
+            "name": "Pseudomonas aeruginosa",
+            "value": 310.0
+          }
+        ]
+      },
+      {
+        "period": "2026-05",
+        "label": "May 2026",
+        "collections": [
+          {
+            "name": "C. difficile",
+            "value": 1357.0
+          },
+          {
+            "name": "E. coli",
+            "value": 3919.0
+          },
+          {
+            "name": "Klebsiella spp",
+            "value": 1145.0
+          },
+          {
+            "name": "MRSA",
+            "value": 107.0
+          },
+          {
+            "name": "MSSA",
+            "value": 1168.0
+          },
+          {
+            "name": "Pseudomonas aeruginosa",
+            "value": 372.0
+          }
+        ]
+      },
+      {
+        "period": "2026-06",
+        "label": "June 2026",
+        "collections": [
+          {
+            "name": "C. difficile",
+            "value": 1506.0
+          },
+          {
+            "name": "E. coli",
+            "value": 3854.0
+          },
+          {
+            "name": "Klebsiella spp",
+            "value": 1276.0
+          },
+          {
+            "name": "MRSA",
+            "value": 91.0
+          },
+          {
+            "name": "MSSA",
+            "value": 1188.0
+          },
+          {
+            "name": "Pseudomonas aeruginosa",
+            "value": 373.0
+          }
+        ]
+      },
+      {
+        "period": "2026-07",
+        "label": "July 2026",
+        "collections": [
+          {
+            "name": "C. difficile",
+            "value": 1650.0
+          },
+          {
+            "name": "E. coli",
+            "value": 4308.0
+          },
+          {
+            "name": "Klebsiella spp",
+            "value": 1339.0
+          },
+          {
+            "name": "MRSA",
+            "value": 88.0
+          },
+          {
+            "name": "MSSA",
+            "value": 1198.0
+          },
+          {
+            "name": "Pseudomonas aeruginosa",
+            "value": 444.0
+          }
+        ]
+      },
+      {
+        "period": "2026-08",
+        "label": "August 2026",
+        "collections": [
+          {
+            "name": "C. difficile",
+            "value": 1584.0
+          },
+          {
+            "name": "E. coli",
+            "value": 4172.0
+          },
+          {
+            "name": "Klebsiella spp",
+            "value": 1328.0
+          },
+          {
+            "name": "MRSA",
+            "value": 112.0
+          },
+          {
+            "name": "MSSA",
+            "value": 1232.0
+          },
+          {
+            "name": "Pseudomonas aeruginosa",
+            "value": 453.0
+          }
+        ]
+      },
+      {
+        "period": "2026-09",
+        "label": "September 2026",
+        "collections": [
+          {
+            "name": "C. difficile",
+            "value": 1592.0
+          },
+          {
+            "name": "E. coli",
+            "value": 3871.0
+          },
+          {
+            "name": "Klebsiella spp",
+            "value": 1415.0
+          },
+          {
+            "name": "MRSA",
+            "value": 94.0
+          },
+          {
+            "name": "MSSA",
+            "value": 1154.0
+          },
+          {
+            "name": "Pseudomonas aeruginosa",
+            "value": 430.0
+          }
+        ]
+      },
+      {
+        "period": "2026-10",
+        "label": "October 2026",
+        "collections": [
+          {
+            "name": "C. difficile",
+            "value": 1518.0
+          },
+          {
+            "name": "E. coli",
+            "value": 3741.0
+          },
+          {
+            "name": "Klebsiella spp",
+            "value": 1435.0
+          },
+          {
+            "name": "MRSA",
+            "value": 76.0
+          },
+          {
+            "name": "MSSA",
+            "value": 1155.0
+          },
+          {
+            "name": "Pseudomonas aeruginosa",
+            "value": 416.0
+          }
+        ]
+      }
+    ],
+    "series_note": "The national workbook labels its month columns in Table_1 and its organism rows in Table_2. The loader matches both tables on the set of six published values for each month and does not guess a row.",
+    "source": {
+      "source_urls": [
+        "https://assets.publishing.service.gov.uk/media/6b0726adc49f083f621bd70b/E-coli-monthly-table-2026-october.ods",
+        "https://assets.publishing.service.gov.uk/media/6b0726bf091d49d03c56c071/Klebsiella-monthly-table-2026-october.ods",
+        "https://assets.publishing.service.gov.uk/media/6b0726cf1467fac8f01bd719/P-aeruginosa-monthly-table-2026-october.ods",
+        "https://assets.publishing.service.gov.uk/media/6b0726de091d49d03c56c072/MRSA-monthly-table-2026-october.ods",
+        "https://assets.publishing.service.gov.uk/media/6b0726fa091d49d03c56c073/MSSA-monthly-table-2026-october.ods",
+        "https://assets.publishing.service.gov.uk/media/6b0727101467fac8f01bd71a/CDI-monthly-table-2026-october.ods"
+      ],
+      "fetched_at": "2026-12-16T00:49:27Z"
+    },
+    "trust_join": {
+      "source": "ukhsa",
+      "area": "healthcare-associated-infections",
+      "rows_with_trust_code": 63973,
+      "codes_in_data": 133,
+      "matched": 133,
+      "unmatched": [],
+      "method": "Exact match of the published ODS trust code to an atlas trust file.",
+      "note": "The UKHSA infection rows carry trust codes. All trust codes in this run matched an atlas trust. The trust rows repeat one period label for several months, so the atlas shows the join and does not add them into a trust total."
+    },
+    "note": "National total cases are counts of reported cases for six organism collections. The latest month in this run is shown first. The workbook hold monthly rows without a month column in the tidy repeat, so the loader only shows the series when the month labels and values match exactly."
+  },
+  "notifiable_diseases": {
+    "area": "notifiable-diseases",
+    "dataset": "ukhsa-notifiable-diseases-52-weeks",
+    "period": "2025",
+    "regions": [
+      "EAST MIDLANDS",
+      "EASTERN",
+      "LONDON",
+      "NORTH EAST",
+      "NORTH WEST",
+      "SOUTH EAST",
+      "SOUTH WEST",
+      "WALES",
+      "WEST MIDLANDS",
+      "YORKSHIRE & HUMBERSIDE"
+    ],
+    "diseases": [
+      "Acute Meningitis",
+      "Acute infectious hepatitis",
+      "COVID-19",
+      "Cholera",
+      "Enteric fever (typhoid or paratyphoid fever)",
+      "Food poisoning",
+      "Infectious bloody diarrhoea",
+      "Invasive group A streptococcal disease",
+      "Legionnaires' Disease",
+      "Malaria",
+      "Measles",
+      "Mumps",
+      "Other",
+      "Rubella",
+      "Scarlet fever",
+      "Tetanus",
+      "Tuberculosis",
+      "Typhus fever",
+      "Viral haemorrhagic fever",
+      "Whooping cough"
+    ],
+    "rows": [
+      {
+        "region": "EAST MIDLANDS",
+        "metric": "Food poisoning",
+        "value": 17.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "EAST MIDLANDS",
+        "metric": "Legionnaires' Disease",
+        "value": 1.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "EAST MIDLANDS",
+        "metric": "Measles",
+        "value": 3.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "EAST MIDLANDS",
+        "metric": "Mumps",
+        "value": 6.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "EAST MIDLANDS",
+        "metric": "Scarlet fever",
+        "value": 11.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "EAST MIDLANDS",
+        "metric": "Tuberculosis",
+        "value": 2.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "EAST MIDLANDS",
+        "metric": "Whooping cough",
+        "value": 8.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "EASTERN",
+        "metric": "Acute infectious hepatitis",
+        "value": 1.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "EASTERN",
+        "metric": "Food poisoning",
+        "value": 15.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "EASTERN",
+        "metric": "Infectious bloody diarrhoea",
+        "value": 1.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "EASTERN",
+        "metric": "Measles",
+        "value": 4.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "EASTERN",
+        "metric": "Mumps",
+        "value": 7.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "EASTERN",
+        "metric": "Scarlet fever",
+        "value": 29.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "EASTERN",
+        "metric": "Tuberculosis",
+        "value": 10.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "EASTERN",
+        "metric": "Whooping cough",
+        "value": 4.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "LONDON",
+        "metric": "Acute infectious hepatitis",
+        "value": 1.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "LONDON",
+        "metric": "Enteric fever (typhoid or paratyphoid fever)",
+        "value": 2.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "LONDON",
+        "metric": "Food poisoning",
+        "value": 13.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "LONDON",
+        "metric": "Infectious bloody diarrhoea",
+        "value": 5.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "LONDON",
+        "metric": "Invasive group A streptococcal disease",
+        "value": 5.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "LONDON",
+        "metric": "Malaria",
+        "value": 1.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "LONDON",
+        "metric": "Measles",
+        "value": 8.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "LONDON",
+        "metric": "Mumps",
+        "value": 4.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "LONDON",
+        "metric": "Scarlet fever",
+        "value": 23.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "LONDON",
+        "metric": "Tuberculosis",
+        "value": 37.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "LONDON",
+        "metric": "Whooping cough",
+        "value": 14.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "NORTH EAST",
+        "metric": "Acute infectious hepatitis",
+        "value": 2.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "NORTH EAST",
+        "metric": "Enteric fever (typhoid or paratyphoid fever)",
+        "value": 1.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "NORTH EAST",
+        "metric": "Food poisoning",
+        "value": 16.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "NORTH EAST",
+        "metric": "Invasive group A streptococcal disease",
+        "value": 2.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "NORTH EAST",
+        "metric": "Legionnaires' Disease",
+        "value": 1.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "NORTH EAST",
+        "metric": "Measles",
+        "value": 2.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "NORTH EAST",
+        "metric": "Mumps",
+        "value": 7.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "NORTH EAST",
+        "metric": "Scarlet fever",
+        "value": 39.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "NORTH EAST",
+        "metric": "Tuberculosis",
+        "value": 13.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "NORTH EAST",
+        "metric": "Whooping cough",
+        "value": 2.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "NORTH WEST",
+        "metric": "Acute infectious hepatitis",
+        "value": 1.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "NORTH WEST",
+        "metric": "Food poisoning",
+        "value": 32.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "NORTH WEST",
+        "metric": "Measles",
+        "value": 9.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "NORTH WEST",
+        "metric": "Mumps",
+        "value": 8.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "NORTH WEST",
+        "metric": "Scarlet fever",
+        "value": 13.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "NORTH WEST",
+        "metric": "Tetanus",
+        "value": 1.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "NORTH WEST",
+        "metric": "Tuberculosis",
+        "value": 11.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "NORTH WEST",
+        "metric": "Whooping cough",
+        "value": 7.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "SOUTH EAST",
+        "metric": "Food poisoning",
+        "value": 39.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "SOUTH EAST",
+        "metric": "Infectious bloody diarrhoea",
+        "value": 3.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "SOUTH EAST",
+        "metric": "Measles",
+        "value": 3.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "SOUTH EAST",
+        "metric": "Mumps",
+        "value": 14.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "SOUTH EAST",
+        "metric": "Other",
+        "value": 5.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "SOUTH EAST",
+        "metric": "Scarlet fever",
+        "value": 15.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "SOUTH EAST",
+        "metric": "Tuberculosis",
+        "value": 13.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "SOUTH EAST",
+        "metric": "Viral haemorrhagic fever",
+        "value": 1.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "SOUTH EAST",
+        "metric": "Whooping cough",
+        "value": 8.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "SOUTH WEST",
+        "metric": "Acute infectious hepatitis",
+        "value": 1.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "SOUTH WEST",
+        "metric": "Food poisoning",
+        "value": 6.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "SOUTH WEST",
+        "metric": "Infectious bloody diarrhoea",
+        "value": 1.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "SOUTH WEST",
+        "metric": "Invasive group A streptococcal disease",
+        "value": 1.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "SOUTH WEST",
+        "metric": "Measles",
+        "value": 1.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "SOUTH WEST",
+        "metric": "Mumps",
+        "value": 4.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "SOUTH WEST",
+        "metric": "Scarlet fever",
+        "value": 24.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "SOUTH WEST",
+        "metric": "Tuberculosis",
+        "value": 4.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "SOUTH WEST",
+        "metric": "Whooping cough",
+        "value": 4.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "WALES",
+        "metric": "Food poisoning",
+        "value": 1.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "WALES",
+        "metric": "Invasive group A streptococcal disease",
+        "value": 1.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "WALES",
+        "metric": "Measles",
+        "value": 7.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "WALES",
+        "metric": "Mumps",
+        "value": 5.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "WALES",
+        "metric": "Scarlet fever",
+        "value": 34.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "WALES",
+        "metric": "Tuberculosis",
+        "value": 1.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "WALES",
+        "metric": "Whooping cough",
+        "value": 10.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "WEST MIDLANDS",
+        "metric": "COVID-19",
+        "value": 1.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "WEST MIDLANDS",
+        "metric": "Food poisoning",
+        "value": 24.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "WEST MIDLANDS",
+        "metric": "Infectious bloody diarrhoea",
+        "value": 2.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "WEST MIDLANDS",
+        "metric": "Invasive group A streptococcal disease",
+        "value": 1.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "WEST MIDLANDS",
+        "metric": "Measles",
+        "value": 6.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "WEST MIDLANDS",
+        "metric": "Mumps",
+        "value": 8.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "WEST MIDLANDS",
+        "metric": "Rubella",
+        "value": 1.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "WEST MIDLANDS",
+        "metric": "Scarlet fever",
+        "value": 17.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "WEST MIDLANDS",
+        "metric": "Tuberculosis",
+        "value": 11.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "WEST MIDLANDS",
+        "metric": "Whooping cough",
+        "value": 5.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "YORKSHIRE & HUMBERSIDE",
+        "metric": "Acute Meningitis",
+        "value": 1.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "YORKSHIRE & HUMBERSIDE",
+        "metric": "Cholera",
+        "value": 1.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "YORKSHIRE & HUMBERSIDE",
+        "metric": "Food poisoning",
+        "value": 14.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "YORKSHIRE & HUMBERSIDE",
+        "metric": "Infectious bloody diarrhoea",
+        "value": 2.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "YORKSHIRE & HUMBERSIDE",
+        "metric": "Invasive group A streptococcal disease",
+        "value": 2.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "YORKSHIRE & HUMBERSIDE",
+        "metric": "Measles",
+        "value": 6.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "YORKSHIRE & HUMBERSIDE",
+        "metric": "Mumps",
+        "value": 9.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "YORKSHIRE & HUMBERSIDE",
+        "metric": "Scarlet fever",
+        "value": 32.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "YORKSHIRE & HUMBERSIDE",
+        "metric": "Tuberculosis",
+        "value": 7.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "YORKSHIRE & HUMBERSIDE",
+        "metric": "Typhus fever",
+        "value": 1.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "YORKSHIRE & HUMBERSIDE",
+        "metric": "Whooping cough",
+        "value": 4.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      }
+    ],
+    "grand_totals": [
+      {
+        "region": "EAST MIDLANDS",
+        "value": 48.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "EASTERN",
+        "value": 71.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "LONDON",
+        "value": 113.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "NORTH EAST",
+        "value": 85.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "NORTH WEST",
+        "value": 82.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "SOUTH EAST",
+        "value": 101.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "SOUTH WEST",
+        "value": 46.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "WALES",
+        "value": 59.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "WEST MIDLANDS",
+        "value": 76.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      },
+      {
+        "region": "YORKSHIRE & HUMBERSIDE",
+        "value": 79.0,
+        "period": "2025",
+        "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
+        "fetched_at": "2026-12-16T00:49:55Z"
+      }
+    ],
+    "source": {
+      "source_urls": [
+        "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls"
+      ],
+      "fetched_at": "2026-12-16T00:49:55Z"
+    },
+    "note": "Counts from the Statutory notifiable diseases sheet by UK region. A missing cell stays missing; it is not shown as zero. These rows have a region name and no trust or provider code, so no trust join is possible."
+  },
+  "vaccines": {
+    "menacwy": {
+      "area": "vaccine-coverage-menacwy",
+      "period": "2025-08",
+      "metrics": [
+        "Year 10 Dose 1 coverage (%)",
+        "Year 9 Dose 1 coverage (%)"
+      ],
+      "areas": [
+        "East of England",
+        "England",
+        "London",
+        "Midlands",
+        "North East and Yorkshire",
+        "North West",
+        "South East",
+        "South West"
+      ],
+      "rows": [
+        {
+          "area": "London",
+          "metric": "Year 9 Dose 1 coverage (%)",
+          "value": 66.6332858298348,
+          "period": "2025-08",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979f60c5da1fd4ddea98cb3/hpr0126-menacwy-vc-data-tables.xlsx",
+          "fetched_at": "2026-12-16T00:50:02Z"
+        },
+        {
+          "area": "London",
+          "metric": "Year 10 Dose 1 coverage (%)",
+          "value": 64.8896739445184,
+          "period": "2025-08",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979f60c5da1fd4ddea98cb3/hpr0126-menacwy-vc-data-tables.xlsx",
+          "fetched_at": "2026-12-16T00:50:02Z"
+        },
+        {
+          "area": "South East",
+          "metric": "Year 9 Dose 1 coverage (%)",
+          "value": 78.4686387992173,
+          "period": "2025-08",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979f60c5da1fd4ddea98cb3/hpr0126-menacwy-vc-data-tables.xlsx",
+          "fetched_at": "2026-12-16T00:50:02Z"
+        },
+        {
+          "area": "South East",
+          "metric": "Year 10 Dose 1 coverage (%)",
+          "value": 80.0276822414227,
+          "period": "2025-08",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979f60c5da1fd4ddea98cb3/hpr0126-menacwy-vc-data-tables.xlsx",
+          "fetched_at": "2026-12-16T00:50:02Z"
+        },
+        {
+          "area": "South West",
+          "metric": "Year 9 Dose 1 coverage (%)",
+          "value": 71.9539186978458,
+          "period": "2025-08",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979f60c5da1fd4ddea98cb3/hpr0126-menacwy-vc-data-tables.xlsx",
+          "fetched_at": "2026-12-16T00:50:02Z"
+        },
+        {
+          "area": "South West",
+          "metric": "Year 10 Dose 1 coverage (%)",
+          "value": 74.8861399652314,
+          "period": "2025-08",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979f60c5da1fd4ddea98cb3/hpr0126-menacwy-vc-data-tables.xlsx",
+          "fetched_at": "2026-12-16T00:50:02Z"
+        },
+        {
+          "area": "East of England",
+          "metric": "Year 9 Dose 1 coverage (%)",
+          "value": 77.8102172934673,
+          "period": "2025-08",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979f60c5da1fd4ddea98cb3/hpr0126-menacwy-vc-data-tables.xlsx",
+          "fetched_at": "2026-12-16T00:50:02Z"
+        },
+        {
+          "area": "East of England",
+          "metric": "Year 10 Dose 1 coverage (%)",
+          "value": 83.0123747790218,
+          "period": "2025-08",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979f60c5da1fd4ddea98cb3/hpr0126-menacwy-vc-data-tables.xlsx",
+          "fetched_at": "2026-12-16T00:50:02Z"
+        },
+        {
+          "area": "Midlands",
+          "metric": "Year 9 Dose 1 coverage (%)",
+          "value": 73.2406170980481,
+          "period": "2025-08",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979f60c5da1fd4ddea98cb3/hpr0126-menacwy-vc-data-tables.xlsx",
+          "fetched_at": "2026-12-16T00:50:02Z"
+        },
+        {
+          "area": "Midlands",
+          "metric": "Year 10 Dose 1 coverage (%)",
+          "value": 74.4756824508475,
+          "period": "2025-08",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979f60c5da1fd4ddea98cb3/hpr0126-menacwy-vc-data-tables.xlsx",
+          "fetched_at": "2026-12-16T00:50:02Z"
+        },
+        {
+          "area": "North East and Yorkshire",
+          "metric": "Year 9 Dose 1 coverage (%)",
+          "value": 74.1430389214286,
+          "period": "2025-08",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979f60c5da1fd4ddea98cb3/hpr0126-menacwy-vc-data-tables.xlsx",
+          "fetched_at": "2026-12-16T00:50:02Z"
+        },
+        {
+          "area": "North East and Yorkshire",
+          "metric": "Year 10 Dose 1 coverage (%)",
+          "value": 75.045331357601,
+          "period": "2025-08",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979f60c5da1fd4ddea98cb3/hpr0126-menacwy-vc-data-tables.xlsx",
+          "fetched_at": "2026-12-16T00:50:02Z"
+        },
+        {
+          "area": "North West",
+          "metric": "Year 9 Dose 1 coverage (%)",
+          "value": 66.4625695550545,
+          "period": "2025-08",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979f60c5da1fd4ddea98cb3/hpr0126-menacwy-vc-data-tables.xlsx",
+          "fetched_at": "2026-12-16T00:50:02Z"
+        },
+        {
+          "area": "North West",
+          "metric": "Year 10 Dose 1 coverage (%)",
+          "value": 73.7794884266847,
+          "period": "2025-08",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979f60c5da1fd4ddea98cb3/hpr0126-menacwy-vc-data-tables.xlsx",
+          "fetched_at": "2026-12-16T00:50:02Z"
+        },
+        {
+          "area": "England",
+          "metric": "Year 9 Dose 1 coverage (%)",
+          "value": 72.8087627415162,
+          "period": "2025-08",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979f60c5da1fd4ddea98cb3/hpr0126-menacwy-vc-data-tables.xlsx",
+          "fetched_at": "2026-12-16T00:50:02Z"
+        },
+        {
+          "area": "England",
+          "metric": "Year 10 Dose 1 coverage (%)",
+          "value": 75.0577539205216,
+          "period": "2025-08",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979f60c5da1fd4ddea98cb3/hpr0126-menacwy-vc-data-tables.xlsx",
+          "fetched_at": "2026-12-16T00:50:02Z"
+        }
+      ],
+      "source": {
+        "source_urls": [
+          "https://assets.publishing.service.gov.uk/media/6979f60c5da1fd4ddea98cb3/hpr0126-menacwy-vc-data-tables.xlsx"
+        ],
+        "fetched_at": "2026-12-16T00:50:02Z"
+      },
+      "note": "Published values are percentages for NHS England regions. The file also holds local authority and ICB rows. It has no trust or provider code, so no trust join is possible."
+    },
+    "tdipv": {
+      "area": "vaccine-coverage-td-ipv",
+      "period": "2025-08",
+      "metrics": [
+        "Year 10 Dose 1 coverage (%)",
+        "Year 9 Dose 1 coverage (%)"
+      ],
+      "areas": [
+        "East of England",
+        "England",
+        "London",
+        "Midlands",
+        "North East and Yorkshire",
+        "North West",
+        "South East",
+        "South West"
+      ],
+      "rows": [
+        {
+          "area": "London",
+          "metric": "Year 9 Dose 1 coverage (%)",
+          "value": 66.7141701652351,
+          "period": "2025-08",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979f6ebd6ab92f1d3a4d73b/hpr0126-tdipv-vc-data-tables.xlsx",
+          "fetched_at": "2026-12-16T00:50:00Z"
+        },
+        {
+          "area": "London",
+          "metric": "Year 10 Dose 1 coverage (%)",
+          "value": 64.8124553580047,
+          "period": "2025-08",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979f6ebd6ab92f1d3a4d73b/hpr0126-tdipv-vc-data-tables.xlsx",
+          "fetched_at": "2026-12-16T00:50:00Z"
+        },
+        {
+          "area": "South East",
+          "metric": "Year 9 Dose 1 coverage (%)",
+          "value": 77.8940068196267,
+          "period": "2025-08",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979f6ebd6ab92f1d3a4d73b/hpr0126-tdipv-vc-data-tables.xlsx",
+          "fetched_at": "2026-12-16T00:50:00Z"
+        },
+        {
+          "area": "South East",
+          "metric": "Year 10 Dose 1 coverage (%)",
+          "value": 79.8188071470514,
+          "period": "2025-08",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979f6ebd6ab92f1d3a4d73b/hpr0126-tdipv-vc-data-tables.xlsx",
+          "fetched_at": "2026-12-16T00:50:00Z"
+        },
+        {
+          "area": "South West",
+          "metric": "Year 9 Dose 1 coverage (%)",
+          "value": 71.0974553553017,
+          "period": "2025-08",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979f6ebd6ab92f1d3a4d73b/hpr0126-tdipv-vc-data-tables.xlsx",
+          "fetched_at": "2026-12-16T00:50:00Z"
+        },
+        {
+          "area": "South West",
+          "metric": "Year 10 Dose 1 coverage (%)",
+          "value": 73.9005502636381,
+          "period": "2025-08",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979f6ebd6ab92f1d3a4d73b/hpr0126-tdipv-vc-data-tables.xlsx",
+          "fetched_at": "2026-12-16T00:50:00Z"
+        },
+        {
+          "area": "East of England",
+          "metric": "Year 9 Dose 1 coverage (%)",
+          "value": 77.323239899835,
+          "period": "2025-08",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979f6ebd6ab92f1d3a4d73b/hpr0126-tdipv-vc-data-tables.xlsx",
+          "fetched_at": "2026-12-16T00:50:00Z"
+        },
+        {
+          "area": "East of England",
+          "metric": "Year 10 Dose 1 coverage (%)",
+          "value": 82.5103123158515,
+          "period": "2025-08",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979f6ebd6ab92f1d3a4d73b/hpr0126-tdipv-vc-data-tables.xlsx",
+          "fetched_at": "2026-12-16T00:50:00Z"
+        },
+        {
+          "area": "Midlands",
+          "metric": "Year 9 Dose 1 coverage (%)",
+          "value": 73.0268204676535,
+          "period": "2025-08",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979f6ebd6ab92f1d3a4d73b/hpr0126-tdipv-vc-data-tables.xlsx",
+          "fetched_at": "2026-12-16T00:50:00Z"
+        },
+        {
+          "area": "Midlands",
+          "metric": "Year 10 Dose 1 coverage (%)",
+          "value": 74.144112631717,
+          "period": "2025-08",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979f6ebd6ab92f1d3a4d73b/hpr0126-tdipv-vc-data-tables.xlsx",
+          "fetched_at": "2026-12-16T00:50:00Z"
+        },
+        {
+          "area": "North East and Yorkshire",
+          "metric": "Year 9 Dose 1 coverage (%)",
+          "value": 73.6923390739284,
+          "period": "2025-08",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979f6ebd6ab92f1d3a4d73b/hpr0126-tdipv-vc-data-tables.xlsx",
+          "fetched_at": "2026-12-16T00:50:00Z"
+        },
+        {
+          "area": "North East and Yorkshire",
+          "metric": "Year 10 Dose 1 coverage (%)",
+          "value": 74.7548207217922,
+          "period": "2025-08",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979f6ebd6ab92f1d3a4d73b/hpr0126-tdipv-vc-data-tables.xlsx",
+          "fetched_at": "2026-12-16T00:50:00Z"
+        },
+        {
+          "area": "North West",
+          "metric": "Year 9 Dose 1 coverage (%)",
+          "value": 66.1398754731812,
+          "period": "2025-08",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979f6ebd6ab92f1d3a4d73b/hpr0126-tdipv-vc-data-tables.xlsx",
+          "fetched_at": "2026-12-16T00:50:00Z"
+        },
+        {
+          "area": "North West",
+          "metric": "Year 10 Dose 1 coverage (%)",
+          "value": 73.4220849943429,
+          "period": "2025-08",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979f6ebd6ab92f1d3a4d73b/hpr0126-tdipv-vc-data-tables.xlsx",
+          "fetched_at": "2026-12-16T00:50:00Z"
+        },
+        {
+          "area": "England",
+          "metric": "Year 9 Dose 1 coverage (%)",
+          "value": 72.4315531542669,
+          "period": "2025-08",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979f6ebd6ab92f1d3a4d73b/hpr0126-tdipv-vc-data-tables.xlsx",
+          "fetched_at": "2026-12-16T00:50:00Z"
+        },
+        {
+          "area": "England",
+          "metric": "Year 10 Dose 1 coverage (%)",
+          "value": 74.7019560451914,
+          "period": "2025-08",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979f6ebd6ab92f1d3a4d73b/hpr0126-tdipv-vc-data-tables.xlsx",
+          "fetched_at": "2026-12-16T00:50:00Z"
+        }
+      ],
+      "source": {
+        "source_urls": [
+          "https://assets.publishing.service.gov.uk/media/6979f6ebd6ab92f1d3a4d73b/hpr0126-tdipv-vc-data-tables.xlsx"
+        ],
+        "fetched_at": "2026-12-16T00:50:00Z"
+      },
+      "note": "Published values are percentages for NHS England regions. The file also holds local authority and ICB rows. It has no trust or provider code, so no trust join is possible."
+    },
+    "hpv": {
+      "area": "vaccine-coverage-hpv",
+      "period": "2024",
+      "metrics": [
+        "Year 10 females Dose 1 coverage (%)",
+        "Year 10 males Dose 1 coverage (%)",
+        "Year 8 females Dose 1 coverage (%)",
+        "Year 8 males Dose 1 coverage (%)",
+        "Year 9 females Dose 1 coverage (%)",
+        "Year 9 males Dose 1 coverage (%)"
+      ],
+      "areas": [
+        "East of England",
+        "England",
+        "London",
+        "Midlands",
+        "North East and Yorkshire",
+        "North West",
+        "South East",
+        "South West"
+      ],
+      "rows": [
+        {
+          "area": "London",
+          "metric": "Year 8 females Dose 1 coverage (%)",
+          "value": 63.8,
+          "period": "2024",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
+          "fetched_at": "2026-12-16T00:49:57Z"
+        },
+        {
+          "area": "London",
+          "metric": "Year 8 males Dose 1 coverage (%)",
+          "value": 59.7,
+          "period": "2024",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
+          "fetched_at": "2026-12-16T00:49:57Z"
+        },
+        {
+          "area": "London",
+          "metric": "Year 9 females Dose 1 coverage (%)",
+          "value": 62.6,
+          "period": "2024",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
+          "fetched_at": "2026-12-16T00:49:57Z"
+        },
+        {
+          "area": "London",
+          "metric": "Year 9 males Dose 1 coverage (%)",
+          "value": 57.7,
+          "period": "2024",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
+          "fetched_at": "2026-12-16T00:49:57Z"
+        },
+        {
+          "area": "London",
+          "metric": "Year 10 females Dose 1 coverage (%)",
+          "value": 61.0,
+          "period": "2024",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
+          "fetched_at": "2026-12-16T00:49:57Z"
+        },
+        {
+          "area": "London",
+          "metric": "Year 10 males Dose 1 coverage (%)",
+          "value": 56.9,
+          "period": "2024",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
+          "fetched_at": "2026-12-16T00:49:57Z"
+        },
+        {
+          "area": "South East",
+          "metric": "Year 8 females Dose 1 coverage (%)",
+          "value": 73.3,
+          "period": "2024",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
+          "fetched_at": "2026-12-16T00:49:57Z"
+        },
+        {
+          "area": "South East",
+          "metric": "Year 8 males Dose 1 coverage (%)",
+          "value": 68.7,
+          "period": "2024",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
+          "fetched_at": "2026-12-16T00:49:57Z"
+        },
+        {
+          "area": "South East",
+          "metric": "Year 9 females Dose 1 coverage (%)",
+          "value": 79.9,
+          "period": "2024",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
+          "fetched_at": "2026-12-16T00:49:57Z"
+        },
+        {
+          "area": "South East",
+          "metric": "Year 9 males Dose 1 coverage (%)",
+          "value": 74.5,
+          "period": "2024",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
+          "fetched_at": "2026-12-16T00:49:57Z"
+        },
+        {
+          "area": "South East",
+          "metric": "Year 10 females Dose 1 coverage (%)",
+          "value": 79.7,
+          "period": "2024",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
+          "fetched_at": "2026-12-16T00:49:57Z"
+        },
+        {
+          "area": "South East",
+          "metric": "Year 10 males Dose 1 coverage (%)",
+          "value": 75.1,
+          "period": "2024",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
+          "fetched_at": "2026-12-16T00:49:57Z"
+        },
+        {
+          "area": "South West",
+          "metric": "Year 8 females Dose 1 coverage (%)",
+          "value": 73.7,
+          "period": "2024",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
+          "fetched_at": "2026-12-16T00:49:57Z"
+        },
+        {
+          "area": "South West",
+          "metric": "Year 8 males Dose 1 coverage (%)",
+          "value": 68.5,
+          "period": "2024",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
+          "fetched_at": "2026-12-16T00:49:57Z"
+        },
+        {
+          "area": "South West",
+          "metric": "Year 9 females Dose 1 coverage (%)",
+          "value": 77.5,
+          "period": "2024",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
+          "fetched_at": "2026-12-16T00:49:57Z"
+        },
+        {
+          "area": "South West",
+          "metric": "Year 9 males Dose 1 coverage (%)",
+          "value": 73.0,
+          "period": "2024",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
+          "fetched_at": "2026-12-16T00:49:57Z"
+        },
+        {
+          "area": "South West",
+          "metric": "Year 10 females Dose 1 coverage (%)",
+          "value": 78.0,
+          "period": "2024",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
+          "fetched_at": "2026-12-16T00:49:57Z"
+        },
+        {
+          "area": "South West",
+          "metric": "Year 10 males Dose 1 coverage (%)",
+          "value": 73.8,
+          "period": "2024",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
+          "fetched_at": "2026-12-16T00:49:57Z"
+        },
+        {
+          "area": "East of England",
+          "metric": "Year 8 females Dose 1 coverage (%)",
+          "value": 76.7,
+          "period": "2024",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
+          "fetched_at": "2026-12-16T00:49:57Z"
+        },
+        {
+          "area": "East of England",
+          "metric": "Year 8 males Dose 1 coverage (%)",
+          "value": 73.1,
+          "period": "2024",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
+          "fetched_at": "2026-12-16T00:49:57Z"
+        },
+        {
+          "area": "East of England",
+          "metric": "Year 9 females Dose 1 coverage (%)",
+          "value": 81.1,
+          "period": "2024",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
+          "fetched_at": "2026-12-16T00:49:57Z"
+        },
+        {
+          "area": "East of England",
+          "metric": "Year 9 males Dose 1 coverage (%)",
+          "value": 76.2,
+          "period": "2024",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
+          "fetched_at": "2026-12-16T00:49:57Z"
+        },
+        {
+          "area": "East of England",
+          "metric": "Year 10 females Dose 1 coverage (%)",
+          "value": 82.8,
+          "period": "2024",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
+          "fetched_at": "2026-12-16T00:49:57Z"
+        },
+        {
+          "area": "East of England",
+          "metric": "Year 10 males Dose 1 coverage (%)",
+          "value": 78.2,
+          "period": "2024",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
+          "fetched_at": "2026-12-16T00:49:57Z"
+        },
+        {
+          "area": "Midlands",
+          "metric": "Year 8 females Dose 1 coverage (%)",
+          "value": 71.7,
+          "period": "2024",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
+          "fetched_at": "2026-12-16T00:49:57Z"
+        },
+        {
+          "area": "Midlands",
+          "metric": "Year 8 males Dose 1 coverage (%)",
+          "value": 65.9,
+          "period": "2024",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
+          "fetched_at": "2026-12-16T00:49:57Z"
+        },
+        {
+          "area": "Midlands",
+          "metric": "Year 9 females Dose 1 coverage (%)",
+          "value": 74.3,
+          "period": "2024",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
+          "fetched_at": "2026-12-16T00:49:57Z"
+        },
+        {
+          "area": "Midlands",
+          "metric": "Year 9 males Dose 1 coverage (%)",
+          "value": 69.9,
+          "period": "2024",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
+          "fetched_at": "2026-12-16T00:49:57Z"
+        },
+        {
+          "area": "Midlands",
+          "metric": "Year 10 females Dose 1 coverage (%)",
+          "value": 75.0,
+          "period": "2024",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
+          "fetched_at": "2026-12-16T00:49:57Z"
+        },
+        {
+          "area": "Midlands",
+          "metric": "Year 10 males Dose 1 coverage (%)",
+          "value": 67.7,
+          "period": "2024",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
+          "fetched_at": "2026-12-16T00:49:57Z"
+        },
+        {
+          "area": "North East and Yorkshire",
+          "metric": "Year 8 females Dose 1 coverage (%)",
+          "value": 73.6,
+          "period": "2024",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
+          "fetched_at": "2026-12-16T00:49:57Z"
+        },
+        {
+          "area": "North East and Yorkshire",
+          "metric": "Year 8 males Dose 1 coverage (%)",
+          "value": 70.1,
+          "period": "2024",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
+          "fetched_at": "2026-12-16T00:49:57Z"
+        },
+        {
+          "area": "North East and Yorkshire",
+          "metric": "Year 9 females Dose 1 coverage (%)",
+          "value": 76.5,
+          "period": "2024",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
+          "fetched_at": "2026-12-16T00:49:57Z"
+        },
+        {
+          "area": "North East and Yorkshire",
+          "metric": "Year 9 males Dose 1 coverage (%)",
+          "value": 72.4,
+          "period": "2024",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
+          "fetched_at": "2026-12-16T00:49:57Z"
+        },
+        {
+          "area": "North East and Yorkshire",
+          "metric": "Year 10 females Dose 1 coverage (%)",
+          "value": 76.2,
+          "period": "2024",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
+          "fetched_at": "2026-12-16T00:49:57Z"
+        },
+        {
+          "area": "North East and Yorkshire",
+          "metric": "Year 10 males Dose 1 coverage (%)",
+          "value": 72.3,
+          "period": "2024",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
+          "fetched_at": "2026-12-16T00:49:57Z"
+        },
+        {
+          "area": "North West",
+          "metric": "Year 8 females Dose 1 coverage (%)",
+          "value": 70.4,
+          "period": "2024",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
+          "fetched_at": "2026-12-16T00:49:57Z"
+        },
+        {
+          "area": "North West",
+          "metric": "Year 8 males Dose 1 coverage (%)",
+          "value": 64.6,
+          "period": "2024",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
+          "fetched_at": "2026-12-16T00:49:57Z"
+        },
+        {
+          "area": "North West",
+          "metric": "Year 9 females Dose 1 coverage (%)",
+          "value": 76.7,
+          "period": "2024",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
+          "fetched_at": "2026-12-16T00:49:57Z"
+        },
+        {
+          "area": "North West",
+          "metric": "Year 9 males Dose 1 coverage (%)",
+          "value": 70.8,
+          "period": "2024",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
+          "fetched_at": "2026-12-16T00:49:57Z"
+        },
+        {
+          "area": "North West",
+          "metric": "Year 10 females Dose 1 coverage (%)",
+          "value": 77.9,
+          "period": "2024",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
+          "fetched_at": "2026-12-16T00:49:57Z"
+        },
+        {
+          "area": "North West",
+          "metric": "Year 10 males Dose 1 coverage (%)",
+          "value": 71.9,
+          "period": "2024",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
+          "fetched_at": "2026-12-16T00:49:57Z"
+        },
+        {
+          "area": "England",
+          "metric": "Year 8 females Dose 1 coverage (%)",
+          "value": 71.7,
+          "period": "2024",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
+          "fetched_at": "2026-12-16T00:49:57Z"
+        },
+        {
+          "area": "England",
+          "metric": "Year 8 males Dose 1 coverage (%)",
+          "value": 67.0,
+          "period": "2024",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
+          "fetched_at": "2026-12-16T00:49:57Z"
+        },
+        {
+          "area": "England",
+          "metric": "Year 9 females Dose 1 coverage (%)",
+          "value": 75.3,
+          "period": "2024",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
+          "fetched_at": "2026-12-16T00:49:57Z"
+        },
+        {
+          "area": "England",
+          "metric": "Year 9 males Dose 1 coverage (%)",
+          "value": 70.5,
+          "period": "2024",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
+          "fetched_at": "2026-12-16T00:49:57Z"
+        },
+        {
+          "area": "England",
+          "metric": "Year 10 females Dose 1 coverage (%)",
+          "value": 75.5,
+          "period": "2024",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
+          "fetched_at": "2026-12-16T00:49:57Z"
+        },
+        {
+          "area": "England",
+          "metric": "Year 10 males Dose 1 coverage (%)",
+          "value": 70.5,
+          "period": "2024",
+          "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
+          "fetched_at": "2026-12-16T00:49:57Z"
+        }
+      ],
+      "source": {
+        "source_urls": [
+          "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods"
+        ],
+        "fetched_at": "2026-12-16T00:49:57Z"
+      },
+      "note": "Published values are percentages for NHS England regions. The file also holds local authority and ICB rows. It has no trust or provider code, so no trust join is possible."
+    },
+    "note": "Coverage is shown for NHS England regions. HPV is an annual school-year figure; MenACWY and Td/IPV are published by academic year to August."
+  }
+}

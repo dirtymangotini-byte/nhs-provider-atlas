@@ -1,5 +1,13 @@
 import { APP_VERSION } from '../lib/version';
 import type { NhseStatistics } from './nhse-types';
+import type {
+  NhsPublicFingertips,
+  NhsPublicNhsbsa,
+  NhsPublicNhsEngland,
+  NhsPublicOns,
+  NhsPublicOverview,
+  NhsPublicUkhsa,
+} from './nhs-public-types';
 import type { CorridorCare, DischargeFlow, Standards2027 } from './programme-types';
 import type {
   CancerStandards,
@@ -309,6 +317,30 @@ export async function fetchSources(): Promise<Sources> {
 
 export async function fetchNhseStatistics(): Promise<NhseStatistics> {
   return getJson<NhseStatistics>(`${PUBLIC_BASE}nhse-statistics.json?v=${APP_VERSION}`);
+}
+
+export async function fetchNhsPublicOverview(): Promise<NhsPublicOverview> {
+  return getJson<NhsPublicOverview>(`${PUBLIC_BASE}nhs-public/overview.json?v=${APP_VERSION}`);
+}
+
+export async function fetchNhsPublicUkhsa(): Promise<NhsPublicUkhsa> {
+  return getJson<NhsPublicUkhsa>(`${PUBLIC_BASE}nhs-public/ukhsa.json?v=${APP_VERSION}`);
+}
+
+export async function fetchNhsPublicFingertips(): Promise<NhsPublicFingertips> {
+  return getJson<NhsPublicFingertips>(`${PUBLIC_BASE}nhs-public/fingertips.json?v=${APP_VERSION}`);
+}
+
+export async function fetchNhsPublicOns(): Promise<NhsPublicOns> {
+  return getJson<NhsPublicOns>(`${PUBLIC_BASE}nhs-public/ons.json?v=${APP_VERSION}`);
+}
+
+export async function fetchNhsPublicNhsbsa(): Promise<NhsPublicNhsbsa> {
+  return getJson<NhsPublicNhsbsa>(`${PUBLIC_BASE}nhs-public/nhsbsa.json?v=${APP_VERSION}`);
+}
+
+export async function fetchNhsPublicNhsEngland(): Promise<NhsPublicNhsEngland> {
+  return getJson<NhsPublicNhsEngland>(`${PUBLIC_BASE}nhs-public/nhs-england.json?v=${APP_VERSION}`);
 }
 
 export async function fetchCatchments(): Promise<Catchments> {

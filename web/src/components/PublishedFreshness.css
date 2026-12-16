@@ -1,0 +1,119 @@
+.published-freshness {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--rule-strong);
+  padding: 12px 0;
+  min-width: 0;
+}
+
+.published-freshness-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 16px;
+}
+
+.published-freshness-head .eyebrow {
+  margin: 0 0 4px;
+}
+
+.published-freshness-run {
+  margin: 0;
+  font-size: 14px;
+}
+
+.published-freshness-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px 12px;
+}
+
+.published-freshness-stats div {
+  min-width: 0;
+}
+
+.published-freshness-stats b {
+  display: block;
+  font-family: var(--display);
+  font-size: clamp(18px, 2.4vw, 26px);
+  font-weight: 500;
+  line-height: 1.05;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.published-freshness-stats span {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--ink-3);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.published-source-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.published-source-chips li {
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  padding: 3px 9px;
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+
+.published-source-chips li b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.published-source-chips li.is-not-held {
+  color: var(--ink-3);
+  border-style: dashed;
+}
+
+.published-source {
+  margin: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.published-source a {
+  overflow-wrap: anywhere;
+}
+
+.published-fetched {
+  margin-left: 8px;
+  white-space: normal;
+}
+
+.published-period {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 8px;
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.published-period-value {
+  color: var(--ink-2);
+}
+
+@media (max-width: 560px) {
+  .published-freshness-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

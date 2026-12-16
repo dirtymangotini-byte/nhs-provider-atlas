@@ -46,6 +46,12 @@ const PHONE_ROUTES = [
   '/docs',
   '/freshness',
   '/statistics',
+  '/published',
+  '/published/ukhsa',
+  '/published/fingertips',
+  '/published/ons',
+  '/published/nhsbsa',
+  '/published/nhs-england',
   '/api',
   '/style',
 ];

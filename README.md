@@ -36,7 +36,10 @@ How England compares · `#/standards` Standards · `#/postcode` Postcode ·
 `#/evidence` Evidence pack · `#/compare` Compare · `#/source-health` Source health ·
 `#/gaps` Data gaps · `#/community` Primary and community · `#/changes` Provider changes ·
 `#/boundaries` Boundaries · `#/dictionary` Metric dictionary · `#/offline` Offline kit ·
-`#/accessibility` Accessibility record.
+`#/accessibility` Accessibility record · `#/published` Published data ·
+`#/published/ukhsa` UKHSA health protection · `#/published/fingertips` OHID Fingertips ·
+`#/published/ons` ONS mortality and life expectancy · `#/published/nhsbsa` NHSBSA prescribing ·
+`#/published/nhs-england` NHS England series.
 
 - **Map** of every provider with a postcode coordinate, coloured by type, with a
   clickable legend and bounding-box search. Choose a region to load it; the map
@@ -412,6 +415,15 @@ builds and deploys `web/dist` on push to `main`
 - **It is not complete.** 18 of 65 statistics work areas are loaded. Measures
   that cannot be computed from the files we hold are shown greyed with the file
   that would supply them, not filled in.
+- **Published data comes from a separate pipeline.** The `nhs-public-data`
+  repository collects UKHSA, OHID Fingertips, ONS, NHSBSA and NHS England data.
+  The routes under `#/published` present its real rows with source links and
+  fetch dates, a freshness strip and honest gaps. It does not reword or replace
+  the existing pages. The loader checks the manifest schema and file SHA-256
+  before use; see [`docs/nhs-public-data.md`](docs/nhs-public-data.md). Trust
+  joins work for UKHSA infection rows (133 of 133 codes) and NHSBSA hospital
+  prescribing (185 of 188 codes); area-only sources say plainly that no trust
+  join is possible.
 - **The international page is context, not a trust measure.** It uses OECD
   Health at a Glance 2025 figures for 2023. The note reports the United Kingdom,
   not England alone, so the page says United Kingdom. It covers five measures

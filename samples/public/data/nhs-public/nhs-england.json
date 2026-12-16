@@ -1,0 +1,447 @@
+{
+  "generated": "2026-12-16T01:10:23+00:00",
+  "manifest_run_date": "2026-12-16T00:51:40Z",
+  "source": {
+    "key": "nhs-england",
+    "label": "NHS England",
+    "rows": 17450977,
+    "datasets": 103,
+    "files": 82
+  },
+  "areas": [
+    {
+      "area": "rtt-waiting-times",
+      "rows": 13595835,
+      "files": 28,
+      "datasets": 1,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/Full-CSV-data-file-Oct26-ZIP-4M-OxlPCI.zip",
+      "last_fetch": "2026-12-15T22:39:21Z"
+    },
+    {
+      "area": "cancer-waiting-times",
+      "rows": 1816854,
+      "files": 4,
+      "datasets": 4,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/11/September-2026-Monthly-Combined-CSV-Provisional.csv",
+      "last_fetch": "2026-12-15T22:36:35Z"
+    },
+    {
+      "area": "covid-19-deaths",
+      "rows": 314898,
+      "files": 1,
+      "datasets": 2,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2023/03/COVID-19-total-announced-deaths-30-March-2023-supplementary-file.xlsx",
+      "last_fetch": "2026-12-15T22:37:12Z"
+    },
+    {
+      "area": "ambulance-quality-indicators",
+      "rows": 260386,
+      "files": 1,
+      "datasets": 3,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/AmbSYS-2026-Nov-sre04.xlsx",
+      "last_fetch": "2026-12-15T22:36:02Z"
+    },
+    {
+      "area": "community-health-services-waiting-lists",
+      "rows": 222519,
+      "files": 1,
+      "datasets": 7,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/06/Community-health-services-waiting-lists-2026-27-April.xlsx",
+      "last_fetch": "2026-12-15T22:36:58Z"
+    },
+    {
+      "area": "direct-access-audiology",
+      "rows": 176997,
+      "files": 1,
+      "datasets": 4,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2020/04/ADWT-Direct-Access-Audiology-Waiting-Times-Data-Feb20-CSV-1062K.csv",
+      "last_fetch": "2026-12-15T22:37:52Z"
+    },
+    {
+      "area": "maternity-and-breastfeeding",
+      "rows": 172990,
+      "files": 1,
+      "datasets": 3,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2014/03/12-Week-Risk-Assessment-201617-Q4.xlsx",
+      "last_fetch": "2026-12-15T22:38:39Z"
+    },
+    {
+      "area": "corridor-care-urgent-and-emergency-care-daily-situation-reports",
+      "rows": 146726,
+      "files": 1,
+      "datasets": 7,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/07/Corridor-Care-Publication-2026.05-May-final-v1-csv.csv",
+      "last_fetch": "2026-12-15T22:37:08Z"
+    },
+    {
+      "area": "uec-sitrep",
+      "rows": 138997,
+      "files": 1,
+      "datasets": 4,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/Web-FIle-Timeseries-UEC-Daily-SitRep-Acute-Web-File-20261210-29hpw.xlsx",
+      "last_fetch": "2026-12-15T22:42:15Z"
+    },
+    {
+      "area": "ae-waiting-times-and-activity",
+      "rows": 104106,
+      "files": 1,
+      "datasets": 5,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/ECDS_Activity_Provisional_Nov_2026_133329_BOTJJI.xlsx",
+      "last_fetch": "2026-12-15T22:35:54Z"
+    },
+    {
+      "area": "discharge-delays",
+      "rows": 86329,
+      "files": 1,
+      "datasets": 2,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/Daily-discharge-sitrep-monthly-data-webfile-08-CSV-nov26.csv",
+      "last_fetch": "2026-12-15T22:37:57Z"
+    },
+    {
+      "area": "intermediate-care",
+      "rows": 86011,
+      "files": 1,
+      "datasets": 1,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/Intermediate-care-monthly-data-November-2026.xlsx",
+      "last_fetch": "2026-12-15T22:38:25Z"
+    },
+    {
+      "area": "patient-safety",
+      "rows": 61313,
+      "files": 1,
+      "datasets": 4,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/01/Monthly-counts-of-incidents-by-degree-of-harm-recorded-to-NRLS-and-LFPSE.csv",
+      "last_fetch": "2026-12-15T22:39:06Z"
+    },
+    {
+      "area": "delayed-transfers-of-care",
+      "rows": 41142,
+      "files": 1,
+      "datasets": 2,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2020/04/DTOC-ratio-February-2020-for-publication.xlsx",
+      "last_fetch": "2026-12-15T22:37:33Z"
+    },
+    {
+      "area": "extended-access-general-practice",
+      "rows": 38276,
+      "files": 1,
+      "datasets": 2,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2018/11/GP-Extended-Access-Data-September-2018-V1.0.csv",
+      "last_fetch": "2026-12-15T22:38:07Z"
+    },
+    {
+      "area": "discharge-delays-acute-data",
+      "rows": 25921,
+      "files": 1,
+      "datasets": 1,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2024/11/Daily-discharge-sitrep-monthly-data-webfile-October2024-csv.csv",
+      "last_fetch": "2026-12-15T22:38:00Z"
+    },
+    {
+      "area": "discharge-delays-community-data",
+      "rows": 23843,
+      "files": 1,
+      "datasets": 1,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2024/09/Community-discharge-sitrep-monthly-data-webfile-July2024-Revised.xlsx",
+      "last_fetch": "2026-12-15T22:38:02Z"
+    },
+    {
+      "area": "winter-daily-sitreps",
+      "rows": 21237,
+      "files": 1,
+      "datasets": 1,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2020/03/Winter-SitRep-Acute-Web-File-24-February-2020-1-March-2020-1.xlsx",
+      "last_fetch": "2026-12-15T22:42:32Z"
+    },
+    {
+      "area": "dental-workforce",
+      "rows": 20647,
+      "files": 1,
+      "datasets": 2,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2025/07/Dental-Workforce-Dec-2024-Community-Dental-subset.xlsx",
+      "last_fetch": "2026-12-15T22:37:39Z"
+    },
+    {
+      "area": "acute-provider-table",
+      "rows": 13644,
+      "files": 1,
+      "datasets": 1,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/acute-provider-timeseries-december-2026.csv",
+      "last_fetch": "2026-12-15T22:35:47Z"
+    },
+    {
+      "area": "nhs-chc-fnc",
+      "rows": 12607,
+      "files": 1,
+      "datasets": 1,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/11/AACCDS-CHC-and-FNC-Quarterly-Data-Q1-2026-2027-REVISED-20261112-f38.xlsx",
+      "last_fetch": "2026-12-15T22:38:50Z"
+    },
+    {
+      "area": "covid-19-hospital-activity",
+      "rows": 8460,
+      "files": 1,
+      "datasets": 1,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/Covid-Publication-fkopbg-10-12-2026-1.xlsx",
+      "last_fetch": "2026-12-15T22:37:18Z"
+    },
+    {
+      "area": "diagnostic-imaging-dataset",
+      "rows": 7969,
+      "files": 1,
+      "datasets": 2,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/11/Coverage-Completeness-Data-Quality-Summary-2026-11-26-XLSX-248KB-1.xlsx",
+      "last_fetch": "2026-12-15T22:37:44Z"
+    },
+    {
+      "area": "eip-waiting-times",
+      "rows": 6018,
+      "files": 1,
+      "datasets": 3,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2019/11/EIP-Publication-Sep19-XLS-.xls",
+      "last_fetch": "2026-12-15T22:38:05Z"
+    },
+    {
+      "area": "2-hour-urgent-community-response",
+      "rows": 5838,
+      "files": 1,
+      "datasets": 1,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/Urgent-Community-Response-Performance-Metrics_2026-27_October.xlsx",
+      "last_fetch": "2026-12-15T22:35:45Z"
+    },
+    {
+      "area": "covid-therapeutics-antivirals-and-neutralising-monoclonal-antibodies",
+      "rows": 3931,
+      "files": 1,
+      "datasets": 1,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2023/07/2023-07-10-COVID-Therapeutics-Data-Release-July-2023-3.xlsx",
+      "last_fetch": "2026-12-15T22:37:25Z"
+    },
+    {
+      "area": "supplementary-information",
+      "rows": 3659,
+      "files": 1,
+      "datasets": 1,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/11/20261112-summer-incidents-and-999-calls.xlsx",
+      "last_fetch": "2026-12-15T22:42:11Z"
+    },
+    {
+      "area": "mental-health-community-teams-activity",
+      "rows": 3328,
+      "files": 1,
+      "datasets": 2,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2017/08/MH-Community-Teams-Activity-2016-17-Q3-oxeqf-XLS-63KB.xlsx",
+      "last_fetch": "2026-12-15T22:38:41Z"
+    },
+    {
+      "area": "outpatient-transformation",
+      "rows": 3127,
+      "files": 1,
+      "datasets": 1,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/ICB-specialist-advice-activity-from-April-2026.xlsx",
+      "last_fetch": "2026-12-15T22:38:55Z"
+    },
+    {
+      "area": "national-wheelchair",
+      "rows": 3008,
+      "files": 1,
+      "datasets": 2,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/11/National-Wheelchair-Collection-Results-Data-July-to-September-2026-1.csv",
+      "last_fetch": "2026-12-15T22:38:46Z"
+    },
+    {
+      "area": "outpatient-referrals",
+      "rows": 2918,
+      "files": 1,
+      "datasets": 3,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2024/05/MRR_Comm-Web-file-March-2024-59834.xlsx",
+      "last_fetch": "2026-12-15T22:38:53Z"
+    },
+    {
+      "area": "vte",
+      "rows": 2538,
+      "files": 1,
+      "datasets": 1,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/08/VTE-Risk-Assessment-2025-26-Quarter-4.csv",
+      "last_fetch": "2026-12-15T22:42:29Z"
+    },
+    {
+      "area": "integrated-performance-measures-monitoring",
+      "rows": 2475,
+      "files": 1,
+      "datasets": 3,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2013/04/Diabetes-Web-file-Q4-2012-13.xls",
+      "last_fetch": "2026-12-15T22:38:23Z"
+    },
+    {
+      "area": "serious-mental-illness-smi",
+      "rows": 2287,
+      "files": 1,
+      "datasets": 1,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2024/05/PH-SMI-Q4-2023-24.xlsx",
+      "last_fetch": "2026-12-15T22:42:09Z"
+    },
+    {
+      "area": "bed-availability-and-occupancy",
+      "rows": 2065,
+      "files": 1,
+      "datasets": 1,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/11/Beds-Timeseries-2010-11-onwards-Q2-2026-27.xlsx",
+      "last_fetch": "2026-12-15T22:36:06Z"
+    },
+    {
+      "area": "mixed-sex-accommodation",
+      "rows": 1728,
+      "files": 1,
+      "datasets": 1,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/MSA-October-2026-OVbdt.xlsx",
+      "last_fetch": "2026-12-15T22:38:43Z"
+    },
+    {
+      "area": "covid-19-vaccinations",
+      "rows": 1674,
+      "files": 1,
+      "datasets": 2,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/Autumn-Winter-2026-27-Monthly-COVID-Flu-vaccinations-10-December-2026.xlsx",
+      "last_fetch": "2026-12-15T22:37:23Z"
+    },
+    {
+      "area": "community-bed-audit",
+      "rows": 1396,
+      "files": 1,
+      "datasets": 1,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/06/Community-Bed-Audit-4th-March-2026-v2.xlsx",
+      "last_fetch": "2026-12-15T22:36:44Z"
+    },
+    {
+      "area": "critical-care-capacity",
+      "rows": 1380,
+      "files": 1,
+      "datasets": 1,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2020/04/MSitRep-Timeseries-February-2020-alHTC.xls",
+      "last_fetch": "2026-12-15T22:37:28Z"
+    },
+    {
+      "area": "dementia",
+      "rows": 1146,
+      "files": 1,
+      "datasets": 1,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2020/05/Dementia-Data-Collection-February-2020-CSV-16KB.csv",
+      "last_fetch": "2026-12-15T22:37:36Z"
+    },
+    {
+      "area": "vaccinations-rsv",
+      "rows": 866,
+      "files": 1,
+      "datasets": 1,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/RSV-vaccinations-10-December-2026.xlsx",
+      "last_fetch": "2026-12-15T22:42:22Z"
+    },
+    {
+      "area": "cyped-waiting-times",
+      "rows": 802,
+      "files": 1,
+      "datasets": 3,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2023/05/CYP-ED-Waiting-Times-Timeseries-Q4-2022-23-England-Imputed.xlsx",
+      "last_fetch": "2026-12-15T22:37:30Z"
+    },
+    {
+      "area": "cancelled-elective-operations",
+      "rows": 745,
+      "files": 1,
+      "datasets": 1,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/11/QMCO-Timeseries-Q2-2026-27-NqJ6W.xlsx",
+      "last_fetch": "2026-12-15T22:36:08Z"
+    },
+    {
+      "area": "flu-vaccinations",
+      "rows": 739,
+      "files": 1,
+      "datasets": 2,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/Flu-vaccinations-10-December-2026.xlsx",
+      "last_fetch": "2026-12-15T22:38:12Z"
+    },
+    {
+      "area": "genomic-testing-activity",
+      "rows": 559,
+      "files": 1,
+      "datasets": 1,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/Genomics-performance-data-Q2-26-27.xlsx",
+      "last_fetch": "2026-12-15T22:38:13Z"
+    },
+    {
+      "area": "health-visitors",
+      "rows": 355,
+      "files": 1,
+      "datasets": 1,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2015/01/September-20151.xlsx",
+      "last_fetch": "2026-12-15T22:38:16Z"
+    },
+    {
+      "area": "covid-19-post-covid-assessment-service",
+      "rows": 353,
+      "files": 1,
+      "datasets": 1,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2024/04/Long_Covid_01022024-29022024.xlsx",
+      "last_fetch": "2026-12-15T22:37:20Z"
+    },
+    {
+      "area": "vaccinations-menb",
+      "rows": 155,
+      "files": 1,
+      "datasets": 1,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/MenB-vaccinations-10-December-2026.xlsx",
+      "last_fetch": "2026-12-15T22:42:20Z"
+    },
+    {
+      "area": "diagnostics-waiting-times-and-activity",
+      "rows": 139,
+      "files": 1,
+      "datasets": 1,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/06/CDC-Diagnostic-test-types-2026-27.xlsx",
+      "last_fetch": "2026-12-15T22:37:47Z"
+    },
+    {
+      "area": "virtual-ward",
+      "rows": 32,
+      "files": 1,
+      "datasets": 1,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/Monthly-Virtual-Ward-National-Time-Series-2026_27_NQ71o.xlsx",
+      "last_fetch": "2026-12-15T22:42:24Z"
+    },
+    {
+      "area": "vaccinations-for-mpox",
+      "rows": 8,
+      "files": 1,
+      "datasets": 1,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2023/09/MVA-vaccinations-28-September-2023.xlsx",
+      "last_fetch": "2026-12-15T22:42:19Z"
+    },
+    {
+      "area": "polio-vaccinations-in-london-region",
+      "rows": 1,
+      "files": 1,
+      "datasets": 1,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2023/04/Polio-vaccinations-13-April-2023.xlsx",
+      "last_fetch": "2026-12-15T22:39:13Z"
+    },
+    {
+      "area": "iucadc-new-from-april-2021",
+      "rows": 0,
+      "files": 0,
+      "datasets": 1,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2025/05/IUC-ADC-Glossary-v4.xlsx",
+      "last_fetch": "2026-12-15T22:38:29Z"
+    }
+  ],
+  "failed": [
+    {
+      "area": "cyped-waiting-times",
+      "dataset": "CYPED Publication Q4 2022 23 Provider SubICB new codes V2 1",
+      "period": "2022-23 Q4",
+      "error": "ValueError: Unable to read workbook: could not assign names from .cache/downloads/nhs-england/fb61d8898ee3/CYPED-Publication-Q4-2022-23-Provider-SubICB-new-codes-V2-1.xlsx.\nThis is most probably because the workbook source files contain some invalid XML.\nPlease see the exception for more details.",
+      "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2023/06/CYPED-Publication-Q4-2022-23-Provider-SubICB-new-codes-V2-1.xlsx"
+    }
+  ],
+  "note": "These are the NHS England rows held by the separate pipeline. The existing atlas pages still present their own NHS England series and findings. This page only lists what Part 1 publishes, with source links and fetch dates. Trust-level NHS England rows are already joined on the existing trust pages."
+}
