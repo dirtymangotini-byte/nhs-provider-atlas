@@ -10,6 +10,15 @@ import { VersionBadge } from './VersionBadge';
 
 const NAV_GROUPS = [
   {
+    title: 'Front doors',
+    links: [
+      ['All doors', '/'],
+      ['Data door', '/data'],
+      ['Insights door', '/insights'],
+      ['Full atlas home', '/hub'],
+    ],
+  },
+  {
     title: 'Working path',
     links: [
       ['Triage', '/triage'],

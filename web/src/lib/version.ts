@@ -76,6 +76,10 @@ export const CHANGELOG: ChangelogEntry[] = [
     version: '1.19',
     text: 'Published data grows to 193,034,280 rows: NHS Digital reaches 167,050,768 rows with every row cap removed, the invalid XLSX now parses, and the remaining limits are stated plainly.',
   },
+  {
+    version: '1.20',
+    text: 'Two front doors: a root entry screen and an NHS-style Data door with Find my provider, Compare providers, the NOF league table by provider type and published source counts. Insights is a stub for the next piece.',
+  },
 ];
 
 export function buildDateLabel(iso: string): string {

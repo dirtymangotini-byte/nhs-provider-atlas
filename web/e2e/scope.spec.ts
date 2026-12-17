@@ -109,7 +109,7 @@ test('the scope search finds a provider by name', async ({ page }) => {
 
 test('the phone menu opens and closes without overflow', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/');
+  await page.goto('/#/hub');
   const toggle = page.getByRole('button', { name: 'Menu' });
   await expect(toggle).toBeVisible();
   await toggle.click();

@@ -4,6 +4,13 @@ import { expect, test } from '@playwright/test';
 // trust and one example ICB.
 const PHONE_ROUTES = [
   '/',
+  '/data',
+  '/data/find?trust=R0A',
+  '/data/compare?codes=R0A,R1H',
+  '/data/league',
+  '/data/sources',
+  '/insights',
+  '/hub',
   '/triage',
   '/diagnose?trust=RNS',
   '/validate?trust=RNS',
@@ -58,7 +65,7 @@ const PHONE_ROUTES = [
 ];
 
 test('no page overflows a 390px phone', async ({ page }) => {
-  test.setTimeout(240_000);
+  test.setTimeout(360_000);
   await page.setViewportSize({ width: 390, height: 844 });
 
   const failures: string[] = [];

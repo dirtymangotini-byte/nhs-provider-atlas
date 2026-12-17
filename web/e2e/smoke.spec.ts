@@ -71,7 +71,7 @@ test('the style page documents the system', async ({ page }) => {
 });
 
 test('the homepage starts with the journeys and the national figures', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/#/hub');
   await expect(page.getByRole('heading', { name: 'What do you want to do?' })).toBeVisible();
   await expect(page.locator('.journey')).toHaveCount(10);
   await expect(page.locator('.rank-table tbody tr')).toHaveCount(202);
@@ -83,7 +83,7 @@ test('static build serves the trust, standards, postcode, downloads and API page
   page,
 }) => {
   const nav = page.getByRole('navigation', { name: 'Sections' });
-  await page.goto('/');
+  await page.goto('/#/hub');
 
   // Trust index, then one trust page with its figures and its map.
   await nav.getByRole('link', { name: 'Trusts' }).click();

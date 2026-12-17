@@ -6,6 +6,15 @@
  */
 export const AUTOMATED_ROUTES = [
   '/',
+  '/data',
+  '/data/find',
+  '/data/find?trust=R0A',
+  '/data/compare',
+  '/data/compare?codes=R0A,R1H',
+  '/data/league',
+  '/data/sources',
+  '/insights',
+  '/hub',
   '/atlas',
   '/explore',
   '/coverage',

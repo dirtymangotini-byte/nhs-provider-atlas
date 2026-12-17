@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test('systems, freshness and the trust extras are on the static build', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/#/hub');
   const nav = page.getByRole('navigation', { name: 'Sections' });
 
   // Systems: ICB rollup, spread and a region table.

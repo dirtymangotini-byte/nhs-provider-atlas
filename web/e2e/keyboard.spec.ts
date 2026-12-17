@@ -9,6 +9,7 @@ test('skip link and menu work from the keyboard', async ({ page }) => {
   await page.keyboard.press('Enter');
   await expect(page.locator('main')).toBeFocused();
 
+  await page.goto('/#/hub');
   const menu = page.getByRole('button', { name: 'Menu' });
   await menu.focus();
   await page.keyboard.press('Enter');
@@ -25,7 +26,7 @@ test('skip link and menu work from the keyboard', async ({ page }) => {
 
 test('home and a dense table page reflow at 320px without page scroll', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 });
-  for (const route of ['/', '/at-a-glance', '/community']) {
+  for (const route of ['/', '/data', '/insights', '/at-a-glance', '/community']) {
     await page.goto(`/#${route}`);
     await expect(page.locator('h1').first()).toBeVisible();
     const overflow = await page.evaluate(

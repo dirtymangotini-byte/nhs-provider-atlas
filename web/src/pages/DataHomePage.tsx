@@ -1,0 +1,168 @@
+import { useQuery } from '@tanstack/react-query';
+import { Link } from 'react-router-dom';
+import { fetchNhsPublicOverview, fetchNoFIndex, fetchSiteIndex } from '../api/client';
+import { formatCount, formatDate } from '../components/PublishedFreshness';
+
+export function DataHomePage() {
+  const { data: index } = useQuery({
+    queryKey: ['site-index'],
+    queryFn: fetchSiteIndex,
+    staleTime: Infinity,
+  });
+  const { data: nof } = useQuery({
+    queryKey: ['nof-index'],
+    queryFn: fetchNoFIndex,
+    staleTime: Infinity,
+  });
+  const { data: overview } = useQuery({
+    queryKey: ['nhs-public-overview'],
+    queryFn: fetchNhsPublicOverview,
+    staleTime: Infinity,
+  });
+
+  const datasetCount = overview?.totals?.datasets ?? overview?.report_summary?.datasets_total;
+  const datasetsOk = overview?.totals?.datasets_ok ?? overview?.report_summary?.datasets_ok;
+
+  return (
+    <div className="data-page">
+      <header className="data-hero">
+        <p className="data-eyebrow">Data door</p>
+        <h1>Provider metrics and rankings.</h1>
+        <p className="data-lede">
+          Search a trust or provider, compare key measures side by side, and read the NHS
+          Oversight Framework league table. This door shows published figures and simple ranks.
+          Deep analysis sits in the Insights door.
+        </p>
+      </header>
+
+      <section className="data-summary" aria-label="What the Data door holds">
+        <div className="data-summary-card">
+          <b>{index ? formatCount(index.trust_count) : '—'}</b>
+          <span>Trusts in the index</span>
+          <small>
+            {index
+              ? `${index.measures.length} measures · periods ${index.first_period} to ${index.last_period}`
+              : 'Loading index figures…'}
+            {index ? ` · source: Provider Atlas index.json, generated ${formatDate(index.generated)}` : ''}
+          </small>
+        </div>
+        <div className="data-summary-card">
+          <b>{nof ? `${formatCount(nof.coverage.trusts_scored)} of ${formatCount(nof.coverage.trusts)}` : '—'}</b>
+          <span>Trusts scored in NOF 2026/27</span>
+          <small>
+            {nof
+              ? `${nof.coverage.scored_metrics} scored metrics · ${nof.coverage.nof_held} of ${nof.coverage.nof} NOF measures held · source: NHS Oversight Framework 2026/27, generated ${formatDate(nof.generated)}`
+              : 'Loading NOF figures…'}
+          </small>
+        </div>
+        <div className="data-summary-card">
+          <b>{overview ? formatCount(overview.manifest.rows) : '—'}</b>
+          <span>Rows in the published pipeline</span>
+          <small>
+            {overview
+              ? `${formatCount(datasetCount)} datasets (${formatCount(datasetsOk)} held) across ${overview.sources.length} sources · run ${formatDate(overview.manifest.run_date)}`
+              : 'Loading published counts…'}
+          </small>
+        </div>
+      </section>
+
+      <section className="gateway" aria-labelledby="gateway-title">
+        <div className="data-section-head">
+          <h2 id="gateway-title">Start with a task</h2>
+          <p className="data-note">Each tile opens a Data door page.</p>
+        </div>
+        <div className="gateway-grid">
+          <article className="gateway-tile">
+            <p className="tile-kicker">Search</p>
+            <h3>Find my provider</h3>
+            <p>
+              Search a trust or provider, then open a profile of key metrics with the latest value,
+              period, source and rank where one is held.
+            </p>
+            <p className="tile-meta">
+              {index
+                ? `${formatCount(index.trust_count)} trusts · latest period ${index.last_period}`
+                : 'Provider index loads on the page.'}
+            </p>
+            <Link to="/data/find" className="tile-link">
+              Find my provider <span aria-hidden="true">→</span>
+            </Link>
+          </article>
+
+          <article className="gateway-tile gateway-tile--blue">
+            <p className="tile-kicker">Compare</p>
+            <h3>Acute provider performance comparison</h3>
+            <p>
+              Pick providers and compare key metrics side by side with ranks. Starts with acute
+              trusts; change the provider type to compare the others.
+            </p>
+            <p className="tile-meta">Up to 8 providers · ranks stay inside each provider type</p>
+            <Link to="/data/compare?type=acute" className="tile-link">
+              Compare providers <span aria-hidden="true">→</span>
+            </Link>
+          </article>
+
+          <article className="gateway-tile">
+            <p className="tile-kicker">Oversight</p>
+            <h3>League table &amp; oversight</h3>
+            <p>
+              The NHS Oversight Framework 2026/27 league table and segment view, by published
+              provider type, with the coverage gaps stated.
+            </p>
+            <p className="tile-meta">
+              {nof
+                ? `${formatCount(nof.coverage.trusts_scored)} trusts have an average · ${nof.coverage.nof_missing} NOF measures not held`
+                : 'NOF figures load on the page.'}
+            </p>
+            <Link to="/data/league" className="tile-link">
+              League table &amp; oversight <span aria-hidden="true">→</span>
+            </Link>
+          </article>
+
+          <article className="gateway-tile">
+            <p className="tile-kicker">Workforce &amp; activity</p>
+            <h3>Workforce &amp; activity</h3>
+            <p>
+              Staff in post, sickness absence and activity per person for each provider type,
+              using the workforce and activity series the atlas already holds.
+            </p>
+            <p className="tile-meta">Existing atlas view · opens in the full atlas</p>
+            <Link to="/workforce" className="tile-link">
+              Open workforce &amp; activity <span aria-hidden="true">→</span>
+            </Link>
+          </article>
+
+          <article className="gateway-tile">
+            <p className="tile-kicker">Sources</p>
+            <h3>Sources &amp; dataset counts</h3>
+            <p>
+              The published sources, rows and dataset counts shown on the published data page,
+              with the status and latest period for each source.
+            </p>
+            <p className="tile-meta">
+              {overview
+                ? `${overview.sources.length} sources · ${formatCount(datasetCount)} datasets`
+                : 'Published counts load on the page.'}
+            </p>
+            <Link to="/data/sources" className="tile-link">
+              Open the source list <span aria-hidden="true">→</span>
+            </Link>
+          </article>
+        </div>
+      </section>
+
+      <section className="data-callout" aria-label="What this door does not do">
+        <h2>What this door does not do</h2>
+        <p>
+          The Data door is metrics and rankings only. It does not run significance tests, SPC
+          charts, correlations or clustering; those belong to the Insights door. A missing value is
+          shown as not held, never as zero.
+        </p>
+        <p className="data-note">
+          Need the earlier atlas tools or the full data catalogue?{' '}
+          <Link to="/hub">Open the full atlas tools</Link> or <Link to="/published">browse every published dataset</Link>.
+        </p>
+      </section>
+    </div>
+  );
+}

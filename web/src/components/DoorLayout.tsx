@@ -1,0 +1,141 @@
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
+import { APP_BUILD_DATE, APP_COMMIT, APP_VERSION, buildDateLabel } from '../lib/version';
+import './Doors.css';
+
+type DoorKind = 'entry' | 'data' | 'insights';
+
+function doorForPath(pathname: string): DoorKind {
+  if (pathname === '/data' || pathname.startsWith('/data/')) return 'data';
+  if (pathname === '/insights' || pathname.startsWith('/insights/')) return 'insights';
+  return 'entry';
+}
+
+function DoorSwitch({ active }: { active: DoorKind }) {
+  return (
+    <nav className="door-switch" aria-label="Switch front door">
+      <Link
+        to="/"
+        className={active === 'entry' ? 'is-active' : undefined}
+        aria-current={active === 'entry' ? 'page' : undefined}
+      >
+        All doors
+      </Link>
+      <Link
+        to="/data"
+        className={active === 'data' ? 'is-active' : undefined}
+        aria-current={active === 'data' ? 'page' : undefined}
+      >
+        Data
+      </Link>
+      <Link
+        to="/insights"
+        className={active === 'insights' ? 'is-active' : undefined}
+        aria-current={active === 'insights' ? 'page' : undefined}
+      >
+        Insights
+      </Link>
+    </nav>
+  );
+}
+
+function DoorFooter() {
+  return (
+    <footer className="door-footer">
+      <p>
+        Data from <a href="https://digital.nhs.uk/services/organisation-data-service">NHS England Organisation Data Service</a>, the{' '}
+        <a href="https://www.cqc.org.uk/about-us/transparency/using-cqc-data">Care Quality Commission</a> and the published series named in each figure source, licensed under the{' '}
+        <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">
+          Open Government Licence v3.0
+        </a>
+        .
+      </p>
+      <p className="fine">
+        <Link to="/">All doors</Link> · <Link to="/data">Data door</Link> · <Link to="/insights">Insights door</Link> ·{' '}
+        <Link to="/hub">Full atlas tools</Link> · <Link to="/docs">Docs</Link> ·{' '}
+        <Link to="/accessibility">Accessibility</Link>
+      </p>
+      <p className="fine">
+        Provider Atlas v{APP_VERSION} · app build {APP_COMMIT} · built {buildDateLabel(APP_BUILD_DATE)}
+      </p>
+    </footer>
+  );
+}
+
+export function DoorLayout() {
+  const { pathname } = useLocation();
+  const door = doorForPath(pathname);
+
+  return (
+    <div className={`door-app door-app--${door}`}>
+      <a
+        className="skip-link"
+        href="#main"
+        onClick={(event) => {
+          event.preventDefault();
+          document.getElementById('main')?.focus();
+        }}
+      >
+        Skip to content
+      </a>
+
+      {door === 'entry' && (
+        <header className="door-header door-header--entry">
+          <div className="door-header-inner door-header-top">
+            <Link to="/" className="door-brand">
+              Provider Atlas <span>Health and care in England</span>
+            </Link>
+            <Link to="/hub" className="door-legacy-link">
+              Full atlas tools
+            </Link>
+          </div>
+        </header>
+      )}
+
+      {door === 'data' && (
+        <header className="door-header door-header--data">
+          <div className="door-header-inner">
+            <div className="door-header-top">
+              <Link to="/data" className="door-brand">
+                Provider Atlas <span>Data door</span>
+              </Link>
+              <DoorSwitch active="data" />
+            </div>
+            <nav className="door-nav" aria-label="Data door">
+              <NavLink to="/data" end>
+                Data home
+              </NavLink>
+              <NavLink to="/data/find">Find my provider</NavLink>
+              <NavLink to="/data/compare">Compare providers</NavLink>
+              <NavLink to="/data/league">League table &amp; oversight</NavLink>
+              <NavLink to="/data/sources">Sources</NavLink>
+            </nav>
+          </div>
+        </header>
+      )}
+
+      {door === 'insights' && (
+        <header className="door-header door-header--insights">
+          <div className="door-header-inner">
+            <div className="door-header-top">
+              <Link to="/insights" className="door-brand">
+                Provider Atlas <span>Insights door</span>
+              </Link>
+              <DoorSwitch active="insights" />
+            </div>
+            <nav className="door-nav" aria-label="Insights door">
+              <NavLink to="/insights" end>
+                Insights home
+              </NavLink>
+            </nav>
+          </div>
+        </header>
+      )}
+
+      <main id="main" tabIndex={-1}>
+        <Outlet />
+      </main>
+
+      <DoorFooter />
+    </div>
+  );
+}

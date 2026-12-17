@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test('rank every trust, and keep the sort in the address', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/#/hub');
   await expect(page.getByRole('heading', { name: 'Rank every trust' })).toBeVisible();
   const table = page.locator('.rank-table');
   await expect(table.locator('tbody tr')).toHaveCount(202);
@@ -19,7 +19,7 @@ test('rank every trust, and keep the sort in the address', async ({ page }) => {
   );
   expect(first).toBeLessThanOrEqual(second);
 
-  await page.goto('/#/?sort=rtt_18_weeks&order=desc');
+  await page.goto('/#/hub?sort=rtt_18_weeks&order=desc');
   await expect(page.locator('.rank-table th.rank-rtt_18_weeks')).toHaveAttribute(
     'aria-sort',
     'descending',
@@ -32,7 +32,7 @@ test('rank every trust, and keep the sort in the address', async ({ page }) => {
 test('look up a trust, and list the trusts from the last area', async ({ page }) => {
   await page.goto('/#/systems?icb=QPM');
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-  await page.goto('/#/');
+  await page.goto('/#/hub');
 
   await expect(page.locator('.home-last-area')).toBeVisible();
   await expect(page.locator('.home-last-area .label')).toContainText('Last area');
@@ -49,13 +49,13 @@ test('look up a trust, and list the trusts from the last area', async ({ page })
 });
 
 test('look up an area, then find trusts near a postcode', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/#/hub');
   await page.getByLabel('Region or ICB').selectOption('icb:QPM');
   await page.getByRole('button', { name: 'Open area' }).click();
   await expect(page).toHaveURL(/\/systems\?icb=QPM/);
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
 
-  await page.goto('/#/');
+  await page.goto('/#/hub');
   await page.getByLabel('Or a postcode').fill('M1 1AA');
   await page.getByRole('button', { name: 'Find trusts' }).click();
   await expect(page).toHaveURL(/\/postcode\?postcode=M1(\+|%20)1AA/);
@@ -63,21 +63,21 @@ test('look up an area, then find trusts near a postcode', async ({ page }) => {
 });
 
 test('find a provider by name, then open the directory', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/#/hub');
   await page.getByLabel('Provider name or postcode').fill('Adlington Dental Practice');
   const hit = page.getByRole('link', { name: 'Adlington Dental Practice', exact: true });
   await expect(hit).toBeVisible({ timeout: 20_000 });
   await hit.click();
   await expect(page).toHaveURL(/\/providers\?provider=22/);
 
-  await page.goto('/#/');
+  await page.goto('/#/hub');
   await page.getByRole('button', { name: 'Browse matching providers' }).click();
   await expect(page).toHaveURL(/\/explore/);
   await expect(page.getByRole('heading', { name: 'Find a provider' })).toBeVisible();
 });
 
 test('find a provider by type and CQC rating', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/#/hub');
   await page.getByLabel('Provider region').selectOption('LDN');
   await page.getByLabel('Provider type').selectOption('dentist');
   await page.getByLabel('CQC rating').selectOption('Good');
@@ -90,23 +90,23 @@ test('find a provider by type and CQC rating', async ({ page }) => {
 });
 
 test('see who is struggling, the standards, and how England compares', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/#/hub');
   await page.getByRole('link', { name: /Open the watch list/ }).click();
   await expect(page).toHaveURL(/\/watch/);
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
 
-  await page.goto('/#/');
+  await page.goto('/#/hub');
   await page.getByLabel('Worst performers by').selectOption('cancer_62d');
   await page.getByRole('button', { name: 'Show worst' }).click();
   await expect(page).toHaveURL(/\/trusts\?sort=cancer_62d&order=asc/);
   await expect(page.getByLabel('Rank by')).toHaveValue('cancer_62d');
 
-  await page.goto('/#/');
+  await page.goto('/#/hub');
   await page.getByRole('link', { name: /Open the standards page/ }).click();
   await expect(page).toHaveURL(/\/standards/);
   await expect(page.getByRole('heading', { name: /How far is each trust/ })).toBeVisible();
 
-  await page.goto('/#/');
+  await page.goto('/#/hub');
   await page.getByRole('link', { name: /Open the international page/ }).click();
   await expect(page).toHaveURL(/\/international/);
   await expect(page.getByRole('heading', { name: 'How England compares.' })).toBeVisible();
@@ -114,7 +114,7 @@ test('see who is struggling, the standards, and how England compares', async ({ 
 
 test('the homepage works on a 390px phone', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/');
+  await page.goto('/#/hub');
   await expect(page.locator('.rank-table tbody tr')).toHaveCount(202);
 
   const grid = await page.locator('.journey-grid').evaluate(
@@ -145,7 +145,7 @@ test('the homepage works on a 390px phone', async ({ page }) => {
 });
 
 test('the ranking header stays sticky on a desktop', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/#/hub');
   await expect(page.locator('.rank-table tbody tr')).toHaveCount(202);
   const position = await page
     .locator('.rank-table thead th')

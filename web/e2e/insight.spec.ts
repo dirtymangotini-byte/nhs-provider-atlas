@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test('flow, pressure and a printable brief are on the static build', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/#/hub');
   const nav = page.getByRole('navigation', { name: 'Sections' });
 
   // Flow: the six stages in patient time order, the block sentence and the slider.

@@ -1,4 +1,5 @@
 import { Link, Route, Routes } from 'react-router-dom';
+import { DoorLayout } from './components/DoorLayout';
 import { Layout } from './components/Layout';
 import { AccessibilityPage } from './pages/AccessibilityPage';
 import { ApiPage } from './pages/ApiPage';
@@ -15,6 +16,13 @@ import { CatchmentsPage } from './pages/CatchmentsPage';
 import { CapacityPage } from './pages/CapacityPage';
 import { CouplingPage } from './pages/CouplingPage';
 import { CommunityPage } from './pages/CommunityPage';
+import { EntryPage } from './pages/EntryPage';
+import { InsightsStubPage } from './pages/InsightsStubPage';
+import { DataHomePage } from './pages/DataHomePage';
+import { DataFindPage } from './pages/DataFindPage';
+import { DataComparePage } from './pages/DataComparePage';
+import { DataLeaguePage } from './pages/DataLeaguePage';
+import { DataSourcesPage } from './pages/DataSourcesPage';
 import { ComparePage } from './pages/ComparePage';
 import { CorridorCarePage } from './pages/CorridorCarePage';
 import { CoveragePage } from './pages/CoveragePage';
@@ -88,8 +96,17 @@ function NotFound() {
 export function App() {
   return (
     <Routes>
+      <Route element={<DoorLayout />}>
+        <Route index element={<EntryPage />} />
+        <Route path="data" element={<DataHomePage />} />
+        <Route path="data/find" element={<DataFindPage />} />
+        <Route path="data/compare" element={<DataComparePage />} />
+        <Route path="data/league" element={<DataLeaguePage />} />
+        <Route path="data/sources" element={<DataSourcesPage />} />
+        <Route path="insights" element={<InsightsStubPage />} />
+      </Route>
       <Route element={<Layout />}>
-        <Route index element={<HubPage />} />
+        <Route path="hub" element={<HubPage />} />
         <Route path="atlas" element={<AtlasPage />} />
         <Route path="explore" element={<ExplorePage />} />
         <Route path="providers" element={<ProviderPage />} />
