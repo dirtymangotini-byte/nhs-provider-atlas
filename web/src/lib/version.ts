@@ -80,6 +80,10 @@ export const CHANGELOG: ChangelogEntry[] = [
     version: '1.20',
     text: 'Two front doors: a root entry screen and an NHS-style Data door with Find my provider, Compare providers, the NOF league table by provider type and published source counts. Insights is a stub for the next piece.',
   },
+  {
+    version: '1.21',
+    text: 'The Insights door: time series and XmR SPC charts, peer, ICB, region and England comparisons, similar-trust grouping without filled missing values, and system flow with the gaps named. The Data door and entry screen stay in place.',
+  },
 ];
 
 export function buildDateLabel(iso: string): string {

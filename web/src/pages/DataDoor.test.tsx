@@ -20,7 +20,6 @@ import { DataHomePage } from './DataHomePage';
 import { DataLeaguePage } from './DataLeaguePage';
 import { DataSourcesPage } from './DataSourcesPage';
 import { EntryPage } from './EntryPage';
-import { InsightsStubPage } from './InsightsStubPage';
 
 vi.mock('../api/client', async (importOriginal) => {
   const actual = await importOriginal<typeof import('../api/client')>();
@@ -178,7 +177,7 @@ const indexFixture = {
 
 const manifestFixture = {
   schema: 'test',
-  atlas: { version: '1.20.0', commit: 'test', build_id: 'test', built_at: '2026-12-17T00:00:00Z' },
+  atlas: { version: '1.21.0', commit: 'test', build_id: 'test', built_at: '2026-12-17T00:00:00Z' },
   summary: { datasets: 1, metrics: 6, files: 0, json_files: 0, csv_files: 0 },
   note: '',
   datasets: [],
@@ -195,7 +194,7 @@ const manifestFixture = {
     fetched_at: '2026-12-17T00:00:00Z',
     transform: '',
     suppression: '',
-    atlas: { version: '1.20.0', commit: 'test', build_id: 'test', built_at: '2026-12-17T00:00:00Z' },
+    atlas: { version: '1.21.0', commit: 'test', build_id: 'test', built_at: '2026-12-17T00:00:00Z' },
     manifest_entry: `data/downloads/${measure.key}.csv`,
   })),
 } as unknown as ManifestPayload;
@@ -439,7 +438,7 @@ describe('two front doors and the Data door', () => {
     expect(screen.getByRole('heading', { name: 'Metrics and rankings' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Analysis and patterns' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Enter the Data door/ })).toHaveAttribute('href', '/data');
-    expect(screen.getByRole('link', { name: /Preview the Insights door/ })).toHaveAttribute('href', '/insights');
+    expect(screen.getByRole('link', { name: /Enter the Insights door/ })).toHaveAttribute('href', '/insights');
     expect(screen.getByRole('link', { name: /Open the full atlas tools/ })).toHaveAttribute('href', '/hub');
   });
 
@@ -521,12 +520,4 @@ describe('two front doors and the Data door', () => {
     expect(within(table).getByText('No source row cap and no per-file row cap.')).toBeInTheDocument();
   });
 
-  it('the Insights door is a stub and shows no analysis or tables', () => {
-    renderWithProviders(<InsightsStubPage />);
-    expect(screen.getByRole('heading', { level: 1, name: 'Coming in the next piece.' })).toBeInTheDocument();
-    expect(screen.getByText(/Nothing on this page is a finding/)).toBeInTheDocument();
-    expect(screen.getByText(/No analysis is built yet/)).toBeInTheDocument();
-    expect(screen.queryByRole('table')).not.toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /Open the Data door/ })).toHaveAttribute('href', '/data');
-  });
 });

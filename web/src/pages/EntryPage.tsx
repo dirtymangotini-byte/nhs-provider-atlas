@@ -8,7 +8,7 @@ export function EntryPage() {
         <h1>Two doors into NHS provider data.</h1>
         <p className="entry-lede">
           Choose the door that fits the task. The Data door shows published metrics and rankings.
-          The Insights door will hold analysis and grouping in the next piece.
+          The Insights door reads the same figures for change, comparisons, similar trusts and flow.
         </p>
       </header>
 
@@ -43,12 +43,12 @@ export function EntryPage() {
         <article className="entry-door entry-door--insights" aria-labelledby="door-insights-title">
           <div className="entry-door-top">
             <p className="entry-door-label">Door 02 · Insights</p>
-            <span className="entry-door-badge entry-door-badge--next">Coming next</span>
+            <span className="entry-door-badge">Open now</span>
           </div>
           <h2 id="door-insights-title">Analysis and patterns</h2>
           <p>
-            A different reading of the same data: statistical analysis, SPC, correlations and
-            groups of trusts that look alike. This door is a stub for now.
+            A different reading of the same data: time series with control charts, comparisons
+            with peers and the wider system, groups of trusts that look alike, and patient flow.
           </p>
           <div className="entry-door-visual entry-door-visual--insights" aria-hidden="true">
             <span />
@@ -57,12 +57,13 @@ export function EntryPage() {
             <span />
           </div>
           <ul className="entry-door-list">
-            <li>Statistical analysis and SPC</li>
-            <li>Correlations</li>
-            <li>Trust grouping and clustering</li>
+            <li>Time series and SPC</li>
+            <li>Peer, ICB, region and England comparisons</li>
+            <li>Similar trusts and clustering</li>
+            <li>System flow and known gaps</li>
           </ul>
           <Link to="/insights" className="entry-door-button entry-door-button--insights">
-            Preview the Insights door <span aria-hidden="true">→</span>
+            Enter the Insights door <span aria-hidden="true">→</span>
           </Link>
         </article>
       </section>

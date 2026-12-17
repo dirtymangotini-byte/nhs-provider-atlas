@@ -7,7 +7,7 @@ test('the two doors and the Data pages work at 390px', async ({ page }) => {
   await page.goto('/#/');
   await expect(page.getByRole('heading', { name: 'Two doors into NHS provider data.' })).toBeVisible();
   await expect(page.getByRole('link', { name: /Enter the Data door/ })).toBeVisible();
-  await expect(page.getByRole('link', { name: /Preview the Insights door/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: /Enter the Insights door/ })).toBeVisible();
 
   await page.getByRole('link', { name: /Enter the Data door/ }).click();
   await expect(page).toHaveURL(/\/data$/);
@@ -18,8 +18,51 @@ test('the two doors and the Data pages work at 390px', async ({ page }) => {
   const doorSwitch = page.getByRole('navigation', { name: 'Switch front door' });
   await doorSwitch.getByRole('link', { name: 'Insights', exact: true }).click();
   await expect(page).toHaveURL(/\/insights$/);
-  await expect(page.getByRole('heading', { name: 'Coming in the next piece.' })).toBeVisible();
-  await expect(page.getByRole('table')).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Read the same data from new angles.' })).toBeVisible();
+  await expect(page.getByRole('link', { name: /Open time series & SPC/ })).toHaveAttribute(
+    'href',
+    /\/insights\/time-series$/,
+  );
+  await expect(page.getByRole('link', { name: /Open comparisons/ })).toHaveAttribute(
+    'href',
+    /\/insights\/comparisons$/,
+  );
+  await expect(page.getByRole('link', { name: /Open similar trusts/ })).toHaveAttribute(
+    'href',
+    /\/insights\/similar$/,
+  );
+  await expect(page.getByRole('link', { name: /Open system flow/ })).toHaveAttribute(
+    'href',
+    /\/insights\/flow$/,
+  );
+
+  await page.goto('/#/insights/time-series?trust=R0A&measure=ae_conversion');
+  await expect(page.getByRole('heading', { name: 'Time series and SPC.' })).toBeVisible({
+    timeout: 30_000,
+  });
+  await expect(page.getByText('Rule used')).toBeVisible();
+  await expect(page.getByText('Which measures can be charted for this trust')).toBeVisible();
+
+  await page.goto('/#/insights/comparisons?trust=R0A&measure=ae_4h');
+  await expect(page.getByRole('heading', { name: 'Comparisons.' })).toBeVisible({
+    timeout: 30_000,
+  });
+  await expect(page.getByRole('table').filter({ hasText: 'Peer group median' })).toBeVisible();
+  await expect(page.getByText('How the peer group is defined')).toBeVisible();
+
+  await page.goto('/#/insights/similar?trust=R0A');
+  await expect(page.getByRole('heading', { name: 'Similar trusts.' })).toBeVisible({
+    timeout: 30_000,
+  });
+  await expect(page.getByText('How the groups were made')).toBeVisible();
+  await expect(page.getByRole('table').filter({ hasText: 'Acute trusts with value' })).toBeVisible();
+
+  await page.goto('/#/insights/flow');
+  await expect(page.getByRole('heading', { name: 'Flow through hospital and the wider system.' })).toBeVisible({
+    timeout: 30_000,
+  });
+  await expect(page.getByRole('heading', { name: 'What this page cannot show' })).toBeVisible();
+
   await doorSwitch.getByRole('link', { name: 'Data', exact: true }).click();
   await expect(page).toHaveURL(/\/data$/);
 

@@ -126,6 +126,10 @@ export function DoorLayout() {
               <NavLink to="/insights" end>
                 Insights home
               </NavLink>
+              <NavLink to="/insights/time-series">Time series &amp; SPC</NavLink>
+              <NavLink to="/insights/comparisons">Comparisons</NavLink>
+              <NavLink to="/insights/similar">Similar trusts</NavLink>
+              <NavLink to="/insights/flow">System flow</NavLink>
             </nav>
           </div>
         </header>

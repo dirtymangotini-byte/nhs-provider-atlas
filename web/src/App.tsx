@@ -17,7 +17,11 @@ import { CapacityPage } from './pages/CapacityPage';
 import { CouplingPage } from './pages/CouplingPage';
 import { CommunityPage } from './pages/CommunityPage';
 import { EntryPage } from './pages/EntryPage';
-import { InsightsStubPage } from './pages/InsightsStubPage';
+import { InsightsHomePage } from './pages/InsightsHomePage';
+import { InsightsTimeSeriesPage } from './pages/InsightsTimeSeriesPage';
+import { InsightsComparisonsPage } from './pages/InsightsComparisonsPage';
+import { InsightsSimilarPage } from './pages/InsightsSimilarPage';
+import { InsightsFlowPage } from './pages/InsightsFlowPage';
 import { DataHomePage } from './pages/DataHomePage';
 import { DataFindPage } from './pages/DataFindPage';
 import { DataComparePage } from './pages/DataComparePage';
@@ -103,7 +107,11 @@ export function App() {
         <Route path="data/compare" element={<DataComparePage />} />
         <Route path="data/league" element={<DataLeaguePage />} />
         <Route path="data/sources" element={<DataSourcesPage />} />
-        <Route path="insights" element={<InsightsStubPage />} />
+        <Route path="insights" element={<InsightsHomePage />} />
+        <Route path="insights/time-series" element={<InsightsTimeSeriesPage />} />
+        <Route path="insights/comparisons" element={<InsightsComparisonsPage />} />
+        <Route path="insights/similar" element={<InsightsSimilarPage />} />
+        <Route path="insights/flow" element={<InsightsFlowPage />} />
       </Route>
       <Route element={<Layout />}>
         <Route path="hub" element={<HubPage />} />
