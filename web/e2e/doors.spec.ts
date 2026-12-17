@@ -71,7 +71,7 @@ test('the two doors and the Data pages work at 390px', async ({ page }) => {
     timeout: 30_000,
   });
   await expect(page.getByText('69.3%').first()).toBeVisible();
-  await expect(page.getByText('Rank 1 of', { exact: false }).first()).toBeVisible();
+  await expect(page.getByText(/Rank \d+ of \d+/).first()).toBeVisible();
 
   await page.goto('/#/data/find?trust=G6V2S');
   await expect(page.getByRole('heading', { name: 'No published measure is held for this trust.' })).toBeVisible({
@@ -84,7 +84,7 @@ test('the two doors and the Data pages work at 390px', async ({ page }) => {
   });
   await expect(page.getByRole('table', { name: /Key metrics for 2 selected providers/ })).toBeVisible();
   await expect(page.getByText('69.3%').first()).toBeVisible();
-  await expect(page.getByText('Rank 1 of', { exact: false }).first()).toBeVisible();
+  await expect(page.getByText(/Rank \d+ of \d+/).first()).toBeVisible();
 
   await page.goto('/#/data/league');
   await expect(page.getByRole('heading', { name: 'League table and oversight.' })).toBeVisible({

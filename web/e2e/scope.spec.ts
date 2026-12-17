@@ -48,7 +48,7 @@ test('a copied scope URL reproduces the view', async ({ page }) => {
 
 test('the scope bar is on every page and reset keeps the page', async ({ page }) => {
   const routes = [
-    '/',
+    '/hub',
     '/atlas',
     '/explore',
     '/coverage',
