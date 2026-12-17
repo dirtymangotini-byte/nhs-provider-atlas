@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-16T08:59:14+00:00",
-  "manifest_run_date": "2026-12-16T08:36:31Z",
+  "generated": "2026-12-17T18:34:22+00:00",
+  "manifest_run_date": "2026-12-17T15:11:43Z",
   "source": {
     "key": "nhs-england",
     "label": "NHS England",
-    "rows": 17451511,
-    "datasets": 103,
+    "rows": 17499385,
+    "datasets": 101,
     "files": 82
   },
   "areas": [
@@ -19,11 +19,11 @@
     },
     {
       "area": "cancer-waiting-times",
-      "rows": 1816854,
+      "rows": 1865849,
       "files": 4,
       "datasets": 4,
-      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/11/September-2026-Monthly-Combined-CSV-Provisional.csv",
-      "last_fetch": "2026-12-15T22:36:35Z"
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/October-2026-Monthly-Combined-CSV-Provisional.csv",
+      "last_fetch": "2026-12-17T13:51:16Z"
     },
     {
       "area": "covid-19-deaths",
@@ -58,6 +58,14 @@
       "last_fetch": "2026-12-15T22:37:52Z"
     },
     {
+      "area": "uec-sitrep",
+      "rows": 175705,
+      "files": 1,
+      "datasets": 4,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/Web-FIle-Timeseries-UEC-Daily-SitRep-56twA.xlsx",
+      "last_fetch": "2026-12-17T13:56:49Z"
+    },
+    {
       "area": "maternity-and-breastfeeding",
       "rows": 172990,
       "files": 1,
@@ -74,28 +82,12 @@
       "last_fetch": "2026-12-15T22:37:08Z"
     },
     {
-      "area": "uec-sitrep",
-      "rows": 138997,
-      "files": 1,
-      "datasets": 4,
-      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/Web-FIle-Timeseries-UEC-Daily-SitRep-Acute-Web-File-20261210-29hpw.xlsx",
-      "last_fetch": "2026-12-15T22:42:15Z"
-    },
-    {
       "area": "ae-waiting-times-and-activity",
       "rows": 104507,
       "files": 1,
       "datasets": 5,
       "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/ECDS_Activity_Provisional_Nov_2026_133329_BOTJJI.xlsx",
       "last_fetch": "2026-12-15T22:35:54Z"
-    },
-    {
-      "area": "discharge-delays",
-      "rows": 86329,
-      "files": 1,
-      "datasets": 2,
-      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/Daily-discharge-sitrep-monthly-data-webfile-08-CSV-nov26.csv",
-      "last_fetch": "2026-12-15T22:37:57Z"
     },
     {
       "area": "intermediate-care",
@@ -112,6 +104,14 @@
       "datasets": 4,
       "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/01/Monthly-counts-of-incidents-by-degree-of-harm-recorded-to-NRLS-and-LFPSE.csv",
       "last_fetch": "2026-12-15T22:39:06Z"
+    },
+    {
+      "area": "discharge-delays",
+      "rows": 45177,
+      "files": 1,
+      "datasets": 1,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/Daily-discharge-sitrep-monthly-data-webfile-11-November2026-v2.xlsx",
+      "last_fetch": "2026-12-15T22:37:57Z"
     },
     {
       "area": "delayed-transfers-of-care",
@@ -178,20 +178,20 @@
       "last_fetch": "2026-12-15T22:38:50Z"
     },
     {
+      "area": "diagnostic-imaging-dataset",
+      "rows": 9929,
+      "files": 1,
+      "datasets": 2,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/Coverage-Completeness-Data-Quality-Summary-2026-12-17-XLSX-256KB.xlsx",
+      "last_fetch": "2026-12-17T13:52:20Z"
+    },
+    {
       "area": "covid-19-hospital-activity",
       "rows": 8460,
       "files": 1,
       "datasets": 1,
       "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/Covid-Publication-fkopbg-10-12-2026-1.xlsx",
       "last_fetch": "2026-12-15T22:37:18Z"
-    },
-    {
-      "area": "diagnostic-imaging-dataset",
-      "rows": 7969,
-      "files": 1,
-      "datasets": 2,
-      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/11/Coverage-Completeness-Data-Quality-Summary-2026-11-26-XLSX-248KB-1.xlsx",
-      "last_fetch": "2026-12-15T22:37:44Z"
     },
     {
       "area": "eip-waiting-times",
@@ -232,6 +232,14 @@
       "datasets": 2,
       "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2017/08/MH-Community-Teams-Activity-2016-17-Q3-oxeqf-XLS-63KB.xlsx",
       "last_fetch": "2026-12-15T22:38:41Z"
+    },
+    {
+      "area": "cyped-waiting-times",
+      "rows": 3155,
+      "files": 1,
+      "datasets": 3,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2023/05/CYP-ED-Waiting-Times-Timeseries-Q4-2022-23-England-Imputed.xlsx",
+      "last_fetch": "2026-12-15T22:37:30Z"
     },
     {
       "area": "outpatient-transformation",
@@ -298,14 +306,6 @@
       "last_fetch": "2026-12-15T22:38:43Z"
     },
     {
-      "area": "covid-19-vaccinations",
-      "rows": 1674,
-      "files": 1,
-      "datasets": 2,
-      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/Autumn-Winter-2026-27-Monthly-COVID-Flu-vaccinations-10-December-2026.xlsx",
-      "last_fetch": "2026-12-15T22:37:23Z"
-    },
-    {
       "area": "community-bed-audit",
       "rows": 1396,
       "files": 1,
@@ -331,19 +331,11 @@
     },
     {
       "area": "vaccinations-rsv",
-      "rows": 866,
+      "rows": 875,
       "files": 1,
       "datasets": 1,
-      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/RSV-vaccinations-10-December-2026.xlsx",
-      "last_fetch": "2026-12-15T22:42:22Z"
-    },
-    {
-      "area": "cyped-waiting-times",
-      "rows": 802,
-      "files": 1,
-      "datasets": 3,
-      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2023/05/CYP-ED-Waiting-Times-Timeseries-Q4-2022-23-England-Imputed.xlsx",
-      "last_fetch": "2026-12-15T22:37:30Z"
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/RSV-vaccinations-17-December-2026.xlsx",
+      "last_fetch": "2026-12-17T13:56:56Z"
     },
     {
       "area": "cancelled-elective-operations",
@@ -355,11 +347,19 @@
     },
     {
       "area": "flu-vaccinations",
-      "rows": 739,
+      "rows": 741,
       "files": 1,
       "datasets": 2,
-      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/Flu-vaccinations-10-December-2026.xlsx",
-      "last_fetch": "2026-12-15T22:38:12Z"
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/Flu-vaccinations-17-December-2026-1.xlsx",
+      "last_fetch": "2026-12-17T13:52:45Z"
+    },
+    {
+      "area": "covid-19-vaccinations",
+      "rows": 673,
+      "files": 1,
+      "datasets": 1,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/COVID-19-weekly-vaccinations-17-December-2026.xlsx",
+      "last_fetch": "2026-12-17T13:52:00Z"
     },
     {
       "area": "genomic-testing-activity",
@@ -434,14 +434,6 @@
       "last_fetch": "2026-12-15T22:38:29Z"
     }
   ],
-  "failed": [
-    {
-      "area": "cyped-waiting-times",
-      "dataset": "CYPED Publication Q4 2022 23 Provider SubICB new codes V2 1",
-      "period": "2022-23 Q4",
-      "error": "ValueError: Unable to read workbook: could not assign names from .cache/downloads/nhs-england/fb61d8898ee3/CYPED-Publication-Q4-2022-23-Provider-SubICB-new-codes-V2-1.xlsx.\nThis is most probably because the workbook source files contain some invalid XML.\nPlease see the exception for more details.",
-      "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2023/06/CYPED-Publication-Q4-2022-23-Provider-SubICB-new-codes-V2-1.xlsx"
-    }
-  ],
+  "failed": [],
   "note": "These are the NHS England rows held by the separate pipeline. The existing atlas pages still present their own NHS England series and findings. This page only lists what Part 1 publishes, with source links and fetch dates. Trust-level NHS England rows are already joined on the existing trust pages."
 }

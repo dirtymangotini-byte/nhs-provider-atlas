@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-16T08:59:07+00:00",
-  "manifest_run_date": "2026-12-16T08:36:31Z",
+  "generated": "2026-12-17T18:34:17+00:00",
+  "manifest_run_date": "2026-12-17T15:11:43Z",
   "healthy_life_expectancy": {
     "period": "2022-01-01/2024-12-31",
     "period_label": "2022 to 2024",
@@ -8232,7 +8232,7 @@
   "gaps": [
     {
       "title": "ONS mid-year population estimate is not held",
-      "note": "The pipeline skipped the file because it is 68 MB, over its file size guard."
+      "note": "The pipeline skipped the CSV because it is 68,413,226 bytes, over its 50 MB file guard."
     },
     {
       "title": "ONS avoidable mortality is not shown",

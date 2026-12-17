@@ -19,7 +19,7 @@ def _manifest_for(files: list[dict[str, object]], datasets: list[dict[str, objec
     return {
         "name": "nhs-public-data",
         "version": 1,
-        "run_date": "2026-12-16T00:51:40Z",
+        "run_date": "2026-12-17T15:11:43Z",
         "license": "MIT",
         "dataset_path": "data/tidy",
         "raw_path": "data/raw",
@@ -394,12 +394,12 @@ def test_read_report_validates_shape(tmp_path: Path) -> None:
         loader._read_report(str(manifest))
 
 
-def test_nhs_digital_builder_keeps_per_file_cap_mirror_licence_and_gaps(tmp_path: Path) -> None:
+def test_nhs_digital_builder_keeps_full_rows_mirror_licence_and_gaps(tmp_path: Path) -> None:
     manifest, _ = _fixture(tmp_path)
     cap_url = "https://files.digital.nhs.uk/4D/088189/CSV%20data%20pack%202023-24%20%28V2%29.zip"
     manifest["sources"]["nhs-digital"] = {
         "status": "ok",
-        "rows": 1000105,
+        "rows": 9801678,
         "datasets": 5,
         "periods": ["2026-10"],
         "notes": [],
@@ -426,10 +426,10 @@ def test_nhs_digital_builder_keeps_per_file_cap_mirror_licence_and_gaps(tmp_path
                 "area": "adult-social-care-activity-and-finance-report",
                 "dataset": "csv-data-pack-2023-24-v2",
                 "period": "2023-24",
-                "rows": 1000000,
+                "rows": 9801578,
                 "metrics": 2,
                 "status": "ok",
-                "note": "stopped at the per-file row limit of 1,000,000; rest of file not parsed",
+                "note": "",
                 "source_urls": [cap_url],
                 "area_url": "https://digital.nhs.uk/adult-social-care/2023-24",
             },
@@ -472,13 +472,13 @@ def test_nhs_digital_builder_keeps_per_file_cap_mirror_licence_and_gaps(tmp_path
             "files_cached": 3,
             "files_failed": 0,
             "files_blocked": 0,
-            "files_capped": 1,
+            "files_capped": 0,
             "files_empty": 1,
             "files_skipped_oversize": 0,
-            "files_skipped_no_period": 272,
-            "requests_made": 620,
-            "gaps_total": 13903035,
-            "gaps_top": [{"reason": "blank cell", "count": 6677600}],
+            "files_skipped_no_period": 273,
+            "requests_made": 605,
+            "gaps_total": 21529629,
+            "gaps_top": [{"reason": "blank cell", "count": 10459262}],
             "sources_capped": 0,
         },
         "sources": [
@@ -522,12 +522,10 @@ def test_nhs_digital_builder_keeps_per_file_cap_mirror_licence_and_gaps(tmp_path
             },
             {
                 "source": "nhs-digital",
-                "rows": 1000105,
+                "rows": 9801678,
                 "datasets_recorded": 3,
                 "row_cap": None,
                 "rows_capped": 0,
-                "file_row_cap": 1000000,
-                "files_capped": 1,
                 "file_size_guard_mb": 1024.0,
                 "files_blocked": 0,
                 "series_blocked": 0,
@@ -540,7 +538,7 @@ def test_nhs_digital_builder_keeps_per_file_cap_mirror_licence_and_gaps(tmp_path
                     "base": "https://nhsd-proxy.openprescribing.net",
                     "pages": 42,
                 },
-                "browser_requests": 213,
+                "browser_requests": 185,
                 "blocked": [],
                 "files": [
                     {
@@ -555,11 +553,10 @@ def test_nhs_digital_builder_keeps_per_file_cap_mirror_licence_and_gaps(tmp_path
                     {
                         "url": cap_url,
                         "file_name": "CSV%20data%20pack%202023-24%20%28V2%29.zip",
-                        "status": "capped",
-                        "capped": True,
+                        "status": "ok",
                         "blocked": False,
                         "bytes": 23100557,
-                        "rows": 1000000,
+                        "rows": 9801578,
                         "series": "adult-social-care-activity-and-finance-report",
                         "gaps": {"blank cell": 10},
                     },
@@ -614,12 +611,12 @@ def test_nhs_digital_builder_keeps_per_file_cap_mirror_licence_and_gaps(tmp_path
 
     payload = loader.build_nhs_digital(manifest, report)
     source = payload["source"]
-    assert source["rows"] == 1000105
+    assert source["rows"] == 9801678
     assert source["row_cap"] is None
     assert source["rows_capped"] == 0
-    assert source["file_row_cap"] == 1000000
-    assert source["files_capped"] == 1
-    assert source["datasets_row_cap"] == 1
+    assert source["file_row_cap"] is None
+    assert source["files_capped"] == 0
+    assert source["datasets_row_cap"] == 0
     assert source["file_size_guard_mb"] == 1024.0
     assert source["files_blocked"] == 0
     assert source["series_blocked"] == 0
@@ -627,9 +624,11 @@ def test_nhs_digital_builder_keeps_per_file_cap_mirror_licence_and_gaps(tmp_path
     assert source["last_fetch"] == "2026-12-16T08:33:54Z"
     assert source["series_with_rows"] == 1
     assert source["series_empty"] == 1
-    assert source["all_sources_cells_left_out"] == 13903035
+    assert source["all_sources_cells_left_out"] == 21529629
     assert source["cells_left_out"] == 15
-    assert any("old 4,000,000 source row cap is gone" in note for note in payload["notes"])
+    assert any("row cap is removed" in note for note in payload["notes"])
+    assert any("no source row cap and no per-file row cap" in note for note in payload["notes"])
+    assert any("All 4 NHS Digital files were parsed in full" in note for note in payload["notes"])
     assert any("OpenPrescribing mirror (42 pages in this run)" in note for note in payload["notes"])
     assert any("future availability is not guaranteed" in note for note in payload["notes"])
     assert any("files.digital.nhs.uk" in note for note in payload["notes"])
@@ -639,11 +638,10 @@ def test_nhs_digital_builder_keeps_per_file_cap_mirror_licence_and_gaps(tmp_path
     assert payload["gaps"]["blocked"] == []
     assert payload["gaps"]["oversize"] == []
     assert len(payload["gaps"]["empty_no_numeric"]) == 1
-    assert len(payload["gaps"]["capped_files"]) == 1
-    assert payload["gaps"]["capped_files"][0]["rows"] == 1000000
+    assert payload["gaps"]["capped_files"] == []
     assert payload["resolved_blocked"]["file_name"] == "CSV data pack 2023-24 (V2).zip"
     assert payload["resolved_blocked"]["file_bytes"] == 23100557
-    assert payload["resolved_blocked"]["rows"] == 1000000
+    assert payload["resolved_blocked"]["rows"] == 9801578
     assert len(payload["large_files"]) == 1
     assert payload["large_files"][0]["file_bytes"] == 60846489
     assert len(payload["gaps"]["series_empty"]) == 1
@@ -653,28 +651,29 @@ def test_nhs_digital_builder_keeps_per_file_cap_mirror_licence_and_gaps(tmp_path
     ae_series = next(item for item in payload["series"] if item["slug"].startswith("nhse-ae"))
     assert any("November 2026, 104,507 rows, 5 files" in note for note in ae_series["notes"])
     assert payload["datasets"][0]["last_fetch"] == "2026-12-16T08:33:54Z"
-    capped = next(item for item in payload["datasets"] if item["dataset"] == "csv-data-pack-2023-24-v2")
-    assert capped["capped"] is True
+    csv_pack = next(item for item in payload["datasets"] if item["dataset"] == "csv-data-pack-2023-24-v2")
+    assert csv_pack["capped"] is False
 
-    # The overview carries the new cap fields, summary counts and report-level gaps.
+    # The overview carries the no-cap fields, summary counts and report-level gaps.
     overview = loader.build_overview(
         manifest, loader.fetch_files(manifest, str(tmp_path), tmp_path / "cache"), loader._trust_directory(), report
     )
     nd_source = next(item for item in overview["sources"] if item["key"] == "nhs-digital")
-    assert nd_source["rows"] == 1000105
+    assert nd_source["rows"] == 9801678
     assert nd_source["row_cap"] is None
     assert nd_source["rows_capped"] == 0
-    assert nd_source["file_row_cap"] == 1000000
-    assert nd_source["files_capped"] == 1
+    assert nd_source["file_row_cap"] is None
+    assert nd_source["files_capped"] == 0
     assert any("future availability is not guaranteed" in note for note in nd_source["notes"])
     assert any(gap["kind"] == "series_empty" for gap in overview["gaps"])
-    assert any(gap["kind"] == "file_row_cap" for gap in overview["gaps"])
+    assert not any(gap["kind"] == "file_row_cap" for gap in overview["gaps"])
     nhsbsa_gap = next(gap for gap in overview["gaps"] if gap["source"] == "nhsbsa")
     assert "NHS Dental Statistics" in nhsbsa_gap["note"]
     no_period_gap = next(gap for gap in overview["gaps"] if gap["kind"] == "no_period")
-    assert no_period_gap["title"] == "Skipped: 272 files have no published period"
+    assert no_period_gap["title"] == "Skipped: 273 files have no published period"
     cells_gap = next(gap for gap in overview["gaps"] if gap["kind"] == "cells_left_out")
-    assert cells_gap["title"] == "13,903,035 cells were left out, not invented"
-    assert overview["report_summary"]["gaps_total"] == 13903035
-    assert overview["report_summary"]["files_skipped_no_period"] == 272
+    assert cells_gap["title"] == "21,529,629 cells were left out, not invented"
+    assert overview["report_summary"]["gaps_total"] == 21529629
+    assert overview["report_summary"]["files_skipped_no_period"] == 273
     assert overview["report_summary"]["files_blocked"] == 0
+    assert overview["report_summary"]["files_capped"] == 0

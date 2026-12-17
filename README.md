@@ -417,23 +417,24 @@ builds and deploys `web/dist` on push to `main`
   that would supply them, not filled in.
 - **Published data comes from a separate pipeline.** The `nhs-public-data`
   repository collects UKHSA, OHID Fingertips, ONS, NHSBSA, NHS Digital and NHS
-  England data: 63,748,598 rows across 444 datasets and 215 Parquet files. The
+  England data: 193,034,280 rows across 435 datasets and 473 Parquet files. The
   routes under `#/published` present its real rows with source links and fetch
-  dates, a freshness strip and honest gaps. NHS Digital holds 36,612,531 rows
-  across 137 datasets and 20 series (19 with rows, 1 empty). The old 4,000,000
-  source row cap is gone; each file now has a tidy cap of 1,000,000 rows, and
-  20 files reached it, so their remaining rows were not parsed or counted. The
-  formerly blocked `CSV data pack 2023-24 (V2).zip` now downloads and parses.
-  Discovery used the third-party OpenPrescribing mirror (42 pages); recorded
-  source URLs stay on digital.nhs.uk and files download direct from
-  files.digital.nhs.uk. Other sources still use a 50 MB guard, 272 files have
-  no published period, one NHS England XLSX has invalid XML, and 13,903,035
-  cells are left out rather than invented. The pages say this plainly and do
-  not reword or replace the existing pages. The loader checks the manifest and
-  report schema and file SHA-256 before use; see
+  dates, a freshness strip and honest gaps. NHS Digital holds 167,050,768 rows
+  across 137 datasets and 20 series (19 with rows, 1 empty). There is no source
+  row cap and no per-file row cap; all 137 NHS Digital files were parsed in full
+  (133 produced rows and 4 are empty metadata or reference files). The formerly
+  blocked `CSV data pack 2023-24 (V2).zip` downloads and parses in full, and the
+  formerly invalid XML workbook now parses, so the run records 0 failed files,
+  0 blocked files and 0 capped files. Discovery used the third-party
+  OpenPrescribing mirror (42 pages); recorded source URLs stay on digital.nhs.uk
+  and files download direct from files.digital.nhs.uk. Other sources still use a
+  50 MB guard, 273 files have no published period, and 21,529,629 cells are left
+  out rather than invented. The pages say this plainly and do not reword or
+  replace the existing pages. The loader checks the manifest and report schema
+  and file SHA-256 before use; see
   [`docs/nhs-public-data.md`](docs/nhs-public-data.md). Trust joins work for
-  UKHSA infection rows (133 of 133 codes), NHSBSA hospital prescribing (185 of
-  188 codes) and 8 NHS Digital areas (202 of 52,722 org codes, 1,556,464 rows,
+  UKHSA infection rows (133 of 133 codes), NHSBSA hospital prescribing (189 of
+  191 codes) and 8 NHS Digital areas (202 of 53,550 org codes, 2,076,423 rows,
   covering all 202 atlas trusts); area-only sources say plainly that no trust
   join is possible.
 - **The international page is context, not a trust measure.** It uses OECD

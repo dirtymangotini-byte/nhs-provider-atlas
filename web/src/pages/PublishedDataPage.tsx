@@ -59,7 +59,6 @@ export function PublishedDataPage() {
   const manifest = data.manifest;
   const joins = data.joins;
   const summary = data.report_summary;
-  const ndFileCap = data.sources.find((source) => source.key === 'nhs-digital')?.file_row_cap;
 
   return (
     <div className="container page health-page published-page">
@@ -163,13 +162,9 @@ export function PublishedDataPage() {
               <small>Files the pipeline could not fetch in the final run.</small>
             </div>
             <div className="published-card">
-              <b>{formatCount(summary.files_capped)}</b>
-              <span>Files at tidy cap</span>
-              <small>
-                NHS Digital files stopped at the{' '}
-                {ndFileCap ? `${formatCount(ndFileCap)}-row` : 'per-file'} tidy cap. Their
-                remaining rows were not parsed or counted.
-              </small>
+              <b>{formatCount(summary.files_failed)}</b>
+              <span>Failed files</span>
+              <small>Files the pipeline could not parse in the final run.</small>
             </div>
             <div className="published-card">
               <b>{formatCount(summary.files_skipped_no_period)}</b>
@@ -178,11 +173,11 @@ export function PublishedDataPage() {
             </div>
           </div>
           <p className="health-note">
-            The report also records {formatCount(summary.files_failed)} failed file and{' '}
-            {formatCount(summary.files_empty)} NHS Digital files with no numeric values. They are
-            genuinely empty at source, not fetch failures. Gaps below list every dataset that
-            failed, is empty, or was skipped, including files over the 50 MB guard on other
-            sources.
+            The report also records {formatCount(summary.files_empty)} NHS Digital files with no
+            numeric values. They are genuinely empty at source, not fetch failures. No file reached
+            a row cap: the report records {formatCount(summary.files_capped)} capped files and{' '}
+            {formatCount(summary.sources_capped)} capped sources. Gaps below list every dataset that
+            failed, is empty, or was skipped, including files over the 50 MB guard on other sources.
             {summary.gaps_top.length > 0 && (
               <>
                 {' '}

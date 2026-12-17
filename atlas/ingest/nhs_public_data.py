@@ -1887,7 +1887,7 @@ def build_ons(manifest: dict[str, Any], dataset_files: dict[str, Path]) -> dict[
         "gaps": [
             {
                 "title": "ONS mid-year population estimate is not held",
-                "note": "The pipeline skipped the file because it is 68 MB, over its file size guard.",
+                "note": "The pipeline skipped the CSV because it is 68,413,226 bytes, over its 50 MB file guard.",
             },
             {
                 "title": "ONS avoidable mortality is not shown",
@@ -2347,8 +2347,8 @@ def build_nhs_digital(
             )
         else:
             note = (
-                f"All {files_found} published files were downloaded but stopped at the "
-                "per-file tidy row cap, so no rows were added."
+                f"All {files_found} published files were downloaded but held no tidy rows "
+                "in this run."
             )
         series_empty.append(
             {
@@ -2435,6 +2435,20 @@ def build_nhs_digital(
             f"tidy cap of {file_row_cap:,} rows. {files_capped:,} files reached it, so their "
             f"remaining rows were not parsed or counted. The {rows:,} rows shown do not "
             "include those unparsed rows."
+        )
+    elif report and row_cap is None and file_row_cap is None:
+        file_count = len(report_files)
+        ok_count = sum(1 for item in report_files if str(item.get("status")) == "ok")
+        empty_count = sum(1 for item in report_files if str(item.get("status")) == "empty")
+        detail = ""
+        if file_count:
+            detail = (
+                f" All {file_count:,} NHS Digital files were parsed in full: {ok_count:,} "
+                f"produced rows and {empty_count:,} are empty metadata or reference files."
+            )
+        notes.append(
+            "The row cap is removed: there is no source row cap and no per-file row cap."
+            f"{detail} The {rows:,} rows are the full parsed total."
         )
     elif not report:
         notes.append(

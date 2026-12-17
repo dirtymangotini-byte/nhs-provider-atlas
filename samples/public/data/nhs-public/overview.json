@@ -1,20 +1,20 @@
 {
-  "generated": "2026-12-16T08:59:03+00:00",
+  "generated": "2026-12-17T18:34:06+00:00",
   "manifest": {
     "name": "nhs-public-data",
     "version": 1,
-    "run_date": "2026-12-16T08:36:31Z",
+    "run_date": "2026-12-17T15:11:43Z",
     "license": "MIT",
     "repo_url": "https://github.com/dirtymangotini-byte/nhs-public-data",
     "manifest_url": "https://raw.githubusercontent.com/dirtymangotini-byte/nhs-public-data/main/data/manifest.json",
     "report_url": "https://raw.githubusercontent.com/dirtymangotini-byte/nhs-public-data/main/data/report.json",
     "dataset_format": "Parquet (zstd), one tidy long dataset partitioned by source and area",
     "raw_format": "Original downloaded files, one folder per source and period, with a .source.json sidecar",
-    "dataset_sha256": "478986aa21804ddf2ec8bd193f4e9d331f3a1ed8e93c17177dc91762b9f69b25",
-    "dataset_bytes": 195820747,
-    "dataset_file_count": 215,
-    "raw_file_count": 395,
-    "rows": 63748598,
+    "dataset_sha256": "7728587af75a564aef5d07d8da37b29b1ad5e81a5fdba51fff1fffbeeeb829c0",
+    "dataset_bytes": 566654830,
+    "dataset_file_count": 473,
+    "raw_file_count": 386,
+    "rows": 193034280,
     "source_count": 7
   },
   "sources": [
@@ -23,13 +23,13 @@
       "label": "NHS England",
       "long_name": "NHS England",
       "status": "ok",
-      "rows": 17451511,
-      "datasets": 103,
+      "rows": 17499385,
+      "datasets": 101,
       "notes": [],
       "error": null,
       "latest_period": "2026-27 Q2",
       "oldest_period": "2012-13 Q4",
-      "last_fetch": "2026-12-15T22:42:32Z",
+      "last_fetch": "2026-12-17T13:56:56Z",
       "license": null,
       "method": null,
       "row_cap": 20000000,
@@ -44,13 +44,13 @@
       "label": "CQC",
       "long_name": "Care Quality Commission",
       "status": "ok",
-      "rows": 396140,
+      "rows": 396190,
       "datasets": 2,
       "notes": [],
       "error": null,
-      "latest_period": "2026-12-09",
+      "latest_period": "2026-12-16",
       "oldest_period": "2026-12-01",
-      "last_fetch": "2026-12-15T22:42:36Z",
+      "last_fetch": "2026-12-17T13:57:08Z",
       "license": null,
       "method": null,
       "row_cap": 1000000,
@@ -65,13 +65,13 @@
       "label": "NHSBSA",
       "long_name": "NHS Business Services Authority",
       "status": "ok",
-      "rows": 8465465,
-      "datasets": 67,
+      "rows": 7264986,
+      "datasets": 60,
       "notes": [],
       "error": null,
       "latest_period": "2027 Q2",
       "oldest_period": "2015",
-      "last_fetch": "2026-12-15T22:48:42Z",
+      "last_fetch": "2026-12-17T14:01:07Z",
       "license": null,
       "method": null,
       "row_cap": 10000000,
@@ -134,7 +134,7 @@
       "error": null,
       "latest_period": "2026 Q2",
       "oldest_period": "2014",
-      "last_fetch": "2026-12-16T07:56:30Z",
+      "last_fetch": "2026-12-17T14:07:20Z",
       "license": null,
       "method": null,
       "row_cap": 1500000,
@@ -149,28 +149,26 @@
       "label": "NHS Digital",
       "long_name": "NHS Digital",
       "status": "ok",
-      "rows": 36612531,
+      "rows": 167050768,
       "datasets": 137,
       "notes": [
         "Discovery and downloads use one headless Chromium session (Playwright); other sources keep the plain HTTP fetcher.",
         "Data is published under the Open Government Licence v3.0 (OGL).",
-        "Per-file tidy row cap: 1,000,000 rows; no source row cap. 20 file(s) reached the per-file cap.",
-        "7 file(s) were downloaded through the plain HTTP streaming fallback after the browser download failed; see fallback_downloads.",
+        "No source row cap and no per-file row cap.",
         "The direct Cloudflare challenge did not clear; discovery read 42 page(s) through the public NHSD mirror https://nhsd-proxy.openprescribing.net in the same Chromium session. Recorded source URLs remain digital.nhs.uk URLs.",
-        "Per-file tidy cap reached: 20 files stopped at 1,000,000 rows. Their remaining rows were not parsed or counted.",
         "Discovery used the public OpenPrescribing mirror (42 pages in this run). It is a third-party service and its future availability is not guaranteed. Recorded source URLs point at digital.nhs.uk; data files download from files.digital.nhs.uk."
       ],
       "error": null,
-      "latest_period": "2026-10-31",
+      "latest_period": "2026-11-30",
       "oldest_period": "2007-2017",
-      "last_fetch": "2026-12-16T08:33:54Z",
+      "last_fetch": "2026-12-17T14:32:01Z",
       "license": "Open Government Licence v3.0 (OGL)",
       "method": "playwright-chromium",
       "row_cap": null,
       "rows_capped": 0,
       "blocked_count": 0,
-      "file_row_cap": 1000000,
-      "files_capped": 20,
+      "file_row_cap": null,
+      "files_capped": 0,
       "file_size_guard_mb": 1024.0
     }
   ],
@@ -180,16 +178,16 @@
       "source_label": "CQC",
       "area": "directory",
       "dataset": "cqc-care-directory",
-      "period": "2026-12-09",
-      "rows": 57213,
+      "period": "2026-12-16",
+      "rows": 57263,
       "metrics": 1,
       "status": "ok",
       "note": "",
       "source_urls": [
-        "https://www.cqc.org.uk/system/files/2026-12/09_December_2026_CQC_directory.csv"
+        "https://www.cqc.org.uk/system/files/2026-12/16_December_2026_CQC_directory.csv"
       ],
       "area_url": null,
-      "last_fetch": "2026-12-15T22:42:34Z"
+      "last_fetch": "2026-12-17T13:57:08Z"
     },
     {
       "source": "cqc",
@@ -245,10 +243,10 @@
       "area": "adult-social-care-activity-and-finance-report",
       "dataset": "csv-data-pack-2023-24-v2",
       "period": "2023-24",
-      "rows": 1000000,
-      "metrics": 3,
+      "rows": 9801578,
+      "metrics": 201,
       "status": "ok",
-      "note": "stopped at the per-file row limit of 1,000,000; rest of file not parsed",
+      "note": "ASC-FR UUIDS 2023-24.xlsx: Title: no numeric metric columns; SALT and ASCFR Metadata 2023-24.xlsx: Title: no numeric metric columns; SALT and ASCFR Metadata 2023-24.xlsx: SALT comp: no numeric metric columns; SALT and ASCFR Metadata 2023-24.xlsx: ASC-FR comp: no numeric metric columns; SALT and ASCFR Metadata 2023-24.xlsx: LA List: no numeric metric columns; SALT UUIDS 2023-24.xlsx: Title: no numeric metric columns",
       "source_urls": [
         "https://files.digital.nhs.uk/4D/088189/CSV%20data%20pack%202023-24%20%28V2%29.zip"
       ],
@@ -309,10 +307,10 @@
       "area": "appointments-in-general-practice",
       "dataset": "appointments-gp-daily-csv-oct-26",
       "period": "2026-10",
-      "rows": 1000000,
-      "metrics": 1,
+      "rows": 10248360,
+      "metrics": 5,
       "status": "ok",
-      "note": "stopped at the per-file row limit of 1,000,000; rest of file not parsed",
+      "note": "",
       "source_urls": [
         "https://files.digital.nhs.uk/ED/E0EA85/Appointments_GP_Daily_CSV_Oct_26.zip"
       ],
@@ -325,10 +323,10 @@
       "area": "appointments-in-general-practice",
       "dataset": "appointments-gp-national-categories-csv-oct-26",
       "period": "2026-10",
-      "rows": 1000000,
+      "rows": 2657468,
       "metrics": 1,
       "status": "ok",
-      "note": "stopped at the per-file row limit of 1,000,000; rest of file not parsed",
+      "note": "",
       "source_urls": [
         "https://files.digital.nhs.uk/3A/5C65B7/Appointments_GP_National_Categories_CSV_Oct_26.zip"
       ],
@@ -453,10 +451,10 @@
       "area": "appointments-in-general-practice",
       "dataset": "practice-level-crosstab-oct-26",
       "period": "2026-10",
-      "rows": 1000000,
+      "rows": 3136527,
       "metrics": 1,
       "status": "ok",
-      "note": "Mapping.csv: no numeric metric columns; stopped at the per-file row limit of 1,000,000; rest of file not parsed",
+      "note": "Mapping.csv: no numeric metric columns",
       "source_urls": [
         "https://files.digital.nhs.uk/83/F0D40D/Practice_Level_Crosstab_Oct_26.zip"
       ],
@@ -485,10 +483,10 @@
       "area": "community-services-statistics-for-children-young-people-and-adults",
       "dataset": "csds-oct26-exp-prov-data",
       "period": "2026-09",
-      "rows": 1000000,
+      "rows": 1276522,
       "metrics": 742,
       "status": "ok",
-      "note": "stopped at the per-file row limit of 1,000,000; rest of file not parsed",
+      "note": "",
       "source_urls": [
         "https://files.digital.nhs.uk/38/BA0840/csds-oct26-exp-prov-data.zip"
       ],
@@ -501,10 +499,10 @@
       "area": "community-services-statistics-for-children-young-people-and-adults",
       "dataset": "csds-sep26-exp-core-data",
       "period": "2026-09",
-      "rows": 1000000,
+      "rows": 1309191,
       "metrics": 742,
       "status": "ok",
-      "note": "stopped at the per-file row limit of 1,000,000; rest of file not parsed",
+      "note": "",
       "source_urls": [
         "https://files.digital.nhs.uk/5B/94EA24/csds-sep26-exp-core-data.zip"
       ],
@@ -547,49 +545,49 @@
       "source": "nhs-digital",
       "source_label": "NHS Digital",
       "area": "general-and-personal-medical-services",
-      "dataset": "gpw-bulletin-tables-october-2026",
-      "period": "2026-10-31",
-      "rows": 105184,
-      "metrics": 425,
+      "dataset": "gpw-bulletin-tables-november-2026",
+      "period": "2026-11-30",
+      "rows": 106468,
+      "metrics": 428,
       "status": "ok",
       "note": "Title and Contents: no numeric metric columns",
       "source_urls": [
-        "https://files.digital.nhs.uk/6D/D106A3/GPW%20Bulletin%20Tables%20-%20October%202026.xlsx"
+        "https://files.digital.nhs.uk/80/990BA8/GPW%20Bulletin%20Tables%20-%20November%202026.xlsx"
       ],
-      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/general-and-personal-medical-services/31-october-2026",
-      "last_fetch": "2026-12-16T02:39:51Z"
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/general-and-personal-medical-services/30-november-2026",
+      "last_fetch": "2026-12-17T14:09:26Z"
     },
     {
       "source": "nhs-digital",
       "source_label": "NHS Digital",
       "area": "general-and-personal-medical-services",
-      "dataset": "gpwindividualcsv-102026",
-      "period": "2026-10-31",
-      "rows": 625903,
+      "dataset": "gpwindividualcsv-112026",
+      "period": "2026-11-30",
+      "rows": 625412,
       "metrics": 3,
       "status": "ok",
       "note": "0.General Practice Individual-Level CSV. Overall Definitions.xlsx: Individual-level CSV Definition: no numeric metric columns",
       "source_urls": [
-        "https://files.digital.nhs.uk/D1/49505A/GPWIndividualCSV.102026.zip"
+        "https://files.digital.nhs.uk/20/69C75E/GPWIndividualCSV.112026.zip"
       ],
-      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/general-and-personal-medical-services/31-october-2026",
-      "last_fetch": "2026-12-16T02:42:07Z"
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/general-and-personal-medical-services/30-november-2026",
+      "last_fetch": "2026-12-17T14:12:00Z"
     },
     {
       "source": "nhs-digital",
       "source_label": "NHS Digital",
       "area": "general-and-personal-medical-services",
-      "dataset": "gpwpracticecsv-102026",
-      "period": "2026-10-31",
-      "rows": 1000000,
-      "metrics": 186,
+      "dataset": "gpwpracticecsv-112026",
+      "period": "2026-11-30",
+      "rows": 1961341,
+      "metrics": 188,
       "status": "ok",
-      "note": "stopped at the per-file row limit of 1,000,000; rest of file not parsed",
+      "note": "2 General Practice High-level Practice-Level CSV. Overall Definitions.xlsx: Individual-level CSV Definition: no numeric metric columns; 0 General Practice Detailed Practice-Level CSV. Overall Definitions.xlsx: Practice-Level CSV Definitions: no numeric metric columns",
       "source_urls": [
-        "https://files.digital.nhs.uk/4E/5C99DF/GPWPracticeCSV.102026.zip"
+        "https://files.digital.nhs.uk/D9/A76753/GPWPracticeCSV.112026.zip"
       ],
-      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/general-and-personal-medical-services/31-october-2026",
-      "last_fetch": "2026-12-16T02:42:29Z"
+      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/general-and-personal-medical-services/30-november-2026",
+      "last_fetch": "2026-12-17T14:15:25Z"
     },
     {
       "source": "nhs-digital",
@@ -805,10 +803,10 @@
       "area": "hospital-admitted-patient-care-activity",
       "dataset": "hosp-epis-stat-admi-diag-imd-2025-26-tab",
       "period": "2025-26",
-      "rows": 1000000,
+      "rows": 1106132,
       "metrics": 87,
       "status": "ok",
-      "note": "Diagnosis Introduction: no numeric metric columns; stopped at the per-file row limit of 1,000,000; rest of file not parsed",
+      "note": "Diagnosis Introduction: no numeric metric columns",
       "source_urls": [
         "https://files.digital.nhs.uk/93/0AF1FC/hosp-epis-stat-admi-diag-imd-2025-26-tab.xlsx"
       ],
@@ -1363,33 +1361,33 @@
       "source": "nhs-digital",
       "source_label": "NHS Digital",
       "area": "mental-health-services-monthly-statistics",
-      "dataset": "mhsds-oaps-time-series-apr-2023-oct-2026-perf",
+      "dataset": "mhsds-oaps-time-series-apr-23-mar-final-2026-april-oct-26-perf",
       "period": "2026-10",
-      "rows": 440554,
+      "rows": 521566,
       "metrics": 21,
       "status": "ok",
       "note": "",
       "source_urls": [
-        "https://files.digital.nhs.uk/DE/F96AD6/MHSDS%20OAPs_Time_Series_Apr_2023_Oct_2026_Perf.zip"
+        "https://files.digital.nhs.uk/B5/8379EB/MHSDS%20OAPs_Time_Series_Apr_23_Mar_Final_2026_April_Oct_26_Perf.zip"
       ],
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/mental-health-services-monthly-statistics/performance-october-2026",
-      "last_fetch": "2026-12-16T02:42:21Z"
+      "last_fetch": "2026-12-17T14:14:54Z"
     },
     {
       "source": "nhs-digital",
       "source_label": "NHS Digital",
       "area": "mental-health-services-monthly-statistics",
-      "dataset": "mhsds-time-series-data-apr-2016-oct-perf-2026",
+      "dataset": "mhsds-time-series-data-april-2016-mar-final-2026-apr-oct-26-perf",
       "period": "2026-10",
-      "rows": 907513,
+      "rows": 961235,
       "metrics": 34,
       "status": "ok",
       "note": "",
       "source_urls": [
-        "https://files.digital.nhs.uk/99/9DFB5B/MHSDS%20Time_Series_data_Apr_2016_Oct_Perf_2026.zip"
+        "https://files.digital.nhs.uk/56/B5F2EE/MHSDS%20Time_Series_data_April_2016_Mar_Final_2026_Apr_Oct_26_Perf.zip"
       ],
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/mental-health-services-monthly-statistics/performance-october-2026",
-      "last_fetch": "2026-12-16T02:44:06Z"
+      "last_fetch": "2026-12-17T14:32:01Z"
     },
     {
       "source": "nhs-digital",
@@ -1413,10 +1411,10 @@
       "area": "nhs-dental-statistics",
       "dataset": "dental-activity-201819-202223",
       "period": "2022-23",
-      "rows": 1000000,
+      "rows": 9207594,
       "metrics": 2,
       "status": "ok",
-      "note": "stopped at the per-file row limit of 1,000,000; rest of file not parsed",
+      "note": "",
       "source_urls": [
         "https://files.digital.nhs.uk/F0/8E411F/dental_activity_201819_202223.zip"
       ],
@@ -1493,10 +1491,10 @@
       "area": "nhs-dental-statistics",
       "dataset": "dental-patients-seen-201819-202324-v2",
       "period": "2022-23",
-      "rows": 1000000,
-      "metrics": 2,
+      "rows": 18580950,
+      "metrics": 3,
       "status": "ok",
-      "note": "stopped at the per-file row limit of 1,000,000; rest of file not parsed",
+      "note": "",
       "source_urls": [
         "https://files.digital.nhs.uk/80/CC5AD6/dental_patients_seen_201819_202324_v2.zip"
       ],
@@ -1557,10 +1555,10 @@
       "area": "nhs-dental-statistics",
       "dataset": "geo-dental-clinical-201819-2022223-v2",
       "period": "2022-23",
-      "rows": 1000000,
-      "metrics": 33,
+      "rows": 2386372,
+      "metrics": 40,
       "status": "ok",
-      "note": "stopped at the per-file row limit of 1,000,000; rest of file not parsed",
+      "note": "",
       "source_urls": [
         "https://files.digital.nhs.uk/23/087109/geo_dental_clinical_201819_2022223_v2.zip"
       ],
@@ -1589,10 +1587,10 @@
       "area": "nhs-dental-statistics",
       "dataset": "geo-dental-patients-seen-201819-202324-v2",
       "period": "2022-23",
-      "rows": 1000000,
+      "rows": 1399401,
       "metrics": 3,
       "status": "ok",
-      "note": "stopped at the per-file row limit of 1,000,000; rest of file not parsed",
+      "note": "",
       "source_urls": [
         "https://files.digital.nhs.uk/D4/F683BC/geo_dental_patients_seen_201819_202324_v2.zip"
       ],
@@ -1653,10 +1651,10 @@
       "area": "nhs-outcomes-framework",
       "dataset": "nhs-out-fram-feb-25-csv",
       "period": "2025-02",
-      "rows": 1000000,
-      "metrics": 90,
+      "rows": 2124673,
+      "metrics": 96,
       "status": "ok",
-      "note": "stopped at the per-file row limit of 1,000,000; rest of file not parsed",
+      "note": "",
       "source_urls": [
         "https://files.digital.nhs.uk/F8/54FE91/nhs-out-fram-feb-25-csv.zip"
       ],
@@ -1669,10 +1667,10 @@
       "area": "nhs-outcomes-framework",
       "dataset": "nhs-out-fram-feb-25-xlsx",
       "period": "2025-02",
-      "rows": 1000000,
+      "rows": 2124673,
       "metrics": 96,
       "status": "ok",
-      "note": "NHSOF_3a_I00711_D.xlsx: Title sheet: no numeric metric columns; NHSOF_3a_I00711_D.xlsx: Notes and definitions: no header row found; NHSOF_5.1_I00675_D.xlsx: Title sheet: no numeric metric columns; NHSOF_5.1_I00675_D.xlsx: Notes and definitions: no numeric metric columns; NHSOF_2.3.i_I00708_D.xlsx: Title sheet: no numeric metric columns; NHSOF_2.3.i_I00708_D.xlsx: Notes and definitions: no header row found; stopped at the per-file row limit of 1,000,000; rest of file not parsed",
+      "note": "NHSOF_3a_I00711_D.xlsx: Title sheet: no numeric metric columns; NHSOF_3a_I00711_D.xlsx: Notes and definitions: no header row found; NHSOF_5.1_I00675_D.xlsx: Title sheet: no numeric metric columns; NHSOF_5.1_I00675_D.xlsx: Notes and definitions: no numeric metric columns; NHSOF_2.3.i_I00708_D.xlsx: Title sheet: no numeric metric columns; NHSOF_2.3.i_I00708_D.xlsx: Notes and definitions: no header row found; NHSOF_2.3.ii_I00671_D.xlsx: Title sheet: no numeric metric columns; NHSOF_2.3.ii_I00671_D.xlsx: Notes and definitions: no header row found; NHSOF_3.2_I00714_D.xlsx: Title sheet: no numeric metric columns; NHSOF_3.2_I00714_D.xlsx: Notes and definitions: no header row found",
       "source_urls": [
         "https://files.digital.nhs.uk/03/3E72A7/nhs-out-fram-feb-25-xlsx.zip"
       ],
@@ -1957,10 +1955,10 @@
       "area": "nhs-workforce-statistics",
       "dataset": "nhs-hchs-workforce-statistics-trusts-and-core-organisations-csv-data-files-september-2026",
       "period": "2026-09",
-      "rows": 1000000,
+      "rows": 3771692,
       "metrics": 3,
       "status": "ok",
-      "note": "Core 0. CSV data files description, notes and metadata.xlsx: CSV description: no numeric metric columns; Core 0. CSV data files description, notes and metadata.xlsx: CSV data items: no numeric metric columns; stopped at the per-file row limit of 1,000,000; rest of file not parsed",
+      "note": "Core 0. CSV data files description, notes and metadata.xlsx: CSV description: no numeric metric columns; Core 0. CSV data files description, notes and metadata.xlsx: CSV data items: no numeric metric columns",
       "source_urls": [
         "https://files.digital.nhs.uk/47/42926B/NHS%20HCHS%20Workforce%20Statistics%2C%20Trusts%20and%20core%20organisations%20-%20CSV%20data%20files%2C%20September%202026.zip"
       ],
@@ -1973,10 +1971,10 @@
       "area": "nhs-workforce-statistics",
       "dataset": "nhs-hchs-workforce-statistics-trusts-and-core-organisations-data-tables-september-2026",
       "period": "2026-09",
-      "rows": 1000000,
-      "metrics": 226,
+      "rows": 1225641,
+      "metrics": 275,
       "status": "ok",
-      "note": "stopped at the per-file row limit of 1,000,000; rest of file not parsed",
+      "note": "",
       "source_urls": [
         "https://files.digital.nhs.uk/A7/3B8037/NHS%20HCHS%20Workforce%20Statistics%2C%20Trusts%20and%20core%20organisations%20-%20data%20tables%2C%20September%202026.xlsx"
       ],
@@ -2085,10 +2083,10 @@
       "area": "practice-level-prescribing-data",
       "dataset": "2019-12-dec",
       "period": "2019-12",
-      "rows": 1000000,
-      "metrics": 4,
+      "rows": 37424051,
+      "metrics": 5,
       "status": "ok",
-      "note": "stopped at the per-file row limit of 1,000,000; rest of file not parsed",
+      "note": "T201912CHEM SUBS.csv: no numeric metric columns",
       "source_urls": [
         "https://files.digital.nhs.uk/5A/CA6C2E/2019_12_Dec.zip"
       ],
@@ -2133,10 +2131,10 @@
       "area": "practice-level-prescribing-data",
       "dataset": "t201912pdpi-bnft",
       "period": "2019-12",
-      "rows": 1000000,
+      "rows": 37414728,
       "metrics": 4,
       "status": "ok",
-      "note": "stopped at the per-file row limit of 1,000,000; rest of file not parsed",
+      "note": "",
       "source_urls": [
         "https://files.digital.nhs.uk/82/4A18B0/T201912PDPI%20BNFT.csv"
       ],
@@ -2245,10 +2243,10 @@
       "area": "quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data",
       "dataset": "qof-2526-prac-prev-ach-pca-cv-v2",
       "period": "2025-26",
-      "rows": 1000000,
-      "metrics": 76,
+      "rows": 1548017,
+      "metrics": 83,
       "status": "ok",
-      "note": "Title sheet: no numeric metric columns; Notes and definitions: no numeric metric columns; stopped at the per-file row limit of 1,000,000; rest of file not parsed",
+      "note": "Title sheet: no numeric metric columns; Notes and definitions: no numeric metric columns",
       "source_urls": [
         "https://files.digital.nhs.uk/95/4E4F5A/qof-2526-prac-prev-ach-pca-cv-v2.xlsx"
       ],
@@ -2389,10 +2387,10 @@
       "area": "quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data",
       "dataset": "qof-2526-v2",
       "period": "2025-26",
-      "rows": 1000000,
+      "rows": 1597799,
       "metrics": 9,
       "status": "ok",
-      "note": "MAPPING_NHS_GEOGRAPHIES_2526.csv: no numeric metric columns; stopped at the per-file row limit of 1,000,000; rest of file not parsed",
+      "note": "MAPPING_NHS_GEOGRAPHIES_2526.csv: no numeric metric columns",
       "source_urls": [
         "https://files.digital.nhs.uk/05/37C52B/QOF_2526_v2.zip"
       ],
@@ -2595,65 +2593,65 @@
       "source": "nhs-england",
       "source_label": "NHS England",
       "area": "cancer-waiting-times",
-      "dataset": "September 2026 Monthly Combined",
-      "period": "2026-09",
-      "rows": 545748,
+      "dataset": "October 2026 Monthly Combined",
+      "period": "2026-10",
+      "rows": 546756,
       "metrics": 21,
       "status": "ok",
       "note": "",
       "source_urls": [
-        "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/11/September-2026-Monthly-Combined-CSV-Provisional.csv"
+        "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/October-2026-Monthly-Combined-CSV-Provisional.csv"
       ],
       "area_url": "https://www.england.nhs.uk/statistics/statistical-work-areas/cancer-waiting-times/",
-      "last_fetch": "2026-12-15T22:36:16Z"
+      "last_fetch": "2026-12-17T13:50:56Z"
     },
     {
       "source": "nhs-england",
       "source_label": "NHS England",
       "area": "cancer-waiting-times",
-      "dataset": "September 2026 Monthly Combined Workbook",
-      "period": "2026-09",
-      "rows": 417838,
+      "dataset": "October 2026 Monthly Combined Workbook 1",
+      "period": "2026-10",
+      "rows": 418487,
       "metrics": 21,
       "status": "ok",
       "note": "",
       "source_urls": [
-        "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/11/September-2026-Monthly-Combined-Workbook-Provisional.xlsx"
+        "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/October-2026-Monthly-Combined-Workbook-Provisional-1.xlsx"
       ],
       "area_url": "https://www.england.nhs.uk/statistics/statistical-work-areas/cancer-waiting-times/",
-      "last_fetch": "2026-12-15T22:36:22Z"
+      "last_fetch": "2026-12-17T13:51:02Z"
     },
     {
       "source": "nhs-england",
       "source_label": "NHS England",
       "area": "cancer-waiting-times",
-      "dataset": "September 2026 Monthly Time Series",
-      "period": "2026-09",
-      "rows": 426055,
-      "metrics": 72,
+      "dataset": "October 2026 Monthly Time Series 1",
+      "period": "2026-10",
+      "rows": 449724,
+      "metrics": 76,
       "status": "ok",
       "note": "",
       "source_urls": [
-        "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/11/September-2026-Monthly-Time-Series-Provisional.xlsx"
+        "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/October-2026-Monthly-Time-Series-Provisional-1.xlsx"
       ],
       "area_url": "https://www.england.nhs.uk/statistics/statistical-work-areas/cancer-waiting-times/",
-      "last_fetch": "2026-12-15T22:36:29Z"
+      "last_fetch": "2026-12-17T13:51:09Z"
     },
     {
       "source": "nhs-england",
       "source_label": "NHS England",
       "area": "cancer-waiting-times",
-      "dataset": "September 2026 Monthly Time Series with Revisions",
-      "period": "2026-09",
-      "rows": 427213,
-      "metrics": 72,
+      "dataset": "October 2026 Monthly Time Series with Revisions 1",
+      "period": "2026-10",
+      "rows": 450882,
+      "metrics": 76,
       "status": "ok",
       "note": "",
       "source_urls": [
-        "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/11/September-2026-Monthly-Time-Series-with-Revisions.xlsx"
+        "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/October-2026-Monthly-Time-Series-with-Revisions-1.xlsx"
       ],
       "area_url": "https://www.england.nhs.uk/statistics/statistical-work-areas/cancer-waiting-times/",
-      "last_fetch": "2026-12-15T22:36:35Z"
+      "last_fetch": "2026-12-17T13:51:16Z"
     },
     {
       "source": "nhs-england",
@@ -2963,33 +2961,17 @@
       "source": "nhs-england",
       "source_label": "NHS England",
       "area": "covid-19-vaccinations",
-      "dataset": "Autumn Winter 2026 27 Monthly COVID Flu vaccinations 10 December 2026",
-      "period": "2026-12-10",
-      "rows": 1005,
-      "metrics": 24,
-      "status": "ok",
-      "note": "Definitions: no numeric metric columns",
-      "source_urls": [
-        "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/Autumn-Winter-2026-27-Monthly-COVID-Flu-vaccinations-10-December-2026.xlsx"
-      ],
-      "area_url": "https://www.england.nhs.uk/statistics/statistical-work-areas/covid-19-vaccinations/",
-      "last_fetch": "2026-12-15T22:37:22Z"
-    },
-    {
-      "source": "nhs-england",
-      "source_label": "NHS England",
-      "area": "covid-19-vaccinations",
-      "dataset": "COVID 19 weekly vaccinations 10 December 2026",
-      "period": "2026-12-10",
-      "rows": 669,
+      "dataset": "COVID 19 weekly vaccinations 17 December 2026",
+      "period": "2026-12-17",
+      "rows": 673,
       "metrics": 4,
       "status": "ok",
       "note": "Contents: no numeric metric columns; Definitions: no numeric metric columns; COVID vaccinations by cohort: no numeric metric columns",
       "source_urls": [
-        "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/COVID-19-weekly-vaccinations-10-December-2026.xlsx"
+        "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/COVID-19-weekly-vaccinations-17-December-2026.xlsx"
       ],
       "area_url": "https://www.england.nhs.uk/statistics/statistical-work-areas/covid-19-vaccinations/",
-      "last_fetch": "2026-12-15T22:37:23Z"
+      "last_fetch": "2026-12-17T13:52:00Z"
     },
     {
       "source": "nhs-england",
@@ -3061,10 +3043,10 @@
       "area": "cyped-waiting-times",
       "dataset": "CYPED Publication Q4 2022 23 Provider SubICB new codes V2 1",
       "period": "2022-23 Q4",
-      "rows": 0,
-      "metrics": 0,
-      "status": "failed",
-      "note": "ValueError: Unable to read workbook: could not assign names from .cache/downloads/nhs-england/fb61d8898ee3/CYPED-Publication-Q4-2022-23-Provider-SubICB-new-codes-V2-1.xlsx.\nThis is most probably because the workbook source files contain some invalid XML.\nPlease see the exception for more details.",
+      "rows": 2353,
+      "metrics": 13,
+      "status": "ok",
+      "note": "Notes: empty table; Guidance: empty table",
       "source_urls": [
         "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2023/06/CYPED-Publication-Q4-2022-23-Provider-SubICB-new-codes-V2-1.xlsx"
       ],
@@ -3155,33 +3137,33 @@
       "source": "nhs-england",
       "source_label": "NHS England",
       "area": "diagnostic-imaging-dataset",
-      "dataset": "Coverage Completeness Quality Summary 2026 11 26 1",
-      "period": "2026-11-26",
-      "rows": 3185,
-      "metrics": 6,
+      "dataset": "Coverage Completeness Quality Summary 2026 12 17",
+      "period": "2026-12-17",
+      "rows": 3990,
+      "metrics": 7,
       "status": "ok",
       "note": "Cover page: no header row found",
       "source_urls": [
-        "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/11/Coverage-Completeness-Data-Quality-Summary-2026-11-26-XLSX-248KB-1.xlsx"
+        "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/Coverage-Completeness-Data-Quality-Summary-2026-12-17-XLSX-256KB.xlsx"
       ],
       "area_url": "https://www.england.nhs.uk/statistics/statistical-work-areas/diagnostic-imaging-dataset/",
-      "last_fetch": "2026-12-15T22:37:43Z"
+      "last_fetch": "2026-12-17T13:52:20Z"
     },
     {
       "source": "nhs-england",
       "source_label": "NHS England",
       "area": "diagnostic-imaging-dataset",
-      "dataset": "Table 1 Modality Provider Counts 2026 11 26",
-      "period": "2026-11-26",
-      "rows": 4784,
-      "metrics": 6,
+      "dataset": "Table 1 Modality Provider Counts 2026 12 17",
+      "period": "2026-12-17",
+      "rows": 5939,
+      "metrics": 7,
       "status": "ok",
       "note": "Cover page: no numeric metric columns",
       "source_urls": [
-        "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/11/Table-1-Modality-Provider-Counts-2026-11-26-XLSX-156KB.xlsx"
+        "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/Table-1-Modality-Provider-Counts-2026-12-17-XLSX-174KB.xlsx"
       ],
       "area_url": "https://www.england.nhs.uk/statistics/statistical-work-areas/diagnostic-imaging-dataset/",
-      "last_fetch": "2026-12-15T22:37:44Z"
+      "last_fetch": "2026-12-17T13:52:20Z"
     },
     {
       "source": "nhs-england",
@@ -3262,22 +3244,6 @@
       ],
       "area_url": "https://www.england.nhs.uk/statistics/statistical-work-areas/direct-access-audiology/",
       "last_fetch": "2026-12-15T22:37:52Z"
-    },
-    {
-      "source": "nhs-england",
-      "source_label": "NHS England",
-      "area": "discharge-delays",
-      "dataset": "Daily discharge sitrep monthly webfile 08 nov26",
-      "period": "2026-11",
-      "rows": 41152,
-      "metrics": 59,
-      "status": "ok",
-      "note": "",
-      "source_urls": [
-        "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/Daily-discharge-sitrep-monthly-data-webfile-08-CSV-nov26.csv"
-      ],
-      "area_url": "https://www.england.nhs.uk/statistics/statistical-work-areas/discharge-delays/",
-      "last_fetch": "2026-12-15T22:37:55Z"
     },
     {
       "source": "nhs-england",
@@ -3411,33 +3377,33 @@
       "source": "nhs-england",
       "source_label": "NHS England",
       "area": "flu-vaccinations",
-      "dataset": "Flu vaccinations 10 December 2026",
-      "period": "2026-12-10",
-      "rows": 109,
+      "dataset": "Flu vaccinations 17 December 2026 1",
+      "period": "2026-12-17",
+      "rows": 111,
       "metrics": 3,
       "status": "ok",
       "note": "Contents: no numeric metric columns; Definitions: no numeric metric columns; Flu vaccinations by cohort: no numeric metric columns",
       "source_urls": [
-        "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/Flu-vaccinations-10-December-2026.xlsx"
+        "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/Flu-vaccinations-17-December-2026-1.xlsx"
       ],
       "area_url": "https://www.england.nhs.uk/statistics/statistical-work-areas/flu-vaccinations/",
-      "last_fetch": "2026-12-15T22:38:11Z"
+      "last_fetch": "2026-12-17T13:52:45Z"
     },
     {
       "source": "nhs-england",
       "source_label": "NHS England",
       "area": "flu-vaccinations",
-      "dataset": "Flu vaccinations for frontline healthcare workers 10 December 2026",
-      "period": "2026-12-10",
+      "dataset": "Flu vaccinations for frontline healthcare workers 17 December 2026",
+      "period": "2026-12-17",
       "rows": 630,
       "metrics": 6,
       "status": "ok",
       "note": "Definitions: no numeric metric columns",
       "source_urls": [
-        "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/Flu-vaccinations-for-frontline-healthcare-workers-10-December-2026.xlsx"
+        "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/Flu-vaccinations-for-frontline-healthcare-workers-17-December-2026.xlsx"
       ],
       "area_url": "https://www.england.nhs.uk/statistics/statistical-work-areas/flu-vaccinations/",
-      "last_fetch": "2026-12-15T22:38:12Z"
+      "last_fetch": "2026-12-17T13:52:45Z"
     },
     {
       "source": "nhs-england",
@@ -3891,65 +3857,65 @@
       "source": "nhs-england",
       "source_label": "NHS England",
       "area": "uec-sitrep",
-      "dataset": "Web FIle Timeseries UEC Daily SitRep Acute Web File 20261210 29hpw",
+      "dataset": "Web FIle Timeseries UEC Daily SitRep 56twA",
       "period": "2026-27",
-      "rows": 58590,
-      "metrics": 392,
+      "rows": 87882,
+      "metrics": 588,
       "status": "ok",
       "note": "",
       "source_urls": [
-        "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/Web-FIle-Timeseries-UEC-Daily-SitRep-Acute-Web-File-20261210-29hpw.xlsx"
+        "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/Web-FIle-Timeseries-UEC-Daily-SitRep-56twA.xlsx"
       ],
       "area_url": "https://www.england.nhs.uk/statistics/statistical-work-areas/uec-sitrep/",
-      "last_fetch": "2026-12-15T22:42:13Z"
+      "last_fetch": "2026-12-17T13:56:47Z"
     },
     {
       "source": "nhs-england",
       "source_label": "NHS England",
       "area": "uec-sitrep",
-      "dataset": "Web File Timeseries Acute Discharges Sd86th",
+      "dataset": "Web File Timeseries Acute Discharges 72PKt1",
       "period": "2026-27",
-      "rows": 14042,
-      "metrics": 85,
+      "rows": 21063,
+      "metrics": 127,
       "status": "ok",
       "note": "Cover Sheet: no numeric metric columns; Contents: no numeric metric columns; Notes: no numeric metric columns",
       "source_urls": [
-        "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/Web-File-Timeseries-Acute-Discharges-Sd86th.xlsx"
+        "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/Web-File-Timeseries-Acute-Discharges-72PKt1.xlsx"
       ],
       "area_url": "https://www.england.nhs.uk/statistics/statistical-work-areas/uec-sitrep/",
-      "last_fetch": "2026-12-15T22:42:14Z"
+      "last_fetch": "2026-12-17T13:56:48Z"
     },
     {
       "source": "nhs-england",
       "source_label": "NHS England",
       "area": "uec-sitrep",
-      "dataset": "Web File Timeseries Ambulance Collection z350x",
+      "dataset": "Web File Timeseries Ambulance Collection 72PKt1",
       "period": "2026-27",
-      "rows": 25657,
-      "metrics": 182,
+      "rows": 25807,
+      "metrics": 183,
       "status": "ok",
       "note": "",
       "source_urls": [
-        "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/Web-File-Timeseries-Ambulance-Collection-z350x.xlsx"
+        "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/Web-File-Timeseries-Ambulance-Collection-72PKt1.xlsx"
       ],
       "area_url": "https://www.england.nhs.uk/statistics/statistical-work-areas/uec-sitrep/",
-      "last_fetch": "2026-12-15T22:42:15Z"
+      "last_fetch": "2026-12-17T13:56:49Z"
     },
     {
       "source": "nhs-england",
       "source_label": "NHS England",
       "area": "uec-sitrep",
-      "dataset": "Web File Timeseries NHS111 fn45g",
+      "dataset": "Web File Timeseries NHS111 ER25wd",
       "period": "2026-27",
-      "rows": 40708,
-      "metrics": 298,
+      "rows": 40953,
+      "metrics": 361,
       "status": "ok",
       "note": "Summary: no numeric metric columns; Refs: no numeric metric columns",
       "source_urls": [
-        "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/Web-File-Timeseries-NHS111-fn45g.xlsx"
+        "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/Web-File-Timeseries-NHS111-ER25wd.xlsx"
       ],
       "area_url": "https://www.england.nhs.uk/statistics/statistical-work-areas/uec-sitrep/",
-      "last_fetch": "2026-12-15T22:42:15Z"
+      "last_fetch": "2026-12-17T13:56:49Z"
     },
     {
       "source": "nhs-england",
@@ -3987,17 +3953,17 @@
       "source": "nhs-england",
       "source_label": "NHS England",
       "area": "vaccinations-rsv",
-      "dataset": "RSV vaccinations 10 December 2026",
-      "period": "2026-12-10",
-      "rows": 866,
+      "dataset": "RSV vaccinations 17 December 2026",
+      "period": "2026-12-17",
+      "rows": 875,
       "metrics": 10,
       "status": "ok",
       "note": "Contents: no numeric metric columns; Definitions: no numeric metric columns",
       "source_urls": [
-        "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/RSV-vaccinations-10-December-2026.xlsx"
+        "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/RSV-vaccinations-17-December-2026.xlsx"
       ],
       "area_url": "https://www.england.nhs.uk/statistics/statistical-work-areas/vaccinations-rsv/",
-      "last_fetch": "2026-12-15T22:42:22Z"
+      "last_fetch": "2026-12-17T13:56:56Z"
     },
     {
       "source": "nhs-england",
@@ -4195,129 +4161,17 @@
       "source": "nhsbsa",
       "source_label": "NHSBSA",
       "area": "community-pharmacy-adult-seasonal-influenza-vaccination-service-report-pharmacy-contractors",
-      "dataset": "PHARMACY_ADULT_FLU_PAY_CURRENT_202511",
-      "period": "2025-11",
-      "rows": 144912,
+      "dataset": "PHARMACY_ADULT_FLU_PAY_CURRENT_202609",
+      "period": "2026-09",
+      "rows": 7278,
       "metrics": 6,
       "status": "ok",
       "note": "",
       "source_urls": [
-        "https://opendata.nhsbsa.net/dataset/58e11495-ab58-4071-9dee-a4bfcb11277a/resource/6516f09e-7228-49ac-8990-b74bd340d39a/download/pharmacy_adult_flu_pay_current_202511.csv"
+        "https://opendata.nhsbsa.net/dataset/58e11495-ab58-4071-9dee-a4bfcb11277a/resource/537de20a-b2e0-404c-9a1d-d84c8fa2866e/download/pharmacy_adult_flu_pay_current_202609.csv"
       ],
       "area_url": "https://opendata.nhsbsa.net/dataset/community-pharmacy-adult-seasonal-influenza-vaccination-service-report-pharmacy-contractors",
-      "last_fetch": "2026-12-15T22:47:00Z"
-    },
-    {
-      "source": "nhsbsa",
-      "source_label": "NHSBSA",
-      "area": "community-pharmacy-adult-seasonal-influenza-vaccination-service-report-pharmacy-contractors",
-      "dataset": "PHARMACY_ADULT_FLU_PAY_CURRENT_202512",
-      "period": "2025-12",
-      "rows": 151656,
-      "metrics": 6,
-      "status": "ok",
-      "note": "",
-      "source_urls": [
-        "https://opendata.nhsbsa.net/dataset/58e11495-ab58-4071-9dee-a4bfcb11277a/resource/07afbfad-0dd4-4e41-bf6a-24ae34b7a4a3/download/pharmacy_adult_flu_pay_current_202512.csv"
-      ],
-      "area_url": "https://opendata.nhsbsa.net/dataset/community-pharmacy-adult-seasonal-influenza-vaccination-service-report-pharmacy-contractors",
-      "last_fetch": "2026-12-15T22:46:56Z"
-    },
-    {
-      "source": "nhsbsa",
-      "source_label": "NHSBSA",
-      "area": "community-pharmacy-adult-seasonal-influenza-vaccination-service-report-pharmacy-contractors",
-      "dataset": "PHARMACY_ADULT_FLU_PAY_CURRENT_202601",
-      "period": "2026-01",
-      "rows": 152778,
-      "metrics": 6,
-      "status": "ok",
-      "note": "",
-      "source_urls": [
-        "https://opendata.nhsbsa.net/dataset/58e11495-ab58-4071-9dee-a4bfcb11277a/resource/02390d24-90e7-4106-ab05-4d3ac51c83ec/download/pharmacy_adult_flu_pay_current_202601.csv"
-      ],
-      "area_url": "https://opendata.nhsbsa.net/dataset/community-pharmacy-adult-seasonal-influenza-vaccination-service-report-pharmacy-contractors",
-      "last_fetch": "2026-12-15T22:46:52Z"
-    },
-    {
-      "source": "nhsbsa",
-      "source_label": "NHSBSA",
-      "area": "community-pharmacy-adult-seasonal-influenza-vaccination-service-report-pharmacy-contractors",
-      "dataset": "PHARMACY_ADULT_FLU_PAY_CURRENT_202602",
-      "period": "2026-02",
-      "rows": 153060,
-      "metrics": 6,
-      "status": "ok",
-      "note": "",
-      "source_urls": [
-        "https://opendata.nhsbsa.net/dataset/58e11495-ab58-4071-9dee-a4bfcb11277a/resource/63b65f45-070b-4aeb-b03d-3a6822d34ed6/download/pharmacy_adult_flu_pay_current_202602.csv"
-      ],
-      "area_url": "https://opendata.nhsbsa.net/dataset/community-pharmacy-adult-seasonal-influenza-vaccination-service-report-pharmacy-contractors",
-      "last_fetch": "2026-12-15T22:46:48Z"
-    },
-    {
-      "source": "nhsbsa",
-      "source_label": "NHSBSA",
-      "area": "community-pharmacy-adult-seasonal-influenza-vaccination-service-report-pharmacy-contractors",
-      "dataset": "PHARMACY_ADULT_FLU_PAY_CURRENT_202603",
-      "period": "2026-03",
-      "rows": 153108,
-      "metrics": 6,
-      "status": "ok",
-      "note": "",
-      "source_urls": [
-        "https://opendata.nhsbsa.net/dataset/58e11495-ab58-4071-9dee-a4bfcb11277a/resource/36c3d21d-dc60-484e-992a-d3af0b50bd9c/download/pharmacy_adult_flu_pay_current_202603.csv"
-      ],
-      "area_url": "https://opendata.nhsbsa.net/dataset/community-pharmacy-adult-seasonal-influenza-vaccination-service-report-pharmacy-contractors",
-      "last_fetch": "2026-12-15T22:46:44Z"
-    },
-    {
-      "source": "nhsbsa",
-      "source_label": "NHSBSA",
-      "area": "community-pharmacy-adult-seasonal-influenza-vaccination-service-report-pharmacy-contractors",
-      "dataset": "PHARMACY_ADULT_FLU_PAY_CURRENT_202604",
-      "period": "2026-04",
-      "rows": 153132,
-      "metrics": 6,
-      "status": "ok",
-      "note": "",
-      "source_urls": [
-        "https://opendata.nhsbsa.net/dataset/58e11495-ab58-4071-9dee-a4bfcb11277a/resource/bbf1fcb1-1d6c-442d-9976-424cf1d2513c/download/pharmacy_adult_flu_pay_current_202604.csv"
-      ],
-      "area_url": "https://opendata.nhsbsa.net/dataset/community-pharmacy-adult-seasonal-influenza-vaccination-service-report-pharmacy-contractors",
-      "last_fetch": "2026-12-15T22:46:39Z"
-    },
-    {
-      "source": "nhsbsa",
-      "source_label": "NHSBSA",
-      "area": "community-pharmacy-adult-seasonal-influenza-vaccination-service-report-pharmacy-contractors",
-      "dataset": "PHARMACY_ADULT_FLU_PAY_CURRENT_202605",
-      "period": "2026-05",
-      "rows": 153138,
-      "metrics": 6,
-      "status": "ok",
-      "note": "",
-      "source_urls": [
-        "https://opendata.nhsbsa.net/dataset/58e11495-ab58-4071-9dee-a4bfcb11277a/resource/792613ac-7561-4757-8c05-71e850445f04/download/pharmacy_adult_flu_pay_current_202605.csv"
-      ],
-      "area_url": "https://opendata.nhsbsa.net/dataset/community-pharmacy-adult-seasonal-influenza-vaccination-service-report-pharmacy-contractors",
-      "last_fetch": "2026-12-15T22:46:35Z"
-    },
-    {
-      "source": "nhsbsa",
-      "source_label": "NHSBSA",
-      "area": "community-pharmacy-adult-seasonal-influenza-vaccination-service-report-pharmacy-contractors",
-      "dataset": "PHARMACY_ADULT_FLU_PAY_CURRENT_202606",
-      "period": "2026-06",
-      "rows": 153138,
-      "metrics": 6,
-      "status": "ok",
-      "note": "",
-      "source_urls": [
-        "https://opendata.nhsbsa.net/dataset/58e11495-ab58-4071-9dee-a4bfcb11277a/resource/f6f309cb-5fbe-4097-8598-7d057de42275/download/pharmacy_adult_flu_pay_current_202606.csv"
-      ],
-      "area_url": "https://opendata.nhsbsa.net/dataset/community-pharmacy-adult-seasonal-influenza-vaccination-service-report-pharmacy-contractors",
-      "last_fetch": "2026-12-15T22:46:31Z"
+      "last_fetch": "2026-12-17T14:01:07Z"
     },
     {
       "source": "nhsbsa",
@@ -4979,17 +4833,17 @@
       "source": "nhsbsa",
       "source_label": "NHSBSA",
       "area": "hospital-prescribing-dispensed-in-the-community",
-      "dataset": "HOSPITAL_DISP_COMMUNITY_202609",
-      "period": "2026-09",
-      "rows": 896015,
+      "dataset": "HOSPITAL_DISP_COMMUNITY_202610",
+      "period": "2026-10",
+      "rows": 903180,
       "metrics": 5,
       "status": "ok",
       "note": "",
       "source_urls": [
-        "https://opendata.nhsbsa.net/dataset/a436f2d3-e6c8-46bd-b730-4f4d7af7ca56/resource/f164831e-1725-40ca-8d02-d4968a368911/download/hospital_disp_community_202609.csv"
+        "https://opendata.nhsbsa.net/dataset/a436f2d3-e6c8-46bd-b730-4f4d7af7ca56/resource/77ab50a7-68a8-42bd-8e83-adf29ebaeb89/download/hospital_disp_community_202610.csv"
       ],
       "area_url": "https://opendata.nhsbsa.net/dataset/hospital-prescribing-dispensed-in-the-community",
-      "last_fetch": "2026-12-15T22:46:16Z"
+      "last_fetch": "2026-12-17T14:00:52Z"
     },
     {
       "source": "nhsbsa",
@@ -5133,7 +4987,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=20&group_id=1938132970&area_type_id=221&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=20",
-      "last_fetch": "2026-12-16T07:56:29Z"
+      "last_fetch": "2026-12-17T14:07:20Z"
     },
     {
       "source": "ohid-fingertips",
@@ -5149,7 +5003,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=20&group_id=1938132829&area_type_id=221&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=20",
-      "last_fetch": "2026-12-16T07:56:24Z"
+      "last_fetch": "2026-12-17T14:07:15Z"
     },
     {
       "source": "ohid-fingertips",
@@ -5165,7 +5019,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=20&group_id=1938132829&area_type_id=221&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=20",
-      "last_fetch": "2026-12-16T07:56:24Z"
+      "last_fetch": "2026-12-17T14:07:15Z"
     },
     {
       "source": "ohid-fingertips",
@@ -5181,7 +5035,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=20&group_id=3000008&area_type_id=221&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=20",
-      "last_fetch": "2026-12-16T07:56:25Z"
+      "last_fetch": "2026-12-17T14:07:15Z"
     },
     {
       "source": "ohid-fingertips",
@@ -5197,7 +5051,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=20&group_id=3000009&area_type_id=221&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=20",
-      "last_fetch": "2026-12-16T07:56:26Z"
+      "last_fetch": "2026-12-17T14:07:16Z"
     },
     {
       "source": "ohid-fingertips",
@@ -5213,7 +5067,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=20&group_id=3000009&area_type_id=221&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=20",
-      "last_fetch": "2026-12-16T07:56:26Z"
+      "last_fetch": "2026-12-17T14:07:16Z"
     },
     {
       "source": "ohid-fingertips",
@@ -5229,7 +5083,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=20&group_id=3000010&area_type_id=221&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=20",
-      "last_fetch": "2026-12-16T07:56:27Z"
+      "last_fetch": "2026-12-17T14:07:17Z"
     },
     {
       "source": "ohid-fingertips",
@@ -5245,7 +5099,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=20&group_id=3000010&area_type_id=221&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=20",
-      "last_fetch": "2026-12-16T07:56:27Z"
+      "last_fetch": "2026-12-17T14:07:17Z"
     },
     {
       "source": "ohid-fingertips",
@@ -5261,7 +5115,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=20&group_id=3000007&area_type_id=221&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=20",
-      "last_fetch": "2026-12-16T07:56:25Z"
+      "last_fetch": "2026-12-17T14:07:16Z"
     },
     {
       "source": "ohid-fingertips",
@@ -5277,7 +5131,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=20&group_id=2000002&area_type_id=221&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=20",
-      "last_fetch": "2026-12-16T07:56:27Z"
+      "last_fetch": "2026-12-17T14:07:17Z"
     },
     {
       "source": "ohid-fingertips",
@@ -5293,7 +5147,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=20&group_id=2000002&area_type_id=221&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=20",
-      "last_fetch": "2026-12-16T07:56:27Z"
+      "last_fetch": "2026-12-17T14:07:17Z"
     },
     {
       "source": "ohid-fingertips",
@@ -5309,7 +5163,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=20&group_id=1938133477&area_type_id=221&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=20",
-      "last_fetch": "2026-12-16T07:56:28Z"
+      "last_fetch": "2026-12-17T14:07:18Z"
     },
     {
       "source": "ohid-fingertips",
@@ -5325,7 +5179,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=20&group_id=2000003&area_type_id=221&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=20",
-      "last_fetch": "2026-12-16T07:56:28Z"
+      "last_fetch": "2026-12-17T14:07:18Z"
     },
     {
       "source": "ohid-fingertips",
@@ -5341,7 +5195,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=20&group_id=2000003&area_type_id=221&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=20",
-      "last_fetch": "2026-12-16T07:56:28Z"
+      "last_fetch": "2026-12-17T14:07:18Z"
     },
     {
       "source": "ohid-fingertips",
@@ -5357,7 +5211,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=20&group_id=2000005&area_type_id=221&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=20",
-      "last_fetch": "2026-12-16T07:56:24Z"
+      "last_fetch": "2026-12-17T14:07:14Z"
     },
     {
       "source": "ohid-fingertips",
@@ -5373,7 +5227,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=20&group_id=2000005&area_type_id=221&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=20",
-      "last_fetch": "2026-12-16T07:56:24Z"
+      "last_fetch": "2026-12-17T14:07:14Z"
     },
     {
       "source": "ohid-fingertips",
@@ -5389,7 +5243,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=20&group_id=2000005&area_type_id=221&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=20",
-      "last_fetch": "2026-12-16T07:56:24Z"
+      "last_fetch": "2026-12-17T14:07:14Z"
     },
     {
       "source": "ohid-fingertips",
@@ -5405,7 +5259,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=20&group_id=2000004&area_type_id=221&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=20",
-      "last_fetch": "2026-12-16T07:56:29Z"
+      "last_fetch": "2026-12-17T14:07:19Z"
     },
     {
       "source": "ohid-fingertips",
@@ -5421,7 +5275,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=20&group_id=2000006&area_type_id=221&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=20",
-      "last_fetch": "2026-12-16T07:56:29Z"
+      "last_fetch": "2026-12-17T14:07:20Z"
     },
     {
       "source": "ohid-fingertips",
@@ -5437,7 +5291,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=20&group_id=2000006&area_type_id=221&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=20",
-      "last_fetch": "2026-12-16T07:56:29Z"
+      "last_fetch": "2026-12-17T14:07:20Z"
     },
     {
       "source": "ohid-fingertips",
@@ -5453,7 +5307,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=20&group_id=1938133380&area_type_id=221&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=20",
-      "last_fetch": "2026-12-16T07:56:30Z"
+      "last_fetch": "2026-12-17T14:07:20Z"
     },
     {
       "source": "ohid-fingertips",
@@ -5469,7 +5323,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=125&group_id=1938133413&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=125",
-      "last_fetch": "2026-12-16T07:55:54Z"
+      "last_fetch": "2026-12-17T14:06:09Z"
     },
     {
       "source": "ohid-fingertips",
@@ -5485,7 +5339,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=125&group_id=1938133413&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=125",
-      "last_fetch": "2026-12-16T07:55:54Z"
+      "last_fetch": "2026-12-17T14:06:09Z"
     },
     {
       "source": "ohid-fingertips",
@@ -5501,7 +5355,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=125&group_id=1938133413&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=125",
-      "last_fetch": "2026-12-16T07:55:54Z"
+      "last_fetch": "2026-12-17T14:06:09Z"
     },
     {
       "source": "ohid-fingertips",
@@ -5517,7 +5371,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=125&group_id=1938133056&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=125",
-      "last_fetch": "2026-12-16T07:55:57Z"
+      "last_fetch": "2026-12-17T14:06:14Z"
     },
     {
       "source": "ohid-fingertips",
@@ -5533,7 +5387,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=125&group_id=1938133056&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=125",
-      "last_fetch": "2026-12-16T07:55:57Z"
+      "last_fetch": "2026-12-17T14:06:14Z"
     },
     {
       "source": "ohid-fingertips",
@@ -5549,7 +5403,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=125&group_id=1938133056&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=125",
-      "last_fetch": "2026-12-16T07:55:57Z"
+      "last_fetch": "2026-12-17T14:06:14Z"
     },
     {
       "source": "ohid-fingertips",
@@ -5565,7 +5419,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=125&group_id=1938133056&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=125",
-      "last_fetch": "2026-12-16T07:55:57Z"
+      "last_fetch": "2026-12-17T14:06:14Z"
     },
     {
       "source": "ohid-fingertips",
@@ -5581,7 +5435,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=125&group_id=1938133436&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=125",
-      "last_fetch": "2026-12-16T07:55:58Z"
+      "last_fetch": "2026-12-17T14:06:15Z"
     },
     {
       "source": "ohid-fingertips",
@@ -5597,7 +5451,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=125&group_id=1938133421&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=125",
-      "last_fetch": "2026-12-16T07:55:58Z"
+      "last_fetch": "2026-12-17T14:06:18Z"
     },
     {
       "source": "ohid-fingertips",
@@ -5613,7 +5467,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=125&group_id=1938133421&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=125",
-      "last_fetch": "2026-12-16T07:55:58Z"
+      "last_fetch": "2026-12-17T14:06:18Z"
     },
     {
       "source": "ohid-fingertips",
@@ -5629,7 +5483,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=125&group_id=1938133422&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=125",
-      "last_fetch": "2026-12-16T07:55:59Z"
+      "last_fetch": "2026-12-17T14:06:20Z"
     },
     {
       "source": "ohid-fingertips",
@@ -5645,7 +5499,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=125&group_id=1938133422&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=125",
-      "last_fetch": "2026-12-16T07:55:59Z"
+      "last_fetch": "2026-12-17T14:06:20Z"
     },
     {
       "source": "ohid-fingertips",
@@ -5661,7 +5515,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=125&group_id=1938133422&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=125",
-      "last_fetch": "2026-12-16T07:55:59Z"
+      "last_fetch": "2026-12-17T14:06:20Z"
     },
     {
       "source": "ohid-fingertips",
@@ -5677,7 +5531,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=125&group_id=1938133422&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=125",
-      "last_fetch": "2026-12-16T07:55:59Z"
+      "last_fetch": "2026-12-17T14:06:20Z"
     },
     {
       "source": "ohid-fingertips",
@@ -5693,7 +5547,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=125&group_id=1938133462&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=125",
-      "last_fetch": "2026-12-16T07:56:03Z"
+      "last_fetch": "2026-12-17T14:06:42Z"
     },
     {
       "source": "ohid-fingertips",
@@ -5709,7 +5563,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=125&group_id=1938133462&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=125",
-      "last_fetch": "2026-12-16T07:56:03Z"
+      "last_fetch": "2026-12-17T14:06:42Z"
     },
     {
       "source": "ohid-fingertips",
@@ -5725,7 +5579,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=125&group_id=1938133423&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=125",
-      "last_fetch": "2026-12-16T07:55:59Z"
+      "last_fetch": "2026-12-17T14:06:24Z"
     },
     {
       "source": "ohid-fingertips",
@@ -5741,7 +5595,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=125&group_id=1938133423&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=125",
-      "last_fetch": "2026-12-16T07:55:59Z"
+      "last_fetch": "2026-12-17T14:06:24Z"
     },
     {
       "source": "ohid-fingertips",
@@ -5757,7 +5611,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=125&group_id=1938133423&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=125",
-      "last_fetch": "2026-12-16T07:55:59Z"
+      "last_fetch": "2026-12-17T14:06:24Z"
     },
     {
       "source": "ohid-fingertips",
@@ -5773,7 +5627,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=125&group_id=1938133426&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=125",
-      "last_fetch": "2026-12-16T07:56:02Z"
+      "last_fetch": "2026-12-17T14:06:36Z"
     },
     {
       "source": "ohid-fingertips",
@@ -5789,7 +5643,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=125&group_id=1938133426&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=125",
-      "last_fetch": "2026-12-16T07:56:02Z"
+      "last_fetch": "2026-12-17T14:06:36Z"
     },
     {
       "source": "ohid-fingertips",
@@ -5805,7 +5659,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=125&group_id=1938133058&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=125",
-      "last_fetch": "2026-12-16T07:56:03Z"
+      "last_fetch": "2026-12-17T14:06:40Z"
     },
     {
       "source": "ohid-fingertips",
@@ -5821,7 +5675,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=125&group_id=1938133058&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=125",
-      "last_fetch": "2026-12-16T07:56:03Z"
+      "last_fetch": "2026-12-17T14:06:40Z"
     },
     {
       "source": "ohid-fingertips",
@@ -5837,7 +5691,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=125&group_id=1938133058&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=125",
-      "last_fetch": "2026-12-16T07:56:03Z"
+      "last_fetch": "2026-12-17T14:06:40Z"
     },
     {
       "source": "ohid-fingertips",
@@ -5853,7 +5707,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=125&group_id=1938133058&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=125",
-      "last_fetch": "2026-12-16T07:56:03Z"
+      "last_fetch": "2026-12-17T14:06:40Z"
     },
     {
       "source": "ohid-fingertips",
@@ -5869,7 +5723,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=125&group_id=1938133425&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=125",
-      "last_fetch": "2026-12-16T07:56:00Z"
+      "last_fetch": "2026-12-17T14:06:28Z"
     },
     {
       "source": "ohid-fingertips",
@@ -5885,7 +5739,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=125&group_id=1938133425&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=125",
-      "last_fetch": "2026-12-16T07:56:00Z"
+      "last_fetch": "2026-12-17T14:06:28Z"
     },
     {
       "source": "ohid-fingertips",
@@ -5901,7 +5755,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=125&group_id=1938133424&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=125",
-      "last_fetch": "2026-12-16T07:56:01Z"
+      "last_fetch": "2026-12-17T14:06:34Z"
     },
     {
       "source": "ohid-fingertips",
@@ -5917,7 +5771,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=125&group_id=1938133424&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=125",
-      "last_fetch": "2026-12-16T07:56:01Z"
+      "last_fetch": "2026-12-17T14:06:34Z"
     },
     {
       "source": "ohid-fingertips",
@@ -5933,7 +5787,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=125&group_id=1938133424&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=125",
-      "last_fetch": "2026-12-16T07:56:01Z"
+      "last_fetch": "2026-12-17T14:06:34Z"
     },
     {
       "source": "ohid-fingertips",
@@ -5949,7 +5803,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=125&group_id=1938133009&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=125",
-      "last_fetch": "2026-12-16T07:55:53Z"
+      "last_fetch": "2026-12-17T14:05:57Z"
     },
     {
       "source": "ohid-fingertips",
@@ -5965,7 +5819,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=125&group_id=1938133009&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=125",
-      "last_fetch": "2026-12-16T07:55:53Z"
+      "last_fetch": "2026-12-17T14:05:57Z"
     },
     {
       "source": "ohid-fingertips",
@@ -5981,7 +5835,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=32&group_id=1938133368&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=32",
-      "last_fetch": "2026-12-16T07:56:09Z"
+      "last_fetch": "2026-12-17T14:06:50Z"
     },
     {
       "source": "ohid-fingertips",
@@ -5997,7 +5851,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=32&group_id=1938133368&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=32",
-      "last_fetch": "2026-12-16T07:56:09Z"
+      "last_fetch": "2026-12-17T14:06:50Z"
     },
     {
       "source": "ohid-fingertips",
@@ -6013,7 +5867,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=32&group_id=8000011&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=32",
-      "last_fetch": "2026-12-16T07:56:06Z"
+      "last_fetch": "2026-12-17T14:06:45Z"
     },
     {
       "source": "ohid-fingertips",
@@ -6029,7 +5883,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=32&group_id=8000011&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=32",
-      "last_fetch": "2026-12-16T07:56:06Z"
+      "last_fetch": "2026-12-17T14:06:45Z"
     },
     {
       "source": "ohid-fingertips",
@@ -6045,7 +5899,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=32&group_id=1938133288&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=32",
-      "last_fetch": "2026-12-16T07:56:06Z"
+      "last_fetch": "2026-12-17T14:06:46Z"
     },
     {
       "source": "ohid-fingertips",
@@ -6061,7 +5915,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=32&group_id=1938133441&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=32",
-      "last_fetch": "2026-12-16T07:56:07Z"
+      "last_fetch": "2026-12-17T14:06:46Z"
     },
     {
       "source": "ohid-fingertips",
@@ -6077,7 +5931,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=32&group_id=1938133435&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=32",
-      "last_fetch": "2026-12-16T07:56:07Z"
+      "last_fetch": "2026-12-17T14:06:47Z"
     },
     {
       "source": "ohid-fingertips",
@@ -6093,7 +5947,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=32&group_id=8000022&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=32",
-      "last_fetch": "2026-12-16T07:56:08Z"
+      "last_fetch": "2026-12-17T14:06:48Z"
     },
     {
       "source": "ohid-fingertips",
@@ -6109,7 +5963,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=32&group_id=1938133449&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=32",
-      "last_fetch": "2026-12-16T07:56:10Z"
+      "last_fetch": "2026-12-17T14:06:50Z"
     },
     {
       "source": "ohid-fingertips",
@@ -6125,7 +5979,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=32&group_id=1938133448&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=32",
-      "last_fetch": "2026-12-16T07:56:09Z"
+      "last_fetch": "2026-12-17T14:06:50Z"
     },
     {
       "source": "ohid-fingertips",
@@ -6141,7 +5995,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=32&group_id=1938133219&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=32",
-      "last_fetch": "2026-12-16T07:56:08Z"
+      "last_fetch": "2026-12-17T14:06:49Z"
     },
     {
       "source": "ohid-fingertips",
@@ -6157,7 +6011,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=32&group_id=1938133219&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=32",
-      "last_fetch": "2026-12-16T07:56:08Z"
+      "last_fetch": "2026-12-17T14:06:49Z"
     },
     {
       "source": "ohid-fingertips",
@@ -6173,7 +6027,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=45&group_id=1938133286&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=45",
-      "last_fetch": "2026-12-16T07:56:13Z"
+      "last_fetch": "2026-12-17T14:07:00Z"
     },
     {
       "source": "ohid-fingertips",
@@ -6189,7 +6043,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=45&group_id=1938133286&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=45",
-      "last_fetch": "2026-12-16T07:56:13Z"
+      "last_fetch": "2026-12-17T14:07:00Z"
     },
     {
       "source": "ohid-fingertips",
@@ -6205,7 +6059,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=45&group_id=1938133286&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=45",
-      "last_fetch": "2026-12-16T07:56:13Z"
+      "last_fetch": "2026-12-17T14:07:00Z"
     },
     {
       "source": "ohid-fingertips",
@@ -6221,7 +6075,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=45&group_id=8000057&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=45",
-      "last_fetch": "2026-12-16T07:56:12Z"
+      "last_fetch": "2026-12-17T14:06:54Z"
     },
     {
       "source": "ohid-fingertips",
@@ -6237,7 +6091,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=45&group_id=8000057&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=45",
-      "last_fetch": "2026-12-16T07:56:12Z"
+      "last_fetch": "2026-12-17T14:06:54Z"
     },
     {
       "source": "ohid-fingertips",
@@ -6253,7 +6107,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=45&group_id=8000057&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=45",
-      "last_fetch": "2026-12-16T07:56:12Z"
+      "last_fetch": "2026-12-17T14:06:54Z"
     },
     {
       "source": "ohid-fingertips",
@@ -6269,7 +6123,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=45&group_id=8000057&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=45",
-      "last_fetch": "2026-12-16T07:56:12Z"
+      "last_fetch": "2026-12-17T14:06:54Z"
     },
     {
       "source": "ohid-fingertips",
@@ -6285,7 +6139,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=45&group_id=8000059&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=45",
-      "last_fetch": "2026-12-16T07:56:14Z"
+      "last_fetch": "2026-12-17T14:07:03Z"
     },
     {
       "source": "ohid-fingertips",
@@ -6301,7 +6155,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=45&group_id=8000059&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=45",
-      "last_fetch": "2026-12-16T07:56:14Z"
+      "last_fetch": "2026-12-17T14:07:03Z"
     },
     {
       "source": "ohid-fingertips",
@@ -6317,7 +6171,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=45&group_id=8000035&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=45",
-      "last_fetch": "2026-12-16T07:56:13Z"
+      "last_fetch": "2026-12-17T14:06:58Z"
     },
     {
       "source": "ohid-fingertips",
@@ -6333,7 +6187,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=45&group_id=8000035&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=45",
-      "last_fetch": "2026-12-16T07:56:13Z"
+      "last_fetch": "2026-12-17T14:06:58Z"
     },
     {
       "source": "ohid-fingertips",
@@ -6349,7 +6203,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=45&group_id=8000036&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=45",
-      "last_fetch": "2026-12-16T07:56:14Z"
+      "last_fetch": "2026-12-17T14:07:04Z"
     },
     {
       "source": "ohid-fingertips",
@@ -6365,7 +6219,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=45&group_id=8000036&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=45",
-      "last_fetch": "2026-12-16T07:56:14Z"
+      "last_fetch": "2026-12-17T14:07:04Z"
     },
     {
       "source": "ohid-fingertips",
@@ -6381,7 +6235,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=45&group_id=8000037&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=45",
-      "last_fetch": "2026-12-16T07:56:15Z"
+      "last_fetch": "2026-12-17T14:07:05Z"
     },
     {
       "source": "ohid-fingertips",
@@ -6397,7 +6251,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=45&group_id=8000037&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=45",
-      "last_fetch": "2026-12-16T07:56:15Z"
+      "last_fetch": "2026-12-17T14:07:05Z"
     },
     {
       "source": "ohid-fingertips",
@@ -6413,7 +6267,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=45&group_id=8000037&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=45",
-      "last_fetch": "2026-12-16T07:56:15Z"
+      "last_fetch": "2026-12-17T14:07:05Z"
     },
     {
       "source": "ohid-fingertips",
@@ -6429,7 +6283,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=45&group_id=8000037&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=45",
-      "last_fetch": "2026-12-16T07:56:15Z"
+      "last_fetch": "2026-12-17T14:07:05Z"
     },
     {
       "source": "ohid-fingertips",
@@ -6445,7 +6299,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=130&group_id=1938133073&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=130",
-      "last_fetch": "2026-12-16T07:56:21Z"
+      "last_fetch": "2026-12-17T14:07:10Z"
     },
     {
       "source": "ohid-fingertips",
@@ -6461,7 +6315,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=130&group_id=1938133073&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=130",
-      "last_fetch": "2026-12-16T07:56:21Z"
+      "last_fetch": "2026-12-17T14:07:10Z"
     },
     {
       "source": "ohid-fingertips",
@@ -6477,7 +6331,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=130&group_id=1938133073&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=130",
-      "last_fetch": "2026-12-16T07:56:21Z"
+      "last_fetch": "2026-12-17T14:07:10Z"
     },
     {
       "source": "ohid-fingertips",
@@ -6493,7 +6347,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=130&group_id=1938133073&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=130",
-      "last_fetch": "2026-12-16T07:56:21Z"
+      "last_fetch": "2026-12-17T14:07:10Z"
     },
     {
       "source": "ohid-fingertips",
@@ -6509,7 +6363,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=130&group_id=1938133071&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=130",
-      "last_fetch": "2026-12-16T07:56:21Z"
+      "last_fetch": "2026-12-17T14:07:10Z"
     },
     {
       "source": "ohid-fingertips",
@@ -6525,7 +6379,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=130&group_id=1938133071&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=130",
-      "last_fetch": "2026-12-16T07:56:21Z"
+      "last_fetch": "2026-12-17T14:07:10Z"
     },
     {
       "source": "ohid-fingertips",
@@ -6541,7 +6395,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=130&group_id=1938133071&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=130",
-      "last_fetch": "2026-12-16T07:56:21Z"
+      "last_fetch": "2026-12-17T14:07:10Z"
     },
     {
       "source": "ohid-fingertips",
@@ -6557,7 +6411,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=130&group_id=1938133490&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=130",
-      "last_fetch": "2026-12-16T07:56:22Z"
+      "last_fetch": "2026-12-17T14:07:11Z"
     },
     {
       "source": "ohid-fingertips",
@@ -6573,7 +6427,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=130&group_id=1938133045&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=130",
-      "last_fetch": "2026-12-16T07:56:18Z"
+      "last_fetch": "2026-12-17T14:07:09Z"
     },
     {
       "source": "ohid-fingertips",
@@ -6589,7 +6443,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=130&group_id=1938133045&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=130",
-      "last_fetch": "2026-12-16T07:56:18Z"
+      "last_fetch": "2026-12-17T14:07:09Z"
     },
     {
       "source": "ohid-fingertips",
@@ -6605,7 +6459,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=130&group_id=1938133045&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=130",
-      "last_fetch": "2026-12-16T07:56:18Z"
+      "last_fetch": "2026-12-17T14:07:09Z"
     },
     {
       "source": "ohid-fingertips",
@@ -6621,7 +6475,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=130&group_id=1938133119&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=130",
-      "last_fetch": "2026-12-16T07:56:22Z"
+      "last_fetch": "2026-12-17T14:07:12Z"
     },
     {
       "source": "ohid-fingertips",
@@ -6637,7 +6491,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=130&group_id=1938133119&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=130",
-      "last_fetch": "2026-12-16T07:56:22Z"
+      "last_fetch": "2026-12-17T14:07:12Z"
     },
     {
       "source": "ohid-fingertips",
@@ -6653,7 +6507,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=130&group_id=1938133119&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=130",
-      "last_fetch": "2026-12-16T07:56:22Z"
+      "last_fetch": "2026-12-17T14:07:12Z"
     },
     {
       "source": "ohid-fingertips",
@@ -6669,7 +6523,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=130&group_id=1938133043&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=130",
-      "last_fetch": "2026-12-16T07:56:17Z"
+      "last_fetch": "2026-12-17T14:07:07Z"
     },
     {
       "source": "ohid-fingertips",
@@ -6685,7 +6539,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=130&group_id=1938133043&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=130",
-      "last_fetch": "2026-12-16T07:56:17Z"
+      "last_fetch": "2026-12-17T14:07:07Z"
     },
     {
       "source": "ohid-fingertips",
@@ -6701,7 +6555,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=130&group_id=1938133043&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=130",
-      "last_fetch": "2026-12-16T07:56:17Z"
+      "last_fetch": "2026-12-17T14:07:07Z"
     },
     {
       "source": "ohid-fingertips",
@@ -6717,7 +6571,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=130&group_id=1938133043&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=130",
-      "last_fetch": "2026-12-16T07:56:17Z"
+      "last_fetch": "2026-12-17T14:07:07Z"
     },
     {
       "source": "ohid-fingertips",
@@ -6733,7 +6587,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=130&group_id=1938133043&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=130",
-      "last_fetch": "2026-12-16T07:56:17Z"
+      "last_fetch": "2026-12-17T14:07:07Z"
     },
     {
       "source": "ohid-fingertips",
@@ -6749,7 +6603,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=130&group_id=1938133042&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=130",
-      "last_fetch": "2026-12-16T07:56:17Z"
+      "last_fetch": "2026-12-17T14:07:09Z"
     },
     {
       "source": "ohid-fingertips",
@@ -6765,7 +6619,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=130&group_id=1938133042&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=130",
-      "last_fetch": "2026-12-16T07:56:17Z"
+      "last_fetch": "2026-12-17T14:07:09Z"
     },
     {
       "source": "ohid-fingertips",
@@ -6781,7 +6635,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=130&group_id=1938133042&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=130",
-      "last_fetch": "2026-12-16T07:56:17Z"
+      "last_fetch": "2026-12-17T14:07:09Z"
     },
     {
       "source": "ohid-fingertips",
@@ -6797,7 +6651,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=130&group_id=1938133042&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=130",
-      "last_fetch": "2026-12-16T07:56:17Z"
+      "last_fetch": "2026-12-17T14:07:09Z"
     },
     {
       "source": "ohid-fingertips",
@@ -6813,7 +6667,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=130&group_id=1938133042&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=130",
-      "last_fetch": "2026-12-16T07:56:17Z"
+      "last_fetch": "2026-12-17T14:07:09Z"
     },
     {
       "source": "ohid-fingertips",
@@ -6829,7 +6683,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=130&group_id=1938133042&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=130",
-      "last_fetch": "2026-12-16T07:56:17Z"
+      "last_fetch": "2026-12-17T14:07:09Z"
     },
     {
       "source": "ohid-fingertips",
@@ -6845,7 +6699,7 @@
         "https://fingertips.phe.org.uk/api/latest_data/all_indicators_in_profile_group_for_child_areas?profile_id=130&group_id=1938133042&area_type_id=502&parent_area_code=E92000001"
       ],
       "area_url": "https://fingertips.phe.org.uk/api/profile?profile_id=130",
-      "last_fetch": "2026-12-16T07:56:17Z"
+      "last_fetch": "2026-12-17T14:07:09Z"
     },
     {
       "source": "ons",
@@ -7343,18 +7197,6 @@
       "url": "https://files.digital.nhs.uk/5A/F7A49D/T201912CHEM%20SUBS.csv"
     },
     {
-      "kind": "failed",
-      "source": "nhs-england",
-      "source_label": "NHS England",
-      "area": "cyped-waiting-times",
-      "dataset": "CYPED Publication Q4 2022 23 Provider SubICB new codes V2 1",
-      "period": "2022-23 Q4",
-      "status": "failed",
-      "title": "Failed to parse: invalid XML workbook",
-      "note": "ValueError: Unable to read workbook: could not assign names from .cache/downloads/nhs-england/fb61d8898ee3/CYPED-Publication-Q4-2022-23-Provider-SubICB-new-codes-V2-1.xlsx.\nThis is most probably because the workbook source files contain some invalid XML.\nPlease see the exception for more details.",
-      "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2023/06/CYPED-Publication-Q4-2022-23-Provider-SubICB-new-codes-V2-1.xlsx"
-    },
-    {
       "kind": "empty",
       "source": "nhs-england",
       "source_label": "NHS England",
@@ -7403,19 +7245,6 @@
       "url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhse-ae-attendances-and-emergency-admissions/for-february-2026"
     },
     {
-      "kind": "file_row_cap",
-      "source": "nhs-digital",
-      "source_label": "NHS Digital",
-      "area": null,
-      "dataset": null,
-      "period": null,
-      "status": "capped",
-      "title": "Tidy cap: 20 NHS Digital files stopped at 1,000,000 rows",
-      "note": "Each NHS Digital file now has a tidy cap of 1,000,000 rows. 20 files reached it. Their remaining rows were not parsed or counted, so the NHS Digital row total does not include them.",
-      "url": "https://raw.githubusercontent.com/dirtymangotini-byte/nhs-public-data/main/data/report.json",
-      "url_label": "Pipeline report"
-    },
-    {
       "kind": "skipped_oversize",
       "source": "nhsbsa",
       "source_label": "NHSBSA",
@@ -7436,7 +7265,7 @@
       "dataset": null,
       "period": null,
       "status": "not held",
-      "title": "Skipped: 272 files have no published period",
+      "title": "Skipped: 273 files have no published period",
       "note": "NHS England files whose page or file states no published period were skipped. The pipeline does not guess a date, so these rows are not in the tidy rows.",
       "url": "https://raw.githubusercontent.com/dirtymangotini-byte/nhs-public-data/main/data/report.json",
       "url_label": "Pipeline report"
@@ -7449,8 +7278,8 @@
       "dataset": null,
       "period": null,
       "status": "not held",
-      "title": "13,903,035 cells were left out, not invented",
-      "note": "The pipeline left out 13,903,035 cells across all sources because a cell was blank, held a marker, or was not a number. Missing cells stay missing and are not shown as zero. Largest reasons: blank cell (6,677,600); marker '*' in the source (5,515,991); not a number (843,439); marker 'NONE' in the source (755,585).",
+      "title": "21,529,629 cells were left out, not invented",
+      "note": "The pipeline left out 21,529,629 cells across all sources because a cell was blank, held a marker, or was not a number. Missing cells stay missing and are not shown as zero. Largest reasons: blank cell (10,459,262); marker '*' in the source (5,828,600); not a number (3,595,717); marker 'NONE' in the source (755,585).",
       "url": "https://raw.githubusercontent.com/dirtymangotini-byte/nhs-public-data/main/data/report.json",
       "url_label": "Pipeline report"
     }
@@ -7470,34 +7299,33 @@
     "hospital_prescribing": {
       "source": "nhsbsa",
       "area": "hospital-prescribing-dispensed-in-the-community",
-      "codes_in_data": 188,
-      "matched": 185,
+      "codes_in_data": 191,
+      "matched": 189,
       "unmatched": [
         "RW600",
-        "RYV00",
         "Y999666"
       ],
       "method": "Exact ODS trust code, or a 3-character trust code with the published '00' suffix removed. No other code is guessed.",
-      "note": "185 of 188 published codes matched an atlas trust. 3 codes stayed unmatched."
+      "note": "189 of 191 published codes matched an atlas trust. 2 codes stayed unmatched."
     },
     "nhs_digital": {
       "source": "nhs-digital",
-      "rows_with_org_code": 36612531,
-      "codes_in_data": 52722,
+      "rows_with_org_code": 167050768,
+      "codes_in_data": 53550,
       "matched": 202,
-      "unmatched": 52520,
-      "rows_with_matched_code": 1556464,
+      "unmatched": 53348,
+      "rows_with_matched_code": 2076423,
       "areas": [
         {
           "area": "nhs-workforce-statistics",
-          "rows": 3585143,
+          "rows": 6582476,
           "codes_in_data": 778,
           "matched": 202,
-          "rows_with_matched_code": 516963
+          "rows_with_matched_code": 998669
         },
         {
           "area": "hospital-admitted-patient-care-activity",
-          "rows": 2907771,
+          "rows": 3013903,
           "codes_in_data": 1204,
           "matched": 169,
           "rows_with_matched_code": 66908
@@ -7518,10 +7346,10 @@
         },
         {
           "area": "community-services-statistics-for-children-young-people-and-adults",
-          "rows": 2172816,
+          "rows": 2758529,
           "codes_in_data": 472,
           "matched": 126,
-          "rows_with_matched_code": 725408
+          "rows_with_matched_code": 763661
         },
         {
           "area": "out-of-area-placements-in-mental-health-services",
@@ -7532,7 +7360,7 @@
         },
         {
           "area": "mental-health-services-monthly-statistics",
-          "rows": 1902805,
+          "rows": 2037539,
           "codes_in_data": 418,
           "matched": 73,
           "rows_with_matched_code": 14800
@@ -7546,7 +7374,7 @@
         }
       ],
       "method": "Exact match of the published org_code to an atlas trust code. No other code is guessed.",
-      "note": "202 of 52722 distinct org codes matched an atlas trust across 8 areas (1,556,464 rows). Every atlas trust appears in the matched codes. The other codes are sites, providers or other organisations. The atlas shows the join result and does not add these rows into trust totals."
+      "note": "202 of 53550 distinct org codes matched an atlas trust across 8 areas (2,076,423 rows). Every atlas trust appears in the matched codes. The other codes are sites, providers or other organisations. The atlas shows the join result and does not add these rows into trust totals."
     },
     "no_trust_join": [
       {
@@ -7572,60 +7400,60 @@
     ]
   },
   "totals": {
-    "datasets": 444,
-    "datasets_ok": 436,
-    "datasets_with_rows": 436,
+    "datasets": 435,
+    "datasets_ok": 428,
+    "datasets_with_rows": 428,
     "trusts_in_atlas": 202,
     "source_rows": {
-      "cqc": 396140,
-      "nhs-digital": 36612531,
-      "nhs-england": 17451511,
-      "nhsbsa": 8465465,
+      "cqc": 396190,
+      "nhs-digital": 167050768,
+      "nhs-england": 17499385,
+      "nhsbsa": 7264986,
       "ohid-fingertips": 86815,
       "ons": 476136,
       "ukhsa": 260000
     }
   },
   "report_summary": {
-    "datasets_total": 444,
-    "datasets_ok": 436,
-    "datasets_not_ok": 8,
-    "files_total": 395,
-    "files_downloaded": 7,
-    "files_cached": 341,
-    "files_failed": 1,
+    "datasets_total": 435,
+    "datasets_ok": 428,
+    "datasets_not_ok": 7,
+    "files_total": 386,
+    "files_downloaded": 22,
+    "files_cached": 317,
+    "files_failed": 0,
     "files_blocked": 0,
-    "files_capped": 20,
+    "files_capped": 0,
     "files_empty": 4,
     "files_skipped_oversize": 0,
-    "files_skipped_no_period": 272,
-    "requests_made": 620,
-    "gaps_total": 13903035,
+    "files_skipped_no_period": 273,
+    "requests_made": 605,
+    "gaps_total": 21529629,
     "sources_capped": 0,
     "gaps_top": [
       {
         "reason": "blank cell",
-        "count": 6677600
+        "count": 10459262
       },
       {
         "reason": "marker '*' in the source",
-        "count": 5515991
+        "count": 5828600
       },
       {
         "reason": "not a number",
-        "count": 843439
+        "count": 3595717
       },
       {
         "reason": "marker 'NONE' in the source",
         "count": 755585
       },
       {
-        "reason": "marker '-' in the source",
-        "count": 45201
+        "reason": "marker '[c]' in the source",
+        "count": 692077
       },
       {
-        "reason": "marker 'c' in the source",
-        "count": 28884
+        "reason": "marker '[x]' in the source",
+        "count": 68855
       }
     ]
   },

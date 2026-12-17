@@ -72,6 +72,10 @@ export const CHANGELOG: ChangelogEntry[] = [
     version: '1.18',
     text: 'Published data doubles to 63,748,598 rows: NHS Digital reaches 36,612,531 rows with the source row cap gone, the blocked file now parses, and the per-file tidy cap, closed gaps and remaining limits are stated plainly.',
   },
+  {
+    version: '1.19',
+    text: 'Published data grows to 193,034,280 rows: NHS Digital reaches 167,050,768 rows with every row cap removed, the invalid XLSX now parses, and the remaining limits are stated plainly.',
+  },
 ];
 
 export function buildDateLabel(iso: string): string {

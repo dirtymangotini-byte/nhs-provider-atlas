@@ -48,18 +48,18 @@ const overview: NhsPublicOverview = {
   manifest: {
     name: 'nhs-public-data',
     version: 1,
-    run_date: '2026-12-16T08:36:31Z',
+    run_date: '2026-12-17T15:11:43Z',
     license: 'MIT',
     repo_url: 'https://github.com/dirtymangotini-byte/nhs-public-data',
     manifest_url: 'https://example.test/data/manifest.json',
     report_url: 'https://example.test/data/report.json',
     dataset_format: 'Parquet',
     raw_format: 'Original files',
-    dataset_sha256: 'c970f8258668dda1d5629688a849fee43eaf0c9ca3431fc4118235c4ce7b10f5',
-    dataset_bytes: 195820747,
-    dataset_file_count: 215,
-    raw_file_count: 395,
-    rows: 63748598,
+    dataset_sha256: '7728587af75a564aef5d07d8da37b29b1ad5e81a5fdba51fff1fffbeeeb829c0',
+    dataset_bytes: 566654830,
+    dataset_file_count: 473,
+    raw_file_count: 386,
+    rows: 193034280,
     source_count: 7,
   },
   sources: [
@@ -68,36 +68,36 @@ const overview: NhsPublicOverview = {
       label: 'NHS England',
       long_name: 'NHS England',
       status: 'ok',
-      rows: 17451511,
-      datasets: 103,
+      rows: 17499385,
+      datasets: 101,
       notes: [],
       error: null,
-      latest_period: '2026-27 Q2',
-      oldest_period: '2011-12',
-      last_fetch: '2026-12-15T22:35:45Z',
+      latest_period: '2026-12-17',
+      oldest_period: '2012-13 Q4',
+      last_fetch: '2026-12-17T13:56:56Z',
     },
     {
       key: 'nhs-digital',
       label: 'NHS Digital',
       long_name: 'NHS Digital',
       status: 'ok',
-      rows: 36612531,
+      rows: 167050768,
       datasets: 137,
       notes: [
-        'Per-file tidy cap reached: 20 files stopped at 1,000,000 rows. Their remaining rows were not parsed or counted.',
+        'No source row cap and no per-file row cap.',
         'Discovery used the public OpenPrescribing mirror (42 pages in this run). It is a third-party service and its future availability is not guaranteed.',
       ],
       error: null,
-      latest_period: '2026-10-31',
+      latest_period: '2026-11-30',
       oldest_period: '2007-2017',
-      last_fetch: '2026-12-16T08:33:54Z',
+      last_fetch: '2026-12-17T14:32:01Z',
       license: 'Open Government Licence v3.0 (OGL)',
       method: 'playwright-chromium',
       row_cap: null,
       rows_capped: 0,
       blocked_count: 0,
-      file_row_cap: 1000000,
-      files_capped: 20,
+      file_row_cap: null,
+      files_capped: 0,
       file_size_guard_mb: 1024,
     },
   ],
@@ -133,18 +133,6 @@ const overview: NhsPublicOverview = {
   ],
   gaps: [
     {
-      kind: 'failed',
-      source: 'nhs-england',
-      source_label: 'NHS England',
-      area: 'cyped-waiting-times',
-      dataset: 'CYPED Publication Q4 2022 23 Provider SubICB new codes V2 1',
-      period: '2022-23 Q4',
-      status: 'failed',
-      title: 'Failed to parse: invalid XML workbook',
-      note: 'This is most probably because the workbook source files contain some invalid XML.',
-      url: 'https://example.test/CYPED-Publication-Q4-2022-23-Provider-SubICB-new-codes-V2-1.xlsx',
-    },
-    {
       kind: 'skipped_oversize',
       source: 'ons',
       source_label: 'ONS',
@@ -170,19 +158,6 @@ const overview: NhsPublicOverview = {
       url_label: 'Pipeline report',
     },
     {
-      kind: 'file_row_cap',
-      source: 'nhs-digital',
-      source_label: 'NHS Digital',
-      area: null,
-      dataset: null,
-      period: null,
-      status: 'capped',
-      title: 'Tidy cap: 20 NHS Digital files stopped at 1,000,000 rows',
-      note: 'Each NHS Digital file now has a tidy cap of 1,000,000 rows. 20 files reached it. Their remaining rows were not parsed or counted.',
-      url: 'https://example.test/report.json',
-      url_label: 'Pipeline report',
-    },
-    {
       kind: 'no_period',
       source: 'nhs-england',
       source_label: 'NHS England',
@@ -190,7 +165,7 @@ const overview: NhsPublicOverview = {
       dataset: null,
       period: null,
       status: 'not held',
-      title: 'Skipped: 272 files have no published period',
+      title: 'Skipped: 273 files have no published period',
       note: 'NHS England files whose page or file states no published period were skipped. The pipeline does not guess a date.',
       url: 'https://example.test/report.json',
       url_label: 'Pipeline report',
@@ -203,8 +178,8 @@ const overview: NhsPublicOverview = {
       dataset: null,
       period: null,
       status: 'not held',
-      title: '13,903,035 cells were left out, not invented',
-      note: 'The pipeline left out 13,903,035 cells across all sources because a cell was blank, held a marker, or was not a number.',
+      title: '21,529,629 cells were left out, not invented',
+      note: 'The pipeline left out 21,529,629 cells across all sources because a cell was blank, held a marker, or was not a number.',
       url: 'https://example.test/report.json',
       url_label: 'Pipeline report',
     },
@@ -224,30 +199,30 @@ const overview: NhsPublicOverview = {
     hospital_prescribing: {
       source: 'nhsbsa',
       area: 'hospital-prescribing-dispensed-in-the-community',
-      codes_in_data: 188,
-      matched: 185,
-      unmatched: ['Y999666', 'RW600', 'RYV00'],
+      codes_in_data: 191,
+      matched: 189,
+      unmatched: ['RW600', 'Y999666'],
       method: 'Exact code or 00 suffix removed.',
-      note: '185 of 188 published codes matched an atlas trust. 3 codes stayed unmatched.',
+      note: '189 of 191 published codes matched an atlas trust. 2 codes stayed unmatched.',
     },
     nhs_digital: {
       source: 'nhs-digital',
-      rows_with_org_code: 36612531,
-      codes_in_data: 52722,
+      rows_with_org_code: 167050768,
+      codes_in_data: 53550,
       matched: 202,
-      unmatched: 52520,
-      rows_with_matched_code: 1556464,
+      unmatched: 53348,
+      rows_with_matched_code: 2076423,
       areas: [
         {
           area: 'nhs-workforce-statistics',
-          rows: 3585143,
-          codes_in_data: 508,
+          rows: 6582476,
+          codes_in_data: 778,
           matched: 202,
-          rows_with_matched_code: 516963,
+          rows_with_matched_code: 998669,
         },
       ],
       method: 'Exact match of the published org_code to an atlas trust code.',
-      note: '202 of 52722 distinct org codes matched an atlas trust across 8 areas (1,556,464 rows). Every atlas trust appears in the matched codes.',
+      note: '202 of 53550 distinct org codes matched an atlas trust across 8 areas (2,076,423 rows). Every atlas trust appears in the matched codes.',
     },
     no_trust_join: [
       { source: 'ons', reason: 'ONS files are published by local authority, region or nation.' },
@@ -258,28 +233,28 @@ const overview: NhsPublicOverview = {
     datasets_ok: 1,
     datasets_with_rows: 1,
     trusts_in_atlas: 202,
-    source_rows: { 'nhs-england': 17451511 },
+    source_rows: { 'nhs-england': 17499385 },
   },
   report_summary: {
-    datasets_total: 444,
-    datasets_ok: 436,
-    datasets_not_ok: 8,
-    files_total: 395,
-    files_downloaded: 7,
-    files_cached: 341,
-    files_failed: 1,
+    datasets_total: 435,
+    datasets_ok: 428,
+    datasets_not_ok: 7,
+    files_total: 386,
+    files_downloaded: 22,
+    files_cached: 317,
+    files_failed: 0,
     files_blocked: 0,
-    files_capped: 20,
+    files_capped: 0,
     files_empty: 4,
     files_skipped_oversize: 0,
-    files_skipped_no_period: 272,
-    requests_made: 620,
-    gaps_total: 13903035,
+    files_skipped_no_period: 273,
+    requests_made: 605,
+    gaps_total: 21529629,
     sources_capped: 0,
     gaps_top: [
-      { reason: 'blank cell', count: 6677600 },
-      { reason: "marker '*' in the source", count: 5515991 },
-      { reason: 'not a number', count: 843439 },
+      { reason: 'blank cell', count: 10459262 },
+      { reason: "marker '*' in the source", count: 5828600 },
+      { reason: 'not a number', count: 3595717 },
       { reason: "marker 'NONE' in the source", count: 755585 },
     ],
   },
@@ -552,16 +527,16 @@ const aeSeriesNote =
   'The monthly A&E attendances series is not on NHS Digital. It comes from NHS England as ae-waiting-times-and-activity (November 2026, 104,507 rows, 5 files in this snapshot). Source: https://www.england.nhs.uk/statistics/statistical-work-areas/ae-waiting-times-and-activity/. The NHS Digital edition page has no CSV, XLSX, XLS, ODS or ZIP data files.';
 
 const nhsDigital: NhsPublicNhsDigital = {
-  generated: '2026-12-16T08:40:00+00:00',
-  manifest_run_date: '2026-12-16T08:36:31Z',
+  generated: '2026-12-17T18:34:00+00:00',
+  manifest_run_date: '2026-12-17T15:11:43Z',
   source: {
     key: 'nhs-digital',
     label: 'NHS Digital',
     long_name: 'NHS Digital',
     status: 'ok',
-    rows: 36612531,
+    rows: 167050768,
     datasets: 137,
-    parquet_files: 86,
+    parquet_files: 346,
     areas: 19,
     series_total: 20,
     series_with_rows: 19,
@@ -570,37 +545,39 @@ const nhsDigital: NhsPublicNhsDigital = {
     datasets_ok: 133,
     datasets_empty: 4,
     datasets_empty_no_numeric: 4,
-    datasets_row_cap: 20,
+    datasets_row_cap: 0,
     datasets_skipped_oversize: 0,
     datasets_failed: 0,
     row_cap: null,
     rows_capped: 0,
-    file_row_cap: 1000000,
-    files_capped: 20,
+    file_row_cap: null,
+    files_capped: 0,
     file_size_guard_mb: 1024,
     files_blocked: 0,
     series_blocked: 0,
-    cells_left_out: 7160682,
+    cells_left_out: 14779275,
     cells_left_out_reasons: [
-      { reason: "marker '*' in the source", count: 5502884 },
+      { reason: "marker '*' in the source", count: 5815251 },
+      { reason: 'blank cell', count: 3939013 },
+      { reason: 'not a number', count: 3455512 },
       { reason: "marker 'NONE' in the source", count: 755585 },
     ],
-    all_sources_cells_left_out: 13903035,
+    all_sources_cells_left_out: 21529629,
     license: 'Open Government Licence v3.0 (OGL)',
     license_url: 'https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/',
     method: 'playwright-chromium',
     update_rhythm: 'varies by series (monthly, quarterly and annual)',
     discovery_proxy: { base: 'https://nhsd-proxy.openprescribing.net', pages: 42 },
-    browser_requests: 213,
-    last_fetch: '2026-12-16T08:33:54Z',
-    manifest_run_date: '2026-12-16T08:36:31Z',
+    browser_requests: 185,
+    last_fetch: '2026-12-17T14:32:01Z',
+    manifest_run_date: '2026-12-17T15:11:43Z',
     publication_url: 'https://digital.nhs.uk/data-and-information/publications/statistical',
     manifest_url: 'https://example.test/data/manifest.json',
     report_url: 'https://example.test/data/report.json',
     repo_url: 'https://github.com/dirtymangotini-byte/nhs-public-data',
   },
   notes: [
-    'The old 4,000,000 source row cap is gone. Each NHS Digital file now has a tidy cap of 1,000,000 rows. 20 files reached it, so their remaining rows were not parsed or counted.',
+    'The row cap is removed: there is no source row cap and no per-file row cap. All 137 NHS Digital files were parsed in full: 133 produced rows and 4 are empty metadata or reference files. The 167,050,768 rows are the full parsed total.',
     'Discovery used the public OpenPrescribing mirror (42 pages in this run). The mirror is a third-party service and its future availability is not guaranteed.',
   ],
   series: [
@@ -614,17 +591,17 @@ const nhsDigital: NhsPublicNhsDigital = {
       period: '2025-26',
       update_rhythm: 'annual',
       status: 'ok',
-      rows: 6156322,
+      rows: 7302138,
       files_found: 14,
       notes: [],
       error: null,
       datasets: 14,
-      datasets_with_rows: 10,
-      datasets_empty: 4,
+      datasets_with_rows: 14,
+      datasets_empty: 0,
       datasets_skipped_oversize: 0,
       datasets_failed: 0,
-      file_statuses: { ok: 10, capped: 4 },
-      last_fetch: '2026-12-16T08:33:54Z',
+      file_statuses: { ok: 14 },
+      last_fetch: '2026-12-17T14:32:01Z',
     },
     {
       slug: 'nhse-ae-attendances-and-emergency-admissions',
@@ -646,7 +623,7 @@ const nhsDigital: NhsPublicNhsDigital = {
       datasets_skipped_oversize: 0,
       datasets_failed: 0,
       file_statuses: {},
-      last_fetch: '2026-12-16T08:33:54Z',
+      last_fetch: '2026-12-17T14:32:01Z',
     },
   ],
   datasets: [
@@ -654,16 +631,16 @@ const nhsDigital: NhsPublicNhsDigital = {
       area: 'quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data',
       dataset: 'qof-2526-v2',
       period: '2025-26',
-      rows: 1000000,
+      rows: 7302138,
       metrics: 100,
       status: 'ok',
-      capped: true,
-      note: 'MAPPING_NHS_GEOGRAPHIES_2526.csv: no numeric metric columns; stopped at the per-file row limit of 1,000,000; rest of file not parsed',
+      capped: false,
+      note: '',
       source_urls: ['https://files.digital.nhs.uk/qof-2526-v2.zip'],
       area_url: 'https://digital.nhs.uk/qof/2025-26',
       file_name: 'QOF_2526_v2.zip',
       file_bytes: 7591228,
-      last_fetch: '2026-12-16T08:33:54Z',
+      last_fetch: '2026-12-17T14:32:01Z',
     },
     {
       area: 'hospital-accident--emergency-activity',
@@ -678,7 +655,7 @@ const nhsDigital: NhsPublicNhsDigital = {
       area_url: 'https://digital.nhs.uk/ae/2025-26',
       file_name: 'AE_2526_ECDS_pla_output.csv',
       file_bytes: 60846489,
-      last_fetch: '2026-12-16T08:33:54Z',
+      last_fetch: '2026-12-17T14:32:01Z',
     },
     {
       area: 'hospital-accident--emergency-activity',
@@ -693,23 +670,23 @@ const nhsDigital: NhsPublicNhsDigital = {
       area_url: 'https://digital.nhs.uk/ae/2025-26',
       file_name: 'AE_2526_Metadata.xlsx',
       file_bytes: 500000,
-      last_fetch: '2026-12-16T08:33:54Z',
+      last_fetch: '2026-12-17T14:32:01Z',
     },
   ],
   large_files: [
-    { file_name: '2019_12_Dec.zip', file_bytes: 214337948, rows: 1000000, status: 'capped', capped: true, url: 'https://files.digital.nhs.uk/5A/CA6C2E/2019_12_Dec.zip' },
+    { file_name: '2019_12_Dec.zip', file_bytes: 214337948, rows: 37424051, status: 'ok', capped: false, url: 'https://files.digital.nhs.uk/5A/CA6C2E/2019_12_Dec.zip' },
     { file_name: 'AE_2526_ECDS_pla_output.csv', file_bytes: 60846489, rows: 189821, status: 'ok', capped: false, url: 'https://files.digital.nhs.uk/A4/F3A6CF/AE_2526_ECDS_pla_output.csv' },
-    { file_name: 'Appointments_GP_Daily_CSV_Oct_26.zip', file_bytes: 55401449, rows: 1000000, status: 'capped', capped: true, url: 'https://files.digital.nhs.uk/ED/E0EA85/Appointments_GP_Daily_CSV_Oct_26.zip' },
-    { file_name: 'dental_patients_seen_201819_202324_v2.zip', file_bytes: 89202738, rows: 1000000, status: 'capped', capped: true, url: 'https://files.digital.nhs.uk/80/CC5AD6/dental_patients_seen_201819_202324_v2.zip' },
+    { file_name: 'Appointments_GP_Daily_CSV_Oct_26.zip', file_bytes: 55401449, rows: 10248360, status: 'ok', capped: false, url: 'https://files.digital.nhs.uk/ED/E0EA85/Appointments_GP_Daily_CSV_Oct_26.zip' },
+    { file_name: 'dental_patients_seen_201819_202324_v2.zip', file_bytes: 89202738, rows: 18580950, status: 'ok', capped: false, url: 'https://files.digital.nhs.uk/80/CC5AD6/dental_patients_seen_201819_202324_v2.zip' },
     { file_name: 'PCN_GRANULAR.csv', file_bytes: 64505577, rows: 341143, status: 'ok', capped: false, url: 'https://files.digital.nhs.uk/31/50E15C/PCN_GRANULAR.csv' },
-    { file_name: 'T201912PDPI BNFT.csv', file_bytes: 776786604, rows: 1000000, status: 'capped', capped: true, url: 'https://files.digital.nhs.uk/82/4A18B0/T201912PDPI%20BNFT.csv' },
+    { file_name: 'T201912PDPI BNFT.csv', file_bytes: 776786604, rows: 37414728, status: 'ok', capped: false, url: 'https://files.digital.nhs.uk/82/4A18B0/T201912PDPI%20BNFT.csv' },
   ],
   resolved_blocked: {
     file_name: 'CSV data pack 2023-24 (V2).zip',
     file_bytes: 23100557,
-    rows: 1000000,
-    status: 'capped',
-    note: 'stopped at the per-file row limit of 1,000,000; rest of file not parsed',
+    rows: 9801578,
+    status: 'ok',
+    note: '',
     url: 'https://files.digital.nhs.uk/4D/088189/CSV%20data%20pack%202023-24%20%28V2%29.zip',
   },
   gaps: {
@@ -721,20 +698,7 @@ const nhsDigital: NhsPublicNhsDigital = {
       { area: 'nhs-workforce-statistics', dataset: 'nhs-hchs-workforce-statistics-data-quality-annex-september-2026', period: '2026-09', file_name: 'NHS HCHS Workforce Statistics - Data Quality Annex, September 2026.xlsx', rows: 0, note: 'downloaded and parsed; no numeric metric columns (metadata or reference file, not a fetch failure)', url: 'https://files.digital.nhs.uk/79/8C71F1/annex.xlsx', source_url: 'https://digital.nhs.uk/workforce' },
       { area: 'practice-level-prescribing-data', dataset: 't201912chem-subs', period: '2019-12', file_name: 'T201912CHEM SUBS.csv', rows: 0, note: 'csv: no numeric metric columns; downloaded and parsed; no numeric metric columns (metadata or reference file, not a fetch failure)', url: 'https://files.digital.nhs.uk/5A/F7A49D/T201912CHEM%20SUBS.csv', source_url: 'https://digital.nhs.uk/prescribing' },
     ],
-    capped_files: [
-      { area: 'adult-social-care-activity-and-finance-report', dataset: 'csv-data-pack-2023-24-v2', period: '2023-24', file_name: 'CSV data pack 2023-24 (V2).zip', file_bytes: 23100557, rows: 1000000, note: 'stopped at the per-file row limit of 1,000,000; rest of file not parsed', url: 'https://files.digital.nhs.uk/4D/088189/CSV%20data%20pack%202023-24%20%28V2%29.zip', source_url: 'https://digital.nhs.uk/adult-social-care/2023-24' },
-      ...Array.from({ length: 19 }, (_, index) => ({
-        area: 'appointments-in-general-practice',
-        dataset: `capped-${index}`,
-        period: '2026-10',
-        file_name: `capped-${index}.csv`,
-        file_bytes: 1000 + index,
-        rows: 1000000,
-        note: 'stopped at the per-file row limit of 1,000,000; rest of file not parsed',
-        url: `https://files.digital.nhs.uk/capped-${index}.csv`,
-        source_url: `https://digital.nhs.uk/c-${index}`,
-      })),
-    ],
+    capped_files: [],
     series_empty: [
       {
         slug: 'nhse-ae-attendances-and-emergency-admissions',
@@ -749,15 +713,13 @@ const nhsDigital: NhsPublicNhsDigital = {
 };
 
 const nhsEngland: NhsPublicNhsEngland = {
-  generated: '2026-12-16T01:10:00+00:00',
-  manifest_run_date: '2026-12-16T00:51:40Z',
-  source: { key: 'nhs-england', label: 'NHS England', rows: 17450977, datasets: 103, files: 82 },
+  generated: '2026-12-17T18:34:00+00:00',
+  manifest_run_date: '2026-12-17T15:11:43Z',
+  source: { key: 'nhs-england', label: 'NHS England', rows: 17499385, datasets: 101, files: 82 },
   areas: [
     { area: 'rtt-waiting-times', rows: 13595835, files: 28, datasets: 1, source_url: sourceRef.source_urls[0], last_fetch: sourceRef.fetched_at },
   ],
-  failed: [
-    { area: 'cyped-waiting-times', dataset: 'CYPED Publication Q4 2022 23', period: '2022-23 Q4', error: 'ValueError: Unable to read workbook', url: sourceRef.source_urls[0] },
-  ],
+  failed: [],
   note: 'These are the NHS England rows held by the separate pipeline.',
 };
 
@@ -784,22 +746,22 @@ describe('published data pages', () => {
   it('shows the freshness strip, catalogue, gaps and joins on the overview page', async () => {
     renderPage(<PublishedDataPage />);
     expect(await screen.findByRole('heading', { name: 'What the separate pipeline publishes' })).toBeVisible();
-    expect(screen.getAllByText(/16 Dec 2026, 08:36 UTC/).length).toBeGreaterThan(0);
-    expect(screen.getByText('63,748,598')).toBeVisible();
-    expect(screen.getAllByText('36,612,531').length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/20 files reached the 1,000,000-row per-file cap/).length).toBeGreaterThan(0);
-    expect(screen.getAllByText('13,903,035').length).toBeGreaterThan(0);
-    expect(screen.getByText(/272 files have no published period/i)).toBeVisible();
-    expect(screen.getByText(/Failed to parse: invalid XML workbook/)).toBeVisible();
+    expect(screen.getAllByText(/17 Dec 2026, 15:11 UTC/).length).toBeGreaterThan(0);
+    expect(screen.getByText('193,034,280')).toBeVisible();
+    expect(screen.getAllByText('167,050,768').length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/No file reached a row cap/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText('21,529,629').length).toBeGreaterThan(0);
+    expect(screen.getByText(/273 files have no published period/i)).toBeVisible();
+    expect(screen.queryByText(/Failed to parse: invalid XML workbook/)).toBeNull();
+    expect(screen.queryByText(/Tidy cap: 20 NHS Digital files stopped at 1,000,000 rows/)).toBeNull();
     expect(screen.getByText(/Skipped: over the 50 MB file guard/)).toBeVisible();
     expect(screen.getByText(/NHSBSA resources are over the 50 MB file guard/)).toBeVisible();
-    expect(screen.getByText(/Tidy cap: 20 NHS Digital files stopped at 1,000,000 rows/)).toBeVisible();
-    expect(screen.getByText(/13,903,035 cells were left out, not invented/)).toBeVisible();
+    expect(screen.getByText(/21,529,629 cells were left out, not invented/)).toBeVisible();
     expect(screen.getByText(/Pipeline totals and limits/)).toBeVisible();
-    expect(screen.getByText(/202 of 52722 org codes matched/)).toBeVisible();
+    expect(screen.getByText(/202 of 53550 org codes matched/)).toBeVisible();
     expect(screen.getByText(/133 of 133 trust codes matched/)).toBeVisible();
-    expect(screen.getByText(/185 of 188 trust codes matched/)).toBeVisible();
-    expect(screen.getByText(/3 codes stayed unmatched/)).toBeVisible();
+    expect(screen.getByText(/189 of 191 trust codes matched/)).toBeVisible();
+    expect(screen.getByText(/2 codes stayed unmatched/)).toBeVisible();
     expect(screen.getByText(/Where a trust join is not possible/)).toBeVisible();
 
     const table = screen.getByRole('table', { name: /One row per dataset in the manifest/ });
@@ -808,7 +770,7 @@ describe('published data pages', () => {
     fireEvent.change(screen.getByLabelText('Search datasets'), { target: { value: 'mid-year' } });
     expect(screen.getByText('1 of 2 datasets shown')).toBeVisible();
     expect(screen.getAllByText('mid-year-pop-est').length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/15 Dec 2026/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/17 Dec 2026/).length).toBeGreaterThan(0);
   });
 
   it('shows UKHSA infection counts, notifiable diseases and vaccine coverage with sources', async () => {
@@ -865,15 +827,18 @@ describe('published data pages', () => {
     expect(screen.getByText(/no trust join is possible/i)).toBeVisible();
   });
 
-  it('shows NHS Digital per-file cap, resolved file, mirror, licence, series, gaps and datasets', async () => {
+  it('shows NHS Digital full rows, resolved file, mirror, licence, series, gaps and datasets', async () => {
     renderPage(<PublishedNhsDigitalPage />);
     expect(
       await screen.findByRole('heading', { name: 'NHS Digital rows in the separate pipeline' }),
     ).toBeVisible();
-    expect(screen.getAllByText(/36,612,531/).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/old 4,000,000 source row cap is gone/).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/1,000,000/).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/20 files/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/167,050,768/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/row cap is removed/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/no source row cap and no per-file row cap/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Row cap removed: every NHS Digital file was parsed in full/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/All 137 NHS Digital files were parsed in full/).length).toBeGreaterThan(0);
+    expect(screen.queryByText(/Capped at 1,000,000/)).toBeNull();
+    expect(screen.queryByText(/Stopped at the 1,000,000-row tidy cap/)).toBeNull();
     expect(screen.getAllByText('137').length).toBeGreaterThan(0);
     expect(screen.getAllByText(/19 with rows, 1 empty/).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/Open Government Licence v3\.0 \(OGL\)/).length).toBeGreaterThan(0);
@@ -881,31 +846,31 @@ describe('published data pages', () => {
     expect(screen.getAllByText(/future availability is not guaranteed/).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/CSV data pack 2023-24 \(V2\)\.zip/).length).toBeGreaterThan(0);
     expect(screen.getByText(/23,100,557 bytes/)).toBeVisible();
+    expect(screen.getAllByText(/9,801,578/).length).toBeGreaterThan(0);
     expect(screen.getByText(/0 files and 0 pages were blocked/)).toBeVisible();
     expect(screen.getByText(/all 6 files over 50 MB downloaded in full/)).toBeVisible();
     expect(screen.getAllByText(/1,024 MB/).length).toBeGreaterThan(0);
     expect(screen.getByText(/60,846,489 bytes/)).toBeVisible();
     expect(screen.getByText(/64,505,577 bytes/)).toBeVisible();
-    expect(screen.getAllByText(/7,160,682/).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/13,903,035/).length).toBeGreaterThan(0);
+    expect(screen.getByText(/37,424,051 rows/)).toBeVisible();
+    expect(screen.getAllByText(/14,779,275/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/21,529,629/).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/genuinely empty at source, not fetch failures/).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/November 2026, 104,507 rows, 5 files/).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/ae-waiting-times-and-activity/).length).toBeGreaterThan(0);
     expect(screen.getByText('QOF_2526_v2.zip')).toBeVisible();
-    expect(screen.getAllByText('Capped at 1,000,000').length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/Stopped at the 1,000,000-row tidy cap: 20 files/).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/No numeric values at source \(not a fetch failure\): AE_2526_Metadata\.xlsx/).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/16 Dec 2026, 08:36 UTC/).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/16 Dec 2026, 08:33 UTC/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/17 Dec 2026, 15:11 UTC/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/17 Dec 2026, 14:32 UTC/).length).toBeGreaterThan(0);
   });
 
-  it('shows the NHS England areas, failed workbook and links to existing pages', async () => {
+  it('shows the NHS England areas and links to existing pages', async () => {
     renderPage(<PublishedNhsEnglandPage />);
     expect(await screen.findByRole('heading', { name: 'NHS England rows in the separate pipeline' })).toBeVisible();
-    expect(screen.getByText('17,450,977')).toBeVisible();
+    expect(screen.getByText('17,499,385')).toBeVisible();
     expect(screen.getByText('rtt-waiting-times')).toBeVisible();
     expect(screen.getByText('13,595,835')).toBeVisible();
-    expect(screen.getByText(/Workbook failed to parse/)).toBeVisible();
+    expect(screen.queryByText(/Workbook failed to parse/)).toBeNull();
     expect(screen.getByRole('link', { name: 'NHS at a glance' })).toBeVisible();
     expect(screen.getByText(/nothing on them has been reworded/)).toBeVisible();
   });

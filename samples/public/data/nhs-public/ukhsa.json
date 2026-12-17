@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-16T08:59:06+00:00",
-  "manifest_run_date": "2026-12-16T08:36:31Z",
+  "generated": "2026-12-17T18:34:16+00:00",
+  "manifest_run_date": "2026-12-17T15:11:43Z",
   "healthcare_infections": {
     "area": "healthcare-associated-infections",
     "dataset": "ukhsa-hcai-monthly",
