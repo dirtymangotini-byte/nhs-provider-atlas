@@ -91,7 +91,10 @@ test('related links resolve', async ({ page }) => {
   await expect(page.locator('h1').first()).toBeVisible();
 
   await page.goto('/#/providers?provider=263320');
-  await page.getByRole('link', { name: 'Manchester University NHS Foundation Trust' }).click();
+  await page
+    .getByRole('region', { name: 'Related links' })
+    .getByRole('link', { name: 'Manchester University NHS Foundation Trust' })
+    .click();
   await expect(page.getByRole('heading', { name: 'Manchester University NHS Foundation Trust' })).toBeVisible();
 });
 
