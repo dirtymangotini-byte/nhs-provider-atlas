@@ -91,7 +91,7 @@ test('the two doors and the Data pages work at 390px', async ({ page }) => {
     timeout: 30_000,
   });
   await expect(page.getByRole('table', { name: /Trusts by published NOF segment and provider type/ })).toBeVisible();
-  await page.getByLabel('Provider type').selectOption('acute');
+  await page.getByLabel('Provider type', { exact: true }).selectOption('acute');
   await expect(page.getByText('Showing 118 of 202 trusts.')).toBeVisible();
 
   await page.goto('/#/data/sources');
