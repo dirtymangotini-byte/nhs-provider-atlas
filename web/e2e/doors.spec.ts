@@ -117,7 +117,7 @@ test('Find, Compare and One metric work at 390px with source, date and missing n
   await expect(comparison.getByText('69.3%').first()).toBeVisible();
   await expect(page.getByRole('checkbox', { name: /A&E patients seen within 4 hours/ })).toBeChecked();
   await page.getByLabel('Filter metrics by name or source').fill('beds');
-  const bedsBox = page.getByRole('checkbox', { name: /Beds occupied/ });
+  const bedsBox = page.getByRole('checkbox', { name: /^Beds occupied as a share of beds available/ });
   if (!(await bedsBox.isChecked())) await bedsBox.check();
   await expect(comparison).toContainText(/Beds occupied/);
   await page.getByLabel('Filter metrics by name or source').fill('');
@@ -156,8 +156,9 @@ test('Find, Compare and One metric work at 390px with source, date and missing n
   await page.getByLabel('Sort providers').selectOption('value-asc');
   const firstRow = metricTable.locator('tbody tr').first();
   await expect(firstRow.locator('td').first()).toHaveText('1');
-  const firstName = (await firstRow.getByRole('link').innerText()).trim();
-  await firstRow.getByRole('link').click();
+  const providerLink = firstRow.locator('th a');
+  const firstName = (await providerLink.innerText()).trim();
+  await providerLink.click();
   await expect(page.getByRole('heading', { level: 2, name: firstName })).toBeVisible({
     timeout: 30_000,
   });

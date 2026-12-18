@@ -2387,3 +2387,15 @@ details.insights-panel.insights-details {
     justify-content: flex-start;
   }
 }
+
+.metric-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.metric-detail .data-summary-card,
+.metric-detail .data-section {
+  min-width: 0;
+}
