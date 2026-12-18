@@ -114,7 +114,7 @@ test('Find, Compare and One metric work at 390px with source, date and missing n
     name: /Stacked comparison for 2 selected providers/,
   });
   await expect(comparison).toBeVisible();
-  await expect(page.getByText('69.3%').first()).toBeVisible();
+  await expect(comparison.getByText('69.3%').first()).toBeVisible();
   await expect(page.getByRole('checkbox', { name: /A&E patients seen within 4 hours/ })).toBeChecked();
   await page.getByLabel('Filter metrics by name or source').fill('beds');
   const bedsBox = page.getByRole('checkbox', { name: /Beds occupied/ });
@@ -127,8 +127,9 @@ test('Find, Compare and One metric work at 390px with source, date and missing n
     timeout: 30_000,
   });
   await expect(page.getByText(/Mixed provider types\./)).toBeVisible();
-  await expect(page.getByRole('region', { name: /Stacked comparison for 2 selected providers/ })).toBeVisible();
-  await expect(page.getByText('73.8%').first()).toBeVisible();
+  const mixedComparison = page.getByRole('region', { name: /Stacked comparison for 2 selected providers/ });
+  await expect(mixedComparison).toBeVisible();
+  await expect(mixedComparison.getByText('73.8%').first()).toBeVisible();
 
   const compareOverflow = await page.evaluate(() => ({
     document: document.documentElement.scrollWidth,
