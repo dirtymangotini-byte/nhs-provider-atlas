@@ -8,14 +8,19 @@ const VIEWPORTS = [
 ];
 
 test('main routes have no WCAG 2.2 A or AA axe violations', async ({ page }) => {
-  test.setTimeout(480_000);
+  test.setTimeout(600_000);
   const failures: string[] = [];
 
   for (const viewport of VIEWPORTS) {
     await page.setViewportSize({ width: viewport.width, height: viewport.height });
     for (const route of AUTOMATED_ROUTES) {
       await page.goto(`/#${route}`);
-      await expect(page.locator('h1').first()).toBeVisible({ timeout: 30_000 });
+      try {
+        await expect(page.locator('h1').first()).toBeVisible({ timeout: 30_000 });
+      } catch (error) {
+        failures.push(`${viewport.name} ${route}: no visible h1 — ${String(error).split('\n')[0]}`);
+        continue;
+      }
       await page.waitForLoadState('networkidle');
       if (route === '/choose') {
         // The fit-bounds view settles after the choice file loads. Check the

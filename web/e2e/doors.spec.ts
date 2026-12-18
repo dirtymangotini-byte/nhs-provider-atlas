@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test('the two doors and the Data pages work at 390px', async ({ page }) => {
+test('the two doors and the Insights pages work at 390px', async ({ page }) => {
   test.setTimeout(180_000);
   await page.setViewportSize({ width: 390, height: 844 });
 
@@ -70,13 +70,22 @@ test('the two doors and the Data pages work at 390px', async ({ page }) => {
 
   await doorSwitch.getByRole('link', { name: 'Data', exact: true }).click();
   await expect(page).toHaveURL(/\/data$/);
+});
+
+test('Find, Compare and One metric work at 390px with source, date and missing notes', async ({ page }) => {
+  test.setTimeout(240_000);
+  await page.setViewportSize({ width: 390, height: 844 });
 
   await page.goto('/#/data/find?trust=R0A');
   await expect(page.getByRole('heading', { level: 2, name: 'Manchester University NHS Foundation Trust' })).toBeVisible({
     timeout: 30_000,
   });
   await expect(page.getByRole('heading', { name: 'What is held for this provider' })).toBeVisible();
-  await expect(page.getByRole('table', { name: /Metrics for Manchester University NHS Foundation Trust in Urgent and emergency care/ })).toBeVisible();
+  await expect(
+    page.getByRole('table', {
+      name: /Metrics for Manchester University NHS Foundation Trust in Urgent and emergency care/,
+    }),
+  ).toBeVisible();
   await expect(page.getByText('69.3%').first()).toBeVisible();
   await expect(page.getByText(/Not held:/).first()).toBeVisible();
 
@@ -101,13 +110,14 @@ test('the two doors and the Data pages work at 390px', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Compare any providers.' })).toBeVisible({
     timeout: 30_000,
   });
-  await expect(page.getByRole('table', { name: /Metric comparison for 2 selected providers/ })).toBeVisible();
+  const comparison = page.getByRole('table', { name: /Metric comparison for 2 selected providers/ });
+  await expect(comparison).toBeVisible();
   await expect(page.getByText('69.3%').first()).toBeVisible();
   await expect(page.getByRole('checkbox', { name: /A&E patients seen within 4 hours/ })).toBeChecked();
   await page.getByLabel('Filter metrics by name or source').fill('beds');
   const bedsBox = page.getByRole('checkbox', { name: /Beds occupied/ });
   if (!(await bedsBox.isChecked())) await bedsBox.check();
-  await expect(page.getByRole('table', { name: /Metric comparison for 2 selected providers/ })).toContainText(/Beds occupied/);
+  await expect(comparison).toContainText(/Beds occupied/);
   await page.getByLabel('Filter metrics by name or source').fill('');
 
   await page.goto('/#/data/compare?codes=trust-R0A,icb-QPM');
@@ -117,6 +127,12 @@ test('the two doors and the Data pages work at 390px', async ({ page }) => {
   await expect(page.getByText(/Mixed provider types\./)).toBeVisible();
   await expect(page.getByRole('table', { name: /Metric comparison for 2 selected providers/ })).toBeVisible();
   await expect(page.getByText('73.8%').first()).toBeVisible();
+
+  const compareOverflow = await page.evaluate(() => ({
+    document: document.documentElement.scrollWidth,
+    allowed: window.innerWidth + 1,
+  }));
+  expect(compareOverflow.document).toBeLessThanOrEqual(compareOverflow.allowed);
 
   await page.goto('/#/data/metric');
   await expect(page.getByRole('heading', { name: 'One metric across every provider.' })).toBeVisible({
