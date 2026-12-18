@@ -1245,6 +1245,8 @@ def write_outputs(builder: Builder, public: Path) -> None:
         "directory": {
             "total": builder.directory_total,
             "rated": builder.directory_rated,
+            "profile_count": len(builder.profiles),
+            "trusts": sum(1 for item in builder.profiles if item.startswith("trust-")),
         },
         "note": (
             "Every metric cites its published source, source URL and fetch date. A value carries the "

@@ -31,6 +31,8 @@ def load_profile(key: str):
 def test_catalog_and_metric_files_are_consistent() -> None:
     catalog = load_json(DOOR / "catalog.json")
     assert catalog["generated"]
+    assert catalog["directory"]["profile_count"] > 1000
+    assert catalog["directory"]["trusts"] >= 200
     metrics = catalog["metrics"]
     ids = [metric["id"] for metric in metrics]
     assert len(ids) == len(set(ids))

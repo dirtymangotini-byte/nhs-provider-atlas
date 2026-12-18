@@ -386,8 +386,8 @@ export function DataFindPage() {
         <section className="data-panel" aria-label="Provider types held">
           <h3>Provider types in this build</h3>
           <p className="data-note">
-            {catalog.directory.total.toLocaleString('en-GB')} directory records and{' '}
-            {catalog.directory.profile_count.toLocaleString('en-GB')} provider profiles with
+            {(catalog.directory.total ?? 0).toLocaleString('en-GB')} directory records and{' '}
+            {(catalog.directory.profile_count ?? 0).toLocaleString('en-GB')} provider profiles with
             searchable data across {catalog.provider_types.length} provider types. Not every
             directory record has a metric; directory-only records are still searchable here.
           </p>

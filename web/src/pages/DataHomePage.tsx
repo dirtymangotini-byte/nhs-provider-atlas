@@ -94,7 +94,7 @@ export function DataHomePage() {
             </p>
             <p className="tile-meta">
               {catalog
-                ? `${formatCount(catalog.directory.profile_count)} profiles · ${catalog.metrics.length} metrics · ${catalog.provider_types.length} provider types`
+                ? `${formatCount(catalog.directory.profile_count ?? 0)} profiles · ${catalog.metrics.length} metrics · ${catalog.provider_types.length} provider types`
                 : index
                   ? `${formatCount(index.trust_count)} trusts · latest period ${index.last_period}`
                   : 'Provider index loads on the page.'}
