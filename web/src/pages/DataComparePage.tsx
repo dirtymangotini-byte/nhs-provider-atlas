@@ -1,5 +1,5 @@
 import { useQueries, useQuery } from '@tanstack/react-query';
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
   fetchDataDoorCatalog,
@@ -170,18 +170,31 @@ function MetricPicker({
 
 export function DataComparePage() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const initial = useMemo(() => parseProviderList(searchParams), []);
-  const [codes, setCodes] = useState<string[]>(initial);
-  const [providerType, setProviderType] = useState(() => initialTypeParam(searchParams.get('type')));
+  const codes = useMemo(() => parseProviderList(searchParams), [searchParams]);
+  const providerType = initialTypeParam(searchParams.get('type'));
+  const chosenMetrics = useMemo<Set<string> | null>(() => {
+    if (!searchParams.has('measures')) return null;
+    return new Set((searchParams.get('measures') ?? '').split(',').filter(Boolean));
+  }, [searchParams]);
   const [query, setQuery] = useState('');
   const [notice, setNotice] = useState('');
-  const [chosenMetrics, setChosenMetrics] = useState<Set<string> | null>(() => {
-    if (!searchParams.has('measures')) return null;
-    const list = (searchParams.get('measures') ?? '').split(',').filter(Boolean);
-    return new Set(list);
-  });
   const [metricQuery, setMetricQuery] = useState('');
   const [metricTheme, setMetricTheme] = useState('');
+
+  const writeParams = (next: {
+    codes?: string[];
+    type?: string;
+    measures?: Set<string> | null;
+  }) => {
+    const params = new URLSearchParams();
+    const nextCodes = next.codes ?? codes;
+    if (nextCodes.length > 0) params.set('codes', nextCodes.join(','));
+    const nextType = next.type !== undefined ? next.type : providerType;
+    if (nextType) params.set('type', nextType);
+    const nextMeasures = next.measures !== undefined ? next.measures : chosenMetrics;
+    if (nextMeasures !== null) params.set('measures', [...nextMeasures].join(','));
+    setSearchParams(params, { replace: true });
+  };
 
   const { needle, results, indexPending, searchPending } = useProviderSearch(query);
 
@@ -191,16 +204,6 @@ export function DataComparePage() {
     staleTime: Infinity,
     retry: false,
   });
-
-  useEffect(() => {
-    const next = new URLSearchParams();
-    if (codes.length > 0) next.set('codes', codes.join(','));
-    if (providerType) next.set('type', providerType);
-    if (chosenMetrics !== null) next.set('measures', [...chosenMetrics].join(','));
-    if (next.toString() !== searchParams.toString()) {
-      setSearchParams(next, { replace: true });
-    }
-  }, [chosenMetrics, codes, providerType, searchParams, setSearchParams]);
 
   const profileQueries = useQueries({
     queries: codes.map((key) => ({
@@ -262,7 +265,7 @@ export function DataComparePage() {
   const toggleCode = (key: string) => {
     if (codes.includes(key)) {
       setNotice('');
-      setCodes(codes.filter((item) => item !== key));
+      writeParams({ codes: codes.filter((item) => item !== key) });
       return;
     }
     if (codes.length >= MAX_COMPARE_PROVIDERS) {
@@ -270,14 +273,14 @@ export function DataComparePage() {
       return;
     }
     setNotice('');
-    setCodes([...codes, key]);
+    writeParams({ codes: [...codes, key] });
   };
 
   const toggleMetric = (id: string) => {
     const base = new Set(chosenMetrics === null ? effective : chosenMetrics);
     if (base.has(id)) base.delete(id);
     else base.add(id);
-    setChosenMetrics(base);
+    writeParams({ measures: base });
   };
 
   return (
@@ -324,7 +327,7 @@ export function DataComparePage() {
               id="compare-provider-type"
               className="data-input"
               value={providerType}
-              onChange={(event) => setProviderType(event.target.value)}
+              onChange={(event) => writeParams({ type: event.target.value })}
             >
               <option value="">All provider types</option>
               {typeOptions.map((item) => (
@@ -411,7 +414,7 @@ export function DataComparePage() {
               type="button"
               className="data-button data-button--secondary"
               onClick={() => {
-                setCodes([]);
+                writeParams({ codes: [] });
                 setNotice('');
               }}
             >
@@ -481,9 +484,9 @@ export function DataComparePage() {
                 }))}
                 effective={effective}
                 onToggle={toggleMetric}
-                onSelectLikeForLike={() => setChosenMetrics(null)}
-                onSelectAll={() => setChosenMetrics(new Set(allRows.map((row) => row.metric.id)))}
-                onClear={() => setChosenMetrics(new Set())}
+                onSelectLikeForLike={() => writeParams({ measures: null })}
+                onSelectAll={() => writeParams({ measures: new Set(allRows.map((row) => row.metric.id)) })}
+                onClear={() => writeParams({ measures: new Set() })}
                 query={metricQuery}
                 setQuery={setMetricQuery}
                 theme={metricTheme}
