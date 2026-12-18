@@ -1,6 +1,11 @@
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
-import { fetchNhsPublicOverview, fetchNoFIndex, fetchSiteIndex } from '../api/client';
+import {
+  fetchDataDoorCatalog,
+  fetchNhsPublicOverview,
+  fetchNoFIndex,
+  fetchSiteIndex,
+} from '../api/client';
 import { formatCount, formatDate } from '../components/PublishedFreshness';
 
 export function DataHomePage() {
@@ -19,6 +24,12 @@ export function DataHomePage() {
     queryFn: fetchNhsPublicOverview,
     staleTime: Infinity,
   });
+  const { data: catalog } = useQuery({
+    queryKey: ['data-door-catalog'],
+    queryFn: fetchDataDoorCatalog,
+    staleTime: Infinity,
+    retry: false,
+  });
 
   const datasetCount = overview?.totals?.datasets ?? overview?.report_summary?.datasets_total;
   const datasetsOk = overview?.totals?.datasets_ok ?? overview?.report_summary?.datasets_ok;
@@ -29,9 +40,10 @@ export function DataHomePage() {
         <p className="data-eyebrow">Data door</p>
         <h1>Provider metrics and rankings.</h1>
         <p className="data-lede">
-          Search a trust or provider, compare key measures side by side, and read the NHS
-          Oversight Framework league table. This door shows published figures and simple ranks.
-          Deep analysis sits in the Insights door.
+          Search any provider we hold data for, compare any mix of providers on a like-for-like
+          basis, follow one metric across every provider, and read the NHS Oversight Framework
+          league table. This door shows published figures and simple ranks. Deep analysis sits in
+          the Insights door.
         </p>
       </header>
 
@@ -76,13 +88,16 @@ export function DataHomePage() {
             <p className="tile-kicker">Search</p>
             <h3>Find my provider</h3>
             <p>
-              Search a trust or provider, then open a profile of key metrics with the latest value,
-              period, source and rank where one is held.
+              Search every provider type we hold data for, then open a profile of all metrics and
+              periods held for it, grouped by theme with value, source and date. Gaps are stated
+              plainly.
             </p>
             <p className="tile-meta">
-              {index
-                ? `${formatCount(index.trust_count)} trusts · latest period ${index.last_period}`
-                : 'Provider index loads on the page.'}
+              {catalog
+                ? `${formatCount(catalog.directory.profile_count)} profiles · ${catalog.metrics.length} metrics · ${catalog.provider_types.length} provider types`
+                : index
+                  ? `${formatCount(index.trust_count)} trusts · latest period ${index.last_period}`
+                  : 'Provider index loads on the page.'}
             </p>
             <Link to="/data/find" className="tile-link">
               Find my provider <span aria-hidden="true">→</span>
@@ -91,14 +106,33 @@ export function DataHomePage() {
 
           <article className="gateway-tile gateway-tile--blue">
             <p className="tile-kicker">Compare</p>
-            <h3>Acute provider performance comparison</h3>
+            <h3>Compare providers</h3>
             <p>
-              Pick providers and compare key metrics side by side with ranks. Starts with acute
-              trusts; change the provider type to compare the others.
+              Pick any providers of any type and compare them side by side. Starts with fair,
+              like-for-like metrics in the same period; mixed types are flagged and every held
+              metric can be added or removed with a filter.
             </p>
-            <p className="tile-meta">Up to 8 providers · ranks stay inside each provider type</p>
-            <Link to="/data/compare?type=acute" className="tile-link">
+            <p className="tile-meta">Up to 8 providers · like-for-like default · metric filter</p>
+            <Link to="/data/compare" className="tile-link">
               Compare providers <span aria-hidden="true">→</span>
+            </Link>
+          </article>
+
+          <article className="gateway-tile gateway-tile--blue">
+            <p className="tile-kicker">One metric</p>
+            <h3>One metric across every provider</h3>
+            <p>
+              Pick a metric by search or theme, then see every provider that holds it with value,
+              period and source. Sort or rank the table, see who is missing, and open any
+              provider&apos;s Find my provider page.
+            </p>
+            <p className="tile-meta">
+              {catalog
+                ? `${catalog.metrics.length} metrics across ${catalog.themes.length} themes · sortable and ranked`
+                : 'Metric catalogue loads on the page.'}
+            </p>
+            <Link to="/data/metric" className="tile-link">
+              One metric across every provider <span aria-hidden="true">→</span>
             </Link>
           </article>
 

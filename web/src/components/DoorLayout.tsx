@@ -106,6 +106,7 @@ export function DoorLayout() {
               </NavLink>
               <NavLink to="/data/find">Find my provider</NavLink>
               <NavLink to="/data/compare">Compare providers</NavLink>
+              <NavLink to="/data/metric">One metric</NavLink>
               <NavLink to="/data/league">League table &amp; oversight</NavLink>
               <NavLink to="/data/sources">Sources</NavLink>
             </nav>

@@ -25,6 +25,7 @@ import { InsightsFlowPage } from './pages/InsightsFlowPage';
 import { DataHomePage } from './pages/DataHomePage';
 import { DataFindPage } from './pages/DataFindPage';
 import { DataComparePage } from './pages/DataComparePage';
+import { DataMetricPage } from './pages/DataMetricPage';
 import { DataLeaguePage } from './pages/DataLeaguePage';
 import { DataSourcesPage } from './pages/DataSourcesPage';
 import { ComparePage } from './pages/ComparePage';
@@ -105,6 +106,7 @@ export function App() {
         <Route path="data" element={<DataHomePage />} />
         <Route path="data/find" element={<DataFindPage />} />
         <Route path="data/compare" element={<DataComparePage />} />
+        <Route path="data/metric" element={<DataMetricPage />} />
         <Route path="data/league" element={<DataLeaguePage />} />
         <Route path="data/sources" element={<DataSourcesPage />} />
         <Route path="insights" element={<InsightsHomePage />} />

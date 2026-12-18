@@ -13,7 +13,12 @@ test('the two doors and the Data pages work at 390px', async ({ page }) => {
   await expect(page).toHaveURL(/\/data$/);
   await expect(page.getByRole('heading', { name: 'Provider metrics and rankings.' })).toBeVisible();
   await expect(page.getByRole('link', { name: /Find my provider/ }).first()).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Acute provider performance comparison' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Compare providers' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'One metric across every provider' })).toBeVisible();
+  await expect(page.getByRole('link', { name: /One metric across every provider/ })).toHaveAttribute(
+    'href',
+    /\/data\/metric$/,
+  );
 
   const doorSwitch = page.getByRole('navigation', { name: 'Switch front door' });
   await doorSwitch.getByRole('link', { name: 'Insights', exact: true }).click();
@@ -70,26 +75,80 @@ test('the two doors and the Data pages work at 390px', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 2, name: 'Manchester University NHS Foundation Trust' })).toBeVisible({
     timeout: 30_000,
   });
+  await expect(page.getByRole('heading', { name: 'What is held for this provider' })).toBeVisible();
+  await expect(page.getByRole('table', { name: /Metrics for Manchester University NHS Foundation Trust in Urgent and emergency care/ })).toBeVisible();
   await expect(page.getByText('69.3%').first()).toBeVisible();
-  await expect(page.getByText(/Rank \d+ of \d+/).first()).toBeVisible();
+  await expect(page.getByText(/Not held:/).first()).toBeVisible();
 
-  await page.goto('/#/data/find?trust=G6V2S');
-  await expect(page.getByRole('heading', { name: 'No published measure is held for this trust.' })).toBeVisible({
+  await page.goto('/#/data/find?provider=icb-QPM');
+  await expect(page.getByRole('heading', { level: 2, name: 'NHS Northamptonshire Integrated Care Board' })).toBeVisible({
     timeout: 30_000,
   });
+  await expect(page.getByText('73.8%').first()).toBeVisible();
+
+  await page.goto('/#/data/find');
+  await page.getByLabel(/Search by provider name, code, postcode or region/).fill('QPM');
+  await page.getByRole('button', { name: /NHS Northamptonshire Integrated Care Board/ }).click();
+  await expect(page.getByRole('heading', { level: 2, name: 'NHS Northamptonshire Integrated Care Board' })).toBeVisible();
+
+  await page.goto('/#/data/find?provider=p-24706');
+  await expect(page.getByRole('heading', { name: 'No metric is held for this provider in this build.' })).toBeVisible({
+    timeout: 30_000,
+  });
+  await expect(page.getByText(/Missing values are not shown as zero/)).toBeVisible();
 
   await page.goto('/#/data/compare?type=acute&codes=R0A,R1H');
-  await expect(page.getByRole('heading', { name: 'Acute provider performance comparison' })).toBeVisible({
+  await expect(page.getByRole('heading', { name: 'Compare any providers.' })).toBeVisible({
     timeout: 30_000,
   });
-  await expect(page.getByRole('table', { name: /Key metrics for 2 selected providers/ })).toBeVisible();
+  await expect(page.getByRole('table', { name: /Metric comparison for 2 selected providers/ })).toBeVisible();
   await expect(page.getByText('69.3%').first()).toBeVisible();
-  await expect(page.getByText(/Rank \d+ of \d+/).first()).toBeVisible();
+  await expect(page.getByRole('checkbox', { name: /A&E patients seen within 4 hours/ })).toBeChecked();
+  await page.getByLabel('Filter metrics by name or source').fill('beds');
+  const bedsBox = page.getByRole('checkbox', { name: /Beds occupied/ });
+  if (!(await bedsBox.isChecked())) await bedsBox.check();
+  await expect(page.getByRole('table', { name: /Metric comparison for 2 selected providers/ })).toContainText(/Beds occupied/);
+  await page.getByLabel('Filter metrics by name or source').fill('');
+
+  await page.goto('/#/data/compare?codes=trust-R0A,icb-QPM');
+  await expect(page.getByRole('heading', { name: 'Compare any providers.' })).toBeVisible({
+    timeout: 30_000,
+  });
+  await expect(page.getByText(/Mixed provider types\./)).toBeVisible();
+  await expect(page.getByRole('table', { name: /Metric comparison for 2 selected providers/ })).toBeVisible();
+  await expect(page.getByText('73.8%').first()).toBeVisible();
+
+  await page.goto('/#/data/metric');
+  await expect(page.getByRole('heading', { name: 'One metric across every provider.' })).toBeVisible({
+    timeout: 30_000,
+  });
+  await page.getByLabel('Search metrics').fill('A&E patients seen within 4 hours');
+  await expect(page.getByText(/1 of \d+ metrics shown across 1 theme/)).toBeVisible();
+  await page.getByLabel('Metric', { exact: true }).selectOption('ae_4h');
+  const metricTable = page.getByRole('table', { name: 'Providers with data for A&E patients seen within 4 hours' });
+  await expect(metricTable).toBeVisible({ timeout: 30_000 });
+  await expect(metricTable).toContainText('Manchester University NHS Foundation Trust');
+  await expect(metricTable).toContainText('69.3%');
+  await expect(page.getByRole('table', { name: 'Providers without data for A&E patients seen within 4 hours' })).toBeVisible();
+  await expect(metricTable.getByRole('link', { name: 'Manchester University NHS Foundation Trust' })).toHaveAttribute(
+    'href',
+    /\/data\/find\?provider=trust-R0A$/,
+  );
+  await page.getByLabel('Sort providers').selectOption('value-asc');
+  const firstRow = metricTable.locator('tbody tr').first();
+  await expect(firstRow.locator('td').first()).toHaveText('1');
+  const firstName = (await firstRow.getByRole('link').innerText()).trim();
+  await firstRow.getByRole('link').click();
+  await expect(page.getByRole('heading', { level: 2, name: firstName })).toBeVisible({
+    timeout: 30_000,
+  });
+  await expect(page.getByRole('heading', { name: 'What is held for this provider' })).toBeVisible();
 
   await page.goto('/#/data/league');
   await expect(page.getByRole('heading', { name: 'League table and oversight.' })).toBeVisible({
     timeout: 30_000,
   });
+  await expect(page.getByRole('link', { name: /See one metric across every provider/ })).toHaveAttribute('href', /\/data\/metric$/);
   await expect(page.getByRole('table', { name: /Trusts by published NOF segment and provider type/ })).toBeVisible();
   await page.getByLabel('Provider type', { exact: true }).selectOption('acute');
   await expect(page.getByText('Showing 118 of 202 trusts.')).toBeVisible();
@@ -100,6 +159,15 @@ test('the two doors and the Data pages work at 390px', async ({ page }) => {
   });
   await expect(page.getByRole('table', { name: /Source counts from the last nhs-public-data run/ })).toBeVisible();
 
+  await page.goto('/#/metrics');
+  await expect(page.getByRole('link', { name: /See one metric across every provider/ })).toHaveAttribute('href', /\/data\/metric$/);
+  await page.goto('/#/dictionary');
+  await expect(page.getByRole('link', { name: /See one metric across every provider/ })).toHaveAttribute('href', /\/data\/metric$/);
+
+  await page.goto('/#/data/metric?metric=ae_4h');
+  await expect(page.getByRole('table', { name: 'Providers with data for A&E patients seen within 4 hours' })).toBeVisible({
+    timeout: 30_000,
+  });
   const overflow = await page.evaluate(() => ({
     document: document.documentElement.scrollWidth,
     body: document.body.scrollWidth,

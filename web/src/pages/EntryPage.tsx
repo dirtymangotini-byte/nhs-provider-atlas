@@ -20,8 +20,9 @@ export function EntryPage() {
           </div>
           <h2 id="door-data-title">Metrics and rankings</h2>
           <p>
-            A clean gateway to provider figures: find a trust or provider, compare key measures
-            side by side, and read the NHS Oversight Framework league table and segments.
+            A clean gateway to provider figures: find any provider we hold data for, compare any
+            providers on a like-for-like basis, follow one metric across every provider, and read
+            the NHS Oversight Framework league table and segments.
           </p>
           <div className="entry-door-visual entry-door-visual--data" aria-hidden="true">
             <span />
@@ -30,8 +31,9 @@ export function EntryPage() {
             <span />
           </div>
           <ul className="entry-door-list">
-            <li>Find my provider</li>
-            <li>Compare providers with ranks</li>
+            <li>Find my provider: every provider type and held metric</li>
+            <li>Compare any providers on a like-for-like basis</li>
+            <li>One metric across every provider</li>
             <li>NOF league table &amp; oversight</li>
             <li>Sources and dataset counts</li>
           </ul>

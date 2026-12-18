@@ -1,10 +1,15 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ManifestPayload, NoFIndex, SiteIndex, TrustDetail } from '../api/types';
 import type { NhsPublicOverview } from '../api/nhs-public-types';
 import {
+  fetchDataDoorAliases,
+  fetchDataDoorCatalog,
+  fetchDataDoorMetric,
+  fetchDataDoorProfile,
+  fetchDataDoorProvidersIndex,
   fetchManifest,
   fetchNhsPublicOverview,
   fetchNoFIndex,
@@ -14,10 +19,17 @@ import {
   fetchSiteIndex,
   fetchTrust,
 } from '../api/client';
+import type {
+  DataDoorCatalog,
+  DataDoorMetricFile,
+  DataDoorProfile,
+  DataDoorSearchRow,
+} from '../api/data-door-types';
 import { DataComparePage } from './DataComparePage';
 import { DataFindPage } from './DataFindPage';
 import { DataHomePage } from './DataHomePage';
 import { DataLeaguePage } from './DataLeaguePage';
+import { DataMetricPage } from './DataMetricPage';
 import { DataSourcesPage } from './DataSourcesPage';
 import { EntryPage } from './EntryPage';
 
@@ -33,6 +45,11 @@ vi.mock('../api/client', async (importOriginal) => {
     fetchProviderSearch: vi.fn(),
     fetchProvider: vi.fn(),
     fetchParents: vi.fn(),
+    fetchDataDoorCatalog: vi.fn(),
+    fetchDataDoorProfile: vi.fn(),
+    fetchDataDoorMetric: vi.fn(),
+    fetchDataDoorProvidersIndex: vi.fn(),
+    fetchDataDoorAliases: vi.fn(),
   };
 });
 
@@ -405,6 +422,202 @@ const overviewFixture = {
   source_long_names: {},
 } as unknown as NhsPublicOverview;
 
+
+const catalogFixture: DataDoorCatalog = {
+  generated: '2026-12-18',
+  themes: [
+    { key: 'Urgent and emergency care', label: 'Urgent and emergency care', metric_count: 1 },
+    { key: 'Beds and discharge', label: 'Beds and discharge', metric_count: 1 },
+    { key: 'CQC ratings', label: 'CQC ratings', metric_count: 1 },
+    { key: 'GP quality and outcomes (QOF)', label: 'GP quality and outcomes (QOF)', metric_count: 1 },
+  ],
+  metrics: [
+    {
+      id: 'ae_4h',
+      label: 'A&E patients seen within 4 hours',
+      theme: 'Urgent and emergency care',
+      unit: '%',
+      source: 'A&E waiting times and activity',
+      source_url: 'https://example.test/ae',
+      fetched_at: '2026-12-17T19:51:36Z',
+      higher_is_better: true,
+      value_type: 'number',
+      note: null,
+      component: null,
+      file: 'ae-4h',
+      provider_count: 3,
+      missing_count: 1,
+      applicable_types: ['acute_trust', 'icb'],
+    },
+    {
+      id: 'beds_occupancy',
+      label: 'Beds occupied as a share of beds available',
+      theme: 'Beds and discharge',
+      unit: '%',
+      source: 'NHS England beds and discharges',
+      source_url: 'https://example.test/beds',
+      fetched_at: '2026-12-17T16:00:00Z',
+      higher_is_better: false,
+      value_type: 'number',
+      note: null,
+      component: null,
+      file: 'beds-occupancy',
+      provider_count: 2,
+      missing_count: 1,
+      applicable_types: ['acute_trust'],
+    },
+    {
+      id: 'cqc_overall',
+      label: 'CQC overall rating',
+      theme: 'CQC ratings',
+      unit: '',
+      source: 'Care Quality Commission ratings',
+      source_url: 'https://example.test/cqc',
+      fetched_at: '2026-12-15T22:42:36Z',
+      higher_is_better: null,
+      value_type: 'text',
+      note: null,
+      component: null,
+      file: 'cqc-overall',
+      provider_count: 1,
+      missing_count: 1,
+      applicable_types: ['care_home'],
+    },
+    {
+      id: 'qof_register',
+      label: 'QOF register size',
+      theme: 'GP quality and outcomes (QOF)',
+      unit: 'patients',
+      source: 'NHS Digital, Quality and Outcomes Framework 2025/26',
+      source_url: 'https://example.test/qof',
+      fetched_at: '2026-12-16T02:42:59Z',
+      higher_is_better: null,
+      value_type: 'number',
+      note: null,
+      component: null,
+      file: 'qof-register',
+      provider_count: 1,
+      missing_count: 0,
+      applicable_types: ['gp_practice'],
+    },
+  ],
+  provider_types: [
+    { key: 'acute_trust', label: 'Acute trust', directory_count: 118 },
+    { key: 'icb', label: 'Integrated care board (ICB)', directory_count: 36 },
+    { key: 'care_home', label: 'Care home', directory_count: 40657 },
+    { key: 'gp_practice', label: 'GP practice', directory_count: 26903 },
+  ],
+  directory: { total: 10, trusts: 2, profile_count: 5 },
+  note: '',
+};
+
+const profileFixtures: Record<string, DataDoorProfile> = {
+  'trust-R0A': {
+    key: 'trust-R0A',
+    n: 'Manchester University NHS Foundation Trust',
+    t: 'acute_trust',
+    tl: 'Acute trust',
+    c: 'R0A',
+    r: 'North West',
+    p: 'M13 9WL',
+    m: {
+      ae_4h: [['2026-10', 70.4], ['2026-11', 69.3]],
+      beds_occupancy: [['2026-11', 90.1]],
+    },
+  },
+  'trust-R1H': {
+    key: 'trust-R1H',
+    n: 'Barts Health NHS Trust',
+    t: 'acute_trust',
+    tl: 'Acute trust',
+    c: 'R1H',
+    r: 'London',
+    p: 'E1 1BB',
+    m: {
+      ae_4h: [['2026-10', 77.0], ['2026-11', 75.0]],
+      beds_occupancy: [['2026-10', 88.0]],
+    },
+  },
+  'trust-G6V2S': {
+    key: 'trust-G6V2S',
+    n: 'North London NHS Foundation Trust',
+    t: 'mental_health_community_trust',
+    tl: 'Mental health and community trust',
+    c: 'G6V2S',
+    r: 'London',
+    p: 'NW1 0PE',
+    m: {},
+  },
+  'trust-R0B': {
+    key: 'trust-R0B',
+    n: 'South Tyneside and Sunderland NHS Foundation Trust',
+    t: 'acute_trust',
+    tl: 'Acute trust',
+    c: 'R0B',
+    r: 'North East and Yorkshire',
+    p: 'SR4 7TP',
+    m: { ae_4h: [['2026-11', 80.0]] },
+  },
+  'icb-QPM': {
+    key: 'icb-QPM',
+    n: 'NHS Example Integrated Care Board',
+    t: 'icb',
+    tl: 'Integrated care board (ICB)',
+    c: 'QPM',
+    r: 'Midlands',
+    p: null,
+    m: { ae_4h: [['2026-11', 73.8]] },
+  },
+  'p-99': {
+    key: 'p-99',
+    n: 'Example Care Home',
+    t: 'care_home',
+    tl: 'Care home',
+    c: null,
+    r: 'South East',
+    p: 'RG1 1AA',
+    m: { cqc_overall: [['2026-12-01', 'Good']] },
+  },
+  'gp-F86022': {
+    key: 'gp-F86022',
+    n: 'Example GP Practice',
+    t: 'gp_practice',
+    tl: 'GP practice',
+    c: 'F86022',
+    r: null,
+    p: null,
+    m: { qof_register: [['2025-26', 1000]] },
+  },
+};
+
+const searchIndexFixture: DataDoorSearchRow[] = [
+  { key: 'trust-R0A', name: 'Manchester University NHS Foundation Trust', type: 'acute_trust', type_label: 'Acute trust', region: 'North West', postcode: 'M13 9WL', code: 'R0A', has_data: true },
+  { key: 'trust-R1H', name: 'Barts Health NHS Trust', type: 'acute_trust', type_label: 'Acute trust', region: 'London', postcode: 'E1 1BB', code: 'R1H', has_data: true },
+  { key: 'trust-R0B', name: 'South Tyneside and Sunderland NHS Foundation Trust', type: 'acute_trust', type_label: 'Acute trust', region: 'North East and Yorkshire', postcode: 'SR4 7TP', code: 'R0B', has_data: true },
+  { key: 'icb-QPM', name: 'NHS Example Integrated Care Board', type: 'icb', type_label: 'Integrated care board (ICB)', region: 'Midlands', postcode: null, code: 'QPM', has_data: true },
+  { key: 'p-99', name: 'Example Care Home', type: 'care_home', type_label: 'Care home', region: 'South East', postcode: 'RG1 1AA', code: null, has_data: true },
+  { key: 'gp-F86022', name: 'Example GP Practice', type: 'gp_practice', type_label: 'GP practice', region: null, postcode: null, code: 'F86022', has_data: true },
+];
+
+const aeMetricFixture: DataDoorMetricFile = {
+  id: 'ae_4h',
+  has: [
+    ['trust-R0A', 'Manchester University NHS Foundation Trust', 'Acute trust', 69.3, '2026-11'],
+    ['trust-R1H', 'Barts Health NHS Trust', 'Acute trust', 75.0, '2026-11'],
+    ['icb-QPM', 'NHS Example Integrated Care Board', 'Integrated care board (ICB)', 73.8, '2026-11'],
+  ],
+  missing: [['trust-RVN', 'Avon and Wiltshire Mental Health Partnership NHS Trust', 'Mental health and community trust']],
+  has_count: 3,
+  missing_count: 1,
+  has_by_type: { acute_trust: 2, icb: 1 },
+  missing_by_type: { mental_health_community_trust: 1 },
+  applicable_types: ['acute_trust', 'icb', 'mental_health_community_trust'],
+};
+
+function cleanupForTest() {
+  cleanup();
+}
+
 function renderWithProviders(ui: React.ReactNode, initialEntry = '/') {
   const client = new QueryClient({
     defaultOptions: { queries: { retry: false, staleTime: Infinity } },
@@ -429,6 +642,13 @@ beforeEach(() => {
     const item = trustFixtures.find((trust) => trust.code === code);
     return item ? Promise.resolve(trustDetail(item)) : Promise.reject(new Error(`No trust ${code}`));
   });
+  vi.mocked(fetchDataDoorCatalog).mockResolvedValue(catalogFixture);
+  vi.mocked(fetchDataDoorProfile).mockImplementation((key: string) =>
+    Promise.resolve(profileFixtures[key] ?? null),
+  );
+  vi.mocked(fetchDataDoorMetric).mockResolvedValue(aeMetricFixture);
+  vi.mocked(fetchDataDoorProvidersIndex).mockResolvedValue(searchIndexFixture);
+  vi.mocked(fetchDataDoorAliases).mockResolvedValue({});
 });
 
 describe('two front doors and the Data door', () => {
@@ -447,47 +667,154 @@ describe('two front doors and the Data door', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'Provider metrics and rankings.' })).toBeInTheDocument();
     expect(await screen.findByText(/6 measures · periods 2025-04 to 2026-11/)).toBeInTheDocument();
     expect(await screen.findByText('3 of 4')).toBeInTheDocument();
+    expect(await screen.findByText('5 profiles · 4 metrics · 4 provider types')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Find my provider/ })).toHaveAttribute('href', '/data/find');
-    expect(screen.getByRole('heading', { name: 'Acute provider performance comparison' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /Compare providers/ })).toHaveAttribute('href', '/data/compare?type=acute');
+    expect(screen.getByRole('heading', { name: 'Compare providers' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Compare providers/ })).toHaveAttribute('href', '/data/compare');
+    expect(screen.getByRole('heading', { name: 'One metric across every provider' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /One metric across every provider/ })).toHaveAttribute('href', '/data/metric');
     expect(screen.getByRole('link', { name: /League table & oversight/ })).toHaveAttribute('href', '/data/league');
     expect(screen.getByRole('link', { name: /Open workforce & activity/ })).toHaveAttribute('href', '/workforce');
     expect(screen.getByRole('link', { name: /Open the source list/ })).toHaveAttribute('href', '/data/sources');
     expect(screen.getByText(/A missing value is shown as not held, never as zero/)).toBeInTheDocument();
   });
 
-  it('Find my provider shows a profile with latest value, period, source and rank', async () => {
+  it('Find my provider shows every metric and period for a legacy trust link', async () => {
     renderWithProviders(<DataFindPage />, '/data/find?trust=R0A');
     expect(await screen.findByRole('heading', { level: 2, name: 'Manchester University NHS Foundation Trust' })).toBeInTheDocument();
-    expect(screen.getAllByText('69.3%').length).toBeGreaterThan(0);
-    expect(screen.getAllByText('2026-11').length).toBeGreaterThan(0);
-    expect(screen.getByText('7 of 16')).toBeInTheDocument();
-    expect(screen.getByText('2 of 3')).toBeInTheDocument();
-    expect(screen.getAllByText('Rank 1 of 3').length).toBeGreaterThan(0);
-    expect(screen.getAllByRole('link', { name: /A&E waiting times and activity/ }).length).toBeGreaterThan(0);
-    const keyTable = screen.getByRole('table', { name: /Key metrics for Manchester University/ });
-    expect(within(keyTable).getByText('69.3%')).toBeInTheDocument();
-    expect(within(keyTable).getAllByText('Rank 1 of 3').length).toBeGreaterThan(0);
+    expect(screen.getByText('Acute trust · R0A · North West · M13 9WL')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 3, name: 'Urgent and emergency care' })).toBeInTheDocument();
+    const table = screen.getByRole('table', { name: /Metrics for Manchester University NHS Foundation Trust in Urgent and emergency care/ });
+    expect(within(table).getByText('69.3%')).toBeInTheDocument();
+    expect(within(table).getByText('70.4%')).toBeInTheDocument();
+    expect(within(table).getByText('2026-10')).toBeInTheDocument();
+    expect(within(table).getAllByText('2026-11').length).toBeGreaterThan(0);
+    expect(within(table).getAllByRole('link', { name: /A&E waiting times and activity/ })[0]).toHaveAttribute('href', 'https://example.test/ae');
+    expect(within(table).getAllByText(/fetched 17 December 2026/).length).toBeGreaterThan(0);
+    expect(screen.getByText(/no metric in this build is held for this provider in these themes/).closest('p')).toHaveTextContent('CQC ratings');
+    expect(screen.getByRole('link', { name: /Compare this provider/ })).toHaveAttribute('href', '/data/compare?codes=trust-R0A');
   });
 
-  it('Find my provider states when a trust has no published measure', async () => {
-    renderWithProviders(<DataFindPage />, '/data/find?trust=G6V2S');
+  it('Find my provider shows an ICB profile as well as trusts, with every period and an honest gap note', async () => {
+    renderWithProviders(<DataFindPage />, '/data/find?provider=icb-QPM');
+    expect(await screen.findByRole('heading', { level: 2, name: 'NHS Example Integrated Care Board' })).toBeInTheDocument();
+    expect(screen.getByText(/Integrated care board \(ICB\) · QPM · Midlands/)).toBeInTheDocument();
+    const table = screen.getByRole('table', { name: /Metrics for NHS Example Integrated Care Board in Urgent and emergency care/ });
+    expect(within(table).getByText('73.8%')).toBeInTheDocument();
+    expect(within(table).getByText('2026-11')).toBeInTheDocument();
+    const gaps = screen.getByText(/no metric in this build is held for this provider in these themes/).closest('p');
+    expect(gaps).toHaveTextContent('Beds and discharge');
+    expect(gaps).toHaveTextContent('CQC ratings');
+    expect(gaps).toHaveTextContent('GP quality and outcomes (QOF)');
+  });
+
+  it('Find my provider shows a CQC provider profile and states when no metric is held', async () => {
+    renderWithProviders(<DataFindPage />, '/data/find?provider=p-99');
+    expect(await screen.findByRole('heading', { level: 2, name: 'Example Care Home' })).toBeInTheDocument();
+    expect(screen.getByRole('table', { name: /Metrics for Example Care Home in CQC ratings/ })).toBeInTheDocument();
+    expect(screen.getByText('Good')).toBeInTheDocument();
+
+    cleanupForTest();
+    renderWithProviders(<DataFindPage />, '/data/find?provider=trust-G6V2S');
     expect(await screen.findByRole('heading', { level: 2, name: 'North London NHS Foundation Trust' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'No published measure is held for this trust.' })).toBeInTheDocument();
-    expect(screen.getByText(/does not show a zero or a rank/)).toBeInTheDocument();
-    expect(screen.queryByRole('table', { name: /Key metrics for North London/ })).not.toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 3, name: 'No metric is held for this provider in this build.' })).toBeInTheDocument();
+    expect(screen.getByText(/no metric, period, value or source/)).toBeInTheDocument();
+    expect(screen.queryByRole('table')).not.toBeInTheDocument();
   });
 
-  it('Compare providers shows key metrics side by side with period and rank', async () => {
+  it('Find my provider searches all provider types from the data-door index', async () => {
+    renderWithProviders(<DataFindPage />, '/data/find');
+    const input = screen.getByLabelText(/Search by provider name/);
+    fireEvent.change(input, { target: { value: 'QPM' } });
+    const result = await screen.findByRole('button', { name: /NHS Example Integrated Care Board/ });
+    expect(within(result).getByText(/Integrated care board \(ICB\).*QPM.*data held/)).toBeInTheDocument();
+    fireEvent.click(result);
+    expect(await screen.findByRole('heading', { level: 2, name: 'NHS Example Integrated Care Board' })).toBeInTheDocument();
+  });
+
+  it('Compare providers defaults to like-for-like metrics and flags rows that are not like-for-like', async () => {
     renderWithProviders(<DataComparePage />, '/data/compare?codes=R0A,R1H&type=acute');
-    expect(await screen.findByRole('heading', { level: 1, name: 'Acute provider performance comparison' })).toBeInTheDocument();
-    const table = await screen.findByRole('table', { name: /Key metrics for 2 selected providers/ });
+    expect(await screen.findByRole('heading', { level: 1, name: 'Compare any providers.' })).toBeInTheDocument();
+    const table = await screen.findByRole('table', { name: /Metric comparison for 2 selected providers/ });
     expect(within(table).getByRole('link', { name: 'Manchester University NHS Foundation Trust' })).toBeInTheDocument();
     expect(within(table).getByRole('link', { name: 'Barts Health NHS Trust' })).toBeInTheDocument();
-    expect(await within(table).findByText('69.3%')).toBeInTheDocument();
-    expect(within(table).getAllByText('Rank 1 of 3').length).toBeGreaterThan(0);
+    expect(within(table).getByText('69.3%')).toBeInTheDocument();
+    expect(within(table).getByText('75.0%')).toBeInTheDocument();
     expect(within(table).getAllByText('2026-11').length).toBeGreaterThan(0);
+    expect(within(table).getAllByText('Like-for-like').length).toBeGreaterThan(0);
+    expect(within(table).queryByText('Beds occupied as a share of beds available')).not.toBeInTheDocument();
     expect(screen.getByText('Selected providers (2 of 8)')).toBeInTheDocument();
+    expect(await screen.findByText(/Showing 2 of 2 metrics held for this selection; 1 selected for the table/)).toBeInTheDocument();
+
+    const beds = screen.getByRole('checkbox', { name: /Beds occupied as a share of beds available/ });
+    fireEvent.click(beds);
+    expect(await within(table).findByText('Beds occupied as a share of beds available')).toBeInTheDocument();
+    expect(within(table).getByText('90.1%')).toBeInTheDocument();
+    expect(within(table).getByText('88.0%')).toBeInTheDocument();
+    expect(screen.getByText(/1 of 2 shown metrics are not like-for-like/)).toBeInTheDocument();
+    expect(within(table).getAllByText('Not like-for-like').length).toBeGreaterThan(0);
+  });
+
+  it('Compare providers warns plainly when provider types are mixed', async () => {
+    renderWithProviders(<DataComparePage />, '/data/compare?codes=trust-R0A,icb-QPM');
+    const warning = await screen.findByText(/Mixed provider types\./);
+    expect(warning.closest('p')?.textContent).toContain('Acute trust, Integrated care board (ICB)');
+    const table = await screen.findByRole('table', { name: /Metric comparison for 2 selected providers/ });
+    expect(within(table).getByText('69.3%')).toBeInTheDocument();
+    expect(within(table).getByText('73.8%')).toBeInTheDocument();
+    expect(screen.getByText(/Showing 2 of 2 metrics held for this selection; 1 selected for the table/)).toBeInTheDocument();
+  });
+
+  it('Compare providers can search and add any provider type', async () => {
+    renderWithProviders(<DataComparePage />, '/data/compare');
+    expect(screen.getByRole('heading', { name: 'No providers selected yet.' })).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText('Search providers'), { target: { value: 'R0B' } });
+    const result = await screen.findByRole('checkbox', { name: /South Tyneside and Sunderland/ });
+    fireEvent.click(result);
+    expect(await screen.findByText('Selected providers (1 of 8)')).toBeInTheDocument();
+    const table = await screen.findByRole('table', { name: /Metric comparison for 1 selected provider/ });
+    expect(within(table).getByRole('link', { name: 'South Tyneside and Sunderland NHS Foundation Trust' })).toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText('Search providers'), { target: { value: 'QPM' } });
+    const icb = await screen.findByRole('checkbox', { name: /NHS Example Integrated Care Board/ });
+    fireEvent.click(icb);
+    expect(await screen.findByText('Selected providers (2 of 8)')).toBeInTheDocument();
+    expect(await screen.findByText(/Mixed provider types\./)).toBeInTheDocument();
+  });
+
+  it('One metric across every provider lets the user filter metrics, rank providers and see who is missing', async () => {
+    renderWithProviders(<DataMetricPage />, '/data/metric');
+    expect(await screen.findByRole('heading', { level: 1, name: 'One metric across every provider.' })).toBeInTheDocument();
+    expect(await screen.findByText(/4 of 4 metrics shown across 4 themes, grouped by theme/)).toBeInTheDocument();
+    expect(screen.getByRole('option', { name: /A&E patients seen within 4 hours · 3 providers/ })).toBeInTheDocument();
+    expect(screen.getByRole('option', { name: /CQC overall rating · 1 providers/ })).toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText('Search metrics'), { target: { value: 'CQC' } });
+    expect(await screen.findByText(/1 of 4 metrics shown across 1 theme, grouped by theme/)).toBeInTheDocument();
+    expect(screen.queryByRole('option', { name: /A&E patients seen within 4 hours/ })).not.toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText('Search metrics'), { target: { value: '' } });
+
+    fireEvent.change(screen.getByLabelText('Metric'), { target: { value: 'ae_4h' } });
+    expect(await screen.findByRole('heading', { level: 2, name: 'A&E patients seen within 4 hours' })).toBeInTheDocument();
+    const table = await screen.findByRole('table', { name: 'Providers with data for A&E patients seen within 4 hours' });
+    const rows = within(table).getAllByRole('row');
+    expect(rows[1]).toHaveTextContent('Barts Health NHS Trust');
+    expect(rows[1]).toHaveTextContent('75.0%');
+    expect(rows[1]).toHaveTextContent('2026-11');
+    expect(within(table).getAllByRole('link', { name: /A&E waiting times and activity/ }).length).toBe(3);
+    expect(within(table).getByRole('link', { name: 'Manchester University NHS Foundation Trust' })).toHaveAttribute('href', '/data/find?provider=trust-R0A');
+    const summary = screen.getByRole('region', { name: 'Metric coverage' });
+    expect(within(summary).getByText('Providers with data').previousElementSibling).toHaveTextContent('3');
+    expect(within(summary).getByText('Providers without data').previousElementSibling).toHaveTextContent('1');
+
+    const missingTable = screen.getByRole('table', { name: 'Providers without data for A&E patients seen within 4 hours' });
+    expect(within(missingTable).getByRole('link', { name: 'Avon and Wiltshire Mental Health Partnership NHS Trust' })).toHaveAttribute('href', '/data/find?provider=trust-RVN');
+    expect(screen.getByText(/1 providers of the covered types have no value for this metric/)).toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText('Sort providers'), { target: { value: 'value-asc' } });
+    const ascRows = within(table).getAllByRole('row');
+    expect(ascRows[1]).toHaveTextContent('Manchester University NHS Foundation Trust');
+    expect(ascRows[1]).toHaveTextContent('69.3%');
   });
 
   it('League table shows segment counts by provider type and filters the league table', async () => {

@@ -84,6 +84,10 @@ export const CHANGELOG: ChangelogEntry[] = [
     version: '1.21',
     text: 'The Insights door: time series and XmR SPC charts, peer, ICB, region and England comparisons, similar-trust grouping without filled missing values, and system flow with the gaps named. The Data door and entry screen stay in place.',
   },
+  {
+    version: '1.22',
+    text: 'The Data door upgrade: Find my provider now covers every provider type we hold data for and lists every metric and period grouped by theme with source and date; Compare providers accepts any mix of provider types, defaults to like-for-like metrics with plain mixed-type warnings and a metric filter; and the new One metric across every provider view groups metrics by theme, ranks providers, links each to Find my provider and lists who is missing.',
+  },
 ];
 
 export function buildDateLabel(iso: string): string {

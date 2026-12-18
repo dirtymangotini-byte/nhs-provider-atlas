@@ -2,654 +2,394 @@ import { useQuery } from '@tanstack/react-query';
 import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
-  fetchManifest,
-  fetchParents,
+  fetchDataDoorAliases,
+  fetchDataDoorCatalog,
+  fetchDataDoorProfile,
   fetchProvider,
-  fetchProviderSearch,
-  fetchSiteIndex,
-  fetchTrust,
 } from '../api/client';
-import type { ManifestPayload, SiteIndex } from '../api/types';
-import { MeasureSourceLink } from '../components/MeasureSourceLink';
+import type { DataDoorMetric } from '../api/data-door-types';
 import {
-  buildRankLookup,
-  formatDataValue,
-  latestPoint,
-  rankFor,
-  sourceMap,
-  type RankLookup,
-} from '../lib/dataDoor';
-import { providerTypeLabel, typeLabel } from '../lib/format';
-import { rankingMetrics, type RankingMetric } from '../lib/rankings';
-import { searchBucket } from '../lib/scope';
-import { useDebouncedValue } from '../lib/useDebounced';
+  formatDoorDate,
+  formatDoorValue,
+  normaliseProviderKey,
+  sortedPeriods,
+} from '../lib/dataDoorV2';
+import { statusLabel, typeLabel } from '../lib/format';
+import { useProviderSearch } from '../lib/useProviderSearch';
 
-const KEY_METRIC_KEYS = [
-  'ae_4h',
-  'rtt_18_weeks',
-  'cancer_62d',
-  'diagnostics_6_weeks',
-  'beds_occupancy',
-  'delayed_share',
-];
-
-function keyMetricsFor(index: SiteIndex | undefined): RankingMetric[] {
-  if (!index) return [];
-  const all = rankingMetrics(index);
-  return KEY_METRIC_KEYS.map((key) => all.find((metric) => metric.key === key)).filter(
-    (metric): metric is RankingMetric => Boolean(metric),
-  );
+function providerKeyFromParams(params: URLSearchParams): string {
+  const provider = params.get('provider');
+  if (provider) return normaliseProviderKey(provider);
+  const trust = params.get('trust');
+  if (trust) return `trust-${trust.trim().toUpperCase()}`;
+  const id = params.get('id');
+  if (id) return `p-${id.trim()}`;
+  return '';
 }
 
-function TrustProfile({
-  code,
-  index,
-  manifest,
-  lookup,
-}: {
-  code: string;
-  index: SiteIndex | undefined;
-  manifest: ManifestPayload | undefined;
-  lookup: RankLookup | null;
-}) {
-  const { data: detail, isPending, isError } = useQuery({
-    queryKey: ['trust', code],
-    queryFn: () => fetchTrust(code),
-    staleTime: Infinity,
-    retry: false,
-  });
-  const sources = useMemo(() => sourceMap(manifest), [manifest]);
-
-  if (isPending) {
-    return (
-      <section className="data-panel" aria-label="Trust profile">
-        <p className="data-status">Loading the profile for {code}…</p>
-      </section>
-    );
-  }
-
-  if (isError || !detail) {
-    return (
-      <section className="data-panel" aria-label="Trust profile">
-        <h2>No profile is held for {code}.</h2>
-        <p className="data-note">
-          The code may not be in the atlas index. Search again or return to{' '}
-          <Link to="/data/find">Find my provider</Link>.
-        </p>
-      </section>
-    );
-  }
-
-  const typeText = providerTypeLabel(detail.provider_type, detail.provider_type_label);
-  const measuresByKey = new Map(detail.measures.map((measure) => [measure.key, measure]));
-  const keyMetrics = keyMetricsFor(index);
-  const noMeasures = detail.has_published_measures === false || detail.measures.length === 0;
-
+function SourceCell({ metric }: { metric: DataDoorMetric }) {
   return (
-    <section className="data-profile" aria-label={`${detail.name} profile`}>
-      <div className="data-profile-head">
-        <div>
-          <p className="data-eyebrow">Trust profile</p>
-          <h2>{detail.name}</h2>
-          <p className="data-profile-meta">
-            {detail.code} · {typeText}
-            {detail.region ? ` · ${detail.region}` : ''}
-            {detail.postcode ? ` · ${detail.postcode}` : ''}
-          </p>
-        </div>
-        <div className="data-profile-actions">
-          <Link className="data-button data-button--secondary" to={`/trusts/${detail.code}`}>
-            Open full atlas profile <span aria-hidden="true">→</span>
-          </Link>
-          <Link className="data-button data-button--secondary" to={`/data/compare?codes=${detail.code}`}>
-            Compare this provider <span aria-hidden="true">→</span>
-          </Link>
-        </div>
-      </div>
-
-      {detail.pressure && (
-        <section className="data-section" aria-labelledby="pressure-title">
-          <div className="data-section-head">
-            <h2 id="pressure-title">Pressure score</h2>
-            <p className="data-note">
-              Provider Atlas monthly score out of {detail.pressure.max}, built from{' '}
-              {detail.pressure.parts.length} published measures. Latest period{' '}
-              {detail.pressure.period}.
-            </p>
-          </div>
-          <div className="data-fact-grid">
-            <div>
-              <span>Score</span>
-              <b>
-                {detail.pressure.score} of {detail.pressure.max}
-              </b>
-              <small>{detail.pressure.band}</small>
-            </div>
-            <div>
-              <span>Rank</span>
-              <b>
-                {detail.pressure.ranked !== null
-                  ? `${detail.pressure.ranked} of ${detail.pressure.of}`
-                  : 'No rank held'}
-              </b>
-              <small>within {typeText}</small>
-            </div>
-            <div>
-              <span>Period</span>
-              <b>{detail.pressure.period}</b>
-              <small>latest month in the score</small>
-            </div>
-          </div>
-          <div
-            className="data-table-wrap"
-            tabIndex={0}
-            role="region"
-            aria-label={`Pressure score parts for ${detail.name}`}
-          >
-            <table className="data-table">
-              <caption className="data-caption">
-                The published measures in the monthly pressure score. Each part keeps its own
-                period and source.
-              </caption>
-              <thead>
-                <tr>
-                  <th scope="col">Measure</th>
-                  <th scope="col">Value</th>
-                  <th scope="col">Period</th>
-                  <th scope="col">Rule</th>
-                  <th scope="col">Source</th>
-                </tr>
-              </thead>
-              <tbody>
-                {detail.pressure.parts.map((part) => (
-                  <tr key={part.key}>
-                    <th scope="row">{part.label}</th>
-                    <td>{formatDataValue(part.value, part.unit)}</td>
-                    <td>{part.period}</td>
-                    <td>{part.rule}</td>
-                    <td>{part.source}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p className="data-note">
-            Pressure is the atlas monthly score, not a CQC rating.{' '}
-            <Link to="/pressure">How the pressure score works →</Link>
-          </p>
-        </section>
-      )}
-
-      {noMeasures ? (
-        <section className="data-panel" aria-label="Measures not held">
-          <h2>No published measure is held for this trust.</h2>
-          <p>
-            {detail.no_measures_note ??
-              'The atlas does not hold a measure for this provider in this build, so no value or rank is shown.'}
-          </p>
-          {detail.not_held && detail.not_held.length > 0 && (
-            <ul className="data-list">
-              {detail.not_held.map((item) => (
-                <li key={item.key}>
-                  <b>{item.label}:</b> {item.why}
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
-      ) : (
-        <>
-          <section className="data-section" aria-labelledby="key-metrics-title">
-            <div className="data-section-head">
-              <h2 id="key-metrics-title">Key metrics</h2>
-              <p className="data-note">
-                Latest value held for this trust, the period of that value, the published source,
-                and the rank within {typeText} where one is held. Ranks run worst value first among
-                trusts with a value, as on the atlas league table.
-              </p>
-            </div>
-            {!index ? (
-              <p className="data-status">Loading the ranking measures…</p>
-            ) : (
-              <div
-                className="data-table-wrap"
-                tabIndex={0}
-                role="region"
-                aria-label={`Key metrics for ${detail.name}`}
-              >
-                <table className="data-table">
-                  <caption className="data-caption">
-                    Key metrics for {detail.name}. A missing measure is shown as not held, not as
-                    zero.
-                  </caption>
-                  <thead>
-                    <tr>
-                      <th scope="col">Measure</th>
-                      <th scope="col">Latest value</th>
-                      <th scope="col">Period</th>
-                      <th scope="col">Source</th>
-                      <th scope="col">Rank</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {keyMetrics.map((metric) => {
-                      const measure = measuresByKey.get(metric.key);
-                      const latest = latestPoint(measure);
-                      const rank = rankFor(lookup, metric.key, detail.code);
-                      return (
-                        <tr key={metric.key}>
-                          <th scope="row">
-                            {metric.label}
-                            <span className="subline">{metric.unit}</span>
-                          </th>
-                          <td>{latest ? formatDataValue(latest.value, metric.unit) : 'Not held'}</td>
-                          <td>{latest ? latest.period : 'Not held'}</td>
-                          <td>
-                            <MeasureSourceLink source={sources.get(metric.key)} />
-                          </td>
-                          <td>
-                            {latest && rank ? (
-                              <>
-                                <span className="data-rank">
-                                  Rank {rank.rank} of {rank.of}
-                                </span>
-                                <span className="subline">within {typeText} · worst first</span>
-                              </>
-                            ) : (
-                              'No rank held'
-                            )}
-                          </td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
-              </div>
-            )}
-          </section>
-
-          {detail.measures.length > 0 && (
-            <details className="data-details">
-              <summary>All measures held for this provider ({detail.measures.length})</summary>
-              <p className="data-note">
-                Every measure in the trust file, with its latest value, period, source and rank
-                where the metric is in the ranked set.
-              </p>
-              <div
-                className="data-table-wrap"
-                tabIndex={0}
-                role="region"
-                aria-label={`All measures for ${detail.name}`}
-              >
-                <table className="data-table">
-                  <caption className="data-caption">
-                    All measures in the trust file for {detail.name}.
-                  </caption>
-                  <thead>
-                    <tr>
-                      <th scope="col">Measure</th>
-                      <th scope="col">Latest value</th>
-                      <th scope="col">Period</th>
-                      <th scope="col">Source</th>
-                      <th scope="col">Rank</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {detail.measures.map((measure) => {
-                      const latest = latestPoint(measure);
-                      const rank = rankFor(lookup, measure.key, detail.code);
-                      return (
-                        <tr key={measure.key}>
-                          <th scope="row">
-                            {measure.label}
-                            <span className="subline">{measure.unit}</span>
-                          </th>
-                          <td>{latest ? formatDataValue(latest.value, measure.unit) : 'Not held'}</td>
-                          <td>{latest ? latest.period : 'Not held'}</td>
-                          <td>
-                            <MeasureSourceLink source={sources.get(measure.key)} />
-                          </td>
-                          <td>
-                            {latest && rank ? (
-                              <>
-                                <span className="data-rank">
-                                  Rank {rank.rank} of {rank.of}
-                                </span>
-                                <span className="subline">within {typeText} · worst first</span>
-                              </>
-                            ) : (
-                              'No rank held'
-                            )}
-                          </td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
-              </div>
-            </details>
-          )}
-        </>
-      )}
-    </section>
-  );
-}
-
-function ProviderProfile({ id }: { id: string }) {
-  const numericId = Number(id);
-  const valid = Number.isFinite(numericId) && numericId > 0;
-  const { data: detail, isPending, isError } = useQuery({
-    queryKey: ['provider', numericId],
-    queryFn: () => fetchProvider(numericId),
-    enabled: valid,
-    staleTime: Infinity,
-    retry: false,
-  });
-  const { data: parents } = useQuery({
-    queryKey: ['parents'],
-    queryFn: fetchParents,
-    staleTime: Infinity,
-    retry: false,
-  });
-  const { data: index } = useQuery({
-    queryKey: ['site-index'],
-    queryFn: fetchSiteIndex,
-    staleTime: Infinity,
-  });
-
-  if (!valid) {
-    return (
-      <section className="data-panel" aria-label="Provider profile">
-        <h2>That provider reference is not valid.</h2>
-        <p className="data-note">
-          Search again from <Link to="/data/find">Find my provider</Link>.
-        </p>
-      </section>
-    );
-  }
-
-  if (isPending) {
-    return (
-      <section className="data-panel" aria-label="Provider profile">
-        <p className="data-status">Loading the provider profile…</p>
-      </section>
-    );
-  }
-
-  if (isError || !detail) {
-    return (
-      <section className="data-panel" aria-label="Provider profile">
-        <h2>No directory profile is held for provider {id}.</h2>
-        <p className="data-note">
-          Search again from <Link to="/data/find">Find my provider</Link>.
-        </p>
-      </section>
-    );
-  }
-
-  const provider = detail.provider;
-  const parentCode = parents?.[String(id)]?.[0] ?? null;
-  const parentTrust = parentCode ? index?.trusts.find((trust) => trust.code === parentCode) : undefined;
-  const address = [provider.address1, provider.address2, provider.address3, provider.town, provider.postcode]
-    .filter(Boolean)
-    .join(', ');
-
-  return (
-    <section className="data-profile" aria-label={`${provider.name} profile`}>
-      <div className="data-profile-head">
-        <div>
-          <p className="data-eyebrow">Provider profile</p>
-          <h2>{provider.name}</h2>
-          <p className="data-profile-meta">
-            {typeLabel(provider.type)}
-            {provider.ods_code ? ` · ODS code ${provider.ods_code}` : ''}
-            {provider.region ? ` · ${provider.region}` : ''}
-            {provider.postcode ? ` · ${provider.postcode}` : ''}
-          </p>
-        </div>
-        <div className="data-profile-actions">
-          <Link className="data-button data-button--secondary" to={`/providers/${provider.id}`}>
-            Open full atlas provider page <span aria-hidden="true">→</span>
-          </Link>
-        </div>
-      </div>
-
-      <section className="data-panel" aria-labelledby="provider-metrics-title">
-        <h2 id="provider-metrics-title">Metrics at provider level</h2>
-        <p>
-          This atlas does not hold the key metric series for individual provider sites. Its
-          metrics and ranks are published at trust level, so no provider-level value or rank is
-          shown here.
-        </p>
-        {parentTrust ? (
-          <p>
-            This provider sits under{' '}
-            <Link to={`/data/find?trust=${parentTrust.code}`}>
-              {parentTrust.name} ({parentTrust.code})
-            </Link>
-            . Open the trust profile for its key metrics, periods, sources and ranks.
-          </p>
-        ) : parentCode ? (
-          <p className="data-note">
-            Parent trust code {parentCode} is not in the atlas trust index, so no trust profile can
-            be linked.
-          </p>
-        ) : (
-          <p className="data-note">
-            No parent trust is recorded for this provider in the atlas directory, so no trust-level
-            metrics can be linked.
-          </p>
-        )}
-      </section>
-
-      <section className="data-section" aria-labelledby="provider-identity-title">
-        <div className="data-section-head">
-          <h2 id="provider-identity-title">Directory details</h2>
-          <p className="data-note">Identity fields from the atlas provider directory.</p>
-        </div>
-        <div className="data-fact-grid">
-          <div>
-            <span>Type</span>
-            <b>{typeLabel(provider.type)}</b>
-            <small>{provider.sector}</small>
-          </div>
-          <div>
-            <span>Status</span>
-            <b>{provider.status}</b>
-            <small>{provider.record_kind}</small>
-          </div>
-          <div>
-            <span>CQC rating</span>
-            <b>{detail.rating?.overall ?? 'Not held'}</b>
-            <small>{detail.rating?.overall_date ?? 'No rating date held'}</small>
-          </div>
-        </div>
-        {address && (
-          <p className="data-note">
-            <b>Address:</b> {address}
-          </p>
-        )}
-      </section>
-    </section>
+    <>
+      <a href={metric.source_url} target="_blank" rel="noreferrer">
+        {metric.source} <span aria-hidden="true">↗</span>
+      </a>
+      <span className="subline">fetched {formatDoorDate(metric.fetched_at)}</span>
+    </>
   );
 }
 
 export function DataFindPage() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const selectedTrust = (searchParams.get('trust') ?? '').toUpperCase();
-  const selectedProvider = searchParams.get('provider') ?? '';
+  const key = providerKeyFromParams(searchParams);
   const [query, setQuery] = useState('');
-  const debounced = useDebouncedValue(query, 250);
-  const needle = debounced.trim().toLowerCase();
-  const bucket = searchBucket(debounced);
-  const searchEnabled = needle.length >= 2 && bucket !== null;
 
-  const { data: index } = useQuery({
-    queryKey: ['site-index'],
-    queryFn: fetchSiteIndex,
-    staleTime: Infinity,
-  });
-  const { data: manifest } = useQuery({
-    queryKey: ['manifest'],
-    queryFn: fetchManifest,
+  const { needle, results, indexPending, searchPending } = useProviderSearch(query);
+
+  const { data: catalog, isPending: catalogPending, isError: catalogError } = useQuery({
+    queryKey: ['data-door-catalog'],
+    queryFn: fetchDataDoorCatalog,
     staleTime: Infinity,
     retry: false,
   });
-  const {
-    data: providerRows,
-    isPending: providerSearchPending,
-  } = useQuery({
-    queryKey: ['provider-search', bucket],
-    queryFn: () => fetchProviderSearch(bucket as string),
-    enabled: searchEnabled,
+
+  const numericId = key.startsWith('p-') ? Number(key.slice(2)) : NaN;
+  const { data: aliases, isPending: profileQueryAliasesPending } = useQuery({
+    queryKey: ['data-door-aliases'],
+    queryFn: fetchDataDoorAliases,
+    enabled: Number.isFinite(numericId) && numericId > 0,
     staleTime: Infinity,
+    retry: false,
+  });
+  const aliasKey = Number.isFinite(numericId) ? aliases?.[String(numericId)]?.key : undefined;
+  const profileKey = aliasKey ?? key;
+
+  const profileQuery = useQuery({
+    queryKey: ['data-door-profile', profileKey],
+    queryFn: () => fetchDataDoorProfile(profileKey),
+    enabled: Boolean(profileKey) && !(Number.isFinite(numericId) && !aliases && profileQueryAliasesPending),
+    staleTime: Infinity,
+    retry: false,
+  });
+  const directoryQuery = useQuery({
+    queryKey: ['provider', numericId],
+    queryFn: () => fetchProvider(numericId),
+    enabled: Number.isFinite(numericId) && numericId > 0,
+    staleTime: Infinity,
+    retry: false,
   });
 
-  const lookup = useMemo(() => (index ? buildRankLookup(index) : null), [index]);
+  const profile = profileQuery.data ?? null;
+  const directory = directoryQuery.data ?? null;
+  const loadingProfile = Boolean(key) && (profileQuery.isPending || (Number.isFinite(numericId) && profileQueryAliasesPending));
 
-  const trustMatches = useMemo(() => {
-    if (needle.length < 2) return [];
-    return (index?.trusts ?? [])
-      .filter((trust) =>
-        [trust.name, trust.code, trust.postcode ?? '', trust.town ?? '', trust.region ?? '', trust.icb_name ?? '']
-          .join(' ')
-          .toLowerCase()
-          .includes(needle),
-      )
-      .slice(0, 8);
-  }, [index, needle]);
+  const themeGroups = useMemo(() => {
+    if (!catalog || !profile) return [];
+    const orderedThemes = catalog.themes.map((theme) => theme.key);
+    const byTheme = new Map<string, DataDoorMetric[]>();
+    for (const metric of catalog.metrics) {
+      if (!profile.m[metric.id]?.length) continue;
+      const list = byTheme.get(metric.theme) ?? [];
+      list.push(metric);
+      byTheme.set(metric.theme, list);
+    }
+    const groups: { theme: string; metrics: DataDoorMetric[] }[] = [];
+    for (const theme of orderedThemes) {
+      const metrics = byTheme.get(theme);
+      if (metrics?.length) groups.push({ theme, metrics });
+      byTheme.delete(theme);
+    }
+    for (const [theme, metrics] of byTheme) groups.push({ theme, metrics });
+    return groups;
+  }, [catalog, profile]);
 
-  const providerMatches = useMemo(() => {
-    if (needle.length < 2) return [];
-    return (providerRows ?? [])
-      .filter((row) => `${row[1]} ${row[2] ?? ''} ${row[3] ?? ''}`.toLowerCase().includes(needle))
-      .slice(0, 8)
-      .map((row) => ({
-        id: row[0],
-        name: row[1],
-        postcode: row[2],
-        region: row[3],
-        type: row[4],
-        parent: row[5],
-      }));
-  }, [providerRows, needle]);
+  const missingThemes = useMemo(() => {
+    if (!catalog || !profile) return [];
+    const held = new Set(themeGroups.map((group) => group.theme));
+    return catalog.themes.filter((theme) => !held.has(theme.key)).map((theme) => theme.label);
+  }, [catalog, profile, themeGroups]);
 
-  const selectTrust = (code: string) => {
-    const next = new URLSearchParams();
-    next.set('trust', code);
-    setSearchParams(next);
+  const metricCount = useMemo(
+    () => (profile ? Object.values(profile.m).filter((points) => points.length > 0).length : 0),
+    [profile],
+  );
+  const periodCount = useMemo(
+    () =>
+      profile
+        ? Object.values(profile.m).reduce((total, points) => total + points.length, 0)
+        : 0,
+    [profile],
+  );
+
+  const name = profile?.n ?? directory?.provider.name ?? '';
+  const typeText =
+    profile?.tl ??
+    (directory ? typeLabel(directory.provider.type) : '');
+  const codeText = profile?.c ?? directory?.provider.ods_code ?? '';
+  const region = profile?.r ?? directory?.provider.region ?? '';
+  const postcode = profile?.p ?? directory?.provider.postcode ?? '';
+  const showDirectory = Boolean(directory?.provider);
+
+  const selectProvider = (nextKey: string) => {
     setQuery('');
-  };
-  const selectProvider = (id: number) => {
-    const next = new URLSearchParams();
-    next.set('provider', String(id));
-    setSearchParams(next);
-    setQuery('');
+    if (nextKey) setSearchParams({ provider: nextKey });
+    else setSearchParams({});
   };
 
-  const showResults = needle.length >= 2;
-  const searching = searchEnabled && providerSearchPending;
+  const showPicker = !key || needle.length >= 2;
 
   return (
-    <div className="data-page">
+    <div className="data-page find-page">
       <header className="data-hero">
         <p className="data-eyebrow">Data door · Find my provider</p>
-        <h1>Find my provider.</h1>
+        <h1>Find any provider we hold data for.</h1>
         <p className="data-lede">
-          Search a trust or a provider. A trust opens a profile of key metrics with the latest
-          value, period, source and rank where the atlas holds one. A provider shows its directory
-          details and the trust that holds the metrics.
+          Search all provider types in this build: acute, specialist, ambulance, mental health and
+          community trusts, ICBs, regions, local authorities, GP practices, CQC-rated providers and
+          other CQC directory records. Pick one to see every metric and period we hold for it,
+          grouped by theme with value, source and date. Where nothing is held, the page says so.
         </p>
       </header>
 
-      <section className="find-search" aria-labelledby="find-search-title">
-        <h2 id="find-search-title">Search</h2>
-        <div className="data-field">
-          <label htmlFor="data-find-search">Trust or provider name, ODS code or postcode</label>
-          <input
-            id="data-find-search"
-            type="search"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="For example Barts Health, R1H, M1 1AA or a dental practice"
-            autoComplete="off"
-          />
-        </div>
-        <p className="data-note">
-          Trusts come from the {index ? `${index.trust_count}-trust` : ''} atlas index. Providers
-          come from the provider directory search file for the first letter or digit you type.
+      <section className="data-panel" aria-labelledby="find-form-title">
+        <h2 id="find-form-title">Search providers</h2>
+        <label className="data-field-label" htmlFor="find-provider-search">
+          Search by provider name, code, postcode or region
+        </label>
+        <input
+          id="find-provider-search"
+          className="data-input"
+          type="search"
+          value={query}
+          placeholder="For example: Manchester, R0A, A&E, care home or postcode"
+          autoComplete="off"
+          onChange={(event) => setQuery(event.target.value)}
+        />
+        <p className="data-status" role="status">
+          {needle.length < 2
+            ? indexPending || searchPending
+              ? 'Loading the provider index…'
+              : 'Type at least 2 letters to search every provider we hold data for.'
+            : searchPending && results.length === 0
+              ? 'Searching providers…'
+              : results.length === 0
+                ? `No provider matches “${query.trim()}”.`
+                : `Showing ${results.length >= 20 ? 'the first 20' : results.length} provider${results.length === 1 ? '' : 's'} for “${query.trim()}”.`}
         </p>
-
-        {showResults && (
-          <div className="find-results-wrap" aria-live="polite">
-            {searching && <p className="data-status">Searching the provider directory…</p>}
-            {!searching && trustMatches.length === 0 && providerMatches.length === 0 && (
-              <p className="data-status">No trust or provider matches “{debounced.trim()}”.</p>
-            )}
-
-            {trustMatches.length > 0 && (
-              <>
-                <h3 className="find-result-heading">Trusts</h3>
-                <ul className="find-results" aria-label="Trust search results">
-                  {trustMatches.map((trust) => (
-                    <li key={trust.code}>
-                      <button type="button" className="find-result" onClick={() => selectTrust(trust.code)}>
-                        <span className="find-result-name">{trust.name}</span>
-                        <span className="find-result-meta">
-                          {trust.code}
-                          {trust.provider_type_label ? ` · ${trust.provider_type_label}` : ''}
-                          {trust.region ? ` · ${trust.region}` : ''}
-                        </span>
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </>
-            )}
-
-            {providerMatches.length > 0 && (
-              <>
-                <h3 className="find-result-heading">Providers</h3>
-                <ul className="find-results" aria-label="Provider search results">
-                  {providerMatches.map((provider) => (
-                    <li key={provider.id}>
-                      <button
-                        type="button"
-                        className="find-result"
-                        onClick={() => selectProvider(provider.id)}
-                      >
-                        <span className="find-result-name">{provider.name}</span>
-                        <span className="find-result-meta">
-                          {typeLabel(provider.type)}
-                          {provider.postcode ? ` · ${provider.postcode}` : ''}
-                          {provider.region ? ` · ${provider.region}` : ''}
-                        </span>
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </>
-            )}
-          </div>
+        {showPicker && needle.length >= 2 && results.length > 0 && (
+          <ul className="find-results" aria-label="Provider search results">
+            {results.slice(0, 20).map((row) => (
+              <li key={row.key}>
+                <button
+                  type="button"
+                  className="find-result"
+                  onClick={() => selectProvider(row.key)}
+                >
+                  <span className="find-result-name">{row.name}</span>
+                  <span className="find-result-meta">
+                    {row.type_label}
+                    {row.code ? ` · ${row.code}` : ''}
+                    {row.region ? ` · ${row.region}` : ''}
+                    {row.postcode ? ` · ${row.postcode}` : ''}
+                    {row.has_data ? ' · data held' : ' · directory record'}
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+        {key && (
+          <p className="data-clear">
+            <button type="button" className="data-button data-button--secondary" onClick={() => selectProvider('')}>
+              Clear selected provider
+            </button>
+          </p>
         )}
       </section>
 
-      {(selectedTrust || selectedProvider) && (
-        <p className="data-clear">
-          <Link to="/data/find">Clear selection and search again</Link>
+      {catalogError && (
+        <p className="data-warning" role="status">
+          The data-door catalogue is not available in this build, so profiles cannot be shown.
         </p>
       )}
+      {catalogPending && <p className="data-status">Loading the data-door catalogue…</p>}
 
-      {selectedTrust && (
-        <TrustProfile code={selectedTrust} index={index} manifest={manifest} lookup={lookup} />
+      {key && loadingProfile && (
+        <section className="data-panel" aria-label="Provider profile">
+          <p className="data-status" role="status">
+            Loading every metric held for this provider…
+          </p>
+        </section>
       )}
-      {!selectedTrust && selectedProvider && <ProviderProfile id={selectedProvider} />}
-      {!selectedTrust && !selectedProvider && (
-        <section className="data-panel data-empty" aria-label="How to start">
-          <h2>Choose a trust or provider above.</h2>
-          <p>
-            Start typing at least two characters. Trust results show the metrics profile; provider
-            results show where the metrics sit.
+
+      {key && !loadingProfile && catalog && (profile || directory) && (
+        <section className="data-profile" aria-label={`${name || key} profile`}>
+          <div className="data-profile-head">
+            <div>
+              <p className="data-eyebrow">Provider profile</p>
+              <h2>{name}</h2>
+              <p className="data-profile-meta">
+                {typeText}
+                {codeText ? ` · ${codeText}` : ''}
+                {region ? ` · ${region}` : ''}
+                {postcode ? ` · ${postcode}` : ''}
+              </p>
+            </div>
+            <div className="data-profile-actions">
+              <Link
+                className="data-button data-button--secondary"
+                to={`/data/compare?codes=${encodeURIComponent(profileKey)}`}
+              >
+                Compare this provider <span aria-hidden="true">→</span>
+              </Link>
+              {key.startsWith('trust-') && profile?.c && (
+                <Link className="data-button data-button--secondary" to={`/trusts/${profile.c}`}>
+                  Open full atlas profile <span aria-hidden="true">→</span>
+                </Link>
+              )}
+            </div>
+          </div>
+
+          {showDirectory && directory && (
+            <section className="data-panel" aria-label="Directory record">
+              <h3>Directory record</h3>
+              <p className="data-profile-meta">
+                {directory.provider.name} · {typeLabel(directory.provider.type)}
+                {directory.provider.ods_code ? ` · ODS ${directory.provider.ods_code}` : ''}
+                {directory.provider.status ? ` · ${statusLabel(directory.provider.status)}` : ''}
+              </p>
+              {(directory.provider.address1 ||
+                directory.provider.town ||
+                directory.provider.postcode) && (
+                <p className="data-note">
+                  {[directory.provider.address1, directory.provider.address2, directory.provider.town, directory.provider.postcode]
+                    .filter(Boolean)
+                    .join(', ')}
+                </p>
+              )}
+              <p className="data-note">
+                Identity from the NHS England ODS and CQC directory record in this build. Directory
+                records are not metrics; the figures below keep their own source and date.
+              </p>
+            </section>
+          )}
+
+          {metricCount === 0 ? (
+            <section className="data-panel" aria-labelledby="no-metrics-title">
+              <h3 id="no-metrics-title">No metric is held for this provider in this build.</h3>
+              <p>
+                {typeText
+                  ? `We hold a record for this ${typeText.toLowerCase()} provider, but no metric, period, value or source for it in this build.`
+                  : 'We hold a record for this provider, but no metric, period, value or source for it in this build.'}{' '}
+                Missing values are not shown as zero or as a rank.
+              </p>
+              <p className="data-note">
+                Try <Link to="/data/metric">one metric across every provider</Link> to see which
+                providers have data for a measure, or{' '}
+                <Link to="/data/compare">compare providers</Link> on metrics held for each one.
+              </p>
+            </section>
+          ) : (
+            <>
+              <section className="data-panel" aria-label="Coverage summary">
+                <h3>What is held for this provider</h3>
+                <p>
+                  <b>{metricCount}</b> metric{metricCount === 1 ? '' : 's'} across{' '}
+                  <b>{themeGroups.length}</b> theme{themeGroups.length === 1 ? '' : 's'}, with{' '}
+                  <b>{periodCount}</b> value{periodCount === 1 ? '' : 's'} in total. Every metric and
+                  every period held for this provider is listed below by theme, with its source and
+                  the date the source was fetched.
+                </p>
+                {missingThemes.length > 0 ? (
+                  <p className="data-note">
+                    <b>Not held:</b> no metric in this build is held for this provider in these
+                    themes: {missingThemes.join('; ')}. Those gaps are not zeros.
+                  </p>
+                ) : (
+                  <p className="data-note">
+                    This provider has at least one value in every theme in this build.
+                  </p>
+                )}
+                <p className="data-note">
+                  Last updated {formatDoorDate(catalog.generated)} (data-door build date). Metric
+                  dates below are the source fetch dates.
+                </p>
+              </section>
+
+              {themeGroups.map((group) => (
+                <section className="data-section" key={group.theme} aria-labelledby={`theme-${group.theme}`}>
+                  <div className="data-section-head">
+                    <h3 id={`theme-${group.theme}`}>{group.theme}</h3>
+                    <p className="data-note">
+                      {group.metrics.length} metric{group.metrics.length === 1 ? '' : 's'} held.
+                    </p>
+                  </div>
+                  <div
+                    className="data-table-wrap"
+                    tabIndex={0}
+                    role="region"
+                    aria-label={`Metrics for ${name} in ${group.theme}`}
+                  >
+                    <table className="data-table">
+                      <caption className="data-caption">
+                        Metrics for {name} in {group.theme}. Every held period is shown with its
+                        value, source and fetch date. Missing items are not zero.
+                      </caption>
+                      <thead>
+                        <tr>
+                          <th scope="col">Measure</th>
+                          <th scope="col">Period</th>
+                          <th scope="col">Value</th>
+                          <th scope="col">Source and date</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {group.metrics.flatMap((metric) =>
+                          sortedPeriods(profile?.m[metric.id] ?? []).map(([period, value]) => (
+                            <tr key={`${metric.id}-${period}`}>
+                              <th scope="row">
+                                {metric.label}
+                                <span className="subline">
+                                  {metric.unit ? `Unit: ${metric.unit}` : 'No unit published'}
+                                </span>
+                              </th>
+                              <td>{period}</td>
+                              <td>
+                                <strong>{formatDoorValue(value, metric.unit)}</strong>
+                              </td>
+                              <td>
+                                <SourceCell metric={metric} />
+                              </td>
+                            </tr>
+                          )),
+                        )}
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+              ))}
+            </>
+          )}
+        </section>
+      )}
+
+      {key && !loadingProfile && catalog && !profile && !directory && !directoryQuery.isPending && (
+        <section className="data-panel" aria-label="Provider profile not found">
+          <h2>No profile is held for “{key}”.</h2>
+          <p className="data-note">
+            That provider reference is not in this build. Search above for another provider, or
+            return to <Link to="/data/find">Find my provider</Link>.
+          </p>
+        </section>
+      )}
+
+      {!key && catalog && (
+        <section className="data-panel" aria-label="Provider types held">
+          <h3>Provider types in this build</h3>
+          <p className="data-note">
+            {catalog.directory.total.toLocaleString('en-GB')} directory records and{' '}
+            {catalog.directory.profile_count.toLocaleString('en-GB')} provider profiles with
+            searchable data across {catalog.provider_types.length} provider types. Not every
+            directory record has a metric; directory-only records are still searchable here.
           </p>
         </section>
       )}

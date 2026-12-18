@@ -98,6 +98,10 @@ export function OntologyPage() {
         <Link to="/signals">Open the signal explorer →</Link> The separate statistical layer
         tests whether a figure moved more than expected, and whether its rank is stable.
       </p>
+      <p className="fine">
+        <Link to="/data/metric">See one metric across every provider →</Link> Pick any metric in
+        the Data door, rank every provider that holds it, and see which providers are missing.
+      </p>
 
       <section className="nof-counts" aria-label="Registry coverage">
         <div>

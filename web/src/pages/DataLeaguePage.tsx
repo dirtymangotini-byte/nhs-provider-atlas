@@ -140,6 +140,12 @@ export function DataLeaguePage() {
         </p>
       </header>
 
+      <p className="data-note">
+        Looking for one measure across every provider, not just trusts?{' '}
+        <Link to="/data/metric">See one metric across every provider →</Link> Pick any metric, sort or
+        rank the values, and see which providers have data and which do not.
+      </p>
+
       <section className="data-summary" aria-label="Oversight Framework coverage">
         <div className="data-summary-card">
           <b>

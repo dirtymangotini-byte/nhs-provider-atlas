@@ -9,6 +9,13 @@ import type {
   NhsPublicOverview,
   NhsPublicUkhsa,
 } from './nhs-public-types';
+import type {
+  DataDoorAlias,
+  DataDoorCatalog,
+  DataDoorMetricFile,
+  DataDoorProfile,
+  DataDoorSearchRow,
+} from './data-door-types';
 import type { CorridorCare, DischargeFlow, Standards2027 } from './programme-types';
 import type {
   CancerStandards,
@@ -207,6 +214,54 @@ export function fetchProviderSearch(bucket: string): Promise<ScopeSearchRow[]> {
   );
   searchCache.set(bucket, promise);
   return promise;
+}
+
+/* ---------- Upgrade Data door files (all providers, metrics across providers) ---------- */
+
+const DATA_DOOR_BASE = `${DATA_BASE}data-door/`;
+const profileCache = new Map<string, Promise<Record<string, DataDoorProfile>>>();
+
+/** Shard number for a provider key. Must match scripts/export_data_door.py. */
+export function dataDoorBucket(key: string): string {
+  let total = 0;
+  for (let index = 0; index < key.length; index += 1) {
+    total += key.charCodeAt(index) * (index + 1);
+  }
+  return String(total % 64).padStart(2, '0');
+}
+
+export function fetchDataDoorCatalog(): Promise<DataDoorCatalog> {
+  return getJson<DataDoorCatalog>(`${DATA_DOOR_BASE}catalog.json`);
+}
+
+let dataDoorIndexPromise: Promise<DataDoorSearchRow[]> | null = null;
+
+export function fetchDataDoorProvidersIndex(): Promise<DataDoorSearchRow[]> {
+  dataDoorIndexPromise ??= getJson<DataDoorSearchRow[]>(`${DATA_DOOR_BASE}providers-index.json`);
+  return dataDoorIndexPromise;
+}
+
+let dataDoorAliasesPromise: Promise<Record<string, DataDoorAlias>> | null = null;
+
+export function fetchDataDoorAliases(): Promise<Record<string, DataDoorAlias>> {
+  dataDoorAliasesPromise ??= getJson<Record<string, DataDoorAlias>>(
+    `${DATA_DOOR_BASE}aliases.json`,
+  );
+  return dataDoorAliasesPromise;
+}
+
+export function fetchDataDoorProfile(key: string): Promise<DataDoorProfile | null> {
+  const bucket = dataDoorBucket(key);
+  let promise = profileCache.get(bucket);
+  if (!promise) {
+    promise = getJson<Record<string, DataDoorProfile>>(`${DATA_DOOR_BASE}providers/${bucket}.json`);
+    profileCache.set(bucket, promise);
+  }
+  return promise.then((payload) => payload[key] ?? null);
+}
+
+export function fetchDataDoorMetric(file: string): Promise<DataDoorMetricFile> {
+  return getJson<DataDoorMetricFile>(`${DATA_DOOR_BASE}metrics/${encodeURIComponent(file)}.json`);
 }
 
 let parentsPromise: Promise<Record<string, [string, string]>> | null = null;

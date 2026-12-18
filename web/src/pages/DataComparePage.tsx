@@ -1,128 +1,193 @@
 import { useQueries, useQuery } from '@tanstack/react-query';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { fetchManifest, fetchSiteIndex, fetchTrust } from '../api/client';
-import type { SiteIndex, TrustDetail, TrustSummary } from '../api/types';
-import { MeasureSourceLink } from '../components/MeasureSourceLink';
 import {
-  buildRankLookup,
-  formatDataValue,
-  latestPoint,
-  providerTypeOptions,
-  rankFor,
-  rankingValue,
-  sourceMap,
-} from '../lib/dataDoor';
-import { MAX_COMPARE_TRUSTS, parseCompareParams } from '../lib/compare';
-import { providerTypeLabel } from '../lib/format';
-import { buildRankings, formatRankingValue, rankingMetrics } from '../lib/rankings';
+  fetchDataDoorCatalog,
+  fetchDataDoorProfile,
+} from '../api/client';
+import type { DataDoorProfile } from '../api/data-door-types';
+import {
+  buildCompareRow,
+  formatDoorDate,
+  MAX_COMPARE_PROVIDERS,
+  parseProviderList,
+  type CompareRow,
+} from '../lib/dataDoorV2';
+import { useProviderSearch } from '../lib/useProviderSearch';
 
-function ComparePageIntro({ typeText }: { typeText: string }) {
-  return (
-    <p className="data-lede">
-      Pick up to {MAX_COMPARE_TRUSTS} providers and compare key metrics side by side. Each cell
-      shows the latest value, its period and the rank within the provider type. Ranks are held
-      inside the published type, so a community trust is never ranked against an acute trust.
-      {typeText ? ` The picker below starts with ${typeText} trusts.` : ''}
-    </p>
-  );
+const LEGACY_TYPE_MAP: Record<string, string> = {
+  acute: 'acute_trust',
+  specialist: 'specialist_acute_trust',
+  ambulance: 'ambulance_trust',
+  mental_health_community: 'mental_health_community_trust',
+};
+
+function initialTypeParam(raw: string | null): string {
+  if (!raw) return '';
+  return LEGACY_TYPE_MAP[raw] ?? raw;
 }
 
-function CompareCell({
-  metricKey,
-  code,
-  index,
-  detail,
-  loading,
-  failed,
-  lookup,
-  rankingRows,
+function MetricPicker({
+  rows,
+  catalogThemes,
+  effective,
+  onToggle,
+  onSelectLikeForLike,
+  onSelectAll,
+  onClear,
+  query,
+  setQuery,
+  theme,
+  setTheme,
+  providerNames,
 }: {
-  metricKey: string;
-  code: string;
-  index: SiteIndex;
-  detail: TrustDetail | undefined;
-  loading: boolean;
-  failed: boolean;
-  lookup: ReturnType<typeof buildRankLookup> | null;
-  rankingRows: ReturnType<typeof buildRankings>;
+  rows: CompareRow[];
+  catalogThemes: { key: string; label: string }[];
+  effective: Set<string>;
+  onToggle: (id: string) => void;
+  onSelectLikeForLike: () => void;
+  onSelectAll: () => void;
+  onClear: () => void;
+  query: string;
+  setQuery: (value: string) => void;
+  theme: string;
+  setTheme: (value: string) => void;
+  providerNames: Map<string, string>;
 }) {
-  const metric = rankingMetrics(index).find((item) => item.key === metricKey);
+  const needle = query.trim().toLowerCase();
+  const availableThemes = catalogThemes.filter((item) =>
+    rows.some((row) => row.metric.theme === item.key),
+  );
+  const filtered = rows.filter((row) => {
+    if (theme && row.metric.theme !== theme) return false;
+    if (!needle) return true;
+    return `${row.metric.label} ${row.metric.source} ${row.metric.id} ${row.metric.theme}`
+      .toLowerCase()
+      .includes(needle);
+  });
+  const likeForLikeCount = rows.filter((row) => row.likeForLike).length;
 
-  if (metricKey === 'pressure') {
-    const value = rankingValue(rankingRows, code, 'pressure');
-    const rank = rankFor(lookup, metricKey, code);
-    const period = index.pressure?.period ?? 'Period not held';
-    if (value === null) {
-      return (
-        <td>
-          <strong>Not held</strong>
-          <span className="subline">No pressure score held</span>
-        </td>
-      );
-    }
-    return (
-      <td>
-        <strong>{Math.round(value)} of {index.pressure?.trusts.find((row) => row.code === code)?.max ?? 16}</strong>
-        <span className="subline">{period}</span>
-        <span className="subline">{rank ? `Rank ${rank.rank} of ${rank.of}` : 'No rank held'}</span>
-      </td>
-    );
-  }
-
-  if (loading) {
-    return (
-      <td>
-        <span className="data-muted">Loading…</span>
-      </td>
-    );
-  }
-  if (failed || !detail) {
-    return (
-      <td>
-        <span className="data-muted">Not available</span>
-      </td>
-    );
-  }
-  const measure = detail.measures.find((row) => row.key === metricKey);
-  const latest = latestPoint(measure);
-  const rank = rankFor(lookup, metricKey, code);
-  if (!latest) {
-    return (
-      <td>
-        <strong>Not held</strong>
-        <span className="subline">No value for this measure</span>
-      </td>
-    );
-  }
-  const text = metric
-    ? formatRankingValue(metric, latest.value)
-    : formatDataValue(latest.value, measure?.unit ?? '');
   return (
-    <td>
-      <strong>{text}</strong>
-      <span className="subline">{latest.period}</span>
-      <span className="subline">{rank ? `Rank ${rank.rank} of ${rank.of}` : 'No rank held'}</span>
-    </td>
+    <section className="compare-metric-panel" aria-labelledby="compare-metrics-title">
+      <div className="data-section-head">
+        <h2 id="compare-metrics-title">Choose metrics to compare</h2>
+        <p className="data-note">
+          All {rows.length} metrics held for this selection are listed. {likeForLikeCount} are
+          like-for-like: held by every selected provider in the same period with the same
+          definition. The comparison starts with only the like-for-like metrics. Tick or untick any
+          metric to add or remove it.
+        </p>
+      </div>
+      <div className="compare-controls">
+        <div className="data-field">
+          <label className="data-field-label" htmlFor="compare-metric-search">
+            Filter metrics by name or source
+          </label>
+          <input
+            id="compare-metric-search"
+            className="data-input"
+            type="search"
+            value={query}
+            placeholder="For example: A&E, beds, CQC, QOF"
+            autoComplete="off"
+            onChange={(event) => setQuery(event.target.value)}
+          />
+        </div>
+        <div className="data-field">
+          <label className="data-field-label" htmlFor="compare-metric-theme">
+            Metric theme
+          </label>
+          <select
+            id="compare-metric-theme"
+            className="data-input"
+            value={theme}
+            onChange={(event) => setTheme(event.target.value)}
+          >
+            <option value="">All themes</option>
+            {availableThemes.map((item) => (
+              <option key={item.key} value={item.key}>
+                {item.label}
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
+      <div className="compare-metric-actions">
+        <button type="button" className="data-button data-button--secondary" onClick={onSelectLikeForLike}>
+          Like-for-like only
+        </button>
+        <button type="button" className="data-button data-button--secondary" onClick={onSelectAll}>
+          Show all metrics
+        </button>
+        <button type="button" className="data-button data-button--secondary" onClick={onClear}>
+          Clear metrics
+        </button>
+      </div>
+      <p className="data-status" role="status">
+        Showing {filtered.length} of {rows.length} metrics held for this selection;{' '}
+        {effective.size} selected for the table.
+      </p>
+      {filtered.length === 0 ? (
+        <p className="data-status">No metric matches that filter.</p>
+      ) : (
+        <ul className="compare-metric-list" aria-label="Metrics held for the selection">
+          {filtered.map((row) => {
+            const checked = effective.has(row.metric.id);
+            const heldBy = row.cells.filter((cell) => cell.held).length;
+            return (
+              <li key={row.metric.id}>
+                <label className="compare-metric-option">
+                  <input
+                    type="checkbox"
+                    checked={checked}
+                    onChange={() => onToggle(row.metric.id)}
+                  />
+                  <span>
+                    <b>{row.metric.label}</b>
+                    <small>
+                      {row.metric.theme} · {row.metric.source} · held by {heldBy} of{' '}
+                      {providerNames.size} selected provider
+                      {providerNames.size === 1 ? '' : 's'}
+                    </small>
+                    <small>
+                      <span className={`data-chip ${row.likeForLike ? 'is-held' : 'is-gap'}`}>
+                        {row.likeForLike ? 'Like-for-like' : 'Not like-for-like'}
+                      </span>
+                      {row.likeForLike
+                        ? ` Period ${row.commonPeriod ?? 'not held'}`
+                        : ` ${row.reason}${row.commonPeriod ? ` · ${row.commonPeriod}` : ''}`}
+                    </small>
+                  </span>
+                </label>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </section>
   );
 }
 
 export function DataComparePage() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const initialCodes = useMemo(() => parseCompareParams(searchParams).codes, []); // read the bookmark once
-  const [codes, setCodes] = useState<string[]>(initialCodes);
-  const [providerType, setProviderType] = useState(() => searchParams.get('type') ?? '');
+  const initial = useMemo(() => parseProviderList(searchParams), []);
+  const [codes, setCodes] = useState<string[]>(initial);
+  const [providerType, setProviderType] = useState(() => initialTypeParam(searchParams.get('type')));
   const [query, setQuery] = useState('');
   const [notice, setNotice] = useState('');
-
-  const { data: index, isPending, isError } = useQuery({
-    queryKey: ['site-index'],
-    queryFn: fetchSiteIndex,
-    staleTime: Infinity,
+  const [chosenMetrics, setChosenMetrics] = useState<Set<string> | null>(() => {
+    if (!searchParams.has('measures')) return null;
+    const list = (searchParams.get('measures') ?? '').split(',').filter(Boolean);
+    return new Set(list);
   });
-  const { data: manifest } = useQuery({
-    queryKey: ['manifest'],
-    queryFn: fetchManifest,
+  const [metricQuery, setMetricQuery] = useState('');
+  const [metricTheme, setMetricTheme] = useState('');
+
+  const { needle, results, indexPending, searchPending } = useProviderSearch(query);
+
+  const { data: catalog, isPending: catalogPending, isError: catalogError } = useQuery({
+    queryKey: ['data-door-catalog'],
+    queryFn: fetchDataDoorCatalog,
     staleTime: Infinity,
     retry: false,
   });
@@ -131,183 +196,183 @@ export function DataComparePage() {
     const next = new URLSearchParams();
     if (codes.length > 0) next.set('codes', codes.join(','));
     if (providerType) next.set('type', providerType);
+    if (chosenMetrics !== null) next.set('measures', [...chosenMetrics].join(','));
     if (next.toString() !== searchParams.toString()) {
       setSearchParams(next, { replace: true });
     }
-  }, [codes, providerType, searchParams, setSearchParams]);
+  }, [chosenMetrics, codes, providerType, searchParams, setSearchParams]);
 
-  const knownCodes = useMemo(
-    () => codes.filter((code) => index?.trusts.some((trust) => trust.code === code)),
-    [codes, index],
-  );
-  const selectedTrusts = useMemo(
-    () =>
-      knownCodes
-        .map((code) => index?.trusts.find((trust) => trust.code === code))
-        .filter((trust): trust is TrustSummary => Boolean(trust)),
-    [knownCodes, index],
-  );
-  const missingCodes = index ? codes.filter((code) => !knownCodes.includes(code)) : [];
-
-  const trustQueries = useQueries({
-    queries: knownCodes.map((code) => ({
-      queryKey: ['trust', code],
-      queryFn: () => fetchTrust(code),
+  const profileQueries = useQueries({
+    queries: codes.map((key) => ({
+      queryKey: ['data-door-profile', key],
+      queryFn: () => fetchDataDoorProfile(key),
       staleTime: Infinity,
       retry: false,
     })),
   });
-  const stateByCode = new Map<string, { loading: boolean; failed: boolean; detail?: TrustDetail }>();
-  knownCodes.forEach((code, position) => {
-    const query = trustQueries[position];
-    stateByCode.set(code, {
-      loading: Boolean(query?.isPending),
-      failed: Boolean(query?.isError),
-      detail: query?.data,
-    });
+
+  const loadingProfiles = codes.length > 0 && profileQueries.some((item) => item.isPending);
+  const profiles: DataDoorProfile[] = [];
+  const missingKeys: string[] = [];
+  const profilesByKey = new Map<string, DataDoorProfile>();
+  codes.forEach((key, index) => {
+    const item = profileQueries[index];
+    if (item?.data) {
+      profiles.push(item.data);
+      profilesByKey.set(key, item.data);
+    } else if (item && !item.isPending && !item.data) {
+      missingKeys.push(key);
+    }
   });
+  const allRows = useMemo<CompareRow[]>(() => {
+    if (!catalog || profiles.length === 0) return [];
+    return catalog.metrics
+      .filter((metric) => profiles.some((profile) => profile.m[metric.id]?.length))
+      .map((metric) => buildCompareRow(metric, profiles));
+  }, [catalog, profiles]);
 
-  const lookup = useMemo(() => (index ? buildRankLookup(index) : null), [index]);
-  const rankingRows = useMemo(() => (index ? buildRankings(index) : []), [index]);
-  const sources = useMemo(() => sourceMap(manifest), [manifest]);
-  const metrics = useMemo(() => (index ? rankingMetrics(index) : []), [index]);
+  const likeForLikeIds = useMemo(
+    () => new Set(allRows.filter((row) => row.likeForLike).map((row) => row.metric.id)),
+    [allRows],
+  );
+  const availableIds = useMemo(() => new Set(allRows.map((row) => row.metric.id)), [allRows]);
+  const effective = useMemo(() => {
+    if (chosenMetrics === null) return likeForLikeIds;
+    return new Set([...chosenMetrics].filter((id) => availableIds.has(id)));
+  }, [availableIds, chosenMetrics, likeForLikeIds]);
+  const displayRows = allRows.filter((row) => effective.has(row.metric.id));
+  const unfairRows = displayRows.filter((row) => !row.likeForLike);
 
-  const matching = useMemo(() => {
-    const needle = query.trim().toLowerCase();
-    return (index?.trusts ?? [])
-      .filter((trust) => !providerType || trust.provider_type === providerType)
-      .filter(
-        (trust) =>
-          !needle ||
-          trust.name.toLowerCase().includes(needle) ||
-          trust.code.toLowerCase().includes(needle),
-      )
-      .sort((left, right) => left.name.localeCompare(right.name, 'en-GB'));
-  }, [index, providerType, query]);
-  const shown = matching.slice(0, 12);
+  const typeOptions = (catalog?.provider_types ?? [])
+    .filter((item) => item.directory_count > 0 || item.key.includes('trust'))
+    .sort((left, right) => left.label.localeCompare(right.label));
 
-  const toggleCode = (code: string) => {
+  const matching = useMemo(
+    () =>
+      results
+        .filter((row) => !providerType || row.type === providerType)
+        .slice(0, 12),
+    [providerType, results],
+  );
+
+  const typeLabels = new Map((catalog?.provider_types ?? []).map((item) => [item.key, item.label]));
+  const selectedTypeLabels = [...new Set(profiles.map((profile) => profile.tl))];
+  const mixedTypes = selectedTypeLabels.length > 1;
+
+  const toggleCode = (key: string) => {
+    if (codes.includes(key)) {
+      setNotice('');
+      setCodes(codes.filter((item) => item !== key));
+      return;
+    }
+    if (codes.length >= MAX_COMPARE_PROVIDERS) {
+      setNotice(`You can compare up to ${MAX_COMPARE_PROVIDERS} providers at once. Remove one to add another.`);
+      return;
+    }
     setNotice('');
-    if (codes.includes(code)) {
-      setCodes(codes.filter((item) => item !== code));
-      return;
-    }
-    if (codes.length >= MAX_COMPARE_TRUSTS) {
-      setNotice(`You can compare up to ${MAX_COMPARE_TRUSTS} providers at once. Remove one to add another.`);
-      return;
-    }
-    setCodes([...codes, code]);
+    setCodes([...codes, key]);
   };
 
-  if (isPending) {
-    return (
-      <div className="data-page">
-        <header className="data-hero">
-          <p className="data-eyebrow">Data door · Compare</p>
-          <h1>Compare providers.</h1>
-        </header>
-        <p className="data-status">Loading the trust index…</p>
-      </div>
-    );
-  }
-
-  if (isError || !index) {
-    return (
-      <div className="data-page">
-        <header className="data-hero">
-          <p className="data-eyebrow">Data door · Compare</p>
-          <h1>Compare providers.</h1>
-        </header>
-        <p className="data-status" role="status">
-          The trust index is not available in this build, so providers cannot be compared.
-        </p>
-        <p className="data-note">
-          Return to the <Link to="/data">Data door</Link> or try again later.
-        </p>
-      </div>
-    );
-  }
-
-  const typeText = providerType ? providerTypeLabel(providerType) : '';
-  const typeChoices = providerTypeOptions();
-  const matchingText =
-    shown.length < matching.length
-      ? `Showing ${shown.length} of ${matching.length} matching trusts. Search to narrow the list.`
-      : `${matching.length} matching trust${matching.length === 1 ? '' : 's'} shown.`;
+  const toggleMetric = (id: string) => {
+    const base = new Set(chosenMetrics === null ? effective : chosenMetrics);
+    if (base.has(id)) base.delete(id);
+    else base.add(id);
+    setChosenMetrics(base);
+  };
 
   return (
-    <div className="data-page">
+    <div className="data-page compare-page">
       <header className="data-hero">
-        <p className="data-eyebrow">
-          Data door · Compare{typeText ? ` · ${typeText}` : ''}
+        <p className="data-eyebrow">Data door · Compare providers</p>
+        <h1>Compare any providers.</h1>
+        <p className="data-lede">
+          Pick up to {MAX_COMPARE_PROVIDERS} providers of any type. The comparison defaults to like
+          for like: only metrics held by every selected provider with the same definition in the
+          same period. When the selection mixes provider types, the page says so plainly and marks
+          every metric that is not like-for-like. All metrics held for the selection are listed so
+          you can add or remove them.
         </p>
-        <h1>{typeText === 'Acute' ? 'Acute provider performance comparison' : 'Compare providers.'}</h1>
-        <ComparePageIntro typeText={typeText} />
       </header>
 
       <section className="compare-picker" aria-labelledby="compare-picker-title">
         <div className="data-section-head">
-          <h2 id="compare-picker-title">Pick providers</h2>
+          <h2 id="compare-picker-title">Find providers to compare</h2>
           <p className="data-note">
-            Tick up to {MAX_COMPARE_TRUSTS} providers. The table updates below as you choose.
+            Search by name or code. Any provider type we hold data for can be selected and mixed.
           </p>
         </div>
         <div className="compare-controls">
           <div className="data-field">
-            <label htmlFor="compare-search">Search providers to add</label>
+            <label className="data-field-label" htmlFor="compare-provider-search">
+              Search providers
+            </label>
             <input
-              id="compare-search"
+              id="compare-provider-search"
+              className="data-input"
               type="search"
               value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder="Trust name or ODS code"
+              placeholder="For example: Manchester, ICB, GP practice or care home"
               autoComplete="off"
+              onChange={(event) => setQuery(event.target.value)}
             />
           </div>
           <div className="data-field">
-            <label htmlFor="compare-type">Provider type to add</label>
+            <label className="data-field-label" htmlFor="compare-provider-type">
+              Provider type
+            </label>
             <select
-              id="compare-type"
+              id="compare-provider-type"
+              className="data-input"
               value={providerType}
               onChange={(event) => setProviderType(event.target.value)}
             >
               <option value="">All provider types</option>
-              {typeChoices.map((choice) => (
-                <option key={choice.key} value={choice.key}>
-                  {choice.label}
+              {typeOptions.map((item) => (
+                <option key={item.key} value={item.key}>
+                  {item.label}
                 </option>
               ))}
             </select>
           </div>
         </div>
         <p className="data-status" role="status">
-          {matchingText}
+          {needle.length < 2
+            ? indexPending || searchPending
+              ? 'Loading the provider index…'
+              : 'Type at least 2 letters to search every provider we hold data for.'
+            : searchPending && results.length === 0
+              ? 'Searching providers…'
+              : matching.length === 0
+                ? 'No provider matches that search and provider type.'
+                : `Showing ${matching.length} provider${matching.length === 1 ? '' : 's'} matching “${query.trim()}”.`}
         </p>
         {notice && (
           <p className="data-warning" role="status">
             {notice}
           </p>
         )}
-
-        {shown.length > 0 ? (
+        {needle.length >= 2 && matching.length > 0 && (
           <ul className="compare-options" aria-label="Providers to add">
-            {shown.map((trust) => {
-              const checked = codes.includes(trust.code);
-              const atLimit = !checked && codes.length >= MAX_COMPARE_TRUSTS;
+            {matching.map((row) => {
+              const checked = codes.includes(row.key);
+              const atLimit = !checked && codes.length >= MAX_COMPARE_PROVIDERS;
               return (
-                <li key={trust.code}>
+                <li key={row.key}>
                   <label className={`compare-option${atLimit ? ' is-disabled' : ''}`}>
                     <input
                       type="checkbox"
                       checked={checked}
                       disabled={atLimit}
-                      onChange={() => toggleCode(trust.code)}
+                      onChange={() => toggleCode(row.key)}
                     />
                     <span>
-                      <b>{trust.name}</b>
+                      <b>{row.name}</b>
                       <small>
-                        {trust.code} · {providerTypeLabel(trust.provider_type, trust.provider_type_label)}
-                        {trust.region ? ` · ${trust.region}` : ''}
+                        {row.type_label}
+                        {row.code ? ` · ${row.code}` : ''}
+                        {row.region ? ` · ${row.region}` : ''}
+                        {row.postcode ? ` · ${row.postcode}` : ''}
+                        {row.has_data ? '' : ' · directory record'}
                       </small>
                     </span>
                   </label>
@@ -315,123 +380,277 @@ export function DataComparePage() {
               );
             })}
           </ul>
-        ) : (
-          <p className="data-status">No trust matches that search and provider type.</p>
         )}
       </section>
 
-      {selectedTrusts.length > 0 && (
+      {catalogError && (
+        <p className="data-warning" role="status">
+          The data-door catalogue is not available in this build, so comparisons cannot be built.
+        </p>
+      )}
+      {(catalogPending || (codes.length > 0 && loadingProfiles)) && (
+        <p className="data-status" role="status">
+          Loading the selected provider profiles…
+        </p>
+      )}
+
+      {missingKeys.length > 0 && (
+        <p className="data-warning" role="status">
+          These providers in the address are not in this data build and were ignored:{' '}
+          {missingKeys.join(', ')}.
+        </p>
+      )}
+
+      {codes.length > 0 && (
         <section className="compare-selected" aria-label="Selected providers">
           <div className="data-section-head">
-            <h2>Selected providers ({selectedTrusts.length} of {MAX_COMPARE_TRUSTS})</h2>
-            <button type="button" className="data-button data-button--secondary" onClick={() => setCodes([])}>
+            <h2>
+              Selected providers ({codes.length} of {MAX_COMPARE_PROVIDERS})
+            </h2>
+            <button
+              type="button"
+              className="data-button data-button--secondary"
+              onClick={() => {
+                setCodes([]);
+                setNotice('');
+              }}
+            >
               Clear all
             </button>
           </div>
           <ul className="compare-chips">
-            {selectedTrusts.map((trust) => (
-              <li key={trust.code}>
-                <span>{trust.name}</span>
-                <button
-                  type="button"
-                  aria-label={`Remove ${trust.name}`}
-                  onClick={() => toggleCode(trust.code)}
-                >
-                  ×
-                </button>
-              </li>
-            ))}
+            {codes.map((key) => {
+              const profile = profilesByKey.get(key);
+              const label = profile?.n ?? key;
+              return (
+                <li key={key}>
+                  <span>
+                    {profile ? (
+                      <Link to={`/data/find?provider=${encodeURIComponent(key)}`}>{label}</Link>
+                    ) : (
+                      label
+                    )}
+                    <small> · {profile?.tl ?? 'Loading type…'}</small>
+                  </span>
+                  <button
+                    type="button"
+                    aria-label={`Remove ${label}`}
+                    onClick={() => toggleCode(key)}
+                  >
+                    ×
+                  </button>
+                </li>
+              );
+            })}
           </ul>
+          {mixedTypes && (
+            <p className="data-warning" role="status">
+              <b>Mixed provider types.</b> This selection mixes {selectedTypeLabels.join(', ')}.
+              Different types often publish different metrics, periods and definitions. Rows marked
+              like-for-like use the same metric definition and the same period for every provider.
+              Any other row is shown for reference only, with each provider&apos;s latest held value
+              and period, and is never treated as a fair comparison.
+            </p>
+          )}
         </section>
       )}
 
-      {missingCodes.length > 0 && (
-        <p className="data-warning" role="status">
-          These codes in the address are not in the atlas index and were ignored: {missingCodes.join(', ')}.
-        </p>
-      )}
-
-      {selectedTrusts.length === 0 ? (
+      {codes.length === 0 ? (
         <section className="data-panel data-empty" aria-label="Comparison table empty">
           <h2>No providers selected yet.</h2>
           <p>
-            Search or tick providers in the picker above, or open the{' '}
-            <Link to="/data/league">NOF league table</Link> to see every trust by provider type.
+            Search and tick providers above, or open the{' '}
+            <Link to="/data/league">NOF league table</Link> or{' '}
+            <Link to="/data/metric">one metric across every provider</Link> to find providers.
+          </p>
+          <p className="data-note">
+            The Data door holds profiles for trusts, ICBs, regions, local authorities, GP practices
+            and CQC-rated providers. Pick any mix and the table explains what can fairly be compared.
           </p>
         </section>
       ) : (
-        <section className="data-section" aria-labelledby="compare-table-title">
-          <div className="data-section-head">
-            <h2 id="compare-table-title">Side by side</h2>
-            <p className="data-note">
-              Latest published value for each provider and measure. Ranks run within each provider
-              type, worst value first (rank 1 is the worst), among providers with a value. A dash
-              or "Not held" means the measure is not held for that provider; it is not zero.
-            </p>
-          </div>
-          <div
-            className="data-table-wrap"
-            tabIndex={0}
-            role="region"
-            aria-label="Provider comparison table"
-          >
-            <table className="data-table compare-table">
-              <caption className="data-caption">
-                Key metrics for {selectedTrusts.length} selected provider
-                {selectedTrusts.length === 1 ? '' : 's'}, side by side with period and rank.
-              </caption>
-              <thead>
-                <tr>
-                  <th scope="col">Measure</th>
-                  {selectedTrusts.map((trust) => (
-                    <th scope="col" key={trust.code}>
-                      <Link to={`/data/find?trust=${trust.code}`}>{trust.name}</Link>
-                      <span className="subline">
-                        {trust.code} · {providerTypeLabel(trust.provider_type, trust.provider_type_label)}
-                      </span>
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {metrics.map((metric) => {
-                  return (
-                    <tr key={metric.key}>
-                      <th scope="row">
-                        {metric.label}
-                        <span className="subline">
-                          {metric.key === 'pressure' ? (
-                            'Score out of 16 · Provider Atlas monthly pressure score'
-                          ) : (
-                            <>
-                              {metric.unit} · <MeasureSourceLink source={sources.get(metric.key)} />
-                            </>
-                          )}
-                        </span>
-                      </th>
-                      {selectedTrusts.map((trust) => {
-                        const trustState = stateByCode.get(trust.code);
-                        return (
-                          <CompareCell
-                            key={trust.code}
-                            metricKey={metric.key}
-                            code={trust.code}
-                            index={index}
-                            detail={trustState?.detail}
-                            loading={trustState?.loading ?? false}
-                            failed={trustState?.failed ?? false}
-                            lookup={lookup}
-                            rankingRows={rankingRows}
-                          />
-                        );
-                      })}
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        </section>
+        catalog &&
+        !loadingProfiles && (
+          <>
+            {profiles.length > 0 && (
+              <MetricPicker
+                rows={allRows}
+                catalogThemes={(catalog.themes ?? []).map((theme) => ({
+                  key: theme.key,
+                  label: theme.label,
+                }))}
+                effective={effective}
+                onToggle={toggleMetric}
+                onSelectLikeForLike={() => setChosenMetrics(null)}
+                onSelectAll={() => setChosenMetrics(new Set(allRows.map((row) => row.metric.id)))}
+                onClear={() => setChosenMetrics(new Set())}
+                query={metricQuery}
+                setQuery={setMetricQuery}
+                theme={metricTheme}
+                setTheme={setMetricTheme}
+                providerNames={new Map(profiles.map((profile) => [profile.key, profile.n]))}
+              />
+            )}
+
+            {profiles.length === 0 && !loadingProfiles ? (
+              <section className="data-panel" aria-label="Comparison unavailable">
+                <h2>No profile is held for the selected provider keys.</h2>
+                <p className="data-note">
+                  Search above for providers in this build, or return to{' '}
+                  <Link to="/data/compare">Compare providers</Link>.
+                </p>
+              </section>
+            ) : (
+              <section className="data-section" aria-labelledby="compare-table-title">
+                <div className="data-section-head">
+                  <h2 id="compare-table-title">Side by side</h2>
+                  <p className="data-note">
+                    Each row shows the metric, its source and fetch date, then each selected
+                    provider with value and period. Like-for-like rows use the same definition and
+                    the same period for every provider. Missing values say not held, never zero.
+                  </p>
+                </div>
+                {unfairRows.length > 0 && (
+                  <p className="data-warning" role="status">
+                    {unfairRows.length} of {displayRows.length} shown metric
+                    {displayRows.length === 1 ? ' is' : 's are'} not like-for-like for this
+                    selection. Those rows are shown for reference only, using each provider&apos;s
+                    latest held value and period. Use the metric filter above to hide them.
+                  </p>
+                )}
+                {displayRows.length === 0 ? (
+                  <p className="data-status" role="status">
+                    No metrics are selected for the comparison table. Tick metrics in the filter
+                    above, or choose “Like-for-like only”.
+                  </p>
+                ) : (
+                  <>
+                    <div
+                      className="data-table-wrap compare-table-wrap"
+                      tabIndex={0}
+                      role="region"
+                      aria-label="Comparison table"
+                    >
+                      <table
+                        className="data-table compare-table"
+                        aria-label={`Metric comparison for ${profiles.length} selected provider${profiles.length === 1 ? '' : 's'}`}
+                      >
+                        <caption className="data-caption">
+                          Metrics for {profiles.length} selected provider
+                          {profiles.length === 1 ? '' : 's'}, side by side with value, period,
+                          source and fetch date. Like-for-like rows compare the same definition and
+                          period. Other rows show the latest held value and period.
+                        </caption>
+                        <thead>
+                          <tr>
+                            <th scope="col">Measure and source</th>
+                            {profiles.map((profile) => (
+                              <th scope="col" key={profile.key}>
+                                <Link to={`/data/find?provider=${encodeURIComponent(profile.key)}`}>
+                                  {profile.n}
+                                </Link>
+                                <span className="subline">{profile.tl}</span>
+                              </th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {displayRows.map((row) => (
+                            <tr key={row.metric.id}>
+                              <th scope="row">
+                                {row.metric.label}
+                                <span className="subline">
+                                  {row.metric.unit ? `Unit: ${row.metric.unit}` : 'No unit published'}
+                                </span>
+                                <span
+                                  className={`data-chip ${row.likeForLike ? 'is-held' : 'is-gap'}`}
+                                >
+                                  {row.likeForLike ? 'Like-for-like' : 'Not like-for-like'}
+                                </span>
+                                <span className="subline">
+                                  {row.likeForLike
+                                    ? `Same period: ${row.commonPeriod}`
+                                    : row.reason}
+                                </span>
+                                <span className="subline">
+                                  Source:{' '}
+                                  <a href={row.metric.source_url} target="_blank" rel="noreferrer">
+                                    {row.metric.source} <span aria-hidden="true">↗</span>
+                                  </a>{' '}
+                                  · fetched {formatDoorDate(row.metric.fetched_at)}
+                                </span>
+                              </th>
+                              {row.cells.map((cell) => (
+                                <td key={cell.key}>
+                                  <strong>{cell.formatted}</strong>
+                                  <span className="subline">{cell.period ?? 'Period not held'}</span>
+                                  {!row.likeForLike && cell.held && (
+                                    <span className="subline">latest held</span>
+                                  )}
+                                </td>
+                              ))}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                    <div
+                      className="compare-cards"
+                      role="region"
+                      aria-label={`Stacked comparison for ${profiles.length} selected provider${profiles.length === 1 ? '' : 's'}`}
+                    >
+                      {displayRows.map((row) => (
+                        <article className="compare-card" key={row.metric.id}>
+                          <h3>{row.metric.label}</h3>
+                          <p className="data-note">
+                            {row.metric.unit ? `Unit: ${row.metric.unit} · ` : ''}
+                            Source:{' '}
+                            <a href={row.metric.source_url} target="_blank" rel="noreferrer">
+                              {row.metric.source} <span aria-hidden="true">↗</span>
+                            </a>{' '}
+                            · fetched {formatDoorDate(row.metric.fetched_at)}
+                          </p>
+                          <p>
+                            <span className={`data-chip ${row.likeForLike ? 'is-held' : 'is-gap'}`}>
+                              {row.likeForLike ? 'Like-for-like' : 'Not like-for-like'}
+                            </span>{' '}
+                            <span className="data-note">
+                              {row.likeForLike ? `Same period: ${row.commonPeriod}` : row.reason}
+                            </span>
+                          </p>
+                          <ul className="compare-card-list">
+                            {row.cells.map((cell) => {
+                              const profile = profilesByKey.get(cell.key);
+                              return (
+                                <li key={cell.key}>
+                                  <span>
+                                    <Link
+                                      to={`/data/find?provider=${encodeURIComponent(cell.key)}`}
+                                    >
+                                      {profile?.n ?? cell.key}
+                                    </Link>
+                                    <small>{profile?.tl ?? typeLabels.get(profile?.t ?? '') ?? ''}</small>
+                                  </span>
+                                  <span>
+                                    <b>{cell.formatted}</b>
+                                    <small>
+                                      {cell.period ?? 'Period not held'}
+                                      {!row.likeForLike && cell.held ? ' · latest held' : ''}
+                                    </small>
+                                  </span>
+                                </li>
+                              );
+                            })}
+                          </ul>
+                        </article>
+                      ))}
+                    </div>
+                  </>
+                )}
+              </section>
+            )}
+          </>
+        )
       )}
     </div>
   );

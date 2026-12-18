@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import './MetricDictionaryPage.css';
 
 type MetricRow = {
@@ -141,6 +142,11 @@ export function MetricDictionaryPage() {
           period.
         </p>
       </header>
+
+      <p className="data-note">
+        Want the values behind a metric? <Link to="/data/metric">See one metric across every provider</Link>{' '}
+        in the Data door, or <Link to="/data/find">find a provider</Link> to read every metric held for it.
+      </p>
 
       <section className="dictionary-summary" aria-label="Catalogue summary">
         <div>
