@@ -39,6 +39,8 @@ test('each scope pattern loads the right view', async ({ page }) => {
 
 test('a copied scope URL reproduces the view', async ({ page }) => {
   await page.goto('/#/at-a-glance?icb=QPM');
+  await expect(page.locator('h1').first()).toContainText('Northamptonshire', { timeout: 30_000 });
+  await expect(page.locator('.scope-crumb')).toContainText(['England', 'Northamptonshire']);
   const first = await page.locator('h1').first().textContent();
   const crumbs = await page.locator('.scope-crumb').allTextContents();
   await page.reload();
