@@ -198,6 +198,7 @@ class Builder:
         higher_is_better: bool | None = None,
         value_type: str = "number",
         note: str | None = None,
+        extract: str | None = None,
     ) -> None:
         current = self.metrics.get(metric_id)
         if current is None:
@@ -213,6 +214,8 @@ class Builder:
                 "value_type": value_type,
                 "note": note,
             }
+            if extract:
+                self.metrics[metric_id]["extract"] = extract
             return
         # Keep the first definition. Only fill fields that were missing.
         if not current.get("source_url") and source_url:
@@ -223,6 +226,8 @@ class Builder:
             current["higher_is_better"] = higher_is_better
         if not current.get("component"):
             current["component"] = label
+        if extract and not current.get("extract"):
+            current["extract"] = extract
 
     def ensure_profile(
         self,
@@ -441,6 +446,54 @@ def add_trust_data(builder: Builder, public: Path, manifest_metrics: dict[str, d
                     else None,
                 )
                 builder.put(key, identity, metric_id, str(row.get("period") or ""), row.get("value"))
+
+
+def add_bulk_metrics(builder: Builder, public: Path) -> None:
+    """Merge selected full-extract provider metrics from the newer nhs-public-data snapshot.
+
+    The payload is produced by scripts/export_bulk_public_data.py.  Only providers
+    that already exist in the atlas (trust profiles) receive values; unmatched codes
+    are never invented as new providers.
+    """
+    payload = load_json(public / "bulk" / "bulk_metrics.json", {}) or {}
+    metrics = payload.get("metrics") or []
+    values = payload.get("values") or {}
+    for meta in metrics:
+        metric_id = str(meta.get("id") or "")
+        if not metric_id:
+            continue
+        builder.add_metric(
+            metric_id,
+            str(meta.get("label") or metric_id),
+            str(meta.get("theme") or "Other measures"),
+            str(meta.get("unit") or ""),
+            str(meta.get("source") or "Source not stated"),
+            str(meta.get("source_url") or ""),
+            meta.get("fetched_at"),
+            higher_is_better=meta.get("higher_is_better")
+            if isinstance(meta.get("higher_is_better"), bool)
+            else None,
+            value_type=str(meta.get("value_type") or "number"),
+            note=meta.get("note"),
+            extract=meta.get("extract"),
+        )
+        metric_values = values.get(metric_id) or {}
+        for key, points in metric_values.items():
+            profile = builder.profiles.get(key)
+            if not profile or not points:
+                continue
+            identity = {
+                "name": profile["name"],
+                "type": profile["type"],
+                "type_label": profile["type_label"],
+                "code": profile.get("code"),
+                "region": profile.get("region"),
+                "postcode": profile.get("postcode"),
+                "searchable": key in builder.searchable,
+            }
+            for point in points:
+                if isinstance(point, list) and len(point) == 2:
+                    builder.put(key, identity, metric_id, str(point[0]), point[1])
 
 
 def add_system_data(builder: Builder, public: Path, manifest_metrics: dict[str, dict[str, Any]]) -> set[str]:
@@ -1250,7 +1303,9 @@ def write_outputs(builder: Builder, public: Path) -> None:
         },
         "note": (
             "Every metric cites its published source, source URL and fetch date. A value carries the "
-            "published period. Missing values are not shown as zero."
+            "published period. Missing values are not shown as zero. New bulk series are marked as full "
+            "extracts of selected tables filtered to atlas trusts; the rest of the nhs-public-data "
+            "snapshot is summarised only on the bulk data page and is not shipped as raw rows."
         ),
     }
     (out / "catalog.json").write_text(
@@ -1329,6 +1384,7 @@ def main() -> int:
     add_trust_data(builder, public, manifest_metrics)
     add_system_data(builder, public, manifest_metrics)
     add_nhs_public_curated(builder, public)
+    add_bulk_metrics(builder, public)
     directory_ods = directory_lookup(conn)
     add_qof_practice_data(builder, cache, conn, directory_ods)
     add_cqc_ratings(builder, public, conn, directory_ods)

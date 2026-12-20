@@ -33,6 +33,13 @@ const TOOLS = [
     body: 'Follow the published stages from arrival to discharge, and the wider system measures the atlas holds. Known gaps are named on the page.',
     link: 'Open system flow',
   },
+  {
+    kicker: '05 · Bulk data',
+    title: 'New bulk data',
+    href: '/insights/bulk',
+    body: 'Time series, comparisons and published stage views for the newer nhs-public-data provider series, with the extract type, source and date on each figure.',
+    link: 'Open new bulk data',
+  },
 ];
 
 export function InsightsHomePage() {

@@ -61,7 +61,9 @@ export function DataSourcesPage() {
         <p className="data-lede">
           The published sources and dataset counts from the last pipeline run. These are the same
           source totals shown on the published data page; the full dataset catalogue stays on{' '}
-          <Link to="/published">#/published</Link>.
+          <Link to="/published">#/published</Link>. The newer 18 December 2026 nhs-public-data
+          snapshot (5.3 billion rows) is summarised on the{' '}
+          <Link to="/data/bulk">bulk data page</Link>.
         </p>
       </header>
 

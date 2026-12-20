@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import {
+  fetchBulkSummary,
   fetchDataDoorCatalog,
   fetchNhsPublicOverview,
   fetchNoFIndex,
@@ -27,6 +28,12 @@ export function DataHomePage() {
   const { data: catalog } = useQuery({
     queryKey: ['data-door-catalog'],
     queryFn: fetchDataDoorCatalog,
+    staleTime: Infinity,
+    retry: false,
+  });
+  const { data: bulk } = useQuery({
+    queryKey: ['bulk-summary'],
+    queryFn: fetchBulkSummary,
     staleTime: Infinity,
     retry: false,
   });
@@ -68,12 +75,14 @@ export function DataHomePage() {
           </small>
         </div>
         <div className="data-summary-card">
-          <b>{overview ? formatCount(overview.manifest.rows) : '—'}</b>
-          <span>Rows in the published pipeline</span>
+          <b>{bulk ? formatCount(bulk.snapshot.rows) : overview ? formatCount(overview.manifest.rows) : '—'}</b>
+          <span>{bulk ? 'Rows in the bulk snapshot' : 'Rows in the published pipeline'}</span>
           <small>
-            {overview
-              ? `${formatCount(datasetCount)} datasets (${formatCount(datasetsOk)} held) across ${overview.sources.length} sources · run ${formatDate(overview.manifest.run_date)}`
-              : 'Loading published counts…'}
+            {bulk
+              ? `${formatCount(bulk.snapshot.datasets)} datasets across ${bulk.snapshot.sources} sources · ${formatCount(bulk.new_vs_previous.new_datasets)} new datasets vs the previous load · run ${formatDate(bulk.snapshot.run_date)}`
+              : overview
+                ? `${formatCount(datasetCount)} datasets (${formatCount(datasetsOk)} held) across ${overview.sources.length} sources · run ${formatDate(overview.manifest.run_date)}`
+                : 'Loading published counts…'}
           </small>
         </div>
       </section>
@@ -163,6 +172,24 @@ export function DataHomePage() {
             <p className="tile-meta">Existing atlas view · opens in the full atlas</p>
             <Link to="/workforce" className="tile-link">
               Open workforce &amp; activity <span aria-hidden="true">→</span>
+            </Link>
+          </article>
+
+          <article className="gateway-tile">
+            <p className="tile-kicker">Bulk data</p>
+            <h3>New bulk data &amp; what is summarised</h3>
+            <p>
+              The newer nhs-public-data snapshot holds {bulk ? formatCount(bulk.snapshot.rows) : 'billions of'}
+              rows. See the new data by theme with period coverage, the full-extract provider series
+              now in this door, and the data left out or summarised only.
+            </p>
+            <p className="tile-meta">
+              {bulk
+                ? `${bulk.brought_in_total.metrics} new metrics · ${formatCount(bulk.brought_in_total.points)} provider values · ${bulk.brought_in_total.series_groups} full-extract series`
+                : 'Bulk summary loads on the page.'}
+            </p>
+            <Link to="/data/bulk" className="tile-link">
+              Open bulk data summary <span aria-hidden="true">→</span>
             </Link>
           </article>
 

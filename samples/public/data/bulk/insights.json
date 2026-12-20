@@ -1,0 +1,828 @@
+{
+ "generated": "2026-12-20",
+ "snapshot": {
+  "repo": "https://github.com/dirtymangotini-byte/nhs-public-data",
+  "commit": "6113b946af9610e075561b58350759a09c48cce9",
+  "release": "https://github.com/dirtymangotini-byte/nhs-public-data/releases/tag/month-2026-12",
+  "manifest_run_date": "2026-12-18T22:05:08Z"
+ },
+ "extract_policy": {
+  "full_extract": "Selected provider series are full extracts of the chosen table/sheet, filtered to atlas trusts. Published values are kept without rounding or recalculation.",
+  "summarised": "The rest of nhs-public-data (5.3 billion rows) is summarised by theme and source only. No raw rows or giant Facts and Dimensions tables are shipped to the browser."
+ },
+ "time_series": [
+  {
+   "metric_id": "bulk_patient_safety_total",
+   "label": "Patient safety incidents: monthly total",
+   "unit": "incidents",
+   "theme": "Maternity and safety",
+   "source": "NHS England, Patient safety incidents recorded by NHS trusts (NRLS and LFPSE), January 2021 to December 2024",
+   "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/01/Monthly-counts-of-incidents-recorded-by-NHS-trusts-to-NRLS-and-LFPSE.csv",
+   "fetched_at": "2026-12-15T22:39:05Z",
+   "extract": "Full extract of the selected table (atlas trusts only)",
+   "period_first": "2021-01",
+   "period_last": "2024-12",
+   "period_count": 48,
+   "providers_with_3_or_more_periods": 202,
+   "providers": 202,
+   "points": 9218,
+   "note": "Published monthly provider count for 2021-01 to 2024-12. Brought in from the nhs-public-data snapshot run 2026-12-18. Extract type: full extract of the selected table, filtered to atlas trusts. Reporting system changes from NRLS to LFPSE in June 2023; where both systems have a row for the same trust, month and measure, the LFPSE row is kept and the NRLS row is not added, so counts across the change may not be comparable. This is historical data and does not replace the atlas's latest safety measure."
+  },
+  {
+   "metric_id": "bulk_patient_safety_no_harm",
+   "label": "Patient safety incidents: no harm",
+   "unit": "incidents",
+   "theme": "Maternity and safety",
+   "source": "NHS England, Patient safety incidents recorded by NHS trusts (NRLS and LFPSE), January 2021 to December 2024",
+   "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/01/Monthly-counts-of-incidents-recorded-by-NHS-trusts-to-NRLS-and-LFPSE.csv",
+   "fetched_at": "2026-12-15T22:39:05Z",
+   "extract": "Full extract of the selected table (atlas trusts only)",
+   "period_first": "2021-01",
+   "period_last": "2024-12",
+   "period_count": 48,
+   "providers_with_3_or_more_periods": 202,
+   "providers": 202,
+   "points": 9218,
+   "note": "Published monthly provider count for 2021-01 to 2024-12. Brought in from the nhs-public-data snapshot run 2026-12-18. Extract type: full extract of the selected table, filtered to atlas trusts. Reporting system changes from NRLS to LFPSE in June 2023; where both systems have a row for the same trust, month and measure, the LFPSE row is kept and the NRLS row is not added, so counts across the change may not be comparable. This is historical data and does not replace the atlas's latest safety measure."
+  },
+  {
+   "metric_id": "bulk_patient_safety_low_harm",
+   "label": "Patient safety incidents: low harm",
+   "unit": "incidents",
+   "theme": "Maternity and safety",
+   "source": "NHS England, Patient safety incidents recorded by NHS trusts (NRLS and LFPSE), January 2021 to December 2024",
+   "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/01/Monthly-counts-of-incidents-recorded-by-NHS-trusts-to-NRLS-and-LFPSE.csv",
+   "fetched_at": "2026-12-15T22:39:05Z",
+   "extract": "Full extract of the selected table (atlas trusts only)",
+   "period_first": "2021-01",
+   "period_last": "2024-12",
+   "period_count": 48,
+   "providers_with_3_or_more_periods": 202,
+   "providers": 202,
+   "points": 9218,
+   "note": "Published monthly provider count for 2021-01 to 2024-12. Brought in from the nhs-public-data snapshot run 2026-12-18. Extract type: full extract of the selected table, filtered to atlas trusts. Reporting system changes from NRLS to LFPSE in June 2023; where both systems have a row for the same trust, month and measure, the LFPSE row is kept and the NRLS row is not added, so counts across the change may not be comparable. This is historical data and does not replace the atlas's latest safety measure."
+  },
+  {
+   "metric_id": "bulk_patient_safety_moderate_harm",
+   "label": "Patient safety incidents: moderate harm",
+   "unit": "incidents",
+   "theme": "Maternity and safety",
+   "source": "NHS England, Patient safety incidents recorded by NHS trusts (NRLS and LFPSE), January 2021 to December 2024",
+   "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/01/Monthly-counts-of-incidents-recorded-by-NHS-trusts-to-NRLS-and-LFPSE.csv",
+   "fetched_at": "2026-12-15T22:39:05Z",
+   "extract": "Full extract of the selected table (atlas trusts only)",
+   "period_first": "2021-01",
+   "period_last": "2024-12",
+   "period_count": 48,
+   "providers_with_3_or_more_periods": 202,
+   "providers": 202,
+   "points": 9218,
+   "note": "Published monthly provider count for 2021-01 to 2024-12. Brought in from the nhs-public-data snapshot run 2026-12-18. Extract type: full extract of the selected table, filtered to atlas trusts. Reporting system changes from NRLS to LFPSE in June 2023; where both systems have a row for the same trust, month and measure, the LFPSE row is kept and the NRLS row is not added, so counts across the change may not be comparable. This is historical data and does not replace the atlas's latest safety measure."
+  },
+  {
+   "metric_id": "bulk_patient_safety_severe_harm",
+   "label": "Patient safety incidents: severe harm",
+   "unit": "incidents",
+   "theme": "Maternity and safety",
+   "source": "NHS England, Patient safety incidents recorded by NHS trusts (NRLS and LFPSE), January 2021 to December 2024",
+   "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/01/Monthly-counts-of-incidents-recorded-by-NHS-trusts-to-NRLS-and-LFPSE.csv",
+   "fetched_at": "2026-12-15T22:39:05Z",
+   "extract": "Full extract of the selected table (atlas trusts only)",
+   "period_first": "2021-01",
+   "period_last": "2024-12",
+   "period_count": 48,
+   "providers_with_3_or_more_periods": 202,
+   "providers": 202,
+   "points": 9218,
+   "note": "Published monthly provider count for 2021-01 to 2024-12. Brought in from the nhs-public-data snapshot run 2026-12-18. Extract type: full extract of the selected table, filtered to atlas trusts. Reporting system changes from NRLS to LFPSE in June 2023; where both systems have a row for the same trust, month and measure, the LFPSE row is kept and the NRLS row is not added, so counts across the change may not be comparable. This is historical data and does not replace the atlas's latest safety measure."
+  },
+  {
+   "metric_id": "bulk_patient_safety_fatal",
+   "label": "Patient safety incidents: fatal",
+   "unit": "incidents",
+   "theme": "Maternity and safety",
+   "source": "NHS England, Patient safety incidents recorded by NHS trusts (NRLS and LFPSE), January 2021 to December 2024",
+   "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/01/Monthly-counts-of-incidents-recorded-by-NHS-trusts-to-NRLS-and-LFPSE.csv",
+   "fetched_at": "2026-12-15T22:39:05Z",
+   "extract": "Full extract of the selected table (atlas trusts only)",
+   "period_first": "2021-01",
+   "period_last": "2024-12",
+   "period_count": 48,
+   "providers_with_3_or_more_periods": 202,
+   "providers": 202,
+   "points": 9218,
+   "note": "Published monthly provider count for 2021-01 to 2024-12. Brought in from the nhs-public-data snapshot run 2026-12-18. Extract type: full extract of the selected table, filtered to atlas trusts. Reporting system changes from NRLS to LFPSE in June 2023; where both systems have a row for the same trust, month and measure, the LFPSE row is kept and the NRLS row is not added, so counts across the change may not be comparable. This is historical data and does not replace the atlas's latest safety measure."
+  },
+  {
+   "metric_id": "bulk_nof_average_score",
+   "label": "NHS Oversight Framework average score (published league table)",
+   "unit": "score",
+   "theme": "Oversight Framework scores and context",
+   "source": "NHS England, NHS Oversight Framework league tables, 2025-26 Q1 to 2026-27 Q2",
+   "source_url": "https://www.england.nhs.uk/wp-content/uploads/2025/09/nhs-oversight-framework-ambulance-trust-league-table.csv",
+   "fetched_at": "2026-12-17T23:06:24Z",
+   "extract": "Full extract of the selected table (atlas trusts only)",
+   "period_first": "2025-26 Q1",
+   "period_last": "2026-27 Q2",
+   "period_count": 6,
+   "providers_with_3_or_more_periods": 202,
+   "providers": 202,
+   "points": 943,
+   "note": "Published average score from the quarterly NHS Oversight Framework league tables, shown as published and not recalculated. Brought in from the nhs-public-data snapshot run 2026-12-18. Extract type: full extract of the selected table, filtered to atlas trusts. Only the three league-table fields with clear labels are brought in; the OF-code metrics are left out because their definitions are not in the extract."
+  },
+  {
+   "metric_id": "bulk_nof_rank",
+   "label": "NHS Oversight Framework rank (published league table)",
+   "unit": "rank",
+   "theme": "Oversight Framework scores and context",
+   "source": "NHS England, NHS Oversight Framework league tables, 2025-26 Q1 to 2026-27 Q2",
+   "source_url": "https://www.england.nhs.uk/wp-content/uploads/2025/09/nhs-oversight-framework-ambulance-trust-league-table.csv",
+   "fetched_at": "2026-12-17T23:06:24Z",
+   "extract": "Full extract of the selected table (atlas trusts only)",
+   "period_first": "2025-26 Q1",
+   "period_last": "2026-27 Q2",
+   "period_count": 6,
+   "providers_with_3_or_more_periods": 202,
+   "providers": 202,
+   "points": 943,
+   "note": "Published rank from the quarterly NHS Oversight Framework league tables, shown as published and not recalculated. Brought in from the nhs-public-data snapshot run 2026-12-18. Extract type: full extract of the selected table, filtered to atlas trusts. Only the three league-table fields with clear labels are brought in; the OF-code metrics are left out because their definitions are not in the extract."
+  },
+  {
+   "metric_id": "bulk_nof_segment",
+   "label": "NHS Oversight Framework segment (published league table)",
+   "unit": "segment",
+   "theme": "Oversight Framework scores and context",
+   "source": "NHS England, NHS Oversight Framework league tables, 2025-26 Q1 to 2026-27 Q2",
+   "source_url": "https://www.england.nhs.uk/wp-content/uploads/2025/09/nhs-oversight-framework-ambulance-trust-league-table.csv",
+   "fetched_at": "2026-12-17T23:06:24Z",
+   "extract": "Full extract of the selected table (atlas trusts only)",
+   "period_first": "2025-26 Q1",
+   "period_last": "2026-27 Q2",
+   "period_count": 6,
+   "providers_with_3_or_more_periods": 202,
+   "providers": 202,
+   "points": 943,
+   "note": "Published segment from the quarterly NHS Oversight Framework league tables, shown as published and not recalculated. Brought in from the nhs-public-data snapshot run 2026-12-18. Extract type: full extract of the selected table, filtered to atlas trusts. Only the three league-table fields with clear labels are brought in; the OF-code metrics are left out because their definitions are not in the extract."
+  },
+  {
+   "metric_id": "bulk_ambulance_handovers_total",
+   "label": "Ambulance handovers: all handovers",
+   "unit": "count",
+   "theme": "Urgent and emergency care",
+   "source": "NHS England, Ambulance quality indicators: DAC handovers",
+   "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/10/DAC-Handovers-Sep-2026-346wg.xlsx",
+   "fetched_at": "2026-12-18T00:53:35Z",
+   "extract": "Full extract of the selected table (atlas trusts only)",
+   "period_first": "2026-04",
+   "period_last": "2026-11",
+   "period_count": 7,
+   "providers_with_3_or_more_periods": 146,
+   "providers": 146,
+   "points": 1016,
+   "note": "Published provider-level 'All handovers' sheet. Brought in from the nhs-public-data snapshot run 2026-12-18. Extract type: full extract of the selected table, filtered to atlas trusts. Only the published counts on the All handovers sheet are brought in; the ED and Non-ED sheets and percentage columns with '(2)' suffixes are omitted. Threshold rows overlap: an 'over 60 minutes' handover is also included in shorter thresholds."
+  },
+  {
+   "metric_id": "bulk_ambulance_handovers_over_15",
+   "label": "Ambulance handovers: over 15 minutes",
+   "unit": "count",
+   "theme": "Urgent and emergency care",
+   "source": "NHS England, Ambulance quality indicators: DAC handovers",
+   "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/10/DAC-Handovers-Sep-2026-346wg.xlsx",
+   "fetched_at": "2026-12-18T00:53:35Z",
+   "extract": "Full extract of the selected table (atlas trusts only)",
+   "period_first": "2026-04",
+   "period_last": "2026-11",
+   "period_count": 7,
+   "providers_with_3_or_more_periods": 146,
+   "providers": 146,
+   "points": 1016,
+   "note": "Published provider-level 'All handovers' sheet. Brought in from the nhs-public-data snapshot run 2026-12-18. Extract type: full extract of the selected table, filtered to atlas trusts. Only the published counts on the All handovers sheet are brought in; the ED and Non-ED sheets and percentage columns with '(2)' suffixes are omitted. Threshold rows overlap: an 'over 60 minutes' handover is also included in shorter thresholds."
+  },
+  {
+   "metric_id": "bulk_ambulance_handovers_over_30",
+   "label": "Ambulance handovers: over 30 minutes",
+   "unit": "count",
+   "theme": "Urgent and emergency care",
+   "source": "NHS England, Ambulance quality indicators: DAC handovers",
+   "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/10/DAC-Handovers-Sep-2026-346wg.xlsx",
+   "fetched_at": "2026-12-18T00:53:35Z",
+   "extract": "Full extract of the selected table (atlas trusts only)",
+   "period_first": "2026-04",
+   "period_last": "2026-11",
+   "period_count": 7,
+   "providers_with_3_or_more_periods": 146,
+   "providers": 146,
+   "points": 1016,
+   "note": "Published provider-level 'All handovers' sheet. Brought in from the nhs-public-data snapshot run 2026-12-18. Extract type: full extract of the selected table, filtered to atlas trusts. Only the published counts on the All handovers sheet are brought in; the ED and Non-ED sheets and percentage columns with '(2)' suffixes are omitted. Threshold rows overlap: an 'over 60 minutes' handover is also included in shorter thresholds."
+  },
+  {
+   "metric_id": "bulk_ambulance_handovers_over_45",
+   "label": "Ambulance handovers: over 45 minutes",
+   "unit": "count",
+   "theme": "Urgent and emergency care",
+   "source": "NHS England, Ambulance quality indicators: DAC handovers",
+   "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/10/DAC-Handovers-Sep-2026-346wg.xlsx",
+   "fetched_at": "2026-12-18T00:53:35Z",
+   "extract": "Full extract of the selected table (atlas trusts only)",
+   "period_first": "2026-04",
+   "period_last": "2026-11",
+   "period_count": 7,
+   "providers_with_3_or_more_periods": 146,
+   "providers": 146,
+   "points": 1016,
+   "note": "Published provider-level 'All handovers' sheet. Brought in from the nhs-public-data snapshot run 2026-12-18. Extract type: full extract of the selected table, filtered to atlas trusts. Only the published counts on the All handovers sheet are brought in; the ED and Non-ED sheets and percentage columns with '(2)' suffixes are omitted. Threshold rows overlap: an 'over 60 minutes' handover is also included in shorter thresholds."
+  },
+  {
+   "metric_id": "bulk_ambulance_handovers_over_60",
+   "label": "Ambulance handovers: over 60 minutes",
+   "unit": "count",
+   "theme": "Urgent and emergency care",
+   "source": "NHS England, Ambulance quality indicators: DAC handovers",
+   "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/10/DAC-Handovers-Sep-2026-346wg.xlsx",
+   "fetched_at": "2026-12-18T00:53:35Z",
+   "extract": "Full extract of the selected table (atlas trusts only)",
+   "period_first": "2026-04",
+   "period_last": "2026-11",
+   "period_count": 7,
+   "providers_with_3_or_more_periods": 146,
+   "providers": 146,
+   "points": 1016,
+   "note": "Published provider-level 'All handovers' sheet. Brought in from the nhs-public-data snapshot run 2026-12-18. Extract type: full extract of the selected table, filtered to atlas trusts. Only the published counts on the All handovers sheet are brought in; the ED and Non-ED sheets and percentage columns with '(2)' suffixes are omitted. Threshold rows overlap: an 'over 60 minutes' handover is also included in shorter thresholds."
+  },
+  {
+   "metric_id": "bulk_ambulance_handovers_time_known",
+   "label": "Ambulance handovers: handover time known",
+   "unit": "count",
+   "theme": "Urgent and emergency care",
+   "source": "NHS England, Ambulance quality indicators: DAC handovers",
+   "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/10/DAC-Handovers-Sep-2026-346wg.xlsx",
+   "fetched_at": "2026-12-18T00:53:35Z",
+   "extract": "Full extract of the selected table (atlas trusts only)",
+   "period_first": "2026-04",
+   "period_last": "2026-11",
+   "period_count": 7,
+   "providers_with_3_or_more_periods": 146,
+   "providers": 146,
+   "points": 1016,
+   "note": "Published provider-level 'All handovers' sheet. Brought in from the nhs-public-data snapshot run 2026-12-18. Extract type: full extract of the selected table, filtered to atlas trusts. Only the published counts on the All handovers sheet are brought in; the ED and Non-ED sheets and percentage columns with '(2)' suffixes are omitted. Threshold rows overlap: an 'over 60 minutes' handover is also included in shorter thresholds."
+  },
+  {
+   "metric_id": "bulk_ambulance_handovers_time_unknown",
+   "label": "Ambulance handovers: handover time unknown",
+   "unit": "count",
+   "theme": "Urgent and emergency care",
+   "source": "NHS England, Ambulance quality indicators: DAC handovers",
+   "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/10/DAC-Handovers-Sep-2026-346wg.xlsx",
+   "fetched_at": "2026-12-18T00:53:35Z",
+   "extract": "Full extract of the selected table (atlas trusts only)",
+   "period_first": "2026-04",
+   "period_last": "2026-11",
+   "period_count": 7,
+   "providers_with_3_or_more_periods": 146,
+   "providers": 146,
+   "points": 1016,
+   "note": "Published provider-level 'All handovers' sheet. Brought in from the nhs-public-data snapshot run 2026-12-18. Extract type: full extract of the selected table, filtered to atlas trusts. Only the published counts on the All handovers sheet are brought in; the ED and Non-ED sheets and percentage columns with '(2)' suffixes are omitted. Threshold rows overlap: an 'over 60 minutes' handover is also included in shorter thresholds."
+  },
+  {
+   "metric_id": "bulk_ambulance_handovers_total_hours",
+   "label": "Ambulance handovers: total handover time",
+   "unit": "hours",
+   "theme": "Urgent and emergency care",
+   "source": "NHS England, Ambulance quality indicators: DAC handovers",
+   "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/10/DAC-Handovers-Sep-2026-346wg.xlsx",
+   "fetched_at": "2026-12-18T00:53:35Z",
+   "extract": "Full extract of the selected table (atlas trusts only)",
+   "period_first": "2026-04",
+   "period_last": "2026-11",
+   "period_count": 7,
+   "providers_with_3_or_more_periods": 146,
+   "providers": 146,
+   "points": 1004,
+   "note": "Published provider-level 'All handovers' sheet. Brought in from the nhs-public-data snapshot run 2026-12-18. Extract type: full extract of the selected table, filtered to atlas trusts. Only the published counts on the All handovers sheet are brought in; the ED and Non-ED sheets and percentage columns with '(2)' suffixes are omitted. Threshold rows overlap: an 'over 60 minutes' handover is also included in shorter thresholds. Published measure name is 'Total / hours'; the value is shown in hours as published."
+  }
+ ],
+ "comparisons": [
+  {
+   "metric_id": "bulk_msa_breaches",
+   "label": "Mixed-sex accommodation breaches",
+   "unit": "breaches",
+   "theme": "Maternity and safety",
+   "period": "2026-10",
+   "providers": 187,
+   "lowest": {
+    "key": "trust-G6V2S",
+    "name": "North London NHS Foundation Trust",
+    "value": 0.0
+   },
+   "highest": {
+    "key": "trust-RXC",
+    "name": "East Sussex Healthcare NHS Trust",
+    "value": 622.0
+   },
+   "median": 0,
+   "note": "Highest, lowest and median are simple calculations over the published provider values for the latest period in this extract. The median is not a national statistic and no threshold is applied."
+  },
+  {
+   "metric_id": "bulk_msa_fce",
+   "label": "Finished consultant episodes (mixed-sex accommodation denominator)",
+   "unit": "episodes",
+   "theme": "Maternity and safety",
+   "period": "2026-10",
+   "providers": 187,
+   "lowest": {
+    "key": "trust-G6V2S",
+    "name": "North London NHS Foundation Trust",
+    "value": 0.0
+   },
+   "highest": {
+    "key": "trust-RRK",
+    "name": "University Hospitals Birmingham NHS Foundation Trust",
+    "value": 41560.0
+   },
+   "median": 8405,
+   "note": "Highest, lowest and median are simple calculations over the published provider values for the latest period in this extract. The median is not a national statistic and no threshold is applied."
+  },
+  {
+   "metric_id": "bulk_msa_breach_rate",
+   "label": "Mixed-sex accommodation breach rate (as published)",
+   "unit": "as published",
+   "theme": "Maternity and safety",
+   "period": "2026-10",
+   "providers": 165,
+   "lowest": {
+    "key": "trust-R0B",
+    "name": "South Tyneside and Sunderland NHS Foundation Trust",
+    "value": 0.0
+   },
+   "highest": {
+    "key": "trust-RXC",
+    "name": "East Sussex Healthcare NHS Trust",
+    "value": 49.1894029260577
+   },
+   "median": 0,
+   "note": "Highest, lowest and median are simple calculations over the published provider values for the latest period in this extract. The median is not a national statistic and no threshold is applied."
+  },
+  {
+   "metric_id": "bulk_patient_safety_total",
+   "label": "Patient safety incidents: monthly total",
+   "unit": "incidents",
+   "theme": "Maternity and safety",
+   "period": "2024-12",
+   "providers": 202,
+   "lowest": {
+    "key": "trust-RJR",
+    "name": "Countess of Chester Hospital NHS Foundation Trust",
+    "value": 33.0
+   },
+   "highest": {
+    "key": "trust-R0A",
+    "name": "Manchester University NHS Foundation Trust",
+    "value": 4212.0
+   },
+   "median": 951.5,
+   "note": "Highest, lowest and median are simple calculations over the published provider values for the latest period in this extract. The median is not a national statistic and no threshold is applied."
+  },
+  {
+   "metric_id": "bulk_patient_safety_no_harm",
+   "label": "Patient safety incidents: no harm",
+   "unit": "incidents",
+   "theme": "Maternity and safety",
+   "period": "2024-12",
+   "providers": 202,
+   "lowest": {
+    "key": "trust-RJR",
+    "name": "Countess of Chester Hospital NHS Foundation Trust",
+    "value": 23.0
+   },
+   "highest": {
+    "key": "trust-R0A",
+    "name": "Manchester University NHS Foundation Trust",
+    "value": 2868.0
+   },
+   "median": 599,
+   "note": "Highest, lowest and median are simple calculations over the published provider values for the latest period in this extract. The median is not a national statistic and no threshold is applied."
+  },
+  {
+   "metric_id": "bulk_patient_safety_low_harm",
+   "label": "Patient safety incidents: low harm",
+   "unit": "incidents",
+   "theme": "Maternity and safety",
+   "period": "2024-12",
+   "providers": 202,
+   "lowest": {
+    "key": "trust-RJR",
+    "name": "Countess of Chester Hospital NHS Foundation Trust",
+    "value": 2.0
+   },
+   "highest": {
+    "key": "trust-RAJ",
+    "name": "MID and South Essex NHS Foundation Trust",
+    "value": 1428.0
+   },
+   "median": 252.5,
+   "note": "Highest, lowest and median are simple calculations over the published provider values for the latest period in this extract. The median is not a national statistic and no threshold is applied."
+  },
+  {
+   "metric_id": "bulk_patient_safety_moderate_harm",
+   "label": "Patient safety incidents: moderate harm",
+   "unit": "incidents",
+   "theme": "Maternity and safety",
+   "period": "2024-12",
+   "providers": 202,
+   "lowest": {
+    "key": "trust-RGM",
+    "name": "Royal Papworth Hospital NHS Foundation Trust",
+    "value": 1.0
+   },
+   "highest": {
+    "key": "trust-RH5",
+    "name": "Somerset NHS Foundation Trust",
+    "value": 248.0
+   },
+   "median": 39.5,
+   "note": "Highest, lowest and median are simple calculations over the published provider values for the latest period in this extract. The median is not a national statistic and no threshold is applied."
+  },
+  {
+   "metric_id": "bulk_patient_safety_severe_harm",
+   "label": "Patient safety incidents: severe harm",
+   "unit": "incidents",
+   "theme": "Maternity and safety",
+   "period": "2024-12",
+   "providers": 202,
+   "lowest": {
+    "key": "trust-G6V2S",
+    "name": "North London NHS Foundation Trust",
+    "value": 0.0
+   },
+   "highest": {
+    "key": "trust-RAJ",
+    "name": "MID and South Essex NHS Foundation Trust",
+    "value": 35.0
+   },
+   "median": 4,
+   "note": "Highest, lowest and median are simple calculations over the published provider values for the latest period in this extract. The median is not a national statistic and no threshold is applied."
+  },
+  {
+   "metric_id": "bulk_patient_safety_fatal",
+   "label": "Patient safety incidents: fatal",
+   "unit": "incidents",
+   "theme": "Maternity and safety",
+   "period": "2024-12",
+   "providers": 202,
+   "lowest": {
+    "key": "trust-R0D",
+    "name": "University Hospitals Dorset NHS Foundation Trust",
+    "value": 0.0
+   },
+   "highest": {
+    "key": "trust-RXV",
+    "name": "Greater Manchester Mental Health NHS Foundation Trust",
+    "value": 90.0
+   },
+   "median": 3,
+   "note": "Highest, lowest and median are simple calculations over the published provider values for the latest period in this extract. The median is not a national statistic and no threshold is applied."
+  },
+  {
+   "metric_id": "bulk_outpatient_referrals_gp_all",
+   "label": "GP referrals made (all)",
+   "unit": "referrals",
+   "theme": "Elective and cancer waiting",
+   "period": "2023-24",
+   "providers": 160,
+   "lowest": {
+    "key": "trust-RDY",
+    "name": "Dorset Healthcare University NHS Foundation Trust",
+    "value": 0.0
+   },
+   "highest": {
+    "key": "trust-RAJ",
+    "name": "MID and South Essex NHS Foundation Trust",
+    "value": 23585.0
+   },
+   "median": 5083,
+   "note": "Highest, lowest and median are simple calculations over the published provider values for the latest period in this extract. The median is not a national statistic and no threshold is applied."
+  },
+  {
+   "metric_id": "bulk_outpatient_referrals_gp_specific_acute",
+   "label": "GP referrals made (specific acute)",
+   "unit": "referrals",
+   "theme": "Elective and cancer waiting",
+   "period": "2023-24",
+   "providers": 160,
+   "lowest": {
+    "key": "trust-RDY",
+    "name": "Dorset Healthcare University NHS Foundation Trust",
+    "value": 0.0
+   },
+   "highest": {
+    "key": "trust-RAJ",
+    "name": "MID and South Essex NHS Foundation Trust",
+    "value": 23128.0
+   },
+   "median": 5027.5,
+   "note": "Highest, lowest and median are simple calculations over the published provider values for the latest period in this extract. The median is not a national statistic and no threshold is applied."
+  },
+  {
+   "metric_id": "bulk_outpatient_referrals_other_all",
+   "label": "Other referrals made (all)",
+   "unit": "referrals",
+   "theme": "Elective and cancer waiting",
+   "period": "2023-24",
+   "providers": 160,
+   "lowest": {
+    "key": "trust-RDY",
+    "name": "Dorset Healthcare University NHS Foundation Trust",
+    "value": 0.0
+   },
+   "highest": {
+    "key": "trust-RRK",
+    "name": "University Hospitals Birmingham NHS Foundation Trust",
+    "value": 24762.0
+   },
+   "median": 3808.5,
+   "note": "Highest, lowest and median are simple calculations over the published provider values for the latest period in this extract. The median is not a national statistic and no threshold is applied."
+  },
+  {
+   "metric_id": "bulk_outpatient_referrals_other_specific_acute",
+   "label": "Other referrals made (specific acute)",
+   "unit": "referrals",
+   "theme": "Elective and cancer waiting",
+   "period": "2023-24",
+   "providers": 160,
+   "lowest": {
+    "key": "trust-RDY",
+    "name": "Dorset Healthcare University NHS Foundation Trust",
+    "value": 0.0
+   },
+   "highest": {
+    "key": "trust-RRK",
+    "name": "University Hospitals Birmingham NHS Foundation Trust",
+    "value": 21328.0
+   },
+   "median": 3602,
+   "note": "Highest, lowest and median are simple calculations over the published provider values for the latest period in this extract. The median is not a national statistic and no threshold is applied."
+  },
+  {
+   "metric_id": "bulk_nof_average_score",
+   "label": "NHS Oversight Framework average score (published league table)",
+   "unit": "score",
+   "theme": "Oversight Framework scores and context",
+   "period": "2026-27 Q2",
+   "providers": 202,
+   "lowest": {
+    "key": "trust-REN",
+    "name": "THE Clatterbridge Cancer Centre NHS Foundation Trust",
+    "value": 1.32
+   },
+   "highest": {
+    "key": "trust-RAJ",
+    "name": "MID and South Essex NHS Foundation Trust",
+    "value": 3.18
+   },
+   "median": 2.35,
+   "note": "Highest, lowest and median are simple calculations over the published provider values for the latest period in this extract. The median is not a national statistic and no threshold is applied."
+  },
+  {
+   "metric_id": "bulk_nof_rank",
+   "label": "NHS Oversight Framework rank (published league table)",
+   "unit": "rank",
+   "theme": "Oversight Framework scores and context",
+   "period": "2026-27 Q2",
+   "providers": 202,
+   "lowest": {
+    "key": "trust-REN",
+    "name": "THE Clatterbridge Cancer Centre NHS Foundation Trust",
+    "value": 1.0
+   },
+   "highest": {
+    "key": "trust-RAJ",
+    "name": "MID and South Essex NHS Foundation Trust",
+    "value": 133.0
+   },
+   "median": 45.5,
+   "note": "Highest, lowest and median are simple calculations over the published provider values for the latest period in this extract. The median is not a national statistic and no threshold is applied."
+  },
+  {
+   "metric_id": "bulk_nof_segment",
+   "label": "NHS Oversight Framework segment (published league table)",
+   "unit": "segment",
+   "theme": "Oversight Framework scores and context",
+   "period": "2026-27 Q2",
+   "providers": 202,
+   "lowest": {
+    "key": "trust-RAN",
+    "name": "Royal National Orthopaedic Hospital NHS Trust",
+    "value": 1.0
+   },
+   "highest": {
+    "key": "trust-RYE",
+    "name": "South Central Ambulance Service NHS Foundation Trust",
+    "value": 4.0
+   },
+   "median": 3,
+   "note": "Highest, lowest and median are simple calculations over the published provider values for the latest period in this extract. The median is not a national statistic and no threshold is applied."
+  },
+  {
+   "metric_id": "bulk_ambulance_handovers_total",
+   "label": "Ambulance handovers: all handovers",
+   "unit": "count",
+   "theme": "Urgent and emergency care",
+   "period": "2026-11",
+   "providers": 146,
+   "lowest": {
+    "key": "trust-RPY",
+    "name": "THE Royal Marsden NHS Foundation Trust",
+    "value": 0.0
+   },
+   "highest": {
+    "key": "trust-RRK",
+    "name": "University Hospitals Birmingham NHS Foundation Trust",
+    "value": 9131.0
+   },
+   "median": 2754.5,
+   "note": "Highest, lowest and median are simple calculations over the published provider values for the latest period in this extract. The median is not a national statistic and no threshold is applied."
+  },
+  {
+   "metric_id": "bulk_ambulance_handovers_over_15",
+   "label": "Ambulance handovers: over 15 minutes",
+   "unit": "count",
+   "theme": "Urgent and emergency care",
+   "period": "2026-11",
+   "providers": 146,
+   "lowest": {
+    "key": "trust-RNU",
+    "name": "Oxford Health NHS Foundation Trust",
+    "value": 0.0
+   },
+   "highest": {
+    "key": "trust-RRK",
+    "name": "University Hospitals Birmingham NHS Foundation Trust",
+    "value": 7632.0
+   },
+   "median": 1812.5,
+   "note": "Highest, lowest and median are simple calculations over the published provider values for the latest period in this extract. The median is not a national statistic and no threshold is applied."
+  },
+  {
+   "metric_id": "bulk_ambulance_handovers_over_30",
+   "label": "Ambulance handovers: over 30 minutes",
+   "unit": "count",
+   "theme": "Urgent and emergency care",
+   "period": "2026-11",
+   "providers": 146,
+   "lowest": {
+    "key": "trust-RDR",
+    "name": "Sussex Community NHS Foundation Trust",
+    "value": 0.0
+   },
+   "highest": {
+    "key": "trust-RRK",
+    "name": "University Hospitals Birmingham NHS Foundation Trust",
+    "value": 4678.0
+   },
+   "median": 612.5,
+   "note": "Highest, lowest and median are simple calculations over the published provider values for the latest period in this extract. The median is not a national statistic and no threshold is applied."
+  },
+  {
+   "metric_id": "bulk_ambulance_handovers_over_45",
+   "label": "Ambulance handovers: over 45 minutes",
+   "unit": "count",
+   "theme": "Urgent and emergency care",
+   "period": "2026-11",
+   "providers": 146,
+   "lowest": {
+    "key": "trust-RAN",
+    "name": "Royal National Orthopaedic Hospital NHS Trust",
+    "value": 0.0
+   },
+   "highest": {
+    "key": "trust-RRK",
+    "name": "University Hospitals Birmingham NHS Foundation Trust",
+    "value": 3407.0
+   },
+   "median": 233.5,
+   "note": "Highest, lowest and median are simple calculations over the published provider values for the latest period in this extract. The median is not a national statistic and no threshold is applied."
+  },
+  {
+   "metric_id": "bulk_ambulance_handovers_over_60",
+   "label": "Ambulance handovers: over 60 minutes",
+   "unit": "count",
+   "theme": "Urgent and emergency care",
+   "period": "2026-11",
+   "providers": 146,
+   "lowest": {
+    "key": "trust-RAN",
+    "name": "Royal National Orthopaedic Hospital NHS Trust",
+    "value": 0.0
+   },
+   "highest": {
+    "key": "trust-RRK",
+    "name": "University Hospitals Birmingham NHS Foundation Trust",
+    "value": 2821.0
+   },
+   "median": 62,
+   "note": "Highest, lowest and median are simple calculations over the published provider values for the latest period in this extract. The median is not a national statistic and no threshold is applied."
+  },
+  {
+   "metric_id": "bulk_ambulance_handovers_time_known",
+   "label": "Ambulance handovers: handover time known",
+   "unit": "count",
+   "theme": "Urgent and emergency care",
+   "period": "2026-11",
+   "providers": 146,
+   "lowest": {
+    "key": "trust-RNU",
+    "name": "Oxford Health NHS Foundation Trust",
+    "value": 0.0
+   },
+   "highest": {
+    "key": "trust-RRK",
+    "name": "University Hospitals Birmingham NHS Foundation Trust",
+    "value": 9053.0
+   },
+   "median": 2689,
+   "note": "Highest, lowest and median are simple calculations over the published provider values for the latest period in this extract. The median is not a national statistic and no threshold is applied."
+  },
+  {
+   "metric_id": "bulk_ambulance_handovers_time_unknown",
+   "label": "Ambulance handovers: handover time unknown",
+   "unit": "count",
+   "theme": "Urgent and emergency care",
+   "period": "2026-11",
+   "providers": 146,
+   "lowest": {
+    "key": "trust-RD1",
+    "name": "Royal United Hospitals Bath NHS Foundation Trust",
+    "value": 0.0
+   },
+   "highest": {
+    "key": "trust-RTD",
+    "name": "THE Newcastle Upon Tyne Hospitals NHS Foundation Trust",
+    "value": 1156.0
+   },
+   "median": 38.5,
+   "note": "Highest, lowest and median are simple calculations over the published provider values for the latest period in this extract. The median is not a national statistic and no threshold is applied."
+  },
+  {
+   "metric_id": "bulk_ambulance_handovers_total_hours",
+   "label": "Ambulance handovers: total handover time",
+   "unit": "hours",
+   "theme": "Urgent and emergency care",
+   "period": "2026-11",
+   "providers": 146,
+   "lowest": {
+    "key": "trust-RNU",
+    "name": "Oxford Health NHS Foundation Trust",
+    "value": 0.0
+   },
+   "highest": {
+    "key": "trust-RRK",
+    "name": "University Hospitals Birmingham NHS Foundation Trust",
+    "value": 13270.083333333334
+   },
+   "median": 1248.3248611111112,
+   "note": "Highest, lowest and median are simple calculations over the published provider values for the latest period in this extract. The median is not a national statistic and no threshold is applied."
+  }
+ ],
+ "flows": {
+  "ambulance_handovers": {
+   "title": "Ambulance handover wait thresholds",
+   "description": "Monthly published counts for all handovers and the nested wait thresholds. Threshold groups overlap: an 'over 60 minutes' handover is also counted in 'over 30 minutes'. Counts are not added or turned into rates.",
+   "metric_ids": [
+    "bulk_ambulance_handovers_total",
+    "bulk_ambulance_handovers_over_15",
+    "bulk_ambulance_handovers_over_30",
+    "bulk_ambulance_handovers_over_45",
+    "bulk_ambulance_handovers_over_60"
+   ],
+   "unit": "count",
+   "periods": [
+    "2026-04",
+    "2026-05",
+    "2026-06",
+    "2026-07",
+    "2026-08",
+    "2026-09",
+    "2026-11"
+   ],
+   "note": "October 2026 is not present in this nhs-public-data extract; the series jumps from September to November. Missing months are not shown as zero."
+  },
+  "patient_safety_harm": {
+   "title": "Patient safety incidents by degree of harm",
+   "description": "Published monthly harm categories for each trust. Categories are shown as published and should not be assumed to add up to the monthly total.",
+   "metric_ids": [
+    "bulk_patient_safety_total",
+    "bulk_patient_safety_no_harm",
+    "bulk_patient_safety_low_harm",
+    "bulk_patient_safety_moderate_harm",
+    "bulk_patient_safety_severe_harm",
+    "bulk_patient_safety_fatal"
+   ],
+   "unit": "incidents",
+   "periods": [
+    "2021-01",
+    "2024-12"
+   ],
+   "note": "Reporting switches from NRLS to LFPSE in June 2023; one row per trust/month/measure is kept and counts across the switch may not be comparable."
+  }
+ }
+}

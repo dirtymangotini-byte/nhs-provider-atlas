@@ -88,6 +88,10 @@ export const CHANGELOG: ChangelogEntry[] = [
     version: '1.22',
     text: 'The Data door upgrade: Find my provider now covers every provider type we hold data for and lists every metric and period grouped by theme with source and date; Compare providers accepts any mix of provider types, defaults to like-for-like metrics with plain mixed-type warnings and a metric filter; and the new One metric across every provider view groups metrics by theme, ranks providers, links each to Find my provider and lists who is missing.',
   },
+  {
+    version: '1.23',
+    text: 'New bulk nhs-public-data: 24 full-extract provider metrics across five selected tables (mixed-sex accommodation, patient safety harm 2021-2024, outpatient referrals 2023-24, NHS Oversight Framework quarterly league-table score/rank/segment, and monthly ambulance handovers), with a new bulk data summary page, an Insights bulk page for time series, comparisons and published stage views, and a plain statement of what is summarised only or left out.',
+  },
 ];
 
 export function buildDateLabel(iso: string): string {

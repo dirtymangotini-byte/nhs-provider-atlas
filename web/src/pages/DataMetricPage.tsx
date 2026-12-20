@@ -482,6 +482,13 @@ export function DataMetricPage() {
           <header className="data-section-head">
             <p className="data-eyebrow">{selected.theme}</p>
             <h2>{selected.label}</h2>
+            {selected.extract && (
+              <p className="data-note">
+                <span className="data-chip is-held">Full extract</span> {selected.extract}. The
+                rest of the newer nhs-public-data snapshot is summarised only on the{' '}
+                <Link to="/data/bulk">bulk data page</Link>.
+              </p>
+            )}
             <p className="data-note">
               {selected.note ? `${selected.note} ` : ''}
               Source:{' '}

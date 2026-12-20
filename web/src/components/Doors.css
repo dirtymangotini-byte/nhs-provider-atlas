@@ -2399,3 +2399,102 @@ details.insights-panel.insights-details {
 .metric-detail .data-section {
   min-width: 0;
 }
+
+/* ---------- Bulk data pages (v1.23.0) ---------- */
+
+.bulk-policy-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 12px 0;
+}
+
+.bulk-policy-grid > div {
+  min-width: 0;
+}
+
+.bulk-policy-tag {
+  margin: 0 0 6px;
+}
+
+.bulk-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.bulk-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid #c3d6d2;
+  background: #fff;
+}
+
+.bulk-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.bulk-card-head h3 {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.25;
+  color: #183a3a;
+}
+
+.bulk-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px 14px;
+  margin: 0;
+}
+
+.bulk-facts > div {
+  min-width: 0;
+}
+
+.bulk-facts dt {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #3c5a5a;
+}
+
+.bulk-facts dd {
+  margin: 2px 0 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #183a3a;
+  overflow-wrap: anywhere;
+}
+
+.bulk-links {
+  margin: 0;
+  font-size: 14px;
+}
+
+.bulk-details summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: #183a3a;
+}
+
+.bulk-insights-page .insights-fact-grid {
+  margin-top: 12px;
+}
+
+@media (max-width: 760px) {
+  .bulk-policy-grid,
+  .bulk-facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+

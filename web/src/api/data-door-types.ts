@@ -11,6 +11,7 @@ export type DataDoorMetric = {
   higher_is_better: boolean | null;
   value_type: 'number' | 'text';
   note: string | null;
+  extract?: string | null;
   component: string | null;
   file: string;
   provider_count: number;

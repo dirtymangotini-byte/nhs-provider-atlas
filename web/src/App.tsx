@@ -22,12 +22,14 @@ import { InsightsTimeSeriesPage } from './pages/InsightsTimeSeriesPage';
 import { InsightsComparisonsPage } from './pages/InsightsComparisonsPage';
 import { InsightsSimilarPage } from './pages/InsightsSimilarPage';
 import { InsightsFlowPage } from './pages/InsightsFlowPage';
+import { InsightsBulkPage } from './pages/InsightsBulkPage';
 import { DataHomePage } from './pages/DataHomePage';
 import { DataFindPage } from './pages/DataFindPage';
 import { DataComparePage } from './pages/DataComparePage';
 import { DataMetricPage } from './pages/DataMetricPage';
 import { DataLeaguePage } from './pages/DataLeaguePage';
 import { DataSourcesPage } from './pages/DataSourcesPage';
+import { DataBulkPage } from './pages/DataBulkPage';
 import { ComparePage } from './pages/ComparePage';
 import { CorridorCarePage } from './pages/CorridorCarePage';
 import { CoveragePage } from './pages/CoveragePage';
@@ -109,11 +111,13 @@ export function App() {
         <Route path="data/metric" element={<DataMetricPage />} />
         <Route path="data/league" element={<DataLeaguePage />} />
         <Route path="data/sources" element={<DataSourcesPage />} />
+        <Route path="data/bulk" element={<DataBulkPage />} />
         <Route path="insights" element={<InsightsHomePage />} />
         <Route path="insights/time-series" element={<InsightsTimeSeriesPage />} />
         <Route path="insights/comparisons" element={<InsightsComparisonsPage />} />
         <Route path="insights/similar" element={<InsightsSimilarPage />} />
         <Route path="insights/flow" element={<InsightsFlowPage />} />
+        <Route path="insights/bulk" element={<InsightsBulkPage />} />
       </Route>
       <Route element={<Layout />}>
         <Route path="hub" element={<HubPage />} />

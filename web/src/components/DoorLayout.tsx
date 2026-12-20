@@ -108,6 +108,7 @@ export function DoorLayout() {
               <NavLink to="/data/compare">Compare providers</NavLink>
               <NavLink to="/data/metric">One metric</NavLink>
               <NavLink to="/data/league">League table &amp; oversight</NavLink>
+              <NavLink to="/data/bulk">Bulk data</NavLink>
               <NavLink to="/data/sources">Sources</NavLink>
             </nav>
           </div>
@@ -131,6 +132,7 @@ export function DoorLayout() {
               <NavLink to="/insights/comparisons">Comparisons</NavLink>
               <NavLink to="/insights/similar">Similar trusts</NavLink>
               <NavLink to="/insights/flow">System flow</NavLink>
+              <NavLink to="/insights/bulk">Bulk data</NavLink>
             </nav>
           </div>
         </header>

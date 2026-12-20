@@ -9,6 +9,7 @@ import type {
   NhsPublicOverview,
   NhsPublicUkhsa,
 } from './nhs-public-types';
+import type { BulkInsights, BulkSummary } from './bulk-types';
 import type {
   DataDoorAlias,
   DataDoorCatalog,
@@ -219,6 +220,7 @@ export function fetchProviderSearch(bucket: string): Promise<ScopeSearchRow[]> {
 /* ---------- Upgrade Data door files (all providers, metrics across providers) ---------- */
 
 const DATA_DOOR_BASE = `${DATA_BASE}data-door/`;
+const BULK_BASE = `${DATA_BASE}bulk/`;
 const profileCache = new Map<string, Promise<Record<string, DataDoorProfile>>>();
 
 /** Shard number for a provider key. Must match scripts/export_data_door.py. */
@@ -262,6 +264,16 @@ export function fetchDataDoorProfile(key: string): Promise<DataDoorProfile | nul
 
 export function fetchDataDoorMetric(file: string): Promise<DataDoorMetricFile> {
   return getJson<DataDoorMetricFile>(`${DATA_DOOR_BASE}metrics/${encodeURIComponent(file)}.json`);
+}
+
+/** Summary of the newer nhs-public-data snapshot, what came in and what was left out. */
+export function fetchBulkSummary(): Promise<BulkSummary> {
+  return getJson<BulkSummary>(`${BULK_BASE}summary.json`);
+}
+
+/** Time-series, comparison and flow descriptors for the newer bulk provider metrics. */
+export function fetchBulkInsights(): Promise<BulkInsights> {
+  return getJson<BulkInsights>(`${BULK_BASE}insights.json`);
 }
 
 let parentsPromise: Promise<Record<string, [string, string]>> | null = null;

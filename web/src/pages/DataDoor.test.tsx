@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
@@ -5,6 +7,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ManifestPayload, NoFIndex, SiteIndex, TrustDetail } from '../api/types';
 import type { NhsPublicOverview } from '../api/nhs-public-types';
 import {
+  fetchBulkSummary,
   fetchDataDoorAliases,
   fetchDataDoorCatalog,
   fetchDataDoorMetric,
@@ -50,6 +53,7 @@ vi.mock('../api/client', async (importOriginal) => {
     fetchDataDoorMetric: vi.fn(),
     fetchDataDoorProvidersIndex: vi.fn(),
     fetchDataDoorAliases: vi.fn(),
+    fetchBulkSummary: vi.fn(),
   };
 });
 
@@ -649,6 +653,9 @@ beforeEach(() => {
   vi.mocked(fetchDataDoorMetric).mockResolvedValue(aeMetricFixture);
   vi.mocked(fetchDataDoorProvidersIndex).mockResolvedValue(searchIndexFixture);
   vi.mocked(fetchDataDoorAliases).mockResolvedValue({});
+  vi.mocked(fetchBulkSummary).mockResolvedValue(
+    JSON.parse(readFileSync(resolve(process.cwd(), '../samples/public/data/bulk/summary.json'), 'utf8')),
+  );
 });
 
 describe('two front doors and the Data door', () => {
@@ -676,6 +683,8 @@ describe('two front doors and the Data door', () => {
     expect(screen.getByRole('link', { name: /League table & oversight/ })).toHaveAttribute('href', '/data/league');
     expect(screen.getByRole('link', { name: /Open workforce & activity/ })).toHaveAttribute('href', '/workforce');
     expect(screen.getByRole('link', { name: /Open the source list/ })).toHaveAttribute('href', '/data/sources');
+    expect(screen.getByRole('link', { name: /Open bulk data summary/ })).toHaveAttribute('href', '/data/bulk');
+    expect(await screen.findByText('5,307,022,696')).toBeInTheDocument();
     expect(screen.getByText(/A missing value is shown as not held, never as zero/)).toBeInTheDocument();
   });
 

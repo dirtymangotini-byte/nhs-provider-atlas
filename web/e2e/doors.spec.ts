@@ -195,3 +195,52 @@ test('Find, Compare and One metric work at 390px with source, date and missing n
   expect(overflow.document).toBeLessThanOrEqual(overflow.allowed);
   expect(overflow.body).toBeLessThanOrEqual(overflow.allowed);
 });
+
+test('Bulk data summary and Insights bulk work at 390px with extract labels', async ({ page }) => {
+  test.setTimeout(180_000);
+  await page.setViewportSize({ width: 390, height: 844 });
+
+  await page.goto('/#/data/bulk');
+  await expect(page.getByRole('heading', { level: 1, name: 'New bulk data from nhs-public-data.' })).toBeVisible({
+    timeout: 30_000,
+  });
+  await expect(page.getByText('5,307,022,696').first()).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'What is a full extract and what is summarised?' })).toBeVisible();
+  await expect(page.getByRole('table', { name: /New datasets and rows by theme/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Mixed-sex accommodation, October 2026' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Summarised only or left out' })).toBeVisible();
+  const summaryOverflow = await page.evaluate(() => ({
+    document: document.documentElement.scrollWidth,
+    body: document.body.scrollWidth,
+    allowed: window.innerWidth + 1,
+  }));
+  expect(summaryOverflow.document).toBeLessThanOrEqual(summaryOverflow.allowed);
+  expect(summaryOverflow.body).toBeLessThanOrEqual(summaryOverflow.allowed);
+
+  await page.goto('/#/insights/bulk?trust=R0A&metric=bulk_ambulance_handovers_total');
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'New bulk data: time series, comparisons and flows.' }),
+  ).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole('heading', { name: 'A trust across published periods' })).toBeVisible();
+  await expect(page.getByRole('region', { name: /Time series for Manchester University NHS Foundation Trust/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Ambulance handover wait thresholds' })).toBeVisible();
+  await expect(page.getByText(/not a patient-level pathway/)).toBeVisible();
+  const insightsOverflow = await page.evaluate(() => ({
+    document: document.documentElement.scrollWidth,
+    body: document.body.scrollWidth,
+    allowed: window.innerWidth + 1,
+  }));
+  expect(insightsOverflow.document).toBeLessThanOrEqual(insightsOverflow.allowed);
+  expect(insightsOverflow.body).toBeLessThanOrEqual(insightsOverflow.allowed);
+
+  await page.goto('/#/data/metric?metric=bulk_msa_breaches');
+  await expect(page.getByRole('heading', { level: 2, name: 'Mixed-sex accommodation breaches' })).toBeVisible({
+    timeout: 30_000,
+  });
+  await expect(page.getByText('Full extract').first()).toBeVisible();
+  await expect(page.getByText(/filtered to atlas trusts/).first()).toBeVisible();
+  await expect(
+    page.getByRole('table', { name: 'Providers with data for Mixed-sex accommodation breaches' }),
+  ).toBeVisible();
+});
+

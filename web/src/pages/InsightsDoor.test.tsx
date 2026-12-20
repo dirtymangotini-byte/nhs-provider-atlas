@@ -549,13 +549,14 @@ beforeEach(() => {
 });
 
 describe('Insights door home', () => {
-  it('shows four entry tiles and real coverage counts without inventing a finding', async () => {
+  it('shows five entry tiles and real coverage counts without inventing a finding', async () => {
     renderWithProviders(<InsightsHomePage />);
     expect(screen.getByRole('heading', { level: 1, name: 'Read the same data from new angles.' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Open time series & SPC/ })).toHaveAttribute('href', '/insights/time-series');
     expect(screen.getByRole('link', { name: /Open comparisons/ })).toHaveAttribute('href', '/insights/comparisons');
     expect(screen.getByRole('link', { name: /Open similar trusts/ })).toHaveAttribute('href', '/insights/similar');
     expect(screen.getByRole('link', { name: /Open system flow/ })).toHaveAttribute('href', '/insights/flow');
+    expect(screen.getByRole('link', { name: /Open new bulk data/ })).toHaveAttribute('href', '/insights/bulk');
     expect(await screen.findByText('10 measures')).toBeInTheDocument();
     expect(screen.getByText('9 acute trusts')).toBeInTheDocument();
     expect(screen.getByText(/No finding is stated here unless the held data supports it/)).toBeInTheDocument();
