@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { fetchNoFPublishedIndex } from '../api/client';
 import { SegmentBadge } from '../components/NoFPublishedBits';
 import { NoFError, NoFLoading, NoFPage } from '../components/NoFPublishedNav';
-import { formatScore, TYPE_ORDER } from '../lib/nofPublished';
+import { formatScore, icbSourceSummary, TYPE_ORDER } from '../lib/nofPublished';
 
 type ProviderSort = 'name' | 'segment' | 'rank';
 
@@ -184,7 +184,8 @@ export function NoFProvidersPage() {
                       {provider.code} · {provider.type_label}
                     </span>
                     <span className="nofp-sub">
-                      {provider.region ?? 'Region not held'} · {provider.icb_name ?? 'ICB not held in atlas directory'}
+                      {provider.region ?? 'Region not held'} · {provider.icb_name ?? 'ICB not held in any source'}
+                      {provider.icb_source === 'ods_care_trusts_ect' ? ' · ICB source: ODS care trusts report (ect)' : ''}
                     </span>
                     {!provider.in_latest && (
                       <span className="nofp-sub nofp-sub--flag">Latest published: {provider.latest_label} (not in Q2)</span>
@@ -209,6 +210,12 @@ export function NoFProvidersPage() {
           </table>
         </div>
       )}
+
+      <p className="nofp-note">
+        {icbSourceSummary(index)} The NOF CSVs do not publish ICB. The ODS care trusts report has postcode and town for{' '}
+        {(index.data_quality.icb_fallback_codes ?? []).join(', ') || 'the fallback trusts'} but no coordinates, so those trusts
+        are not on the map.
+      </p>
 
       <p className="nofp-note">
         Need a ranking rather than a directory? <Link to="/nof/rankings?tab=overall">Open the overall league table</Link> or{' '}

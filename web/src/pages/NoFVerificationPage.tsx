@@ -108,7 +108,7 @@ export function NoFVerificationPage() {
         <NoFStat
           value={`${counts.score_rule_unverified} score codes not rebuilt`}
           label="Scores whose 2026/27 rule is not published"
-          note="No 2026/27 technical metric specification was found; the published score is shown but not rebuilt from inputs."
+          note="No 2026/27 technical metric specification was found as of 20 December 2026; the published score is shown but not rebuilt from inputs."
         />
         <NoFStat
           value={`${counts.summary_transform} domain or summary outputs`}
@@ -246,8 +246,9 @@ export function NoFVerificationPage() {
             <h2 id="nofp-all-codes-title">Every code, its status and the reason</h2>
           </div>
           <p className="nofp-note">
-            No row cap. Raw reasons come from the pipeline derivation registry. Where a code has a verified 2025/26
-            threshold, it is labelled 2025/26.
+            No row cap. Raw reasons come from the pipeline derivation registry. Where a code has a verified scoring rule, it is
+            from the 2025/26 technical specification and is labelled 2025/26, not 2026/27. No 2026/27 technical metric
+            specification was found as of 20 December 2026.
           </p>
         </div>
 
@@ -319,7 +320,7 @@ export function NoFVerificationPage() {
                       <th scope="row" className="nofp-code-cell">
                         {metric.code}
                         {metric.spec_code && metric.category !== 'derived_matched' ? (
-                          <span className="nofp-sub">2025/26 spec {metric.spec_code}</span>
+                          <span className="nofp-sub">2025/26 spec rule (not 2026/27) · {metric.spec_code}</span>
                         ) : null}
                       </th>
                       <td>

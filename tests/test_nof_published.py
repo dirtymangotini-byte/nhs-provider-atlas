@@ -266,7 +266,31 @@ def test_financial_override_and_merger_notes_are_explicit():
     assert not_latest == ["RVJ"]
     assert index["data_quality"]["atlas_vs_published_providers"]["published_2025_26_not_in_atlas"] == ["RNK", "RY2", "RYV"]
     assert sorted(index["data_quality"]["unmapped_codes"]) == ["TAD", "TAH", "TAJ"]
-    assert sorted(index["data_quality"]["no_icb_codes"]) == ["TAD", "TAH", "TAJ"]
+    assert index["data_quality"]["no_icb_codes"] == []
+    assert sorted(index["data_quality"]["icb_fallback_codes"]) == ["TAD", "TAH", "TAJ"]
+    assert index["data_quality"]["icb_source_counts"] == {"atlas_directory": 199, "ods_care_trusts_ect": 3}
+    assert index["icb_mapping"] is not None
+    assert index["icb_mapping"]["source"]["url"] == "https://www.odsdatasearchandexport.nhs.uk/api/getReport?report=ect"
+    assert len(index["icb_mapping"]["source"]["sha256"]) == 64
+    assert index["icb_mapping"]["not_mapped"] == []
+    for code, icb, icb_name, postcode, town in [
+        ("TAD", "QWO", "NHS West Yorkshire Integrated Care Board", "BD18 3LD", "Shipley"),
+        ("TAH", "QF7", "NHS South Yorkshire Integrated Care Board", "S4 7QQ", "Sheffield"),
+        ("TAJ", "QUA", "NHS Black Country Integrated Care Board", "WV1 1SH", "Wolverhampton"),
+    ]:
+        data = provider(code)
+        assert data["icb"] == icb
+        assert data["icb_name"] == icb_name
+        assert data["icb_source"] == "ods_care_trusts_ect"
+        assert data["icb_source_url"] == index["icb_mapping"]["source"]["url"]
+        assert data["icb_source_sha256"] == index["icb_mapping"]["source"]["sha256"]
+        assert data["postcode"] == postcode
+        assert data["town"] == town
+        assert data["lat"] is None and data["lon"] is None
+    assert provider("R0A")["icb_source"] == "atlas_directory"
+    assert any("ICB for TAD, TAH and TAJ comes from the separate" in note for note in index["data_quality"]["notes"])
+    assert any("ICB source check" in check for check in index["data_quality"]["checks"])
+    assert "as of 20 December 2026" in index["thresholds"]["technical_specification"]["note"]
     assert len(list((NOFP / "providers").glob("*.json"))) == 202
 
 

@@ -211,6 +211,24 @@ compared or from an earlier period. The 122 of 154 individual metric codes are
 not 122 verified codes. Thresholds on the pages are from the 2026/27 methodology
 manual and, for metric rules, the 2025/26 technical metric specification because
 no 2026/27 technical metric specification was found as of 20 December 2026.
+Every metric rule is labelled as a 2025/26 technical specification rule, not a
+2026/27 rule, next to the 2026/27 scores and on the reference, rankings, provider
+and verification pages.
+
+ICB for 199 atlas trusts comes from the atlas directory (NHS England ODS trust
+reference report, etr). The NOF CSVs do not publish ICB, and TAD, TAH and TAJ have
+no ICB in the atlas directory. Their ICB, postcode and town come from a separate
+canonical source file, `samples/public/data/icb-mapping.json`, built by the manual
+script `scripts/fetch_icb_mapping.py` from the NHS England ODS care trusts report
+(ect) at `https://www.odsdatasearchandexport.nhs.uk/api/getReport?report=ect`.
+The exact fetched bytes are kept at `samples/ods/ect.csv` and the URL, fetch date
+and SHA-256 are recorded in the mapping file; it is separate from the NOF extract
+and from `atlas/data/icbs.json`. TAD maps to NHS West Yorkshire ICB (QWO), TAH to
+NHS South Yorkshire ICB (QF7) and TAJ to NHS Black Country ICB (QUA). The ODS ect
+report has postcode and town but no coordinates, so those three trusts stay off
+the map and are never given an inferred ICB or position. The UI names the source
+for each trust on the provider page and in the directory, rankings and about
+notes.
 Routes: `#/nof`, `#/nof/rankings`, `#/nof/providers`, `#/nof/providers/:code`,
 `#/nof/compare`, `#/nof/verification`, `#/nof/reference`, `#/nof/about`.
 

@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import type { NoFPublishedProviderMeta, NoFPublishedRule } from '../api/types';
-import { segmentColor, segmentTone } from '../lib/nofPublished';
+import { NO_SPEC_2026_27_LINE, segmentColor, segmentTone } from '../lib/nofPublished';
 
 export function SegmentBadge({
   segment,
@@ -28,9 +28,10 @@ export function RuleBlock({ rule, compact = false }: { rule: NoFPublishedRule | 
   if (!rule) {
     return (
       <p className={`nofp-rule nofp-rule--missing${compact ? ' is-compact' : ''}`}>
-        <span className="nofp-rule-tag">Threshold not published</span>
-        <span>
-          No verified threshold in the 2025/26 specification extract, and no 2026/27 technical metric specification was found.
+        <span className="nofp-rule-tag">No scoring rule verified</span>{' '}
+        <span className="nofp-rule-body">
+          No verified scoring rule from the 2025/26 technical specification is held for this measure.{' '}
+          <span className="nofp-rule-caveat">{NO_SPEC_2026_27_LINE}</span>
         </span>
       </p>
     );
@@ -38,13 +39,14 @@ export function RuleBlock({ rule, compact = false }: { rule: NoFPublishedRule | 
   return (
     <p className={`nofp-rule${compact ? ' is-compact' : ''}`}>
       <span className="nofp-rule-tag">
-        {rule.year} spec · {rule.spec_code}
-      </span>
-      <span>
+        {rule.year} technical specification rule · not the 2026/27 rule · spec {rule.spec_code}
+      </span>{' '}
+      <span className="nofp-rule-body">
         {rule.text}{' '}
         <a href={rule.source_url} target="_blank" rel="noreferrer">
-          Source ↗
+          {rule.year} specification source ↗
         </a>
+        <span className="nofp-rule-caveat">{NO_SPEC_2026_27_LINE}</span>
       </span>
     </p>
   );

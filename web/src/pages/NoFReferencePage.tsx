@@ -45,6 +45,8 @@ export function NoFReferencePage() {
   }
 
   const thresholds = index.thresholds;
+  const icbMapping = index.icb_mapping;
+  const icbAtlasCount = index.data_quality.icb_source_counts?.atlas_directory ?? 199;
   const current = thresholds.current;
   const prior = thresholds.prior;
   const specification = thresholds.technical_specification;
@@ -66,14 +68,21 @@ export function NoFReferencePage() {
   return (
     <NoFPage className="nofp-reference-page">
       <header className="nofp-header">
-        <p className="eyebrow">NOF reference · Method, thresholds, 154 codes and 36 source files</p>
+        <p className="eyebrow">NOF reference · Method, thresholds, 154 codes, 36 CSV files and 1 ICB source</p>
         <h1 className="display">Every threshold, code and source in one place.</h1>
         <p className="lede">
           What the {current.year} fixed thresholds are, how they differ from {prior.year}, which scoring rules are verified
-          as {specification.latest_year} rules, and the exact NHS England CSV files used to build this extract with their
-          SHA-256 checksums.
+          as {specification.latest_year} rules, and the exact NHS England CSV files and ICB source used to build this extract
+          with their SHA-256 checksums.
         </p>
       </header>
+
+      <p className="nofp-alert">
+        <strong>Scoring rules on these pages are {specification.latest_year} rules, not {current.year} rules.</strong> They come
+        from the NHS Oversight Framework technical metric specification document – {specification.latest_year} (reference{' '}
+        {specification.reference}, last updated {formatPublishedDate(specification.last_updated)}).{' '}
+        {specification.latest_year === '2025/26' ? 'No 2026/27 technical metric specification was found as of 20 December 2026.' : ''}
+      </p>
 
       <section className="nofp-section" aria-labelledby="nofp-thresholds-title">
         <div className="nofp-section-head">
@@ -188,7 +197,8 @@ export function NoFReferencePage() {
           <p className="nofp-note">
             {index.counts.individual_metric_codes} individual metric codes ({index.counts.base_metric_codes} base values +{' '}
             {index.counts.score_codes} scores) and {index.counts.domain_codes + index.counts.summary_codes} domain or summary
-            codes across six published quarters. Rules are verified {specification.latest_year} rules only.
+            codes across six published quarters. Rules are verified {specification.latest_year} technical specification rules
+            only; they are not 2026/27 rules. No 2026/27 technical metric specification was found as of 20 December 2026.
           </p>
         </div>
 
@@ -328,6 +338,51 @@ export function NoFReferencePage() {
           </section>
         ))}
       </section>
+
+      {icbMapping ? (
+        <section className="nofp-section" aria-labelledby="nofp-icb-source-title">
+          <div className="nofp-section-head">
+            <div>
+              <p className="eyebrow">ICB source · separate file</p>
+              <h2 id="nofp-icb-source-title">ICB mapping for trusts with no ICB in the atlas directory</h2>
+            </div>
+            <p className="nofp-note">Kept as its own source file, separate from the NOF extract and the atlas directory.</p>
+          </div>
+          <div className="nofp-panel">
+            <p>
+              <strong>{icbMapping.source.name}.</strong> URL:{' '}
+              <ExternalLink href={icbMapping.source.url}>{icbMapping.source.url}</ExternalLink>. Fetched{' '}
+              {formatPublishedDate(icbMapping.source.fetched)}. Exact bytes kept at <code>{icbMapping.source.raw_file}</code>{' '}
+              with SHA-256 <code className="nofp-sha">{icbMapping.source.sha256}</code>. Report specification:{' '}
+              <ExternalLink href={icbMapping.source.catalogue_url}>ODS Reference Data Catalogue</ExternalLink>.
+            </p>
+            <p>
+              This report gives ICB, postcode and town for:{' '}
+              {Object.values(icbMapping.mapping).map((entry, position, list) => (
+                <span key={entry.code}>
+                  <strong>{entry.code}</strong> → {entry.icb_name} ({entry.icb}), postcode {entry.postcode ?? 'not given'}, town{' '}
+                  {entry.town ?? 'not given'}
+                  {position < list.length - 1 ? '; ' : '.'}
+                </span>
+              ))}{' '}
+              It has no latitude or longitude, so these trusts have no map position. No ICB or coordinate is inferred where the
+              source is silent.
+            </p>
+            {icbMapping.not_mapped.length > 0 ? (
+              <p>
+                Not mapped from this source:{' '}
+                {icbMapping.not_mapped.map((item) => `${item.code} (${item.reason})`).join('; ')}.
+              </p>
+            ) : null}
+            <p className="nofp-note">
+              ICB for the other {icbAtlasCount} atlas trusts comes from the atlas directory, built from the NHS England ODS trust
+              reference report (etr): <ExternalLink href={icbMapping.atlas_directory_source.url}>{icbMapping.atlas_directory_source.url}</ExternalLink>.
+              The NOF published CSVs do not contain ICB. The separate mapping file is{' '}
+              <code>samples/public/data/icb-mapping.json</code>; its raw source is <code>samples/ods/ect.csv</code>.
+            </p>
+          </div>
+        </section>
+      ) : null}
 
       <section className="nofp-panel" aria-label="Reference links">
         <h2>Read next</h2>

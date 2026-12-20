@@ -21,6 +21,7 @@ import {
   formatPublishedDate,
   formatScore,
   formatSigned,
+  icbSourceSummary,
   metricValueForMeasure,
   providerMap,
   type ActiveFilter,
@@ -50,7 +51,8 @@ function TrustCell({ meta, code }: { meta: NoFPublishedProviderMeta | undefined;
         {meta ? ` · ${meta.type_label}` : ''}
       </span>
       <span className="nofp-sub">
-        {meta?.region ?? 'Region not held'} · {meta?.icb_name ?? 'ICB not held in atlas directory'}
+        {meta?.region ?? 'Region not held'} · {meta?.icb_name ?? 'ICB not held in any source'}
+        {meta?.icb_source === 'ods_care_trusts_ect' ? ' · ICB source: ODS care trusts report (ect)' : ''}
       </span>
       {meta && !meta.in_latest ? <span className="nofp-sub nofp-sub--flag">Latest published: {meta.latest_label} (not in Q2)</span> : null}
     </th>
@@ -412,8 +414,8 @@ export function NoFRankingsPage() {
           </p>
           <RuleBlock rule={metric.rule} />
           <p className="nofp-note">
-            The threshold shown is the verified 2025/26 specification rule, not a 2026/27 threshold. No 2026/27 technical
-            metric specification was found. <Link to="/nof/reference">See all thresholds and sources →</Link>
+            The rule shown is the verified 2025/26 technical specification rule, not the 2026/27 rule. No 2026/27 technical
+            metric specification was found as of 20 December 2026. <Link to="/nof/reference">See all thresholds and sources →</Link>
           </p>
         </div>
       )}
@@ -654,8 +656,8 @@ export function NoFRankingsPage() {
             </div>
             <p className="nofp-note">
               Built from the {sortedCodes.length} trusts shown after filters and search. A simple unweighted mean of the
-              published trust figures in this view. It is not an NHS England published aggregate. ICB membership comes from
-              the atlas directory because the NOF CSVs do not publish ICB.
+              published trust figures in this view. It is not an NHS England published aggregate. {icbSourceSummary(index)} The
+              NOF CSVs do not publish ICB.
               {tab === 'metric'
                 ? ` This breakdown uses the ${breakdownMeasure === 'score' || !metric?.has_value ? 'published score' : 'published trust values'}.`
                 : ''}
@@ -681,7 +683,7 @@ export function NoFRankingsPage() {
             valueLabel={valueLabel}
             meanLabel={meanLabel}
             formatValue={showSegments ? formatMeanValue : formatRangeValue}
-            caption={`Simple unweighted ${meanLabel.toLowerCase()} of the published trust figures shown, by ICB using atlas directory membership. Not an official NHS England aggregate.`}
+            caption={`Simple unweighted ${meanLabel.toLowerCase()} of the published trust figures shown, by ICB using the atlas directory and the ODS care trusts report (ect) for trusts without an atlas-directory ICB. Not an official NHS England aggregate.`}
           />
         </section>
       )}

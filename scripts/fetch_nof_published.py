@@ -39,6 +39,8 @@ CACHE = ROOT / "data" / "cache" / "nof-published"
 OUT = ROOT / "samples" / "public" / "data" / "nof-published"
 WEB_OUT = ROOT / "web" / "public" / "data" / "nof-published"
 ATLAS_INDEX = ROOT / "samples" / "public" / "data" / "index.json"
+ICB_MAPPING_INDEX = ROOT / "samples" / "public" / "data" / "icb-mapping.json"
+ODS_ETR_URL = "https://www.odsdatasearchandexport.nhs.uk/api/getReport?report=etr"
 
 TODAY = "2026-12-20"
 USER_AGENT = "nhs-provider-atlas/1.0 (manual NOF published extract; +https://github.com/dirtymangotini-byte/nhs-provider-atlas)"
@@ -495,6 +497,23 @@ def main() -> int:
     registry, comparison_rows = load_derivation(derivation_dir)
     atlas = json.loads(ATLAS_INDEX.read_text(encoding="utf-8"))
     atlas_by_code = {str(t["code"]).upper(): t for t in atlas["trusts"]}
+
+    # Separate canonical ICB mapping for atlas trusts with no ICB in the atlas
+    # directory (TAD, TAH, TAJ). Its raw source and SHA-256 are checked here so
+    # the NOF extract never uses an unverified fallback file.
+    icb_mapping_payload: dict[str, Any] | None = None
+    icb_mapping_source: dict[str, Any] = {}
+    icb_mapping_entries: dict[str, dict[str, Any]] = {}
+    if ICB_MAPPING_INDEX.exists():
+        icb_mapping_payload = json.loads(ICB_MAPPING_INDEX.read_text(encoding="utf-8"))
+        icb_mapping_source = icb_mapping_payload.get("source") or {}
+        raw_rel = icb_mapping_source.get("raw_file")
+        raw_path = ROOT / raw_rel if raw_rel else None
+        if raw_path is None or not raw_path.exists():
+            raise SystemExit(f"ICB mapping raw source file missing: {raw_path}")
+        if sha256(raw_path.read_bytes()) != icb_mapping_source.get("sha256"):
+            raise SystemExit(f"ICB mapping SHA-256 does not match {raw_path}")
+        icb_mapping_entries = icb_mapping_payload.get("mapping") or {}
 
     sources: list[dict[str, Any]] = []
     csv_by_file: dict[tuple[str, str, str], list[dict[str, str]]] = {}
@@ -1201,6 +1220,8 @@ def main() -> int:
     missing_q2 = set(missing_from_latest)
     unmapped_codes: list[str] = []
     no_icb_codes: list[str] = []
+    icb_fallback_codes: list[str] = []
+    icb_source_counts: Counter[str] = Counter()
     for code in all_league_codes:
         if code not in atlas_by_code:
             continue
@@ -1232,12 +1253,49 @@ def main() -> int:
         latest_group = latest.get("trust_type_group") or type_group(latest.get("trust_type", ""))
         icb = atlas_trust.get("icb")
         icb_name = atlas_trust.get("icb_name")
+        postcode = atlas_trust.get("postcode")
+        town = atlas_trust.get("town")
+        icb_source: str | None = None
+        icb_source_label: str | None = None
+        icb_source_url: str | None = None
+        icb_source_sha256: str | None = None
+        icb_source_fetched: str | None = None
+        location_source: str | None = None
+        location_source_label: str | None = None
+        if icb and icb_name:
+            icb_source = "atlas_directory"
+            icb_source_label = "Atlas directory (NHS England ODS trust reference report etr)"
+            icb_source_url = ODS_ETR_URL
+            location_source = "atlas_directory"
+            location_source_label = "Atlas directory (postcode coordinates)"
+        else:
+            fallback = icb_mapping_entries.get(code) or {}
+            if fallback.get("icb") and fallback.get("icb_name"):
+                icb = fallback["icb"]
+                icb_name = fallback["icb_name"]
+                postcode = postcode or fallback.get("postcode")
+                town = town or fallback.get("town")
+                icb_source = "ods_care_trusts_ect"
+                icb_source_label = "NHS England ODS care trusts report (ect)"
+                icb_source_url = icb_mapping_source.get("url")
+                icb_source_sha256 = icb_mapping_source.get("sha256")
+                icb_source_fetched = icb_mapping_source.get("fetched")
+                location_source = "ods_care_trusts_ect"
+                location_source_label = (
+                    "NHS England ODS care trusts report (ect); postcode and town only, no coordinates in the source"
+                )
+                icb_fallback_codes.append(code)
+        if location_source is None and (postcode or town):
+            location_source = "atlas_directory"
+            location_source_label = "Atlas directory"
         lat = atlas_trust.get("lat")
         lon = atlas_trust.get("lon")
         if lat is None or lon is None:
             unmapped_codes.append(code)
         if not icb or not icb_name:
             no_icb_codes.append(code)
+        else:
+            icb_source_counts[icb_source or "unrecorded"] += 1
         notes: list[str] = []
         if code in missing_q2:
             notes.append(
@@ -1253,8 +1311,15 @@ def main() -> int:
             "region": next((h_league["region"] for h_league in [league[latest["quarter"]][code]] if h_league), None),
             "icb": icb,
             "icb_name": icb_name,
-            "postcode": atlas_trust.get("postcode"),
-            "town": atlas_trust.get("town"),
+            "icb_source": icb_source,
+            "icb_source_label": icb_source_label,
+            "icb_source_url": icb_source_url,
+            "icb_source_sha256": icb_source_sha256,
+            "icb_source_fetched": icb_source_fetched,
+            "location_source": location_source,
+            "location_source_label": location_source_label,
+            "postcode": postcode,
+            "town": town,
             "lat": lat,
             "lon": lon,
             "latest_quarter": latest["quarter"],
@@ -1298,8 +1363,15 @@ def main() -> int:
             "region": provider_meta["region"],
             "icb": icb,
             "icb_name": icb_name,
-            "postcode": atlas_trust.get("postcode"),
-            "town": atlas_trust.get("town"),
+            "icb_source": icb_source,
+            "icb_source_label": icb_source_label,
+            "icb_source_url": icb_source_url,
+            "icb_source_sha256": icb_source_sha256,
+            "icb_source_fetched": icb_source_fetched,
+            "location_source": location_source,
+            "location_source_label": location_source_label,
+            "postcode": postcode,
+            "town": town,
             "lat": lat,
             "lon": lon,
             "atlas_provider_type": atlas_trust.get("provider_type"),
@@ -1625,6 +1697,7 @@ def main() -> int:
             f"Q2 2026/27 data files hold {len(current_metric_rows)} metric rows per provider in total: {sum(1 for r in current_metric_rows if r['value_published'])} value rows and {sum(1 for r in current_metric_rows if r['score_code'] and not r['value_published'])} score-only rows. Distinct score codes: {len({r['score_code'] for r in current_metric_rows if r['score_code']})}.",
             f"All distinct published OF codes across the six quarters: {len(catalog_codes)}.",
             f"Q1 2026/27 league table versus Q1 rows in the Q2 2026/27 data file: average score and segment checked for every provider; see restatement_check.",
+            f"ICB source check: {icb_source_counts.get('atlas_directory', 0)} trusts map ICB from the atlas directory (ODS trust reference report etr); {len(icb_fallback_codes)} trusts ({', '.join(sorted(icb_fallback_codes)) or 'none'}) map ICB from the separate ODS care trusts report (ect), SHA-256 {icb_mapping_source.get('sha256') or 'not held'}; {len(no_icb_codes)} trusts have no ICB source.",
         ],
         "restatement_check": {
             "description": "Every Q1 2026/27 row in the Q1 2026/27 data files compared with the Q1 2026/27 rows inside the Q2 2026/27 data files, including domain and summary rows. The provider page shows Q1 metrics from the Q1 2026/27 file.",
@@ -1640,10 +1713,12 @@ def main() -> int:
         },
         "unmapped_codes": sorted(unmapped_codes),
         "no_icb_codes": sorted(no_icb_codes),
+        "icb_fallback_codes": sorted(icb_fallback_codes),
+        "icb_source_counts": dict(icb_source_counts),
         "notes": [
             "Q2 2026/27 was published on 15 December 2026 and covers 201 providers. RVJ (North Bristol NHS Trust) was in the Q1 2026/27 table (202 providers) but not Q2: NHS England's Q2 2026/27 segmentation summary says North Bristol NHS Trust merged into Bristol NHS Foundation Trust (RA7) at the start of the quarter. RA7 was named University Hospitals Bristol and Weston NHS Foundation Trust in Q1 and Bristol NHS Foundation Trust in Q2.",
             "Three providers in the 2025/26 league tables are not in the atlas directory: RNK, RY2 and RYV. They are excluded from the atlas provider list, but their 2025/26 data remain in the published source files.",
-            "Provider region comes from the published league table. ICB, postcode, town and coordinates come from the atlas directory because the NOF CSVs do not publish ICB. Three atlas providers lack coordinates and ICB (TAD, TAH, TAJ), so they are not mapped and are grouped as not placed in ICB breakdowns.",
+            "Provider region comes from the published league table; the NOF CSVs do not publish ICB or coordinates. ICB for 199 atlas trusts comes from the atlas directory, which uses the NHS England ODS trust reference report (etr). ICB for TAD, TAH and TAJ comes from the separate NHS England ODS care trusts report (ect), recorded with its URL and SHA-256 in samples/public/data/icb-mapping.json. That report also gives their postcode and town, but it has no coordinates, so TAD, TAH and TAJ stay off the map and are never given an inferred position.",
             "2025/26 and 2026/27 are different models: 2025/26 had five domains and quartile segments; 2026/27 has six domains and fixed thresholds. Domain labels and codes differ. Compare within a year, not across the methodology change.",
             "Q1 2025/26 league and data files have no Quarter column; rows are labelled Q1 2025/26 from the file's Reporting_date field and the published metadata page.",
             "Q1 2026/27 files used are the v3 versions published from the October 2026 upload folder. The Q1 2026/27 metadata page was last updated on 10 December 2026. The Q2 2026/27 file restates the same Q1 rows: see restatement_check.",
@@ -1661,6 +1736,8 @@ def main() -> int:
             "metadata_url": QWEEK[CURRENT_Q]["metadata_url"],
             "methodology_url": METHOD_2026_27_URL,
             "technical_specification_2025_26_url": SPEC_2025_26_URL,
+            "atlas_directory_source_url": ODS_ETR_URL,
+            "icb_mapping_file": "/data/icb-mapping.json",
             "published": QWEEK[CURRENT_Q]["published"],
             "licence": "Open Government Licence v3.0 (NHS England published data). Check the source page for the exact terms.",
             "note": "This extract is assembled from NHS England's own published quarterly CSVs. It is separate from the atlas's independently derived NOF layer.",
@@ -1693,6 +1770,7 @@ def main() -> int:
         "providers": providers_meta,
         "movers": movers,
         "data_quality": data_quality,
+        "icb_mapping": icb_mapping_payload,
         "sources": sources,
     }
 

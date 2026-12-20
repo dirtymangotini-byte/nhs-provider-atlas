@@ -205,7 +205,10 @@ export function NoFComparePage() {
                   {provider.published_trust_subtype ? ` (${provider.published_trust_subtype})` : ''} ·{' '}
                   {provider.region ?? 'Region not held'}
                 </p>
-                <p className="nofp-fine">{provider.icb_name ?? 'ICB not held in atlas directory'}</p>
+                <p className="nofp-fine">
+                  {provider.icb_name ?? 'ICB not held in any source'}
+                  {provider.icb_source === 'ods_care_trusts_ect' ? ' · ICB source: NHS England ODS care trusts report (ect)' : ''}
+                </p>
                 {!provider.metrics['2026-27-Q2'] ? (
                   <p className="nofp-sub nofp-sub--flag">Latest published quarter: {provider.latest_label} (not in Q2 2026/27)</p>
                 ) : null}

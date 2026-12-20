@@ -72,7 +72,7 @@ export function NoFAboutPage() {
             <li>A page for every published trust: overall position, six domains, every published metric with its threshold and source, and six quarters of movement.</li>
             <li>Trust comparison on overall position, domain scores and every published metric.</li>
             <li>A plain verification page: 3 of 154 published codes derived and matched, 151 not verified, with reasons.</li>
-            <li>Every threshold labelled by year, and every source file recorded with its URL and SHA-256.</li>
+            <li>Every threshold labelled by year, with scoring rules labelled 2025/26 and not shown as 2026/27 rules; every source file recorded with its URL and SHA-256, plus the separate ICB source file.</li>
           </ul>
           <p className="nofp-note">
             NHS England&apos;s own NOF dashboard at data.england.nhs.uk offers the official overview, league table, compare,
@@ -98,8 +98,8 @@ export function NoFAboutPage() {
             <p>
               As of 20 December 2026 no 2026/27 technical metric specification was found on england.nhs.uk. The latest
               published specification is {index.thresholds.technical_specification.latest_year}. Rules from it are labelled
-              2025/26 and are not presented as 2026/27 thresholds. Metrics with no verified rule show &ldquo;threshold not
-              published&rdquo;.
+              2025/26 and are not presented as 2026/27 rules. Metrics with no verified rule show &ldquo;no scoring rule
+              verified&rdquo;. The 2026/27 fixed segment thresholds come from the 2026/27 methodology manual.
             </p>
             <p className="nofp-fine">
               <ExternalLink href={index.source.technical_specification_2025_26_url}>Technical metric specification 2025/26</ExternalLink>
@@ -128,13 +128,30 @@ export function NoFAboutPage() {
             </p>
           </article>
           <article className="nofp-limit-card">
-            <h3>Three atlas trusts have no map position or ICB</h3>
+            <h3>Three atlas trusts have no map position; ICB from the ODS care trusts report</h3>
             <p>
-              {quality.unmapped_codes.length} trusts ({quality.unmapped_codes.join(', ')}) have no coordinates or ICB in the
-              atlas directory, so they are not on the map and appear as &ldquo;ICB not held&rdquo; in ICB breakdowns. The
-              published NOF CSVs do not contain coordinates or ICB; region comes from the league table and ICB from the atlas
-              directory.
+              {quality.unmapped_codes.length} trusts ({quality.unmapped_codes.join(', ')}) have no coordinates in the atlas
+              directory, so they are not on the map. The published NOF CSVs do not contain ICB or coordinates. ICB for the other{' '}
+              {quality.icb_source_counts?.atlas_directory ?? 199} trusts comes from the atlas directory, built from the NHS
+              England ODS trust reference report (etr). ICB for TAD, TAH and TAJ comes from the separate NHS England ODS care
+              trusts report (ect).
             </p>
+            {index.icb_mapping ? (
+              <>
+                <p className="nofp-fine">
+                  {Object.values(index.icb_mapping.mapping)
+                    .map((entry) => `${entry.code} → ${entry.icb_name} (${entry.icb})`)
+                    .join('; ')}
+                  . The same report gives postcode and town. It has no coordinates, so these trusts stay off the map.
+                </p>
+                <p className="nofp-fine">
+                  <ExternalLink href={index.icb_mapping.source.url}>ODS care trusts report (ect)</ExternalLink>, fetched{' '}
+                  {formatPublishedDate(index.icb_mapping.source.fetched)}, bytes at <code>{index.icb_mapping.source.raw_file}</code>,
+                  SHA-256 <code className="nofp-sha">{index.icb_mapping.source.sha256}</code>. Kept in its own file, separate
+                  from the NOF extract and the atlas directory. No ICB or map position is inferred where a source is silent.
+                </p>
+              </>
+            ) : null}
           </article>
           <article className="nofp-limit-card">
             <h3>Three 2025/26 providers are outside the atlas directory</h3>
@@ -257,8 +274,15 @@ export function NoFAboutPage() {
             <ExternalLink href={index.source.technical_specification_2025_26_url}>
               NHS Oversight Framework technical metric specification document – 2025/26
             </ExternalLink>{' '}
-            for the scoring rules labelled 2025/26.
+            for the scoring rules labelled 2025/26. No 2026/27 technical metric specification was found as of 20 December 2026.
           </li>
+          {index.icb_mapping ? (
+            <li>
+              <ExternalLink href={index.icb_mapping.source.url}>NHS England ODS care trusts report (ect)</ExternalLink> for the
+              ICB, postcode and town of {(index.icb_mapping.trusts_without_icb_in_atlas ?? []).join(', ')}, kept as its own source
+              file with URL and SHA-256. It has no coordinates.
+            </li>
+          ) : null}
           <li>
             <ExternalLink href="https://data.england.nhs.uk/nhs-oversight-framework/">NHS England&apos;s own NOF dashboard</ExternalLink>{' '}
             for the official published views.

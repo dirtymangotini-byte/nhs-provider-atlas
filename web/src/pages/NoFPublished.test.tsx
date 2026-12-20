@@ -181,7 +181,7 @@ describe('NOF published rankings', () => {
 
     fireEvent.change(screen.getByLabelText('ICB'), { target: { value: 'QOP' } });
     expect(screen.getByRole('button', { name: /Remove filter ICB:/ })).toBeInTheDocument();
-    expect(screen.getByText(/ICB membership comes from/)).toBeInTheDocument();
+    expect(screen.getByText(/ICB comes from the atlas directory \(NHS England ODS trust reference report etr\) for 199 trusts and from the NHS England ODS care trusts report \(ect\) for TAD, TAH, TAJ/)).toBeInTheDocument();
   });
 });
 
@@ -199,7 +199,8 @@ describe('NOF published provider page', () => {
     expect(screen.getByRole('heading', { name: 'Effectiveness of care and population health' })).toBeInTheDocument();
     expect(document.querySelectorAll('.nofp-bar-col')).toHaveLength(6);
     expect(document.querySelectorAll('.nofp-metric-card')).toHaveLength(37);
-    expect(screen.getAllByText(/2025\/26 spec · OF0003/).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/2025\/26 technical specification rule · not the 2026\/27 rule · spec OF0003/).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/No 2026\/27 technical metric specification was found as of 20 December 2026\./).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText(/Atlas derivation check:/).length).toBeGreaterThanOrEqual(2);
     expect(screen.getByText('Showing 37 of 37 metric rows. Q1 2026/27 values come from the Q1 2026/27 published file.')).toBeInTheDocument();
     // Like-for-like checks against the mocked atlas layer.
@@ -217,6 +218,16 @@ describe('NOF published provider page', () => {
     fireEvent.change(screen.getByLabelText("Search this trust's metrics"), { target: { value: 'OF0003' } });
     expect(document.querySelectorAll('.nofp-metric-card')).toHaveLength(1);
     expect(screen.getByText(/Percentage of cases where a patient is waiting more than 52 weeks/)).toBeInTheDocument();
+  });
+
+  it('shows the ODS care trusts source for TAD ICB, postcode and missing coordinates', async () => {
+    renderAt('/nof/providers/TAD', '/nof/providers/:code', <NoFProviderPage />);
+    expect(await screen.findByRole('heading', { name: 'Bradford District Care NHS Foundation Trust' })).toBeInTheDocument();
+    expect(screen.getAllByText(/NHS West Yorkshire Integrated Care Board/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/NHS England ODS care trusts report \(ect\)/).length).toBeGreaterThan(0);
+    expect(screen.getByText(/BD18 3LD/)).toBeInTheDocument();
+    expect(screen.getByText(/The source has no coordinates, so this trust is not on the map\./)).toBeInTheDocument();
+    expect(screen.getByText(/Source file SHA-256:/)).toBeInTheDocument();
   });
 
   it('shows the merger note and Q1 metrics for RVJ', async () => {
@@ -297,6 +308,9 @@ describe('NOF published compare, providers, verification, reference and about', 
     expect(screen.getByText('2.34 to 2.77')).toBeInTheDocument();
     expect(screen.getByText('Above 2.77')).toBeInTheDocument();
     expect(screen.getAllByText(/No 2026\/27 technical metric specification was found/).length).toBeGreaterThan(0);
+    expect(screen.getByText(/Scoring rules on these pages are 2025\/26 rules, not 2026\/27 rules\./)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'ICB mapping for trusts with no ICB in the atlas directory' })).toBeInTheDocument();
+    expect(screen.getByText(/It has no latitude or longitude, so these trusts have no map position/)).toBeInTheDocument();
     expect(document.querySelectorAll('.nofp-ref-card')).toHaveLength(154);
     const sourceRows = document.querySelectorAll('.nofp-source-table tbody tr');
     expect(sourceRows).toHaveLength(36);
@@ -317,9 +331,12 @@ describe('NOF published compare, providers, verification, reference and about', 
     expect(screen.getByText(/scripts\/fetch_nof_published\.py/)).toBeInTheDocument();
     expect(screen.getByText(/Kept out of scheduled runs/)).toBeInTheDocument();
     expect(screen.getAllByText(/RVJ \(North Bristol NHS Trust\)/).length).toBeGreaterThan(0);
-    const unmappedHeading = screen.getByRole('heading', { name: 'Three atlas trusts have no map position or ICB' });
+    const unmappedHeading = screen.getByRole('heading', { name: 'Three atlas trusts have no map position; ICB from the ODS care trusts report' });
     expect(unmappedHeading).toBeInTheDocument();
-    expect(unmappedHeading.closest('article')?.textContent).toContain('TAD, TAH, TAJ');
+    const card = unmappedHeading.closest('article')?.textContent ?? '';
+    expect(card).toContain('TAD, TAH, TAJ');
+    expect(card).toContain('NHS West Yorkshire Integrated Care Board (QWO)');
+    expect(card).toContain('samples/ods/ect.csv');
   });
 });
 

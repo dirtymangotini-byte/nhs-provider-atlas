@@ -17,7 +17,7 @@ import type {
   NoFPublishedProviderMetricQuarter,
   NoFPublishedSource,
 } from '../api/types';
-import { RuleBlock, SegmentBadge, SegmentSwatch, SourceNote } from '../components/NoFPublishedBits';
+import { ExternalLink, RuleBlock, SegmentBadge, SegmentSwatch, SourceNote } from '../components/NoFPublishedBits';
 import { NoFError, NoFLoading, NoFPage } from '../components/NoFPublishedNav';
 import {
   compareAverageToAtlas,
@@ -341,7 +341,7 @@ export function NoFProviderPage() {
         <p className="nofp-meta-line">
           {provider.code} · {provider.type_label}
           {provider.published_trust_subtype ? ` (${provider.published_trust_subtype})` : ''} ·{' '}
-          {provider.region ?? 'Region not held'} · {provider.icb_name ?? 'ICB not held in atlas directory'}
+          {provider.region ?? 'Region not held'} · {provider.icb_name ?? 'ICB not held in any source'}
         </p>
         {provider.name_history.length > 0 && (
           <p className="nofp-note">
@@ -428,6 +428,49 @@ export function NoFProviderPage() {
           All trusts in segment {latest.segment ?? '—'}
         </Link>
       </p>
+
+      <section className="nofp-panel" aria-label="ICB and location source">
+        <p className="eyebrow">ICB and location source</p>
+        {provider.icb ? (
+          <>
+            <p>
+              <strong>ICB:</strong> {provider.icb_name} ({provider.icb}). Source: {provider.icb_source_label ?? 'not recorded'}
+              {provider.icb_source_url ? (
+                <>
+                  {' '}
+                  · <ExternalLink href={provider.icb_source_url}>{provider.icb_source_url}</ExternalLink>
+                </>
+              ) : null}
+              {provider.icb_source_fetched ? ` · fetched ${formatPublishedDate(provider.icb_source_fetched)}` : ''}.
+            </p>
+            {provider.icb_source_sha256 ? (
+              <p className="nofp-fine">
+                Source file SHA-256: <code className="nofp-sha">{provider.icb_source_sha256}</code>
+              </p>
+            ) : null}
+          </>
+        ) : (
+          <p>
+            <strong>ICB:</strong> not held in any source.
+          </p>
+        )}
+        <p>
+          <strong>Postcode and town:</strong> {provider.postcode ?? 'not held'}
+          {provider.town ? ` (${provider.town})` : ''} · source:{' '}
+          {provider.location_source_label ?? (provider.postcode ? 'Atlas directory' : 'not held')}.
+          {provider.lat !== null && provider.lon !== null
+            ? ' Map position uses atlas directory postcode coordinates.'
+            : ' The source has no coordinates, so this trust is not on the map.'}
+        </p>
+        <p className="nofp-fine">
+          ICB for {index.data_quality.icb_source_counts?.atlas_directory ?? 199} atlas trusts comes from the atlas directory,
+          built from the NHS England ODS trust reference report (etr). ICB for{' '}
+          {(index.data_quality.icb_fallback_codes ?? []).join(', ') || 'any other trust'} comes from the separate NHS England
+          ODS care trusts report (ect), recorded in its own source file with URL and SHA-256. The ODS ect report gives
+          postcode and town but no coordinates. The NOF published CSVs do not publish ICB. No ICB or map position is inferred
+          where a source is silent.
+        </p>
+      </section>
 
       <section className="nofp-section" aria-labelledby="nofp-domains-title">
         <div className="nofp-section-head">
@@ -579,6 +622,12 @@ export function NoFProviderPage() {
           </p>
         </div>
 
+        <p className="nofp-alert">
+          <strong>Scoring rules here are 2025/26, not 2026/27.</strong> Every rule block below is from the NHS Oversight Framework
+          technical metric specification document – 2025/26. No 2026/27 technical metric specification was found as of 20
+          December 2026.
+        </p>
+
         <div className="nofp-controls">
           <div className="nofp-controls-row">
             <div className="nofp-field nofp-field--search">
@@ -650,9 +699,9 @@ export function NoFProviderPage() {
           <p className="nofp-note">No published metric rows are held for this trust.</p>
         )}
         <p className="nofp-note">
-          Thresholds shown are verified rules from the 2025/26 technical metric specification, labelled 2025/26. No 2026/27
-          technical metric specification was found as of 20 December 2026. Where no rule was verified, the threshold is shown
-          as not published. <Link to="/nof/reference">Full metric reference and sources →</Link>
+          Thresholds shown are verified rules from the 2025/26 technical metric specification, labelled 2025/26 and not
+          presented as 2026/27 rules. No 2026/27 technical metric specification was found as of 20 December 2026. Where no rule
+          was verified, the threshold is shown as not published. <Link to="/nof/reference">Full metric reference and sources →</Link>
         </p>
       </section>
 

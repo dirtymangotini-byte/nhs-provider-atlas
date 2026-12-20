@@ -104,6 +104,10 @@ export const CHANGELOG: ChangelogEntry[] = [
     version: '1.26',
     text: 'NHS Oversight Framework rebuild: a separate published extract from NHS England’s quarterly NOF CSVs (six published quarters, 36 checksummed source files), with an overview map coloured by published segment, rankings by overall league table, domain and any published metric with add-and-remove filters and region/ICB breakdowns, a page for every trust with every published metric, threshold and source, compare across overall position, domains and all published metrics, a plain verification page (3 of 154 codes derived and matched, 151 not verified), and a reference page for thresholds, codes and sources. The manual rebuild stays out of scheduled runs.',
   },
+  {
+    version: '1.26.1',
+    text: 'NOF clarity and ICB mapping: every metric scoring rule is labelled as the 2025/26 technical specification rule, not the 2026/27 rule, with a line stating that no 2026/27 technical metric specification was found as of 20 December 2026. ICB for TAD, TAH and TAJ comes from a separate checksummed NHS England ODS care trusts report (ect) source file, with postcode and town from the same report and no coordinates, so those trusts stay off the map.',
+  },
 ];
 
 export function buildDateLabel(iso: string): string {

@@ -79,13 +79,23 @@ test.describe('published NOF pages at 390px', () => {
     await expect(page.locator('.nofp-domain-card')).toHaveCount(6);
     await expect(page.locator('.nofp-bar-col')).toHaveCount(6);
     await expect(page.locator('.nofp-metric-card')).toHaveCount(37);
-    await expect(page.getByText(/2025\/26 spec · OF0003/).first()).toBeVisible();
+    await expect(page.getByText(/2025\/26 technical specification rule · not the 2026\/27 rule · spec OF0003/).first()).toBeVisible();
+    await expect(page.getByText(/No 2026\/27 technical metric specification was found as of 20 December 2026\./).first()).toBeVisible();
     await expect(page.getByText(/Atlas derivation check:/).first()).toBeVisible();
     await expectNoOverflow(page);
 
     await page.locator('#nofp-metric-search').fill('OF0003');
     await expect(page.locator('.nofp-metric-card')).toHaveCount(1);
     await expect(page.getByText(/Below the 1% target scores 1.00|Percentage of cases where a patient is waiting more than 52 weeks/).first()).toBeVisible();
+
+    await page.goto('/#/nof/providers/TAD');
+    await expect(page.getByRole('heading', { name: 'Bradford District Care NHS Foundation Trust' })).toBeVisible();
+    const icbPanel = page.getByRole('region', { name: 'ICB and location source' });
+    await expect(icbPanel).toContainText('NHS West Yorkshire Integrated Care Board (QWO)');
+    await expect(icbPanel).toContainText('NHS England ODS care trusts report (ect)');
+    await expect(icbPanel).toContainText('The source has no coordinates, so this trust is not on the map.');
+    await expect(icbPanel).toContainText('BD18 3LD');
+    await expectNoOverflow(page);
 
     await page.goto('/#/nof/providers/RVJ');
     await expect(page.getByRole('heading', { name: 'North Bristol NHS Trust' })).toBeVisible();
@@ -153,7 +163,7 @@ test.describe('published NOF pages at 390px', () => {
     await page.locator('#nofp-ref-search').fill('OF0003');
     await expect(page.locator('.nofp-ref-card')).toHaveCount(1);
     await expect(page.getByText(/Below the 1% target scores 1.00/)).toBeVisible();
-    await expect(page.getByText(/2025\/26 spec · OF0003/)).toBeVisible();
+    await expect(page.getByText(/2025\/26 technical specification rule · not the 2026\/27 rule · spec OF0003/)).toBeVisible();
     await expectNoOverflow(page);
   });
 
@@ -162,7 +172,7 @@ test.describe('published NOF pages at 390px', () => {
     await expect(page.getByRole('heading', { name: "NHS England's published NOF extract, kept honest." })).toBeVisible();
     await expect(page.getByText(/13,716 Q1 rows/)).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Kept out of scheduled runs' })).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Three atlas trusts have no map position or ICB' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Three atlas trusts have no map position; ICB from the ODS care trusts report' })).toBeVisible();
     await expectNoOverflow(page);
   });
 

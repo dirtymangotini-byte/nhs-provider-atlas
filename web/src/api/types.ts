@@ -1832,6 +1832,13 @@ export type NoFPublishedProviderMeta = {
   region: string | null;
   icb: string | null;
   icb_name: string | null;
+  icb_source: string | null;
+  icb_source_label: string | null;
+  icb_source_url: string | null;
+  icb_source_sha256: string | null;
+  icb_source_fetched: string | null;
+  location_source: string | null;
+  location_source_label: string | null;
   postcode: string | null;
   town: string | null;
   lat: number | null;
@@ -1933,6 +1940,8 @@ export type NoFPublishedDataQuality = {
   };
   unmapped_codes: string[];
   no_icb_codes: string[];
+  icb_fallback_codes: string[];
+  icb_source_counts: Record<string, number>;
   notes: string[];
 };
 
@@ -1955,6 +1964,52 @@ export type NoFPublishedCounts = {
   current_metric_rows_total: number;
 };
 
+export type NoFPublishedIcbMappingEntry = {
+  code: string;
+  name: string;
+  atlas_name: string;
+  icb: string;
+  icb_name: string;
+  postcode: string | null;
+  town: string | null;
+  address: string[];
+  open_date: string | null;
+  region_code: string | null;
+  gor_code: string | null;
+  lat: number | null;
+  lon: number | null;
+};
+
+export type NoFPublishedIcbMapping = {
+  generated: string;
+  purpose: string;
+  trusts_without_icb_in_atlas: string[];
+  source: {
+    name: string;
+    publisher: string;
+    url: string;
+    report: string;
+    catalogue_url: string;
+    legacy_page_url: string;
+    fetched: string;
+    retrieved: string;
+    sha256: string;
+    bytes: number;
+    raw_file: string;
+    licence: string;
+    columns: Record<string, string>;
+    note: string;
+  };
+  atlas_directory_source: {
+    name: string;
+    url: string;
+    note: string;
+  };
+  mapping: Record<string, NoFPublishedIcbMappingEntry>;
+  not_mapped: { code: string; name: string; reason: string }[];
+  notes: string[];
+};
+
 export type NoFPublishedIndex = {
   generated: string;
   source: {
@@ -1962,6 +2017,8 @@ export type NoFPublishedIndex = {
     metadata_url: string;
     methodology_url: string;
     technical_specification_2025_26_url: string;
+    atlas_directory_source_url: string;
+    icb_mapping_file: string;
     published: string;
     licence: string;
     note: string;
@@ -1974,6 +2031,7 @@ export type NoFPublishedIndex = {
   providers: NoFPublishedProviderMeta[];
   movers: NoFPublishedMovers;
   data_quality: NoFPublishedDataQuality;
+  icb_mapping: NoFPublishedIcbMapping | null;
   sources: NoFPublishedSource[];
 };
 
@@ -2129,6 +2187,13 @@ export type NoFPublishedProvider = {
   region: string | null;
   icb: string | null;
   icb_name: string | null;
+  icb_source: string | null;
+  icb_source_label: string | null;
+  icb_source_url: string | null;
+  icb_source_sha256: string | null;
+  icb_source_fetched: string | null;
+  location_source: string | null;
+  location_source_label: string | null;
   postcode: string | null;
   town: string | null;
   lat: number | null;

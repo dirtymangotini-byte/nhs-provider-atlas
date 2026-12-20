@@ -23,6 +23,8 @@ export const SEGMENT_TEXT: Record<number, string> = {
 
 export const TYPE_ORDER = ['acute', 'mental_health_community', 'ambulance'];
 
+export const NO_SPEC_2026_27_LINE = 'No 2026/27 technical metric specification was found as of 20 December 2026.';
+
 export function segmentColor(segment: number | null | undefined): string {
   return segment && SEGMENT_COLORS[segment] ? SEGMENT_COLORS[segment] : '#8a857a';
 }
@@ -83,9 +85,20 @@ export function providerMap(index: NoFPublishedIndex): Map<string, NoFPublishedP
 
 export function providerLine(meta: NoFPublishedProviderMeta | undefined): string {
   if (!meta) return '';
-  return [meta.type_label, meta.region ?? 'Region not held', meta.icb_name ?? 'ICB not held in atlas directory']
+  return [meta.type_label, meta.region ?? 'Region not held', meta.icb_name ?? 'ICB not held in any source']
     .filter(Boolean)
     .join(' · ');
+}
+
+export function icbSourceSummary(index: NoFPublishedIndex): string {
+  const fallback = index.data_quality.icb_fallback_codes ?? [];
+  const atlasCount = index.data_quality.icb_source_counts?.atlas_directory;
+  const atlasText =
+    typeof atlasCount === 'number'
+      ? `the atlas directory (NHS England ODS trust reference report etr) for ${atlasCount} trusts`
+      : 'the atlas directory (NHS England ODS trust reference report etr)';
+  if (fallback.length === 0) return `ICB comes from ${atlasText}.`;
+  return `ICB comes from ${atlasText} and from the NHS England ODS care trusts report (ect) for ${fallback.join(', ')}.`;
 }
 
 export function metricRowKey(metric: Pick<NoFPublishedMetricRanking, 'key'>): string {
@@ -123,7 +136,7 @@ export function filterValueLabel(
   providers: Map<string, NoFPublishedProviderMeta>,
 ): string {
   if (field === 'icb') {
-    if (value === '__none__') return 'ICB not held in atlas directory';
+    if (value === '__none__') return 'ICB not held in any source';
     const match = [...providers.values()].find((provider) => provider.icb === value);
     return match?.icb_name ?? value;
   }
@@ -185,7 +198,7 @@ export function filterOptions(
       .map(([value, label]) => ({ value, label }))
       .sort((a, b) => a.label.localeCompare(b.label, 'en-GB'));
     if (index.providers.some((provider) => !provider.icb)) {
-      options.push({ value: '__none__', label: 'ICB not held in atlas directory' });
+      options.push({ value: '__none__', label: 'ICB not held in any source' });
     }
     return options;
   }
@@ -229,7 +242,7 @@ export function buildBreakdown(
       label = meta?.region ?? 'Region not held';
     } else {
       key = meta?.icb ?? '__none__';
-      label = meta?.icb_name ?? 'ICB not held in atlas directory';
+      label = meta?.icb_name ?? 'ICB not held in any source';
       sublabel = meta?.region ?? undefined;
     }
     let group = groups.get(key);

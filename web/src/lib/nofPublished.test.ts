@@ -14,6 +14,7 @@ import {
   formatMetricValue,
   formatPublishedDate,
   formatScore,
+  icbSourceSummary,
   segmentColor,
   shortQuarter,
 } from './nofPublished';
@@ -29,6 +30,13 @@ function provider(code: string, region: string, icb: string | null, type: string
     region,
     icb,
     icb_name: icb ? `ICB ${icb}` : null,
+    icb_source: icb ? 'atlas_directory' : null,
+    icb_source_label: icb ? 'Atlas directory (NHS England ODS trust reference report etr)' : null,
+    icb_source_url: null,
+    icb_source_sha256: null,
+    icb_source_fetched: null,
+    location_source: icb ? 'atlas_directory' : null,
+    location_source_label: null,
     postcode: null,
     town: null,
     lat: null,
@@ -108,7 +116,7 @@ describe('nofPublished helpers', () => {
     expect(byRegion.map((row) => row.key)).toEqual(['London', 'North West']);
 
     const byIcb = buildBreakdown(['AAA', 'BBB', 'CCC', 'DDD'], providers, 'icb', (code) => values[code], (code) => segments[code]);
-    expect(byIcb.find((row) => row.key === '__none__')?.label).toBe('ICB not held in atlas directory');
+    expect(byIcb.find((row) => row.key === '__none__')?.label).toBe('ICB not held in any source');
     expect(byIcb.find((row) => row.key === 'QMF')?.count).toBe(2);
   });
 
@@ -124,6 +132,18 @@ describe('nofPublished helpers', () => {
     expect(filterOptions('type', index).map((option) => option.value)).toEqual(['acute', 'mental_health_community']);
     expect(filterOptions('icb', index).map((option) => option.value)).toEqual(['QMF', 'QOP', '__none__']);
     expect(filterOptions('overall_segment', index).map((option) => option.value)).toEqual(['1', '2', '3', '4']);
+  });
+
+  it('names the ICB source for the atlas directory and the ODS care trusts report', () => {
+    const index = {
+      data_quality: {
+        icb_fallback_codes: ['TAD', 'TAH', 'TAJ'],
+        icb_source_counts: { atlas_directory: 199, ods_care_trusts_ect: 3 },
+      },
+    } as unknown as NoFPublishedIndex;
+    expect(icbSourceSummary(index)).toBe(
+      'ICB comes from the atlas directory (NHS England ODS trust reference report etr) for 199 trusts and from the NHS England ODS care trusts report (ect) for TAD, TAH, TAJ.',
+    );
   });
 
   it('scores average and segment comparisons honestly', () => {
