@@ -100,6 +100,10 @@ export const CHANGELOG: ChangelogEntry[] = [
     version: '1.25',
     text: 'One metric across every provider now covers all 30 provider tables (11,774 metrics) alongside the curated series. It ranks every provider with a value, states the published better direction or labels the list as ordered by value only, shows ties, and lists providers with no value separately. Providers are plotted on a clustered Leaflet map coloured by value with a unit legend and a popup showing name, value, rank and period; providers without coordinates are listed as not mapped. ICB and region breakdowns use each provider’s own recorded membership with the method on the page, flag groups under five providers, list providers that cannot be placed, exclude area totals and never recalculate an England total. Ranking and missing rows can be added to Compare up to eight providers, and the view exports as JSON.',
   },
+  {
+    version: '1.26',
+    text: 'NHS Oversight Framework rebuild: a separate published extract from NHS England’s quarterly NOF CSVs (six published quarters, 36 checksummed source files), with an overview map coloured by published segment, rankings by overall league table, domain and any published metric with add-and-remove filters and region/ICB breakdowns, a page for every trust with every published metric, threshold and source, compare across overall position, domains and all published metrics, a plain verification page (3 of 154 codes derived and matched, 151 not verified), and a reference page for thresholds, codes and sources. The manual rebuild stays out of scheduled runs.',
+  },
 ];
 
 export function buildDateLabel(iso: string): string {

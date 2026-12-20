@@ -164,6 +164,22 @@ export function DataHomePage() {
             </Link>
           </article>
 
+          <article className="gateway-tile gateway-tile--blue">
+            <p className="tile-kicker">NHS Oversight Framework</p>
+            <h3>Published NOF: map, rankings &amp; trust pages</h3>
+            <p>
+              NHS England&apos;s published NOF segments, scores and metrics for 201 trusts in Q2 2026/27. Rank any
+              metric or domain, open one trust&apos;s full published picture, compare trusts, and see what matches the
+              atlas&apos;s independently derived layer.
+            </p>
+            <p className="tile-meta">
+              201 providers in Q2 2026/27 · 6 published quarters · every source file checksummed
+            </p>
+            <Link to="/nof" className="tile-link">
+              Open the NOF pages <span aria-hidden="true">→</span>
+            </Link>
+          </article>
+
           <article className="gateway-tile">
             <p className="tile-kicker">Workforce &amp; activity</p>
             <h3>Workforce &amp; activity</h3>

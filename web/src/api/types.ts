@@ -1742,6 +1742,537 @@ export type NoFTrust = {
   };
 };
 
+/* ---------- NHS England published NOF quarterly CSV extract ---------- */
+
+export type NoFPublishedSource = {
+  id: string;
+  quarter: string;
+  quarter_label: string;
+  kind: 'data' | 'league';
+  provider_type: string;
+  provider_type_label: string;
+  published: string;
+  metadata_url: string;
+  url: string;
+  filename: string;
+  sha256: string;
+  bytes: number;
+  rows_total: number;
+  rows_for_quarter: number;
+  retrieved: string;
+};
+
+export type NoFPublishedRule = {
+  text: string;
+  year: string;
+  spec_code: string;
+  source: string;
+  source_url: string;
+};
+
+export type NoFPublishedMetricKind = 'base' | 'score' | 'domain' | 'summary';
+
+export type NoFPublishedMetric = {
+  code: string;
+  kind: NoFPublishedMetricKind;
+  description: string;
+  domain: string;
+  sub_domain: string | null;
+  units: string | null;
+  quarters: string[];
+  published_in_q2: boolean;
+  published_in_2026_27: boolean;
+  base_code: string | null;
+  score_code: string | null;
+  trust_types: string[];
+  rule: NoFPublishedRule | null;
+  domain_key?: string;
+  domain_role?: string;
+  domain_year?: string;
+  summary_key?: string;
+};
+
+export type NoFPublishedDomainDef = {
+  key: string;
+  label: string;
+  score_code: string;
+  segment_code: string;
+  year: string;
+};
+
+export type NoFPublishedQuarterSummary = {
+  quarter: string;
+  label: string;
+  published: string;
+  metadata_url: string;
+  providers: number;
+  segments: Record<string, number>;
+  by_type: Record<string, { total: number; segments: Record<string, number> }>;
+};
+
+export type NoFPublishedMovement = {
+  from_segment: number;
+  to_segment: number;
+  segment_change: number;
+  direction: 'improved' | 'worsened' | 'unchanged';
+  from_average: number | null;
+  to_average: number | null;
+  average_change: number | null;
+  from_rank: number | null;
+  to_rank: number | null;
+};
+
+export type NoFPublishedProviderMeta = {
+  code: string;
+  name: string;
+  type: string;
+  type_label: string;
+  published_trust_type: string;
+  published_trust_subtype: string | null;
+  region: string | null;
+  icb: string | null;
+  icb_name: string | null;
+  postcode: string | null;
+  town: string | null;
+  lat: number | null;
+  lon: number | null;
+  latest_quarter: string;
+  latest_label: string;
+  in_latest: boolean;
+  segment: number | null;
+  average: number | null;
+  rank: number | null;
+  likely_range: string | null;
+  likely_range_of_rank: string | null;
+  deficit: boolean | null;
+  unadjusted_segment: number | null;
+  override: boolean | null;
+  q1_to_q2: NoFPublishedMovement | null;
+};
+
+export type NoFPublishedMover = {
+  code: string;
+  name: string;
+  type: string;
+  region: string;
+  from_segment: number;
+  to_segment: number;
+  from_average: number | null;
+  to_average: number | null;
+  average_change: number | null;
+  from_rank: number | null;
+  to_rank: number | null;
+  from_q: string;
+  to_q: string;
+};
+
+export type NoFPublishedMovers = {
+  improved: NoFPublishedMover[];
+  worsened: NoFPublishedMover[];
+  unchanged: number;
+  moved: number;
+  new: string[];
+  not_in_latest: string[];
+};
+
+export type NoFPublishedThresholds = {
+  current: {
+    year: string;
+    label: string;
+    method: string;
+    source: string;
+    source_url: string;
+    published: string;
+    segments: { segment: number; rule: string; lower: number | null; upper: number | null }[];
+    financial_override: string;
+    observed_q2_ranges: Record<string, { min: number; max: number; count: number }>;
+    note: string;
+  };
+  prior: {
+    year: string;
+    label: string;
+    method: string;
+    source: string;
+    source_url: string;
+    published: string;
+    segments: { segment: number; rule: string; lower: number | null; upper: number | null }[];
+  };
+  technical_specification: {
+    latest_year: string;
+    title: string;
+    url: string;
+    published: string;
+    last_updated: string;
+    reference: string;
+    note: string;
+  };
+};
+
+export type NoFPublishedDataQuality = {
+  generated: string;
+  source_of_truth: string;
+  current_quarter: string;
+  current_published: string;
+  checks: string[];
+  restatement_check: {
+    description: string;
+    compared: number;
+    different: number;
+    max_abs_diff: number;
+    rows_only_in_q1_file: number;
+    rows_only_in_q2_file: number;
+    examples: { code: string; metric_id: string; q1_file: number; q2_file_q1_row: number }[];
+  };
+  atlas_vs_published_providers: {
+    atlas_providers: number;
+    published_in_any_quarter: number;
+    published_in_q2: number;
+    published_2025_26_not_in_atlas: string[];
+    atlas_not_in_any_published_league: string[];
+    missing_from_latest: string[];
+  };
+  unmapped_codes: string[];
+  no_icb_codes: string[];
+  notes: string[];
+};
+
+export type NoFPublishedCounts = {
+  quarters: number;
+  first_quarter: string;
+  current_quarter: string;
+  current_providers: number;
+  previous_providers: number;
+  atlas_providers: number;
+  atlas_providers_with_any_published_quarter: number;
+  published_metric_codes: number;
+  individual_metric_codes: number;
+  base_metric_codes: number;
+  score_codes: number;
+  domain_codes: number;
+  summary_codes: number;
+  current_base_metrics: number;
+  current_score_codes: number;
+  current_metric_rows_total: number;
+};
+
+export type NoFPublishedIndex = {
+  generated: string;
+  source: {
+    name: string;
+    metadata_url: string;
+    methodology_url: string;
+    technical_specification_2025_26_url: string;
+    published: string;
+    licence: string;
+    note: string;
+  };
+  quarters: NoFPublishedQuarterSummary[];
+  counts: NoFPublishedCounts;
+  domains: { current: NoFPublishedDomainDef[]; prior: NoFPublishedDomainDef[] };
+  thresholds: NoFPublishedThresholds;
+  metrics: NoFPublishedMetric[];
+  providers: NoFPublishedProviderMeta[];
+  movers: NoFPublishedMovers;
+  data_quality: NoFPublishedDataQuality;
+  sources: NoFPublishedSource[];
+};
+
+export type NoFPublishedOverallRow = {
+  code: string;
+  rank: number | null;
+  average: number | null;
+  segment: number | null;
+  likely_range: string | null;
+  likely_range_of_rank: string | null;
+  deficit: boolean | null;
+  unadjusted_segment: number | null;
+  override: boolean | null;
+};
+
+export type NoFPublishedDomainRow = {
+  code: string;
+  score: number | null;
+  segment: number | null;
+  rank: number | null;
+  score_code: string;
+  segment_code: string;
+};
+
+export type NoFPublishedDomainRanking = {
+  key: string;
+  label: string;
+  score_code: string;
+  segment_code: string;
+  ranked: number;
+  providers: number;
+  rows: NoFPublishedDomainRow[];
+};
+
+export type NoFPublishedMetricRankRow = {
+  code: string;
+  value: number | null;
+  score: number | null;
+  rank: number | null;
+  median: number | null;
+  lower_quartile: number | null;
+  upper_quartile: number | null;
+};
+
+export type NoFPublishedMetricRanking = {
+  key: string;
+  score_code: string;
+  base_code: string | null;
+  description: string;
+  score_description: string | null;
+  domain: string;
+  sub_domain: string | null;
+  units: string | null;
+  rule: NoFPublishedRule | null;
+  has_value: boolean;
+  has_value_rank: boolean;
+  value_count: number;
+  value_rank_count: number;
+  score_count: number;
+  rows: NoFPublishedMetricRankRow[];
+};
+
+export type NoFPublishedRankings = {
+  quarter: string;
+  label: string;
+  published: string;
+  metadata_url: string;
+  provider_count: number;
+  overall: NoFPublishedOverallRow[];
+  domains: Record<string, NoFPublishedDomainRanking>;
+  metrics: NoFPublishedMetricRanking[];
+};
+
+export type NoFPublishedDomainEntry = {
+  key: string;
+  label: string;
+  year: string;
+  score: number | null;
+  segment: number | null;
+  rank: number | null;
+  score_code: string;
+  segment_code: string;
+};
+
+export type NoFPublishedHistoryEntry = {
+  quarter: string;
+  label: string;
+  published: string;
+  metadata_url: string;
+  league_source_url: string;
+  name: string;
+  trust_type: string;
+  trust_subtype: string;
+  region: string;
+  average: number | null;
+  segment: number | null;
+  rank: number | null;
+  likely_range: string | null;
+  likely_range_of_rank: string | null;
+  deficit: boolean | null;
+  unadjusted_segment: number | null;
+  override: boolean | null;
+  summary_codes: Record<string, { code: string; value: number | null }>;
+  domains: Record<string, NoFPublishedDomainEntry>;
+};
+
+export type NoFPublishedMetricValueRow = {
+  code: string | null;
+  score_code: string | null;
+  description: string;
+  domain: string;
+  sub_domain: string;
+  units: string;
+  value: number | null;
+  score: number | null;
+  rank: number | null;
+  score_rank: number | null;
+  median: number | null;
+  lower_quartile: number | null;
+  upper_quartile: number | null;
+  reporting_date: string | null;
+  value_published: boolean;
+};
+
+export type NoFPublishedProviderMetricQuarter = {
+  quarter: string;
+  label: string;
+  published: string;
+  metadata_url: string;
+  rows: NoFPublishedMetricValueRow[];
+  value_rows: number;
+  score_rows: number;
+};
+
+export type NoFPublishedDerivationCheck = {
+  metric_id: string;
+  reporting_date: string;
+  published: number;
+  derived: number;
+  abs_diff: number;
+  tolerance: number;
+  matched: boolean;
+  source_dataset: string;
+};
+
+export type NoFPublishedProvider = {
+  code: string;
+  name: string;
+  type: string;
+  type_label: string;
+  published_trust_type: string;
+  published_trust_subtype: string | null;
+  region: string | null;
+  icb: string | null;
+  icb_name: string | null;
+  postcode: string | null;
+  town: string | null;
+  lat: number | null;
+  lon: number | null;
+  atlas_provider_type: string | null;
+  atlas_provider_type_label: string | null;
+  latest_quarter: string;
+  latest_label: string;
+  latest: {
+    quarter: string;
+    label: string;
+    published: string;
+    metadata_url: string;
+    league_source_url: string;
+    average: number | null;
+    segment: number | null;
+    rank: number | null;
+    likely_range: string | null;
+    likely_range_of_rank: string | null;
+    deficit: boolean | null;
+    unadjusted_segment: number | null;
+    override: boolean | null;
+    domains: Record<string, NoFPublishedDomainEntry>;
+  };
+  history: NoFPublishedHistoryEntry[];
+  name_history: { quarter: string; label: string; name: string }[];
+  metrics: Record<string, NoFPublishedProviderMetricQuarter>;
+  derivation_check: Record<string, Record<string, NoFPublishedDerivationCheck>>;
+  notes: string[];
+};
+
+export type NoFPublishedVerificationComparison = {
+  rows: number;
+  matched: number;
+  match_rate: number | null;
+  max_abs_diff: number;
+  tolerance: number;
+  quarters: string[];
+  reporting_dates: string[];
+  source_datasets: string[];
+};
+
+export type NoFPublishedVerificationCategory =
+  | 'derived_matched'
+  | 'score_rule_unverified'
+  | 'summary_transform'
+  | 'unbuilt_missing_input'
+  | 'unverified_input_or_period';
+
+export type NoFPublishedVerificationMetric = {
+  code: string;
+  kind: NoFPublishedMetricKind;
+  description: string;
+  domain: string;
+  sub_domain: string | null;
+  units: string | null;
+  published_in_q2: boolean;
+  published_in_2026_27: boolean;
+  base_code: string | null;
+  score_code: string | null;
+  category: NoFPublishedVerificationCategory;
+  status_label: string;
+  status_note: string;
+  reason: string;
+  formula: string | null;
+  spec_code: string | null;
+  spec_year: string | null;
+  comparison: NoFPublishedVerificationComparison | null;
+};
+
+export type NoFPublishedAtlasMeasure = {
+  key: string;
+  id: string;
+  label: string;
+  domain: string;
+  applies_to: string;
+  axis: string;
+  metric_ids: string[];
+  status: string;
+  reason: string;
+};
+
+export type NoFPublishedVerificationSummary = {
+  generated_at: string | null;
+  method_manual_url: string;
+  published_source: string | null;
+  derived_source: string | null;
+  published_metric_ids_total: number;
+  breakdown: {
+    base_metric_codes: number;
+    score_codes: number;
+    domain_codes: number;
+    summary_codes: number;
+    individual_metric_codes: number;
+    domain_summary_codes: number;
+  };
+  categories: Record<NoFPublishedVerificationCategory, number>;
+  category_labels: Record<NoFPublishedVerificationCategory, string>;
+  atlas_measures_total: number;
+  atlas_measures_derived: number;
+  atlas_measures_unverified: number;
+  comparison_rows: number;
+  matched_rows: number;
+  match_rate: number | null;
+  max_abs_diff: number | null;
+  derived_metric_ids: string[];
+  attempted_not_verified: string[];
+  notes: string[];
+};
+
+export type NoFPublishedDerivedDetail = {
+  code: string;
+  description: string | null;
+  status: string | null;
+  formula: string | null;
+  numerator: string | null;
+  denominator: string | null;
+  period_mapping: unknown;
+  units: string | null;
+  source_dataset: string | null;
+  source_dataset_name: string | null;
+  tolerance: number | null;
+  tolerance_note: string | null;
+  compared: number | null;
+  matched: number | null;
+  match_rate: number | null;
+  max_abs_diff: number | null;
+  quarters: string[];
+  reporting_dates: string[];
+  definitional_gaps: unknown;
+};
+
+export type NoFPublishedVerification = {
+  generated: string;
+  pipeline_generated_at: string | null;
+  method_manual_url: string;
+  summary: NoFPublishedVerificationSummary;
+  derived: NoFPublishedDerivedDetail[];
+  attempted_not_verified: { code: string; description: string | null; status: string | null; formula: string | null; reason: string }[];
+  metrics: NoFPublishedVerificationMetric[];
+  atlas_measures: NoFPublishedAtlasMeasure[];
+  derivation_gaps: Record<string, unknown>[];
+};
+
 /* ---------- Stage 4: tiered exceptions and the data-quality gate ---------- */
 
 export type ExceptionCheckStatus = 'pass' | 'fail' | 'not_required' | 'not_available';

@@ -19,6 +19,18 @@ const NAV_GROUPS = [
     ],
   },
   {
+    title: 'NHS Oversight Framework',
+    links: [
+      ['NOF overview', '/nof'],
+      ['NOF rankings', '/nof/rankings'],
+      ['NOF providers', '/nof/providers'],
+      ['NOF compare', '/nof/compare'],
+      ['NOF verification', '/nof/verification'],
+      ['NOF reference', '/nof/reference'],
+      ['NOF about', '/nof/about'],
+    ],
+  },
+  {
     title: 'Working path',
     links: [
       ['Triage', '/triage'],

@@ -60,6 +60,10 @@ import type {
   ManifestPayload,
   Meta,
   NoFIndex,
+  NoFPublishedIndex,
+  NoFPublishedProvider,
+  NoFPublishedRankings,
+  NoFPublishedVerification,
   NoFTrust,
   PopulationFlow,
   Provider,
@@ -399,6 +403,25 @@ export async function fetchNoFIndex(): Promise<NoFIndex> {
 
 export async function fetchTrustDomains(code: string): Promise<NoFTrust> {
   return getJson<NoFTrust>(`${PUBLIC_BASE}nof/${encodeURIComponent(code.toUpperCase())}.json`);
+}
+
+/** NHS England's own published NOF quarterly CSV extract (separate from the atlas NOF layer). */
+export async function fetchNoFPublishedIndex(): Promise<NoFPublishedIndex> {
+  return getJson<NoFPublishedIndex>(`${PUBLIC_BASE}nof-published/index.json`);
+}
+
+export async function fetchNoFPublishedRankings(): Promise<NoFPublishedRankings> {
+  return getJson<NoFPublishedRankings>(`${PUBLIC_BASE}nof-published/rankings.json`);
+}
+
+export async function fetchNoFPublishedProvider(code: string): Promise<NoFPublishedProvider> {
+  return getJson<NoFPublishedProvider>(
+    `${PUBLIC_BASE}nof-published/providers/${encodeURIComponent(code.toUpperCase())}.json`,
+  );
+}
+
+export async function fetchNoFPublishedVerification(): Promise<NoFPublishedVerification> {
+  return getJson<NoFPublishedVerification>(`${PUBLIC_BASE}nof-published/verification.json`);
 }
 
 export async function fetchFinance(): Promise<FinancePayload> {

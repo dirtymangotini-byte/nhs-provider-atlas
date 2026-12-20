@@ -193,6 +193,27 @@ unchanged.
   `#/published` lists all 435 datasets; the pages above show the main series
   from each source.
 
+## NHS Oversight Framework published extract
+
+A separate published NOF extract lives under `samples/public/data/nof-published/`
+(index, rankings, verification and one JSON file per trust). It is built by hand
+with `scripts/fetch_nof_published.py` from NHS England’s quarterly NOF CSVs:
+six published quarters, 36 source files, each recorded with its URL, SHA-256 and
+row count. The script is not called by scheduled ingest, CI or Pages workflows;
+the downloaded CSVs stay in `data/cache/nof-published/`, which is not committed.
+The extract is kept separate from the atlas’s independently derived NOF layer
+(`nof.json`), and the pages show both side by side only where the comparison is
+labelled. Of the 154 published codes, 3 are derived and matched (OF0001, OF0005,
+OF0020; 621 of 621 trust-quarter rows, maximum difference 0.005044); 151 are not
+verified: 46 score codes (the 2026/27 scoring rule is not published), 32 summary
+or domain transforms, 34 codes whose inputs are not built and 39 base codes not
+compared or from an earlier period. The 122 of 154 individual metric codes are
+not 122 verified codes. Thresholds on the pages are from the 2026/27 methodology
+manual and, for metric rules, the 2025/26 technical metric specification because
+no 2026/27 technical metric specification was found as of 20 December 2026.
+Routes: `#/nof`, `#/nof/rankings`, `#/nof/providers`, `#/nof/providers/:code`,
+`#/nof/compare`, `#/nof/verification`, `#/nof/reference`, `#/nof/about`.
+
 ## Tests
 
 ```bash

@@ -86,6 +86,14 @@ import { TrustSignalPage } from './pages/TrustSignalPage';
 import { TrustPage } from './pages/TrustPage';
 import { TrustsPage } from './pages/TrustsPage';
 import { WatchlistPage } from './pages/WatchlistPage';
+import { NoFAboutPage } from './pages/NoFAboutPage';
+import { NoFComparePage } from './pages/NoFComparePage';
+import { NoFOverviewPage } from './pages/NoFOverviewPage';
+import { NoFProviderPage } from './pages/NoFProviderPage';
+import { NoFProvidersPage } from './pages/NoFProvidersPage';
+import { NoFRankingsPage } from './pages/NoFRankingsPage';
+import { NoFReferencePage } from './pages/NoFReferencePage';
+import { NoFVerificationPage } from './pages/NoFVerificationPage';
 
 function NotFound() {
   return (
@@ -135,6 +143,14 @@ export function App() {
         <Route path="trusts" element={<TrustsPage />} />
         <Route path="trusts/:code" element={<TrustPage />} />
         <Route path="trusts/:code/domains" element={<TrustDomainsPage />} />
+        <Route path="nof" element={<NoFOverviewPage />} />
+        <Route path="nof/rankings" element={<NoFRankingsPage />} />
+        <Route path="nof/providers" element={<NoFProvidersPage />} />
+        <Route path="nof/providers/:code" element={<NoFProviderPage />} />
+        <Route path="nof/compare" element={<NoFComparePage />} />
+        <Route path="nof/verification" element={<NoFVerificationPage />} />
+        <Route path="nof/reference" element={<NoFReferencePage />} />
+        <Route path="nof/about" element={<NoFAboutPage />} />
         <Route path="metrics" element={<OntologyPage />} />
         <Route path="signals" element={<SignalsPage />} />
         <Route path="signals/:code/:measure/:rule?" element={<TrustSignalPage />} />

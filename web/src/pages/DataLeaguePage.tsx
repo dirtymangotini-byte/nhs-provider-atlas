@@ -146,6 +146,12 @@ export function DataLeaguePage() {
         rank the values, and see which providers have data and which do not.
       </p>
 
+      <p className="data-note">
+        New:{' '}
+        <Link to="/nof">NHS England&apos;s published NOF extract</Link> has an overview map, rankings by metric and domain,
+        a page for every trust and a verification record. <Link to="/nof/rankings">Open NOF rankings →</Link>
+      </p>
+
       <section className="data-summary" aria-label="Oversight Framework coverage">
         <div className="data-summary-card">
           <b>

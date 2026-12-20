@@ -84,6 +84,10 @@ export function TrustDomainsPage() {
         Observational NHS data is confounded, so a high score does not prove a cause.
       </p>
 
+      <p className="fine">
+        <Link to={`/nof/providers/${data.code}`}>Open the published NHS England NOF extract for this trust →</Link>
+      </p>
+
       <section className="nof-trust-summary" aria-label="Trust summary">
         <div>
           <span className="nof-count">{scoreLabel(data.average)}</span>
