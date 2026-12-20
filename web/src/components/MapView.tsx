@@ -199,7 +199,11 @@ export function MapView({
       marker.bindPopup(popupHtml(provider), { closeButton: true, minWidth: 220 });
       layers.push(marker);
     }
-    if (layers.length > 0) clusters.addLayers(layers);
+    if (layers.length > 1000) {
+      clusters.addLayers(layers);
+    } else {
+      for (const layer of layers) layer.addTo(clusters);
+    }
   }, [points, hiddenGroups, radius]);
 
   useEffect(() => {

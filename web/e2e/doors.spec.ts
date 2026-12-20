@@ -207,7 +207,7 @@ test('One metric ranking, map and breakdowns work for a provider-table metric at
   await expect(
     page.getByRole('table', { name: 'Providers with data for SHMI: RATE' }),
   ).toBeVisible();
-  await expect(page.getByRole('note')).toContainText('ordered by value only');
+  await expect(page.getByRole('note')).toContainText('Ordered by value only');
   await expect(page.getByRole('group', { name: 'Map legend for SHMI: RATE' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'By integrated care board (ICB)' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'By region' })).toBeVisible();
