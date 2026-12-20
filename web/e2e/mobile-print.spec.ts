@@ -25,6 +25,7 @@ const PHONE_ROUTES = [
   '/insights/similar?trust=R0A',
   '/insights/flow',
   '/hub',
+  '/about',
   '/triage',
   '/diagnose?trust=RNS',
   '/validate?trust=RNS',

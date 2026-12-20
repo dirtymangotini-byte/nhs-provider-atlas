@@ -4,7 +4,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { ManifestPayload, NoFIndex, SiteIndex, TrustDetail } from '../api/types';
+import type { ManifestPayload, NoFIndex, NoFPublishedIndex, SiteIndex, TrustDetail } from '../api/types';
 import type { NhsPublicOverview } from '../api/nhs-public-types';
 import {
   fetchBulkSummary,
@@ -16,6 +16,7 @@ import {
   fetchManifest,
   fetchNhsPublicOverview,
   fetchNoFIndex,
+  fetchNoFPublishedIndex,
   fetchParents,
   fetchProvider,
   fetchProviderSearch,
@@ -42,6 +43,7 @@ vi.mock('../api/client', async (importOriginal) => {
     ...actual,
     fetchSiteIndex: vi.fn(),
     fetchNoFIndex: vi.fn(),
+    fetchNoFPublishedIndex: vi.fn(),
     fetchNhsPublicOverview: vi.fn(),
     fetchManifest: vi.fn(),
     fetchTrust: vi.fn(),
@@ -636,6 +638,9 @@ function renderWithProviders(ui: React.ReactNode, initialEntry = '/') {
 beforeEach(() => {
   vi.mocked(fetchSiteIndex).mockResolvedValue(indexFixture);
   vi.mocked(fetchNoFIndex).mockResolvedValue(nofFixture);
+  vi.mocked(fetchNoFPublishedIndex).mockResolvedValue({
+    quarters: [{ label: 'Q2 2026/27', published: '2026-12-15' }],
+  } as unknown as NoFPublishedIndex);
   vi.mocked(fetchNhsPublicOverview).mockResolvedValue(overviewFixture);
   vi.mocked(fetchManifest).mockResolvedValue(manifestFixture);
   vi.mocked(fetchProviderSearch).mockResolvedValue([]);
@@ -659,14 +664,21 @@ beforeEach(() => {
 });
 
 describe('two front doors and the Data door', () => {
-  it('the root entry screen offers the Data and Insights doors', () => {
+  it('the root entry screen offers the Data and Insights doors', async () => {
     renderWithProviders(<EntryPage />);
     expect(screen.getByRole('heading', { level: 1, name: 'Two doors into NHS provider data.' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Metrics and rankings' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Analysis and patterns' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Enter the Data door/ })).toHaveAttribute('href', '/data');
     expect(screen.getByRole('link', { name: /Enter the Insights door/ })).toHaveAttribute('href', '/insights');
-    expect(screen.getByRole('link', { name: /Open the full atlas tools/ })).toHaveAttribute('href', '/hub');
+    expect(screen.getByRole('link', { name: /Find the path for your role/ })).toHaveAttribute('href', '/hub');
+    expect(screen.getByRole('link', { name: /Find my provider/ })).toHaveAttribute('href', '/data/find');
+    expect(screen.getByRole('link', { name: /What is near a postcode\?/ })).toHaveAttribute('href', '/postcode');
+    expect(screen.getByRole('link', { name: /About this project/ })).toHaveAttribute('href', '/about');
+    expect(screen.getByRole('region', { name: 'Latest data' })).toBeInTheDocument();
+    expect(await screen.findByText('Q2 2026/27 · published 15 Dec 2026')).toBeInTheDocument();
+    expect(screen.getByText('Generated 12 Dec 2026')).toBeInTheDocument();
+    expect(screen.getByText('November 2026')).toBeInTheDocument();
   });
 
   it('the Data home shows gateway tiles with real counts and stated gaps', async () => {

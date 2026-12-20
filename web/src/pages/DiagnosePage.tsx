@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
+import { useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { fetchCouplingSummary, fetchSiteIndex, fetchTrust } from '../api/client';
 import type { FlowChainStage } from '../api/types';
@@ -56,6 +57,14 @@ export function DiagnosePage() {
     next.set('trust', value);
     setParams(next, { replace: false });
   }
+
+  useEffect(() => {
+    if (indexPending || !code) return;
+    if (params.get('trust') === code) return;
+    const next = new URLSearchParams(params);
+    next.set('trust', code);
+    setParams(next, { replace: true });
+  }, [code, indexPending, params, setParams]);
 
   if (indexPending || isPending) {
     return (

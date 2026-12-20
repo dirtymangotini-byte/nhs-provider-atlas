@@ -107,8 +107,9 @@ export function NoFOverviewPage() {
         <p className="eyebrow">NHS Oversight Framework · Published {current.label}</p>
         <h1 className="display">The Oversight Framework, trust by trust.</h1>
         <p className="lede">
-          NHS England&apos;s published segments, scores and metrics for {counts.current_providers} trusts in{' '}
-          {current.label}, built from its quarterly CSV files. Rank trusts, open any trust, and see what matches the
+          Counts the {counts.current_providers} trusts in NHS England&apos;s published {current.label} league table,
+          published {formatPublishedDate(current.published)}. These are NHS England&apos;s published segments, scores
+          and metrics, built from its quarterly CSV files. Rank trusts, open any trust, and see what matches the
           atlas.
         </p>
       </header>
@@ -249,7 +250,7 @@ export function NoFOverviewPage() {
         <Link to="/nof/rankings?tab=overall" className="nofp-quick-card">
           <span className="nofp-quick-kicker">League table</span>
           <strong>Who is in segment 4?</strong>
-          <span>Rank all 201 trusts by segment and average score, then filter by region, ICB, type or segment.</span>
+          <span>Rank all {counts.current_providers} trusts in the published {current.label} league table by segment and average score, then filter by region, ICB, type or segment.</span>
         </Link>
         <Link to="/nof/rankings?tab=metric" className="nofp-quick-card">
           <span className="nofp-quick-kicker">Metric &amp; domain rankings</span>

@@ -350,6 +350,10 @@ export function NoFRankingsPage() {
           NHS England&apos;s published {rankings.label} figures for {rankings.provider_count} trusts. Add filters, remove
           them one at a time, search for a trust, and see the same view broken down by region and by ICB.
         </p>
+        <p className="fine">
+          Counts the {rankings.provider_count} trusts in NHS England&apos;s published {rankings.label} league table,
+          published {formatPublishedDate(rankings.published)}.
+        </p>
       </header>
 
       <div className="nofp-tabs" role="group" aria-label="Ranking view">
@@ -504,6 +508,11 @@ export function NoFRankingsPage() {
           Showing {sortedCodes.length} of {baseTotal} trusts in this view.
           {filters.length > 0 ? ` Filters are applied; ${filteredCodes.length} of ${baseTotal} trusts match.` : ''}
           {tab === 'metric' ? ' Trusts without a published value or score for this metric are not shown and are never counted as zero.' : ''}
+        </p>
+        <p className="nofp-fine">
+          The total counts the trusts in this view from the published {rankings.label} NOF tables, published{' '}
+          {formatPublishedDate(rankings.published)}. A trust without a published value for the selected metric is
+          not counted there.
         </p>
       </section>
 

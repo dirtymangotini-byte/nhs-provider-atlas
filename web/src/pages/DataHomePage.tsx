@@ -57,10 +57,10 @@ export function DataHomePage() {
       <section className="data-summary" aria-label="What the Data door holds">
         <div className="data-summary-card">
           <b>{index ? formatCount(index.trust_count) : '—'}</b>
-          <span>Trusts in the index</span>
+          <span>Providers in the atlas index</span>
           <small>
             {index
-              ? `${index.measures.length} measures · periods ${index.first_period} to ${index.last_period}`
+              ? `Counts all ${formatCount(index.trust_count)} provider records, not only trusts · ${index.measures.length} measures · periods ${index.first_period} to ${index.last_period}`
               : 'Loading index figures…'}
             {index ? ` · source: Provider Atlas index.json, generated ${formatDate(index.generated)}` : ''}
           </small>
@@ -239,7 +239,7 @@ export function DataHomePage() {
         </p>
         <p className="data-note">
           Need the earlier atlas tools or the full data catalogue?{' '}
-          <Link to="/hub">Open the full atlas tools</Link> or <Link to="/published">browse every published dataset</Link>.
+          <Link to="/hub">Find the path for your role</Link> or <Link to="/published">browse every published dataset</Link>.
         </p>
       </section>
     </div>

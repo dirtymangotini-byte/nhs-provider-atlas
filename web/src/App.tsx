@@ -1,6 +1,7 @@
 import { Link, Route, Routes } from 'react-router-dom';
 import { DoorLayout } from './components/DoorLayout';
 import { Layout } from './components/Layout';
+import { AboutPage } from './pages/AboutPage';
 import { AccessibilityPage } from './pages/AccessibilityPage';
 import { ApiPage } from './pages/ApiPage';
 import { AtAGlancePage } from './pages/AtAGlancePage';
@@ -129,6 +130,7 @@ export function App() {
       </Route>
       <Route element={<Layout />}>
         <Route path="hub" element={<HubPage />} />
+        <Route path="about" element={<AboutPage />} />
         <Route path="atlas" element={<AtlasPage />} />
         <Route path="explore" element={<ExplorePage />} />
         <Route path="providers" element={<ProviderPage />} />

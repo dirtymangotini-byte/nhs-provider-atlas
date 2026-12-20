@@ -61,16 +61,22 @@ export function NoFProvidersPage() {
     });
 
   const filtersInUse = Boolean(search || type || region || segment);
+  const current = index.quarters[index.quarters.length - 1];
 
   return (
     <NoFPage className="nofp-providers-page">
       <header className="nofp-header">
-        <p className="eyebrow">NOF providers · {index.quarters[index.quarters.length - 1].label}</p>
+        <p className="eyebrow">NOF providers · {current.label}</p>
         <h1 className="display">Find one trust&apos;s published picture.</h1>
         <p className="lede">
           All {index.providers.length} atlas trusts that appear in a published NOF league table. Each page shows the
           published segment, six domains, every published Q1 and Q2 2026/27 metric with its threshold and source, and six
           quarters of movement.
+        </p>
+        <p className="fine">
+          Counts the {index.providers.length} trust records in the atlas directory that appear in a published NOF
+          league table, from Q1 2025/26 to {current.label}. The published {current.label} league table has{' '}
+          {index.counts.current_providers} trusts; RVJ&apos;s latest row is Q1 2026/27.
         </p>
       </header>
 
@@ -136,6 +142,11 @@ export function NoFProvidersPage() {
           {index.movers.not_in_latest.length > 0
             ? ` ${index.movers.not_in_latest.join(', ')} has no Q2 2026/27 published row; its latest position is Q1 2026/27.`
             : ''}
+        </p>
+        <p className="nofp-fine">
+          The total counts the atlas directory trusts that appear in any published NOF league table. It includes RVJ,
+          whose latest published row is Q1 2026/27; the published {current.label} league table has{' '}
+          {index.counts.current_providers} trusts.
         </p>
         {filtersInUse && (
           <button

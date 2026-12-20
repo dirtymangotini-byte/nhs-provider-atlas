@@ -31,125 +31,35 @@ const ROLES = [
     id: 'ceo',
     label: 'Trust CEO / ops director',
     decision: 'Where is the pressure, why is it there, and is it real enough to act on?',
-    cards: [
-      {
-        title: 'Triage the pressure',
-        href: '/triage',
-        start: 'Start here',
-        description: 'Rank every trust by the monthly pressure score, then open your own.',
-      },
-      {
-        title: 'Diagnose the flow',
-        href: '/diagnose',
-        start: 'Then',
-        description: 'See which of the four flow stages breaks first and what local capacity looks like.',
-      },
-      {
-        title: 'Validate the exception',
-        href: '/validate',
-        start: 'Before acting',
-        description: 'Check the correction, the sample size and the caveat behind the flag.',
-      },
-      {
-        title: 'Simulate one driver',
-        href: '/simulate',
-        start: 'Test a lever',
-        description: 'Move one published driver to a median and read the arithmetic limit.',
-      },
-    ],
+    actions: [{ title: 'Triage the pressure', href: '/triage', primary: true }],
+    note: 'The four-step working path starts here: Triage, Diagnose, Validate, Simulate.',
   },
   {
     id: 'icb',
     label: 'ICB or region',
     decision: 'Which trusts in my area need a conversation, and what does the spread hide?',
-    cards: [
-      {
-        title: 'Open the area',
-        href: '/systems',
-        start: 'Start here',
-        description: 'Roll every measure up to the ICB or region, with the best and worst trust.',
-      },
-      {
-        title: 'Rank the trusts',
-        href: '/triage',
-        start: 'Find the tail',
-        description: 'Order the trusts in the area by pressure and by any published measure.',
-      },
-      {
-        title: 'Check the queue',
-        href: '/exceptions',
-        start: 'Check the data',
-        description: 'See which flags survive the correction and which are held by the gate.',
-      },
-      {
-        title: 'Local capacity',
-        href: '/capacity',
-        start: 'Read the context',
-        description: 'Count GP practices and care homes inside each acute catchment.',
-      },
-    ],
+    actions: [{ title: 'Open the pressure table', href: '/pressure', primary: true }],
+    note: 'Set your ICB or region in the top scope bar to filter the table to your area.',
   },
   {
     id: 'national',
     label: 'National team / analyst',
     decision: 'What changed nationally, what is a real signal, and what can the data not answer?',
-    cards: [
-      {
-        title: 'The national picture',
-        href: '/at-a-glance',
-        start: 'Start here',
-        description: 'Monthly SPC charts for A&E, RTT, cancer, diagnostics and critical care.',
-      },
-      {
-        title: 'Separate signal from noise',
-        href: '/signals',
-        start: 'Test the flag',
-        description: 'Read the funnel, the correction and the estimator sensitivity.',
-      },
-      {
-        title: 'Coupling and the lead test',
-        href: '/coupling',
-        start: 'Check association',
-        description: 'See which pairs move together and why no causal claim is made.',
-      },
-      {
-        title: 'Standards',
-        href: '/standards',
-        start: 'Set the target',
-        description: 'Show every trust’s distance from its published standard.',
-      },
+    actions: [
+      { title: 'See the national picture', href: '/at-a-glance?scope=national', primary: true },
+      { title: 'Validate the exception', href: '/validate', primary: false },
     ],
+    note: null,
   },
   {
     id: 'patient',
     label: 'Patient or GP',
     decision: 'What are the nearby options, how long are they waiting, and which one is best for me?',
-    cards: [
-      {
-        title: 'Choose nearby care',
-        href: '/choose',
-        start: 'Start here',
-        description: 'Enter a postcode and radius to rank measured NHS options and list the independent ones.',
-      },
-      {
-        title: 'Find the nearest trust',
-        href: '/postcode',
-        start: 'Quick look',
-        description: 'See the nearest NHS trusts and their latest published figures.',
-      },
-      {
-        title: 'Read the waits standard',
-        href: '/standards',
-        start: 'Understand the target',
-        description: 'See what the 18-week and diagnostic standards mean.',
-      },
-      {
-        title: 'The national picture',
-        href: '/at-a-glance',
-        start: 'Put it in context',
-        description: 'Compare the local figures with England as a whole.',
-      },
+    actions: [
+      { title: 'Choose a nearby option', href: '/choose', primary: true },
+      { title: 'What is near a postcode?', href: '/postcode', primary: false },
     ],
+    note: null,
   },
 ] as const;
 
@@ -160,13 +70,6 @@ function normalise(value: string): string {
 export function HubPage() {
   const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
-  const roleParam = params.get('role');
-  const activeRole = ROLES.find((role) => role.id === roleParam) ?? ROLES[0];
-  const pickRole = (id: string) => {
-    const next = new URLSearchParams(params);
-    next.set('role', id);
-    setParams(next, { replace: true });
-  };
   const [area, setArea] = useState('');
   const [postcode, setPostcode] = useState('');
   const [trustSearch, setTrustSearch] = useState('');
@@ -307,43 +210,36 @@ export function HubPage() {
         </p>
       </header>
 
-      <PageBriefing page="home" />
-
       <section className="role-journeys" aria-label="Choose your role">
         <div className="chart-title">
           <h2 className="label">Start with your decision</h2>
           <span className="fine">Four roles, one working path</span>
         </div>
-        <div className="role-tabs" role="tablist" aria-label="Roles">
+        <div className="role-cards">
           {ROLES.map((role) => (
-            <button
-              key={role.id}
-              type="button"
-              role="tab"
-              aria-selected={role.id === activeRole.id}
-              className={`role-tab${role.id === activeRole.id ? ' is-active' : ''}`}
-              onClick={() => pickRole(role.id)}
-            >
-              <span className="role-tab-label">{role.label}</span>
-              <span className="role-tab-decision">{role.decision}</span>
-            </button>
-          ))}
-        </div>
-        <div className="role-panel" role="tabpanel" aria-label={activeRole.label}>
-          {activeRole.cards.map((card, index) => (
-            <Link className="role-card" key={card.href} to={card.href}>
-              <span className="role-card-start">
-                {index === 0 ? 'Start here' : card.start}
-              </span>
-              <span className="role-card-title">{card.title}</span>
-              <span className="role-card-text">{card.description}</span>
-              <span className="role-card-arrow" aria-hidden="true">
-                →
-              </span>
-            </Link>
+            <article className="role-card" key={role.id} aria-labelledby={`role-${role.id}`}>
+              <h3 className="role-card-label" id={`role-${role.id}`}>
+                {role.label}
+              </h3>
+              <p className="role-card-decision">{role.decision}</p>
+              {role.note && <p className="role-card-note">{role.note}</p>}
+              <div className="role-card-actions">
+                {role.actions.map((action) => (
+                  <Link
+                    className={action.primary ? 'role-card-button' : 'role-card-link'}
+                    key={action.href}
+                    to={action.href}
+                  >
+                    {action.title} <span aria-hidden="true">→</span>
+                  </Link>
+                ))}
+              </div>
+            </article>
           ))}
         </div>
       </section>
+
+      <PageBriefing page="home" />
 
       <div className="home-all-head">
         <h2 className="label">All views</h2>
@@ -364,6 +260,10 @@ export function HubPage() {
               <p>
                 All {index?.trust_count ?? 202} providers in one table, ordered by pressure by default
                 or by any measure we hold.
+              </p>
+              <p className="fine">
+                Counts all {index?.trust_count ?? 202} provider records in the atlas index, generated
+                12 December 2026: acute, mental health and community, specialist acute, and ambulance.
               </p>
             </div>
           </div>

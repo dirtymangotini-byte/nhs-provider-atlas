@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
+import { useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { fetchEscalation } from '../api/client';
 import type {
@@ -138,6 +139,15 @@ export function EscalationPage() {
     staleTime: Infinity,
     retry: false,
   });
+  const wantedTrust = (params.get('trust') ?? data?.defaults.trust ?? '').toUpperCase();
+
+  useEffect(() => {
+    if (!data || !wantedTrust) return;
+    if ((params.get('trust') ?? '').toUpperCase() === wantedTrust) return;
+    const next = new URLSearchParams(params);
+    next.set('trust', wantedTrust);
+    setParams(next, { replace: true });
+  }, [data, params, setParams, wantedTrust]);
 
   if (isPending) {
     return (

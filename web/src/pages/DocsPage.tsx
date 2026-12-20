@@ -26,6 +26,9 @@ export function DocsPage() {
         <p className="fine">
           Version v{APP_VERSION} · commit {APP_COMMIT} · built {buildDateLabel(APP_BUILD_DATE)}
         </p>
+        <p className="fine">
+          <Link to="/about">About this project: what the atlas is, who it is for and how it is built →</Link>
+        </p>
       </header>
 
       <nav className="docs-nav" aria-label="On this page">

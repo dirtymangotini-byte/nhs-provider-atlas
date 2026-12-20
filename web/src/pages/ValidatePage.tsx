@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
+import { useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { fetchExceptionTrust, fetchSiteIndex } from '../api/client';
 import { DiagnosticStepper } from '../components/DiagnosticStepper';
@@ -35,6 +36,14 @@ export function ValidatePage() {
 
   const nextQuery = new URLSearchParams(params);
   nextQuery.set('trust', code);
+
+  useEffect(() => {
+    if (indexPending || !code) return;
+    if (params.get('trust') === code) return;
+    const next = new URLSearchParams(params);
+    next.set('trust', code);
+    setParams(next, { replace: true });
+  }, [code, indexPending, params, setParams]);
 
   if (indexPending || isPending) {
     return (

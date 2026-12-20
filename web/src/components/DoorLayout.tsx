@@ -51,7 +51,8 @@ function DoorFooter() {
       </p>
       <p className="fine">
         <Link to="/">All doors</Link> · <Link to="/data">Data door</Link> · <Link to="/insights">Insights door</Link> ·{' '}
-        <Link to="/hub">Full atlas tools</Link> · <Link to="/docs">Docs</Link> ·{' '}
+        <Link to="/hub">Find the path for your role</Link> · <Link to="/about">About this project</Link> ·{' '}
+        <Link to="/docs">Docs</Link> ·{' '}
         <Link to="/accessibility">Accessibility</Link>
       </p>
       <p className="fine">
@@ -85,7 +86,7 @@ export function DoorLayout() {
               Provider Atlas <span>Health and care in England</span>
             </Link>
             <Link to="/hub" className="door-legacy-link">
-              Full atlas tools
+              Find the path for your role
             </Link>
           </div>
         </header>

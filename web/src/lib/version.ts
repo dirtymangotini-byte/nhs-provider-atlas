@@ -112,6 +112,10 @@ export const CHANGELOG: ChangelogEntry[] = [
     version: '1.26.2',
     text: 'NOF map first: the overview leads with a full-width phone map showing every mapped trust as an individual dot coloured by published segment, a clickable segment legend with mapped counts, the provider type filter beside the map, and a Map tab in the NOF nav. Tapping a dot opens the trust page.',
   },
+  {
+    version: '1.27',
+    text: 'Purpose and user journeys: four role cards on the hub each open their journey, the front door names the role path and adds provider and postcode lookups, a plain About this project page covers the data and the Python and React build for clients and recruiters, the trust code stays in the address through Diagnose, Validate and Simulate, each trust count states what it counts and its period, and a Latest data strip lists the main source periods and the build date.',
+  },
 ];
 
 export function buildDateLabel(iso: string): string {

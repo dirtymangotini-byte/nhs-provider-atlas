@@ -198,6 +198,11 @@ export function PressurePage() {
             Showing {shown.length} of {rows.length} {rows.length === 1 ? 'trust' : 'trusts'}
           </span>
         </div>
+        <p className="fine">
+          The count is the trusts with a{' '}
+          {pressure.period ? periodLabel(pressure.period) : 'latest published month'} pressure score.
+          Each rank is inside the trust&apos;s published provider type.
+        </p>
 
         <div className="pressure-filter">
           <label className="field">
@@ -293,7 +298,9 @@ export function PressurePage() {
         {scope.kind === 'trust' && shown[0] && (
           <p className="fine">
             This is the trust&apos;s row in its published provider-type table. Rank{' '}
-            {shown[0].ranked} of {shown[0].of ?? pressure.trusts.length}.{' '}
+            {shown[0].ranked} of {shown[0].of ?? pressure.trusts.length}. The rank counts only the{' '}
+            {shown[0].of ?? pressure.trusts.length} trusts of the same published provider type with a{' '}
+            {pressure.period ? periodLabel(pressure.period) : 'latest published month'} pressure score.{' '}
             <Link to={withScope('/trusts', scope)}>See every figure for this trust</Link>.
           </p>
         )}

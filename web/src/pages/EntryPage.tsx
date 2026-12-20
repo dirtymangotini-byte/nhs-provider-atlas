@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { LatestDataStrip } from '../components/LatestDataStrip';
 
 export function EntryPage() {
   return (
@@ -70,10 +71,28 @@ export function EntryPage() {
         </article>
       </section>
 
+      <section className="entry-lookup" aria-labelledby="entry-lookup-title">
+        <div>
+          <h2 id="entry-lookup-title">Look up one provider or postcode</h2>
+          <p>Two short cuts for one question. The two doors above stay the main way in.</p>
+        </div>
+        <div className="entry-lookup-links">
+          <Link to="/data/find" className="entry-lookup-link">
+            Find my provider <span aria-hidden="true">→</span>
+          </Link>
+          <Link to="/postcode" className="entry-lookup-link">
+            What is near a postcode? <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+      </section>
+
+      <LatestDataStrip />
+
       <p className="entry-note">
         Every figure in the Data door keeps its period and source. Where a value is not held, the
         page says so. Looking for the earlier atlas views?{' '}
-        <Link to="/hub">Open the full atlas tools</Link>.
+        <Link to="/hub">Find the path for your role</Link>.{' '}
+        <Link to="/about">About this project</Link>.
       </p>
     </div>
   );

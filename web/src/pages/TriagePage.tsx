@@ -95,6 +95,11 @@ export function TriagePage() {
           {pressure.period ? `${periodLabel(pressure.period)} · ` : ''}
           {rows.length} of {all.length} trusts
         </p>
+        <p className="fine journey-controls-note">
+          Counts the {all.length} trusts with a{' '}
+          {pressure.period ? periodLabel(pressure.period) : 'latest published month'} pressure score.
+          Rank is inside each trust&apos;s published provider type.
+        </p>
       </div>
 
       <section aria-label="Pressure ranking">
