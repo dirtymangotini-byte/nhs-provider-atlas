@@ -319,13 +319,16 @@ describe('one metric ranking, map and breakdowns', () => {
   it('filters provider-table metrics by source table and works for a curated metric with published direction', async () => {
     vi.mocked(fetchDataDoorLocations).mockResolvedValue({});
     renderPage('/data/metric');
-    await screen.findByText(/2 of 2 metrics shown across 2 themes/);
+    await screen.findByText(/1 of 1 curated measures shown across 1 question group/);
+    fireEvent.click(screen.getByRole('tab', { name: /All published tables/ }));
+    await screen.findByText(/1 of 1 published table metrics shown across 1 source table/);
     const tableFilter = screen.getByLabelText('Filter by source table');
     fireEvent.change(tableFilter, { target: { value: 'demo-table' } });
-    expect(await screen.findByText(/1 of 2 metrics shown across 1 theme/)).toBeInTheDocument();
+    expect(await screen.findByText(/1 of 1 published table metrics shown across 1 source table/)).toBeInTheDocument();
     expect(screen.getByRole('option', { name: /Demo waiting time · 4 providers/ })).toBeInTheDocument();
 
     fireEvent.change(tableFilter, { target: { value: '' } });
+    fireEvent.click(screen.getByRole('tab', { name: /Curated measures/ }));
     fireEvent.change(screen.getByLabelText('Metric'), { target: { value: 'ae_4h' } });
     const table = await screen.findByRole('table', { name: 'Providers with data for A&E patients seen within 4 hours' });
     expect(within(table).getAllByRole('row')[1]).toHaveTextContent('Barts Health NHS Trust');

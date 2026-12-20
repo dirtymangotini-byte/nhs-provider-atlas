@@ -43,7 +43,11 @@ export function ScopeBar() {
   const [text, setText] = useState('');
   const query = useDebouncedValue(text, 180);
   const [open, setOpen] = useState(false);
+  const [scopeOpen, setScopeOpen] = useState(false);
+  const [scopeQuery, setScopeQuery] = useState('');
   const box = useRef<HTMLDivElement | null>(null);
+  const scopeBox = useRef<HTMLDivElement | null>(null);
+  const scopeInput = useRef<HTMLInputElement | null>(null);
 
   const { data: index } = useQuery({
     queryKey: ['site-index'],
@@ -210,6 +214,63 @@ export function ScopeBar() {
     navigate(`${target}?${scopeSearch({ kind: hit.kind, code: hit.code, month: scope.month })}`);
   };
 
+  const scopeOptions = useMemo(() => {
+    const options: { value: string; label: string; sub: string }[] = [
+      { value: 'national', label: 'England · national', sub: 'National' },
+    ];
+    if (scope.kind === 'provider') {
+      options.push({
+        value: `provider:${scope.code}`,
+        label: providerDetail?.provider.name ?? `Provider ${scope.code}`,
+        sub: 'Current provider',
+      });
+    }
+    for (const item of REGIONS) {
+      options.push({ value: `region:${item.code}`, label: item.name, sub: 'Region' });
+    }
+    for (const item of index?.systems?.icbs ?? []) {
+      options.push({ value: `icb:${item.code}`, label: item.name, sub: 'ICB' });
+    }
+    for (const item of index?.trusts ?? []) {
+      options.push({
+        value: `trust:${item.code}`,
+        label: item.name,
+        sub: `Trust · ${item.code}`,
+      });
+    }
+    return options;
+  }, [scope.kind, scope.code, providerDetail, index]);
+
+  const currentScopeLabel = useMemo(() => {
+    if (scope.kind === 'national') return 'England · national';
+    const found = scopeOptions.find((item) => item.value === currentValue);
+    return found?.label ?? `${scope.kind}: ${scope.code}`;
+  }, [scope.kind, scope.code, currentValue, scopeOptions]);
+
+  const scopeMatches = useMemo(() => {
+    const needle = normalise(scopeQuery);
+    if (!needle) return scopeOptions.filter((item) => item.sub === 'National' || item.sub === 'Region' || item.sub === 'ICB' || item.sub === 'Current provider');
+    return scopeOptions
+      .filter((item) => normalise(`${item.label} ${item.sub} ${item.value}`).includes(needle))
+      .slice(0, 80);
+  }, [scopeOptions, scopeQuery]);
+
+  const pickScope = (value: string) => {
+    setScopeOpen(false);
+    setScopeQuery('');
+    switchScope(value);
+  };
+
+  useEffect(() => {
+    const close = (event: MouseEvent) => {
+      if (scopeBox.current && !scopeBox.current.contains(event.target as Node)) {
+        setScopeOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', close);
+    return () => document.removeEventListener('mousedown', close);
+  }, []);
+
   return (
     <div className="scope-bar" role="region" aria-label="Scope">
       <div className="scope-inner">
@@ -277,43 +338,71 @@ export function ScopeBar() {
             )}
           </div>
 
-          <label className="visually-hidden" htmlFor="scope-switcher">
-            Switch scope
-          </label>
-          <select
-            id="scope-switcher"
-            className="scope-switch"
-            value={currentValue}
-            onChange={(event) => switchScope(event.target.value)}
-          >
-            <option value="national">England · national</option>
-            {scope.kind === 'provider' && (
-              <option value={`provider:${scope.code}`}>
-                {providerDetail?.provider.name ?? `Provider ${scope.code}`}
-              </option>
+          <div className="scope-picker" ref={scopeBox}>
+            <button
+              type="button"
+              className="scope-picker-toggle"
+              aria-haspopup="listbox"
+              aria-expanded={scopeOpen}
+              aria-controls="scope-picker-list"
+              onClick={() => {
+                setScopeOpen((value) => !value);
+                setScopeQuery('');
+                window.setTimeout(() => scopeInput.current?.focus(), 0);
+              }}
+            >
+              <span className="scope-picker-label">{currentScopeLabel}</span>
+              <span aria-hidden="true">▾</span>
+            </button>
+            {scopeOpen && (
+              <div className="scope-picker-panel">
+                <label className="visually-hidden" htmlFor="scope-picker-search">
+                  Search scope
+                </label>
+                <input
+                  ref={scopeInput}
+                  id="scope-picker-search"
+                  className="scope-picker-input"
+                  type="search"
+                  value={scopeQuery}
+                  placeholder="Type an ICB, region or trust"
+                  autoComplete="off"
+                  onChange={(event) => setScopeQuery(event.target.value)}
+                  onKeyDown={(event) => {
+                    if (event.key === 'Escape') setScopeOpen(false);
+                    if (event.key === 'Enter' && scopeMatches[0]) {
+                      event.preventDefault();
+                      pickScope(scopeMatches[0].value);
+                    }
+                  }}
+                />
+                <div
+                  id="scope-picker-list"
+                  className="scope-picker-list"
+                  role="listbox"
+                  aria-label="Scope options"
+                >
+                  {scopeMatches.length === 0 ? (
+                    <p className="scope-none">No scope matches that search.</p>
+                  ) : (
+                    scopeMatches.map((item) => (
+                      <button
+                        key={item.value}
+                        type="button"
+                        role="option"
+                        aria-selected={item.value === currentValue}
+                        className={`scope-picker-option${item.value === currentValue ? ' is-current' : ''}`}
+                        onClick={() => pickScope(item.value)}
+                      >
+                        <span className="scope-hit-label">{item.label}</span>
+                        <span className="scope-hit-sub">{item.sub}</span>
+                      </button>
+                    ))
+                  )}
+                </div>
+              </div>
             )}
-            <optgroup label="Regions">
-              {REGIONS.map((item) => (
-                <option key={item.code} value={`region:${item.code}`}>
-                  {item.name}
-                </option>
-              ))}
-            </optgroup>
-            <optgroup label={`ICBs · ${index?.systems?.icbs.length ?? 36} statutory`}>
-              {(index?.systems?.icbs ?? []).map((item) => (
-                <option key={item.code} value={`icb:${item.code}`}>
-                  {item.name}
-                </option>
-              ))}
-            </optgroup>
-            <optgroup label="Trusts">
-              {(index?.trusts ?? []).map((item) => (
-                <option key={item.code} value={`trust:${item.code}`}>
-                  {item.name}
-                </option>
-              ))}
-            </optgroup>
-          </select>
+          </div>
         </div>
       </div>
       <div className="scope-under">

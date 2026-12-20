@@ -16,6 +16,7 @@ import {
   fetchSiteIndex,
   fetchSources,
 } from '../api/client';
+import { CsvButton } from '../components/CsvButton';
 import { CHART, chartTone } from '../lib/chartColors';
 import { formatNumber, groupFor, RATING_COLOURS, ratingTone, typeLabel } from '../lib/format';
 import './CoveragePage.css';
@@ -641,6 +642,18 @@ export function CoveragePage() {
             </BarChart>
           </ResponsiveContainer>
         </div>
+        <div className="csv-action">
+          <CsvButton
+            filename="coverage-providers-by-type"
+            headers={['Provider type', 'Providers', 'Share of all providers']}
+            rows={typeRows.map((row) => [row.name, row.value, `${row.share.toFixed(1)}%`])}
+            meta={{
+              source: 'Care Quality Commission and NHS England Organisation Data Service (atlas directory)',
+              period: `Directory refreshed ${coverage.refreshed ?? 'latest month held'}`,
+              note: `Top 12 of ${allTypes.length} provider types shown in the chart.`,
+            }}
+          />
+        </div>
 
         <div className="chart-title coverage-type-title">
           <h2 className="label">Every type, with its share</h2>
@@ -699,6 +712,18 @@ export function CoveragePage() {
             </BarChart>
           </ResponsiveContainer>
         </div>
+        <div className="csv-action">
+          <CsvButton
+            filename="coverage-providers-by-sector"
+            headers={['Sector', 'Providers']}
+            rows={sectorRows.map((row) => [row.name, row.value])}
+            meta={{
+              source: 'Care Quality Commission and NHS England Organisation Data Service (atlas directory)',
+              period: `Directory refreshed ${coverage.refreshed ?? 'latest month held'}`,
+              note: 'Every sector held in the atlas directory.',
+            }}
+          />
+        </div>
       </section>
 
       <section className="chart-block" aria-label="Rating mix">
@@ -733,6 +758,22 @@ export function CoveragePage() {
         <p className="fine coverage-mix-note">
           Counts published overall ratings, not all {formatNumber(coverage.providers)} providers.
         </p>
+        <div className="csv-action">
+          <CsvButton
+            filename="coverage-rating-mix"
+            headers={['CQC overall rating', 'Providers', 'Share of published ratings']}
+            rows={mix.map((segment) => [
+              segment.name,
+              segment.value,
+              mixTotal ? `${((segment.value / mixTotal) * 100).toFixed(1)}%` : '—',
+            ])}
+            meta={{
+              source: 'Care Quality Commission ratings (atlas directory)',
+              period: `Directory refreshed ${coverage.refreshed ?? 'latest month held'}`,
+              note: `Counts published overall ratings, not all ${formatNumber(coverage.providers)} providers.`,
+            }}
+          />
+        </div>
       </section>
 
       <section className="chart-block" aria-label="Geographic coverage">

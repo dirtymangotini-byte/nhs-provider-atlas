@@ -1,16 +1,14 @@
 .version-badge {
   display: inline-flex;
   align-items: baseline;
-  gap: 6px;
-  padding: 5px 0;
+  gap: 4px;
+  padding: 0;
   border: 0;
-  border-top: 1px solid var(--rule-strong);
-  border-bottom: 1px solid var(--rule-strong);
   background: none;
   color: var(--ink-3);
   font: inherit;
   font-size: 9.5px;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.02em;
   line-height: 1.2;
   white-space: nowrap;
   cursor: pointer;
@@ -18,6 +16,11 @@
 
 .version-badge:hover {
   color: var(--ink);
+}
+
+.version-badge:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
 }
 
 .version-hash {

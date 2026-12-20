@@ -116,6 +116,10 @@ export const CHANGELOG: ChangelogEntry[] = [
     version: '1.27',
     text: 'Purpose and user journeys: four role cards on the hub each open their journey, the front door names the role path and adds provider and postcode lookups, a plain About this project page covers the data and the Python and React build for clients and recruiters, the trust code stays in the address through Diagnose, Validate and Simulate, each trust count states what it counts and its period, and a Latest data strip lists the main source periods and the build date.',
   },
+  {
+    version: '1.28',
+    text: 'UX and data-analyst review fixes: the trust page opens with a summary of existing headline figures and uses a sticky, keyboard- and URL-reachable section index; task headings and nav use plain English with the method name second and explain NCTR and XmR on first use; One metric defaults to the 199 curated measures grouped by question with all 11,774 published table metrics behind a separate mode and search across both; the pressure score is marked as an atlas index everywhere it leads a page or rank, with every band edge marked as a published standard or atlas choice; coverage counts sit beside ranks and comparisons; charts and tables download CSV with source, period and build stamp, and each metric links to its underlying static file; the phone header is one compact bar with Finance, Workforce and Save view under Menu and the version shown as plain text; the scope picker has type-ahead search; the menu is trimmed to the doors and named tasks with a new Sitemap page linked from footer and Docs; NOF map dots carry a segment number and outline cue that matches the legend without colour.',
+  },
 ];
 
 export function buildDateLabel(iso: string): string {

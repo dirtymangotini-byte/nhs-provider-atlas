@@ -5,7 +5,7 @@ test('systems, freshness and the trust extras are on the static build', async ({
   const nav = page.getByRole('navigation', { name: 'Sections' });
 
   // Systems: ICB rollup, spread and a region table.
-  await nav.getByRole('link', { name: 'Systems' }).click();
+  await nav.getByRole('link', { name: 'Explore an area' }).click();
   await expect(page.getByRole('heading', { name: 'The layer above the trust.' })).toBeVisible();
   await expect(page.locator('.sys-table tbody tr').first()).toBeVisible();
   await expect(page.getByText(/Organisation Data Service/).first()).toBeVisible();
@@ -18,7 +18,7 @@ test('systems, freshness and the trust extras are on the static build', async ({
   await expect(page.getByText(/Rank \d+ of \d+/).first()).toBeVisible();
 
   // Freshness: every dataset, oldest first, with an overdue chip.
-  await nav.getByRole('link', { name: 'Freshness' }).click();
+  await page.goto('/#/freshness');
   await expect(page.getByRole('heading', { name: 'How old is each dataset?' })).toBeVisible();
   await expect(page.getByText('Overdue').first()).toBeVisible();
   const rows = page.locator('.fresh-table tbody tr');
@@ -40,7 +40,7 @@ test('systems, freshness and the trust extras are on the static build', async ({
   await expect(page.getByLabel('Patients who left without being seen')).toContainText('Not held');
 
   // Oversight mapping on the standards page.
-  await nav.getByRole('link', { name: 'Standards', exact: true }).click();
+  await page.goto('/#/standards');
   await expect(page.getByRole('heading', { name: /Oversight Framework mapping/ })).toBeVisible({
     timeout: 30_000,
   });

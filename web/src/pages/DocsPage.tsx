@@ -28,6 +28,8 @@ export function DocsPage() {
         </p>
         <p className="fine">
           <Link to="/about">About this project: what the atlas is, who it is for and how it is built →</Link>
+          <br />
+          <Link to="/sitemap">Sitemap: every page in the atlas →</Link>
         </p>
       </header>
 

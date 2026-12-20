@@ -1739,3 +1739,135 @@ summary {
     columns: 1;
   }
 }
+
+/* v1.28.0: compact phone header, shortcuts under Menu, CSV action */
+.nav-group--shortcuts {
+  display: none;
+}
+
+.csv-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 2px 0;
+  border: 0;
+  border-bottom: 1px solid var(--accent);
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.csv-button:hover {
+  color: var(--accent-deep);
+  border-bottom-color: var(--accent-deep);
+}
+
+.csv-action {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+}
+
+.csv-auto-action {
+  margin: 6px 0 2px;
+  justify-content: flex-start;
+}
+
+@media (max-width: 720px) {
+  .site-header {
+    position: relative;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    padding: 8px var(--gutter);
+    gap: 6px 8px;
+  }
+
+  .brand {
+    grid-column: 1;
+    flex-direction: row;
+    align-items: baseline;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .brand .name {
+    font-size: 20px;
+    white-space: nowrap;
+  }
+
+  .brand .sub {
+    display: none;
+  }
+
+  .nav-toggle {
+    grid-column: 2;
+    min-height: 34px;
+    padding: 5px 8px;
+    font-size: 9.5px;
+  }
+
+  .header-meta {
+    grid-column: 3;
+    gap: 4px;
+  }
+
+  .header-shortcuts {
+    display: none;
+  }
+
+  .nav.is-open {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    z-index: 920;
+    max-height: calc(100vh - 80px);
+    overflow-y: auto;
+    padding: 12px var(--gutter) 18px;
+    background: var(--paper);
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .nav-group--shortcuts {
+    display: flex;
+  }
+
+  .site-footer {
+    padding-top: var(--space-4);
+  }
+}
+
+/* v1.28.0: map segment number cue (non-colour) */
+.map-seg-cue {
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: #14130f;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 800;
+  line-height: 1;
+  pointer-events: none;
+  text-shadow: 0 0 2px #fff, 0 0 2px #fff;
+}
+
+.map-seg-cue::before {
+  display: none !important;
+}
+
+@media print {
+  .csv-button,
+  .csv-action,
+  .csv-auto-action {
+    display: none !important;
+  }
+}

@@ -806,12 +806,12 @@ describe('two front doors and the Data door', () => {
   it('One metric across every provider lets the user filter metrics, rank providers and see who is missing', async () => {
     renderWithProviders(<DataMetricPage />, '/data/metric');
     expect(await screen.findByRole('heading', { level: 1, name: 'One metric across every provider.' })).toBeInTheDocument();
-    expect(await screen.findByText(/4 of 4 metrics shown across 4 themes, grouped by theme/)).toBeInTheDocument();
+    expect(await screen.findByText(/4 of 4 curated measures shown across 4 question groups/)).toBeInTheDocument();
     expect(screen.getByRole('option', { name: /A&E patients seen within 4 hours · 3 providers/ })).toBeInTheDocument();
     expect(screen.getByRole('option', { name: /CQC overall rating · 1 providers/ })).toBeInTheDocument();
 
     fireEvent.change(screen.getByLabelText('Search metrics'), { target: { value: 'CQC' } });
-    expect(await screen.findByText(/1 of 4 metrics shown across 1 theme, grouped by theme/)).toBeInTheDocument();
+    expect(await screen.findByText(/1 of 4 curated measures shown across 1 question group/)).toBeInTheDocument();
     expect(screen.queryByRole('option', { name: /A&E patients seen within 4 hours/ })).not.toBeInTheDocument();
     fireEvent.change(screen.getByLabelText('Search metrics'), { target: { value: '' } });
 

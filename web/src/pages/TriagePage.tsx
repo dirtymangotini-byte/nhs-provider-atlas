@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { fetchSiteIndex } from '../api/client';
+import { CsvTableButton } from '../components/CsvButton';
 import { DiagnosticStepper } from '../components/DiagnosticStepper';
 import { resolveRegion, readScope } from '../lib/scope';
 import { periodLabel } from '../lib/trusts';
@@ -70,11 +71,13 @@ export function TriagePage() {
   return (
     <div className="container page journey-page">
       <header className="page-head">
-        <p className="eyebrow">Working path · step 1</p>
+        <p className="eyebrow">Working path · step 1 · Triage the pressure</p>
         <h1 className="display">Where is the pressure?</h1>
         <p className="lede">
-          Every trust in scope, ranked by the monthly pressure score. Open a row to carry that trust
-          into Diagnose without choosing it again.
+          Triage: every trust in scope, ranked by the monthly atlas pressure index. The index is a
+          banded composite of four measures, 0 to 4 each with equal weights, adding to 16. It is
+          not an NHS England published measure. Open a row to carry that trust into Diagnose
+          without choosing it again.
         </p>
       </header>
 
@@ -104,11 +107,11 @@ export function TriagePage() {
 
       <section aria-label="Pressure ranking">
         <div className="chart-title">
-          <h2 className="label">Ranked by pressure score</h2>
+          <h2 className="label">Ranked by the atlas pressure index</h2>
           <span className="fine">Higher means more pressure in the month</span>
         </div>
         <div className="table-wrap" tabIndex={0}>
-          <table className="results-table journey-table">
+          <table className="results-table journey-table" id="triage-table">
             <thead>
               <tr>
                 <th scope="col">Rank</th>
@@ -140,6 +143,17 @@ export function TriagePage() {
             </tbody>
           </table>
         </div>
+        <div className="csv-action">
+          <CsvTableButton
+            tableId="triage-table"
+            filename={`triage-atlas-pressure-index-${pressure.period ?? 'latest'}`}
+            meta={{
+              source: 'Atlas pressure index from published NHS England statistics',
+              period: pressure.period ? periodLabel(pressure.period) : 'Latest published month',
+              note: 'Exports exactly the rows shown. The atlas pressure index is a banded composite of four measures, 0 to 4 each with equal weights, total out of 16. Not an NHS England published measure.',
+            }}
+          />
+        </div>
         {rows.length === 0 && <p className="fine">No trust in this scope matches that search.</p>}
       </section>
 
@@ -147,8 +161,9 @@ export function TriagePage() {
         <h2 className="label">Method</h2>
         <p>
           Source: {pressure.note} Period: {pressure.period ? periodLabel(pressure.period) : 'latest published month'}.
-          Rule: {pressure.rules.length} published measures are each scored against stated bands, then
-          added. This is a reading order, not a quality score.
+          Rule: the atlas pressure index scores {pressure.rules.length} published measures 0 to 4
+          each against stated bands, with equal weights, adding to 16. It is not an NHS England
+          published measure. This is a reading order, not a quality score.
         </p>
         <p className="fine">
           The score is not a forecast. A high score says where to look first; it does not say why.

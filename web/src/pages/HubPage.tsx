@@ -240,6 +240,10 @@ export function HubPage() {
       </section>
 
       <PageBriefing page="home" />
+      <p className="fine hub-pressure-index-note">
+        The pressure score is an atlas index: a banded composite of four measures, 0 to 4 each with
+        equal weights, adding to 16. It is not an NHS England published measure.
+      </p>
 
       <div className="home-all-head">
         <h2 className="label">All views</h2>

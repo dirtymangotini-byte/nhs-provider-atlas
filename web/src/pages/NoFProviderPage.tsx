@@ -1,3 +1,4 @@
+import { CsvTableButton } from '../components/CsvButton';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
@@ -51,7 +52,7 @@ function DomainMatrix({
       <h3 className="nofp-subhead">{title}</h3>
       <p className="nofp-note">{note}</p>
       <div className="nofp-table-wrap" tabIndex={0} role="region" aria-label={title}>
-        <table className="nofp-table nofp-matrix">
+        <table className="nofp-table nofp-matrix" id="nofp-provider-matrix">
           <caption>{title}: published domain score with the published domain segment in brackets.</caption>
           <thead>
             <tr>
@@ -86,6 +87,17 @@ function DomainMatrix({
             ))}
           </tbody>
         </table>
+      </div>
+      <div className="csv-action">
+        <CsvTableButton
+          tableId="nofp-provider-matrix"
+          filename="nof-provider-domain-matrix"
+          meta={{
+            source: 'NHS England Oversight Framework published league tables',
+            period: 'Latest published quarter for this trust',
+            note: 'Published domain scores with published domain segments in brackets, exactly as shown.',
+          }}
+        />
       </div>
     </div>
   );
@@ -552,7 +564,7 @@ export function NoFProviderPage() {
         </p>
 
         <div className="nofp-table-wrap" tabIndex={0} role="region" aria-label="Published NOF history table">
-          <table className="nofp-table">
+          <table className="nofp-table" id="nofp-provider-history">
             <caption>
               Published average metric score, segment, rank and override for {provider.name} in each of the six published
               quarters. Values are copied from each quarter&apos;s NHS England league table.
@@ -590,6 +602,17 @@ export function NoFProviderPage() {
               ))}
             </tbody>
           </table>
+        </div>
+        <div className="csv-action">
+          <CsvTableButton
+            tableId="nofp-provider-history"
+            filename={`nof-${provider.code}-published-history`}
+            meta={{
+              source: 'NHS England Oversight Framework published league tables, six quarters',
+              period: 'Q1 2025/26 to Q2 2026/27 (published dates shown per row)',
+              note: 'Published average metric score, segment, rank, unadjusted segment and financial override, exactly as shown. 2025/26 metric rules where shown; not 2026/27 rules.',
+            }}
+          />
         </div>
 
         <div className="nofp-matrix-grid">
@@ -794,7 +817,7 @@ export function NoFProviderPage() {
         </div>
 
         <div className="nofp-table-wrap" tabIndex={0} role="region" aria-label="Match checks between published NOF and the atlas layer">
-          <table className="nofp-table nofp-checks">
+          <table className="nofp-table nofp-checks" id="nofp-provider-checks">
             <caption>
               Does the atlas layer match the NHS England published value? A match means the two values agree on their own
               coverage; a not-like-for-like result means the coverage differs.
@@ -822,6 +845,17 @@ export function NoFProviderPage() {
             </tbody>
           </table>
         </div>
+        <div className="csv-action">
+          <CsvTableButton
+            tableId="nofp-provider-checks"
+            filename={`nof-${provider.code}-atlas-checks`}
+            meta={{
+              source: 'NHS England Oversight Framework published league tables; atlas derived layer',
+              period: 'Latest published quarter for this trust',
+              note: 'Match checks between published NOF and the atlas layer, exactly as shown.',
+            }}
+          />
+        </div>
 
         <h3 className="nofp-subhead">Like-for-like pipeline derivation check ({checkQuarter ?? 'none'})</h3>
         {derivationRows.length === 0 ? (
@@ -832,7 +866,7 @@ export function NoFProviderPage() {
         ) : (
           <>
             <div className="nofp-table-wrap" tabIndex={0} role="region" aria-label="Pipeline derivation check for this trust">
-              <table className="nofp-table">
+              <table className="nofp-table" id="nofp-provider-derivation">
                 <caption>
                   Pipeline derived values compared with NHS England published values for the same trust and period. Only
                   metrics with both values appear here.
@@ -867,6 +901,17 @@ export function NoFProviderPage() {
                   ))}
                 </tbody>
               </table>
+            </div>
+            <div className="csv-action">
+              <CsvTableButton
+                tableId="nofp-provider-derivation"
+                filename={`nof-${provider.code}-derivation-check`}
+                meta={{
+                  source: 'NHS England Oversight Framework published league tables; atlas pipeline derived values',
+                  period: 'Same trust and period rows with both values',
+                  note: 'Like-for-like pipeline derivation check, exactly as shown.',
+                }}
+              />
             </div>
             <p className="nofp-note">
               Across all trusts the pipeline reports 621 of 621 compared rows matched for OF0001, OF0005 and OF0020, with a

@@ -2826,3 +2826,61 @@ details.insights-panel.insights-details {
   }
 }
 
+
+
+/* v1.28.0: compact phone door header */
+@media (max-width: 560px) {
+  .door-header-inner {
+    padding: 8px var(--gutter);
+    gap: 6px;
+  }
+
+  .door-header-top {
+    flex-wrap: nowrap;
+    gap: 6px 8px;
+  }
+
+  .door-app .door-brand {
+    font-size: 16px;
+    line-height: 1.05;
+    min-width: 0;
+  }
+
+  .door-brand span {
+    font-size: 8.5px;
+    letter-spacing: 0.08em;
+  }
+
+  .door-app .door-switch a,
+  .door-app .door-legacy-link {
+    min-height: 32px;
+    padding: 3px 7px;
+    font-size: 10.5px;
+    white-space: nowrap;
+  }
+
+  .door-switch {
+    gap: 3px;
+    flex-wrap: nowrap;
+  }
+
+  .door-nav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-top: 4px;
+    gap: 0;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .door-app .door-nav a {
+    min-height: 34px;
+    padding: 4px 8px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .data-page {
+    padding-top: 18px;
+    gap: 20px;
+  }
+}

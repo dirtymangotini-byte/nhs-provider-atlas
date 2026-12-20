@@ -161,3 +161,14 @@
   max-width: 75ch;
   line-height: 1.55;
 }
+
+/* v1.28.0: band edges and atlas index notes */
+.pressure-band-basis {
+  display: block;
+  margin-top: 2px;
+  color: var(--ink-2);
+}
+
+.pressure-page .lede {
+  max-width: 72ch;
+}

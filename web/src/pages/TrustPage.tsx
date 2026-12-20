@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { fetchSources, fetchTrust } from '../api/client';
 import type { LocalCapacity, Sources, TargetPath, TrustCatchment, TrustMeasure } from '../api/types';
+import { CsvButton, CsvTableButton } from '../components/CsvButton';
 import { EvidenceButton } from '../components/EvidenceButton';
 import { OccupancyBand } from '../components/OccupancyBand';
 import { RatingBadge } from '../components/RatingBadge';
@@ -322,7 +323,7 @@ function measureSource(measure: TrustMeasure, sources: Sources | undefined) {
   };
 }
 
-function MeasureCard({ measure, sources }: { measure: TrustMeasure; sources?: Sources }) {
+function MeasureCard({ measure, sources, code }: { measure: TrustMeasure; sources?: Sources; code: string }) {
   const first = measure.values[0]?.[0] ?? null;
   const last = measure.values[measure.values.length - 1]?.[0] ?? null;
   const range = periodRangeLabel(first, last);
@@ -342,12 +343,34 @@ function MeasureCard({ measure, sources }: { measure: TrustMeasure; sources?: So
         </span>
       </p>
       {measure.spc ? (
-        <SpcChart spc={measure.spc} unit={measure.unit} label={measure.label} height={170} />
+        <SpcChart spc={measure.spc} unit={measure.unit} label={measure.label} height={170} source={source.label} />
       ) : (
-        <TrustTrend values={measure.values} unit={measure.unit} label={measure.label} />
+        <TrustTrend values={measure.values} unit={measure.unit} label={measure.label} source={source.label} />
       )}
       {measure.note && <p className="fine trust-note">{measure.note}</p>}
       <p className="fine trust-range">{range}</p>
+      <div className="csv-action">
+        <CsvButton
+          filename={`${code}-${measure.key}`}
+          headers={['Month', measure.label]}
+          rows={measure.values.map(([period, value]) => [
+            periodLabel(period),
+            formatFigure(value, measure.unit),
+          ])}
+          meta={{
+            source: source.label,
+            period: range,
+            note: `Unit: ${measure.unit}. ${measure.note ?? ''}`.trim(),
+          }}
+        />
+        <a
+          className="fine"
+          href={`${import.meta.env.BASE_URL}data/trusts/${code}.json`}
+          download
+        >
+          Underlying data file (JSON)
+        </a>
+      </div>
       <EvidenceButton
         figure={{
           id: measure.key,
@@ -381,6 +404,13 @@ export function TrustPage({ code: given }: { code?: string } = {}) {
     queryFn: fetchSources,
     staleTime: Infinity,
   });
+  const sectionParam = searchParams.get('section') ?? 'summary';
+
+  useEffect(() => {
+    if (!data || !sectionParam || sectionParam === 'summary') return;
+    const target = document.getElementById(`trust-${sectionParam}`);
+    target?.scrollIntoView({ block: 'start' });
+  }, [data, sectionParam]);
 
   if (isPending) {
     return (
@@ -406,6 +436,91 @@ export function TrustPage({ code: given }: { code?: string } = {}) {
 
   const located = data.lat !== null && data.lon !== null;
   const pathMeasures = data.measures.filter((measure) => measure.path);
+  const measureFor = (...keys: string[]) =>
+    data.measures.find((measure) => keys.includes(measure.key)) ?? null;
+  const latestOccPeriod =
+    data.comparable
+      .find((measure) => measure.key === 'beds_occupancy')
+      ?.values.slice(-1)[0]?.[0] ?? null;
+  const allPeriods = [
+    ...data.measures.flatMap((measure) => measure.values.map(([period]) => period)),
+    ...data.comparable.flatMap((measure) => measure.values.map(([period]) => period)),
+    ...data.pressure?.parts.flatMap((part) => (part.period ? [part.period] : [])) ?? [],
+    ...(data.pressure?.period ? [data.pressure.period] : []),
+    ...(data.elective?.period ? [data.elective.period] : []),
+  ]
+    .filter(Boolean)
+    .sort();
+  const latestMonth = allPeriods.length ? allPeriods[allPeriods.length - 1] : null;
+
+  const measureSummary = (keys: string[], label: string, section: string) => {
+    const measure = measureFor(...keys);
+    if (!measure) {
+      return { label, value: 'Not held', period: 'Not held', trend: 'No series held for this trust', section };
+    }
+    const last = measure.values[measure.values.length - 1]?.[0] ?? null;
+    return {
+      label,
+      value: formatFigure(measure.latest, measure.unit),
+      period: periodLabel(last),
+      trend:
+        measure.change !== null
+          ? `${formatDelta(measure.change, measure.unit)} · ${measure.direction}`
+          : `Direction not held · ${measure.direction}`,
+      section,
+    };
+  };
+
+  const summaryItems = [
+    {
+      label: 'Pressure score (atlas index)',
+      value: data.pressure ? `${data.pressure.score} of ${data.pressure.max}` : 'Not held',
+      period: data.pressure ? periodLabel(data.pressure.period) : 'Not held',
+      trend: data.pressure
+        ? `${data.pressure.ranked !== null ? `Rank ${data.pressure.ranked} of ${data.pressure.of}` : 'Not ranked'} · ${data.pressure.band}`
+        : 'No score held for this trust',
+      section: 'pressure',
+    },
+    measureSummary(['ae_4h'], 'A&E within 4 hours', 'flow'),
+    measureSummary(['ae_12h'], 'A&E waits over 12 hours', 'flow'),
+    measureSummary(['rtt_18_weeks'], 'Elective wait over 18 weeks', 'flow'),
+    measureSummary(['cancer_62d'], 'Cancer 62-day standard', 'flow'),
+    {
+      label: 'Bed occupancy',
+      value: data.occupancy?.value != null ? `${data.occupancy.value.toFixed(1)}%` : 'Not held',
+      period: latestOccPeriod ? periodLabel(latestOccPeriod) : 'Month not held in this file',
+      trend: data.occupancy
+        ? `${data.occupancy.band_label} · ${data.occupancy.months_above_92 ?? '?'} of ${data.occupancy.months_checked} months above 92%`
+        : 'No occupancy held for this trust',
+      section: 'capacity',
+    },
+    {
+      label: 'Latest month',
+      value: latestMonth ? periodLabel(latestMonth) : 'Not held',
+      period: latestMonth ? `Latest period across figures held (${latestMonth})` : 'No period held',
+      trend: `${data.measures.length} published measure${data.measures.length === 1 ? '' : 's'} in this trust file`,
+      section: 'every-figure',
+    },
+  ];
+
+  const sectionLinks = [
+    ['summary', 'Summary'],
+    ['overview', 'Overview'],
+    ['capacity', 'Capacity'],
+    ['flow', 'Flow and waiting'],
+    ['pressure', 'Pressure'],
+    ['finance', 'Finance, workforce and estate'],
+    ['every-figure', 'Every figure we hold'],
+    ['comparable', 'Comparable figures'],
+  ];
+  const sectionSearch = (id: string) => {
+    const next = new URLSearchParams(searchParams);
+    if (id === 'summary') next.delete('section');
+    else next.set('section', id);
+    const query = next.toString();
+    return query ? `?${query}` : '';
+  };
+  const activeSection = sectionLinks.some(([id]) => id === sectionParam) ? sectionParam : 'summary';
 
   return (
     <div className="container page trust-page">
@@ -470,13 +585,53 @@ export function TrustPage({ code: given }: { code?: string } = {}) {
         </Link>
         {data.pressure && (
           <span className="fine">
-            Monthly pressure score {data.pressure.score} of {data.pressure.max}
+            Atlas pressure index: {data.pressure.score} of {data.pressure.max}
             {data.pressure.ranked !== null ? `, rank ${data.pressure.ranked} of ${data.pressure.of}` : ''}{' '}
-            ({data.pressure.band}).{' '}
+            ({data.pressure.band}). This is an atlas index, not an NHS England published measure.{' '}
             <Link to="/pressure">How we score it</Link>
           </span>
         )}
       </p>
+
+      <section id="trust-summary" className="trust-summary" aria-labelledby="trust-summary-title">
+        <div className="chart-title">
+          <h2 className="label" id="trust-summary-title">Summary</h2>
+          <span className="fine">Existing figures · latest period held for each</span>
+        </div>
+        <div className="trust-summary-grid">
+          {summaryItems.map((item) => (
+            <article className="trust-summary-card" key={item.label}>
+              <h3 className="label">{item.label}</h3>
+              <p className="trust-summary-value">{item.value}</p>
+              <p className="fine">{item.period}</p>
+              <p className="fine trust-summary-trend">{item.trend}</p>
+              <Link className="fine" to={{ search: sectionSearch(item.section) }}>
+                See {sectionLinks.find(([id]) => id === item.section)?.[1] ?? item.section} ↓
+              </Link>
+            </article>
+          ))}
+        </div>
+        <p className="fine">
+          The pressure score is an atlas index: a banded composite of four measures, each scored 0
+          to 4 with equal weights, adding to 16. It is not an NHS England published measure.
+        </p>
+      </section>
+
+      <nav className="trust-section-index" aria-label="Sections of this trust page">
+        {sectionLinks.map(([id, label]) => (
+          <Link
+            key={id}
+            to={{ search: sectionSearch(id) }}
+            className={activeSection === id ? 'is-active' : undefined}
+            aria-current={activeSection === id ? 'location' : undefined}
+          >
+            {label}
+          </Link>
+        ))}
+      </nav>
+
+      <section id="trust-overview" className="trust-section" aria-labelledby="trust-overview-title">
+        <h2 className="trust-section-title" id="trust-overview-title">Overview</h2>
 
       {data.finance?.badge && (
         <section className="trust-finance-hold" aria-label="Segment held by financial override">
@@ -587,9 +742,29 @@ export function TrustPage({ code: given }: { code?: string } = {}) {
         </section>
       )}
 
+      </section>
+
+      <section id="trust-capacity" className="trust-section" aria-labelledby="trust-capacity-title">
+        <h2 className="trust-section-title" id="trust-capacity-title">Capacity</h2>
+
       {data.catchment && <CatchmentPanel catchment={data.catchment} />}
 
       {data.local_capacity && <LocalCapacityPanel capacity={data.local_capacity} />}
+
+      {data.occupancy && (
+        <section className="trust-standards" aria-label="Bed occupancy">
+          <div className="chart-title">
+            <h2 className="label">Bed occupancy</h2>
+            <span className="fine">General and acute beds</span>
+          </div>
+          <OccupancyBand occupancy={data.occupancy} />
+        </section>
+      )}
+
+      </section>
+
+      <section id="trust-flow" className="trust-section" aria-labelledby="trust-flow-title">
+        <h2 className="trust-section-title" id="trust-flow-title">Flow and waiting</h2>
 
       {data.core20_preterm && (
         <section className="trust-standards" aria-label="Core20PLUS5 pre-term births">
@@ -607,16 +782,6 @@ export function TrustPage({ code: given }: { code?: string } = {}) {
             (CQIMPreterm). The remaining Core20PLUS5 elements are not published at trust level;{' '}
             <Link to="/catchments">the catchment page names the level where each is published</Link>.
           </p>
-        </section>
-      )}
-
-      {data.occupancy && (
-        <section className="trust-standards" aria-label="Bed occupancy">
-          <div className="chart-title">
-            <h2 className="label">Bed occupancy</h2>
-            <span className="fine">General and acute beds</span>
-          </div>
-          <OccupancyBand occupancy={data.occupancy} />
         </section>
       )}
 
@@ -665,126 +830,6 @@ export function TrustPage({ code: given }: { code?: string } = {}) {
         </section>
       )}
 
-      {data.cost && (
-        <section className="trust-standards" aria-label="Cost of delayed discharge">
-          <div className="chart-title">
-            <h2 className="label">Cost of delayed discharge</h2>
-            <span className="cost-chip">Estimate</span>
-          </div>
-          <div className="cost-grid">
-            <div>
-              <span className="label">Bed days lost</span>
-              <p className="trust-latest">{data.cost.bed_days.toLocaleString('en-GB')}</p>
-            </div>
-            <div>
-              <span className="label">Cost per bed day</span>
-              <p className="trust-latest">× £{data.cost.rate.toLocaleString('en-GB')}</p>
-            </div>
-            <div>
-              <span className="label">Implied cost</span>
-              <p className="trust-latest">£{data.cost.cost.toLocaleString('en-GB')}</p>
-            </div>
-          </div>
-          <p className="fine">{data.cost.source}</p>
-          <p className="fine">{data.cost.note}</p>
-          {data.cost.nao && (
-            <p className="fine">
-              For context, the {data.cost.nao.source} reports{' '}
-              {data.cost.nao.bed_days.toLocaleString('en-GB')} bed days lost in April 2026,{' '}
-              {data.cost.nao.share_of_bed_days}% of all bed days, and about £2 billion of delay
-              cost from {data.cost.nao.cost_period}.{' '}
-              <a href={data.cost.nao.url} target="_blank" rel="noreferrer">
-                Read the report ↗
-              </a>
-            </p>
-          )}
-        </section>
-      )}
-
-      {data.peers && data.peers.rows.length > 0 && (
-        <section className="trust-standards" aria-label="Peers">
-          <div className="chart-title">
-            <h2 className="label">Against similar trusts</h2>
-            <span className="fine">
-              Peer group: {data.peers.provider_type_label ?? 'same type'} · size band:{' '}
-              {data.peers.band}
-            </span>
-          </div>
-          <div className="table-wrap" tabIndex={0}>
-            <table className="results-table">
-              <thead>
-                <tr>
-                  <th scope="col">Measure</th>
-                  <th scope="col">This trust</th>
-                  <th scope="col">Peer median</th>
-                  <th scope="col">Percentile</th>
-                </tr>
-              </thead>
-              <tbody>
-                {data.peers.rows.map((row) => (
-                  <tr key={row.key}>
-                    <td className="name-cell">{row.label}</td>
-                    <td>{formatFigure(row.value, row.unit)}</td>
-                    <td>{formatFigure(row.median, row.unit)}</td>
-                    <td>
-                      {row.percentile}th
-                      <span className="subline">
-                        ahead of {row.percentile}% of {data.peers?.size} similar trusts
-                      </span>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p className="fine">{data.peers.note}</p>
-        </section>
-      )}
-
-      {data.pressure && (
-        <section className="trust-standards" aria-label="Monthly pressure">
-          <div className="chart-title">
-            <h2 className="label">Monthly pressure</h2>
-            <span className="fine">{periodLabel(data.pressure.period)}</span>
-          </div>
-          <p className="fine">
-            Score {data.pressure.score} of {data.pressure.max} ({data.pressure.band}). Each measure
-            scores 0 to 4 against the bands on the <Link to="/pressure">pressure page</Link>. This
-            is our monthly approximation from published data, not live OPEL.
-          </p>
-          <div className="table-wrap" tabIndex={0}>
-            <table className="results-table">
-              <thead>
-                <tr>
-                  <th scope="col">Measure</th>
-                  <th scope="col">Value</th>
-                  <th scope="col">Band</th>
-                  <th scope="col">Score</th>
-                </tr>
-              </thead>
-              <tbody>
-                {data.pressure.parts.map((part) => (
-                  <tr key={part.key}>
-                    <td className="name-cell">
-                      {part.label}
-                      <span className="subline">{part.source}</span>
-                    </td>
-                    <td>
-                      {part.value !== null ? formatFigure(part.value, part.unit) : 'Not held'}
-                      {part.period && <span className="subline">{periodLabel(part.period)}</span>}
-                    </td>
-                    <td>{part.rule}</td>
-                    <td>
-                      {part.score} / {part.points}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
-      )}
-
       {data.flow_chain && (
         <section className="trust-standards" aria-label="Flow chain">
           <div className="chart-title">
@@ -821,8 +866,167 @@ export function TrustPage({ code: given }: { code?: string } = {}) {
             )}{' '}
             <Link to={`/flowchain?trust=${data.code}`}>See the four stages and the rule →</Link>
           </p>
+          <p className="fine">
+            NCTR means No Criteria to Reside: patients medically ready to leave hospital who still
+            wait for a bed or care setting outside it. The bed days here are those waits.
+          </p>
         </section>
       )}
+
+
+      </section>
+
+      <section id="trust-pressure" className="trust-section" aria-labelledby="trust-pressure-title">
+        <h2 className="trust-section-title" id="trust-pressure-title">Pressure</h2>
+
+      {data.peers && data.peers.rows.length > 0 && (
+        <section className="trust-standards" aria-label="Peers">
+          <div className="chart-title">
+            <h2 className="label">Against similar trusts</h2>
+            <span className="fine">
+              Peer group: {data.peers.provider_type_label ?? 'same type'} · size band:{' '}
+              {data.peers.band}
+            </span>
+          </div>
+          <div className="table-wrap" tabIndex={0}>
+            <table className="results-table" id="trust-peers-table">
+              <thead>
+                <tr>
+                  <th scope="col">Measure</th>
+                  <th scope="col">This trust</th>
+                  <th scope="col">Peer median</th>
+                  <th scope="col">Percentile</th>
+                </tr>
+              </thead>
+              <tbody>
+                {data.peers.rows.map((row) => (
+                  <tr key={row.key}>
+                    <td className="name-cell">{row.label}</td>
+                    <td>{formatFigure(row.value, row.unit)}</td>
+                    <td>{formatFigure(row.median, row.unit)}</td>
+                    <td>
+                      {row.percentile}th
+                      <span className="subline">
+                        ahead of {row.percentile}% of {data.peers?.size} similar trusts
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div className="csv-action">
+            <CsvTableButton
+              tableId="trust-peers-table"
+              filename={`${data.code}-similar-trusts`}
+              meta={{
+                source: 'Published NHS England statistics; peer group defined by provider type and size band',
+                period: 'Latest published period held for each measure',
+                note: data.peers.note,
+              }}
+            />
+          </div>
+          <p className="fine">{data.peers.note}</p>
+        </section>
+      )}
+
+      {data.pressure && (
+        <section className="trust-standards" aria-label="Monthly pressure">
+          <div className="chart-title">
+            <h2 className="label">Monthly pressure</h2>
+            <span className="fine">{periodLabel(data.pressure.period)}</span>
+          </div>
+          <p className="fine">
+            Atlas pressure index: score {data.pressure.score} of {data.pressure.max}{' '}
+            ({data.pressure.band}). A banded composite of four measures, 0 to 4 each with equal
+            weights, adding to 16. Not an NHS England published measure and not live OPEL. Each
+            band is set out on the <Link to="/pressure">pressure method page</Link>.
+          </p>
+          <div className="table-wrap" tabIndex={0}>
+            <table className="results-table" id="trust-pressure-table">
+              <thead>
+                <tr>
+                  <th scope="col">Measure</th>
+                  <th scope="col">Value</th>
+                  <th scope="col">Band</th>
+                  <th scope="col">Score</th>
+                </tr>
+              </thead>
+              <tbody>
+                {data.pressure.parts.map((part) => (
+                  <tr key={part.key}>
+                    <td className="name-cell">
+                      {part.label}
+                      <span className="subline">{part.source}</span>
+                    </td>
+                    <td>
+                      {part.value !== null ? formatFigure(part.value, part.unit) : 'Not held'}
+                      {part.period && <span className="subline">{periodLabel(part.period)}</span>}
+                    </td>
+                    <td>{part.rule}</td>
+                    <td>
+                      {part.score} / {part.points}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div className="csv-action">
+            <CsvTableButton
+              tableId="trust-pressure-table"
+              filename={`${data.code}-pressure-parts-${data.pressure.period}`}
+              meta={{
+                source: 'Atlas pressure index from published NHS England statistics',
+                period: periodLabel(data.pressure.period),
+                note: 'Atlas pressure index: four measures scored 0 to 4 with equal weights, total out of 16. Not an NHS England published measure.',
+              }}
+            />
+          </div>
+        </section>
+      )}
+
+      </section>
+
+      <section id="trust-finance" className="trust-section" aria-labelledby="trust-finance-title">
+        <h2 className="trust-section-title" id="trust-finance-title">Finance, workforce and estate</h2>
+
+      {data.cost && (
+        <section className="trust-standards" aria-label="Cost of delayed discharge">
+          <div className="chart-title">
+            <h2 className="label">Cost of delayed discharge</h2>
+            <span className="cost-chip">Estimate</span>
+          </div>
+          <div className="cost-grid">
+            <div>
+              <span className="label">Bed days lost</span>
+              <p className="trust-latest">{data.cost.bed_days.toLocaleString('en-GB')}</p>
+            </div>
+            <div>
+              <span className="label">Cost per bed day</span>
+              <p className="trust-latest">× £{data.cost.rate.toLocaleString('en-GB')}</p>
+            </div>
+            <div>
+              <span className="label">Implied cost</span>
+              <p className="trust-latest">£{data.cost.cost.toLocaleString('en-GB')}</p>
+            </div>
+          </div>
+          <p className="fine">{data.cost.source}</p>
+          <p className="fine">{data.cost.note}</p>
+          {data.cost.nao && (
+            <p className="fine">
+              For context, the {data.cost.nao.source} reports{' '}
+              {data.cost.nao.bed_days.toLocaleString('en-GB')} bed days lost in April 2026,{' '}
+              {data.cost.nao.share_of_bed_days}% of all bed days, and about £2 billion of delay
+              cost from {data.cost.nao.cost_period}.{' '}
+              <a href={data.cost.nao.url} target="_blank" rel="noreferrer">
+                Read the report ↗
+              </a>
+            </p>
+          )}
+        </section>
+      )}
+
 
       <TrustProgramme code={data.code} standards={data.standards} measures={data.measures} />
 
@@ -861,9 +1065,11 @@ export function TrustPage({ code: given }: { code?: string } = {}) {
         </section>
       )}
 
-      <section className="trust-measures" aria-label="Every figure we hold">
+      </section>
+
+      <section id="trust-every-figure" className="trust-section trust-measures" aria-labelledby="trust-every-figure-title">
         <div className="chart-title">
-          <h2 className="label">Every figure we hold</h2>
+          <h2 className="label" id="trust-every-figure-title">Every figure we hold</h2>
           <span className="fine">
             {data.measures.length} measure{data.measures.length === 1 ? '' : 's'}
           </span>
@@ -873,7 +1079,7 @@ export function TrustPage({ code: given }: { code?: string } = {}) {
         ) : (
           <div className="trust-figures">
             {data.measures.map((measure) => (
-              <MeasureCard key={measure.key} measure={measure} sources={sources} />
+              <MeasureCard key={measure.key} measure={measure} sources={sources} code={data.code} />
             ))}
           </div>
         )}
@@ -892,9 +1098,9 @@ export function TrustPage({ code: given }: { code?: string } = {}) {
         )}
       </section>
 
-      <section className="trust-comparables" aria-label="Comparable figures">
+      <section id="trust-comparable" className="trust-section trust-comparables" aria-labelledby="trust-comparable-title">
         <div className="chart-title">
-          <h2 className="label">Comparable figures</h2>
+          <h2 className="label" id="trust-comparable-title">Comparable figures</h2>
           <span className="fine">Raw counts next to a ratio</span>
         </div>
         {data.comparable.length === 0 ? (

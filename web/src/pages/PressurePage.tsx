@@ -2,10 +2,37 @@ import { useQuery } from '@tanstack/react-query';
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { fetchPopulationFlow, fetchSiteIndex } from '../api/client';
+import { CsvTableButton } from '../components/CsvButton';
 import { PageBriefing } from '../components/PageBriefing';
 import { periodLabel } from '../lib/trusts';
 import { resolveRegion, useScope, withScope } from '../lib/scope';
 import './PressurePage.css';
+
+/** Plain-English basis for each pressure band edge: published standard or atlas choice. */
+export function edgeBasis(ruleKey: string, value: number): string {
+  if (ruleKey === 'ae_4h' && value === 92) {
+    return 'published standard: the NHS A&E standard of 92% within 4 hours';
+  }
+  if (ruleKey === 'beds_occupancy') {
+    if (value === 85) return 'published standard: Royal College of Emergency Medicine 85% threshold';
+    if (value === 90) return 'published standard: NICE NG94 90% threshold';
+    if (value === 92) return 'published standard: NHS England planning guidance 92% ceiling';
+  }
+  return 'atlas choice';
+}
+
+export function edgeForBand(
+  bands: { up_to: number; score: number }[],
+  bandIndex: number,
+): number | null {
+  const sorted = [...bands].sort((a, b) => a.up_to - b.up_to);
+  const band = bands[bandIndex];
+  if (!band) return null;
+  const isTop = band.up_to >= 100;
+  if (!isTop) return band.up_to;
+  const lower = sorted.filter((item) => item.up_to < 100).at(-1);
+  return lower ? lower.up_to : null;
+}
 
 export function PressurePage() {
   const { data, isPending, isError } = useQuery({
@@ -106,12 +133,13 @@ export function PressurePage() {
         <h1 className="display">
           {areaName
             ? `${areaName}: the pressure league table.`
-            : 'A monthly pressure score, trust by trust.'}
+            : 'The atlas pressure index, trust by trust.'}
         </h1>
         <p className="lede">
-          {pressure.rules.length} published monthly measures, each scored 0 to 4 against a stated
-          threshold. The scores add up to a total out of {max}. A higher total means more pressure
-          in that month.
+          The atlas pressure index is a banded composite of {pressure.rules.length} published
+          monthly measures, each scored 0 to 4 with equal weights, adding to a total out of {max}.
+          It is not an NHS England published measure. A higher total means more pressure in that
+          month.
         </p>
       </header>
 
@@ -131,7 +159,11 @@ export function PressurePage() {
       </p>
       <p className="fine">
         {pressure.period ? `Month: ${periodLabel(pressure.period)}. ` : ''}
-        The rules below are ours, not NHS England&apos;s. See the{' '}
+        The index and its rules are the atlas&apos;s, not NHS England&apos;s. Each band edge below
+        is marked as either a published standard (such as the 92% A&E standard, RCEM and NICE
+        occupancy thresholds, or NHS England planning guidance) or an atlas choice. NCTR means No
+        Criteria to Reside: patients medically ready to leave hospital who still wait for a bed or
+        care setting outside it. See the{' '}
         <Link to={withScope('/standards', scope)}>standards page</Link> for the national targets behind
         the first two measures, and the{' '}
         <Link to={withScope('/flowchain', scope)}>flow chain</Link> for the four-stage reading order.
@@ -157,7 +189,7 @@ export function PressurePage() {
           <span className="fine">0 is calm, 4 is the most pressure</span>
         </div>
         <div className="table-wrap" tabIndex={0}>
-          <table className="results-table pressure-rule-table">
+          <table className="results-table pressure-rule-table" id="pressure-rules-table">
             <thead>
               <tr>
                 <th scope="col">Measure</th>
@@ -174,11 +206,19 @@ export function PressurePage() {
                   </td>
                   <td>
                     <ul className="pressure-bands">
-                      {rule.bands.map((band) => (
-                        <li key={`${rule.key}-${band.score}`}>
-                          <b>{band.score}</b> {band.text}
-                        </li>
-                      ))}
+                      {rule.bands.map((band, bandIndex) => {
+                        const edge = edgeForBand(rule.bands, bandIndex);
+                        return (
+                          <li key={`${rule.key}-${band.score}`}>
+                            <b>{band.score}</b> {band.text}
+                            {edge !== null && (
+                              <span className="subline pressure-band-basis">
+                                Band edge {edge}: {edgeBasis(rule.key, edge)}
+                              </span>
+                            )}
+                          </li>
+                        );
+                      })}
                     </ul>
                   </td>
                   <td className="mono">{rule.points}</td>
@@ -186,6 +226,17 @@ export function PressurePage() {
               ))}
             </tbody>
           </table>
+        </div>
+        <div className="csv-action">
+          <CsvTableButton
+            tableId="pressure-rules-table"
+            filename="atlas-pressure-index-rules"
+            meta={{
+              source: 'Atlas pressure index from published NHS England statistics; band edges: published standards or atlas choices as marked',
+              period: pressure.period ? periodLabel(pressure.period) : 'Latest published month',
+              note: 'Each measure scores 0 to 4 with equal weights, total out of 16. The atlas pressure index is not an NHS England published measure.',
+            }}
+          />
         </div>
       </section>
 
@@ -235,7 +286,7 @@ export function PressurePage() {
         </div>
 
         <div className="table-wrap" tabIndex={0}>
-          <table className="results-table pressure-table">
+          <table className="results-table pressure-table" id="pressure-league-table">
             <thead>
               <tr>
                 <th scope="col">Rank</th>
@@ -289,6 +340,17 @@ export function PressurePage() {
             </tbody>
           </table>
         </div>
+        <div className="csv-action">
+          <CsvTableButton
+            tableId="pressure-league-table"
+            filename={`atlas-pressure-index-${pressure.period ?? 'latest'}`}
+            meta={{
+              source: 'Atlas pressure index from published NHS England statistics',
+              period: pressure.period ? periodLabel(pressure.period) : 'Latest published month',
+              note: 'Exports exactly the rows shown. Atlas pressure index: a banded composite of four measures, 0 to 4 each with equal weights, total out of 16. Not an NHS England published measure.',
+            }}
+          />
+        </div>
         {scope.kind === 'national' && !showAll && rows.length > 20 && (
           <p className="fine">
             Showing the 20 trusts with the most pressure. Use “Show all” or the search box to find a
@@ -310,7 +372,7 @@ export function PressurePage() {
         <>
           <section className="pressure-systems" aria-label="NCTR bed days">
             <div className="chart-title">
-              <h2 className="label">NCTR bed days</h2>
+              <h2 className="label">NCTR bed days (No Criteria to Reside)</h2>
               <span className="fine">{periodLabel(population.data.nctr.period)} · published</span>
             </div>
             <p>
@@ -326,7 +388,7 @@ export function PressurePage() {
               {population.data.nctr.source}.
             </p>
             <div className="table-wrap" tabIndex={0}>
-              <table className="results-table">
+              <table className="results-table" id="pressure-nctr-table">
                 <thead>
                   <tr>
                     <th scope="col">Trust</th>
@@ -348,6 +410,17 @@ export function PressurePage() {
                   ))}
                 </tbody>
               </table>
+            </div>
+            <div className="csv-action">
+              <CsvTableButton
+                tableId="pressure-nctr-table"
+                filename={`nctr-bed-days-${population.data.nctr.period}`}
+                meta={{
+                  source: population.data.nctr.source,
+                  period: periodLabel(population.data.nctr.period),
+                  note: population.data.nctr.note,
+                }}
+              />
             </div>
           </section>
 
@@ -378,7 +451,7 @@ export function PressurePage() {
               Source: {population.data.handover.source}.
             </p>
             <div className="table-wrap" tabIndex={0}>
-              <table className="results-table">
+              <table className="results-table" id="pressure-handover-table">
                 <thead>
                   <tr>
                     <th scope="col">Receiving trust</th>
@@ -397,6 +470,17 @@ export function PressurePage() {
                 </tbody>
               </table>
             </div>
+            <div className="csv-action">
+              <CsvTableButton
+                tableId="pressure-handover-table"
+                filename={`ambulance-handover-${population.data.handover.period}`}
+                meta={{
+                  source: population.data.handover.source,
+                  period: periodLabel(population.data.handover.period),
+                  note: 'Hours lost beyond 30 minutes and handover counts, as published.',
+                }}
+              />
+            </div>
           </section>
 
           <section className="pressure-systems" aria-label="Corridor care">
@@ -412,7 +496,7 @@ export function PressurePage() {
             </p>
             <p className="fine">{population.data.corridor.temporary}</p>
             <div className="table-wrap" tabIndex={0}>
-              <table className="results-table">
+              <table className="results-table" id="pressure-corridor-table">
                 <thead>
                   <tr>
                     <th scope="col">Trust</th>
@@ -435,6 +519,17 @@ export function PressurePage() {
                     ))}
                 </tbody>
               </table>
+            </div>
+            <div className="csv-action">
+              <CsvTableButton
+                tableId="pressure-corridor-table"
+                filename={`corridor-care-${population.data.corridor.period}`}
+                meta={{
+                  source: population.data.corridor.source,
+                  period: periodLabel(population.data.corridor.period),
+                  note: 'Experimental series; baseline, not a stable count.',
+                }}
+              />
             </div>
             <p className="fine">Source: {population.data.corridor.source}.</p>
           </section>

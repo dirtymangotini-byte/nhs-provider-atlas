@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { fetchNoFIndex, fetchSiteIndex } from '../api/client';
+import { CsvTableButton } from '../components/CsvButton';
 import type { NoFIndex, SiteIndex } from '../api/types';
 import { formatCount, formatDate } from '../components/PublishedFreshness';
 import {
@@ -197,7 +198,7 @@ export function DataLeaguePage() {
           role="region"
           aria-label="NOF segments by provider type"
         >
-          <table className="data-table">
+          <table className="data-table" id="league-segments-table">
             <caption className="data-caption">
               Trusts by published NOF segment and provider type, with the fixed average-score
               threshold for each segment.
@@ -236,6 +237,17 @@ export function DataLeaguePage() {
               })}
             </tbody>
           </table>
+        </div>
+        <div className="csv-action">
+          <CsvTableButton
+            tableId="league-segments-table"
+            filename={`nof-segments-by-type-${nof.year}`}
+            meta={{
+              source: 'NHS England Oversight Framework published league table',
+              period: nof.standard_year ? `Standard year ${nof.standard_year}` : 'Latest published',
+              note: 'Counts by published segment and provider type with fixed average-score thresholds.',
+            }}
+          />
         </div>
         <p className="data-note">
           {nof.boundaries.method} Source:{' '}
@@ -303,17 +315,24 @@ export function DataLeaguePage() {
         <p className="data-status" role="status">
           Showing {formatCount(shown.length)} of {formatCount(rows.length)} trusts.
         </p>
+        <p className="data-note" role="status">
+          Coverage: {formatCount(rows.filter((row) => row.average !== null || row.segment !== null).length)} of{' '}
+          {formatCount(rows.length)} trusts hold a published NOF average or segment;{' '}
+          {formatCount(rows.filter((row) => row.average === null && row.segment === null).length)}{' '}
+          missing (not held).
+        </p>
 
         {shown.length === 0 ? (
           <p className="data-panel data-empty">No trust matches these filters.</p>
         ) : (
+          <>
           <div
             className="data-table-wrap"
             tabIndex={0}
             role="region"
             aria-label="NOF league table by provider type"
           >
-            <table className="data-table">
+            <table className="data-table" id="league-table">
               <caption className="data-caption">
                 NHS Oversight Framework {nof.year} league table: average metric score, published
                 segment and scored metric count for each trust, ordered within provider type by
@@ -366,6 +385,18 @@ export function DataLeaguePage() {
               </tbody>
             </table>
           </div>
+          <div className="csv-action">
+            <CsvTableButton
+              tableId="league-table"
+              filename={`nof-league-table-${nof.year}`}
+              meta={{
+                source: 'NHS England Oversight Framework published league table',
+                period: `Oversight Framework year ${nof.year}`,
+                note: 'Exports exactly the rows shown. 2025/26 technical metric rules where shown; not 2026/27 rules.',
+              }}
+            />
+          </div>
+          </>
         )}
       </section>
 

@@ -182,7 +182,7 @@ export function ExceptionsPage() {
   if (isPending) {
     return (
       <div className="container page">
-        <p className="eyebrow">Exceptions</p>
+        <p className="eyebrow">Exception queue</p>
         <p className="lede">Loading the tiered queue…</p>
       </div>
     );
@@ -191,7 +191,7 @@ export function ExceptionsPage() {
   if (isError || !data || !queue) {
     return (
       <div className="container page">
-        <p className="eyebrow">Exceptions</p>
+        <p className="eyebrow">Exception queue</p>
         <h1 className="display">The exception file is not in this build.</h1>
         <p className="lede">
           Generate it with{' '}
@@ -211,8 +211,8 @@ export function ExceptionsPage() {
   return (
     <div className="container page exceptions-page">
       <header className="page-head">
-        <p className="eyebrow">Validate · step 3</p>
-        <h1 className="display">Start with the weakest signal. Check the data before you act.</h1>
+        <p className="eyebrow">Validate · step 3 · Exception queue</p>
+        <h1 className="display">Check the data before you act (exception queue).</h1>
         <p className="lede">
           A national hunch becomes a named trust exception only after the stage 2 signals rank it and
           the data-quality gate clears it. The four-step path links this queue to Triage, Diagnose and

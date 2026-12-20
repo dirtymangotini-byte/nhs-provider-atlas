@@ -12,7 +12,8 @@ import {
 } from 'recharts';
 import type { Forecast, Spc } from '../api/types';
 import { CHART } from '../lib/chartColors';
-import { formatFigure, periodLabel } from '../lib/trusts';
+import { formatFigure, periodLabel, periodRangeLabel } from '../lib/trusts';
+import { CsvButton } from './CsvButton';
 import './InsightCharts.css';
 
 type Props = {
@@ -21,6 +22,7 @@ type Props = {
   label: string;
   height?: number;
   forecast?: Forecast | null;
+  source?: string;
 };
 
 const FLAG_WORDS: Record<string, string> = {
@@ -40,7 +42,7 @@ type Row = {
   flags: string[];
 };
 
-export function SpcChart({ spc, unit, label, height = 220, forecast = null }: Props) {
+export function SpcChart({ spc, unit, label, height = 220, forecast = null, source }: Props) {
   const chartRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -238,8 +240,25 @@ export function SpcChart({ spc, unit, label, height = 220, forecast = null }: Pr
 
       <p className="fine insight-note">
         Centre line is the average. Limits show the range of normal month-to-month variation: a
-        point outside is a real change, not noise.
+        point outside is a real change, not noise. This is an XmR chart (an average-and-moving-range
+        chart): it compares each month with the average month-to-month change.
       </p>
+      <div className="csv-action">
+        <CsvButton
+          filename={`${label.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${spc.points[0]?.period ?? 'series'}`}
+          headers={['Month', 'Value', 'Flag']}
+          rows={data.map((row) => [
+            periodLabel(row.period),
+            formatFigure(row.value ?? row.projection, unit),
+            row.flags.length ? row.flags.map((flag) => FLAG_WORDS[flag] ?? flag).join('; ') : 'None',
+          ])}
+          meta={{
+            source: source ?? 'NHS England statistics',
+            period: periodRangeLabel(spc.points[0]?.period ?? null, spc.points[spc.points.length - 1]?.period ?? null),
+            note: 'Values exactly as shown on the chart. Centre line and limits use the atlas XmR statistical process control method.',
+          }}
+        />
+      </div>
       {target !== null && (
         <p className="fine insight-target">
           The dotted teal line is the {formatFigure(target, unit)} standard.

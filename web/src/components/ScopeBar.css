@@ -248,3 +248,121 @@
     display: none;
   }
 }
+
+/* Searchable scope picker */
+.scope-picker {
+  position: relative;
+  min-width: 0;
+  max-width: 230px;
+  flex: 0 1 230px;
+}
+
+.scope-picker-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  border: 0;
+  border-bottom: 1px solid var(--rule-strong);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 12px;
+  padding: 5px 2px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.scope-picker-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.scope-picker-panel {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 5px);
+  width: min(360px, calc(100vw - 2 * var(--gutter)));
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  z-index: 950;
+  box-shadow: 0 10px 24px rgb(0 0 0 / 12%);
+}
+
+.scope-picker-input {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--rule-strong);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  padding: 9px 11px;
+}
+
+.scope-picker-input:focus {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
+.scope-picker-list {
+  max-height: 52vh;
+  overflow-y: auto;
+}
+
+.scope-picker-option {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 8px 11px;
+  border: 0;
+  border-bottom: 1px solid var(--rule-soft);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.scope-picker-option:hover,
+.scope-picker-option:focus,
+.scope-picker-option.is-current {
+  background: var(--accent-soft);
+}
+
+@media (max-width: 720px) {
+  .scope-crumbs {
+    display: none;
+  }
+
+  .scope-inner {
+    flex-wrap: nowrap;
+    padding: 6px var(--gutter);
+    gap: 8px;
+  }
+
+  .scope-tools {
+    flex: 1 1 100%;
+    gap: 8px;
+  }
+
+  .scope-picker {
+    flex: 0 0 46%;
+    max-width: 46%;
+  }
+
+  .scope-picker-toggle {
+    font-size: 11px;
+    padding: 4px 2px;
+  }
+
+  .scope-search {
+    flex: 1 1 54%;
+  }
+
+  .scope-search input {
+    font-size: 12px;
+    padding: 4px 0;
+  }
+}

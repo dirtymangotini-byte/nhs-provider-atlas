@@ -72,3 +72,9 @@
     gap: 2px;
   }
 }
+
+.docs-page .page-head .fine a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}

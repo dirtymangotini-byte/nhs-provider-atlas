@@ -2,6 +2,7 @@ import { useQueries, useQuery } from '@tanstack/react-query';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { fetchSiteIndex, fetchTrust } from '../api/client';
+import { CsvTableButton } from '../components/CsvButton';
 import type { SiteMeasure, TrustDetail } from '../api/types';
 import { formatDate, providerTypeLabel } from '../lib/format';
 import {
@@ -529,7 +530,7 @@ export function ComparePage() {
               </p>
             )}
             <div className="table-wrap" tabIndex={0}>
-              <table className="results-table compare-table">
+              <table className="results-table compare-table" id="compare-page-table">
                 <caption>
                   Latest published value for each selected provider. The national figure is the
                   published funnel average where held. “Not held” means no value or no national
@@ -550,6 +551,7 @@ export function ComparePage() {
                       Difference
                     </th>
                     <th scope="col">Position</th>
+                    <th scope="col">Coverage</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -572,6 +574,12 @@ export function ComparePage() {
                         Boolean(state?.loading),
                         Boolean(state?.failed),
                       );
+                      const holders = selectedTrusts.filter((item) => {
+                        const itemState = queryState.get(item.code);
+                        if (itemState?.loading || itemState?.failed) return false;
+                        return Boolean(latestMeasure(details.get(item.code), measure.key));
+                      }).length;
+                      const missingCount = selectedTrusts.length - holders;
                       return (
                         <tr key={`${trust.code}-${measure.key}`}>
                           <th scope="row">
@@ -595,12 +603,30 @@ export function ComparePage() {
                               : formatDifference(delta, measure.unit)}
                           </td>
                           <td>{positionLabel(position)}</td>
+                          <td>
+                            {holders} of {selectedTrusts.length} selected providers hold a value
+                            <span className="subline">
+                              {missingCount} not held
+                              {latest?.period ? ` · ${latest.period}` : ''}
+                            </span>
+                          </td>
                         </tr>
                       );
                     }),
                   )}
                 </tbody>
               </table>
+            </div>
+            <div className="csv-action">
+              <CsvTableButton
+                tableId="compare-page-table"
+                filename="trust-comparison"
+                meta={{
+                  source: 'Published NHS England statistics; measure units are shown on each row',
+                  period: index ? `${index.first_period} to ${index.last_period} (latest held per provider shown per row)` : 'Latest held per provider',
+                  note: 'Exports exactly the comparison table shown. Missing values say not held, never zero.',
+                }}
+              />
             </div>
             {selectedTrusts.some((trust) => queryState.get(trust.code)?.failed) && (
               <p className="compare-warning">

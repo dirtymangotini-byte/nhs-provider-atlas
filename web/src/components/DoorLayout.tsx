@@ -1,5 +1,6 @@
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { APP_BUILD_DATE, APP_COMMIT, APP_VERSION, buildDateLabel } from '../lib/version';
+import { AutoCsv } from './AutoCsv';
 import './Doors.css';
 
 type DoorKind = 'entry' | 'data' | 'insights';
@@ -52,6 +53,7 @@ function DoorFooter() {
       <p className="fine">
         <Link to="/">All doors</Link> · <Link to="/data">Data door</Link> · <Link to="/insights">Insights door</Link> ·{' '}
         <Link to="/hub">Find the path for your role</Link> · <Link to="/about">About this project</Link> ·{' '}
+        <Link to="/sitemap">Sitemap</Link> ·{' '}
         <Link to="/docs">Docs</Link> ·{' '}
         <Link to="/accessibility">Accessibility</Link>
       </p>
@@ -142,6 +144,7 @@ export function DoorLayout() {
       <main id="main" tabIndex={-1}>
         <Outlet />
       </main>
+      <AutoCsv />
 
       <DoorFooter />
     </div>

@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { CsvTableButton } from './CsvButton';
 import {
   formatRankingValue,
   ranksFor,
@@ -30,6 +31,8 @@ export function TrustRanking({
   const active = metrics.find((metric) => metric.key === metricKey) ?? metrics[0];
   const ordered = sortRankingRows(rows, active.key, direction);
   const ranks = ranksFor(ordered, active.key);
+  const heldCount = ordered.filter((row) => row.values[active.key] !== null && row.values[active.key] !== undefined).length;
+  const missingCount = ordered.length - heldCount;
 
   const choose = (key: string) => {
     const metric = metrics.find((item) => item.key === key);
@@ -64,7 +67,7 @@ export function TrustRanking({
       </div>
 
       <div className="rank-table-wrap">
-        <table className="results-table rank-table">
+        <table className="results-table rank-table" id={`rank-table-${active.key}`}>
           <caption className="visually-hidden">
             All providers ranked within published provider type by {active.label},{' '}
             {direction === 'desc' ? 'highest first' : 'lowest first'}
@@ -139,12 +142,29 @@ export function TrustRanking({
         </table>
       </div>
 
+      <p className="fine rank-coverage">
+        <strong>Coverage.</strong> {heldCount} of {ordered.length} providers hold a value for{' '}
+        {active.label} in their latest published period; {missingCount} are missing (not held and
+        shown as a dash).
+      </p>
+      <div className="csv-action">
+        <CsvTableButton
+          tableId={`rank-table-${active.key}`}
+          filename={`ranking-${active.key}`}
+          meta={{
+            source: 'Published NHS England statistics; atlas pressure index where shown',
+            period: 'Latest published month held per provider for each measure',
+            note: 'Ranks restart within each published provider type. The pressure score is an atlas index: four measures scored 0 to 4 with equal weights, total out of 16. It is not an NHS England published measure.',
+          }}
+        />
+      </div>
       <p className="fine rank-note">
         Ranked by {active.label.toLowerCase()}, {direction === 'desc' ? 'highest' : 'lowest'} first,
         within the published provider type. Ranks restart in each type, so a community trust is
         never ranked against an acute trust. Each figure is the provider&apos;s latest published
         month for that measure. A dash means the measure is not held for that provider. Pressure
-        is our monthly score out of 16, not a CQC rating.{' '}
+        is an atlas index: a banded composite of four measures, 0 to 4 each with equal weights,
+        adding to 16. It is not an NHS England published measure and not a CQC rating.{' '}
         <Link to="/pressure">How the pressure score works →</Link>
       </p>
     </div>

@@ -1,4 +1,5 @@
 import type { Occupancy } from '../api/types';
+import { CsvButton } from './CsvButton';
 import './OccupancyBand.css';
 
 type Props = {
@@ -55,6 +56,26 @@ export function OccupancyBand({ occupancy, compact = false }: Props) {
             ))}
           </ul>
           <p className="fine">{occupancy.note}</p>
+          <div className="csv-action">
+            <CsvButton
+              filename="bed-occupancy-latest"
+              headers={['Measure', 'Value', 'Band', 'Months above 92%', 'Months checked']}
+              rows={[
+                [
+                  'General and acute bed occupancy',
+                  `${occupancy.value.toFixed(1)}%`,
+                  occupancy.band_label ?? 'Not held',
+                  occupancy.months_above_92 ?? 'Not held',
+                  occupancy.months_checked,
+                ],
+              ]}
+              meta={{
+                source: 'NHS England bed availability and occupancy statistics; thresholds: RCEM, NICE NG94 and NHS England planning guidance',
+                period: 'Latest published month held for this trust',
+                note: occupancy.note,
+              }}
+            />
+          </div>
         </>
       )}
     </div>

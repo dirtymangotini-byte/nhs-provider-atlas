@@ -26,8 +26,7 @@ test('static build serves the directory screens', async ({ page }) => {
   await expect(page.locator('.map-data a').first()).toHaveAttribute('href', /providers/);
 
   // Explore: filters, table, paging, row link.
-  const nav = page.getByRole('navigation', { name: 'Sections' });
-  await nav.getByRole('link', { name: 'Explore' }).click();
+  await page.goto('/#/explore');
   await expect(page.getByRole('heading', { name: 'Find a provider' })).toBeVisible();
   await expect(page.locator('.sample-chip')).toContainText('Provider directory');
   await page.getByLabel('Region', { exact: true }).selectOption('NW');
@@ -54,7 +53,7 @@ test('static build serves the directory screens', async ({ page }) => {
   await expect(page.locator('.meta')).toContainText(/status/i);
 
   // Coverage: charts and the rating mix.
-  await nav.getByRole('link', { name: 'Coverage' }).click();
+  await page.goto('/#/coverage');
   await expect(page.getByRole('heading', { name: 'The shape of the atlas' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Providers by type' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Rating mix' })).toBeVisible();
@@ -82,11 +81,10 @@ test('the homepage starts with the journeys and the national figures', async ({ 
 test('static build serves the trust, standards, postcode, downloads and API pages', async ({
   page,
 }) => {
-  const nav = page.getByRole('navigation', { name: 'Sections' });
   await page.goto('/#/hub');
 
   // Trust index, then one trust page with its figures and its map.
-  await nav.getByRole('link', { name: 'Trusts' }).click();
+  await page.getByRole('navigation', { name: 'Sections' }).getByRole('link', { name: 'Explore a trust' }).click();
   await expect(page.getByRole('heading', { name: 'Every NHS provider in the atlas' })).toBeVisible();
   const firstTrust = page
     .locator('table tbody tr td a')
@@ -100,7 +98,7 @@ test('static build serves the trust, standards, postcode, downloads and API page
   await expect(page.locator('.back')).toBeVisible();
 
   // Standards: all three rules, with a ranked table each.
-  await nav.getByRole('link', { name: 'Standards', exact: true }).click();
+  await page.goto('/#/standards');
   await expect(page.getByRole('heading', { name: /How far is each trust/ })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'A&E seen within 4 hours' })).toBeVisible({
     timeout: 30_000,
@@ -109,20 +107,20 @@ test('static build serves the trust, standards, postcode, downloads and API page
   await expect(page.getByRole('heading', { name: 'Cancer 62-day treatment' })).toBeVisible();
 
   // Postcode check: a real postcode returns the nearest trusts, or the saved table does.
-  await nav.getByRole('link', { name: 'Postcode' }).click();
+  await page.goto('/#/postcode');
   await page.getByLabel('Postcode').fill('M1 1AA');
   await page.getByRole('button', { name: /Find trusts/ }).click();
   await expect(page.locator('.pc-results')).toBeVisible({ timeout: 30_000 });
   await expect(page.locator('.pc-list').getByRole('link').first()).toBeVisible();
 
   // Downloads: the CSV of the A&E data.
-  await nav.getByRole('link', { name: 'Downloads' }).click();
+  await page.goto('/#/downloads');
   await expect(page.getByRole('heading', { name: /Every dataset behind the site/ })).toBeVisible();
   await expect(page.locator('a[href$="ae.csv"]').first()).toBeVisible();
   await expect(page.getByText('Open Government Licence v3.0').first()).toBeVisible();
 
   // API page says plainly that the files are the API.
-  await nav.getByRole('link', { name: 'API' }).click();
+  await page.goto('/#/api');
   await expect(page.getByRole('heading', { name: /The same data, as JSON/ })).toBeVisible();
   await expect(page.getByText('There is no hosted API.')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'JSON files' })).toBeVisible();

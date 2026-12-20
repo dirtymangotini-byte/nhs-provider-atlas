@@ -8,6 +8,7 @@ import type {
   NoFPublishedMetricRanking,
   NoFPublishedProviderMeta,
 } from '../api/types';
+import { CsvTableButton } from '../components/CsvButton';
 import { RuleBlock, SegmentBadge, SourceNote } from '../components/NoFPublishedBits';
 import { NoFError, NoFLoading, NoFPage } from '../components/NoFPublishedNav';
 import {
@@ -81,7 +82,7 @@ function BreakdownTable({
   }
   return (
     <div className="nofp-table-wrap" tabIndex={0} role="region" aria-label={`Breakdown by ${mode}`}>
-      <table className="nofp-table nofp-breakdown-table">
+      <table className="nofp-table nofp-breakdown-table" id={`nofp-breakdown-${mode}`}>
         <caption>{caption}</caption>
         <thead>
           <tr>
@@ -122,6 +123,17 @@ function BreakdownTable({
           ))}
         </tbody>
       </table>
+      <div className="csv-action">
+        <CsvTableButton
+          tableId={`nofp-breakdown-${mode}`}
+          filename={`nof-rankings-breakdown-${mode}`}
+          meta={{
+            source: 'NHS England Oversight Framework published league tables',
+            period: 'Latest published quarter (Q2 2026/27)',
+            note: caption,
+          }}
+        />
+      </div>
     </div>
   );
 }
@@ -509,6 +521,10 @@ export function NoFRankingsPage() {
           {filters.length > 0 ? ` Filters are applied; ${filteredCodes.length} of ${baseTotal} trusts match.` : ''}
           {tab === 'metric' ? ' Trusts without a published value or score for this metric are not shown and are never counted as zero.' : ''}
         </p>
+        <p className="nofp-status" role="status">
+          Coverage: {baseTotal} of {rankings.overall.length} trusts hold a value for this ranking;{' '}
+          {Math.max(0, rankings.overall.length - baseTotal)} missing (not held and not shown).
+        </p>
         <p className="nofp-fine">
           The total counts the trusts in this view from the published {rankings.label} NOF tables, published{' '}
           {formatPublishedDate(rankings.published)}. A trust without a published value for the selected metric is
@@ -523,7 +539,7 @@ export function NoFRankingsPage() {
         </div>
       ) : tab === 'overall' ? (
         <div className="nofp-table-wrap" tabIndex={0} role="region" aria-label="Overall NOF league table">
-          <table className="nofp-table nofp-table--rank nofp-table--rank-overall">
+          <table className="nofp-table nofp-table--rank nofp-table--rank-overall" id="nofp-rankings-overall">
             <caption>{captionText}</caption>
             <thead>
               <tr>
@@ -571,10 +587,21 @@ export function NoFRankingsPage() {
               })}
             </tbody>
           </table>
+          <div className="csv-action">
+            <CsvTableButton
+              tableId="nofp-rankings-overall"
+              filename={`nof-rankings-overall-${rankings.label.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}`}
+              meta={{
+                source: 'NHS England Oversight Framework published league tables (Q2 2026/27)',
+                period: rankings.label,
+                note: 'Published ranks, average scores and segments, exactly as shown. 2025/26 technical metric rules where a rule is shown; not 2026/27 rules.',
+              }}
+            />
+          </div>
         </div>
       ) : tab === 'domain' ? (
         <div className="nofp-table-wrap" tabIndex={0} role="region" aria-label={`${domainRanking?.label ?? 'Domain'} rankings`}>
-          <table className="nofp-table nofp-table--rank nofp-table--rank-domain">
+          <table className="nofp-table nofp-table--rank nofp-table--rank-domain" id="nofp-rankings-domain">
             <caption>{captionText}</caption>
             <thead>
               <tr>
@@ -607,10 +634,21 @@ export function NoFRankingsPage() {
               })}
             </tbody>
           </table>
+          <div className="csv-action">
+            <CsvTableButton
+              tableId="nofp-rankings-domain"
+              filename={`nof-rankings-${domainKey}-${rankings.label.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}`}
+              meta={{
+                source: 'NHS England Oversight Framework published league tables (Q2 2026/27)',
+                period: rankings.label,
+                note: 'Published domain ranks, scores and segments, exactly as shown.',
+              }}
+            />
+          </div>
         </div>
       ) : metric ? (
         <div className="nofp-table-wrap" tabIndex={0} role="region" aria-label={`Rankings for ${metric.description}`}>
-          <table className={`nofp-table nofp-table--rank nofp-table--rank-metric${metric.has_value ? '' : ' nofp-table--rank-score-only'}`}>
+          <table className={`nofp-table nofp-table--rank nofp-table--rank-metric${metric.has_value ? '' : ' nofp-table--rank-score-only'}`} id="nofp-rankings-metric">
             <caption>{captionText}</caption>
             <thead>
               <tr>
@@ -653,6 +691,17 @@ export function NoFRankingsPage() {
               })}
             </tbody>
           </table>
+          <div className="csv-action">
+            <CsvTableButton
+              tableId="nofp-rankings-metric"
+              filename={`nof-rankings-metric-${metric.key}`}
+              meta={{
+                source: 'NHS England Oversight Framework published league tables (Q2 2026/27)',
+                period: rankings.label,
+                note: 'Published values and scores for the selected metric, exactly as shown. Trusts without a published value are missing, not zero.',
+              }}
+            />
+          </div>
         </div>
       ) : null}
 

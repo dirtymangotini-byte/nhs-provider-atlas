@@ -23,6 +23,8 @@ export type DataDoorMetric = {
   footnote?: string | null;
   unit_note?: string | null;
   shard?: string | null;
+  period_first?: string | null;
+  period_last?: string | null;
 };
 
 export type DataDoorTheme = {

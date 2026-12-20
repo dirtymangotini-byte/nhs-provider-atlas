@@ -52,7 +52,7 @@ test.describe('purpose and user journeys at 390px', () => {
     await page.goto('/#/hub');
     await cards.filter({ hasText: 'ICB or region' }).getByRole('link', { name: /Open the pressure table/ }).click();
     await expect(page).toHaveURL(/\/pressure$/);
-    await expect(page.getByRole('heading', { name: 'A monthly pressure score, trust by trust.' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'The atlas pressure index, trust by trust.' })).toBeVisible();
     await expect(page.getByText('The count is the trusts with a November 2026 pressure score')).toBeVisible();
 
     await page.goto('/#/pressure?trust=RNS');

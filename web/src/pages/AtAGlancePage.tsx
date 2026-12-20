@@ -27,6 +27,7 @@ import { FunnelPlot } from '../components/FunnelPlot';
 import { CHART } from '../lib/chartColors';
 import { SpcChart } from '../components/SpcChart';
 import { EvidenceButton } from '../components/EvidenceButton';
+import { CsvButton } from '../components/CsvButton';
 import { filterTrusts, formatChange, formatMeasure } from '../lib/glance';
 import { clearEstimate } from '../lib/insight';
 import { formatFigure, gapText, periodLabel as longPeriodLabel } from '../lib/trusts';
@@ -143,6 +144,18 @@ function ScatterCard({ pair }: { pair: ScatterPair }) {
         </ResponsiveContainer>
       </div>
       <p className="fine">{pair.sentence}</p>
+      <div className="csv-action">
+        <CsvButton
+          filename={`glance-${pair.title}`}
+          headers={['Trust', pair.x_label, pair.y_label]}
+          rows={pair.points.map((point) => [point.name, point.x, point.y])}
+          meta={{
+            source: 'NHS England statistics, latest common month held in this build',
+            period: 'Latest common month held (see page source note)',
+            note: pair.sentence,
+          }}
+        />
+      </div>
       <details className="glance-data-table">
         <summary>Data table: {pair.title}</summary>
         <div className="table-wrap" tabIndex={0}>
@@ -272,6 +285,20 @@ function MeasureChart({ measure, source }: { measure: GlanceMeasure; source: str
         ) : (
           <p className="fine">Not enough periods loaded to draw a line.</p>
         )}
+      </div>
+      <div className="csv-action">
+        {measure.spc ? null : measure.series.length > 1 ? (
+          <CsvButton
+            filename={`glance-${measure.key}`}
+            headers={['Month', measure.label]}
+            rows={measure.series.map((row) => [row.period, row.value])}
+            meta={{
+              source,
+              period: `${measure.series[0]?.period ?? ''} to ${measure.series[measure.series.length - 1]?.period ?? ''}`,
+              note: `Unit: ${measure.unit}. Monthly series shown in the chart.`,
+            }}
+          />
+        ) : null}
       </div>
     </section>
   );

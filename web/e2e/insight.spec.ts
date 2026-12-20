@@ -5,7 +5,7 @@ test('flow, pressure and a printable brief are on the static build', async ({ pa
   const nav = page.getByRole('navigation', { name: 'Sections' });
 
   // Flow: the six stages in patient time order, the block sentence and the slider.
-  await nav.getByRole('link', { name: 'Flow', exact: true }).click();
+  await page.goto('/#/flow');
   await expect(page.getByRole('heading', { name: 'Where the flow is stuck.' })).toBeVisible();
   for (const label of [
     'A&E attendances',
@@ -22,9 +22,9 @@ test('flow, pressure and a printable brief are on the static build', async ({ pa
   await expect(page.getByText('not live data')).toBeVisible();
 
   // Pressure: the disclaimer, the rules and the ranked list.
-  await nav.getByRole('link', { name: 'Pressure' }).click();
+  await nav.getByRole('link', { name: 'Pressure table' }).click();
   await expect(
-    page.getByRole('heading', { name: 'A monthly pressure score, trust by trust.' }),
+    page.getByRole('heading', { name: 'The atlas pressure index, trust by trust.' }),
   ).toBeVisible();
   await expect(page.locator('.pressure-note')).toContainText('not the live daily');
   await expect(page.locator('.pressure-rule-table tbody tr')).toHaveCount(4);

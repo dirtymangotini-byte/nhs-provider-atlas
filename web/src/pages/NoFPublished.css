@@ -2575,3 +2575,33 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* v1.28.0: non-colour segment cue on the NOF map and legend */
+.nofp-swatch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 17px;
+  height: 17px;
+  border: 2px solid #14130f;
+  border-radius: 50%;
+  color: #14130f;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1;
+  text-shadow: 0 0 2px #fff, 0 0 2px #fff;
+}
+
+.nofp-swatch--seg-2 {
+  border-style: dashed;
+}
+
+.nofp-swatch--seg-3 {
+  border-style: dotted;
+}
+
+.nofp-swatch--seg-4 {
+  border-style: double;
+  border-width: 3px;
+}

@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { fetchNoFPublishedIndex } from '../api/client';
 import { SegmentBadge } from '../components/NoFPublishedBits';
+import { CsvTableButton } from '../components/CsvButton';
 import { NoFError, NoFLoading, NoFPage } from '../components/NoFPublishedNav';
 import { formatScore, icbSourceSummary, TYPE_ORDER } from '../lib/nofPublished';
 
@@ -138,7 +139,9 @@ export function NoFProvidersPage() {
           </div>
         </div>
         <p className="nofp-status" role="status">
-          Showing {shown.length} of {index.providers.length} trusts.
+          Showing {shown.length} of {index.providers.length} trusts. Coverage: {index.providers.length}{' '}
+          trusts hold a published NOF position; 0 missing in this directory (each trust's latest
+          published row is shown).
           {index.movers.not_in_latest.length > 0
             ? ` ${index.movers.not_in_latest.join(', ')} has no Q2 2026/27 published row; its latest position is Q1 2026/27.`
             : ''}
@@ -171,7 +174,7 @@ export function NoFProvidersPage() {
         </div>
       ) : (
         <div className="nofp-table-wrap" tabIndex={0} role="region" aria-label="Published NOF provider directory">
-          <table className="nofp-table nofp-table--rank nofp-table--directory">
+          <table className="nofp-table nofp-table--rank nofp-table--directory" id="nofp-provider-directory">
             <caption>
               Atlas trusts in the published NOF league tables. Segment, average score and rank are NHS England&apos;s
               published figures for the latest quarter available for each trust. A missing latest-quarter row is labelled.
@@ -219,6 +222,17 @@ export function NoFProvidersPage() {
               ))}
             </tbody>
           </table>
+          <div className="csv-action">
+            <CsvTableButton
+              tableId="nofp-provider-directory"
+              filename="nof-provider-directory"
+              meta={{
+                source: 'NHS England Oversight Framework published league tables (latest quarter available per trust; Q2 2026/27 unless marked)',
+                period: 'Latest published quarter per trust',
+                note: 'Published segments, average scores and ranks, exactly as shown. 2025/26 metric rules where shown; not 2026/27 rules.',
+              }}
+            />
+          </div>
         </div>
       )}
 

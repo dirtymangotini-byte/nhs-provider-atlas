@@ -13,6 +13,7 @@ import {
   parseProviderList,
   type CompareRow,
 } from '../lib/dataDoorV2';
+import { CsvTableButton } from '../components/CsvButton';
 import { useProviderSearch } from '../lib/useProviderSearch';
 
 const LEGACY_TYPE_MAP: Record<string, string> = {
@@ -535,6 +536,7 @@ export function DataComparePage() {
                       aria-label="Comparison table"
                     >
                       <table
+                        id="data-compare-table"
                         className="data-table compare-table"
                         aria-label={`Metric comparison for ${profiles.length} selected provider${profiles.length === 1 ? '' : 's'}`}
                       >
@@ -555,6 +557,7 @@ export function DataComparePage() {
                                 <span className="subline">{profile.tl}</span>
                               </th>
                             ))}
+                            <th scope="col">Coverage</th>
                           </tr>
                         </thead>
                         <tbody>
@@ -592,10 +595,33 @@ export function DataComparePage() {
                                   )}
                                 </td>
                               ))}
+                              <td>
+                                {row.cells.filter((cell) => cell.held).length} of {row.cells.length}{' '}
+                                providers hold a value
+                                <span className="subline">
+                                  {row.cells.length - row.cells.filter((cell) => cell.held).length}{' '}
+                                  not held
+                                  {row.likeForLike && row.commonPeriod
+                                    ? ` · period ${row.commonPeriod}`
+                                    : ' · latest held per provider'}
+                                </span>
+                              </td>
                             </tr>
                           ))}
                         </tbody>
                       </table>
+                    </div>
+                    <div className="csv-action">
+                      <CsvTableButton
+                        tableId="data-compare-table"
+                        filename="metric-comparison"
+                        meta={{
+                          source:
+                            'Published NHS England and NHSE statistics; exact source and fetch date shown per row',
+                          period: 'Like-for-like common period where held; otherwise latest held per provider',
+                          note: 'Exports exactly the table shown. Missing values say not held, never zero.',
+                        }}
+                      />
                     </div>
                     <div
                       className="compare-cards"

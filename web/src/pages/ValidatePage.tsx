@@ -48,7 +48,7 @@ export function ValidatePage() {
   if (indexPending || isPending) {
     return (
       <div className="container page">
-        <p className="eyebrow">Validate</p>
+        <p className="eyebrow">Validate · check if a change is real</p>
         <p className="lede">Loading the exception and the gate…</p>
       </div>
     );
@@ -57,7 +57,7 @@ export function ValidatePage() {
   if (isError || !data) {
     return (
       <div className="container page">
-        <p className="eyebrow">Validate</p>
+        <p className="eyebrow">Validate · check if a change is real</p>
         <h1 className="display">No exception file for this trust.</h1>
         <p className="lede">
           The trust has no exception row in this build, or the file is missing. Open{' '}
@@ -72,11 +72,11 @@ export function ValidatePage() {
   return (
     <div className="container page journey-page">
       <header className="page-head">
-        <p className="eyebrow">Working path · step 3</p>
-        <h1 className="display">Is the signal real?</h1>
+        <p className="eyebrow">Working path · step 3 · Validate</p>
+        <h1 className="display">Check if a change is real.</h1>
         <p className="lede">
-          The correction, the sample size and the caveat behind the flag. A row that survives the
-          gate is still a reading, not a diagnosis.
+          Statistical process control and correction: the correction, the sample size and the caveat
+          behind the flag. A row that survives the gate is still a reading, not a diagnosis.
         </p>
       </header>
 

@@ -142,7 +142,7 @@ test('Find, Compare and One metric work at 390px with source, date and missing n
     timeout: 30_000,
   });
   await page.getByLabel('Search metrics').fill('A&E patients seen within 4 hours');
-  await expect(page.getByText(/1 of \d+ metrics shown across 1 theme/)).toBeVisible();
+  await expect(page.getByText(/1 of \d+ curated measures shown across 1 question group/)).toBeVisible();
   await page.getByLabel('Metric', { exact: true }).selectOption('ae_4h');
   const metricTable = page.getByRole('table', { name: 'Providers with data for A&E patients seen within 4 hours' });
   await expect(metricTable).toBeVisible({ timeout: 30_000 });

@@ -21,7 +21,18 @@ export function SegmentBadge({
 }
 
 export function SegmentSwatch({ segment }: { segment: number | null | undefined }) {
-  return <span className="nofp-swatch" style={{ background: segmentColor(segment) }} aria-hidden="true" />;
+  if (segment === null || segment === undefined) {
+    return <span className="nofp-swatch" style={{ background: segmentColor(segment) }} aria-hidden="true" />;
+  }
+  return (
+    <span
+      className={`nofp-swatch nofp-swatch--seg-${segment}`}
+      style={{ background: segmentColor(segment) }}
+      aria-hidden="true"
+    >
+      {segment}
+    </span>
+  );
 }
 
 export function RuleBlock({ rule, compact = false }: { rule: NoFPublishedRule | null; compact?: boolean }) {

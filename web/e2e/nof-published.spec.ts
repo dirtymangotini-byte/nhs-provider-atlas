@@ -254,16 +254,21 @@ test.describe('published NOF pages at 390px', () => {
     await expectNoOverflow(page);
   });
 
-  test('the NOF routes are reachable from the main navigation', async ({ page }) => {
-    await page.goto('/#/nof');
-    await expect(page.getByRole('heading', { name: 'The Oversight Framework, trust by trust.' })).toBeVisible();
+  test('the NOF routes are reachable from the menu, NOF nav and sitemap', async ({ page }) => {
+    await page.goto('/#/hub');
     await page.getByRole('button', { name: 'Menu' }).click();
     const nav = page.getByRole('navigation', { name: 'Sections' });
-    await expect(nav.getByRole('link', { name: 'NOF overview' })).toBeVisible();
-    await expect(nav.getByRole('link', { name: 'NOF map' })).toBeVisible();
-    await expect(nav.getByRole('link', { name: 'NOF rankings' })).toBeVisible();
-    await nav.getByRole('link', { name: 'NOF rankings' }).click();
+    await nav.getByRole('link', { name: 'NOF oversight' }).click();
+    await expect(page).toHaveURL(/\/nof(\?.*)?$/);
+    await expect(page.getByRole('heading', { name: 'The Oversight Framework, trust by trust.' })).toBeVisible();
+    const nofNav = page.getByRole('navigation', { name: 'NHS Oversight Framework pages' });
+    await expect(nofNav.getByRole('link', { name: 'Map', exact: true })).toBeVisible();
+    await expect(nofNav.getByRole('link', { name: 'Rankings', exact: true })).toBeVisible();
+    await nofNav.getByRole('link', { name: 'Rankings', exact: true }).click();
     await expect(page).toHaveURL(/\/nof\/rankings(\?.*)?$/);
     await expect(page.getByRole('heading', { name: 'Rank every trust by segment, domain or metric.' })).toBeVisible();
+    await page.goto('/#/sitemap');
+    await expect(page.getByRole('heading', { name: 'Every page in the atlas.' })).toBeVisible();
+    await expect(page.locator('.sitemap-page').getByRole('link', { name: 'NOF compare' })).toHaveAttribute('href', /\/nof\/compare$/);
   });
 });

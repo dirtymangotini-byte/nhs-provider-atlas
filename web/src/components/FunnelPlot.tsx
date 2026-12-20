@@ -11,6 +11,7 @@ import {
 } from 'recharts';
 import type { Funnel, FunnelPoint } from '../api/types';
 import { CHART } from '../lib/chartColors';
+import { CsvButton } from './CsvButton';
 import { formatFigure } from '../lib/trusts';
 import './InsightCharts.css';
 
@@ -289,6 +290,28 @@ export function FunnelPlot({
             />
           </ComposedChart>
         </ResponsiveContainer>
+      </div>
+
+      <div className="csv-action">
+        <CsvButton
+          filename={`funnel-${funnel.label}`}
+          headers={['Trust', 'Code', 'Value', 'Denominator', 'Band', 'Outside 2 SD', 'Outside 3 SD', 'Survives BH']}
+          rows={funnel.points.map((point) => [
+            point.name,
+            point.code,
+            formatFigure(point.value, funnel.unit),
+            point.denominator,
+            bandFor(point, bandKey),
+            point.outside >= 1 ? 'yes' : 'no',
+            point.outside >= 2 ? 'yes' : 'no',
+            point.bh_survives === undefined ? '' : point.bh_survives ? 'yes' : 'no',
+          ])}
+          meta={{
+            source: funnel.note,
+            period: 'Latest common month held for this measure (see page source note)',
+            note: `Estimator: ${estimator}. Model: ${activeModel}. National average: ${formatFigure(funnel.average, funnel.unit)}. Denominator: ${funnel.denominator_label}.`,
+          }}
+        />
       </div>
 
       <p className="fine insight-note">

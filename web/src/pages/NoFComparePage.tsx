@@ -1,3 +1,4 @@
+import { CsvTableButton } from '../components/CsvButton';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
@@ -219,7 +220,7 @@ export function NoFComparePage() {
           <section className="nofp-section" aria-labelledby="nofp-compare-overall-title">
             <h2 id="nofp-compare-overall-title">Overall published position</h2>
             <div className="nofp-table-wrap" tabIndex={0} role="region" aria-label="Overall published position comparison">
-              <table className="nofp-table nofp-compare-table">
+              <table className="nofp-table nofp-compare-table" id="nofp-compare-overall">
                 <caption>
                   Published overall segment, average score, rank, likely range and financial override for each selected
                   trust, from its latest published quarter.
@@ -330,6 +331,17 @@ export function NoFComparePage() {
                 </tbody>
               </table>
             </div>
+              <div className="csv-action">
+                <CsvTableButton
+                  tableId="nofp-compare-overall"
+                  filename="nof-comparison-overall"
+                  meta={{
+                    source: 'NHS England Oversight Framework published league tables (latest published quarter per trust)',
+                    period: 'Latest published quarter per trust (Q2 2026/27 unless marked)',
+                    note: 'Exports exactly the comparison table shown. 2025/26 metric rules where shown; not 2026/27 rules.',
+                  }}
+                />
+              </div>
           </section>
 
           <section className="nofp-section" aria-labelledby="nofp-compare-domains-title">
@@ -344,7 +356,7 @@ export function NoFComparePage() {
               </p>
             </div>
             <div className="nofp-table-wrap" tabIndex={0} role="region" aria-label="Domain comparison">
-              <table className="nofp-table nofp-compare-table">
+              <table className="nofp-table nofp-compare-table" id="nofp-compare-domain">
                 <caption>Published domain scores, segments and ranks for each selected trust in its latest published quarter.</caption>
                 <thead>
                   <tr>
@@ -382,6 +394,17 @@ export function NoFComparePage() {
                 </tbody>
               </table>
             </div>
+              <div className="csv-action">
+                <CsvTableButton
+                  tableId="nofp-compare-domain"
+                  filename="nof-comparison-domains"
+                  meta={{
+                    source: 'NHS England Oversight Framework published league tables (latest published quarter per trust)',
+                    period: 'Latest published quarter per trust (Q2 2026/27 unless marked)',
+                    note: 'Exports exactly the comparison table shown. 2025/26 metric rules where shown; not 2026/27 rules.',
+                  }}
+                />
+              </div>
           </section>
 
           <section className="nofp-section" aria-labelledby="nofp-compare-metrics-title">
@@ -403,8 +426,9 @@ export function NoFComparePage() {
             </p>
 
             {showMetrics ? (
+              <>
               <div className="nofp-table-wrap" tabIndex={0} role="region" aria-label="Metric comparison across selected trusts">
-                <table className="nofp-table nofp-compare-table nofp-metric-compare">
+                <table className="nofp-table nofp-compare-table nofp-metric-compare" id="nofp-compare-metric">
                   <caption>
                     Every published metric for the selected trusts from each trust&apos;s latest published metric file
                     (Q2 2026/27 where published, otherwise Q1 2026/27). Values, scores and units are copied from the NHS
@@ -457,6 +481,18 @@ export function NoFComparePage() {
                   </tbody>
                 </table>
               </div>
+              <div className="csv-action">
+                <CsvTableButton
+                  tableId="nofp-compare-metric"
+                  filename="nof-comparison-metrics"
+                  meta={{
+                    source: 'NHS England Oversight Framework published league tables (latest published quarter per trust)',
+                    period: 'Latest published quarter per trust (Q2 2026/27 unless marked)',
+                    note: 'Exports exactly the comparison table shown. 2025/26 metric rules where shown; not 2026/27 rules.',
+                  }}
+                />
+              </div>
+              </>
             ) : null}
           </section>
         </>

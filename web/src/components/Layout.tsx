@@ -3,129 +3,12 @@ import { useEffect, useState } from 'react';
 import { NavLink, Outlet, useLocation, useSearchParams } from 'react-router-dom';
 import { fetchMeta, mode } from '../api/client';
 import { rememberArea } from '../lib/lastArea';
+import { PRIMARY_NAV_GROUPS } from '../lib/navigation';
 import { readScope, withScope } from '../lib/scope';
 import { APP_BUILD_DATE, APP_COMMIT, APP_VERSION, buildDateLabel } from '../lib/version';
+import { AutoCsv } from './AutoCsv';
 import { ScopeBar } from './ScopeBar';
 import { VersionBadge } from './VersionBadge';
-
-const NAV_GROUPS = [
-  {
-    title: 'Front doors',
-    links: [
-      ['All doors', '/'],
-      ['Data door', '/data'],
-      ['Insights door', '/insights'],
-      ['Full atlas home', '/hub'],
-    ],
-  },
-  {
-    title: 'NHS Oversight Framework',
-    links: [
-      ['NOF overview', '/nof'],
-      ['NOF map', '/nof/map'],
-      ['NOF rankings', '/nof/rankings'],
-      ['NOF providers', '/nof/providers'],
-      ['NOF compare', '/nof/compare'],
-      ['NOF verification', '/nof/verification'],
-      ['NOF reference', '/nof/reference'],
-      ['NOF about', '/nof/about'],
-    ],
-  },
-  {
-    title: 'Working path',
-    links: [
-      ['Triage', '/triage'],
-      ['Diagnose', '/diagnose'],
-      ['Validate', '/validate'],
-      ['Simulate', '/simulate'],
-    ],
-  },
-  {
-    title: '2026/27 programme',
-    links: [
-      ['Standards floors', '/standards-2027'],
-      ['Corridor care', '/corridor-care'],
-      ['Discharge flow', '/discharge-flow'],
-      ['Winter week', '/winter-week'],
-      ['Diagnostic tests', '/diagnostics-tests'],
-      ['Cancer standards', '/cancer-standards'],
-      ['Handover delays', '/handover-delays'],
-      ['Segment changes', '/segment-changes'],
-      ['Sickness and staff', '/staff'],
-      ['Money in one frame', '/finance'],
-      ['Estate backlog', '/estate'],
-    ],
-  },
-  {
-    title: 'More views',
-    links: [
-      ['At a glance', '/at-a-glance'],
-      ['My views', '/my-views'],
-      ['Watchlist', '/watchlist'],
-      ['Pressure', '/pressure'],
-      ['Systems', '/systems'],
-      ['Exceptions', '/exceptions'],
-      ['Coupling', '/coupling'],
-      ['Escalation', '/escalation'],
-      ['Signals', '/signals'],
-      ['Flow chain', '/flowchain'],
-      ['Capacity', '/capacity'],
-      ['Finance position', '/finance/oversight'],
-      ['Workforce', '/workforce'],
-      ['Catchments', '/catchments'],
-      ['Watch', '/watch'],
-      ['Patient choice', '/choose'],
-      ['Compare', '/compare'],
-      ['Community', '/community'],
-      ['Changes', '/changes'],
-    ],
-  },
-  {
-    title: 'Published data',
-    links: [
-      ['All published data', '/published'],
-      ['UKHSA health', '/published/ukhsa'],
-      ['Fingertips profiles', '/published/fingertips'],
-      ['ONS mortality', '/published/ons'],
-      ['NHSBSA prescribing', '/published/nhsbsa'],
-      ['NHS England series', '/published/nhs-england'],
-      ['NHS Digital series', '/published/nhs-digital'],
-    ],
-  },
-  {
-    title: 'Reference',
-    links: [
-      ['Metrics', '/metrics'],
-      ['Standards', '/standards'],
-      ['Flow', '/flow'],
-      ['Postcode', '/postcode'],
-      ['International', '/international'],
-      ['Coverage', '/coverage'],
-      ['Source health', '/source-health'],
-      ['NHS statistics', '/statistics'],
-      ['Data gaps', '/gaps'],
-      ['Boundaries', '/boundaries'],
-      ['Dictionary', '/dictionary'],
-      ['Downloads', '/downloads'],
-      ['Evidence', '/evidence'],
-      ['Offline', '/offline'],
-      ['Accessibility', '/accessibility'],
-      ['Manifest', '/manifest'],
-      ['Freshness', '/freshness'],
-      ['Docs', '/docs'],
-      ['API', '/api'],
-      ['Style', '/style'],
-    ],
-  },
-  {
-    title: 'Directory',
-    links: [
-      ['Atlas', '/atlas'],
-      ['Explore', '/explore'],
-      ['Trusts', '/trusts'],
-    ],
-  },
-] as const;
 
 export function Layout() {
   const { data: meta } = useQuery({
@@ -188,7 +71,7 @@ export function Layout() {
         </button>
 
         <nav id="site-nav" className={`nav${menuOpen ? ' is-open' : ''}`} aria-label="Sections">
-          {NAV_GROUPS.map((group) => (
+          {PRIMARY_NAV_GROUPS.map((group) => (
             <div className="nav-group" key={group.title}>
               <span className="nav-title">{group.title}</span>
               <div className="nav-links">
@@ -200,6 +83,18 @@ export function Layout() {
               </div>
             </div>
           ))}
+          <div className="nav-group nav-group--shortcuts">
+            <span className="nav-title">Shortcuts</span>
+            <div className="nav-links">
+              <NavLink to={withScope('/finance', scope)}>Finance</NavLink>
+              <NavLink to={withScope('/workforce', scope)}>Workforce</NavLink>
+              <NavLink
+                to={`/my-views?from=${encodeURIComponent(`${withScope(pathname, scope)}${location.search}`)}`}
+              >
+                Save view
+              </NavLink>
+            </div>
+          </div>
         </nav>
 
         <nav className="header-shortcuts" aria-label="Quick links">
@@ -227,6 +122,7 @@ export function Layout() {
       <main id="main" tabIndex={-1}>
         <Outlet />
       </main>
+      <AutoCsv />
 
       <footer className="site-footer">
         <p>
@@ -242,7 +138,9 @@ export function Layout() {
           <NavLink to="/docs">Docs</NavLink> · <NavLink to="/manifest">Manifest</NavLink> ·{' '}
           <NavLink to="/my-views">My views</NavLink> · <NavLink to="/watchlist">Watchlist</NavLink>{' '}
           · <NavLink to="/offline">Offline</NavLink> ·{' '}
-          <NavLink to="/accessibility">Accessibility</NavLink>
+          <NavLink to="/accessibility">Accessibility</NavLink> ·{' '}
+          <NavLink to="/sitemap">Sitemap</NavLink> ·{' '}
+          <NavLink to="/about">About this project</NavLink>
         </p>
         <p className="fine footer-version">
           Provider Atlas v{APP_VERSION} · app build {APP_COMMIT} · built {buildDateLabel(APP_BUILD_DATE)}

@@ -12,6 +12,7 @@ import {
 } from 'recharts';
 import type { SignalMeasure } from '../api/types';
 import { CHART } from '../lib/chartColors';
+import { CsvButton } from './CsvButton';
 import { formatFigure, periodLabel } from '../lib/trusts';
 import './InsightCharts.css';
 
@@ -173,6 +174,25 @@ export function SignalChart({ chart, method, height = 250 }: Props) {
           ))}
         </ul>
       )}
+      <div className="csv-action">
+        <CsvButton
+          filename={`signal-${chart.key}-${method}`}
+          headers={['Month', chart.label, 'Centre', 'Lower limit', 'Upper limit', 'Flags']}
+          rows={data.map((row, index) => [
+            periodLabel(row.period),
+            formatFigure(row.value, chart.unit),
+            formatFigure(active.centre, chart.unit),
+            row.band ? formatFigure(row.band[0], chart.unit) : '',
+            row.band ? formatFigure(row.band[1], chart.unit) : '',
+            active.flags.filter((flag) => flag.index === index).map((flag) => flag.text).join('; '),
+          ])}
+          meta={{
+            source: 'NHS England statistics (series named on the page)',
+            period: `${periodLabel(first.period)} to ${periodLabel(last.period)}`,
+            note: `Rule set: ${method}. ${chart.note ?? chart.caveat ?? ''}`.trim(),
+          }}
+        />
+      </div>
     </div>
   );
 }

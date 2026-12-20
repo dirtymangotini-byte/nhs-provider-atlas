@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { fetchNoFPublishedIndex } from '../api/client';
+import { CsvTableButton } from '../components/CsvButton';
 import { MapView, type MapMarker } from '../components/MapView';
 import { ExternalLink, NoFStat, SegmentBadge, SegmentSwatch } from '../components/NoFPublishedBits';
 import { NoFError, NoFLoading, NoFPage } from '../components/NoFPublishedNav';
@@ -73,6 +74,7 @@ export function NoFOverviewPage() {
         lon: provider.lon,
         href: `/nof/providers/${provider.code}`,
         fillColor: segmentColor(provider.segment),
+        cue: String(provider.segment),
       })),
     [mapProviders],
   );
@@ -131,7 +133,7 @@ export function NoFOverviewPage() {
                 cluster={false}
                 renderer="svg"
                 onPointClick={openPoint}
-                mapLabel={`Map of ${mapPoints.length} trusts coloured by published NOF segment for ${current.label}. Tap a dot to open the trust page.`}
+                mapLabel={`Map of ${mapPoints.length} trusts by published NOF segment for ${current.label}. Each dot carries its segment number as well as colour; tap a dot to open the trust page.`}
               />
             </div>
             <p className="nofp-status" role="status">
@@ -204,7 +206,7 @@ export function NoFOverviewPage() {
         </div>
 
         <p className="nofp-note nofp-map-help">
-          Each dot is one trust, coloured by its published segment. Segment 1 is best. Tap a dot to open the trust
+          Each dot is one trust, coloured by its published segment and marked with its segment number and outline. Segment 1 is best. Tap a dot to open the trust
           page.
         </p>
         <p className="nofp-note">
@@ -314,7 +316,7 @@ export function NoFOverviewPage() {
         </div>
 
         <div className="nofp-table-wrap" tabIndex={0} role="region" aria-label="Q2 2026/27 segment counts by provider type">
-          <table className="nofp-table">
+          <table className="nofp-table" id="nofp-type-segments">
             <caption>Q2 2026/27 published segment counts by provider type. Source: NHS England Q2 2026/27 league tables.</caption>
             <thead>
               <tr>
@@ -358,6 +360,17 @@ export function NoFOverviewPage() {
               </tr>
             </tbody>
           </table>
+        </div>
+        <div className="csv-action">
+          <CsvTableButton
+            tableId="nofp-type-segments"
+            filename={`nof-segments-${current.quarter ?? 'latest'}-by-type`}
+            meta={{
+              source: 'NHS England Oversight Framework Q2 2026/27 published league tables',
+              period: current.label,
+              note: 'Published segment counts by provider type, exactly as shown.',
+            }}
+          />
         </div>
       </section>
 
@@ -439,7 +452,7 @@ export function NoFOverviewPage() {
           </p>
         </div>
         <div className="nofp-table-wrap" tabIndex={0} role="region" aria-label="Published segment counts across six quarters">
-          <table className="nofp-table">
+          <table className="nofp-table" id="nofp-quarter-segments">
             <caption>
               Published NOF segment counts by quarter, Q1 2025/26 to Q2 2026/27. Counts are not like-for-like across the
               methodology change in 2026/27: 2025/26 used quartiles and five domains; 2026/27 uses fixed thresholds and six domains.
@@ -470,6 +483,17 @@ export function NoFOverviewPage() {
               ))}
             </tbody>
           </table>
+        </div>
+        <div className="csv-action">
+          <CsvTableButton
+            tableId="nofp-quarter-segments"
+            filename="nof-published-segments-by-quarter"
+            meta={{
+              source: 'NHS England Oversight Framework published league tables, six quarters',
+              period: 'Q1 2025/26 to Q2 2026/27',
+              note: 'Counts are not like-for-like across the 2026/27 methodology change.',
+            }}
+          />
         </div>
         <p className="nofp-note">
           Quarter-by-quarter domain scores and average score for one trust are on each provider page. NHS England did not

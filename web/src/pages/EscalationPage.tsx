@@ -152,7 +152,7 @@ export function EscalationPage() {
   if (isPending) {
     return (
       <div className="container page">
-        <p className="eyebrow">Escalation</p>
+        <p className="eyebrow">Escalation and corridor care</p>
         <p className="lede">Loading the arithmetic what-if…</p>
       </div>
     );
@@ -161,7 +161,7 @@ export function EscalationPage() {
   if (isError || !data) {
     return (
       <div className="container page">
-        <p className="eyebrow">Escalation</p>
+        <p className="eyebrow">Escalation and corridor care</p>
         <h1 className="display">The escalation file is not in this build.</h1>
         <p className="lede">
           Generate it with{' '}
@@ -176,7 +176,7 @@ export function EscalationPage() {
   if (!trust) {
     return (
       <div className="container page">
-        <p className="eyebrow">Escalation</p>
+        <p className="eyebrow">Escalation and corridor care</p>
         <h1 className="display">No trust with this code.</h1>
         <p className="lede">
           Open the <Link to="/escalation">default scenario</Link> or choose a trust from the list.
@@ -194,7 +194,7 @@ export function EscalationPage() {
   if (!outcome || !point) {
     return (
       <div className="container page">
-        <p className="eyebrow">Escalation</p>
+        <p className="eyebrow">Escalation and corridor care</p>
         <h1 className="display">No common month for this row.</h1>
         <p className="lede">
           {trust.name} has no month with both the outcome and the driver. No value is interpolated.
@@ -243,8 +243,9 @@ export function EscalationPage() {
   return (
     <div className="container page escalation-page">
       <header className="page-head">
-        <p className="eyebrow">Simulate · step 4</p>
-        <h1 className="display">An arithmetic what-if, then a clinician&apos;s questions.</h1>
+        <p className="eyebrow">Simulate · step 4 · Escalation and corridor care</p>
+        <h1 className="display">What happens if? (Simulate)</h1>
+        <p className="fine">An arithmetic what-if, then a clinician&apos;s questions.</p>
         <p className="lede">
           This page moves one driver to a median and holds the trust&apos;s current ratio fixed. It
           is arithmetic, not a forecast. The clinical checks and causal limits stay on the page.

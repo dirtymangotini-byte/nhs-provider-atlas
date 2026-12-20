@@ -15,6 +15,7 @@ import type {
   DataDoorProviderMetric,
   DataDoorProviderTable,
 } from '../api/data-door-types';
+import { CsvButton, CsvTableButton } from '../components/CsvButton';
 import { MapView, type MapMarker } from '../components/MapView';
 import {
   formatDoorDate,
@@ -41,6 +42,47 @@ import {
 
 const PAGE_SIZE = 50;
 const OPTION_LIMIT = 400;
+
+const QUESTION_GROUPS = [
+  'Urgent and emergency',
+  'Elective and cancer',
+  'Diagnostics',
+  'Beds and discharge',
+  'Community and mental health',
+  'Maternity and safety',
+  'Workforce',
+  'Finance',
+  'Population health',
+  'Oversight',
+] as const;
+
+function questionForTheme(theme: string): string {
+  switch (theme) {
+    case 'Urgent and emergency care':
+      return 'Urgent and emergency';
+    case 'Elective and cancer waiting':
+      return 'Elective and cancer';
+    case 'Diagnostics and imaging':
+      return 'Diagnostics';
+    case 'Beds and discharge':
+      return 'Beds and discharge';
+    case 'Community and mental health':
+      return 'Community and mental health';
+    case 'Maternity and safety':
+      return 'Maternity and safety';
+    case 'Medicines and prescribing':
+    case 'Pharmacy and prescribing (NHSBSA)':
+      return 'Finance';
+    case 'GP population health (OHID Fingertips)':
+    case 'Population health (OHID Fingertips)':
+    case 'Population and life expectancy (ONS)':
+    case 'Infections and vaccination (UKHSA)':
+    case 'GP quality and outcomes (QOF)':
+      return 'Population health';
+    default:
+      return 'Oversight';
+  }
+}
 
 function shortLabel(label: string, limit = 150): string {
   return label.length > limit ? `${label.slice(0, limit - 1).trimEnd()}…` : label;
@@ -88,6 +130,8 @@ function expandProviderMetric(
     footnote: table.footnote,
     unit_note: table.unit_note,
     shard: entry.shard,
+    period_first: table.period_first,
+    period_last: table.period_last,
   };
 }
 
@@ -241,7 +285,7 @@ function BreakdownSection({
           role="region"
           aria-label={tableTitle}
         >
-          <table className="data-table metric-breakdown-table" aria-label={tableTitle}>
+          <table className="data-table metric-breakdown-table" aria-label={tableTitle} id={`${id}-table`}>
             <caption className="data-caption">
               {title} using each provider&apos;s latest held value. Providers without a value are
               not counted. No England total is recalculated.
@@ -275,6 +319,19 @@ function BreakdownSection({
               ))}
             </tbody>
           </table>
+        </div>
+      )}
+      {result.rows.length > 0 && (
+        <div className="csv-action">
+          <CsvTableButton
+            tableId={`${id}-table`}
+            filename={id}
+            meta={{
+              source: 'Published NHS England and NHSE statistics; exact metric source is shown above the table',
+              period: 'Each provider latest held value; period span shown per group',
+              note: result.method,
+            }}
+          />
         </div>
       )}
       {result.excludedAreaRows > 0 && (
@@ -519,6 +576,11 @@ function MetricData({
           <p className="data-note metric-direction" role="note">
             <strong>Direction and order.</strong> {directionNotice(metric, sort)}
           </p>
+          <p className="data-note metric-coverage-line">
+            <strong>Coverage.</strong> {rows.length.toLocaleString('en-GB')} providers hold a value
+            for this metric and the periods shown; {missing.length.toLocaleString('en-GB')} are
+            missing (not held).
+          </p>
         </div>
         {rows.length === 0 ? (
           <p className="data-status" role="status">
@@ -554,7 +616,41 @@ function MetricData({
               >
                 Export JSON
               </button>
+              <CsvButton
+                filename={`${slugFile(metric.id)}-providers-page-${safePage}`}
+                headers={[
+                  ...(ranked ? ['Rank'] : []),
+                  'Provider',
+                  'Provider type',
+                  'Value',
+                  'Period',
+                  'Source and date',
+                ]}
+                rows={visible.map((row) => [
+                  ...(ranked ? [row.rank] : []),
+                  row.name,
+                  row.typeLabel,
+                  formatDoorValue(row.value, metric.unit),
+                  row.period,
+                  `${metric.source}; fetched ${formatDoorDate(metric.fetched_at)}`,
+                ])}
+                meta={{
+                  source: metric.source,
+                  period: [...new Set(visible.map((row) => row.period))].sort().join(' to ') || 'Latest held',
+                  note: 'Exports exactly the rows shown on this page of the table. Missing providers are listed separately and are not shown as zero.',
+                }}
+              />
             </div>
+            <p className="data-note">
+              <a
+                className="fine"
+                href={`${import.meta.env.BASE_URL}data/data-door/${metric.table && metric.shard ? `provider-metrics/${encodeURIComponent(metric.shard)}.json` : `metrics/${encodeURIComponent(metric.file)}.json`}`}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Underlying static data file (JSON) ↗
+              </a>
+            </p>
             <div
               className="data-table-wrap"
               tabIndex={0}
@@ -848,6 +944,7 @@ export function DataMetricPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const metricId = searchParams.get('metric') ?? '';
   const [metricSearch, setMetricSearch] = useState('');
+  const [metricMode, setMetricMode] = useState<'curated' | 'tables'>('curated');
   const [themeFilter, setThemeFilter] = useState('');
   const [tableFilter, setTableFilter] = useState('');
 
@@ -866,37 +963,18 @@ export function DataMetricPage() {
   });
   const providerCatalog: DataDoorProviderCatalog | null = providerCatalogQuery.data ?? null;
 
-  const allMetrics = useMemo<DataDoorMetric[]>(() => {
-    const curated = catalog?.metrics ?? [];
-    if (!providerCatalog) return curated;
-    const providerMetrics = providerCatalog.metrics.map((entry) => {
+  const curatedMetrics = useMemo<DataDoorMetric[]>(() => catalog?.metrics ?? [], [catalog]);
+  const tableMetrics = useMemo<DataDoorMetric[]>(() => {
+    if (!providerCatalog) return [];
+    return providerCatalog.metrics.map((entry) => {
       const table = providerCatalog.tables[entry.table];
       return expandProviderMetric(entry, table, providerCatalog.theme);
     });
-    return [...curated, ...providerMetrics];
-  }, [catalog, providerCatalog]);
-
-  const allThemes = useMemo(() => {
-    const base = catalog?.themes ?? [];
-    if (!providerCatalog) return base;
-    const providerCount = providerCatalog.metrics.length;
-    const existing = base.find((theme) => theme.key === providerCatalog.theme);
-    if (existing) {
-      return base.map((theme) =>
-        theme.key === providerCatalog.theme
-          ? { ...theme, metric_count: theme.metric_count + providerCount }
-          : theme,
-      );
-    }
-    return [
-      ...base,
-      {
-        key: providerCatalog.theme,
-        label: providerCatalog.theme,
-        metric_count: providerCount,
-      },
-    ];
-  }, [catalog, providerCatalog]);
+  }, [providerCatalog]);
+  const allMetrics = useMemo<DataDoorMetric[]>(
+    () => [...curatedMetrics, ...tableMetrics],
+    [curatedMetrics, tableMetrics],
+  );
 
   const providerTables = useMemo(() => {
     if (!providerCatalog) return [];
@@ -910,6 +988,12 @@ export function DataMetricPage() {
     [allMetrics, metricId],
   );
   const isProviderMetric = Boolean(selected?.table && selected?.shard);
+
+  useEffect(() => {
+    if (selected) setMetricMode(selected.table && selected.shard ? 'tables' : 'curated');
+    // Only follow the selected metric; the tabs stay free for browsing after that.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selected?.id]);
 
   const metricQuery = useQuery({
     queryKey: ['data-door-metric', selected?.file],
@@ -981,21 +1065,56 @@ export function DataMetricPage() {
   }, [isProviderMetric, metricQuery.data, built.missing]);
 
   const needle = metricSearch.trim().toLowerCase();
+  const matchesSearch = (metric: DataDoorMetric) => {
+    if (!needle) return true;
+    const haystack = `${metric.label} ${metric.source} ${metric.id} ${metric.theme} ${metric.table_title ?? ''}`;
+    return haystack.toLowerCase().includes(needle);
+  };
+  const modeMetrics = metricMode === 'curated' ? curatedMetrics : tableMetrics;
+  const otherModeMatches = useMemo(() => {
+    if (!needle) return 0;
+    const other = metricMode === 'curated' ? tableMetrics : curatedMetrics;
+    return other.filter((metric) => {
+      const haystack = `${metric.label} ${metric.source} ${metric.id} ${metric.theme} ${metric.table_title ?? ''}`;
+      return haystack.toLowerCase().includes(needle);
+    }).length;
+  }, [needle, metricMode, curatedMetrics, tableMetrics]);
+  const questionCounts = useMemo(() => {
+    const counts: Record<string, number> = {};
+    for (const metric of curatedMetrics) {
+      const group = questionForTheme(metric.theme);
+      counts[group] = (counts[group] ?? 0) + 1;
+    }
+    return counts;
+  }, [curatedMetrics]);
   const filteredThemes = useMemo(() => {
-    return allThemes
-      .filter((theme) => !themeFilter || theme.key === themeFilter)
-      .map((theme) => ({
-        ...theme,
-        metrics: allMetrics.filter((metric) => {
-          if (metric.theme !== theme.key) return false;
-          if (tableFilter && metric.table !== tableFilter) return false;
-          if (!needle) return true;
-          const haystack = `${metric.label} ${metric.source} ${metric.id} ${metric.theme} ${metric.table_title ?? ''}`;
-          return haystack.toLowerCase().includes(needle);
+    if (metricMode === 'curated') {
+      return QUESTION_GROUPS.map((group) => ({
+        key: group,
+        label: group,
+        metric_count: questionCounts[group] ?? 0,
+        metrics: curatedMetrics.filter((metric) => {
+          if (questionForTheme(metric.theme) !== group) return false;
+          if (themeFilter && themeFilter !== group) return false;
+          return matchesSearch(metric);
+        }),
+      })).filter((group) => group.metrics.length > 0);
+    }
+    return providerTables
+      .filter((table) => !tableFilter || table.key === tableFilter)
+      .map((table) => ({
+        key: table.key,
+        label: table.title,
+        metric_count: table.metrics_count,
+        metrics: tableMetrics.filter((metric) => {
+          if (metric.table !== table.key) return false;
+          return matchesSearch(metric);
         }),
       }))
-      .filter((theme) => theme.metrics.length > 0);
-  }, [allThemes, allMetrics, themeFilter, needle, tableFilter]);
+      .filter((table) => table.metrics.length > 0);
+    // matchesSearch and questionCounts derive from the listed dependencies.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [metricMode, curatedMetrics, tableMetrics, themeFilter, tableFilter, needle, providerTables, questionCounts]);
 
   const filteredCount = filteredThemes.reduce((total, theme) => total + theme.metrics.length, 0);
   const cappedThemes = useMemo(() => {
@@ -1052,6 +1171,37 @@ export function DataMetricPage() {
         )}
         {catalog && (
           <>
+            <div className="metric-mode-tabs" role="tablist" aria-label="Metric catalogue mode">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={metricMode === 'curated'}
+                className={`metric-mode-tab${metricMode === 'curated' ? ' is-active' : ''}`}
+                onClick={() => {
+                  setMetricMode('curated');
+                  setThemeFilter('');
+                }}
+              >
+                Curated measures ({curatedMetrics.length})
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={metricMode === 'tables'}
+                className={`metric-mode-tab${metricMode === 'tables' ? ' is-active' : ''}`}
+                onClick={() => {
+                  setMetricMode('tables');
+                  setTableFilter('');
+                }}
+              >
+                All published tables ({tableMetrics.length.toLocaleString('en-GB')})
+              </button>
+            </div>
+            <p className="data-note">
+              {metricMode === 'curated'
+                ? 'Curated measures answer common questions, grouped by the question they help with. Search here or switch to All published tables for every metric in the 30 published provider tables.'
+                : 'All published tables holds every metric in the 30 pinned nhs-public-data provider tables, grouped by source table. Search works across this full set.'}
+            </p>
             <div className="compare-controls metric-picker-controls">
               <div className="data-field">
                 <label className="data-field-label" htmlFor="metric-search">
@@ -1062,59 +1212,58 @@ export function DataMetricPage() {
                   className="data-input"
                   type="search"
                   value={metricSearch}
-                  placeholder="For example: A&E, beds, CQC rating, SHMI or QOF"
+                  placeholder={
+                    metricMode === 'curated'
+                      ? 'For example: A&E, beds, CQC rating, SHMI or QOF'
+                      : 'Search all 11,774 published table metrics'
+                  }
                   autoComplete="off"
                   onChange={(event) => setMetricSearch(event.target.value)}
                 />
               </div>
-              <div className="data-field">
-                <label className="data-field-label" htmlFor="metric-theme-filter">
-                  Filter by theme
-                </label>
-                <select
-                  id="metric-theme-filter"
-                  className="data-input"
-                  value={themeFilter}
-                  onChange={(event) => {
-                    const value = event.target.value;
-                    setThemeFilter(value);
-                    if (value && value !== providerCatalog?.theme) setTableFilter('');
-                  }}
-                >
-                  <option value="">All themes ({allMetrics.length} metrics)</option>
-                  {allThemes.map((theme) => (
-                    <option key={theme.key} value={theme.key}>
-                      {theme.label} ({theme.metric_count})
-                    </option>
-                  ))}
-                </select>
-              </div>
-              {providerTables.length > 0 && (
+              {metricMode === 'curated' ? (
                 <div className="data-field">
-                  <label className="data-field-label" htmlFor="metric-table-filter">
-                    Filter by source table
+                  <label className="data-field-label" htmlFor="metric-theme-filter">
+                    Filter by question
                   </label>
                   <select
-                    id="metric-table-filter"
+                    id="metric-theme-filter"
                     className="data-input"
-                    value={tableFilter}
-                    onChange={(event) => {
-                      const value = event.target.value;
-                      setTableFilter(value);
-                      if (value) setThemeFilter('');
-                    }}
+                    value={themeFilter}
+                    onChange={(event) => setThemeFilter(event.target.value)}
                   >
-                    <option value="">
-                      All source tables ({providerTables.length} tables ·{' '}
-                      {providerCatalog?.metrics.length ?? 0} metrics)
-                    </option>
-                    {providerTables.map((table) => (
-                      <option key={table.key} value={table.key}>
-                        {shortLabel(table.title, 80)} ({table.metrics_count})
+                    <option value="">All questions ({curatedMetrics.length} curated measures)</option>
+                    {QUESTION_GROUPS.map((group) => (
+                      <option key={group} value={group} disabled={(questionCounts[group] ?? 0) === 0}>
+                        {group} ({questionCounts[group] ?? 0})
                       </option>
                     ))}
                   </select>
                 </div>
+              ) : (
+                providerTables.length > 0 && (
+                  <div className="data-field">
+                    <label className="data-field-label" htmlFor="metric-table-filter">
+                      Filter by source table
+                    </label>
+                    <select
+                      id="metric-table-filter"
+                      className="data-input"
+                      value={tableFilter}
+                      onChange={(event) => setTableFilter(event.target.value)}
+                    >
+                      <option value="">
+                        All source tables ({providerTables.length} tables ·{' '}
+                        {providerCatalog?.metrics.length ?? 0} metrics)
+                      </option>
+                      {providerTables.map((table) => (
+                        <option key={table.key} value={table.key}>
+                          {shortLabel(table.title, 80)} ({table.metrics_count})
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                )
               )}
             </div>
             <label className="data-field-label" htmlFor="metric-choice">
@@ -1126,7 +1275,9 @@ export function DataMetricPage() {
               value={selected?.id ?? ''}
               onChange={(event) => chooseMetric(event.target.value)}
             >
-              <option value="">Select a metric ({filteredCount} shown)</option>
+              <option value="">
+                Select a metric ({filteredCount} shown in {metricMode === 'curated' ? 'curated measures' : 'all published tables'})
+              </option>
               {cappedThemes.map((theme) => (
                 <optgroup key={theme.key} label={theme.label}>
                   {theme.metrics.map((metric) => (
@@ -1136,14 +1287,45 @@ export function DataMetricPage() {
                   ))}
                 </optgroup>
               ))}
+              {metricMode === 'curated' &&
+                !needle.trim() &&
+                !themeFilter &&
+                QUESTION_GROUPS.filter((group) => (questionCounts[group] ?? 0) === 0).map((group) => (
+                  <optgroup key={`empty-${group}`} label={group}>
+                    <option value="" disabled>
+                      No curated measure held yet — see All published tables
+                    </option>
+                  </optgroup>
+                ))}
             </select>
             <p className="data-status" role="status">
               {filteredCount === 0
-                ? 'No metric matches that search and theme.'
-                : `${filteredCount} of ${allMetrics.length} metrics shown across ${filteredThemes.length} theme${filteredThemes.length === 1 ? '' : 's'}, grouped by theme.`}
+                ? `No metric matches that search in ${metricMode === 'curated' ? 'curated measures' : 'all published tables'}.`
+                : `${filteredCount.toLocaleString('en-GB')} of ${modeMetrics.length.toLocaleString('en-GB')} ${metricMode === 'curated' ? 'curated measures' : 'published table metrics'} shown across ${filteredThemes.length} ${metricMode === 'curated' ? 'question group' : 'source table'}${filteredThemes.length === 1 ? '' : 's'}.`}
               {optionListCapped &&
                 ` The select shows the first ${OPTION_LIMIT} matching metrics. Use search or the source table filter to find another.`}
+              {needle && otherModeMatches > 0 && (
+                <>
+                  {' '}
+                  {otherModeMatches.toLocaleString('en-GB')} match
+                  {otherModeMatches === 1 ? '' : 'es'} in{' '}
+                  {metricMode === 'curated' ? 'All published tables' : 'Curated measures'}.{' '}
+                  <button
+                    type="button"
+                    className="metric-mode-switch"
+                    onClick={() => setMetricMode(metricMode === 'curated' ? 'tables' : 'curated')}
+                  >
+                    Search there
+                  </button>
+                </>
+              )}
             </p>
+            {metricMode === 'curated' && (questionCounts.Workforce ?? 0) === 0 && (
+              <p className="data-note">
+                No curated workforce measure is held yet. Workforce and finance figures are in All
+                published tables.
+              </p>
+            )}
             {catalog.provider_table_metrics ? (
               <p className="data-note">
                 This catalogue includes {catalog.metrics.length} curated metrics and{' '}
@@ -1153,6 +1335,29 @@ export function DataMetricPage() {
               </p>
             ) : null}
           </>
+        )}
+
+        {selected && (
+          <div className="metric-selected-meta" role="status" aria-label="Chosen metric details">
+            <span><b>Theme:</b> {selected.theme}{selected.table_title ? ` · ${selected.table_title}` : ''}</span>
+            <span>
+              <b>Period:</b>{' '}
+              {(() => {
+                const periods = [...new Set(built.rows.map((row) => row.period))].sort();
+                if (periods.length === 0) {
+                  if (selected.period_first && selected.period_last) {
+                    return selected.period_first === selected.period_last
+                      ? selected.period_first
+                      : `${selected.period_first} to ${selected.period_last}`;
+                  }
+                  return selected.period_first ?? 'Loading…';
+                }
+                return periods.length === 1 ? periods[0] : `${periods[0]} to ${periods[periods.length - 1]}`;
+              })()}
+            </span>
+            <span><b>Providers with a value:</b> {(built.rows.length || selected.provider_count).toLocaleString('en-GB')}</span>
+            <span><b>Missing:</b> {(built.missing.length || selected.missing_count).toLocaleString('en-GB')} (not held)</span>
+          </div>
         )}
       </section>
 

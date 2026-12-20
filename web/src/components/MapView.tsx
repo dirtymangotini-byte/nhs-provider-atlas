@@ -17,6 +17,8 @@ export type MapMarker = {
   lon: number | null;
   href?: string | null;
   fillColor?: string | null;
+  /** Optional short cue (for example a segment number) drawn on the dot and echoed in the legend. */
+  cue?: string | null;
   popupLines?: { label: string; value: string }[];
 };
 
@@ -206,15 +208,35 @@ export function MapView({
       if (provider.lat == null || provider.lon == null) continue;
       const group = groupFor(provider.type);
       if (hiddenGroups?.has(group.id)) continue;
+      const cue = !cluster && provider.cue ? String(provider.cue) : null;
+      const cueStyle =
+        cue === '1'
+          ? { weight: 2, dashArray: undefined }
+          : cue === '2'
+            ? { weight: 2, dashArray: '4 2' }
+            : cue === '3'
+              ? { weight: 2, dashArray: '1 2' }
+              : cue === '4'
+                ? { weight: 2, dashArray: '5 1 1 1 1 1' }
+                : null;
       const marker = L.circleMarker([provider.lat, provider.lon], {
         radius,
-        weight: cluster ? 0 : 1,
-        color: cluster ? undefined : '#fbf9f4',
+        weight: cueStyle ? cueStyle.weight : cluster ? 0 : 1,
+        color: cueStyle ? '#14130f' : cluster ? undefined : '#fbf9f4',
         opacity: cluster ? undefined : 1,
         fillColor: provider.fillColor ?? group.colour,
         fillOpacity: cluster ? 0.85 : 0.95,
-        className: cluster ? undefined : 'atlas-point',
+        dashArray: cueStyle?.dashArray,
+        className: cluster ? undefined : cue ? `atlas-point atlas-point--cue-${cue}` : 'atlas-point',
       });
+      if (cue) {
+        marker.bindTooltip(cue, {
+          permanent: true,
+          direction: 'center',
+          className: `map-seg-cue map-seg-cue-${cue}`,
+          opacity: 1,
+        });
+      }
       if (pointClick.current) {
         marker.on('click', () => pointClick.current?.(provider));
       } else {

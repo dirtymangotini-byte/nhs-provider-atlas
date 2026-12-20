@@ -11,6 +11,7 @@ import {
 } from 'recharts';
 import { fetchCoupling } from '../api/client';
 import type { CouplingLag, CouplingPair, CouplingPoint } from '../api/types';
+import { CsvButton } from '../components/CsvButton';
 import { DiagnosticStepper } from '../components/DiagnosticStepper';
 import { PageBriefing } from '../components/PageBriefing';
 import { CHART } from '../lib/chartColors';
@@ -162,6 +163,18 @@ function PairCard({ pair }: { pair: CouplingPair }) {
                   </ScatterChart>
                 </ResponsiveContainer>
               </div>
+              <div className="csv-action">
+                <CsvButton
+                  filename={`coupling-${pair.key}-lag-${lag}`}
+                  headers={['Trust', pair.x_label, pair.y_label]}
+                  rows={shownLag.points.map((point) => [point.name, point.x, point.y])}
+                  meta={{
+                    source: `${pair.x_source_label}; ${pair.y_source_label}`,
+                    period: periodLabel(shownLag.period),
+                    note: `One dot is one trust. Lag ${lag}. Pearson r = ${shownLag.r ?? 'not available'}. Unit: x ${pair.x_unit}, y ${pair.y_unit}.`,
+                  }}
+                />
+              </div>
 
               <details className="coupling-data">
                 <summary>Data table: {pair.title}, {lagLabel(lag)}</summary>
@@ -265,7 +278,7 @@ export function CouplingPage() {
   if (isPending) {
     return (
       <div className="container page">
-        <p className="eyebrow">Coupling</p>
+        <p className="eyebrow">Coupling · are two measures linked?</p>
         <p className="lede">Loading the cross-sector pairs…</p>
       </div>
     );
@@ -274,7 +287,7 @@ export function CouplingPage() {
   if (isError || !data) {
     return (
       <div className="container page">
-        <p className="eyebrow">Coupling</p>
+        <p className="eyebrow">Coupling · are two measures linked?</p>
         <h1 className="display">The coupling file is not in this build.</h1>
         <p className="lede">
           Generate it with{' '}
@@ -287,8 +300,9 @@ export function CouplingPage() {
   return (
     <div className="container page coupling-page">
       <header className="page-head">
-        <p className="eyebrow">Diagnose · step 2</p>
-        <h1 className="display">Two signals, one month, no causal claim.</h1>
+        <p className="eyebrow">Diagnose · step 2 · Coupling</p>
+        <h1 className="display">Are two measures linked? (Coupling)</h1>
+        <p className="fine">Two signals, one month, no causal claim.</p>
         <p className="lede">
           Pair the monthly figures we already hold. A scatter is a cross-section of trusts. It can
           show that two things move together. It cannot show which one moves the other.

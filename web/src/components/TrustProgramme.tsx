@@ -8,6 +8,7 @@ import {
   fetchStaff,
 } from '../api/client';
 import type { SourceRef } from '../api/programme3-types';
+import { CsvTableButton } from './CsvButton';
 import type { Sources, TrustDetail } from '../api/types';
 import { money, segmentName, valueText } from '../lib/programme3';
 import { gapText, periodLabel } from '../lib/trusts';
@@ -399,7 +400,7 @@ export function TrustProgramme({
         <Link to="/finance-accounts">money</Link>, <Link to="/estate">estate</Link>.
       </p>
       <div className="table-wrap" tabIndex={0}>
-        <table className="results-table tp-table">
+        <table className="results-table tp-table" id={`trust-programme-table-${code}`}>
           <caption className="fine">
             Figures come from different publications, so the periods differ. A blank is not zero.
           </caption>
@@ -417,6 +418,17 @@ export function TrustProgramme({
             ))}
           </tbody>
         </table>
+      </div>
+      <div className="csv-action">
+        <CsvTableButton
+          tableId={`trust-programme-table-${code}`}
+          filename={`${code}-programme-2026-27`}
+          meta={{
+            source: 'Published NHS England, NHSE and trust accounts sources; each row shows its own source',
+            period: 'Each row shows its own period',
+            note: 'Figures come from different publications, so periods differ. A blank or Not held is not zero.',
+          }}
+        />
       </div>
       {notes.length > 0 && (
         <div className="tp-notes">

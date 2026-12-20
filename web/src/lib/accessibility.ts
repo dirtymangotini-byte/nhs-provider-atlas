@@ -42,6 +42,7 @@ export const AUTOMATED_ROUTES = [
   '/insights/bulk',
   '/hub',
   '/about',
+  '/sitemap',
   '/atlas',
   '/explore',
   '/coverage',

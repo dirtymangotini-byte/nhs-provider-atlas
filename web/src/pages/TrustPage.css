@@ -355,3 +355,126 @@
 .trust-finance-hold p {
   margin: 0 0 6px;
 }
+
+/* v1.28.0: top summary, section index and named sections */
+.trust-summary {
+  margin: 18px 0 12px;
+  padding: 16px 0 12px;
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--rule-strong);
+  scroll-margin-top: 60px;
+}
+
+.trust-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--rule-soft);
+  border: 1px solid var(--rule-soft);
+  margin: 10px 0;
+}
+
+.trust-summary-card {
+  background: var(--paper);
+  padding: 11px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.trust-summary-value {
+  font-family: var(--serif);
+  font-size: 25px;
+  line-height: 1.05;
+  font-weight: 500;
+  margin: 2px 0 0;
+}
+
+.trust-summary-trend {
+  color: var(--ink);
+}
+
+.trust-section-index {
+  position: sticky;
+  top: 48px;
+  z-index: 40;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 8px 0;
+  margin: 0 0 8px;
+  background: var(--paper);
+  border-bottom: 2px solid var(--ink);
+}
+
+.trust-section-index a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 4px 9px;
+  border: 1px solid var(--rule-strong);
+  color: var(--ink-2);
+  font-size: 11.5px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.trust-section-index a:hover,
+.trust-section-index a:focus-visible {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.trust-section-index a.is-active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.trust-section {
+  scroll-margin-top: 98px;
+  padding-top: 8px;
+}
+
+.trust-section-title {
+  font-family: var(--serif);
+  font-size: clamp(24px, 3vw, 32px);
+  line-height: 1.1;
+  font-weight: 500;
+  margin: 20px 0 12px;
+  padding-top: 14px;
+  border-top: 2px solid var(--ink);
+}
+
+.trust-section .trust-section-title + .trust-standards,
+.trust-section .trust-section-title + .trust-finance-hold {
+  margin-top: 0;
+}
+
+@media (max-width: 720px) {
+  .trust-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .trust-summary-value {
+    font-size: 21px;
+  }
+
+  .trust-section-index {
+    top: 43px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 6px 0;
+  }
+
+  .trust-section-index a {
+    min-height: 36px;
+    padding: 4px 10px;
+  }
+
+  .trust-section {
+    scroll-margin-top: 78px;
+  }
+}

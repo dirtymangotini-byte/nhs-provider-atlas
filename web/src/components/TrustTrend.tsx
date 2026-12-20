@@ -9,16 +9,18 @@ import {
 } from 'recharts';
 import type { TrustPoint } from '../api/types';
 import { CHART } from '../lib/chartColors';
-import { formatFigure, periodLabel } from '../lib/trusts';
+import { formatFigure, periodLabel, periodRangeLabel } from '../lib/trusts';
+import { CsvButton } from './CsvButton';
 
 type Props = {
   values: TrustPoint[];
   unit: string;
   label: string;
+  source?: string;
 };
 
 /** One line for one measure at one trust, over every month held. */
-export function TrustTrend({ values, unit, label }: Props) {
+export function TrustTrend({ values, unit, label, source }: Props) {
   if (values.length < 2) {
     return <p className="fine">Only one month is held, so there is no line to draw.</p>;
   }
@@ -66,6 +68,18 @@ export function TrustTrend({ values, unit, label }: Props) {
           />
         </LineChart>
       </ResponsiveContainer>
+      <div className="csv-action">
+        <CsvButton
+          filename={`${label.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${values[0]?.[0] ?? 'series'}`}
+          headers={['Month', label]}
+          rows={data.map((row) => [periodLabel(row.period), formatFigure(row.value, unit)])}
+          meta={{
+            source: source ?? 'NHS England statistics',
+            period: periodRangeLabel(values[0]?.[0] ?? null, values[values.length - 1]?.[0] ?? null),
+            note: 'Values exactly as shown on the chart.',
+          }}
+        />
+      </div>
     </div>
   );
 }
