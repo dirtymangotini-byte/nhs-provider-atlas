@@ -38,10 +38,23 @@ def write_tidy(path: Path, rows: list[dict[str, object]]) -> None:
     pq.write_table(pa.table(data), path)
 
 
-def test_monthly_index_pin_and_release_verification() -> None:
-    index, path = FR.load_monthly_index(ROOT / "data" / "cache" / "npd-full" / "monthly_index.json")
-    assert index["release_tag"] == "month-2026-12"
-    assert FR.sha256_file(path) == FR.PINNED["monthly_index_sha256"]
+def test_monthly_index_pin_and_release_verification(tmp_path: Path) -> None:
+    index = {
+        "month": "2026-12",
+        "release_tag": "month-2026-12",
+        "metadata": [
+            {"name": "manifest.json", "sha256": FR.PINNED["manifest_sha256"]},
+        ],
+        "totals": {
+            "content_bytes": 55788995396,
+            "content_assets": 143,
+            "assets_including_index": 144,
+            "metadata_files": 5,
+            "snapshot_archives": 2,
+            "big_assets": 136,
+        },
+    }
+    FR.validate_monthly_index(index)
     wrong = dict(index)
     wrong["month"] = "2026-11"
     with pytest.raises(ValueError, match="month"):
@@ -50,6 +63,25 @@ def test_monthly_index_pin_and_release_verification() -> None:
     wrong["release_tag"] = "month-2026-11"
     with pytest.raises(ValueError, match="release_tag"):
         FR.validate_monthly_index(wrong)
+    wrong = dict(index)
+    wrong["metadata"] = [{"name": "manifest.json", "sha256": "0" * 64}]
+    with pytest.raises(ValueError, match="manifest checksum"):
+        FR.validate_monthly_index(wrong)
+
+    path = tmp_path / "monthly_index.json"
+    path.write_text(json.dumps(index), encoding="utf-8")
+    with pytest.raises(ValueError, match="SHA-256"):
+        FR.load_monthly_index(path)
+    loaded, used = FR.load_monthly_index(path, verify_pin=False)
+    assert loaded["release_tag"] == "month-2026-12"
+    assert used == path
+    assert FR.release_asset_url("snapshot-2026-12-000.tar").endswith(
+        "/releases/download/month-2026-12/snapshot-2026-12-000.tar"
+    )
+    # The committed release file carries the same pinned checksums as the loader.
+    release = load_json(NHS_PUBLIC / "release.json")
+    assert release["pinned"]["monthly_index_sha256"] == FR.PINNED["monthly_index_sha256"]
+    assert release["pinned"]["manifest_sha256"] == FR.PINNED["manifest_sha256"]
 
 
 def test_trust_matching_is_explicit_and_does_not_guess() -> None:
