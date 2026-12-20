@@ -119,12 +119,25 @@ describe('NOF published overview', () => {
     expect(screen.getByText('Showing 199 of 202 atlas trusts. 3 trusts (TAD, TAH, TAJ) have no coordinates in the atlas directory, so they are not on the map.')).toBeInTheDocument();
     const map = screen.getByTestId('nofp-map');
     expect(map).toHaveAttribute('data-count', '199');
+    const segmentGroup = screen.getByRole('group', { name: 'Filter map by segment' });
+    expect(within(segmentGroup).getByRole('button', { name: /Segment 1, 26 trusts on the map/ })).toBeInTheDocument();
+    expect(within(segmentGroup).getByRole('button', { name: /Segment 2, 47 trusts on the map/ })).toBeInTheDocument();
+    expect(within(segmentGroup).getByRole('button', { name: /Segment 3, 104 trusts on the map/ })).toBeInTheDocument();
+    expect(within(segmentGroup).getByRole('button', { name: /Segment 4, 22 trusts on the map/ })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Map' })).toHaveAttribute('href', '/nof/map');
 
-    fireEvent.click(screen.getByRole('button', { name: 'Segment 4' }));
+    fireEvent.click(within(segmentGroup).getByRole('button', { name: /Segment 4/ }));
     expect(screen.getByTestId('nofp-map')).toHaveAttribute('data-count', '22');
     expect(screen.getByText('Showing 22 of 202 atlas trusts · Overall segment 4. 3 trusts (TAD, TAH, TAJ) have no coordinates in the atlas directory, so they are not on the map.')).toBeInTheDocument();
 
+    fireEvent.click(screen.getByRole('button', { name: 'Acute trusts' }));
+    expect(screen.getByTestId('nofp-map')).toHaveAttribute('data-count', '20');
+    expect(screen.getByText(/Showing 20 of 202 atlas trusts · Acute trusts · Overall segment 4/)).toBeInTheDocument();
+    expect(within(segmentGroup).getByRole('button', { name: /Segment 1, 15 trusts on the map/ })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'All types' }));
     fireEvent.click(screen.getByRole('button', { name: 'All segments' }));
+    expect(screen.getByTestId('nofp-map')).toHaveAttribute('data-count', '199');
     expect(screen.getAllByText(/32 trusts changed segment between/).length).toBeGreaterThan(0);
     expect(screen.getByText('3 of 154')).toBeInTheDocument();
     expect(screen.getAllByText(/The other 151 codes are not verified/).length).toBeGreaterThan(0);

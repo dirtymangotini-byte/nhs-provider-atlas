@@ -229,8 +229,18 @@ report has postcode and town but no coordinates, so those three trusts stay off
 the map and are never given an inferred ICB or position. The UI names the source
 for each trust on the provider page and in the directory, rankings and about
 notes.
-Routes: `#/nof`, `#/nof/rankings`, `#/nof/providers`, `#/nof/providers/:code`,
-`#/nof/compare`, `#/nof/verification`, `#/nof/reference`, `#/nof/about`.
+Routes: `#/nof`, `#/nof/map`, `#/nof/rankings`, `#/nof/providers`,
+`#/nof/providers/:code`, `#/nof/compare`, `#/nof/verification`, `#/nof/reference`,
+`#/nof/about`.
+
+The NOF overview and `#/nof/map` put the map directly under the hero and nav,
+before the headline stats and quick links. The map shows every mapped trust as
+an individual dot coloured by its published segment (no clustering at England
+zoom), with a segment legend that gives the mapped count for each segment and a
+provider type filter beside the map. Tapping a dot opens the trust page, and the
+Map tab in the NOF nav goes straight to the map from any NOF page. The three
+trusts without coordinates (TAD, TAH, TAJ) stay off the map and are listed in
+the status line.
 
 ## Tests
 

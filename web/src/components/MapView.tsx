@@ -28,6 +28,9 @@ type Props = {
   radius?: number;
   fitToPoints?: boolean;
   mapLabel?: string;
+  cluster?: boolean;
+  renderer?: 'canvas' | 'svg';
+  onPointClick?: (point: MapMarker) => void;
 };
 
 function escapeHtml(value: string): string {
@@ -86,7 +89,8 @@ function popupHtml(provider: MapMarker): string {
  * node per provider. The cluster group reduces the drawn set at low zoom. The
  * `data-marker-count` attribute is the number of providers offered to the map
  * before hidden groups are removed, so a test can report it without reading
- * pixels.
+ * pixels. Set `cluster={false}` to show every point individually, and pass
+ * `onPointClick` to open a point directly instead of a popup.
  */
 export function MapView({
   points,
@@ -96,12 +100,18 @@ export function MapView({
   radius = 4,
   fitToPoints = false,
   mapLabel,
+  cluster = true,
+  renderer = 'canvas',
+  onPointClick,
 }: Props) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<L.Map | null>(null);
-  const clusterRef = useRef<L.MarkerClusterGroup | null>(null);
+  const clusterRef = useRef<L.LayerGroup | null>(null);
+  const clusterGroupRef = useRef<L.MarkerClusterGroup | null>(null);
   const boundsCallback = useRef(onBoundsChange);
   boundsCallback.current = onBoundsChange;
+  const pointClick = useRef(onPointClick);
+  pointClick.current = onPointClick;
   const initialFocus = useRef(focus);
   if (focus) initialFocus.current = focus;
 
@@ -109,7 +119,7 @@ export function MapView({
     const container = containerRef.current;
     if (!container || mapRef.current) return;
 
-    const canvasRenderer = L.canvas({ padding: 0.5 });
+    const vectorRenderer = renderer === 'svg' ? L.svg({ padding: 0.5 }) : L.canvas({ padding: 0.5 });
     const map = L.map(container, {
       center: [52.8, -1.6],
       zoom: 6,
@@ -117,8 +127,8 @@ export function MapView({
       maxZoom: 18,
       zoomControl: true,
       scrollWheelZoom: true,
-      preferCanvas: true,
-      renderer: canvasRenderer,
+      preferCanvas: renderer === 'canvas',
+      renderer: vectorRenderer,
       zoomAnimation: false,
       fadeAnimation: false,
       markerZoomAnimation: false,
@@ -154,57 +164,78 @@ export function MapView({
       );
     };
 
-    const clusters = L.markerClusterGroup({
-      showCoverageOnHover: false,
-      spiderfyOnMaxZoom: true,
-      disableClusteringAtZoom: 15,
-      maxClusterRadius: 48,
-      chunkedLoading: true,
-      iconCreateFunction: (cluster) =>
-        L.divIcon({
-          html: `<span aria-hidden="true">${cluster.getChildCount()}</span><span class="sr-only">provider cluster</span>`,
-          className: 'atlas-cluster',
-          iconSize: [38, 38],
-        }),
-    });
-    clusters.addTo(map);
+    const clusterGroup = cluster
+      ? L.markerClusterGroup({
+          showCoverageOnHover: false,
+          spiderfyOnMaxZoom: true,
+          disableClusteringAtZoom: 15,
+          maxClusterRadius: 48,
+          chunkedLoading: true,
+          iconCreateFunction: (item) =>
+            L.divIcon({
+              html: `<span aria-hidden="true">${item.getChildCount()}</span><span class="sr-only">provider cluster</span>`,
+              className: 'atlas-cluster',
+              iconSize: [38, 38],
+            }),
+        })
+      : null;
+    const layersGroup = clusterGroup ?? L.layerGroup();
+    layersGroup.addTo(map);
+    clusterGroupRef.current = clusterGroup;
 
     map.on('moveend', report);
     mapRef.current = map;
-    clusterRef.current = clusters;
+    clusterRef.current = layersGroup;
     report();
 
     return () => {
       map.remove();
       mapRef.current = null;
       clusterRef.current = null;
+      clusterGroupRef.current = null;
     };
-  }, []);
+  }, [cluster, renderer]);
 
   useEffect(() => {
-    const clusters = clusterRef.current;
-    if (!clusters) return;
-    clusters.clearLayers();
+    const layersGroup = clusterRef.current;
+    if (!layersGroup) return;
+    layersGroup.clearLayers();
     const layers: L.CircleMarker[] = [];
+    const layerProviders: { layer: L.CircleMarker; provider: MapMarker }[] = [];
     for (const provider of points) {
       if (provider.lat == null || provider.lon == null) continue;
       const group = groupFor(provider.type);
       if (hiddenGroups?.has(group.id)) continue;
       const marker = L.circleMarker([provider.lat, provider.lon], {
         radius,
-        weight: 0,
+        weight: cluster ? 0 : 1,
+        color: cluster ? undefined : '#fbf9f4',
+        opacity: cluster ? undefined : 1,
         fillColor: provider.fillColor ?? group.colour,
-        fillOpacity: 0.85,
+        fillOpacity: cluster ? 0.85 : 0.95,
+        className: cluster ? undefined : 'atlas-point',
       });
-      marker.bindPopup(popupHtml(provider), { closeButton: true, minWidth: 220 });
+      if (pointClick.current) {
+        marker.on('click', () => pointClick.current?.(provider));
+      } else {
+        marker.bindPopup(popupHtml(provider), { closeButton: true, minWidth: 220 });
+      }
       layers.push(marker);
+      layerProviders.push({ layer: marker, provider });
     }
-    if (layers.length > 1000) {
-      clusters.addLayers(layers);
+    const clusterGroup = clusterGroupRef.current;
+    if (clusterGroup && layers.length > 1000) {
+      clusterGroup.addLayers(layers);
     } else {
-      for (const layer of layers) layer.addTo(clusters);
+      for (const { layer } of layerProviders) layer.addTo(layersGroup);
     }
-  }, [points, hiddenGroups, radius]);
+    if (!cluster) {
+      for (const { layer, provider } of layerProviders) {
+        const element = layer.getElement();
+        if (element) element.setAttribute('data-provider', String(provider.id));
+      }
+    }
+  }, [points, hiddenGroups, radius, cluster]);
 
   useEffect(() => {
     if (!focus || !mapRef.current) return;
@@ -240,8 +271,8 @@ export function MapView({
         `Map of ${points.length} providers. Use the arrow keys to move and plus or minus to zoom.`
       }
       data-marker-count={points.length}
-      data-renderer="canvas"
-      data-clustering="on"
+      data-renderer={renderer}
+      data-clustering={cluster ? 'on' : 'off'}
     />
   );
 }

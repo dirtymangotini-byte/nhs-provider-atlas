@@ -108,6 +108,10 @@ export const CHANGELOG: ChangelogEntry[] = [
     version: '1.26.1',
     text: 'NOF clarity and ICB mapping: every metric scoring rule is labelled as the 2025/26 technical specification rule, not the 2026/27 rule, with a line stating that no 2026/27 technical metric specification was found as of 20 December 2026. ICB for TAD, TAH and TAJ comes from a separate checksummed NHS England ODS care trusts report (ect) source file, with postcode and town from the same report and no coordinates, so those trusts stay off the map.',
   },
+  {
+    version: '1.26.2',
+    text: 'NOF map first: the overview leads with a full-width phone map showing every mapped trust as an individual dot coloured by published segment, a clickable segment legend with mapped counts, the provider type filter beside the map, and a Map tab in the NOF nav. Tapping a dot opens the trust page.',
+  },
 ];
 
 export function buildDateLabel(iso: string): string {

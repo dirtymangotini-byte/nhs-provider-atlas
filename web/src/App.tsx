@@ -144,6 +144,7 @@ export function App() {
         <Route path="trusts/:code" element={<TrustPage />} />
         <Route path="trusts/:code/domains" element={<TrustDomainsPage />} />
         <Route path="nof" element={<NoFOverviewPage />} />
+        <Route path="nof/map" element={<NoFOverviewPage />} />
         <Route path="nof/rankings" element={<NoFRankingsPage />} />
         <Route path="nof/providers" element={<NoFProvidersPage />} />
         <Route path="nof/providers/:code" element={<NoFProviderPage />} />

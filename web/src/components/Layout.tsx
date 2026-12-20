@@ -22,6 +22,7 @@ const NAV_GROUPS = [
     title: 'NHS Oversight Framework',
     links: [
       ['NOF overview', '/nof'],
+      ['NOF map', '/nof/map'],
       ['NOF rankings', '/nof/rankings'],
       ['NOF providers', '/nof/providers'],
       ['NOF compare', '/nof/compare'],

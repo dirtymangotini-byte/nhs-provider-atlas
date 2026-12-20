@@ -15,16 +15,42 @@ test.describe('published NOF pages at 390px', () => {
     await page.setViewportSize({ width: 390, height: 844 });
   });
 
-  test('overview: map, segment filter and movers lead into the rankings', async ({ page }) => {
+  test('overview: map is first on the phone, then segment filter and movers lead into the rankings', async ({ page }) => {
     await page.goto('/#/nof');
     await expect(page.getByRole('heading', { name: 'The Oversight Framework, trust by trust.' })).toBeVisible();
-    await expect(page.locator('.map')).toHaveAttribute('data-marker-count', '199');
+    const map = page.locator('.nofp-map-wrap .map');
+    await expect(map).toHaveAttribute('data-marker-count', '199');
+    await expect(map).toHaveAttribute('data-renderer', 'svg');
+    await expect(map).toHaveAttribute('data-clustering', 'off');
+    await expect(page.locator('.atlas-cluster')).toHaveCount(0);
+    await expect(page.locator('.atlas-point')).toHaveCount(199);
+
+    const mapBox = await map.boundingBox();
+    expect(mapBox).not.toBeNull();
+    const box = mapBox!;
+    expect(box.y).toBeLessThanOrEqual(844 - 120);
+    expect(box.height).toBeGreaterThanOrEqual(844 * 0.6);
+    expect(box.height).toBeLessThanOrEqual(844 * 0.72);
+    expect(box.x).toBeLessThanOrEqual(1);
+    expect(box.x + box.width).toBeGreaterThanOrEqual(389);
+    const statsBox = await page.locator('.nofp-stats').boundingBox();
+    const quickBox = await page.locator('.nofp-quick').boundingBox();
+    expect(statsBox).not.toBeNull();
+    expect(quickBox).not.toBeNull();
+    expect(box.y).toBeLessThan(statsBox!.y);
+    expect(box.y).toBeLessThan(quickBox!.y);
+
     await expect(page.getByText('Showing 199 of 202 atlas trusts. 3 trusts (TAD, TAH, TAJ) have no coordinates in the atlas directory, so they are not on the map.')).toBeVisible();
 
     const segmentGroup = page.getByRole('group', { name: 'Filter map by segment' });
-    await segmentGroup.getByRole('button', { name: 'Segment 4' }).click();
+    await expect(segmentGroup.getByRole('button', { name: /Segment 1, 26 trusts on the map/ })).toContainText('26');
+    await expect(segmentGroup.getByRole('button', { name: /Segment 2, 47 trusts on the map/ })).toContainText('47');
+    await expect(segmentGroup.getByRole('button', { name: /Segment 3, 104 trusts on the map/ })).toContainText('104');
+    await expect(segmentGroup.getByRole('button', { name: /Segment 4, 22 trusts on the map/ })).toContainText('22');
+    await segmentGroup.getByRole('button', { name: /Segment 4/ }).click();
     await expect(page.locator('.map')).toHaveAttribute('data-marker-count', '22');
     await expect(page.getByText(/Showing 22 of 202 atlas trusts · Overall segment 4/)).toBeVisible();
+    await expectNoOverflow(page);
 
     await page.getByRole('link', { name: 'See all 22 trusts in segment 4 →' }).click();
     await expect(page).toHaveURL(/\/nof\/rankings\?tab=overall&segment=4$/);
@@ -36,6 +62,58 @@ test.describe('published NOF pages at 390px', () => {
       client: element.clientWidth,
     }));
     expect(wrap.scroll).toBeLessThanOrEqual(wrap.client + 1);
+    await expectNoOverflow(page);
+  });
+
+  test('overview: map is visible in the first screen on desktop too', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/#/nof');
+    await expect(page.getByRole('heading', { name: 'The Oversight Framework, trust by trust.' })).toBeVisible();
+    const map = page.locator('.nofp-map-wrap .map');
+    await expect(map).toBeVisible();
+    await expect(map).toHaveAttribute('data-marker-count', '199');
+    await expect(page.locator('.atlas-point')).toHaveCount(199);
+    const box = await map.boundingBox();
+    expect(box).not.toBeNull();
+    expect(box!.y).toBeLessThanOrEqual(900 - 120);
+    expect(box!.width).toBeGreaterThan(700);
+    await expectNoOverflow(page);
+  });
+
+  test('overview map: provider type filter updates dots and legend, and tapping a dot opens the trust page', async ({ page }) => {
+    await page.goto('/#/nof');
+    await expect(page.locator('.map')).toHaveAttribute('data-marker-count', '199');
+    const typeGroup = page.getByRole('group', { name: 'Filter map by provider type' });
+    const segmentGroup = page.getByRole('group', { name: 'Filter map by segment' });
+
+    await typeGroup.getByRole('button', { name: 'Acute trusts' }).click();
+    await expect(page.locator('.map')).toHaveAttribute('data-marker-count', '134');
+    await expect(page.getByText(/Showing 134 of 202 atlas trusts · Acute trusts\./)).toBeVisible();
+    await expect(segmentGroup.getByRole('button', { name: /Segment 1, 15 trusts on the map/ })).toBeVisible();
+    await expect(segmentGroup.getByRole('button', { name: /Segment 4, 20 trusts on the map/ })).toBeVisible();
+
+    await typeGroup.getByRole('button', { name: 'Ambulance trusts' }).click();
+    await expect(page.locator('.map')).toHaveAttribute('data-marker-count', '10');
+    await expect(page.locator('.atlas-point')).toHaveCount(10);
+    await page.locator('.atlas-point').first().click({ force: true });
+    await expect(page).toHaveURL(/\/nof\/providers\/[A-Z0-9]{3}$/);
+    await expect(page.locator('h1')).toBeVisible();
+    await expectNoOverflow(page);
+  });
+
+  test('Map tab opens the overview map straight from another NOF page', async ({ page }) => {
+    await page.goto('/#/nof/rankings?tab=overall');
+    await expect(page.getByRole('heading', { name: 'Rank every trust by segment, domain or metric.' })).toBeVisible();
+    const nav = page.getByRole('navigation', { name: 'NHS Oversight Framework pages' });
+    await nav.getByRole('link', { name: 'Map', exact: true }).click();
+    await expect(page).toHaveURL(/\/nof\/map$/);
+    await expect(nav.getByRole('link', { name: 'Map', exact: true })).toHaveClass(/is-active/);
+    const map = page.locator('.nofp-map-wrap .map');
+    await expect(map).toBeVisible();
+    const box = await map.boundingBox();
+    expect(box).not.toBeNull();
+    expect(box!.y).toBeGreaterThanOrEqual(0);
+    expect(box!.y).toBeLessThan(400);
     await expectNoOverflow(page);
   });
 
@@ -182,6 +260,7 @@ test.describe('published NOF pages at 390px', () => {
     await page.getByRole('button', { name: 'Menu' }).click();
     const nav = page.getByRole('navigation', { name: 'Sections' });
     await expect(nav.getByRole('link', { name: 'NOF overview' })).toBeVisible();
+    await expect(nav.getByRole('link', { name: 'NOF map' })).toBeVisible();
     await expect(nav.getByRole('link', { name: 'NOF rankings' })).toBeVisible();
     await nav.getByRole('link', { name: 'NOF rankings' }).click();
     await expect(page).toHaveURL(/\/nof\/rankings(\?.*)?$/);

@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
-import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { fetchNoFPublishedIndex } from '../api/client';
 import { MapView, type MapMarker } from '../components/MapView';
 import { ExternalLink, NoFStat, SegmentBadge, SegmentSwatch } from '../components/NoFPublishedBits';
@@ -29,6 +29,14 @@ export function NoFOverviewPage() {
   });
   const [mapType, setMapType] = useState<MapTypeFilter>('all');
   const [mapSegment, setMapSegment] = useState<MapSegmentFilter>('all');
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    if (pathname === '/nof/map') {
+      document.getElementById('map')?.scrollIntoView?.({ block: 'start' });
+    }
+  }, [pathname, index]);
 
   const providersByCode = useMemo(() => (index ? providerMap(index) : new Map()), [index]);
 
@@ -37,12 +45,22 @@ export function NoFOverviewPage() {
     [index],
   );
 
+  const typeMappedProviders = useMemo(
+    () => mappedProviders.filter((provider) => mapType === 'all' || provider.type === mapType),
+    [mappedProviders, mapType],
+  );
+
+  const segmentLegendCounts = useMemo(() => {
+    const counts: Record<number, number> = { 1: 0, 2: 0, 3: 0, 4: 0 };
+    for (const provider of typeMappedProviders) {
+      if (provider.segment && counts[provider.segment] !== undefined) counts[provider.segment] += 1;
+    }
+    return counts;
+  }, [typeMappedProviders]);
+
   const mapProviders = useMemo(
-    () =>
-      mappedProviders
-        .filter((provider) => mapType === 'all' || provider.type === mapType)
-        .filter((provider) => mapSegment === 'all' || String(provider.segment) === mapSegment),
-    [mappedProviders, mapType, mapSegment],
+    () => typeMappedProviders.filter((provider) => mapSegment === 'all' || String(provider.segment) === mapSegment),
+    [typeMappedProviders, mapSegment],
   );
 
   const mapPoints = useMemo<MapMarker[]>(
@@ -55,19 +73,15 @@ export function NoFOverviewPage() {
         lon: provider.lon,
         href: `/nof/providers/${provider.code}`,
         fillColor: segmentColor(provider.segment),
-        popupLines: [
-          {
-            label: provider.in_latest ? provider.latest_label : `${provider.latest_label} (latest published)`,
-            value: `Segment ${provider.segment ?? '—'} · average ${formatScore(provider.average)} · rank ${provider.rank ?? '—'}`,
-          },
-          { label: 'Type', value: provider.type_label },
-          {
-            label: 'Region and ICB',
-            value: [provider.region ?? 'Region not held', provider.icb_name ?? 'ICB not held in any source'].join(' · '),
-          },
-        ],
       })),
     [mapProviders],
+  );
+
+  const openPoint = useCallback(
+    (point: MapMarker) => {
+      if (typeof point.href === 'string') navigate(point.href);
+    },
+    [navigate],
   );
 
   if (isPending) return <NoFLoading />;
@@ -89,22 +103,121 @@ export function NoFOverviewPage() {
 
   return (
     <NoFPage className="nofp-overview">
-      <header className="nofp-header">
+      <header className="nofp-header nofp-overview-header">
         <p className="eyebrow">NHS Oversight Framework · Published {current.label}</p>
         <h1 className="display">The Oversight Framework, trust by trust.</h1>
         <p className="lede">
           NHS England&apos;s published segments, scores and metrics for {counts.current_providers} trusts in{' '}
-          {current.label}, built from its own quarterly CSV files. See who sits where, rank every trust by metric
-          or domain, open one trust&apos;s full published picture, and see exactly what matches the atlas&apos;s
-          independently derived numbers.
+          {current.label}, built from its quarterly CSV files. Rank trusts, open any trust, and see what matches the
+          atlas.
         </p>
-        <p className="nofp-published-line">
+      </header>
+
+      <section className="nofp-map-section" id="map" aria-labelledby="nofp-map-title">
+        <div className="nofp-section-head nofp-map-head">
+          <div>
+            <p className="eyebrow">Overview map · {current.label}</p>
+            <h2 id="nofp-map-title">Where each trust sits</h2>
+          </div>
+        </div>
+
+        <div className="nofp-map-layout">
+          <div className="nofp-map-main">
+            <div className="nofp-map-wrap">
+              <MapView
+                points={mapPoints}
+                radius={6}
+                cluster={false}
+                renderer="svg"
+                onPointClick={openPoint}
+                mapLabel={`Map of ${mapPoints.length} trusts coloured by published NOF segment for ${current.label}. Tap a dot to open the trust page.`}
+              />
+            </div>
+            <p className="nofp-status" role="status">
+              Showing {mapPoints.length} of {index.providers.length} atlas trusts
+              {mapType !== 'all' ? ` · ${filterValueLabel('type', mapType, providersByCode)}` : ''}
+              {mapSegment !== 'all' ? ` · ${filterFieldLabel('overall_segment')} ${mapSegment}` : ''}.
+              {unmapped.length > 0
+                ? ` ${unmapped.length} trusts (${unmapped.join(', ')}) have no coordinates in the atlas directory, so they are not on the map.`
+                : ''}
+            </p>
+          </div>
+
+          <div className="nofp-map-side">
+            <h3 className="nofp-map-side-title">Segment legend</h3>
+            <p className="nofp-fine">Counts are mapped trusts for the current provider type. Segment 1 is best.</p>
+            <div className="nofp-legend" role="group" aria-label="Filter map by segment">
+              <button
+                type="button"
+                className={`nofp-legend-item nofp-legend-item--all${mapSegment === 'all' ? ' is-active' : ''}`}
+                aria-pressed={mapSegment === 'all'}
+                aria-label="All segments"
+                onClick={() => setMapSegment('all')}
+              >
+                <span>All segments</span>
+                <span className="nofp-legend-count" aria-hidden="true">
+                  {typeMappedProviders.length}
+                </span>
+              </button>
+              {[1, 2, 3, 4].map((segment) => (
+                <button
+                  key={segment}
+                  type="button"
+                  className={`nofp-legend-item${mapSegment === String(segment) ? ' is-active' : ''}`}
+                  aria-pressed={mapSegment === String(segment)}
+                  aria-label={`Segment ${segment}, ${segmentLegendCounts[segment] ?? 0} trusts on the map`}
+                  onClick={() => setMapSegment(String(segment) as MapSegmentFilter)}
+                >
+                  <SegmentSwatch segment={segment} />
+                  <span>Segment {segment}</span>
+                  <b className="nofp-legend-count" aria-hidden="true">
+                    {segmentLegendCounts[segment] ?? 0}
+                  </b>
+                </button>
+              ))}
+            </div>
+
+            <h3 className="nofp-map-side-title">Provider type</h3>
+            <div className="nofp-chip-row" role="group" aria-label="Filter map by provider type">
+              <button
+                type="button"
+                className={`nofp-chip${mapType === 'all' ? ' is-active' : ''}`}
+                aria-pressed={mapType === 'all'}
+                onClick={() => setMapType('all')}
+              >
+                All types
+              </button>
+              {TYPE_ORDER.map((type) => (
+                <button
+                  key={type}
+                  type="button"
+                  className={`nofp-chip${mapType === type ? ' is-active' : ''}`}
+                  aria-pressed={mapType === type}
+                  onClick={() => setMapType(type as MapTypeFilter)}
+                >
+                  {index.providers.find((provider) => provider.type === type)?.type_label ?? type}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <p className="nofp-note nofp-map-help">
+          Each dot is one trust, coloured by its published segment. Segment 1 is best. Tap a dot to open the trust
+          page.
+        </p>
+        <p className="nofp-note">
+          Map position uses postcode coordinates in the atlas directory; the NOF CSV files do not publish coordinates or ICB.
+          ICB for TAD, TAH and TAJ comes from the separate NHS England ODS care trusts report (ect), which has no coordinates.
+          Basemap © OpenStreetMap contributors.
+        </p>
+        <p className="nofp-published-line nofp-map-source">
           <strong>Source:</strong> NHS England published NOF quarterly CSV extracts · {current.label} published{' '}
           {formatPublishedDate(current.published)} ·{' '}
           <ExternalLink href={current.metadata_url}>metadata and column definitions</ExternalLink> ·{' '}
           <ExternalLink href={index.source.methodology_url}>2026/27 methodology manual</ExternalLink>
         </p>
-      </header>
+      </section>
 
       <section className="nofp-stats" aria-label="Published NOF headline figures">
         <NoFStat
@@ -154,79 +267,6 @@ export function NoFOverviewPage() {
           <span>Overall position, domain scores and segments, and every published metric.</span>
         </Link>
       </nav>
-
-      <section className="nofp-section" id="map" aria-labelledby="nofp-map-title">
-        <div className="nofp-section-head">
-          <div>
-            <p className="eyebrow">Overview map</p>
-            <h2 id="nofp-map-title">Where each trust sits</h2>
-          </div>
-          <p className="nofp-note">
-            Each dot is one trust, coloured by its published {current.label} segment. Segment 1 is best.
-          </p>
-        </div>
-
-        <div className="nofp-map-controls">
-          <div className="nofp-chip-row" role="group" aria-label="Filter map by provider type">
-            <button type="button" className={`nofp-chip${mapType === 'all' ? ' is-active' : ''}`} aria-pressed={mapType === 'all'} onClick={() => setMapType('all')}>
-              All types
-            </button>
-            {TYPE_ORDER.map((type) => (
-              <button
-                key={type}
-                type="button"
-                className={`nofp-chip${mapType === type ? ' is-active' : ''}`}
-                aria-pressed={mapType === type}
-                onClick={() => setMapType(type as MapTypeFilter)}
-              >
-                {index.providers.find((provider) => provider.type === type)?.type_label ?? type}
-              </button>
-            ))}
-          </div>
-          <div className="nofp-chip-row" role="group" aria-label="Filter map by segment">
-            <button
-              type="button"
-              className={`nofp-chip${mapSegment === 'all' ? ' is-active' : ''}`}
-              aria-pressed={mapSegment === 'all'}
-              onClick={() => setMapSegment('all')}
-            >
-              All segments
-            </button>
-            {[1, 2, 3, 4].map((segment) => (
-              <button
-                key={segment}
-                type="button"
-                className={`nofp-chip nofp-chip--seg${mapSegment === String(segment) ? ' is-active' : ''}`}
-                aria-pressed={mapSegment === String(segment)}
-                onClick={() => setMapSegment(String(segment) as MapSegmentFilter)}
-              >
-                <SegmentSwatch segment={segment} /> Segment {segment}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="nofp-map-wrap">
-          <MapView
-            points={mapPoints}
-            radius={5}
-            mapLabel={`Map of ${mapPoints.length} trusts coloured by published NOF segment for ${current.label}`}
-          />
-        </div>
-        <p className="nofp-status" role="status">
-          Showing {mapPoints.length} of {index.providers.length} atlas trusts
-          {mapType !== 'all' ? ` · ${filterValueLabel('type', mapType, providersByCode)}` : ''}
-          {mapSegment !== 'all' ? ` · ${filterFieldLabel('overall_segment')} ${mapSegment}` : ''}.
-          {unmapped.length > 0
-            ? ` ${unmapped.length} trusts (${unmapped.join(', ')}) have no coordinates in the atlas directory, so they are not on the map.`
-            : ''}
-        </p>
-        <p className="nofp-note">
-          Map position uses postcode coordinates in the atlas directory; the NOF CSV files do not publish coordinates or ICB.
-          ICB for TAD, TAH and TAJ comes from the separate NHS England ODS care trusts report (ect), which has no coordinates.
-          Basemap © OpenStreetMap contributors.
-        </p>
-      </section>
 
       <section className="nofp-section" aria-labelledby="nofp-segments-title">
         <div className="nofp-section-head">

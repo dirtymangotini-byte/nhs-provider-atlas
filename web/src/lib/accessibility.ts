@@ -23,6 +23,7 @@ export const AUTOMATED_ROUTES = [
   '/data/sources',
   '/data/bulk',
   '/nof',
+  '/nof/map',
   '/nof/rankings',
   '/nof/rankings?tab=domain',
   '/nof/rankings?tab=metric',

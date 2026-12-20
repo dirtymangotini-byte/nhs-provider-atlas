@@ -4,6 +4,7 @@ import '../pages/NoFPublished.css';
 
 const LINKS: [string, string][] = [
   ['Overview', '/nof'],
+  ['Map', '/nof/map'],
   ['Rankings', '/nof/rankings'],
   ['Providers', '/nof/providers'],
   ['Compare', '/nof/compare'],
