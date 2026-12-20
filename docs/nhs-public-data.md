@@ -20,6 +20,13 @@ Thirty provider-level tables have per-trust extracts loaded one trust at a time
 from `providers/<CODE>.json`; metric labels, parsing rules and source footnotes
 are in `tables/<key>.json`. The 55.8 GB release is never sent to the browser.
 
+The Data door “One metric across every provider” view also reads the 11,774
+metrics across those 30 tables through 256 sparse latest-value shards
+(`samples/public/data/data-door/provider-metrics/`), with `provider-catalog.json`,
+`trusts.json` and `locations.json` holding metadata, trust ICB/region membership
+and coordinates. The earlier 199 curated data-door metrics and profiles are
+unchanged.
+
 ## Loader
 
 `atlas/ingest/nhs_public_data.py` is the loader.

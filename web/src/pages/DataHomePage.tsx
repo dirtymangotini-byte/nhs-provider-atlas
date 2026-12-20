@@ -137,7 +137,9 @@ export function DataHomePage() {
             </p>
             <p className="tile-meta">
               {catalog
-                ? `${catalog.metrics.length} metrics across ${catalog.themes.length} themes · sortable and ranked`
+                ? catalog.provider_table_metrics
+                  ? `${formatCount(catalog.metrics.length)} curated metrics + ${formatCount(catalog.provider_table_metrics)} across ${catalog.provider_tables ?? 0} provider tables · ranked, map and ICB/region breakdowns`
+                  : `${catalog.metrics.length} metrics across ${catalog.themes.length} themes · sortable and ranked`
                 : 'Metric catalogue loads on the page.'}
             </p>
             <Link to="/data/metric" className="tile-link">

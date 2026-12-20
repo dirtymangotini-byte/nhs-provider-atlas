@@ -1,45 +1,94 @@
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { fetchDataDoorCatalog, fetchDataDoorMetric } from '../api/client';
+import {
+  fetchDataDoorCatalog,
+  fetchDataDoorLocations,
+  fetchDataDoorMetric,
+  fetchDataDoorProviderCatalog,
+  fetchDataDoorProviderMetric,
+  fetchDataDoorTrusts,
+} from '../api/client';
 import type {
   DataDoorMetric,
-  DataDoorMetricFile,
-  DataDoorMetricHolder,
-  DataDoorMetricMissing,
+  DataDoorProviderCatalog,
+  DataDoorProviderMetric,
+  DataDoorProviderTable,
 } from '../api/data-door-types';
-import { formatDoorDate, formatDoorValue } from '../lib/dataDoorV2';
+import { MapView, type MapMarker } from '../components/MapView';
+import {
+  formatDoorDate,
+  formatDoorValue,
+  MAX_COMPARE_PROVIDERS,
+} from '../lib/dataDoorV2';
+import {
+  buildBreakdown,
+  buildMapColouring,
+  directionNotice,
+  mappedRows,
+  metricDirection,
+  missingFromLegacyMetric,
+  notMappedRows,
+  rankMetricRows,
+  rowsFromLegacyMetric,
+  rowsFromSparseMetric,
+  trustDirectoryMap,
+  type BreakdownResult,
+  type MetricMissingRow,
+  type MetricSortOption,
+  type MetricValueRow,
+} from '../lib/metricView';
 
 const PAGE_SIZE = 50;
+const OPTION_LIMIT = 400;
 
-type SortOption = 'value-desc' | 'value-asc' | 'name-asc' | 'type-asc';
+function shortLabel(label: string, limit = 150): string {
+  return label.length > limit ? `${label.slice(0, limit - 1).trimEnd()}…` : label;
+}
 
-function sortHolders(
-  rows: DataDoorMetricHolder[],
-  metric: DataDoorMetric,
-  sort: SortOption,
-): DataDoorMetricHolder[] {
-  const copy = [...rows];
-  if (sort === 'name-asc') {
-    return copy.sort((left, right) => left[1].localeCompare(right[1]));
-  }
-  if (sort === 'type-asc') {
-    return copy.sort(
-      (left, right) => left[2].localeCompare(right[2]) || left[1].localeCompare(right[1]),
-    );
-  }
-  if (metric.value_type === 'number') {
-    return copy.sort((left, right) => {
-      const a = Number(left[3]);
-      const b = Number(right[3]);
-      const diff = sort === 'value-desc' ? b - a : a - b;
-      return diff || left[1].localeCompare(right[1]);
-    });
-  }
-  return copy.sort((left, right) => {
-    const diff = String(left[3]).localeCompare(String(right[3]));
-    return (sort === 'value-desc' ? -diff : diff) || left[1].localeCompare(right[1]);
-  });
+function slugFile(value: string): string {
+  return value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 100) || 'metric';
+}
+
+function downloadJson(filename: string, payload: unknown): void {
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement('a');
+  anchor.href = url;
+  anchor.download = filename;
+  anchor.click();
+  URL.revokeObjectURL(url);
+}
+
+function expandProviderMetric(
+  entry: DataDoorProviderMetric,
+  table: DataDoorProviderTable,
+  theme: string,
+): DataDoorMetric {
+  return {
+    id: entry.id,
+    label: entry.label,
+    theme,
+    unit: entry.unit,
+    source: table.source_label || table.title,
+    source_url: table.source_url,
+    fetched_at: table.fetched_at,
+    higher_is_better: null,
+    value_type: entry.value_type,
+    note: null,
+    extract: table.extract || 'Full extract of the published table, filtered to atlas trusts',
+    component: entry.label,
+    file: entry.id,
+    provider_count: entry.provider_count,
+    missing_count: entry.missing_count,
+    applicable_types: entry.applicable_types,
+    table: entry.table,
+    table_title: table.title,
+    rule: table.rule,
+    footnote: table.footnote,
+    unit_note: table.unit_note,
+    shard: entry.shard,
+  };
 }
 
 function Pager({
@@ -82,67 +131,363 @@ function Pager({
   );
 }
 
+function NotMappedList({
+  rows,
+  ranks,
+  unit,
+}: {
+  rows: MetricValueRow[];
+  ranks: Map<string, { rank: number | null; tied: boolean }>;
+  unit: string;
+}) {
+  if (rows.length === 0) {
+    return (
+      <p className="data-status" role="status">
+        Every provider with a value has coordinates in this build, so all are on the map.
+      </p>
+    );
+  }
+  const items = rows.map((row) => {
+    const rank = ranks.get(row.key);
+    const value = formatDoorValue(row.value, unit);
+    const reason = row.postcode
+      ? `postcode ${row.postcode} has no coordinates in this build`
+      : 'no postcode held in this build';
+    return (
+      <li key={row.key}>
+        <Link to={`/data/find?provider=${encodeURIComponent(row.key)}`}>{row.name}</Link>
+        {' · '}
+        {value} · {row.period}
+        {rank?.rank ? ` · rank ${rank.rank}${rank.tied ? ' (tied)' : ''}` : ''} · not mapped:{' '}
+        {reason}.
+      </li>
+    );
+  });
+  if (rows.length > 50) {
+    return (
+      <details className="metric-long-list">
+        <summary>Show all {rows.length} providers not mapped</summary>
+        <ul>{items}</ul>
+      </details>
+    );
+  }
+  return <ul className="metric-unmapped-list">{items}</ul>;
+}
+
+function UnplacedList({
+  field,
+  rows,
+}: {
+  field: 'icb' | 'region';
+  rows: BreakdownResult['unplaced'];
+}) {
+  if (rows.length === 0) return null;
+  const label = field === 'icb' ? 'ICB' : 'region';
+  const article = field === 'icb' ? 'an' : 'a';
+  const items = rows.map((row) => (
+    <li key={row.key}>
+      <Link to={`/data/find?provider=${encodeURIComponent(row.key)}`}>{row.name}</Link> —{' '}
+      {row.reason}
+    </li>
+  ));
+  return (
+    <div className="metric-unplaced">
+      <h3>
+        Providers not placed in {article} {label} ({rows.length})
+      </h3>
+      <p className="data-note">
+        These providers hold a value but cannot be placed in {article} {label} using the membership
+        recorded in the atlas. They stay in the ranking and on the map where coordinates exist.
+      </p>
+      {rows.length > 50 ? (
+        <details className="metric-long-list">
+          <summary>Show all {rows.length} providers not placed</summary>
+          <ul>{items}</ul>
+        </details>
+      ) : (
+        <ul className="metric-unplaced-list">{items}</ul>
+      )}
+    </div>
+  );
+}
+
+function BreakdownSection({
+  id,
+  title,
+  tableTitle,
+  result,
+}: {
+  id: string;
+  title: string;
+  tableTitle: string;
+  result: BreakdownResult;
+}) {
+  const field = result.field;
+  return (
+    <section className="data-section metric-breakdown" aria-labelledby={id}>
+      <div className="data-section-head">
+        <h2 id={id}>{title}</h2>
+        <p className="data-note">{result.method}</p>
+      </div>
+      {result.rows.length === 0 ? (
+        <p className="data-status" role="status">
+          No provider with a value has a recorded {field === 'icb' ? 'ICB membership' : 'region'} in
+          this build, so this breakdown cannot be shown.
+        </p>
+      ) : (
+        <div
+          className="data-table-wrap"
+          tabIndex={0}
+          role="region"
+          aria-label={tableTitle}
+        >
+          <table className="data-table metric-breakdown-table" aria-label={tableTitle}>
+            <caption className="data-caption">
+              {title} using each provider&apos;s latest held value. Providers without a value are
+              not counted. No England total is recalculated.
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">{field === 'icb' ? 'ICB' : 'Region'}</th>
+                <th scope="col">Providers with value</th>
+                <th scope="col">Median of provider values</th>
+                <th scope="col">Periods</th>
+                <th scope="col">Note</th>
+              </tr>
+            </thead>
+            <tbody>
+              {result.rows.map((row) => (
+                <tr key={row.key}>
+                  <th scope="row">{row.name}</th>
+                  <td>{row.providersWithValue.toLocaleString('en-GB')}</td>
+                  <td>{row.medianLabel}</td>
+                  <td>{row.periodLabel}</td>
+                  <td>
+                    {row.tooFew ? (
+                      <span className="data-chip is-gap">
+                        Too few providers (under 5) — use caution
+                      </span>
+                    ) : (
+                      '—'
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+      {result.excludedAreaRows > 0 && (
+        <p className="data-note">
+          {result.excludedAreaRows} ICB, region or England row{result.excludedAreaRows === 1 ? '' : 's'}{' '}
+          {result.excludedAreaRows === 1 ? 'is an area total, not a member provider, and is' : 'are area totals, not member providers, and are'}{' '}
+          left out of this aggregate.
+        </p>
+      )}
+      <UnplacedList field={field} rows={result.unplaced} />
+    </section>
+  );
+}
+
 function MetricData({
   metric,
-  file,
+  rows,
+  missing,
+  missingByType,
+  applicableTypes,
 }: {
   metric: DataDoorMetric;
-  file: DataDoorMetricFile;
+  rows: MetricValueRow[];
+  missing: MetricMissingRow[];
+  missingByType: Record<string, number>;
+  applicableTypes: string[];
 }) {
-  const [sort, setSort] = useState<SortOption>('value-desc');
+  const direction = useMemo(() => metricDirection(metric), [metric]);
+  const [sort, setSort] = useState<MetricSortOption>(direction.defaultSort);
   const [page, setPage] = useState(1);
   const [missingPage, setMissingPage] = useState(1);
+  const [compareKeys, setCompareKeys] = useState<string[]>([]);
+  const [compareNotice, setCompareNotice] = useState('');
 
   useEffect(() => {
     setPage(1);
     setMissingPage(1);
   }, [metric.id, sort]);
 
-  const sorted = useMemo(() => sortHolders(file.has, metric, sort), [file.has, metric, sort]);
-  const ranked = sort === 'value-desc' || sort === 'value-asc';
-  const ranks = useMemo(() => {
-    if (!ranked) return [];
-    const output: number[] = [];
-    let lastValue: string | number | null = null;
-    let lastRank = 0;
-    sorted.forEach((row, index) => {
-      if (lastValue !== null && row[3] === lastValue) output.push(lastRank);
-      else {
-        output.push(index + 1);
-        lastRank = index + 1;
-        lastValue = row[3];
-      }
-    });
-    return output;
-  }, [ranked, sorted]);
+  useEffect(() => {
+    setCompareKeys([]);
+    setCompareNotice('');
+  }, [metric.id]);
 
-  const pages = Math.max(1, Math.ceil(sorted.length / PAGE_SIZE));
+  const rankedRows = useMemo(() => rankMetricRows(rows, metric, sort), [rows, metric, sort]);
+  const ranked = sort === 'value-desc' || sort === 'value-asc';
+  const defaultRanked = useMemo(
+    () => rankMetricRows(rows, metric, direction.defaultSort),
+    [rows, metric, direction.defaultSort],
+  );
+  const bestRankByKey = useMemo(
+    () =>
+      new Map(
+        defaultRanked.map((row) => [row.key, { rank: row.rank, tied: row.tied }] as const),
+      ),
+    [defaultRanked],
+  );
+
+  const located = useMemo(() => mappedRows(rows), [rows]);
+  const unmapped = useMemo(() => notMappedRows(defaultRanked), [defaultRanked]);
+  const colouring = useMemo(
+    () => buildMapColouring(located.length > 0 ? located : [], metric),
+    [located, metric],
+  );
+
+  const icbBreakdown = useMemo(() => buildBreakdown(rows, metric, 'icb'), [rows, metric]);
+  const regionBreakdown = useMemo(() => buildBreakdown(rows, metric, 'region'), [rows, metric]);
+  const unmappedCount = rows.length - located.length;
+
+  const pages = Math.max(1, Math.ceil(rankedRows.length / PAGE_SIZE));
   const safePage = Math.min(page, pages);
-  const visible = sorted.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
-  const missingPages = Math.max(1, Math.ceil(file.missing.length / PAGE_SIZE));
+  const visible = rankedRows.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
+  const missingPages = Math.max(1, Math.ceil(missing.length / PAGE_SIZE));
   const safeMissingPage = Math.min(missingPage, missingPages);
-  const visibleMissing = file.missing.slice(
+  const visibleMissing = missing.slice(
     (safeMissingPage - 1) * PAGE_SIZE,
     safeMissingPage * PAGE_SIZE,
+  );
+
+  const providerNames = useMemo(() => {
+    const names = new Map<string, string>();
+    for (const row of rows) names.set(row.key, row.name);
+    for (const row of missing) names.set(row.key, row.name);
+    return names;
+  }, [rows, missing]);
+
+  const toggleCompare = (key: string) => {
+    setCompareNotice('');
+    if (compareKeys.includes(key)) {
+      setCompareKeys(compareKeys.filter((item) => item !== key));
+      return;
+    }
+    if (compareKeys.length >= MAX_COMPARE_PROVIDERS) {
+      setCompareNotice(
+        `You can compare up to ${MAX_COMPARE_PROVIDERS} providers at once. Remove one to add another.`,
+      );
+      return;
+    }
+    setCompareKeys([...compareKeys, key]);
+  };
+
+  const exportView = () => {
+    const payload = {
+      schema: 'atlas-one-metric/1',
+      metric: {
+        id: metric.id,
+        label: metric.label,
+        theme: metric.theme,
+        unit: metric.unit,
+        source: metric.source,
+        source_url: metric.source_url,
+        fetched_at: metric.fetched_at,
+        value_type: metric.value_type,
+        higher_is_better: metric.higher_is_better,
+        note: metric.note,
+        extract: metric.extract ?? null,
+        table: metric.table ?? null,
+        table_title: metric.table_title ?? null,
+        rule: metric.rule ?? null,
+        footnote: metric.footnote ?? null,
+      },
+      direction: direction.statement,
+      ordering: directionNotice(metric, sort),
+      sort,
+      rows: rankedRows.map((row) => ({
+        rank: row.rank,
+        tied: row.tied,
+        provider_key: row.key,
+        provider: row.name,
+        provider_type: row.typeLabel,
+        value: row.value,
+        value_formatted: formatDoorValue(row.value, metric.unit),
+        period: row.period,
+        icb_code: row.icbCode,
+        icb_name: row.icbName,
+        region: row.region,
+        postcode: row.postcode ?? null,
+        mapped: row.lat !== null && row.lon !== null,
+      })),
+      missing_providers: missing.map((row) => ({
+        provider_key: row.key,
+        provider: row.name,
+        provider_type: row.typeLabel,
+      })),
+      breakdowns: {
+        icb: {
+          method: icbBreakdown.method,
+          rows: icbBreakdown.rows,
+          unplaced: icbBreakdown.unplaced,
+          excluded_area_rows: icbBreakdown.excludedAreaRows,
+        },
+        region: {
+          method: regionBreakdown.method,
+          rows: regionBreakdown.rows,
+          unplaced: regionBreakdown.unplaced,
+          excluded_area_rows: regionBreakdown.excludedAreaRows,
+        },
+      },
+      map_legend: colouring.bins.map((bin) => ({ label: bin.label, count: bin.count })),
+    };
+    downloadJson(`atlas-metric-${slugFile(metric.id)}.json`, payload);
+  };
+
+  const markers: MapMarker[] = useMemo(
+    () =>
+      located.map((row) => {
+        const formatted = formatDoorValue(row.value, metric.unit);
+        const rank = bestRankByKey.get(row.key);
+        const lines = [
+          { label: 'Value', value: formatted },
+          {
+            label: 'Rank',
+            value: rank?.rank
+              ? `${rank.rank}${rank.tied ? ' (tied)' : ''} of ${rows.length}`
+              : 'Not ranked',
+          },
+          { label: 'Period', value: row.period },
+        ];
+        if (row.icbName || row.icbCode) {
+          lines.push({ label: 'ICB', value: row.icbName || row.icbCode || 'Not recorded' });
+        }
+        if (row.region) lines.push({ label: 'Region', value: row.region });
+        return {
+          id: row.key,
+          name: row.name,
+          type: row.type || row.typeLabel,
+          postcode: row.postcode ?? null,
+          region: row.region,
+          lat: row.lat,
+          lon: row.lon,
+          href: `/data/find?provider=${encodeURIComponent(row.key)}`,
+          fillColor: colouring.colourFor(row.value),
+          popupLines: lines,
+        };
+      }),
+    [located, metric, rows.length, bestRankByKey, colouring],
   );
 
   return (
     <>
       <section className="data-summary metric-summary" aria-label="Metric coverage">
         <div className="data-summary-card">
-          <b>{file.has_count.toLocaleString('en-GB')}</b>
+          <b>{rows.length.toLocaleString('en-GB')}</b>
           <span>Providers with data</span>
           <small>
-            {file.applicable_types.length} provider type
-            {file.applicable_types.length === 1 ? '' : 's'} covered by this metric
+            {applicableTypes.length} provider type{applicableTypes.length === 1 ? '' : 's'} covered
+            by this metric
           </small>
         </div>
         <div className="data-summary-card">
-          <b>{file.missing_count.toLocaleString('en-GB')}</b>
+          <b>{missing.length.toLocaleString('en-GB')}</b>
           <span>Providers without data</span>
-          <small>
-            Of covered provider types · missing is not zero
-          </small>
+          <small>Of covered provider types · missing is not zero</small>
         </div>
         <div className="data-summary-card">
           <b>{metric.unit || 'Text'}</b>
@@ -153,9 +498,13 @@ function MetricData({
           <b>{formatDoorDate(metric.fetched_at)}</b>
           <span>Source fetched</span>
           <small>
-            <a href={metric.source_url} target="_blank" rel="noreferrer">
-              {metric.source} <span aria-hidden="true">↗</span>
-            </a>
+            {metric.source_url ? (
+              <a href={metric.source_url} target="_blank" rel="noreferrer">
+                {metric.source} <span aria-hidden="true">↗</span>
+              </a>
+            ) : (
+              metric.source
+            )}
           </small>
         </div>
       </section>
@@ -167,32 +516,44 @@ function MetricData({
             Every provider that holds a value for this metric in this build, with value, period,
             source and fetch date. Sort by value to rank providers. Ties share a rank.
           </p>
+          <p className="data-note metric-direction" role="note">
+            <strong>Direction and order.</strong> {directionNotice(metric, sort)}
+          </p>
         </div>
-        {file.has.length === 0 ? (
+        {rows.length === 0 ? (
           <p className="data-status" role="status">
             No provider in this build has data for this metric.
           </p>
         ) : (
           <>
-            <div className="data-field metric-sort">
-              <label className="data-field-label" htmlFor="metric-sort">
-                Sort providers
-              </label>
-              <select
-                id="metric-sort"
-                className="data-input"
-                value={sort}
-                onChange={(event) => setSort(event.target.value as SortOption)}
+            <div className="metric-toolbar">
+              <div className="data-field metric-sort">
+                <label className="data-field-label" htmlFor="metric-sort">
+                  Sort providers
+                </label>
+                <select
+                  id="metric-sort"
+                  className="data-input"
+                  value={sort}
+                  onChange={(event) => setSort(event.target.value as MetricSortOption)}
+                >
+                  <option value="value-desc">
+                    {metric.value_type === 'number' ? 'Value: highest first (ranked)' : 'Value: Z to A'}
+                  </option>
+                  <option value="value-asc">
+                    {metric.value_type === 'number' ? 'Value: lowest first' : 'Value: A to Z'}
+                  </option>
+                  <option value="name-asc">Provider name: A to Z</option>
+                  <option value="type-asc">Provider type, then name</option>
+                </select>
+              </div>
+              <button
+                type="button"
+                className="data-button data-button--secondary metric-export"
+                onClick={exportView}
               >
-                <option value="value-desc">
-                  {metric.value_type === 'number' ? 'Value: highest first (ranked)' : 'Value: Z to A'}
-                </option>
-                <option value="value-asc">
-                  {metric.value_type === 'number' ? 'Value: lowest first' : 'Value: A to Z'}
-                </option>
-                <option value="name-asc">Provider name: A to Z</option>
-                <option value="type-asc">Provider type, then name</option>
-              </select>
+                Export JSON
+              </button>
             </div>
             <div
               className="data-table-wrap"
@@ -217,25 +578,60 @@ function MetricData({
                     <th scope="col">Value</th>
                     <th scope="col">Period</th>
                     <th scope="col">Source and date</th>
+                    <th scope="col">Compare</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {visible.map(([key, name, typeLabelText, value, period], index) => (
-                    <tr key={key}>
-                      {ranked && <td>{ranks[(safePage - 1) * PAGE_SIZE + index]}</td>}
+                  {visible.map((row) => (
+                    <tr key={row.key}>
+                      {ranked && (
+                        <td aria-label={`Rank ${row.rank}${row.tied ? ', tied' : ''}`}>
+                          {row.rank}
+                        </td>
+                      )}
                       <th scope="row">
-                        <Link to={`/data/find?provider=${encodeURIComponent(key)}`}>{name}</Link>
+                        <Link to={`/data/find?provider=${encodeURIComponent(row.key)}`}>
+                          {row.name}
+                        </Link>
+                        {row.tied && (
+                          <span className="data-chip is-gap metric-tie">
+                            Tied at rank {row.rank}
+                          </span>
+                        )}
+                        <span className="subline">
+                          {row.icbName || row.icbCode || 'ICB not recorded'} ·{' '}
+                          {row.region || 'Region not recorded'}
+                        </span>
                       </th>
-                      <td>{typeLabelText}</td>
+                      <td>{row.typeLabel}</td>
                       <td>
-                        <strong>{formatDoorValue(value, metric.unit)}</strong>
+                        <strong>{formatDoorValue(row.value, metric.unit)}</strong>
                       </td>
-                      <td>{period}</td>
+                      <td>{row.period}</td>
                       <td>
-                        <a href={metric.source_url} target="_blank" rel="noreferrer">
-                          {metric.source} <span aria-hidden="true">↗</span>
-                        </a>
+                        {metric.source_url ? (
+                          <a href={metric.source_url} target="_blank" rel="noreferrer">
+                            {metric.source} <span aria-hidden="true">↗</span>
+                          </a>
+                        ) : (
+                          metric.source
+                        )}
                         <span className="subline">fetched {formatDoorDate(metric.fetched_at)}</span>
+                      </td>
+                      <td>
+                        <label className="metric-compare-toggle">
+                          <input
+                            type="checkbox"
+                            checked={compareKeys.includes(row.key)}
+                            disabled={
+                              !compareKeys.includes(row.key) &&
+                              compareKeys.length >= MAX_COMPARE_PROVIDERS
+                            }
+                            aria-label={`Compare ${row.name}`}
+                            onChange={() => toggleCompare(row.key)}
+                          />
+                          <span>Compare</span>
+                        </label>
                       </td>
                     </tr>
                   ))}
@@ -244,34 +640,139 @@ function MetricData({
             </div>
             <Pager
               page={safePage}
-              total={sorted.length}
+              total={rankedRows.length}
               onChange={setPage}
               label={`Pages for providers with data for ${metric.label}`}
             />
+            {compareNotice && (
+              <p className="data-warning" role="status">
+                {compareNotice}
+              </p>
+            )}
+            {compareKeys.length > 0 && (
+              <div className="metric-compare-tray" role="region" aria-label="Providers selected for comparison">
+                <p className="data-note">
+                  Selected for comparison ({compareKeys.length} of {MAX_COMPARE_PROVIDERS}). This
+                  works the same way as Compare providers: add or remove providers here.
+                </p>
+                <ul className="compare-chips">
+                  {compareKeys.map((key) => {
+                    const name = providerNames.get(key) ?? key;
+                    return (
+                      <li key={key}>
+                        <span>{name}</span>
+                        <button
+                          type="button"
+                          aria-label={`Remove ${name}`}
+                          onClick={() => toggleCompare(key)}
+                        >
+                          ×
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+                <Link
+                  className="data-button"
+                  to={`/data/compare?codes=${compareKeys.map((key) => encodeURIComponent(key)).join(',')}`}
+                >
+                  Compare selected providers →
+                </Link>
+              </div>
+            )}
           </>
         )}
       </section>
+
+      <section className="data-section metric-map-section" aria-labelledby="metric-map-title">
+        <div className="data-section-head">
+          <h2 id="metric-map-title">Map of providers with a value</h2>
+          <p className="data-note">
+            {located.length.toLocaleString('en-GB')} of {rows.length.toLocaleString('en-GB')}{' '}
+            providers with a value have coordinates and are plotted. Markers are clustered so the
+            map stays usable on a phone. Tap a marker for the provider name, value, rank and period.
+            Colours use the legend below in the published unit.
+          </p>
+        </div>
+        {located.length > 0 ? (
+          <>
+            <div
+              className="metric-legend"
+              role="group"
+              aria-label={`Map legend for ${metric.label}`}
+            >
+              <h3>Legend: {colouring.legendTitle}</h3>
+              <ul>
+                {colouring.bins.map((bin) => (
+                  <li key={bin.label}>
+                    <span
+                      className="metric-legend-swatch"
+                      style={{ backgroundColor: bin.colour }}
+                      aria-hidden="true"
+                    />
+                    <span>
+                      {bin.label} <span className="data-muted">({bin.count} mapped)</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="metric-map">
+              <MapView
+                points={markers}
+                radius={6}
+                fitToPoints
+                mapLabel={`Map of ${located.length} providers with a value for ${metric.label}`}
+              />
+            </div>
+          </>
+        ) : (
+          <p className="data-status" role="status">
+            No provider with a value has coordinates in this build, so there is no map to plot. All{' '}
+            {rows.length.toLocaleString('en-GB')} providers stay in the ranking and are listed
+            below as not mapped.
+          </p>
+        )}
+        <div className="metric-unmapped" aria-labelledby="metric-unmapped-title">
+          <h3 id="metric-unmapped-title">Providers not mapped ({unmappedCount})</h3>
+          <p className="data-note">
+            Providers without a postcode or without coordinates stay in the ranking. They are never
+            dropped or shown as zero.
+          </p>
+          <NotMappedList rows={unmapped} ranks={bestRankByKey} unit={metric.unit} />
+        </div>
+      </section>
+
+      <BreakdownSection
+        id="metric-icb-title"
+        title="By integrated care board (ICB)"
+        tableTitle={`ICB breakdown for ${metric.label}`}
+        result={icbBreakdown}
+      />
+      <BreakdownSection
+        id="metric-region-title"
+        title="By region"
+        tableTitle={`Region breakdown for ${metric.label}`}
+        result={regionBreakdown}
+      />
 
       <section className="data-section" aria-labelledby="metric-missing-title">
         <div className="data-section-head">
           <h2 id="metric-missing-title">Providers without data</h2>
           <p className="data-note">
-            {file.missing_count === 0
+            {missing.length === 0
               ? 'Every provider of a covered type has a value for this metric.'
-              : `${file.missing_count.toLocaleString('en-GB')} providers of the covered types have no value for this metric in this build. They are not shown as zero.`}{' '}
-            Missing counts cover the provider types this metric is held for; directory-only
-            records with no data are not counted. Covered types:{' '}
-            {file.applicable_types
-              .map((type) => type)
-              .join(', ')}
-            .
+              : `${missing.length.toLocaleString('en-GB')} providers of the covered types have no value for this metric in this build. They are not shown as zero.`}{' '}
+            Missing counts cover the provider types this metric is held for; directory-only records
+            with no data are not counted. Covered types:{' '}
+            {applicableTypes.join(', ')}.
           </p>
         </div>
-        {file.missing_count > 0 && (
+        {missing.length > 0 && (
           <>
-            {Object.keys(file.missing_by_type).length > 0 && (
+            {Object.keys(missingByType).length > 0 && (
               <ul className="metric-missing-types" aria-label="Providers without data by type">
-                {Object.entries(file.missing_by_type).map(([type, count]) => (
+                {Object.entries(missingByType).map(([type, count]) => (
                   <li key={type}>
                     <span className="data-chip is-gap">
                       {type.replace(/_/g, ' ')}: {count}
@@ -298,15 +799,33 @@ function MetricData({
                   <tr>
                     <th scope="col">Provider</th>
                     <th scope="col">Provider type</th>
+                    <th scope="col">Compare</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {visibleMissing.map(([key, name, typeLabelText]: DataDoorMetricMissing) => (
-                    <tr key={key}>
+                  {visibleMissing.map((row) => (
+                    <tr key={row.key}>
                       <th scope="row">
-                        <Link to={`/data/find?provider=${encodeURIComponent(key)}`}>{name}</Link>
+                        <Link to={`/data/find?provider=${encodeURIComponent(row.key)}`}>
+                          {row.name}
+                        </Link>
                       </th>
-                      <td>{typeLabelText}</td>
+                      <td>{row.typeLabel}</td>
+                      <td>
+                        <label className="metric-compare-toggle">
+                          <input
+                            type="checkbox"
+                            checked={compareKeys.includes(row.key)}
+                            disabled={
+                              !compareKeys.includes(row.key) &&
+                              compareKeys.length >= MAX_COMPARE_PROVIDERS
+                            }
+                            aria-label={`Compare ${row.name}`}
+                            onChange={() => toggleCompare(row.key)}
+                          />
+                          <span>Compare</span>
+                        </label>
+                      </td>
                     </tr>
                   ))}
                 </tbody>
@@ -314,7 +833,7 @@ function MetricData({
             </div>
             <Pager
               page={safeMissingPage}
-              total={file.missing.length}
+              total={missing.length}
               onChange={setMissingPage}
               label={`Pages for providers without data for ${metric.label}`}
             />
@@ -330,6 +849,7 @@ export function DataMetricPage() {
   const metricId = searchParams.get('metric') ?? '';
   const [metricSearch, setMetricSearch] = useState('');
   const [themeFilter, setThemeFilter] = useState('');
+  const [tableFilter, setTableFilter] = useState('');
 
   const { data: catalog, isPending, isError } = useQuery({
     queryKey: ['data-door-catalog'],
@@ -338,41 +858,175 @@ export function DataMetricPage() {
     retry: false,
   });
 
+  const providerCatalogQuery = useQuery({
+    queryKey: ['data-door-provider-catalog'],
+    queryFn: fetchDataDoorProviderCatalog,
+    staleTime: Infinity,
+    retry: false,
+  });
+  const providerCatalog: DataDoorProviderCatalog | null = providerCatalogQuery.data ?? null;
+
+  const allMetrics = useMemo<DataDoorMetric[]>(() => {
+    const curated = catalog?.metrics ?? [];
+    if (!providerCatalog) return curated;
+    const providerMetrics = providerCatalog.metrics.map((entry) => {
+      const table = providerCatalog.tables[entry.table];
+      return expandProviderMetric(entry, table, providerCatalog.theme);
+    });
+    return [...curated, ...providerMetrics];
+  }, [catalog, providerCatalog]);
+
+  const allThemes = useMemo(() => {
+    const base = catalog?.themes ?? [];
+    if (!providerCatalog) return base;
+    const providerCount = providerCatalog.metrics.length;
+    const existing = base.find((theme) => theme.key === providerCatalog.theme);
+    if (existing) {
+      return base.map((theme) =>
+        theme.key === providerCatalog.theme
+          ? { ...theme, metric_count: theme.metric_count + providerCount }
+          : theme,
+      );
+    }
+    return [
+      ...base,
+      {
+        key: providerCatalog.theme,
+        label: providerCatalog.theme,
+        metric_count: providerCount,
+      },
+    ];
+  }, [catalog, providerCatalog]);
+
+  const providerTables = useMemo(() => {
+    if (!providerCatalog) return [];
+    return Object.values(providerCatalog.tables).sort(
+      (left, right) => right.metrics_count - left.metrics_count || left.title.localeCompare(right.title),
+    );
+  }, [providerCatalog]);
+
   const selected = useMemo(
-    () => catalog?.metrics.find((metric) => metric.id === metricId) ?? null,
-    [catalog, metricId],
+    () => allMetrics.find((metric) => metric.id === metricId) ?? null,
+    [allMetrics, metricId],
   );
+  const isProviderMetric = Boolean(selected?.table && selected?.shard);
 
   const metricQuery = useQuery({
     queryKey: ['data-door-metric', selected?.file],
     queryFn: () => fetchDataDoorMetric(selected?.file ?? ''),
-    enabled: Boolean(selected),
+    enabled: Boolean(selected && !isProviderMetric),
     staleTime: Infinity,
     retry: false,
   });
 
+  const providerMetricQuery = useQuery({
+    queryKey: ['data-door-provider-metric', selected?.shard, selected?.id],
+    queryFn: () => fetchDataDoorProviderMetric(selected?.shard ?? '', selected?.id ?? ''),
+    enabled: Boolean(selected && isProviderMetric),
+    staleTime: Infinity,
+    retry: false,
+  });
+
+  const locationsQuery = useQuery({
+    queryKey: ['data-door-locations'],
+    queryFn: fetchDataDoorLocations,
+    enabled: Boolean(selected && !isProviderMetric),
+    staleTime: Infinity,
+    retry: false,
+  });
+
+  const trustsQuery = useQuery({
+    queryKey: ['data-door-trusts'],
+    queryFn: fetchDataDoorTrusts,
+    enabled: Boolean(selected && isProviderMetric),
+    staleTime: Infinity,
+    retry: false,
+  });
+  const trustMap = useMemo(
+    () => trustDirectoryMap(trustsQuery.data?.rows),
+    [trustsQuery.data],
+  );
+
+  const built = useMemo(() => {
+    if (!selected) return { rows: [] as MetricValueRow[], missing: [] as MetricMissingRow[] };
+    if (isProviderMetric) {
+      if (!providerMetricQuery.data || !trustsQuery.data) {
+        return { rows: [] as MetricValueRow[], missing: [] as MetricMissingRow[] };
+      }
+      return rowsFromSparseMetric(selected.id, providerMetricQuery.data, trustMap);
+    }
+    if (!metricQuery.data) return { rows: [] as MetricValueRow[], missing: [] as MetricMissingRow[] };
+    return {
+      rows: rowsFromLegacyMetric(metricQuery.data, locationsQuery.data),
+      missing: missingFromLegacyMetric(metricQuery.data),
+    };
+  }, [
+    selected,
+    isProviderMetric,
+    providerMetricQuery.data,
+    trustsQuery.data,
+    trustMap,
+    metricQuery.data,
+    locationsQuery.data,
+  ]);
+
+  const missingByType = useMemo(() => {
+    if (!isProviderMetric) return metricQuery.data?.missing_by_type ?? {};
+    const counts: Record<string, number> = {};
+    for (const row of built.missing) {
+      const key = row.type ?? row.typeLabel;
+      counts[key] = (counts[key] ?? 0) + 1;
+    }
+    return counts;
+  }, [isProviderMetric, metricQuery.data, built.missing]);
+
   const needle = metricSearch.trim().toLowerCase();
   const filteredThemes = useMemo(() => {
-    if (!catalog) return [];
-    return catalog.themes
+    return allThemes
       .filter((theme) => !themeFilter || theme.key === themeFilter)
       .map((theme) => ({
         ...theme,
-        metrics: catalog.metrics.filter(
-          (metric) =>
-            metric.theme === theme.key &&
-            (!needle ||
-              `${metric.label} ${metric.source} ${metric.id}`.toLowerCase().includes(needle)),
-        ),
+        metrics: allMetrics.filter((metric) => {
+          if (metric.theme !== theme.key) return false;
+          if (tableFilter && metric.table !== tableFilter) return false;
+          if (!needle) return true;
+          const haystack = `${metric.label} ${metric.source} ${metric.id} ${metric.theme} ${metric.table_title ?? ''}`;
+          return haystack.toLowerCase().includes(needle);
+        }),
       }))
       .filter((theme) => theme.metrics.length > 0);
-  }, [catalog, needle, themeFilter]);
+  }, [allThemes, allMetrics, themeFilter, needle, tableFilter]);
 
   const filteredCount = filteredThemes.reduce((total, theme) => total + theme.metrics.length, 0);
+  const cappedThemes = useMemo(() => {
+    let remaining = OPTION_LIMIT;
+    return filteredThemes
+      .map((theme) => {
+        const metrics = theme.metrics.slice(0, Math.max(0, remaining));
+        remaining -= metrics.length;
+        return { ...theme, metrics };
+      })
+      .filter((theme) => theme.metrics.length > 0);
+  }, [filteredThemes]);
+  const optionListCapped = filteredCount > OPTION_LIMIT;
 
   const chooseMetric = (id: string) => {
     setSearchParams(id ? { metric: id } : {});
   };
+
+  const valuesPending = selected
+    ? isProviderMetric
+      ? providerMetricQuery.isPending || trustsQuery.isPending
+      : metricQuery.isPending
+    : false;
+  const valuesError = selected
+    ? isProviderMetric
+      ? providerMetricQuery.isError ||
+        trustsQuery.isError ||
+        (!providerMetricQuery.isPending && !providerMetricQuery.data) ||
+        (!trustsQuery.isPending && !trustsQuery.data)
+      : metricQuery.isError
+    : false;
 
   return (
     <div className="data-page metric-page">
@@ -381,9 +1035,10 @@ export function DataMetricPage() {
         <h1>One metric across every provider.</h1>
         <p className="data-lede">
           Pick any metric we hold and see every provider that has a value for it, with the value,
-          period, source and fetch date. Sort or rank the table, see how many providers hold the
-          metric and which do not, and open any provider&apos;s Find my provider page. Metrics are
-          grouped by theme and can be searched or filtered.
+          period, source and fetch date. Rank providers best to worst where the source publishes the
+          better direction, or order by value only where it does not. Plot them on the map, read
+          the ICB and region breakdowns with the method stated, and open any provider&apos;s Find my
+          provider page. Metrics cover the curated series and every provider table.
         </p>
       </header>
 
@@ -397,7 +1052,7 @@ export function DataMetricPage() {
         )}
         {catalog && (
           <>
-            <div className="compare-controls">
+            <div className="compare-controls metric-picker-controls">
               <div className="data-field">
                 <label className="data-field-label" htmlFor="metric-search">
                   Search metrics
@@ -407,7 +1062,7 @@ export function DataMetricPage() {
                   className="data-input"
                   type="search"
                   value={metricSearch}
-                  placeholder="For example: A&E, beds, CQC rating or QOF"
+                  placeholder="For example: A&E, beds, CQC rating, SHMI or QOF"
                   autoComplete="off"
                   onChange={(event) => setMetricSearch(event.target.value)}
                 />
@@ -420,16 +1075,47 @@ export function DataMetricPage() {
                   id="metric-theme-filter"
                   className="data-input"
                   value={themeFilter}
-                  onChange={(event) => setThemeFilter(event.target.value)}
+                  onChange={(event) => {
+                    const value = event.target.value;
+                    setThemeFilter(value);
+                    if (value && value !== providerCatalog?.theme) setTableFilter('');
+                  }}
                 >
-                  <option value="">All themes ({catalog.metrics.length} metrics)</option>
-                  {catalog.themes.map((theme) => (
+                  <option value="">All themes ({allMetrics.length} metrics)</option>
+                  {allThemes.map((theme) => (
                     <option key={theme.key} value={theme.key}>
                       {theme.label} ({theme.metric_count})
                     </option>
                   ))}
                 </select>
               </div>
+              {providerTables.length > 0 && (
+                <div className="data-field">
+                  <label className="data-field-label" htmlFor="metric-table-filter">
+                    Filter by source table
+                  </label>
+                  <select
+                    id="metric-table-filter"
+                    className="data-input"
+                    value={tableFilter}
+                    onChange={(event) => {
+                      const value = event.target.value;
+                      setTableFilter(value);
+                      if (value) setThemeFilter('');
+                    }}
+                  >
+                    <option value="">
+                      All source tables ({providerTables.length} tables ·{' '}
+                      {providerCatalog?.metrics.length ?? 0} metrics)
+                    </option>
+                    {providerTables.map((table) => (
+                      <option key={table.key} value={table.key}>
+                        {shortLabel(table.title, 80)} ({table.metrics_count})
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
             </div>
             <label className="data-field-label" htmlFor="metric-choice">
               Metric
@@ -441,11 +1127,11 @@ export function DataMetricPage() {
               onChange={(event) => chooseMetric(event.target.value)}
             >
               <option value="">Select a metric ({filteredCount} shown)</option>
-              {filteredThemes.map((theme) => (
+              {cappedThemes.map((theme) => (
                 <optgroup key={theme.key} label={theme.label}>
                   {theme.metrics.map((metric) => (
                     <option key={metric.id} value={metric.id}>
-                      {metric.label} · {metric.provider_count} providers
+                      {shortLabel(metric.label)} · {metric.provider_count} providers
                     </option>
                   ))}
                 </optgroup>
@@ -454,51 +1140,93 @@ export function DataMetricPage() {
             <p className="data-status" role="status">
               {filteredCount === 0
                 ? 'No metric matches that search and theme.'
-                : `${filteredCount} of ${catalog.metrics.length} metrics shown across ${filteredThemes.length} theme${filteredThemes.length === 1 ? '' : 's'}, grouped by theme.`}
+                : `${filteredCount} of ${allMetrics.length} metrics shown across ${filteredThemes.length} theme${filteredThemes.length === 1 ? '' : 's'}, grouped by theme.`}
+              {optionListCapped &&
+                ` The select shows the first ${OPTION_LIMIT} matching metrics. Use search or the source table filter to find another.`}
             </p>
+            {catalog.provider_table_metrics ? (
+              <p className="data-note">
+                This catalogue includes {catalog.metrics.length} curated metrics and{' '}
+                {catalog.provider_table_metrics.toLocaleString('en-GB')} metrics across{' '}
+                {catalog.provider_tables ?? 0} provider tables from the pinned nhs-public-data
+                release.
+              </p>
+            ) : null}
           </>
         )}
       </section>
 
-      {metricId && !isPending && catalog && !selected && (
+      {metricId && !isPending && catalog && !selected && !providerCatalogQuery.isPending && (
         <p className="data-warning" role="status">
           The metric “{metricId}” is not in this build. Choose a metric above.
         </p>
       )}
+      {metricId && providerCatalogQuery.isPending && !selected && (
+        <p className="data-status" role="status">
+          Loading the provider-table metric catalogue…
+        </p>
+      )}
 
-      {selected && metricQuery.isPending && (
+      {selected && valuesPending && (
         <p className="data-status" role="status">
           Loading every provider with data for {selected.label}…
         </p>
       )}
-      {selected && metricQuery.isError && (
+      {selected && valuesError && (
         <p className="data-warning" role="status">
           The values for {selected.label} are not available in this build.
         </p>
       )}
 
-      {selected && metricQuery.data && (
+      {selected && !valuesPending && !valuesError && (
         <article className="metric-detail" aria-label={`${selected.label} across providers`}>
           <header className="data-section-head">
             <p className="data-eyebrow">{selected.theme}</p>
             <h2>{selected.label}</h2>
             {selected.extract && (
               <p className="data-note">
-                <span className="data-chip is-held">Full extract</span> {selected.extract}. The
-                rest of the newer nhs-public-data snapshot is summarised only on the{' '}
-                <Link to="/data/bulk">bulk data page</Link>.
+                <span className="data-chip is-held">Full extract</span> {selected.extract}.{' '}
+                {selected.table ? (
+                  'Values are shown as published, one metric across trust providers.'
+                ) : (
+                  <>
+                    The rest of the newer nhs-public-data snapshot is summarised only on the{' '}
+                    <Link to="/data/bulk">bulk data page</Link>.
+                  </>
+                )}
               </p>
             )}
+            {selected.table && selected.table_title && (
+              <div className="metric-table-rule">
+                <p>
+                  <b>{selected.table_title}</b>
+                </p>
+                {selected.rule && <p>{selected.rule}</p>}
+                {selected.footnote && <p>{selected.footnote}</p>}
+                {selected.unit_note && <p>{selected.unit_note}</p>}
+              </div>
+            )}
+            {!selected.table && selected.note && <p className="data-note">{selected.note}</p>}
             <p className="data-note">
-              {selected.note ? `${selected.note} ` : ''}
               Source:{' '}
-              <a href={selected.source_url} target="_blank" rel="noreferrer">
-                {selected.source} <span aria-hidden="true">↗</span>
-              </a>{' '}
+              {selected.source_url ? (
+                <a href={selected.source_url} target="_blank" rel="noreferrer">
+                  {selected.source} <span aria-hidden="true">↗</span>
+                </a>
+              ) : (
+                selected.source
+              )}{' '}
               · fetched {formatDoorDate(selected.fetched_at)} · metric ID {selected.id}
             </p>
           </header>
-          <MetricData metric={selected} file={metricQuery.data} />
+          <MetricData
+            key={selected.id}
+            metric={selected}
+            rows={built.rows}
+            missing={built.missing}
+            missingByType={missingByType}
+            applicableTypes={selected.applicable_types ?? metricQuery.data?.applicable_types ?? []}
+          />
         </article>
       )}
     </div>

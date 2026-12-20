@@ -96,6 +96,10 @@ export const CHANGELOG: ChangelogEntry[] = [
     version: '1.24',
     text: 'Full pinned month-2026-12 published release: all 5,826 datasets and 5,307,022,696 rows are catalogued with verified asset checksums. Thirty provider-level tables (including SHMI with publication/time-period dimensions, NHSBSA hospital prescribing after exact-duplicate removal, defined OF-code metrics, diagnostic imaging Table 1, community waiting lists Table 4 and older NHS Digital wide tables) have per-trust extracts loaded one trust at a time. Non-provider and unclear tables stay in the catalogue with counts, periods, source links and reasons. The bulk pages keep the earlier 24 curated metrics.',
   },
+  {
+    version: '1.25',
+    text: 'One metric across every provider now covers all 30 provider tables (11,774 metrics) alongside the curated series. It ranks every provider with a value, states the published better direction or labels the list as ordered by value only, shows ties, and lists providers with no value separately. Providers are plotted on a clustered Leaflet map coloured by value with a unit legend and a popup showing name, value, rank and period; providers without coordinates are listed as not mapped. ICB and region breakdowns use each provider’s own recorded membership with the method on the page, flag groups under five providers, list providers that cannot be placed, exclude area totals and never recalculate an England total. Ranking and missing rows can be added to Compare up to eight providers, and the view exports as JSON.',
+  },
 ];
 
 export function buildDateLabel(iso: string): string {

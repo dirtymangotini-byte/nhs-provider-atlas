@@ -17,6 +17,12 @@ export type DataDoorMetric = {
   provider_count: number;
   missing_count: number;
   applicable_types: string[];
+  table?: string | null;
+  table_title?: string | null;
+  rule?: string | null;
+  footnote?: string | null;
+  unit_note?: string | null;
+  shard?: string | null;
 };
 
 export type DataDoorTheme = {
@@ -41,6 +47,8 @@ export type DataDoorCatalog = {
     trusts: number;
     profile_count: number;
   };
+  provider_table_metrics?: number;
+  provider_tables?: number;
   note: string;
 };
 
@@ -89,3 +97,84 @@ export type DataDoorMetricFile = {
   missing_by_type: Record<string, number>;
   applicable_types: string[];
 };
+
+export type DataDoorProviderTable = {
+  key: string;
+  title: string;
+  source: string;
+  source_label: string;
+  area: string;
+  rule: string;
+  footnote: string;
+  extract: string;
+  unit_note: string | null;
+  source_url: string;
+  fetched_at: string | null;
+  period_first: string | null;
+  period_last: string | null;
+  datasets_in_table: number | null;
+  providers: number | null;
+  metrics_count: number;
+  points: number | null;
+  datasets: string[];
+};
+
+export type DataDoorProviderMetric = {
+  id: string;
+  label: string;
+  unit: string;
+  table: string;
+  value_type: 'number' | 'text';
+  provider_count: number;
+  missing_count: number;
+  applicable_types: string[];
+  shard: string;
+};
+
+export type DataDoorProviderCatalog = {
+  generated: string;
+  theme: string;
+  tables: Record<string, DataDoorProviderTable>;
+  metrics: DataDoorProviderMetric[];
+  note: string;
+};
+
+/** [key, name, type, type_label, code, region, postcode, icb_code, icb_name, lat, lon]. */
+export type DataDoorTrustRow = [
+  string,
+  string,
+  string,
+  string,
+  string | null,
+  string | null,
+  string | null,
+  string | null,
+  string | null,
+  number | null,
+  number | null,
+];
+
+export type DataDoorTrustDirectory = {
+  generated: string;
+  fields: string[];
+  rows: DataDoorTrustRow[];
+  note: string;
+};
+
+/** [lat, lon, icb_code, icb_name, region]. */
+export type DataDoorLocation = [
+  number | null,
+  number | null,
+  string | null,
+  string | null,
+  string | null,
+];
+
+export type DataDoorLocations = Record<string, DataDoorLocation>;
+
+export type DataDoorSparseMetric = {
+  has: [string, string | number, string][];
+  applicable_types: string[];
+};
+
+export type DataDoorSparseMetricShard = Record<string, DataDoorSparseMetric>;

@@ -16,6 +16,8 @@ export type MapMarker = {
   lat: number | null;
   lon: number | null;
   href?: string | null;
+  fillColor?: string | null;
+  popupLines?: { label: string; value: string }[];
 };
 
 type Props = {
@@ -25,6 +27,7 @@ type Props = {
   focus?: { lat: number; lon: number } | null;
   radius?: number;
   fitToPoints?: boolean;
+  mapLabel?: string;
 };
 
 function escapeHtml(value: string): string {
@@ -45,6 +48,20 @@ function escapeHtml(value: string): string {
 }
 
 function popupHtml(provider: MapMarker): string {
+  if (provider.popupLines && provider.popupLines.length > 0) {
+    const id = provider.href ?? `/providers/${provider.id}`;
+    return `
+    <div class="popup">
+      <div class="popup-name">${escapeHtml(provider.name)}</div>
+      ${provider.popupLines
+        .map(
+          (line) =>
+            `<div class="popup-meta"><b>${escapeHtml(line.label)}:</b> ${escapeHtml(line.value)}</div>`,
+        )
+        .join('')}
+      <a class="popup-link" href="#${escapeHtml(id)}">Open provider →</a>
+    </div>`;
+  }
   const place = provider.town ?? provider.region ?? '';
   const rating = provider.rating
     ? escapeHtml(provider.rating)
@@ -78,6 +95,7 @@ export function MapView({
   focus = null,
   radius = 4,
   fitToPoints = false,
+  mapLabel,
 }: Props) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<L.Map | null>(null);
@@ -167,19 +185,21 @@ export function MapView({
     const clusters = clusterRef.current;
     if (!clusters) return;
     clusters.clearLayers();
+    const layers: L.CircleMarker[] = [];
     for (const provider of points) {
       if (provider.lat == null || provider.lon == null) continue;
       const group = groupFor(provider.type);
       if (hiddenGroups?.has(group.id)) continue;
-      L.circleMarker([provider.lat, provider.lon], {
+      const marker = L.circleMarker([provider.lat, provider.lon], {
         radius,
         weight: 0,
-        fillColor: group.colour,
+        fillColor: provider.fillColor ?? group.colour,
         fillOpacity: 0.85,
-      })
-        .bindPopup(popupHtml(provider), { closeButton: true, minWidth: 220 })
-        .addTo(clusters);
+      });
+      marker.bindPopup(popupHtml(provider), { closeButton: true, minWidth: 220 });
+      layers.push(marker);
     }
+    if (layers.length > 0) clusters.addLayers(layers);
   }, [points, hiddenGroups, radius]);
 
   useEffect(() => {
@@ -211,7 +231,10 @@ export function MapView({
       className="map"
       role="region"
       tabIndex={0}
-      aria-label={`Map of ${points.length} providers. Use the arrow keys to move and plus or minus to zoom.`}
+      aria-label={
+        mapLabel ??
+        `Map of ${points.length} providers. Use the arrow keys to move and plus or minus to zoom.`
+      }
       data-marker-count={points.length}
       data-renderer="canvas"
       data-clustering="on"

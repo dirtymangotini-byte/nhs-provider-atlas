@@ -15,9 +15,14 @@ import type { BulkInsights, BulkSummary } from './bulk-types';
 import type {
   DataDoorAlias,
   DataDoorCatalog,
+  DataDoorLocations,
   DataDoorMetricFile,
   DataDoorProfile,
+  DataDoorProviderCatalog,
   DataDoorSearchRow,
+  DataDoorSparseMetric,
+  DataDoorSparseMetricShard,
+  DataDoorTrustDirectory,
 } from './data-door-types';
 import type { CorridorCare, DischargeFlow, Standards2027 } from './programme-types';
 import type {
@@ -266,6 +271,53 @@ export function fetchDataDoorProfile(key: string): Promise<DataDoorProfile | nul
 
 export function fetchDataDoorMetric(file: string): Promise<DataDoorMetricFile> {
   return getJson<DataDoorMetricFile>(`${DATA_DOOR_BASE}metrics/${encodeURIComponent(file)}.json`);
+}
+
+/** Provider-table metric catalogue (the 30 nhs-public tables). Returns null in older builds. */
+export async function fetchDataDoorProviderCatalog(): Promise<DataDoorProviderCatalog | null> {
+  try {
+    return await getJson<DataDoorProviderCatalog>(`${DATA_DOOR_BASE}provider-catalog.json`);
+  } catch {
+    return null;
+  }
+}
+
+let dataDoorTrustsPromise: Promise<DataDoorTrustDirectory | null> | null = null;
+
+/** Trust directory with ICB membership and coordinates, used by provider-table metrics. */
+export function fetchDataDoorTrusts(): Promise<DataDoorTrustDirectory | null> {
+  dataDoorTrustsPromise ??= getJson<DataDoorTrustDirectory>(`${DATA_DOOR_BASE}trusts.json`).catch(
+    () => null,
+  );
+  return dataDoorTrustsPromise;
+}
+
+let dataDoorLocationsPromise: Promise<DataDoorLocations> | null = null;
+
+/** Provider coords, ICB membership and region for curated metrics. */
+export function fetchDataDoorLocations(): Promise<DataDoorLocations> {
+  dataDoorLocationsPromise ??= getJson<DataDoorLocations>(`${DATA_DOOR_BASE}locations.json`).catch(
+    () => ({}),
+  );
+  return dataDoorLocationsPromise;
+}
+
+const providerShardCache = new Map<string, Promise<DataDoorSparseMetricShard>>();
+
+/** Fetch one small shard of provider-table metric values and return just the selected metric. */
+export async function fetchDataDoorProviderMetric(
+  shard: string,
+  metricId: string,
+): Promise<DataDoorSparseMetric | null> {
+  let promise = providerShardCache.get(shard);
+  if (!promise) {
+    promise = getJson<DataDoorSparseMetricShard>(
+      `${DATA_DOOR_BASE}provider-metrics/${encodeURIComponent(shard)}.json`,
+    );
+    providerShardCache.set(shard, promise);
+  }
+  const payload = await promise;
+  return payload[metricId] ?? null;
 }
 
 /** Summary of the newer nhs-public-data snapshot, what came in and what was left out. */

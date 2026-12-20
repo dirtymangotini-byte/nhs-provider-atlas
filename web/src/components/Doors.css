@@ -2301,11 +2301,15 @@ details.insights-panel.insights-details {
   max-width: 100%;
 }
 
+.metric-picker .compare-controls .data-field {
+  min-width: 0;
+}
+
 .metric-picker label[for='metric-choice'] {
   margin-top: 4px;
 }
 
-.metric-picker select#metric-choice {
+.metric-picker select {
   width: 100%;
   max-width: 620px;
 }
@@ -2393,11 +2397,186 @@ details.insights-panel.insights-details {
   flex-direction: column;
   gap: 16px;
   min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.metric-detail h2,
+.metric-detail h3 {
+  overflow-wrap: anywhere;
 }
 
 .metric-detail .data-summary-card,
 .metric-detail .data-section {
   min-width: 0;
+}
+
+/* ---------- One metric ranking, map and ICB/region breakdowns (v1.25.0) ---------- */
+
+.metric-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px 12px;
+  min-width: 0;
+}
+
+.metric-toolbar .metric-sort {
+  flex: 1 1 220px;
+  max-width: 340px;
+}
+
+.metric-direction {
+  border-left: 3px solid var(--data-blue);
+  padding-left: 10px;
+  color: var(--data-dark);
+}
+
+.metric-table-rule {
+  padding: 10px 12px;
+  border-left: 4px solid var(--data-blue);
+  background: #f4f8fc;
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+.metric-table-rule p {
+  margin: 0 0 6px;
+}
+
+.metric-table-rule p:last-child {
+  margin-bottom: 0;
+}
+
+.metric-tie {
+  margin-left: 6px;
+  text-transform: none;
+  letter-spacing: 0.01em;
+}
+
+.metric-compare-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.metric-compare-tray {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--data-line);
+  background: #fff;
+  min-width: 0;
+}
+
+.metric-compare-tray .compare-chips {
+  margin: 0;
+}
+
+.metric-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--data-line);
+  background: #fff;
+  min-width: 0;
+}
+
+.metric-legend h3 {
+  margin: 0;
+  font-size: 14px;
+}
+
+.metric-legend ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.metric-legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.metric-legend-swatch {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 14px;
+  border: 1px solid rgba(15, 23, 42, 0.25);
+}
+
+.metric-map {
+  min-width: 0;
+}
+
+.metric-map .map {
+  height: clamp(320px, 48vh, 460px);
+  border: 1px solid var(--data-line);
+}
+
+.metric-unmapped,
+.metric-unplaced {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.metric-unmapped h3,
+.metric-unplaced h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.metric-unmapped-list,
+.metric-unplaced-list,
+.metric-long-list ul {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.metric-long-list summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.metric-breakdown-table {
+  min-width: 640px;
+}
+
+@media (max-width: 560px) {
+  .metric-toolbar {
+    align-items: stretch;
+  }
+
+  .metric-toolbar .metric-sort {
+    max-width: none;
+  }
+
+  .metric-export {
+    align-self: flex-start;
+  }
 }
 
 /* ---------- Bulk data pages (v1.23.0) ---------- */

@@ -196,6 +196,32 @@ test('Find, Compare and One metric work at 390px with source, date and missing n
   expect(overflow.body).toBeLessThanOrEqual(overflow.allowed);
 });
 
+test('One metric ranking, map and breakdowns work for a provider-table metric at 390px', async ({ page }) => {
+  test.setTimeout(180_000);
+  await page.setViewportSize({ width: 390, height: 844 });
+
+  await page.goto('/#/data/metric?metric=shmi__shmi-rate');
+  await expect(page.getByRole('heading', { level: 2, name: 'SHMI: RATE' })).toBeVisible({
+    timeout: 60_000,
+  });
+  await expect(
+    page.getByRole('table', { name: 'Providers with data for SHMI: RATE' }),
+  ).toBeVisible();
+  await expect(page.getByRole('note')).toContainText('ordered by value only');
+  await expect(page.getByRole('group', { name: 'Map legend for SHMI: RATE' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'By integrated care board (ICB)' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'By region' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Providers without data' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Export JSON' })).toBeVisible();
+  const metricOverflow = await page.evaluate(() => ({
+    document: document.documentElement.scrollWidth,
+    body: document.body.scrollWidth,
+    allowed: window.innerWidth + 1,
+  }));
+  expect(metricOverflow.document).toBeLessThanOrEqual(metricOverflow.allowed);
+  expect(metricOverflow.body).toBeLessThanOrEqual(metricOverflow.allowed);
+});
+
 test('Bulk data summary and Insights bulk work at 390px with extract labels', async ({ page }) => {
   test.setTimeout(180_000);
   await page.setViewportSize({ width: 390, height: 844 });
