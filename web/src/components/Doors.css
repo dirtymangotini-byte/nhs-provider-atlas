@@ -2491,6 +2491,12 @@ details.insights-panel.insights-details {
   margin-top: 12px;
 }
 
+.bulk-insights-page .insights-lede a {
+  color: #0f4f4c;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
 @media (max-width: 760px) {
   .bulk-policy-grid,
   .bulk-facts {
