@@ -70,6 +70,13 @@ export type NhsPublicDataset = {
   source_urls: string[];
   area_url: string | null;
   last_fetch: string | null;
+  classification?: string;
+  classification_label?: string;
+  can_be_trust_metric?: boolean;
+  trust_table?: string | null;
+  parsing_rule?: string | null;
+  footnote?: string | null;
+  reason_not_trust_metric?: string | null;
 };
 
 export type NhsPublicGap = {
@@ -97,9 +104,137 @@ export type NhsPublicTrustJoin = {
   note: string;
 };
 
+export type NhsPublicRelease = {
+  schema: string;
+  generated: string;
+  pinned: {
+    repository: string;
+    repo_url: string;
+    commit: string;
+    release: string;
+    release_url: string;
+    month: string;
+    monthly_index_url: string;
+    monthly_index_sha256: string;
+    manifest_sha256: string;
+    manifest_run_date: string;
+    license: string;
+  };
+  manifest: Record<string, unknown>;
+  verified: {
+    snapshot_tidy: { files: number; rows: number; missing_in_cache: number; listed: number };
+    bigfiles_archives: number;
+    bigfiles_all_sha256_ok: boolean;
+    bigfiles_tidy: { files: number; rows: number };
+    total_tidy_rows: number;
+    total_tidy_files: number;
+    rows_match_manifest: boolean;
+    files_match_manifest: boolean;
+    note: string;
+  };
+  monthly_index?: {
+    path: string;
+    sha256: string;
+    assets: number;
+    totals: Record<string, number>;
+  };
+  browser_policy: {
+    browser_downloads_full_release: boolean;
+    what_browser_loads: string;
+    what_store_holds: string;
+    note: string;
+  };
+};
+
+export type NhsPublicProviderTable = {
+  key: string;
+  title: string;
+  source: string;
+  source_label: string;
+  area: string;
+  datasets: string[];
+  rule: string;
+  footnote: string;
+  extract: string;
+  unit_note?: string | null;
+  providers: number;
+  metrics: number;
+  points: number;
+  period_first: string | null;
+  period_last: string | null;
+  period_count: number;
+  datasets_in_table: number;
+  files_read: number;
+  rows_read: number;
+  trust_rows_read: number;
+  rows_kept: number;
+  duplicates_removed: number;
+};
+
+export type NhsPublicProviderExtract = {
+  code: string;
+  name: string;
+  tables: Record<string, Record<string, [string, number][]>>;
+};
+
+export type NhsPublicTableMetric = {
+  label: string;
+  unit: string;
+  note?: string;
+};
+
+export type NhsPublicTableDetail = {
+  key: string;
+  title: string;
+  source: string;
+  source_label: string;
+  area: string;
+  rule: string;
+  footnote: string;
+  extract: string;
+  unit_note?: string | null;
+  period_first: string | null;
+  period_last: string | null;
+  provider_count: number;
+  metrics: Record<string, NhsPublicTableMetric>;
+};
+
 export type NhsPublicOverview = {
   generated: string;
   manifest: NhsPublicManifest;
+  release?: NhsPublicRelease;
+  provider_tables?: NhsPublicProviderTable[];
+  provider_index?: {
+    providers: number;
+    provider_codes: string[];
+    tables: number;
+    points: number;
+    metrics: number;
+    extract: string;
+  };
+  pruning_rules?: unknown;
+  parsing_rules?: {
+    table: string;
+    title: string;
+    source: string;
+    area: string;
+    rule: string;
+    footnote: string;
+    extract: string;
+  }[];
+  coverage?: {
+    all_datasets_catalogued: number;
+    provider_tables_extracted: number;
+    provider_extract_rows: number;
+    provider_areas_extracted: number;
+    non_provider_or_catalogue_only_datasets: number;
+    note: string;
+  };
+  catalogue_index?: {
+    classification_counts: Record<string, number>;
+    areas: Record<string, unknown>[];
+  };
+  previous_snapshot?: { datasets: number; rows: number; run_date: string | null };
   sources: NhsPublicSource[];
   datasets: NhsPublicDataset[];
   gaps: NhsPublicGap[];

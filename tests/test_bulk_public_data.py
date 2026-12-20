@@ -36,7 +36,7 @@ def test_bulk_summary_is_complete_and_internally_consistent() -> None:
     snapshot = summary["snapshot"]
     assert snapshot["run_date"] == "2026-12-18T22:05:08Z"
     assert snapshot["rows"] == 5307022696
-    assert snapshot["datasets"] == 5828
+    assert snapshot["datasets"] == 5826
     assert snapshot["parquet_files"] == 10849
     assert snapshot["sources"] == 12
 
@@ -45,7 +45,7 @@ def test_bulk_summary_is_complete_and_internally_consistent() -> None:
     assert previous["rows"] == 193034280
 
     new = summary["new_vs_previous"]
-    assert new["new_datasets"] == 5399
+    assert new["new_datasets"] == 5397
     assert new["new_rows"] == 5115900006
 
     # Theme counts are a partition of the new dataset set, not a sample of it.
@@ -196,7 +196,8 @@ def test_definitions_that_are_unclear_are_labelled_or_left_out() -> None:
     group = next(g for g in summary["brought_in"] if g["key"] == "ambulance-handovers")
     assert "October 2026 not present" in group["period_range"]
 
-    # SHMI and unclear generic tables are named as left out, not given metric labels.
+    # The bulk payload keeps its 24 curated metrics; the full loader adds SHMI and other
+    # named tables in #/published, while unclear tables remain catalogued with reasons.
     left_out = {item["key"]: item for item in summary["left_out"]}
     assert "SHMI" in left_out["fad-open-pages"]["reason"]
     assert "diagnostic imaging" in left_out["nhs-england-unclear"]["reason"].lower()

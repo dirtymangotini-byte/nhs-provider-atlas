@@ -416,27 +416,27 @@ builds and deploys `web/dist` on push to `main`
   that cannot be computed from the files we hold are shown greyed with the file
   that would supply them, not filled in.
 - **Published data comes from a separate pipeline.** The `nhs-public-data`
-  repository collects UKHSA, OHID Fingertips, ONS, NHSBSA, NHS Digital and NHS
-  England data: 193,034,280 rows across 435 datasets and 473 Parquet files. The
-  routes under `#/published` present its real rows with source links and fetch
-  dates, a freshness strip and honest gaps. NHS Digital holds 167,050,768 rows
-  across 137 datasets and 20 series (19 with rows, 1 empty). There is no source
-  row cap and no per-file row cap; all 137 NHS Digital files were parsed in full
-  (133 produced rows and 4 are empty metadata or reference files). The formerly
-  blocked `CSV data pack 2023-24 (V2).zip` downloads and parses in full, and the
-  formerly invalid XML workbook now parses, so the run records 0 failed files,
-  0 blocked files and 0 capped files. Discovery used the third-party
-  OpenPrescribing mirror (42 pages); recorded source URLs stay on digital.nhs.uk
-  and files download direct from files.digital.nhs.uk. Other sources still use a
-  50 MB guard, 273 files have no published period, and 21,529,629 cells are left
-  out rather than invented. The pages say this plainly and do not reword or
-  replace the existing pages. The loader checks the manifest and report schema
-  and file SHA-256 before use; see
-  [`docs/nhs-public-data.md`](docs/nhs-public-data.md). Trust joins work for
-  UKHSA infection rows (133 of 133 codes), NHSBSA hospital prescribing (189 of
-  191 codes) and 8 NHS Digital areas (202 of 53,550 org codes, 2,076,423 rows,
-  covering all 202 atlas trusts); area-only sources say plainly that no trust
-  join is possible.
+  repository publishes a monthly release. The loader now reads the full pinned
+  `month-2026-12` release directly (commit
+  `6113b946af9610e075561b58350759a09c48cce9`, manifest run
+  `2026-12-18T22:05:08Z`): 5,307,022,696 rows across 5,826 datasets and 10,849
+  Parquet files. The monthly index, manifest and all 21 bigfile tidy archives
+  are SHA-256 verified; 2,050 snapshot Parquet files hold 921,726,498 rows and
+  8,799 bigfile Parquet files hold 4,385,296,198 rows. Routes under `#/published`
+  catalogue every dataset with rows, period, source link, classification,
+  parsing rule and reason where it is not a trust metric. Thirty provider-level
+  tables have per-trust extracts loaded one trust at a time: SHMI (including
+  publication/time-period dimensions), NHSBSA hospital prescribing (exact
+  duplicates removed, remaining drug-line rows summed per trust and metric),
+  Oversight Framework OF-code metrics with a published definition, diagnostic
+  imaging Table 1, community waiting lists Table 4, older NHS Digital wide
+  tables and the earlier clean NHS England tables. Non-provider layers (raw
+  bigfiles, local-authority data, open pages) and unclear tables (2-hour UCR,
+  CHC/FNC, RTT site codes, workforce breakdowns) are counted in the catalogue
+  and labelled with the reason they cannot be a trust metric. The browser never
+  downloads the 55.8 GB release: it loads the catalogue and one trust extract at
+  a time. `#/data/bulk` and `#/insights/bulk` keep the earlier 24 curated bulk
+  metrics. See [`docs/nhs-public-data.md`](docs/nhs-public-data.md).
 - **The international page is context, not a trust measure.** It uses OECD
   Health at a Glance 2025 figures for 2023. The note reports the United Kingdom,
   not England alone, so the page says United Kingdom. It covers five measures

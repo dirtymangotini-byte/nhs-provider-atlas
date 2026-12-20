@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-17T18:34:22+00:00",
-  "manifest_run_date": "2026-12-17T15:11:43Z",
+  "generated": "2026-12-20T10:34:43+00:00",
+  "manifest_run_date": "2026-12-18T22:05:08Z",
   "source": {
     "key": "nhs-digital",
     "label": "NHS Digital",
@@ -35,9 +35,9 @@
       "base": "https://nhsd-proxy.openprescribing.net",
       "pages": 42
     },
-    "browser_requests": 185,
-    "last_fetch": "2026-12-17T14:32:01Z",
-    "manifest_run_date": "2026-12-17T15:11:43Z",
+    "browser_requests": 184,
+    "last_fetch": "2026-12-18T17:09:54Z",
+    "manifest_run_date": "2026-12-18T22:05:08Z",
     "publication_url": "https://digital.nhs.uk/data-and-information/publications/statistical",
     "manifest_url": "https://raw.githubusercontent.com/dirtymangotini-byte/nhs-public-data/main/data/manifest.json",
     "report_url": "https://raw.githubusercontent.com/dirtymangotini-byte/nhs-public-data/main/data/report.json",
@@ -65,14 +65,14 @@
         "count": 691665
       }
     ],
-    "all_sources_cells_left_out": 21529629
+    "all_sources_cells_left_out": 264657780
   },
   "notes": [
     "The row cap is removed: there is no source row cap and no per-file row cap. All 137 NHS Digital files were parsed in full: 133 produced rows and 4 are empty metadata or reference files. The 167,050,768 rows are the full parsed total.",
     "Discovery used the public OpenPrescribing mirror (42 pages in this run). The mirror is a third-party service and its future availability is not guaranteed. Direct digital.nhs.uk pages returned an interactive Cloudflare challenge from GitHub-hosted runners. No CAPTCHA was clicked. Recorded source URLs stay on digital.nhs.uk, and data files download direct from files.digital.nhs.uk.",
     "CSV data pack 2023-24 (V2).zip (23,100,557 bytes) now downloads through Playwright and parses. 0 files and 0 pages were blocked in this run.",
     "The NHS Digital file guard is 1,024 MB. All 6 files over 50 MB downloaded in full.",
-    "NHS Digital files have 14,779,275 cells left out rather than invented. Across all sources, the pipeline left out 21,529,629 cells.",
+    "NHS Digital files have 14,779,275 cells left out rather than invented. Across all sources, the pipeline left out 264,657,780 cells.",
     "4 NHS Digital files have no numeric values. They are genuinely empty at source, not fetch failures.",
     "NHS Digital data is published under the Open Government Licence v3.0 (OGL)."
   ],
@@ -102,7 +102,7 @@
         "ok": 3,
         "empty": 1
       },
-      "last_fetch": "2026-12-17T14:32:01Z"
+      "last_fetch": "2026-12-18T17:09:54Z"
     },
     {
       "slug": "nhs-dental-statistics",
@@ -128,7 +128,7 @@
       "file_statuses": {
         "ok": 15
       },
-      "last_fetch": "2026-12-17T14:32:01Z"
+      "last_fetch": "2026-12-18T17:09:54Z"
     },
     {
       "slug": "appointments-in-general-practice",
@@ -154,7 +154,7 @@
       "file_statuses": {
         "ok": 11
       },
-      "last_fetch": "2026-12-17T14:32:01Z"
+      "last_fetch": "2026-12-18T17:09:54Z"
     },
     {
       "slug": "adult-social-care-activity-and-finance-report",
@@ -180,7 +180,7 @@
       "file_statuses": {
         "ok": 5
       },
-      "last_fetch": "2026-12-17T14:32:01Z"
+      "last_fetch": "2026-12-18T17:09:54Z"
     },
     {
       "slug": "quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data",
@@ -206,7 +206,7 @@
       "file_statuses": {
         "ok": 14
       },
-      "last_fetch": "2026-12-17T14:32:01Z"
+      "last_fetch": "2026-12-18T17:09:54Z"
     },
     {
       "slug": "nhs-workforce-statistics",
@@ -233,7 +233,7 @@
         "ok": 9,
         "empty": 1
       },
-      "last_fetch": "2026-12-17T14:32:01Z"
+      "last_fetch": "2026-12-18T17:09:54Z"
     },
     {
       "slug": "nhs-outcomes-framework",
@@ -259,7 +259,7 @@
       "file_statuses": {
         "ok": 3
       },
-      "last_fetch": "2026-12-17T14:32:01Z"
+      "last_fetch": "2026-12-18T17:09:54Z"
     },
     {
       "slug": "hospital-admitted-patient-care-activity",
@@ -285,7 +285,7 @@
       "file_statuses": {
         "ok": 14
       },
-      "last_fetch": "2026-12-17T14:32:01Z"
+      "last_fetch": "2026-12-18T17:09:54Z"
     },
     {
       "slug": "community-services-statistics-for-children-young-people-and-adults",
@@ -311,7 +311,7 @@
       "file_statuses": {
         "ok": 5
       },
-      "last_fetch": "2026-12-17T14:32:01Z"
+      "last_fetch": "2026-12-18T17:09:54Z"
     },
     {
       "slug": "general-and-personal-medical-services",
@@ -337,7 +337,7 @@
       "file_statuses": {
         "ok": 3
       },
-      "last_fetch": "2026-12-17T14:32:01Z"
+      "last_fetch": "2026-12-18T17:09:54Z"
     },
     {
       "slug": "mental-health-services-monthly-statistics",
@@ -364,7 +364,7 @@
         "ok": 10,
         "empty": 1
       },
-      "last_fetch": "2026-12-17T14:32:01Z"
+      "last_fetch": "2026-12-18T17:09:54Z"
     },
     {
       "slug": "hospital-accident--emergency-activity",
@@ -391,7 +391,7 @@
         "ok": 8,
         "empty": 1
       },
-      "last_fetch": "2026-12-17T14:32:01Z"
+      "last_fetch": "2026-12-18T17:09:54Z"
     },
     {
       "slug": "nhs-staff-earnings-estimates",
@@ -417,7 +417,7 @@
       "file_statuses": {
         "ok": 8
       },
-      "last_fetch": "2026-12-17T14:32:01Z"
+      "last_fetch": "2026-12-18T17:09:54Z"
     },
     {
       "slug": "hospital-outpatient-activity",
@@ -443,7 +443,7 @@
       "file_statuses": {
         "ok": 15
       },
-      "last_fetch": "2026-12-17T14:32:01Z"
+      "last_fetch": "2026-12-18T17:09:54Z"
     },
     {
       "slug": "nhs-talking-therapies-monthly-statistics-including-employment-advisors",
@@ -469,7 +469,7 @@
       "file_statuses": {
         "ok": 5
       },
-      "last_fetch": "2026-12-17T14:32:01Z"
+      "last_fetch": "2026-12-18T17:09:54Z"
     },
     {
       "slug": "out-of-area-placements-in-mental-health-services",
@@ -495,7 +495,7 @@
       "file_statuses": {
         "ok": 2
       },
-      "last_fetch": "2026-12-17T14:32:01Z"
+      "last_fetch": "2026-12-18T17:09:54Z"
     },
     {
       "slug": "prescriptions-dispensed-in-the-community",
@@ -521,7 +521,7 @@
       "file_statuses": {
         "ok": 1
       },
-      "last_fetch": "2026-12-17T14:32:01Z"
+      "last_fetch": "2026-12-18T17:09:54Z"
     },
     {
       "slug": "general-ophthalmic-services-activity-statistics",
@@ -547,7 +547,7 @@
       "file_statuses": {
         "ok": 1
       },
-      "last_fetch": "2026-12-17T14:32:01Z"
+      "last_fetch": "2026-12-18T17:09:54Z"
     },
     {
       "slug": "prescribing-costs-in-hospitals-and-the-community",
@@ -573,7 +573,7 @@
       "file_statuses": {
         "ok": 1
       },
-      "last_fetch": "2026-12-17T14:32:01Z"
+      "last_fetch": "2026-12-18T17:09:54Z"
     },
     {
       "slug": "nhse-ae-attendances-and-emergency-admissions",
@@ -590,7 +590,7 @@
       "notes": [
         "selected first edition link outside Upcoming publications",
         "NHS England publishes this monthly series at https://www.england.nhs.uk/statistics/statistical-work-areas/ae-waiting-times-and-activity/ ; it is collected by the nhs-england source as area ae-waiting-times-and-activity. The NHS Digital edition page has no CSV/XLSX/XLS/ODS/ZIP data files.",
-        "The monthly A&E attendances series is not on NHS Digital. It comes from NHS England as ae-waiting-times-and-activity (November 2026, 104,507 rows, 5 files in this snapshot). Source: https://www.england.nhs.uk/statistics/statistical-work-areas/ae-waiting-times-and-activity/. The NHS Digital edition page has no CSV, XLSX, XLS, ODS or ZIP data files."
+        "The monthly A&E attendances series is not on NHS Digital. It comes from NHS England as ae-waiting-times-and-activity (November 2026, 397,926 rows, 17 files in this snapshot). Source: https://www.england.nhs.uk/statistics/statistical-work-areas/ae-waiting-times-and-activity/. The NHS Digital edition page has no CSV, XLSX, XLS, ODS or ZIP data files."
       ],
       "error": null,
       "datasets": 0,
@@ -599,7 +599,7 @@
       "datasets_skipped_oversize": 0,
       "datasets_failed": 0,
       "file_statuses": {},
-      "last_fetch": "2026-12-17T14:32:01Z"
+      "last_fetch": "2026-12-18T17:09:54Z"
     }
   ],
   "datasets": [
@@ -1599,12 +1599,12 @@
       "capped": false,
       "note": "",
       "source_urls": [
-        "https://files.digital.nhs.uk/35/7567CA/nhstalkingtherapies_month_oct_2026_activity_performance.csv"
+        "https://files.digital.nhs.uk/64/6911EE/nhstalkingtherapies_month_oct_2026_activity_performance.csv"
       ],
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-talking-therapies-monthly-statistics-including-employment-advisors/performance-october-2026",
       "file_name": "nhstalkingtherapies_month_oct_2026_activity_performance.csv",
-      "file_bytes": 48740557,
-      "last_fetch": "2026-12-16T02:44:20Z"
+      "file_bytes": 48765976,
+      "last_fetch": "2026-12-18T17:09:54Z"
     },
     {
       "area": "nhs-workforce-statistics",
@@ -1735,12 +1735,12 @@
       "capped": false,
       "note": "",
       "source_urls": [
-        "https://files.digital.nhs.uk/4F/7FE260/nhstalkingtherapies_time_series_oct_2025_oct_2026_key_measures.csv"
+        "https://files.digital.nhs.uk/FE/9249B3/nhstalkingtherapies_time_series_oct_2025_oct_2026_key_measures.csv"
       ],
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-talking-therapies-monthly-statistics-including-employment-advisors/performance-october-2026",
       "file_name": "nhstalkingtherapies_time_series_oct_2025_oct_2026_key_measures.csv",
-      "file_bytes": 29113716,
-      "last_fetch": "2026-12-16T02:44:00Z"
+      "file_bytes": 29116158,
+      "last_fetch": "2026-12-18T17:04:31Z"
     },
     {
       "area": "hospital-outpatient-activity",
@@ -2007,12 +2007,12 @@
       "capped": false,
       "note": "",
       "source_urls": [
-        "https://files.digital.nhs.uk/F6/049063/nhstalkingtherapies_month_oct_2026_ea_performance.csv"
+        "https://files.digital.nhs.uk/D1/30C3F6/nhstalkingtherapies_month_oct_2026_ea_performance.csv"
       ],
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-talking-therapies-monthly-statistics-including-employment-advisors/performance-october-2026",
       "file_name": "nhstalkingtherapies_month_oct_2026_ea_performance.csv",
-      "file_bytes": 18582359,
-      "last_fetch": "2026-12-16T02:43:37Z"
+      "file_bytes": 18591350,
+      "last_fetch": "2026-12-18T16:58:58Z"
     },
     {
       "area": "appointments-in-general-practice",
@@ -2585,12 +2585,12 @@
       "capped": false,
       "note": "",
       "source_urls": [
-        "https://files.digital.nhs.uk/06/281354/nhstalkingtherapies_rolling_quarterly_aug_sep_oct_2026.csv"
+        "https://files.digital.nhs.uk/8A/C40BAC/nhstalkingtherapies_rolling_quarterly_aug_sep_oct_2026.csv"
       ],
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-talking-therapies-monthly-statistics-including-employment-advisors/performance-october-2026",
       "file_name": "nhstalkingtherapies_rolling_quarterly_aug_sep_oct_2026.csv",
-      "file_bytes": 226247,
-      "last_fetch": "2026-12-16T02:38:46Z"
+      "file_bytes": 226358,
+      "last_fetch": "2026-12-18T16:48:51Z"
     },
     {
       "area": "hospital-accident--emergency-activity",
@@ -3047,7 +3047,7 @@
         "title": "A&E Attendances and Emergency Admissions",
         "period": "2026-02",
         "files_found": 0,
-        "note": "The monthly A&E attendances series is not on NHS Digital. It comes from NHS England as ae-waiting-times-and-activity (November 2026, 104,507 rows, 5 files in this snapshot). Source: https://www.england.nhs.uk/statistics/statistical-work-areas/ae-waiting-times-and-activity/. The NHS Digital edition page has no CSV, XLSX, XLS, ODS or ZIP data files.",
+        "note": "The monthly A&E attendances series is not on NHS Digital. It comes from NHS England as ae-waiting-times-and-activity (November 2026, 397,926 rows, 17 files in this snapshot). Source: https://www.england.nhs.uk/statistics/statistical-work-areas/ae-waiting-times-and-activity/. The NHS Digital edition page has no CSV, XLSX, XLS, ODS or ZIP data files.",
         "url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhse-ae-attendances-and-emergency-admissions/for-february-2026"
       }
     ]

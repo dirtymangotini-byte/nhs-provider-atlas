@@ -37,18 +37,19 @@ jobs:
       - name: Restore the Parquet cache
         uses: actions/cache@v4
         with:
-          path: data/cache/nhs-public-data
-          key: nhs-public-parquet-${{ github.run_id }}
+          path: data/cache/npd-full
+          key: npd-full-release-${{ github.run_id }}
           restore-keys: |
-            nhs-public-parquet-
+            npd-full-release-
 
       - name: Read the manifest and build the site files
         id: load
         run: |
           set +e
           python -m atlas.ingest.nhs_public_data \
+            --full-release \
             --out samples/public/data/nhs-public \
-            --cache data/cache/nhs-public-data > /tmp/nhs-public.log 2>&1
+            --cache data/cache/npd-full > /tmp/nhs-public.log 2>&1
           code=$?
           cat /tmp/nhs-public.log
           echo "exit_code=$code" >> "$GITHUB_OUTPUT"

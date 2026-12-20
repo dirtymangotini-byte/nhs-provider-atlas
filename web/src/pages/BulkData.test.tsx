@@ -158,7 +158,7 @@ describe('Bulk data summary page', () => {
       await screen.findByRole('heading', { level: 1, name: 'New bulk data from nhs-public-data.' }),
     ).toBeInTheDocument();
     expect(await screen.findByText('5,307,022,696')).toBeInTheDocument();
-    expect(screen.getAllByText('5,399').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('5,397').length).toBeGreaterThan(0);
     expect(screen.getAllByText('24').length).toBeGreaterThan(0);
     expect(screen.getByText(/What is a full extract and what is summarised/)).toBeInTheDocument();
     expect(screen.getByText(/No raw Parquet, fact tables or giant F&D extracts/)).toBeInTheDocument();

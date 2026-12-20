@@ -5,12 +5,20 @@ A separate repository, [`dirtymangotini-byte/nhs-public-data`](https://github.co
 tidy Parquet layer, a raw layer and a manifest. This repository takes that data
 and presents it on the static site.
 
-The current snapshot is pipeline run `2026-12-17T15:11:43Z`. It holds
-**193,034,280 rows** across **435 datasets**, **7 sources** and **473 Parquet
-files** (566,654,830 bytes). Raw files total 386. The run records 0 failed
-files, 0 blocked files, 0 capped files and 0 regressions; 31 old-period
-datasets were replaced by newer files from the same source and area and are
-recorded as superseded.
+The atlas loader now reads the full pinned **month-2026-12** release directly:
+commit `6113b946af9610e075561b58350759a09c48cce9`, manifest run
+`2026-12-18T22:05:08Z`. The release holds **5,307,022,696 rows** across
+**5,826 datasets**, **12 sources** and **10,849 Parquet files** (14,863,745,799
+tidy bytes; 55.8 GB of release assets). The monthly index, manifest and all 21
+bigfile tidy archives are SHA-256 verified. The snapshot has 2,050 Parquet files
+and 921,726,498 rows; the bigfile tidy archives have 8,799 files and
+4,385,296,198 rows.
+
+Every dataset is catalogued, including non-provider data and datasets with no
+tidy rows (statuses: 4,171 ok, 1,572 empty, 80 failed, 3 skipped oversize).
+Thirty provider-level tables have per-trust extracts loaded one trust at a time
+from `providers/<CODE>.json`; metric labels, parsing rules and source footnotes
+are in `tables/<key>.json`. The 55.8 GB release is never sent to the browser.
 
 ## Loader
 
@@ -19,11 +27,19 @@ recorded as superseded.
 ```bash
 python -m atlas.ingest.nhs_public_data --check-only
 python -m atlas.ingest.nhs_public_data \
+  --full-release \
   --out samples/public/data/nhs-public \
-  --cache data/cache/nhs-public-data
+  --cache data/cache/npd-full
 ```
 
-What it does:
+`--full-release` verifies the pinned `monthly_index.json` (SHA-256
+`bfac6513…`), downloads or reuses the release metadata and snapshot archives,
+verifies every bigfile tidy archive against the index (streamed, counted and
+removed), then builds the full catalogue, `release.json`, `tables/` and
+`providers/`. The full loader rules and reasons are in
+`atlas/ingest/full_release.py`.
+
+What the older manifest-only path does:
 
 1. Reads `data/manifest.json` and `data/report.json` from the pipeline repository.
 2. Checks the manifest and report schema. The loader stops with exit code 2 and
@@ -56,7 +72,7 @@ verifies every cached file on each run, so a changed file is downloaded again.
 
 | Route | What it shows |
 | --- | --- |
-| `#/published` | Freshness strip, source totals, report summary and limits, gaps, join results and the searchable catalogue of all 435 datasets with rows, source and last fetch. |
+| `#/published` | Verified full-release totals, what the browser loads, per-trust provider extracts (table rule and source footnote shown), source totals, report limits, gaps, join results and the paginated catalogue of all 5,826 datasets with rows, periods, source links, classification and reason. |
 | `#/published/ukhsa` | UKHSA healthcare-associated infections by month and organism, notifiable diseases by region, and MenACWY, Td/IPV and HPV coverage by NHS England region. |
 | `#/published/fingertips` | OHID Fingertips Mortality Profile indicators for 153 local authorities and General Practice profile indicators for 42 ICBs. |
 | `#/published/ons` | ONS healthy life expectancy by area, older local authority life expectancy, weekly deaths by region and suicides. |

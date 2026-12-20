@@ -7,6 +7,8 @@ import type {
   NhsPublicNhsDigital,
   NhsPublicOns,
   NhsPublicOverview,
+  NhsPublicProviderExtract,
+  NhsPublicTableDetail,
   NhsPublicUkhsa,
 } from './nhs-public-types';
 import type { BulkInsights, BulkSummary } from './bulk-types';
@@ -389,6 +391,18 @@ export async function fetchNhseStatistics(): Promise<NhseStatistics> {
 
 export async function fetchNhsPublicOverview(): Promise<NhsPublicOverview> {
   return getJson<NhsPublicOverview>(`${PUBLIC_BASE}nhs-public/overview.json?v=${APP_VERSION}`);
+}
+
+export async function fetchNhsPublicProvider(code: string): Promise<NhsPublicProviderExtract> {
+  return getJson<NhsPublicProviderExtract>(
+    `${PUBLIC_BASE}nhs-public/providers/${encodeURIComponent(code.toUpperCase())}.json`,
+  );
+}
+
+export async function fetchNhsPublicTable(key: string): Promise<NhsPublicTableDetail> {
+  return getJson<NhsPublicTableDetail>(
+    `${PUBLIC_BASE}nhs-public/tables/${encodeURIComponent(key)}.json`,
+  );
 }
 
 export async function fetchNhsPublicUkhsa(): Promise<NhsPublicUkhsa> {

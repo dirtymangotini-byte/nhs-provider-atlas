@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-17T18:34:21+00:00",
-  "manifest_run_date": "2026-12-17T15:11:43Z",
+  "generated": "2026-12-20T10:34:42+00:00",
+  "manifest_run_date": "2026-12-18T22:05:08Z",
   "hospital_prescribing": {
     "area": "hospital-prescribing-dispensed-in-the-community",
     "dataset": "HOSPITAL_DISP_COMMUNITY",
@@ -2136,340 +2136,340 @@
   "pharmacy_dispensing": {
     "area": "pharmacy-and-appliance-contractor-dispensing-data",
     "dataset": "DISPENSING_DATA",
-    "period": "2026-08",
+    "period": "2026-09",
     "content": "Items",
     "rows": [
       {
         "icb_code": "QWO",
         "name": "WEST YORKSHIRE ICB",
-        "items": 7654784.0,
+        "items": 8517131.0,
         "system_page": "QWO",
-        "source_url": "https://opendata.nhsbsa.net/dataset/25230765-9494-4fde-b3fc-af9c00037dfb/resource/c7237625-9cb8-4dc6-9c68-115d81d9a84e/download/dispensing_data_202608.csv",
-        "fetched_at": "2026-12-15T22:46:02Z",
-        "period": "2026-08"
+        "source_url": "https://opendata.nhsbsa.net/dataset/25230765-9494-4fde-b3fc-af9c00037dfb/resource/9085b178-36a5-434a-bb29-f9bf93b9c191/download/dispensing_data_202609.csv",
+        "fetched_at": "2026-12-18T09:24:51Z",
+        "period": "2026-09"
       },
       {
         "icb_code": "QHM",
         "name": "NORTH EAST AND NORTH CUMBRIA ICB",
-        "items": 7052322.0,
+        "items": 7595657.0,
         "system_page": "QHM",
-        "source_url": "https://opendata.nhsbsa.net/dataset/25230765-9494-4fde-b3fc-af9c00037dfb/resource/c7237625-9cb8-4dc6-9c68-115d81d9a84e/download/dispensing_data_202608.csv",
-        "fetched_at": "2026-12-15T22:46:02Z",
-        "period": "2026-08"
+        "source_url": "https://opendata.nhsbsa.net/dataset/25230765-9494-4fde-b3fc-af9c00037dfb/resource/9085b178-36a5-434a-bb29-f9bf93b9c191/download/dispensing_data_202609.csv",
+        "fetched_at": "2026-12-18T09:24:51Z",
+        "period": "2026-09"
       },
       {
         "icb_code": "QOP",
         "name": "GREATER MANCHESTER ICB",
-        "items": 5459117.0,
+        "items": 5928633.0,
         "system_page": "QOP",
-        "source_url": "https://opendata.nhsbsa.net/dataset/25230765-9494-4fde-b3fc-af9c00037dfb/resource/c7237625-9cb8-4dc6-9c68-115d81d9a84e/download/dispensing_data_202608.csv",
-        "fetched_at": "2026-12-15T22:46:02Z",
-        "period": "2026-08"
+        "source_url": "https://opendata.nhsbsa.net/dataset/25230765-9494-4fde-b3fc-af9c00037dfb/resource/9085b178-36a5-434a-bb29-f9bf93b9c191/download/dispensing_data_202609.csv",
+        "fetched_at": "2026-12-18T09:24:51Z",
+        "period": "2026-09"
       },
       {
         "icb_code": "Z9B2Z",
         "name": "WEST AND NORTH LONDON ICB",
-        "items": 5379967.0,
+        "items": 5814427.0,
         "system_page": "Z9B2Z",
-        "source_url": "https://opendata.nhsbsa.net/dataset/25230765-9494-4fde-b3fc-af9c00037dfb/resource/c7237625-9cb8-4dc6-9c68-115d81d9a84e/download/dispensing_data_202608.csv",
-        "fetched_at": "2026-12-15T22:46:02Z",
-        "period": "2026-08"
+        "source_url": "https://opendata.nhsbsa.net/dataset/25230765-9494-4fde-b3fc-af9c00037dfb/resource/9085b178-36a5-434a-bb29-f9bf93b9c191/download/dispensing_data_202609.csv",
+        "fetched_at": "2026-12-18T09:24:51Z",
+        "period": "2026-09"
       },
       {
         "icb_code": "QYG",
         "name": "CHESHIRE AND MERSEYSIDE ICB",
-        "items": 5018277.0,
+        "items": 5444753.0,
         "system_page": "QYG",
-        "source_url": "https://opendata.nhsbsa.net/dataset/25230765-9494-4fde-b3fc-af9c00037dfb/resource/c7237625-9cb8-4dc6-9c68-115d81d9a84e/download/dispensing_data_202608.csv",
-        "fetched_at": "2026-12-15T22:46:02Z",
-        "period": "2026-08"
+        "source_url": "https://opendata.nhsbsa.net/dataset/25230765-9494-4fde-b3fc-af9c00037dfb/resource/9085b178-36a5-434a-bb29-f9bf93b9c191/download/dispensing_data_202609.csv",
+        "fetched_at": "2026-12-18T09:24:51Z",
+        "period": "2026-09"
       },
       {
         "icb_code": "S1Y5D",
         "name": "CENTRAL EAST ICB",
-        "items": 4538584.0,
+        "items": 4878044.0,
         "system_page": "S1Y5D",
-        "source_url": "https://opendata.nhsbsa.net/dataset/25230765-9494-4fde-b3fc-af9c00037dfb/resource/c7237625-9cb8-4dc6-9c68-115d81d9a84e/download/dispensing_data_202608.csv",
-        "fetched_at": "2026-12-15T22:46:02Z",
-        "period": "2026-08"
+        "source_url": "https://opendata.nhsbsa.net/dataset/25230765-9494-4fde-b3fc-af9c00037dfb/resource/9085b178-36a5-434a-bb29-f9bf93b9c191/download/dispensing_data_202609.csv",
+        "fetched_at": "2026-12-18T09:24:51Z",
+        "period": "2026-09"
       },
       {
         "icb_code": "S9B9J",
         "name": "SURREY AND SUSSEX ICB",
-        "items": 3890915.0,
+        "items": 4238481.0,
         "system_page": "S9B9J",
-        "source_url": "https://opendata.nhsbsa.net/dataset/25230765-9494-4fde-b3fc-af9c00037dfb/resource/c7237625-9cb8-4dc6-9c68-115d81d9a84e/download/dispensing_data_202608.csv",
-        "fetched_at": "2026-12-15T22:46:02Z",
-        "period": "2026-08"
+        "source_url": "https://opendata.nhsbsa.net/dataset/25230765-9494-4fde-b3fc-af9c00037dfb/resource/9085b178-36a5-434a-bb29-f9bf93b9c191/download/dispensing_data_202609.csv",
+        "fetched_at": "2026-12-18T09:24:51Z",
+        "period": "2026-09"
       },
       {
         "icb_code": "QE1",
         "name": "LANCASHIRE AND SOUTH CUMBRIA ICB",
-        "items": 3380964.0,
+        "items": 3698463.0,
         "system_page": "QE1",
-        "source_url": "https://opendata.nhsbsa.net/dataset/25230765-9494-4fde-b3fc-af9c00037dfb/resource/c7237625-9cb8-4dc6-9c68-115d81d9a84e/download/dispensing_data_202608.csv",
-        "fetched_at": "2026-12-15T22:46:02Z",
-        "period": "2026-08"
+        "source_url": "https://opendata.nhsbsa.net/dataset/25230765-9494-4fde-b3fc-af9c00037dfb/resource/9085b178-36a5-434a-bb29-f9bf93b9c191/download/dispensing_data_202609.csv",
+        "fetched_at": "2026-12-18T09:24:51Z",
+        "period": "2026-09"
       },
       {
         "icb_code": "QMF",
         "name": "NORTH EAST LONDON ICB",
-        "items": 3187458.0,
+        "items": 3455381.0,
         "system_page": "QMF",
-        "source_url": "https://opendata.nhsbsa.net/dataset/25230765-9494-4fde-b3fc-af9c00037dfb/resource/c7237625-9cb8-4dc6-9c68-115d81d9a84e/download/dispensing_data_202608.csv",
-        "fetched_at": "2026-12-15T22:46:02Z",
-        "period": "2026-08"
-      },
-      {
-        "icb_code": "QOQ",
-        "name": "HUMBER AND NORTH YORKSHIRE ICB",
-        "items": 3004593.0,
-        "system_page": "QOQ",
-        "source_url": "https://opendata.nhsbsa.net/dataset/25230765-9494-4fde-b3fc-af9c00037dfb/resource/c7237625-9cb8-4dc6-9c68-115d81d9a84e/download/dispensing_data_202608.csv",
-        "fetched_at": "2026-12-15T22:46:02Z",
-        "period": "2026-08"
+        "source_url": "https://opendata.nhsbsa.net/dataset/25230765-9494-4fde-b3fc-af9c00037dfb/resource/9085b178-36a5-434a-bb29-f9bf93b9c191/download/dispensing_data_202609.csv",
+        "fetched_at": "2026-12-18T09:24:51Z",
+        "period": "2026-09"
       },
       {
         "icb_code": "QF7",
         "name": "SOUTH YORKSHIRE ICB",
-        "items": 2951593.0,
+        "items": 3232097.0,
         "system_page": "QF7",
-        "source_url": "https://opendata.nhsbsa.net/dataset/25230765-9494-4fde-b3fc-af9c00037dfb/resource/c7237625-9cb8-4dc6-9c68-115d81d9a84e/download/dispensing_data_202608.csv",
-        "fetched_at": "2026-12-15T22:46:02Z",
-        "period": "2026-08"
+        "source_url": "https://opendata.nhsbsa.net/dataset/25230765-9494-4fde-b3fc-af9c00037dfb/resource/9085b178-36a5-434a-bb29-f9bf93b9c191/download/dispensing_data_202609.csv",
+        "fetched_at": "2026-12-18T09:24:51Z",
+        "period": "2026-09"
+      },
+      {
+        "icb_code": "QOQ",
+        "name": "HUMBER AND NORTH YORKSHIRE ICB",
+        "items": 3228704.0,
+        "system_page": "QOQ",
+        "source_url": "https://opendata.nhsbsa.net/dataset/25230765-9494-4fde-b3fc-af9c00037dfb/resource/9085b178-36a5-434a-bb29-f9bf93b9c191/download/dispensing_data_202609.csv",
+        "fetched_at": "2026-12-18T09:24:51Z",
+        "period": "2026-09"
       },
       {
         "icb_code": "D7T5G",
         "name": "ESSEX ICB",
-        "items": 2894409.0,
+        "items": 3135185.0,
         "system_page": "D7T5G",
-        "source_url": "https://opendata.nhsbsa.net/dataset/25230765-9494-4fde-b3fc-af9c00037dfb/resource/c7237625-9cb8-4dc6-9c68-115d81d9a84e/download/dispensing_data_202608.csv",
-        "fetched_at": "2026-12-15T22:46:02Z",
-        "period": "2026-08"
+        "source_url": "https://opendata.nhsbsa.net/dataset/25230765-9494-4fde-b3fc-af9c00037dfb/resource/9085b178-36a5-434a-bb29-f9bf93b9c191/download/dispensing_data_202609.csv",
+        "fetched_at": "2026-12-18T09:24:51Z",
+        "period": "2026-09"
       },
       {
         "icb_code": "QRL",
         "name": "HAMPSHIRE AND ISLE OF WIGHT ICB",
-        "items": 2836802.0,
+        "items": 3066772.0,
         "system_page": "QRL",
-        "source_url": "https://opendata.nhsbsa.net/dataset/25230765-9494-4fde-b3fc-af9c00037dfb/resource/c7237625-9cb8-4dc6-9c68-115d81d9a84e/download/dispensing_data_202608.csv",
-        "fetched_at": "2026-12-15T22:46:02Z",
-        "period": "2026-08"
+        "source_url": "https://opendata.nhsbsa.net/dataset/25230765-9494-4fde-b3fc-af9c00037dfb/resource/9085b178-36a5-434a-bb29-f9bf93b9c191/download/dispensing_data_202609.csv",
+        "fetched_at": "2026-12-18T09:24:51Z",
+        "period": "2026-09"
       },
       {
         "icb_code": "T6Y0W",
         "name": "NORFOLK AND SUFFOLK ICB",
-        "items": 2575063.0,
+        "items": 2751787.0,
         "system_page": "T6Y0W",
-        "source_url": "https://opendata.nhsbsa.net/dataset/25230765-9494-4fde-b3fc-af9c00037dfb/resource/c7237625-9cb8-4dc6-9c68-115d81d9a84e/download/dispensing_data_202608.csv",
-        "fetched_at": "2026-12-15T22:46:02Z",
-        "period": "2026-08"
-      },
-      {
-        "icb_code": "QKS",
-        "name": "KENT AND MEDWAY ICB",
-        "items": 2562925.0,
-        "system_page": "QKS",
-        "source_url": "https://opendata.nhsbsa.net/dataset/25230765-9494-4fde-b3fc-af9c00037dfb/resource/c7237625-9cb8-4dc6-9c68-115d81d9a84e/download/dispensing_data_202608.csv",
-        "fetched_at": "2026-12-15T22:46:02Z",
-        "period": "2026-08"
+        "source_url": "https://opendata.nhsbsa.net/dataset/25230765-9494-4fde-b3fc-af9c00037dfb/resource/9085b178-36a5-434a-bb29-f9bf93b9c191/download/dispensing_data_202609.csv",
+        "fetched_at": "2026-12-18T09:24:51Z",
+        "period": "2026-09"
       },
       {
         "icb_code": "S0E4D",
         "name": "THAMES VALLEY ICB",
-        "items": 2543390.0,
+        "items": 2749079.0,
         "system_page": "S0E4D",
-        "source_url": "https://opendata.nhsbsa.net/dataset/25230765-9494-4fde-b3fc-af9c00037dfb/resource/c7237625-9cb8-4dc6-9c68-115d81d9a84e/download/dispensing_data_202608.csv",
-        "fetched_at": "2026-12-15T22:46:02Z",
-        "period": "2026-08"
+        "source_url": "https://opendata.nhsbsa.net/dataset/25230765-9494-4fde-b3fc-af9c00037dfb/resource/9085b178-36a5-434a-bb29-f9bf93b9c191/download/dispensing_data_202609.csv",
+        "fetched_at": "2026-12-18T09:24:51Z",
+        "period": "2026-09"
+      },
+      {
+        "icb_code": "QKS",
+        "name": "KENT AND MEDWAY ICB",
+        "items": 2734549.0,
+        "system_page": "QKS",
+        "source_url": "https://opendata.nhsbsa.net/dataset/25230765-9494-4fde-b3fc-af9c00037dfb/resource/9085b178-36a5-434a-bb29-f9bf93b9c191/download/dispensing_data_202609.csv",
+        "fetched_at": "2026-12-18T09:24:51Z",
+        "period": "2026-09"
       },
       {
         "icb_code": "QKK",
         "name": "SOUTH EAST LONDON ICB",
-        "items": 2248405.0,
+        "items": 2412525.0,
         "system_page": "QKK",
-        "source_url": "https://opendata.nhsbsa.net/dataset/25230765-9494-4fde-b3fc-af9c00037dfb/resource/c7237625-9cb8-4dc6-9c68-115d81d9a84e/download/dispensing_data_202608.csv",
-        "fetched_at": "2026-12-15T22:46:02Z",
-        "period": "2026-08"
+        "source_url": "https://opendata.nhsbsa.net/dataset/25230765-9494-4fde-b3fc-af9c00037dfb/resource/9085b178-36a5-434a-bb29-f9bf93b9c191/download/dispensing_data_202609.csv",
+        "fetched_at": "2026-12-18T09:24:51Z",
+        "period": "2026-09"
       },
       {
         "icb_code": "QUA",
         "name": "BLACK COUNTRY ICB",
-        "items": 2179369.0,
+        "items": 2411588.0,
         "system_page": "QUA",
-        "source_url": "https://opendata.nhsbsa.net/dataset/25230765-9494-4fde-b3fc-af9c00037dfb/resource/c7237625-9cb8-4dc6-9c68-115d81d9a84e/download/dispensing_data_202608.csv",
-        "fetched_at": "2026-12-15T22:46:02Z",
-        "period": "2026-08"
+        "source_url": "https://opendata.nhsbsa.net/dataset/25230765-9494-4fde-b3fc-af9c00037dfb/resource/9085b178-36a5-434a-bb29-f9bf93b9c191/download/dispensing_data_202609.csv",
+        "fetched_at": "2026-12-18T09:24:51Z",
+        "period": "2026-09"
       },
       {
         "icb_code": "QHL",
         "name": "BIRMINGHAM AND SOLIHULL ICB",
-        "items": 2147394.0,
+        "items": 2345230.0,
         "system_page": "QHL",
-        "source_url": "https://opendata.nhsbsa.net/dataset/25230765-9494-4fde-b3fc-af9c00037dfb/resource/c7237625-9cb8-4dc6-9c68-115d81d9a84e/download/dispensing_data_202608.csv",
-        "fetched_at": "2026-12-15T22:46:02Z",
-        "period": "2026-08"
-      },
-      {
-        "icb_code": "QNC",
-        "name": "STAFFORDSHIRE AND STOKE-ON-TRENT ICB",
-        "items": 2128758.0,
-        "system_page": "QNC",
-        "source_url": "https://opendata.nhsbsa.net/dataset/25230765-9494-4fde-b3fc-af9c00037dfb/resource/c7237625-9cb8-4dc6-9c68-115d81d9a84e/download/dispensing_data_202608.csv",
-        "fetched_at": "2026-12-15T22:46:02Z",
-        "period": "2026-08"
+        "source_url": "https://opendata.nhsbsa.net/dataset/25230765-9494-4fde-b3fc-af9c00037dfb/resource/9085b178-36a5-434a-bb29-f9bf93b9c191/download/dispensing_data_202609.csv",
+        "fetched_at": "2026-12-18T09:24:51Z",
+        "period": "2026-09"
       },
       {
         "icb_code": "QWE",
         "name": "SOUTH WEST LONDON ICB",
-        "items": 2104298.0,
+        "items": 2294820.0,
         "system_page": "QWE",
-        "source_url": "https://opendata.nhsbsa.net/dataset/25230765-9494-4fde-b3fc-af9c00037dfb/resource/c7237625-9cb8-4dc6-9c68-115d81d9a84e/download/dispensing_data_202608.csv",
-        "fetched_at": "2026-12-15T22:46:02Z",
-        "period": "2026-08"
+        "source_url": "https://opendata.nhsbsa.net/dataset/25230765-9494-4fde-b3fc-af9c00037dfb/resource/9085b178-36a5-434a-bb29-f9bf93b9c191/download/dispensing_data_202609.csv",
+        "fetched_at": "2026-12-18T09:24:51Z",
+        "period": "2026-09"
+      },
+      {
+        "icb_code": "QNC",
+        "name": "STAFFORDSHIRE AND STOKE-ON-TRENT ICB",
+        "items": 2264857.0,
+        "system_page": "QNC",
+        "source_url": "https://opendata.nhsbsa.net/dataset/25230765-9494-4fde-b3fc-af9c00037dfb/resource/9085b178-36a5-434a-bb29-f9bf93b9c191/download/dispensing_data_202609.csv",
+        "fetched_at": "2026-12-18T09:24:51Z",
+        "period": "2026-09"
       },
       {
         "icb_code": "QK1",
         "name": "LEICESTER, LEICESTERSHIRE & RUTLAND ICB",
-        "items": 1978622.0,
+        "items": 2143145.0,
         "system_page": "QK1",
-        "source_url": "https://opendata.nhsbsa.net/dataset/25230765-9494-4fde-b3fc-af9c00037dfb/resource/c7237625-9cb8-4dc6-9c68-115d81d9a84e/download/dispensing_data_202608.csv",
-        "fetched_at": "2026-12-15T22:46:02Z",
-        "period": "2026-08"
+        "source_url": "https://opendata.nhsbsa.net/dataset/25230765-9494-4fde-b3fc-af9c00037dfb/resource/9085b178-36a5-434a-bb29-f9bf93b9c191/download/dispensing_data_202609.csv",
+        "fetched_at": "2026-12-18T09:24:51Z",
+        "period": "2026-09"
       },
       {
         "icb_code": "QT1",
         "name": "NOTTINGHAM AND NOTTINGHAMSHIRE ICB",
-        "items": 1976468.0,
+        "items": 2141832.0,
         "system_page": "QT1",
-        "source_url": "https://opendata.nhsbsa.net/dataset/25230765-9494-4fde-b3fc-af9c00037dfb/resource/c7237625-9cb8-4dc6-9c68-115d81d9a84e/download/dispensing_data_202608.csv",
-        "fetched_at": "2026-12-15T22:46:02Z",
-        "period": "2026-08"
+        "source_url": "https://opendata.nhsbsa.net/dataset/25230765-9494-4fde-b3fc-af9c00037dfb/resource/9085b178-36a5-434a-bb29-f9bf93b9c191/download/dispensing_data_202609.csv",
+        "fetched_at": "2026-12-18T09:24:51Z",
+        "period": "2026-09"
       },
       {
         "icb_code": "QJK",
         "name": "DEVON ICB",
-        "items": 1878373.0,
+        "items": 2033361.0,
         "system_page": "QJK",
-        "source_url": "https://opendata.nhsbsa.net/dataset/25230765-9494-4fde-b3fc-af9c00037dfb/resource/c7237625-9cb8-4dc6-9c68-115d81d9a84e/download/dispensing_data_202608.csv",
-        "fetched_at": "2026-12-15T22:46:02Z",
-        "period": "2026-08"
+        "source_url": "https://opendata.nhsbsa.net/dataset/25230765-9494-4fde-b3fc-af9c00037dfb/resource/9085b178-36a5-434a-bb29-f9bf93b9c191/download/dispensing_data_202609.csv",
+        "fetched_at": "2026-12-18T09:24:51Z",
+        "period": "2026-09"
       },
       {
         "icb_code": "QWU",
         "name": "COVENTRY AND WARWICKSHIRE ICB",
-        "items": 1734683.0,
+        "items": 1867765.0,
         "system_page": "QWU",
-        "source_url": "https://opendata.nhsbsa.net/dataset/25230765-9494-4fde-b3fc-af9c00037dfb/resource/c7237625-9cb8-4dc6-9c68-115d81d9a84e/download/dispensing_data_202608.csv",
-        "fetched_at": "2026-12-15T22:46:02Z",
-        "period": "2026-08"
+        "source_url": "https://opendata.nhsbsa.net/dataset/25230765-9494-4fde-b3fc-af9c00037dfb/resource/9085b178-36a5-434a-bb29-f9bf93b9c191/download/dispensing_data_202609.csv",
+        "fetched_at": "2026-12-18T09:24:51Z",
+        "period": "2026-09"
       },
       {
         "icb_code": "QJ2",
         "name": "DERBY AND DERBYSHIRE ICB",
-        "items": 1661466.0,
+        "items": 1842691.0,
         "system_page": "QJ2",
-        "source_url": "https://opendata.nhsbsa.net/dataset/25230765-9494-4fde-b3fc-af9c00037dfb/resource/c7237625-9cb8-4dc6-9c68-115d81d9a84e/download/dispensing_data_202608.csv",
-        "fetched_at": "2026-12-15T22:46:02Z",
-        "period": "2026-08"
+        "source_url": "https://opendata.nhsbsa.net/dataset/25230765-9494-4fde-b3fc-af9c00037dfb/resource/9085b178-36a5-434a-bb29-f9bf93b9c191/download/dispensing_data_202609.csv",
+        "fetched_at": "2026-12-18T09:24:51Z",
+        "period": "2026-09"
       },
       {
         "icb_code": "QJM",
         "name": "LINCOLNSHIRE ICB",
-        "items": 1407925.0,
+        "items": 1501797.0,
         "system_page": "QJM",
-        "source_url": "https://opendata.nhsbsa.net/dataset/25230765-9494-4fde-b3fc-af9c00037dfb/resource/c7237625-9cb8-4dc6-9c68-115d81d9a84e/download/dispensing_data_202608.csv",
-        "fetched_at": "2026-12-15T22:46:02Z",
-        "period": "2026-08"
+        "source_url": "https://opendata.nhsbsa.net/dataset/25230765-9494-4fde-b3fc-af9c00037dfb/resource/9085b178-36a5-434a-bb29-f9bf93b9c191/download/dispensing_data_202609.csv",
+        "fetched_at": "2026-12-18T09:24:51Z",
+        "period": "2026-09"
       },
       {
         "icb_code": "QOX",
         "name": "BATH&NE SOMERSET,SWINDON & WILTSHIRE ICB",
-        "items": 1292440.0,
+        "items": 1395922.0,
         "system_page": "QOX",
-        "source_url": "https://opendata.nhsbsa.net/dataset/25230765-9494-4fde-b3fc-af9c00037dfb/resource/c7237625-9cb8-4dc6-9c68-115d81d9a84e/download/dispensing_data_202608.csv",
-        "fetched_at": "2026-12-15T22:46:02Z",
-        "period": "2026-08"
+        "source_url": "https://opendata.nhsbsa.net/dataset/25230765-9494-4fde-b3fc-af9c00037dfb/resource/9085b178-36a5-434a-bb29-f9bf93b9c191/download/dispensing_data_202609.csv",
+        "fetched_at": "2026-12-18T09:24:51Z",
+        "period": "2026-09"
       },
       {
         "icb_code": "QUY",
         "name": "BRISTOL, N SOMERSET & SOUTH GLOS ICB",
-        "items": 1281423.0,
+        "items": 1355954.0,
         "system_page": "QUY",
-        "source_url": "https://opendata.nhsbsa.net/dataset/25230765-9494-4fde-b3fc-af9c00037dfb/resource/c7237625-9cb8-4dc6-9c68-115d81d9a84e/download/dispensing_data_202608.csv",
-        "fetched_at": "2026-12-15T22:46:02Z",
-        "period": "2026-08"
+        "source_url": "https://opendata.nhsbsa.net/dataset/25230765-9494-4fde-b3fc-af9c00037dfb/resource/9085b178-36a5-434a-bb29-f9bf93b9c191/download/dispensing_data_202609.csv",
+        "fetched_at": "2026-12-18T09:24:51Z",
+        "period": "2026-09"
       },
       {
         "icb_code": "QPM",
         "name": "NORTHAMPTONSHIRE ICB",
-        "items": 1263437.0,
+        "items": 1353787.0,
         "system_page": "QPM",
-        "source_url": "https://opendata.nhsbsa.net/dataset/25230765-9494-4fde-b3fc-af9c00037dfb/resource/c7237625-9cb8-4dc6-9c68-115d81d9a84e/download/dispensing_data_202608.csv",
-        "fetched_at": "2026-12-15T22:46:02Z",
-        "period": "2026-08"
+        "source_url": "https://opendata.nhsbsa.net/dataset/25230765-9494-4fde-b3fc-af9c00037dfb/resource/9085b178-36a5-434a-bb29-f9bf93b9c191/download/dispensing_data_202609.csv",
+        "fetched_at": "2026-12-18T09:24:51Z",
+        "period": "2026-09"
       },
       {
         "icb_code": "QVV",
         "name": "DORSET ICB",
-        "items": 1149592.0,
+        "items": 1226039.0,
         "system_page": "QVV",
-        "source_url": "https://opendata.nhsbsa.net/dataset/25230765-9494-4fde-b3fc-af9c00037dfb/resource/c7237625-9cb8-4dc6-9c68-115d81d9a84e/download/dispensing_data_202608.csv",
-        "fetched_at": "2026-12-15T22:46:02Z",
-        "period": "2026-08"
+        "source_url": "https://opendata.nhsbsa.net/dataset/25230765-9494-4fde-b3fc-af9c00037dfb/resource/9085b178-36a5-434a-bb29-f9bf93b9c191/download/dispensing_data_202609.csv",
+        "fetched_at": "2026-12-18T09:24:51Z",
+        "period": "2026-09"
       },
       {
         "icb_code": "QGH",
         "name": "HEREFORDSHIRE AND WORCESTERSHIRE ICB",
-        "items": 1048070.0,
+        "items": 1118193.0,
         "system_page": "QGH",
-        "source_url": "https://opendata.nhsbsa.net/dataset/25230765-9494-4fde-b3fc-af9c00037dfb/resource/c7237625-9cb8-4dc6-9c68-115d81d9a84e/download/dispensing_data_202608.csv",
-        "fetched_at": "2026-12-15T22:46:02Z",
-        "period": "2026-08"
+        "source_url": "https://opendata.nhsbsa.net/dataset/25230765-9494-4fde-b3fc-af9c00037dfb/resource/9085b178-36a5-434a-bb29-f9bf93b9c191/download/dispensing_data_202609.csv",
+        "fetched_at": "2026-12-18T09:24:51Z",
+        "period": "2026-09"
       },
       {
         "icb_code": "QR1",
         "name": "GLOUCESTERSHIRE ICB",
-        "items": 1014752.0,
+        "items": 1065017.0,
         "system_page": "QR1",
-        "source_url": "https://opendata.nhsbsa.net/dataset/25230765-9494-4fde-b3fc-af9c00037dfb/resource/c7237625-9cb8-4dc6-9c68-115d81d9a84e/download/dispensing_data_202608.csv",
-        "fetched_at": "2026-12-15T22:46:02Z",
-        "period": "2026-08"
+        "source_url": "https://opendata.nhsbsa.net/dataset/25230765-9494-4fde-b3fc-af9c00037dfb/resource/9085b178-36a5-434a-bb29-f9bf93b9c191/download/dispensing_data_202609.csv",
+        "fetched_at": "2026-12-18T09:24:51Z",
+        "period": "2026-09"
       },
       {
         "icb_code": "QT6",
         "name": "CORNWALL AND THE ISLES OF SCILLY ICB",
-        "items": 808167.0,
+        "items": 879377.0,
         "system_page": "QT6",
-        "source_url": "https://opendata.nhsbsa.net/dataset/25230765-9494-4fde-b3fc-af9c00037dfb/resource/c7237625-9cb8-4dc6-9c68-115d81d9a84e/download/dispensing_data_202608.csv",
-        "fetched_at": "2026-12-15T22:46:02Z",
-        "period": "2026-08"
+        "source_url": "https://opendata.nhsbsa.net/dataset/25230765-9494-4fde-b3fc-af9c00037dfb/resource/9085b178-36a5-434a-bb29-f9bf93b9c191/download/dispensing_data_202609.csv",
+        "fetched_at": "2026-12-18T09:24:51Z",
+        "period": "2026-09"
       },
       {
         "icb_code": "QSL",
         "name": "SOMERSET ICB",
-        "items": 726363.0,
+        "items": 772429.0,
         "system_page": "QSL",
-        "source_url": "https://opendata.nhsbsa.net/dataset/25230765-9494-4fde-b3fc-af9c00037dfb/resource/c7237625-9cb8-4dc6-9c68-115d81d9a84e/download/dispensing_data_202608.csv",
-        "fetched_at": "2026-12-15T22:46:02Z",
-        "period": "2026-08"
+        "source_url": "https://opendata.nhsbsa.net/dataset/25230765-9494-4fde-b3fc-af9c00037dfb/resource/9085b178-36a5-434a-bb29-f9bf93b9c191/download/dispensing_data_202609.csv",
+        "fetched_at": "2026-12-18T09:24:51Z",
+        "period": "2026-09"
       },
       {
         "icb_code": "QOC",
         "name": "SHROPSHIRE, TELFORD & WREKIN ICB",
-        "items": 688163.0,
+        "items": 742469.0,
         "system_page": "QOC",
-        "source_url": "https://opendata.nhsbsa.net/dataset/25230765-9494-4fde-b3fc-af9c00037dfb/resource/c7237625-9cb8-4dc6-9c68-115d81d9a84e/download/dispensing_data_202608.csv",
-        "fetched_at": "2026-12-15T22:46:02Z",
-        "period": "2026-08"
+        "source_url": "https://opendata.nhsbsa.net/dataset/25230765-9494-4fde-b3fc-af9c00037dfb/resource/9085b178-36a5-434a-bb29-f9bf93b9c191/download/dispensing_data_202609.csv",
+        "fetched_at": "2026-12-18T09:24:51Z",
+        "period": "2026-09"
       }
     ],
     "icbs": 36,
     "source": {
       "source_urls": [
-        "https://opendata.nhsbsa.net/dataset/25230765-9494-4fde-b3fc-af9c00037dfb/resource/c7237625-9cb8-4dc6-9c68-115d81d9a84e/download/dispensing_data_202608.csv"
+        "https://opendata.nhsbsa.net/dataset/25230765-9494-4fde-b3fc-af9c00037dfb/resource/9085b178-36a5-434a-bb29-f9bf93b9c191/download/dispensing_data_202609.csv"
       ],
-      "fetched_at": "2026-12-15T22:46:02Z"
+      "fetched_at": "2026-12-18T09:24:51Z"
     },
     "note": "Prescription items by ICB. Each published row is one contractor and HWB line; this table adds the 'Items' rows for each ICB. Rows carry an ICB code and no trust or provider code, so no trust join is possible. Where an ICB code matches an atlas ICB page, the table links to it.",
     "system_join": {

@@ -180,8 +180,17 @@ def period_range(periods: Iterable[str]) -> dict[str, Any]:
     return {"count": len(labels), "first": ordered[0], "last": ordered[-1], "labels": labels[:20]}
 
 
-def parquet_rows(path: Path) -> list[dict[str, Any]]:
+def parquet_rows(path: Path | list[Path]) -> list[dict[str, Any]]:
+    if isinstance(path, list):
+        rows: list[dict[str, Any]] = []
+        for item in path:
+            rows.extend(pq.read_table(item).to_pylist())
+        return rows
     return pq.read_table(path).to_pylist()
+
+
+def release_area_files(tidy_root: Path, source: str, area: str) -> list[Path]:
+    return sorted((tidy_root / f"source={source}" / f"area={area}").glob("*.parquet"))
 
 
 def numeric(value: Any) -> float | int | None:
@@ -268,7 +277,11 @@ def sort_series(series: list[list[Any]]) -> list[list[Any]]:
     return series
 
 
-def build_metrics(parquet_dir: Path, trusts: set[str]) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+def build_metrics(parquet_dir: Path, trusts: set[str], tidy_root: Path | None = None) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    def area(source: str, name: str, legacy: str) -> Path | list[Path]:
+        if tidy_root is not None:
+            return release_area_files(tidy_root, source, name)
+        return parquet_dir / legacy
     values: dict[str, dict[str, list[list[Any]]]] = {}
     metrics: list[dict[str, Any]] = []
     groups: list[dict[str, Any]] = []
@@ -279,7 +292,7 @@ def build_metrics(parquet_dir: Path, trusts: set[str]) -> tuple[dict[str, Any], 
     )
 
     # 1. Mixed-sex accommodation, October 2026: Provider - All sheet only.
-    msa_path = parquet_dir / "mixed-sex-accommodation.parquet"
+    msa_path = area("nhs-england", "mixed-sex-accommodation", "mixed-sex-accommodation.parquet")
     msa_rows = [
         r
         for r in parquet_rows(msa_path)
@@ -344,7 +357,7 @@ def build_metrics(parquet_dir: Path, trusts: set[str]) -> tuple[dict[str, Any], 
             "source": "nhs-england",
             "area": "mixed-sex-accommodation",
             "dataset_rows": 1728,
-            "selected_rows": 584,
+            "selected_rows": len(msa_rows),
             "rows_kept": sum(len(s) for s in values.get("bulk_msa_breaches", {}).values())
             + sum(len(s) for s in values.get("bulk_msa_fce", {}).values())
             + sum(len(s) for s in values.get("bulk_msa_breach_rate", {}).values()),
@@ -353,13 +366,13 @@ def build_metrics(parquet_dir: Path, trusts: set[str]) -> tuple[dict[str, Any], 
             "metric_ids": ["bulk_msa_breaches", "bulk_msa_fce", "bulk_msa_breach_rate"],
             "period_range": "2026-10",
             "extract": "Full extract",
-            "selection": "Provider - All sheet; 187 atlas trusts. National, ICB and region rows and 16 unmatched provider rows are omitted. 'Breach Rate' is shown as published because its unit and footnotes are not in the extract.",
+            "selection": "Provider - All sheet; atlas trusts only. National, ICB, region and unmatched provider rows are omitted. 'Breach Rate' is shown as published because its unit and footnotes are not in the extract.",
             "status": "Brought in",
         }
     )
 
     # 2. Patient safety incidents, monthly 2021-01 to 2024-12.
-    ps_path = parquet_dir / "patient-safety.parquet"
+    ps_path = area("nhs-england", "patient-safety", "patient-safety.parquet")
     ps_metrics = [
         ("bulk_patient_safety_total", "Patient safety incidents: monthly total", "incidents", "Monthly Total"),
         ("bulk_patient_safety_no_harm", "Patient safety incidents: no harm", "incidents", "No harm"),
@@ -419,7 +432,7 @@ def build_metrics(parquet_dir: Path, trusts: set[str]) -> tuple[dict[str, Any], 
             "source": "nhs-england",
             "area": "patient-safety",
             "dataset_rows": 61313,
-            "selected_rows": 60504,
+            "selected_rows": len(ps_rows),
             "rows_kept": sum(
                 len(series) for mid in [x[0] for x in ps_metrics] for series in values.get(mid, {}).values()
             ),
@@ -434,7 +447,7 @@ def build_metrics(parquet_dir: Path, trusts: set[str]) -> tuple[dict[str, Any], 
     )
 
     # 3. Outpatient referrals, annual 2023-24.
-    op_path = parquet_dir / "outpatient-referrals.parquet"
+    op_path = area("nhs-england", "outpatient-referrals", "outpatient-referrals.parquet")
     op_metrics = [
         ("bulk_outpatient_referrals_gp_all", "GP referrals made (all)", "referrals", "GP Referrals Made (All)"),
         ("bulk_outpatient_referrals_gp_specific_acute", "GP referrals made (specific acute)", "referrals", "GP Referrals Made (Specific Acute)"),
@@ -479,7 +492,7 @@ def build_metrics(parquet_dir: Path, trusts: set[str]) -> tuple[dict[str, Any], 
             "source": "nhs-england",
             "area": "outpatient-referrals",
             "dataset_rows": 2918,
-            "selected_rows": 1568,
+            "selected_rows": len(op_raw),
             "rows_kept": sum(len(s) for mid in [x[0] for x in op_metrics] for s in values.get(mid, {}).values()),
             "providers": len({c for mid in [x[0] for x in op_metrics] for c in values.get(mid, {})}),
             "metrics": 4,
@@ -492,7 +505,7 @@ def build_metrics(parquet_dir: Path, trusts: set[str]) -> tuple[dict[str, Any], 
     )
 
     # 4. NHS Oversight Framework quarterly league table scores, ranks and segments.
-    nof_path = parquet_dir / "nhs-oversight-framework.parquet"
+    nof_path = area("nhs-oversight-framework", "nhs-oversight-framework", "nhs-oversight-framework.parquet")
     nof_metrics = [
         ("bulk_nof_average_score", "NHS Oversight Framework average score (published league table)", "score", "Average_score", "average score"),
         ("bulk_nof_rank", "NHS Oversight Framework rank (published league table)", "rank", "Rank", "rank"),
@@ -535,7 +548,7 @@ def build_metrics(parquet_dir: Path, trusts: set[str]) -> tuple[dict[str, Any], 
             "source": "nhs-oversight-framework",
             "area": "nhs-oversight-framework",
             "dataset_rows": 178804,
-            "selected_rows": 2865,
+            "selected_rows": len(nof_raw),
             "rows_kept": sum(len(s) for mid in [x[0] for x in nof_metrics] for s in values.get(mid, {}).values()),
             "providers": len({c for mid in [x[0] for x in nof_metrics] for c in values.get(mid, {})}),
             "metrics": 3,
@@ -548,7 +561,7 @@ def build_metrics(parquet_dir: Path, trusts: set[str]) -> tuple[dict[str, Any], 
     )
 
     # 5. Ambulance handovers (DAC) monthly, all-handovers sheet only.
-    amb_path = parquet_dir / "ambulance-quality-indicators__part-000.parquet"
+    amb_path = area("nhs-england", "ambulance-quality-indicators", "ambulance-quality-indicators__part-000.parquet")
     amb_metrics = [
         ("bulk_ambulance_handovers_total", "Ambulance handovers: all handovers", "count", "All handovers"),
         ("bulk_ambulance_handovers_over_15", "Ambulance handovers: over 15 minutes", "count", "Over 15 minutes"),
@@ -604,7 +617,7 @@ def build_metrics(parquet_dir: Path, trusts: set[str]) -> tuple[dict[str, Any], 
             "source": "nhs-england",
             "area": "ambulance-quality-indicators",
             "dataset_rows": 397653,
-            "selected_rows": 8385,
+            "selected_rows": len(amb_raw),
             "rows_kept": sum(len(s) for mid in [x[0] for x in amb_metrics] for s in values.get(mid, {}).values()),
             "providers": len({c for mid in [x[0] for x in amb_metrics] for c in values.get(mid, {})}),
             "metrics": 8,
@@ -891,25 +904,25 @@ def build_summary(
             "source": "fad-open",
             "datasets": next((s["datasets"] for s in new_by_source if s["source"] == "fad-open"), 0),
             "rows": next((s["rows"] for s in new_by_source if s["source"] == "fad-open"), 0),
-            "reason": "Open publication pages, including SHMI (18 datasets, 4,385,076 rows) where 107 rows per org pack multiple publication months and time periods into dimensions, and the pipeline period is the snapshot rather than the published SHMI period. Left out until the period can be parsed cleanly.",
+            "reason": "Most open publication pages are not provider-level. The SHMI trust summary and publication/time-period rows are now extracted in #/published with their period rules; community services supplementary breakdowns and secondary care medicines drug-line rows are counted in the catalogue only because they have no single labelled trust total.",
             "disposition": "Summarised only",
         },
         {
             "key": "nhs-england-unclear",
-            "title": "Unclear or duplicate NHS England tables",
+            "title": "NHS England tables not reducible to one trust measure",
             "source": "nhs-england",
             "datasets": 0,
             "rows": 0,
-            "reason": "Diagnostic imaging dataset, 2-hour urgent community response, NHS CHC/FNC and community health services waiting lists use generic sheet/table or service-column labels without clear provider metric definitions; RTT and cancer waiting times duplicate metrics already held in the Data door; other ambulance tables use generic coded columns. Left out and not given a metric label.",
+            "reason": "Diagnostic imaging Table 1 and community health services waiting lists Table 4 are now extracted in #/published. 2-hour urgent community response has month labels and sheet codes but no measure column; CHC/FNC has zero trust rows; RTT uses provider-site codes, not parent trust codes; UEC sitrep has 7,098 dimension combinations and mixed period labels; winter sitreps are regional. These are catalogued with reasons and not given a trust metric.",
             "disposition": "Left out",
         },
         {
             "key": "nhsbsa-dispensing",
-            "title": "NHSBSA dispensing and pharmacy tables",
+            "title": "NHSBSA hospital prescribing and pharmacy tables",
             "source": "nhsbsa",
             "datasets": next((s["datasets"] for s in new_by_source if s["source"] == "nhsbsa"), 0),
             "rows": next((s["rows"] for s in new_by_source if s["source"] == "nhsbsa"), 0),
-            "reason": "Prescription cost analysis and dispensing practice files repeat rows per organisation/metric and mix provider/site/ICB levels. Not clean without further aggregation; summarised by theme only.",
+            "reason": "Hospital prescribing is now extracted in #/published: exact duplicate rows are removed once and remaining drug-line rows are summed per trust and metric after matching the published 00 suffix. Pharmacy/dispensing files are contractor, practice or ICB level, not trust level, so they remain catalogue only.",
             "disposition": "Summarised only",
         },
         {
@@ -932,11 +945,11 @@ def build_summary(
         },
         {
             "key": "existing-nhs-digital",
-            "title": "Existing NHS Digital wide tables",
+            "title": "NHS Digital wide tables without one trust measure",
             "source": "nhs-digital",
             "datasets": 0,
             "rows": 0,
-            "reason": "No new NHS Digital datasets in this snapshot compared with the last atlas load (137 datasets, 167,050,768 rows). Its wide/unpivoted areas remain outside the Data door; not re-imported.",
+            "reason": "Older wide tables are now extracted in #/published where columns identify a real measure: outpatient activity, admitted patient care (MEASURE_VALUE rows), A&E (published MEASURE_NAME rows), community services (MEASURE_VALUE rows) and out-of-area placements. Workforce (558,127 dimension combinations), MHSDS and talking therapies trust rows are breakdowns or data-quality coverage only, so they remain catalogue only with reasons.",
             "disposition": "Left out",
         },
     ]
@@ -994,10 +1007,10 @@ def build_summary(
         },
         "extract_policy": {
             "full_extract": "Selected provider series are full extracts of the chosen table/sheet, filtered to atlas trusts. Published values are kept without rounding or recalculation. No England totals, rates or thresholds are calculated unless published.",
-            "summarised": "The rest of the snapshot (5.3bn rows across 5,399 new datasets) is summarised by theme and source only. No raw Parquet, fact tables or giant F&D extracts are shipped to the browser.",
-            "what_ships": "The site ships the Data door per-provider metric JSON and this summary JSON. Raw data stays in nhs-public-data.",
+            "summarised": f"The rest of the pinned month-2026-12 release (5.3bn rows across {len(new_datasets):,} datasets not in the previous 435-dataset overview) is summarised by theme and source in this bulk view. The full catalogue and 30 provider extracts live in #/published. No raw Parquet, fact tables or giant F&D extracts are shipped to the browser.",
+            "what_ships": "The site ships the Data door per-provider metric JSON, the #/published catalogue and one-trust-at-a-time provider extracts, and this bulk summary JSON. Raw data stays in nhs-public-data.",
             "not_computed": "Where a value cannot be computed from what we hold (for example a national total for a selected table, or a current-period figure for an older table), the site says so and does not show one.",
-            "unclear_definitions": "Metrics whose definition or unit is unclear (for example 'Breach Rate' unit, OF-code metrics, SHMI period, generic Table 1/2/3 sheets) are either labelled as published or left out and listed here.",
+            "unclear_definitions": "Metrics whose definition or unit is unclear (for example 'Breach Rate' unit, 2-hour UCR month labels, workforce breakdowns) are labelled as published or left out with a reason. OF-code metrics with a published definition and the SHMI period dimensions are now parsed in #/published.",
         },
         "themes": themes,
         "new_by_source": new_by_source,
@@ -1027,19 +1040,36 @@ def build_summary(
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--cache", default=str(ROOT / "data" / "cache" / "bulk-public-data"))
+    parser.add_argument("--cache", default=str(ROOT / "data" / "cache" / "npd-full"))
     parser.add_argument("--public", default=str(ROOT / "samples" / "public" / "data"))
+    parser.add_argument("--previous", default=None, help="Earlier overview.json for the previous-snapshot note.")
     args = parser.parse_args()
     cache = Path(args.cache)
     public = Path(args.public)
 
-    manifest = json.loads((cache / "npd_manifest.json").read_text(encoding="utf-8"))
-    coverage = json.loads((cache / "npd_facts_and_dimensions_coverage.json").read_text(encoding="utf-8"))
-    old_overview = json.loads((public / "nhs-public" / "overview.json").read_text(encoding="utf-8"))
+    # The full pinned release manifest and its extracted snapshot are the inputs.
+    manifest_path = cache / "manifest.json"
+    if not manifest_path.exists():
+        raise SystemExit(f"Pinned release manifest not found: {manifest_path}")
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest_sha = __import__("hashlib").sha256(manifest_path.read_bytes()).hexdigest()
+    if manifest_sha != "81b4ab5e42347a28476dd303a1b41f90682d1868f3c89058d968e313681e6c47":
+        raise SystemExit("Release manifest checksum does not match the pinned month-2026-12 manifest")
+    coverage_path = cache / "facts_and_dimensions_coverage.json"
+    if not coverage_path.exists():
+        coverage_path = ROOT / "data" / "cache" / "bulk-public-data" / "npd_facts_and_dimensions_coverage.json"
+    coverage = json.loads(coverage_path.read_text(encoding="utf-8"))
+    previous_path = Path(args.previous) if args.previous else cache / "previous-overview.json"
+    if not previous_path.exists():
+        previous_path = ROOT / "data" / "cache" / "bulk-public-data" / "previous-overview.json"
+    old_overview = json.loads(previous_path.read_text(encoding="utf-8"))
     trusts = load_trust_codes(public)
     trust_names = load_trust_names(public)
+    tidy_root = cache / "tidy"
+    if not tidy_root.exists():
+        raise SystemExit(f"Extracted release snapshot not found: {tidy_root}")
 
-    metrics_payload, groups = build_metrics(cache / "parquet", trusts)
+    metrics_payload, groups = build_metrics(cache / "parquet", trusts, tidy_root=tidy_root)
     metrics_payload["generated"] = SNAPSHOT_DATE
     metrics_payload["snapshot"] = {
         "repo_url": REPO_URL,

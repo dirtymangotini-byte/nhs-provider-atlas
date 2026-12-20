@@ -1,29 +1,53 @@
 {
-  "generated": "2026-12-17T18:34:22+00:00",
-  "manifest_run_date": "2026-12-17T15:11:43Z",
+  "generated": "2026-12-20T10:34:43+00:00",
+  "manifest_run_date": "2026-12-18T22:05:08Z",
   "source": {
     "key": "nhs-england",
     "label": "NHS England",
-    "rows": 17499385,
-    "datasets": 101,
-    "files": 82
+    "rows": 51464613,
+    "datasets": 143,
+    "files": 149
   },
   "areas": [
     {
       "area": "rtt-waiting-times",
-      "rows": 13595835,
-      "files": 28,
-      "datasets": 1,
-      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/Full-CSV-data-file-Oct26-ZIP-4M-OxlPCI.zip",
-      "last_fetch": "2026-12-15T22:39:21Z"
+      "rows": 40656193,
+      "files": 82,
+      "datasets": 3,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/08/Full-CSV-data-file-Jun26-ZIP-3M-6jPlxd.zip",
+      "last_fetch": "2026-12-18T01:03:21Z"
     },
     {
       "area": "cancer-waiting-times",
-      "rows": 1865849,
-      "files": 4,
+      "rows": 8211167,
+      "files": 17,
+      "datasets": 19,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/06/April-2026-Monthly-Combined-CSV-Provisional-New-ICB-Structure.csv",
+      "last_fetch": "2026-12-18T00:56:03Z"
+    },
+    {
+      "area": "ae-waiting-times-and-activity",
+      "rows": 397926,
+      "files": 1,
+      "datasets": 17,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/09/ECDS_Activity_Finalised_Jul_2026-09-04_092210_P5T6MU.xlsx",
+      "last_fetch": "2026-12-18T00:53:26Z"
+    },
+    {
+      "area": "ambulance-quality-indicators",
+      "rows": 397653,
+      "files": 1,
+      "datasets": 14,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/05/DAC-Handovers-Apr-2026-QWZX3.xlsx",
+      "last_fetch": "2026-12-18T00:53:37Z"
+    },
+    {
+      "area": "intermediate-care",
+      "rows": 346895,
+      "files": 1,
       "datasets": 4,
-      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/October-2026-Monthly-Combined-CSV-Provisional.csv",
-      "last_fetch": "2026-12-17T13:51:16Z"
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/09/Intermediate-care-monthly-data-July-2026-Revised.xlsx",
+      "last_fetch": "2026-12-18T00:58:34Z"
     },
     {
       "area": "covid-19-deaths",
@@ -32,14 +56,6 @@
       "datasets": 2,
       "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2023/03/COVID-19-total-announced-deaths-30-March-2023-supplementary-file.xlsx",
       "last_fetch": "2026-12-15T22:37:12Z"
-    },
-    {
-      "area": "ambulance-quality-indicators",
-      "rows": 260386,
-      "files": 1,
-      "datasets": 3,
-      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/AmbSYS-2026-Nov-sre04.xlsx",
-      "last_fetch": "2026-12-15T22:36:02Z"
     },
     {
       "area": "community-health-services-waiting-lists",
@@ -66,36 +82,12 @@
       "last_fetch": "2026-12-17T13:56:49Z"
     },
     {
-      "area": "maternity-and-breastfeeding",
-      "rows": 172990,
-      "files": 1,
-      "datasets": 3,
-      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2014/03/12-Week-Risk-Assessment-201617-Q4.xlsx",
-      "last_fetch": "2026-12-15T22:38:39Z"
-    },
-    {
       "area": "corridor-care-urgent-and-emergency-care-daily-situation-reports",
       "rows": 146726,
       "files": 1,
       "datasets": 7,
       "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/07/Corridor-Care-Publication-2026.05-May-final-v1-csv.csv",
       "last_fetch": "2026-12-15T22:37:08Z"
-    },
-    {
-      "area": "ae-waiting-times-and-activity",
-      "rows": 104507,
-      "files": 1,
-      "datasets": 5,
-      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/ECDS_Activity_Provisional_Nov_2026_133329_BOTJJI.xlsx",
-      "last_fetch": "2026-12-15T22:35:54Z"
-    },
-    {
-      "area": "intermediate-care",
-      "rows": 86011,
-      "files": 1,
-      "datasets": 1,
-      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/Intermediate-care-monthly-data-November-2026.xlsx",
-      "last_fetch": "2026-12-15T22:38:25Z"
     },
     {
       "area": "patient-safety",
@@ -120,6 +112,14 @@
       "datasets": 2,
       "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2020/04/DTOC-ratio-February-2020-for-publication.xlsx",
       "last_fetch": "2026-12-15T22:37:33Z"
+    },
+    {
+      "area": "maternity-and-breastfeeding",
+      "rows": 40982,
+      "files": 1,
+      "datasets": 2,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2014/03/12-Week-Risk-Assessment-201617-Q4.xlsx",
+      "last_fetch": "2026-12-15T22:38:39Z"
     },
     {
       "area": "extended-access-general-practice",
@@ -163,11 +163,11 @@
     },
     {
       "area": "acute-provider-table",
-      "rows": 13644,
+      "rows": 13641,
       "files": 1,
       "datasets": 1,
-      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/acute-provider-timeseries-december-2026.csv",
-      "last_fetch": "2026-12-15T22:35:47Z"
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/acute-provider-timeseries-december-2026-update.csv",
+      "last_fetch": "2026-12-18T16:22:48Z"
     },
     {
       "area": "nhs-chc-fnc",
@@ -227,11 +227,11 @@
     },
     {
       "area": "mental-health-community-teams-activity",
-      "rows": 3328,
+      "rows": 3321,
       "files": 1,
       "datasets": 2,
-      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2017/08/MH-Community-Teams-Activity-2016-17-Q3-oxeqf-XLS-63KB.xlsx",
-      "last_fetch": "2026-12-15T22:38:41Z"
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2020/02/England-Time-Series-2019-20-Q3-XLS-16KB.xlsx",
+      "last_fetch": "2026-12-17T21:55:43Z"
     },
     {
       "area": "cyped-waiting-times",

@@ -92,6 +92,10 @@ export const CHANGELOG: ChangelogEntry[] = [
     version: '1.23',
     text: 'New bulk nhs-public-data: 24 full-extract provider metrics across five selected tables (mixed-sex accommodation, patient safety harm 2021-2024, outpatient referrals 2023-24, NHS Oversight Framework quarterly league-table score/rank/segment, and monthly ambulance handovers), with a new bulk data summary page, an Insights bulk page for time series, comparisons and published stage views, and a plain statement of what is summarised only or left out.',
   },
+  {
+    version: '1.24',
+    text: 'Full pinned month-2026-12 published release: all 5,826 datasets and 5,307,022,696 rows are catalogued with verified asset checksums. Thirty provider-level tables (including SHMI with publication/time-period dimensions, NHSBSA hospital prescribing after exact-duplicate removal, defined OF-code metrics, diagnostic imaging Table 1, community waiting lists Table 4 and older NHS Digital wide tables) have per-trust extracts loaded one trust at a time. Non-provider and unclear tables stay in the catalogue with counts, periods, source links and reasons. The bulk pages keep the earlier 24 curated metrics.',
+  },
 ];
 
 export function buildDateLabel(iso: string): string {

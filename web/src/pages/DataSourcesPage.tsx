@@ -59,11 +59,12 @@ export function DataSourcesPage() {
         <p className="data-eyebrow">Data door · Sources</p>
         <h1>Sources and dataset counts.</h1>
         <p className="data-lede">
-          The published sources and dataset counts from the last pipeline run. These are the same
-          source totals shown on the published data page; the full dataset catalogue stays on{' '}
-          <Link to="/published">#/published</Link>. The newer 18 December 2026 nhs-public-data
-          snapshot (5.3 billion rows) is summarised on the{' '}
-          <Link to="/data/bulk">bulk data page</Link>.
+          The published sources and dataset counts from the full pinned month-2026-12
+          nhs-public-data release. These are the same source totals shown on the published data
+          page; the full dataset catalogue, parsing rules and per-trust extracts are on{' '}
+          <Link to="/published">#/published</Link>. Every dataset in the release is counted here,
+          including data that is not provider-level; the{' '}
+          <Link to="/data/bulk">bulk data page</Link> keeps the earlier curated bulk summary.
         </p>
       </header>
 
@@ -108,8 +109,9 @@ export function DataSourcesPage() {
         >
           <table className="data-table">
             <caption className="data-caption">
-              Source counts from the last nhs-public-data run, with the latest period in the
-              manifest and the last fetch date.
+              Source counts from the last nhs-public-data run (pinned month-2026-12 full
+              release), with the latest period in the manifest and the last fetch date. All
+              datasets are counted; non-provider data is labelled in the catalogue, not hidden.
             </caption>
             <thead>
               <tr>

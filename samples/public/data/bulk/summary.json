@@ -9,11 +9,11 @@
   "release": "month-2026-12",
   "run_date": "2026-12-18T22:05:08Z",
   "rows": 5307022696,
-  "datasets": 5828,
+  "datasets": 5826,
   "parquet_files": 10849,
   "dataset_bytes": 14863745799,
   "sources": 12,
-  "raw_files": 5555,
+  "raw_files": 5554,
   "period_labels": 379,
   "license": "MIT",
   "schema_columns": [
@@ -69,7 +69,7 @@
   "note": "Previous snapshot last loaded into the atlas published overview; the Data door also holds curated metrics from earlier curated files."
  },
  "new_vs_previous": {
-  "new_datasets": 5399,
+  "new_datasets": 5397,
   "new_rows": 5115900006,
   "already_held_rows": 193034280,
   "total_rows": 5307022696
@@ -83,10 +83,10 @@
  },
  "extract_policy": {
   "full_extract": "Selected provider series are full extracts of the chosen table/sheet, filtered to atlas trusts. Published values are kept without rounding or recalculation. No England totals, rates or thresholds are calculated unless published.",
-  "summarised": "The rest of the snapshot (5.3bn rows across 5,399 new datasets) is summarised by theme and source only. No raw Parquet, fact tables or giant F&D extracts are shipped to the browser.",
-  "what_ships": "The site ships the Data door per-provider metric JSON and this summary JSON. Raw data stays in nhs-public-data.",
+  "summarised": "The rest of the pinned month-2026-12 release (5.3bn rows across 5,397 datasets not in the previous 435-dataset overview) is summarised by theme and source in this bulk view. The full catalogue and 30 provider extracts live in #/published. No raw Parquet, fact tables or giant F&D extracts are shipped to the browser.",
+  "what_ships": "The site ships the Data door per-provider metric JSON, the #/published catalogue and one-trust-at-a-time provider extracts, and this bulk summary JSON. Raw data stays in nhs-public-data.",
   "not_computed": "Where a value cannot be computed from what we hold (for example a national total for a selected table, or a current-period figure for an older table), the site says so and does not show one.",
-  "unclear_definitions": "Metrics whose definition or unit is unclear (for example 'Breach Rate' unit, OF-code metrics, SHMI period, generic Table 1/2/3 sheets) are either labelled as published or left out and listed here."
+  "unclear_definitions": "Metrics whose definition or unit is unclear (for example 'Breach Rate' unit, 2-hour UCR month labels, workforce breakdowns) are labelled as published or left out with a reason. OF-code metrics with a published definition and the SHMI period dimensions are now parsed in #/published."
  },
  "themes": [
   {
@@ -115,7 +115,7 @@
   },
   {
    "key": "Other public services (outside direct NHS care)",
-   "datasets": 1508,
+   "datasets": 1506,
    "rows": 252614762,
    "period_count": 163,
    "period_first": "2001",
@@ -247,7 +247,7 @@
   {
    "source": "fad-bigfiles",
    "label": "Facts and Dimensions: bigfiles",
-   "datasets": 110,
+   "datasets": 108,
    "rows": 4385296198,
    "period_count": 0,
    "period_first": "2002",
@@ -455,7 +455,7 @@
    "source_label": "Facts and Dimensions: bigfiles",
    "area": "government-collections-criminal-court-statistics",
    "theme": "Other public services (outside direct NHS care)",
-   "datasets": 10,
+   "datasets": 9,
    "rows": 70783089,
    "period_count": 2,
    "period_first": "2024 Q3",
@@ -662,7 +662,7 @@
    "source": "nhs-england",
    "area": "mixed-sex-accommodation",
    "dataset_rows": 1728,
-   "selected_rows": 584,
+   "selected_rows": 539,
    "rows_kept": 539,
    "providers": 187,
    "metrics": 3,
@@ -673,7 +673,7 @@
    ],
    "period_range": "2026-10",
    "extract": "Full extract",
-   "selection": "Provider - All sheet; 187 atlas trusts. National, ICB and region rows and 16 unmatched provider rows are omitted. 'Breach Rate' is shown as published because its unit and footnotes are not in the extract.",
+   "selection": "Provider - All sheet; atlas trusts only. National, ICB, region and unmatched provider rows are omitted. 'Breach Rate' is shown as published because its unit and footnotes are not in the extract.",
    "status": "Brought in",
    "theme": "Maternity and safety",
    "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/MSA-October-2026-OVbdt.xlsx",
@@ -685,7 +685,7 @@
    "source": "nhs-england",
    "area": "patient-safety",
    "dataset_rows": 61313,
-   "selected_rows": 60504,
+   "selected_rows": 55308,
    "rows_kept": 55308,
    "providers": 202,
    "metrics": 6,
@@ -711,7 +711,7 @@
    "source": "nhs-england",
    "area": "outpatient-referrals",
    "dataset_rows": 2918,
-   "selected_rows": 1568,
+   "selected_rows": 640,
    "rows_kept": 640,
    "providers": 160,
    "metrics": 4,
@@ -735,7 +735,7 @@
    "source": "nhs-oversight-framework",
    "area": "nhs-oversight-framework",
    "dataset_rows": 178804,
-   "selected_rows": 2865,
+   "selected_rows": 2829,
    "rows_kept": 2829,
    "providers": 202,
    "metrics": 3,
@@ -758,7 +758,7 @@
    "source": "nhs-england",
    "area": "ambulance-quality-indicators",
    "dataset_rows": 397653,
-   "selected_rows": 8385,
+   "selected_rows": 8116,
    "rows_kept": 8116,
    "providers": 146,
    "metrics": 8,
@@ -786,7 +786,7 @@
    "key": "fad-bigfiles-raw",
    "title": "Facts and Dimensions bigfiles (bulk raw tables)",
    "source": "fad-bigfiles",
-   "datasets": 110,
+   "datasets": 108,
    "rows": 4385296198,
    "reason": "Gigantic raw F&D outputs (housing-led population projections 3.45bn rows, dental, prescribing, court and other bulk files). Not shipped row by row; summarised by theme only. Only selected small provider tables are brought in.",
    "disposition": "Summarised only"
@@ -806,25 +806,25 @@
    "source": "fad-open",
    "datasets": 2231,
    "rows": 156116015,
-   "reason": "Open publication pages, including SHMI (18 datasets, 4,385,076 rows) where 107 rows per org pack multiple publication months and time periods into dimensions, and the pipeline period is the snapshot rather than the published SHMI period. Left out until the period can be parsed cleanly.",
+   "reason": "Most open publication pages are not provider-level. The SHMI trust summary and publication/time-period rows are now extracted in #/published with their period rules; community services supplementary breakdowns and secondary care medicines drug-line rows are counted in the catalogue only because they have no single labelled trust total.",
    "disposition": "Summarised only"
   },
   {
    "key": "nhs-england-unclear",
-   "title": "Unclear or duplicate NHS England tables",
+   "title": "NHS England tables not reducible to one trust measure",
    "source": "nhs-england",
    "datasets": 0,
    "rows": 0,
-   "reason": "Diagnostic imaging dataset, 2-hour urgent community response, NHS CHC/FNC and community health services waiting lists use generic sheet/table or service-column labels without clear provider metric definitions; RTT and cancer waiting times duplicate metrics already held in the Data door; other ambulance tables use generic coded columns. Left out and not given a metric label.",
+   "reason": "Diagnostic imaging Table 1 and community health services waiting lists Table 4 are now extracted in #/published. 2-hour urgent community response has month labels and sheet codes but no measure column; CHC/FNC has zero trust rows; RTT uses provider-site codes, not parent trust codes; UEC sitrep has 7,098 dimension combinations and mixed period labels; winter sitreps are regional. These are catalogued with reasons and not given a trust metric.",
    "disposition": "Left out"
   },
   {
    "key": "nhsbsa-dispensing",
-   "title": "NHSBSA dispensing and pharmacy tables",
+   "title": "NHSBSA hospital prescribing and pharmacy tables",
    "source": "nhsbsa",
    "datasets": 6,
    "rows": 13586154,
-   "reason": "Prescription cost analysis and dispensing practice files repeat rows per organisation/metric and mix provider/site/ICB levels. Not clean without further aggregation; summarised by theme only.",
+   "reason": "Hospital prescribing is now extracted in #/published: exact duplicate rows are removed once and remaining drug-line rows are summed per trust and metric after matching the published 00 suffix. Pharmacy/dispensing files are contractor, practice or ICB level, not trust level, so they remain catalogue only.",
    "disposition": "Summarised only"
   },
   {
@@ -847,11 +847,11 @@
   },
   {
    "key": "existing-nhs-digital",
-   "title": "Existing NHS Digital wide tables",
+   "title": "NHS Digital wide tables without one trust measure",
    "source": "nhs-digital",
    "datasets": 0,
    "rows": 0,
-   "reason": "No new NHS Digital datasets in this snapshot compared with the last atlas load (137 datasets, 167,050,768 rows). Its wide/unpivoted areas remain outside the Data door; not re-imported.",
+   "reason": "Older wide tables are now extracted in #/published where columns identify a real measure: outpatient activity, admitted patient care (MEASURE_VALUE rows), A&E (published MEASURE_NAME rows), community services (MEASURE_VALUE rows) and out-of-area placements. Workforce (558,127 dimension combinations), MHSDS and talking therapies trust rows are breakdowns or data-quality coverage only, so they remain catalogue only with reasons.",
    "disposition": "Left out"
   }
  ],

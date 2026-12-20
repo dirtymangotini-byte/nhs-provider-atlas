@@ -2597,7 +2597,71 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--cache", default=str(DEFAULT_CACHE), help="Local Parquet cache folder.")
     parser.add_argument("--out", default=str(DEFAULT_OUT), help="Folder for the site JSON files.")
     parser.add_argument("--check-only", action="store_true", help="Read and validate the manifest only.")
+    parser.add_argument(
+        "--full-release",
+        action="store_true",
+        help="Load the pinned full month-2026-12 release: verify monthly_index/manifest/archives, build the full catalogue and provider extracts.",
+    )
+    parser.add_argument("--release-index", default=None, help="Path to the pinned monthly_index.json.")
+    parser.add_argument("--no-verify-bigfiles", action="store_true", help="Reuse an existing verified bigfile report instead of re-streaming archives.")
+    parser.add_argument("--previous-overview", default=None, help="Earlier overview.json for the previous-snapshot note.")
     args = parser.parse_args(argv)
+
+    if args.full_release:
+        from atlas.ingest import full_release as FR
+
+        cache_dir = Path(args.cache)
+        out_dir = Path(args.out)
+        previous_path = Path(args.previous_overview) if args.previous_overview else out_dir / "overview.json"
+        old_overview = json.loads(previous_path.read_text(encoding="utf-8")) if previous_path.exists() else None
+        print(f"Verifying the pinned month-2026-12 release index and assets in {cache_dir}")
+        verification = FR.verify_release(
+            cache_dir,
+            index_path=Path(args.release_index) if args.release_index else None,
+            download_missing=True,
+            verify_bigfiles=not args.no_verify_bigfiles,
+        )
+        manifest = json.loads((cache_dir / "manifest.json").read_text(encoding="utf-8"))
+        validate_manifest(manifest)
+        print(
+            f"Pinned release OK: {len(manifest['datasets'])} datasets, {manifest['dataset_file_count']} Parquet files, "
+            f"{manifest['rows']:,} rows; bigfiles verified {verification.get('bigfiles_files')} files / {verification.get('bigfiles_rows'):,} rows"
+        )
+        result = FR.build_full_release(
+            out_dir=out_dir,
+            cache_dir=cache_dir,
+            release_verification=verification,
+            old_overview=old_overview,
+        )
+        # Regenerate the per-source pages from the same pinned release and extracted snapshot.
+        report = json.loads((cache_dir / "report.json").read_text(encoding="utf-8"))
+        dataset_files = {
+            entry["path"]: cache_dir / "tidy" / str(entry["path"]).replace("data/tidy/", "")
+            for entry in manifest.get("dataset_files") or []
+        }
+        builders = {
+            "ukhsa": lambda: build_ukhsa(manifest, dataset_files),
+            "fingertips": lambda: build_fingertips(manifest, dataset_files),
+            "ons": lambda: build_ons(manifest, dataset_files),
+            "nhsbsa": lambda: build_nhsbsa(manifest, dataset_files),
+            "nhs-england": lambda: build_nhs_england(manifest),
+            "nhs-digital": lambda: build_nhs_digital(manifest, report),
+        }
+        out_dir.mkdir(parents=True, exist_ok=True)
+        for name, builder in builders.items():
+            payload = _clean(builder())
+            (out_dir / f"{name}.json").write_text(
+                json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+            )
+        for name in ["overview", "release", "provider-tables", *builders]:
+            candidate = out_dir / f"{name}.json"
+            if candidate.exists():
+                print(f"Wrote {name}.json ({candidate.stat().st_size:,} bytes)")
+        print(
+            f"Full release built: {result['datasets']:,} datasets, {result['rows']:,} rows, "
+            f"{result['tables']} provider tables, {result['points']:,} provider points in {result['elapsed_seconds']}s"
+        )
+        return 0
 
     try:
         manifest = _read_manifest(args.manifest)
