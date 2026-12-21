@@ -84,7 +84,6 @@ export const ALL_NAV_GROUPS: readonly NavGroup[] = [
       ['Systems', '/systems'],
       ['Exception queue', '/exceptions'],
       ['Are two measures linked? (Coupling)', '/coupling'],
-      ['Escalation and corridor care', '/escalation'],
       ['Signals', '/signals'],
       ['Flow chain', '/flowchain'],
       ['Capacity', '/capacity'],

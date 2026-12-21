@@ -534,6 +534,13 @@ export function TrustPage({ code: given }: { code?: string } = {}) {
     return query ? `?${query}` : '';
   };
   const activeSection = sectionLinks.some(([id]) => id === sectionParam) ? sectionParam : 'summary';
+  const summaryLinkLabel = (section: string, itemLabel: string) => {
+    const sectionLabel = sectionLinks.find(([id]) => id === section)?.[1] ?? section;
+    if (section === 'flow') {
+      return `See ${itemLabel} in ${sectionLabel.toLowerCase()} →`;
+    }
+    return `See ${sectionLabel.charAt(0).toLowerCase()}${sectionLabel.slice(1)} →`;
+  };
 
   return (
     <div className="container page trust-page">
@@ -619,7 +626,7 @@ export function TrustPage({ code: given }: { code?: string } = {}) {
               <p className="fine">{item.period}</p>
               <p className="fine trust-summary-trend">{item.trend}</p>
               <Link className="fine" to={{ search: sectionSearch(item.section) }}>
-                See {sectionLinks.find(([id]) => id === item.section)?.[1] ?? item.section} ↓
+                {summaryLinkLabel(item.section, item.label)}
               </Link>
             </article>
           ))}

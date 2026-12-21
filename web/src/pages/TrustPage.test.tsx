@@ -324,4 +324,25 @@ describe('TrustPage insight additions', () => {
     expect(within(card).getByText('Not held')).toBeVisible();
     expect(within(card).getByText(/not loaded in this build/)).toBeVisible();
   });
+
+  it('gives every summary card a different section link name', async () => {
+    renderPage();
+    const summary = await screen.findByRole('region', { name: 'Summary' });
+    const names = within(summary)
+      .getAllByRole('link')
+      .map((link) => (link.textContent ?? '').replace(/\s+/g, ' ').trim());
+    expect(names).toHaveLength(7);
+    expect(new Set(names).size).toBe(7);
+    expect(names).toEqual(
+      expect.arrayContaining([
+        'See pressure →',
+        'See A&E within 4 hours in flow and waiting →',
+        'See A&E waits over 12 hours in flow and waiting →',
+        'See Elective wait over 18 weeks in flow and waiting →',
+        'See Cancer 62-day standard in flow and waiting →',
+        'See capacity →',
+        'See every figure we hold →',
+      ]),
+    );
+  });
 });

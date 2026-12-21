@@ -124,6 +124,10 @@ export const CHANGELOG: ChangelogEntry[] = [
     version: '1.29',
     text: 'Performance for the widest metric pages: One metric across every provider shows 50 holders per page with Previous/Next, jump-to-page and search over holder name, ODS code, ICB and region; not-mapped and unplaced provider lists reveal one page at a time; Download CSV builds the full holder set from loaded data on click; the clustered map loads when scrolled into view and builds popups on tap; the trust page paginates Every figure we hold in pages of 10 measures and long site tables in pages of 50 sites, with the sites CSV built from the full loaded list. At 390px cqc_overall opens in under a second with about 2,000 DOM nodes, and every one of the 199 curated metrics and the trust page stay under 5,000 nodes.',
   },
+  {
+    version: '1.30',
+    text: 'Round-2 small fixes: each trust summary card has its own section link label so the four flow cards no longer share one name, the sitemap lists What happens if? (Simulate) once at /simulate instead of also listing /escalation, and the header version chip is plain non-focusable text with the app version and build. All figures, sources, periods, counts and caveats are unchanged.',
+  },
 ];
 
 export function buildDateLabel(iso: string): string {

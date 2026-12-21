@@ -5,31 +5,28 @@ import { VersionBadge } from './VersionBadge';
 import { APP_BUILD_DATE, APP_COMMIT, APP_VERSION, CHANGELOG } from '../lib/version';
 
 describe('VersionBadge', () => {
-  it('shows the version read from package.json', () => {
+  it('shows the version and build as plain text, not a control', () => {
     expect(APP_VERSION).toBe(pkg.version);
     expect(APP_COMMIT).not.toBe('');
     expect(APP_BUILD_DATE).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     expect(CHANGELOG.at(-1)?.version).toBe(pkg.version.replace(/\.0$/, ''));
 
     render(<VersionBadge />);
-    const button = screen.getByRole('button', {
-      name: new RegExp(`^v${pkg.version.replaceAll('.', '\\.')} `),
-    });
-    expect(button).toHaveTextContent(`v${pkg.version}`);
-  });
+    const chip = screen.getByText(`v${pkg.version}`).closest('.version-badge') as HTMLElement;
+    expect(chip).not.toBeNull();
+    expect(chip.tagName).toBe('SPAN');
+    expect(chip).toHaveTextContent(`v${pkg.version}`);
+    expect(chip).toHaveTextContent(APP_COMMIT);
+    expect(chip).not.toHaveAttribute('role');
+    expect(chip).not.toHaveAttribute('tabindex');
+    expect(chip).not.toHaveAttribute('aria-haspopup');
+    expect(chip).not.toHaveAttribute('aria-expanded');
+    expect(screen.queryByRole('button')).not.toBeInTheDocument();
 
-  it('opens the version panel with commit, build date and changelog', () => {
-    render(<VersionBadge />);
-    fireEvent.click(
-      screen.getByRole('button', {
-        name: new RegExp(`^v${pkg.version.replaceAll('.', '\\.')} `),
-      }),
-    );
+    fireEvent.click(chip);
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
 
-    const panel = screen.getByRole('dialog');
-    expect(panel).toHaveTextContent(`v${pkg.version}`);
-    expect(panel).toHaveTextContent(APP_COMMIT);
-    expect(panel).toHaveTextContent('The first published atlas.');
-    expect(panel).toHaveTextContent('The five-step diagnostic workflow.');
+    chip.focus();
+    expect(document.activeElement).not.toBe(chip);
   });
 });
