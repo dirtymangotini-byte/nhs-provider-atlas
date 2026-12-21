@@ -4,6 +4,7 @@ import { fetchManifest } from '../api/client';
 import {
   citationText,
   downloadText,
+  evidenceCsv,
   evidenceHtml,
   evidencePayload,
   figureSlug,
@@ -173,7 +174,7 @@ export function EvidenceButton({
 
             {figure.note && <p className="fine">{figure.note}</p>}
             <p className="fine" id={noteId}>
-              A missing value is not held. The atlas does not infer it. The JSON records the
+              A missing value is not held. The atlas does not infer it. The JSON and CSV record the
               source, period and build metadata.
             </p>
 
@@ -190,6 +191,20 @@ export function EvidenceButton({
                 }}
               >
                 Download JSON
+              </button>
+              <button
+                type="button"
+                className="pc-button secondary"
+                onClick={() => {
+                  downloadText(
+                    `${figureSlug(figure)}-evidence.csv`,
+                    evidenceCsv(figure, atlas),
+                    'text/csv;charset=utf-8',
+                  );
+                  setStatus('CSV downloaded.');
+                }}
+              >
+                Download CSV
               </button>
               <button
                 type="button"

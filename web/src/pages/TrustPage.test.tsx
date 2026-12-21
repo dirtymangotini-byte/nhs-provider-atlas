@@ -2,7 +2,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { render, screen, within } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { TrustDetail } from '../api/types';
+import type { TrustDetail, TrustSite } from '../api/types';
 import {
   fetchEstate,
   fetchFinanceAccounts,
@@ -245,12 +245,37 @@ const detail: TrustDetail = {
   },
   not_held: [
     {
+      key: 'emergency_share',
+      label: 'Emergency admissions as a share of all admissions',
+      why: 'We hold emergency admissions, but not all admissions.',
+    },
+    {
       key: 'left_without_seen',
       label: 'Patients who left without being seen',
       why: 'The A&E work area publishes this count; it is not loaded in this build.',
     },
   ],
 };
+
+function makeSite(overrides: Partial<TrustSite> = {}): TrustSite {
+  return {
+    id: 1,
+    code: 'R0A01',
+    name: 'Test Hospital',
+    type: 'hospital',
+    type_label: 'Hospital',
+    address: [],
+    town: null,
+    postcode: null,
+    cqc_matched: false,
+    rating: null,
+    rating_date: null,
+    cqc_url: null,
+    shared: false,
+    other_trusts: [],
+    ...overrides,
+  };
+}
 
 function renderPage() {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
@@ -323,6 +348,69 @@ describe('TrustPage insight additions', () => {
     const card = await screen.findByLabelText('Patients who left without being seen');
     expect(within(card).getByText('Not held')).toBeVisible();
     expect(within(card).getByText(/not loaded in this build/)).toBeVisible();
+  });
+
+  it('links each not-held card to the named official source', async () => {
+    renderPage();
+    const left = await screen.findByLabelText('Patients who left without being seen');
+    expect(
+      within(left).getByRole('link', { name: /Provisional Accident and Emergency Quality Indicators/ }),
+    ).toHaveAttribute(
+      'href',
+      'https://digital.nhs.uk/data-and-information/publications/statistical/provisional-accident-and-emergency-quality-indicators-for-england/october-2026-by-provider',
+    );
+    const emergency = screen.getByLabelText('Emergency admissions as a share of all admissions');
+    expect(
+      within(emergency).getByRole('link', { name: /Hospital Episode Statistics admitted patient care/ }),
+    ).toHaveAttribute(
+      'href',
+      'https://digital.nhs.uk/data-and-information/publications/statistical/hospital-admitted-patient-care-activity',
+    );
+  });
+
+  it('summarises matched CQC location ratings without inventing a trust rating', async () => {
+    vi.mocked(fetchTrust).mockResolvedValue({
+      ...detail,
+      sites: [
+        makeSite({ id: 1, cqc_matched: true, rating: 'Outstanding', rating_date: '2026-01-10' }),
+        makeSite({ id: 2, cqc_matched: true, rating: 'Good', rating_date: '2026-03-15' }),
+        makeSite({ id: 3, cqc_matched: true, rating: 'Good' }),
+        makeSite({ id: 4, cqc_matched: true, rating: 'Requires improvement' }),
+        makeSite({ id: 5, cqc_matched: true, rating: 'Inadequate' }),
+        makeSite({ id: 6, cqc_matched: false, rating: 'Good' }),
+      ],
+    });
+    renderPage();
+    const panel = await screen.findByLabelText('CQC location rating summary');
+    expect(
+      within(panel).getByText('5 of 6 sites have a matching CQC location rating by ODS site code.'),
+    ).toBeVisible();
+    expect(within(panel).getByText('Outstanding').nextElementSibling).toHaveTextContent('1');
+    expect(within(panel).getByText('Good').nextElementSibling).toHaveTextContent('2');
+    expect(within(panel).getByText('Requires improvement').nextElementSibling).toHaveTextContent(
+      '1',
+    );
+    expect(within(panel).getByText('Inadequate').nextElementSibling).toHaveTextContent('1');
+    expect(within(panel).getByText('Other or not rated').nextElementSibling).toHaveTextContent('0');
+    expect(within(panel).getByText(/not a trust rating/)).toBeVisible();
+    expect(within(panel).getByText(/Only sites whose ODS site code matches/)).toBeVisible();
+    expect(within(panel).getByText(/Latest matched rating date/)).toBeVisible();
+  });
+
+  it('says plainly when no trust site matches a CQC location', async () => {
+    vi.mocked(fetchTrust).mockResolvedValue({
+      ...detail,
+      sites: [makeSite({ id: 1 }), makeSite({ id: 2 })],
+    });
+    renderPage();
+    const panel = await screen.findByLabelText('CQC location rating summary');
+    expect(
+      within(panel).getByText(
+        '0 of 2 sites match a CQC location by ODS site code. CQC rates locations, not the trust, so no rating mix is shown.',
+      ),
+    ).toBeVisible();
+    expect(within(panel).queryByText('Outstanding')).not.toBeInTheDocument();
+    expect(within(panel).getByText(/not a trust rating/)).toBeVisible();
   });
 
   it('gives every summary card a different section link name', async () => {

@@ -4,6 +4,12 @@ import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { SiteIndex, Sources } from '../api/types';
 import { fetchSiteIndex, fetchSources } from '../api/client';
+import {
+  buildHealthRows,
+  publishedCoverageFor,
+  publishedCoverageText,
+  summarisePublishedCoverage,
+} from '../lib/sourceHealth';
 import { SourceHealthPage } from './SourceHealthPage';
 
 vi.mock('../api/client', () => ({
@@ -52,6 +58,19 @@ const sources: Sources = {
       latest: '',
       last_refresh: '',
       reason: 'No current open return was found.',
+    },
+    {
+      dataset: 'vte',
+      title: 'Venous thromboembolism (VTE) risk assessment',
+      page_url: 'https://example.nhs.uk/vte',
+      status: 'not ingested',
+      level: '',
+      cadence: '',
+      trusts: 0,
+      facts: 0,
+      latest: '',
+      last_refresh: '',
+      reason: 'No parser and no joinable trust-level file in this build.',
     },
   ],
   measures: [],
@@ -111,16 +130,54 @@ describe('SourceHealthPage', () => {
       await screen.findByRole('heading', { name: 'Is each publication current, late or absent?' }),
     ).toBeVisible();
     expect(screen.getByText(/publication check, not a live feed/)).toBeVisible();
+    expect(screen.getByText(/3 work areas are not ingested: 2 have no parser and 1 were rejected/)).toBeVisible();
     const table = screen.getByRole('table');
     expect(within(table).getByText('Stale')).toBeVisible();
-    expect(within(table).getByText('No parser')).toBeVisible();
+    expect(within(table).getAllByText('No parser').length).toBeGreaterThan(0);
     expect(within(table).getByText('Rejected')).toBeVisible();
+  });
+
+  it('shows a published data crosswalk note and keeps the legacy status', async () => {
+    renderPage();
+    const link = await screen.findByRole('link', {
+      name: /Venous thromboembolism \(VTE\): 186 metrics, 118 providers/,
+    });
+    expect(link).toHaveAttribute(
+      'href',
+      '/data/metric?metric=nhs-england-vte__venous-thromboembolism-vte-total-admissions-icb-name-nhs-north-east-and',
+    );
+    expect(screen.getByText(/Also in published data/)).toBeVisible();
+    expect(screen.getByText(/have related rows in the published/)).toBeVisible();
+  });
+
+  it('maps only exact published coverage without inventing a parser', () => {
+    expect(publishedCoverageFor('vte')?.kind).toBe('provider-table');
+    expect(publishedCoverageFor('vte')?.route).toContain('/data/metric?metric=nhs-england-vte');
+    expect(publishedCoverageFor('covid-19-deaths')).toMatchObject({
+      kind: 'catalogue',
+      route: '/published',
+      datasets: 2,
+      rows: 314898,
+    });
+    expect(publishedCoverageText(publishedCoverageFor('covid-19-deaths')!)).toContain(
+      'Catalogue only: 2 datasets, 314,898 rows',
+    );
+    expect(publishedCoverageFor('dental')).toBeNull();
+    const rows = buildHealthRows(sources, index.freshness);
+    expect(rows.find((row) => row.dataset === 'vte')?.status).toBe('No parser');
+    const summary = summarisePublishedCoverage(rows);
+    expect(summary.unparsedAreas).toBe(3);
+    expect(summary.withPublished).toBe(1);
+    expect(summary.providerTables).toBe(1);
+    expect(summary.catalogueOnly).toBe(0);
+    expect(summary.withoutPublished).toBe(2);
+    expect(summary.unmatchedRejected).toBe(1);
   });
 
   it('filters by status and search text', async () => {
     renderPage();
     const table = await screen.findByRole('table');
-    expect(within(table).getAllByRole('row')).toHaveLength(4);
+    expect(within(table).getAllByRole('row')).toHaveLength(5);
 
     fireEvent.change(screen.getByLabelText('Search title or reason'), {
       target: { value: 'dental' },

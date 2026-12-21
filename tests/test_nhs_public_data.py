@@ -635,6 +635,11 @@ def test_nhs_digital_builder_keeps_full_rows_mirror_licence_and_gaps(tmp_path: P
     assert any("now downloads through Playwright and parses" in note for note in payload["notes"])
     assert any("0 files and 0 pages were blocked" in note for note in payload["notes"])
     assert any("file guard is 1,024 MB" in note for note in payload["notes"])
+    assert any(
+        "Empty items are counted separately: 1 file with no numeric values plus "
+        "1 series with no data files, giving 2 empty items in total." in note
+        for note in payload["notes"]
+    )
     assert payload["gaps"]["blocked"] == []
     assert payload["gaps"]["oversize"] == []
     assert len(payload["gaps"]["empty_no_numeric"]) == 1

@@ -83,6 +83,7 @@ import { StatisticsPage } from './pages/StatisticsPage';
 import { StandardsPage } from './pages/StandardsPage';
 import { StylePage } from './pages/StylePage';
 import { SitemapPage } from './pages/SitemapPage';
+import { SearchPage } from './pages/SearchPage';
 import { TrustDomainsPage } from './pages/TrustDomainsPage';
 import { TrustSignalPage } from './pages/TrustSignalPage';
 import { TrustPage } from './pages/TrustPage';
@@ -133,6 +134,7 @@ export function App() {
         <Route path="hub" element={<HubPage />} />
         <Route path="about" element={<AboutPage />} />
         <Route path="sitemap" element={<SitemapPage />} />
+        <Route path="search" element={<SearchPage />} />
         <Route path="atlas" element={<AtlasPage />} />
         <Route path="explore" element={<ExplorePage />} />
         <Route path="providers" element={<ProviderPage />} />

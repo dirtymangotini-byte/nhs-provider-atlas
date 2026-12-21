@@ -85,7 +85,7 @@ verifies every cached file on each run, so a changed file is downloaded again.
 | `#/published/ons` | ONS healthy life expectancy by area, older local authority life expectancy, weekly deaths by region and suicides. |
 | `#/published/nhsbsa` | NHSBSA hospital prescribing by trust joined to the atlas trust directory, community pharmacy items by ICB, and pharmacy flu vaccine doses by region. |
 | `#/published/nhs-england` | The NHS England work areas, rows and files held by Part 1, with links to the existing atlas pages. |
-| `#/published/nhs-digital` | NHS Digital: 167,050,768 rows across 137 datasets and 20 series (19 with rows, 1 empty). There is no source row cap and no per-file row cap. All 137 files were parsed in full: 133 produced rows and 4 are empty metadata or reference files. The formerly blocked `CSV data pack 2023-24 (V2).zip` (23,100,557 bytes) downloads through Playwright and parses in full (9,801,578 rows). The file guard is 1,024 MB. Shows the discovery mirror note, OGL licence, large files, fetch date and remaining gaps. |
+| `#/published/nhs-digital` | NHS Digital: 167,050,768 rows across 137 datasets and 20 series (19 with rows, 1 empty). There is no source row cap and no per-file row cap. All 137 files were parsed in full: 133 produced rows and 4 files have no numeric values (metadata or reference files). One separate series, A&E Attendances and Emergency Admissions, has no data files on its NHS Digital edition page. Empty items are counted separately: 4 empty files plus 1 empty series, giving 5 empty items in total, not 5 missing files. The formerly blocked `CSV data pack 2023-24 (V2).zip` (23,100,557 bytes) downloads through Playwright and parses in full (9,801,578 rows). The file guard is 1,024 MB. Shows the discovery mirror note, OGL licence, large files, fetch date and remaining gaps. |
 
 Every figure carries its period, source URL and fetch date. An older period is
 marked with an "Older period" label. A missing row says "not held"; it is never
@@ -137,9 +137,12 @@ unchanged.
 
 1. Restores the Parquet cache with `actions/cache`.
 2. Runs the loader against the current manifest.
-3. Commits `samples/public/data/nhs-public/` to `main` only when a file changed,
+3. Runs `python scripts/check_release_integrity.py` against the report, manifest
+   and built JSON. It fails if counts disagree, including empty files and empty
+   series.
+4. Commits `samples/public/data/nhs-public/` to `main` only when a file changed,
    and starts the Pages workflow with `gh workflow run pages.yml`.
-4. When the loader stops (including a manifest or report schema change), it
+5. When the loader stops (including a manifest or report schema change), it
    writes the error to the job summary, opens or comments on an issue titled
    "Published data refresh failed", prints a `::error::` line and fails the job.
    The previously committed site files stay unchanged.
@@ -148,9 +151,9 @@ unchanged.
 
 - **Row cap removed:** the pipeline has no source row cap and no per-file row
   cap. The report records 0 capped files and 0 capped sources. All 137 NHS
-  Digital files were parsed in full; 133 produced rows and 4 are empty metadata
-  or reference files. The 167,050,768 NHS Digital rows are the full parsed
-  total.
+  Digital files were parsed in full; 133 produced rows and 4 files have no
+  numeric values (metadata or reference files). The 167,050,768 NHS Digital
+  rows are the full parsed total.
 - **Invalid XML workbook closed:** `CYPED-Publication-Q4-2022-23-Provider-SubICB-new-codes-V2-1.xlsx`
   now parses (2,353 rows, 13 metrics). The run records 0 failed files. A 0 in the
   report summary is shown as 0, not as an old gap.
@@ -175,7 +178,10 @@ unchanged.
   snapshot). The NHS Digital edition page has no CSV, XLSX, XLS, ODS or ZIP
   data files.
 - **No numeric values:** 4 NHS Digital files have no numeric values. They are
-  genuinely empty at source, not fetch failures.
+  genuinely empty at source, not fetch failures. Separately, 1 NHS Digital
+  series (A&E Attendances and Emergency Admissions) has no data files on its
+  edition page. That is 4 empty files plus 1 empty series, or 5 empty items in
+  total; files and series are counted separately, and no file is missing.
 - **Other sources still use a 50 MB guard:** the ONS mid-year population CSV
   (68,413,226 bytes) is skipped. 83 NHSBSA resources are over the guard across
   NHS Dental Statistics England 2025/26 (9), Prescription Cost Analysis annual

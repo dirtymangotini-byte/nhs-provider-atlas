@@ -60,6 +60,14 @@ jobs:
             echo "::error::Published data loader failed with exit code $code."
           fi
 
+      - name: Check release integrity against the built files
+        if: steps.load.outputs.exit_code == '0'
+        run: |
+          python scripts/check_release_integrity.py \
+            --report data/cache/npd-full/report.json \
+            --manifest data/cache/npd-full/manifest.json \
+            --public samples/public/data/nhs-public
+
       - name: Add the run report to the job summary
         if: always()
         run: |

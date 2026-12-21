@@ -10,6 +10,7 @@ import type {
 import { ExternalLink, NoFStat, RuleBlock, SourceNote } from '../components/NoFPublishedBits';
 import { NoFError, NoFLoading, NoFPage } from '../components/NoFPublishedNav';
 import { shortQuarter } from '../lib/nofPublished';
+import { groupDerivationGaps, unlockGuidance } from '../lib/nofVerification';
 
 const CATEGORY_ORDER: NoFPublishedVerificationCategory[] = [
   'derived_matched',
@@ -69,15 +70,18 @@ export function NoFVerificationPage() {
   const counts = summary.categories;
   const breakdown = summary.breakdown;
   const needle = search.trim().toLowerCase();
+  const gapGroups = groupDerivationGaps(verification.derivation_gaps);
   const shown = verification.metrics.filter((metric) => {
     if (category !== 'all' && metric.category !== category) return false;
     if (kind !== 'all' && metric.kind !== kind) return false;
     if (!needle) return true;
+    const guidance = unlockGuidance(metric);
     return (
       metric.code.toLowerCase().includes(needle) ||
       metric.description.toLowerCase().includes(needle) ||
       metric.domain.toLowerCase().includes(needle) ||
-      metric.reason.toLowerCase().includes(needle)
+      metric.reason.toLowerCase().includes(needle) ||
+      guidance.text.toLowerCase().includes(needle)
     );
   });
 
@@ -148,6 +152,41 @@ export function NoFVerificationPage() {
           {summary.derived_source ?? 'not recorded'} is kept separate from published source {summary.published_source ?? 'not recorded'}.
           Method manual: <ExternalLink href={verification.method_manual_url}>NHS Oversight Framework 2026/27 methodology manual</ExternalLink>.
         </p>
+      </section>
+
+      <section className="nofp-panel" aria-labelledby="nofp-unlock-title">
+        <h2 id="nofp-unlock-title">What would unlock the remaining codes</h2>
+        <p className="nofp-note">
+          Each missing piece has one next step. None of these steps changes a code to verified until a
+          same-trust, same-period comparison is run. Any scoring rule held today is a 2025/26 rule, not a 2026/27 rule.
+        </p>
+        <ul className="nofp-bullets">
+          <li>
+            <strong>{counts.unbuilt_missing_input} base codes need a missing input.</strong> Load the input named
+            in each reason, then derive and compare it. See the{' '}
+            <Link to="/gaps">data gap register</Link>.
+          </li>
+          <li>
+            <strong>{counts.unverified_input_or_period} base codes need a matching period or definition.</strong>{' '}
+            Load the same reporting month and definition, then compare again. Check{' '}
+            <Link to="/freshness">dataset freshness</Link> and the{' '}
+            <Link to="/published">published data catalogue</Link>.
+          </li>
+          <li>
+            <strong>{counts.score_rule_unverified} score codes need the 2026/27 technical metric specification.</strong>{' '}
+            Publish or locate that specification, then rebuild each score from its base code. Existing 2025/26 rules are
+            not a substitute. See <Link to="/nof/reference">thresholds and sources</Link>.
+          </li>
+          <li>
+            <strong>{counts.summary_transform} domain or summary outputs</strong> follow from verified base
+            measures and scores once their inputs are verified. No new source input is needed for the output itself.
+            See <Link to="/nof/reference">thresholds and sources</Link>.
+          </li>
+          <li>
+            <strong>{counts.derived_matched} codes are already derived and matched.</strong> No action is needed for
+            those codes.
+          </li>
+        </ul>
       </section>
 
       <section className="nofp-section" aria-labelledby="nofp-derived-detail-title">
@@ -310,11 +349,13 @@ export function NoFVerificationPage() {
                   <th scope="col">Kind</th>
                   <th scope="col">Status</th>
                   <th scope="col">Evidence or reason</th>
+                  <th scope="col">What would unlock it</th>
                 </tr>
               </thead>
               <tbody>
                 {shown.map((metric) => {
                   const meta = index.metrics.find((item) => item.code === metric.code);
+                  const guidance = unlockGuidance(metric);
                   return (
                     <tr key={metric.code}>
                       <th scope="row" className="nofp-code-cell">
@@ -350,6 +391,21 @@ export function NoFVerificationPage() {
                           </span>
                         ) : null}
                         {meta?.rule ? <RuleBlock rule={meta.rule} compact /> : null}
+                      </td>
+                      <td>
+                        <span className="nofp-reason">
+                          <strong>What would unlock it:</strong> {guidance.text}
+                        </span>
+                        {guidance.links.length > 0 ? (
+                          <span className="nofp-sub">
+                            {guidance.links.map((link, position) => (
+                              <span key={link.to}>
+                                {position > 0 ? ' · ' : ''}
+                                <Link to={link.to}>{link.label}</Link>
+                              </span>
+                            ))}
+                          </span>
+                        ) : null}
                       </td>
                     </tr>
                   );
@@ -402,6 +458,13 @@ export function NoFVerificationPage() {
                     <td>{measure.metric_ids.length > 0 ? measure.metric_ids.join(', ') : '—'}</td>
                     <td>
                       <span className="nofp-reason">{measure.reason}</span>
+                      <span className="nofp-sub">
+                        <strong>What would unlock it:</strong>{' '}
+                        {measure.status === 'derived'
+                          ? 'No action: this measure is already derived.'
+                          : 'Load or align the input named in the reason, then derive and compare the measure.'}{' '}
+                        {measure.status === 'derived' ? null : <Link to="/gaps">Data gap register</Link>}
+                      </span>
                     </td>
                   </tr>
                 ))}
@@ -414,6 +477,26 @@ export function NoFVerificationPage() {
             <summary>
               <h2>Derivation gaps recorded by the pipeline ({verification.derivation_gaps.length})</h2>
             </summary>
+            <div aria-label="Derivation gaps grouped by missing input">
+              <h3>Grouped by missing input ({gapGroups.length})</h3>
+              <ul className="nofp-bullets">
+                {gapGroups.map((group) => (
+                  <li key={group.key}>
+                    <strong>{group.metricId}</strong>: {group.label} — {group.count}{' '}
+                    {group.count === 1 ? 'gap' : 'gaps'} across {group.quarters.length}{' '}
+                    {group.quarters.length === 1 ? 'quarter' : 'quarters'}
+                    {group.quarters.length > 0 ? ` (${group.quarters.map(shortQuarter).join(', ')})` : ''}.{' '}
+                    {group.links.map((link, position) => (
+                      <span key={link.to}>
+                        {position > 0 ? ' · ' : ''}
+                        <Link to={link.to}>{link.label}</Link>
+                      </span>
+                    ))}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <h3>All recorded gaps ({verification.derivation_gaps.length})</h3>
             <ul className="nofp-bullets">
               {verification.derivation_gaps.map((gap, position) => {
                 const item = gap as Record<string, unknown>;

@@ -7,6 +7,7 @@ import { PRIMARY_NAV_GROUPS } from '../lib/navigation';
 import { readScope, withScope } from '../lib/scope';
 import { APP_BUILD_DATE, APP_COMMIT, APP_VERSION, buildDateLabel } from '../lib/version';
 import { AutoCsv } from './AutoCsv';
+import { FreshnessNotice } from './FreshnessNotice';
 import { ScopeBar } from './ScopeBar';
 import { VersionBadge } from './VersionBadge';
 
@@ -98,6 +99,7 @@ export function Layout() {
         </nav>
 
         <nav className="header-shortcuts" aria-label="Quick links">
+          <NavLink to="/search">Search</NavLink>
           <NavLink to={withScope('/finance', scope)}>Finance</NavLink>
           <NavLink to={withScope('/workforce', scope)}>Workforce</NavLink>
           <NavLink
@@ -118,6 +120,7 @@ export function Layout() {
       </header>
 
       <ScopeBar />
+      <FreshnessNotice />
 
       <main id="main" tabIndex={-1}>
         <Outlet />
@@ -135,6 +138,7 @@ export function Layout() {
           . Basemap &copy; OpenStreetMap contributors.
         </p>
         <p className="fine">
+          <NavLink to="/search">Search</NavLink> ·{' '}
           <NavLink to="/docs">Docs</NavLink> · <NavLink to="/manifest">Manifest</NavLink> ·{' '}
           <NavLink to="/my-views">My views</NavLink> · <NavLink to="/watchlist">Watchlist</NavLink>{' '}
           · <NavLink to="/offline">Offline</NavLink> ·{' '}

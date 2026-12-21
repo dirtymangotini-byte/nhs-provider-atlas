@@ -2,7 +2,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ManifestPayload } from '../api/types';
-import { citationText, evidencePayload } from '../lib/evidence';
+import { citationText, evidenceCsv, evidencePayload } from '../lib/evidence';
 import { EvidenceButton } from './EvidenceButton';
 
 vi.mock('../api/client', () => ({
@@ -67,6 +67,27 @@ describe('evidence helpers', () => {
     expect(citationText(payload.figure, payload.atlas)).toContain('91.2 %');
     expect(citationText(payload.figure, payload.atlas)).toContain('https://example.test/ae');
   });
+
+  it('builds a one-figure CSV with source, period and build metadata', () => {
+    const csv = evidenceCsv(
+      {
+        id: 'ae_4h',
+        name: 'A&E within four hours, "Type 1"',
+        value: 91.2,
+        unit: '%',
+        period: '2026-10',
+        source: 'NHS England A&E attendances',
+        sourceUrl: 'https://example.test/ae',
+        note: 'Published monthly.',
+      },
+      manifest.atlas,
+    );
+    expect(csv).toContain('field,value');
+    expect(csv).toContain('name,"A&E within four hours, ""Type 1"""');
+    expect(csv).toContain('source_url,https://example.test/ae');
+    expect(csv).toContain('atlas_commit,abc1234');
+    expect(csv).toContain('missing_value_note,');
+  });
 });
 
 describe('EvidenceButton', () => {
@@ -85,6 +106,7 @@ describe('EvidenceButton', () => {
     expect(dialog).toHaveTextContent('Open the source');
     expect(dialog).toHaveTextContent('A missing value is not held');
     expect(screen.getByRole('button', { name: 'Download JSON' })).toBeVisible();
+    expect(screen.getByRole('button', { name: 'Download CSV' })).toBeVisible();
     expect(screen.getByRole('button', { name: 'Copy citation' })).toBeVisible();
   });
 

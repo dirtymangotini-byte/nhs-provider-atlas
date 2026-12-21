@@ -2444,7 +2444,7 @@ def build_nhs_digital(
         if file_count:
             detail = (
                 f" All {file_count:,} NHS Digital files were parsed in full: {ok_count:,} "
-                f"produced rows and {empty_count:,} are empty metadata or reference files."
+                f"produced rows and {empty_count:,} have no numeric values (metadata or reference files)."
             )
         notes.append(
             "The row cap is removed: there is no source row cap and no per-file row cap."
@@ -2492,6 +2492,26 @@ def build_nhs_digital(
         notes.append(
             f"{len(empty_no_numeric):,} NHS Digital files have no numeric values. They are "
             "genuinely empty at source, not fetch failures."
+        )
+    if empty_no_numeric or series_empty:
+        parts: list[str] = []
+        if empty_no_numeric:
+            count = len(empty_no_numeric)
+            parts.append(f"{count:,} {'file' if count == 1 else 'files'} with no numeric values")
+        if series_empty:
+            count = len(series_empty)
+            no_files = sum(1 for item in series_empty if int(item.get("files_found") or 0) == 0)
+            if no_files == count:
+                parts.append(f"{count:,} series with no data files")
+            else:
+                parts.append(
+                    f"{count:,} series with no rows ({no_files:,} with no data files)"
+                )
+        total_empty = len(empty_no_numeric) + len(series_empty)
+        notes.append(
+            "Empty items are counted separately: "
+            + " plus ".join(parts)
+            + f", giving {total_empty:,} empty items in total."
         )
     if license_name != "not held":
         notes.append(f"NHS Digital data is published under the {license_name}.")

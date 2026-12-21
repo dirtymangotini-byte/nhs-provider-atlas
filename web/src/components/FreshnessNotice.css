@@ -1,0 +1,23 @@
+.scope-alert {
+  padding: 6px var(--gutter);
+  background: #fff4d6;
+  color: #4a3600;
+  border-bottom: 1px solid #d9b85c;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.scope-alert a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+@media (forced-colors: active) {
+  .scope-alert {
+    border-bottom: 1px solid CanvasText;
+  }
+  .scope-alert a {
+    color: LinkText;
+  }
+}

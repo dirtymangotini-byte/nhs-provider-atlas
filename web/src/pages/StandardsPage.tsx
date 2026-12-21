@@ -297,9 +297,11 @@ export function StandardsPage() {
       )}
 
       <p className="fine std-skipped">
-        RTT waiting list per 1,000 residents is not shown. The site holds no population figures by
-        trust, and a guessed denominator would mislead. The 12-hour rate uses A&amp;E attendances,
-        which the data does hold.
+        RTT waiting list per 1,000 residents is not used as a standard here. Trust pages show that
+        rate with its published population source on the{' '}
+        <Link to="/catchments">catchments and local need page</Link>. The rate divides the whole
+        trust waiting list by the catchment population, so it is not a waiting-list prevalence
+        rate. The 12-hour rate uses A&amp;E attendances, which the data does hold.
       </p>
 
       {!index.data && <p className="lede">Loading the trust list…</p>}

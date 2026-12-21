@@ -72,7 +72,7 @@ export function PublishedNhsDigitalPage() {
           <span className="mono">nhs-public-data</span> pipeline. This run holds{' '}
           {formatCount(source.rows)} rows across {formatCount(source.datasets)} datasets and{' '}
           {formatCount(source.series_total)} series ({formatCount(source.series_with_rows)} with
-          rows, {formatCount(source.series_empty)} empty). The row cap is removed: there is no
+          rows, {formatCount(source.series_empty)} empty series with no data files). The row cap is removed: there is no
           source row cap and no per-file row cap, so every file is parsed in full. Every figure
           keeps its source link, fetch date and licence.
         </p>
@@ -107,8 +107,9 @@ export function PublishedNhsDigitalPage() {
             <b>{formatCount(source.series_total)}</b>
             <span>Series</span>
             <small>
-              {formatCount(source.series_with_rows)} with rows, {formatCount(source.series_empty)}{' '}
-              empty
+              {`${formatCount(source.series_with_rows)} with rows, ${formatCount(source.series_empty)} empty${
+                source.series_empty > 0 ? ' (no data files)' : ''
+              }`}
             </small>
           </div>
           <div className="published-card">
@@ -248,6 +249,17 @@ export function PublishedNhsDigitalPage() {
                 parsed, but hold only metadata, notes or text with no numeric metric columns. They
                 are listed under gaps and in the dataset table below.
               </p>
+              {seriesEmpty.length > 0 && (
+                <p>
+                  <strong>Separate count:</strong> {formatCount(seriesEmpty.length)} series{' '}
+                  {seriesEmpty.length === 1 ? 'has' : 'have'} no data files on{' '}
+                  {seriesEmpty.length === 1 ? 'its' : 'their'} NHS Digital edition page. That is{' '}
+                  {formatCount(emptyNoNumeric.length)} empty files plus{' '}
+                  {formatCount(seriesEmpty.length)} empty series:{' '}
+                  {formatCount(emptyNoNumeric.length + seriesEmpty.length)} empty items in total.
+                  Files and series are counted separately, and no file is missing.
+                </p>
+              )}
             </div>
           )}
 
@@ -381,8 +393,8 @@ export function PublishedNhsDigitalPage() {
           <h2 className="label">NHS Digital gaps in this run</h2>
           <span className="fine">
             {formatCount(blocked.length)} blocked · {formatCount(oversize.length)} over guard ·{' '}
-            {formatCount(emptyNoNumeric.length)} no numeric values · {formatCount(seriesEmpty.length)}{' '}
-            empty series
+            {formatCount(emptyNoNumeric.length)} empty files (no numeric values) ·{' '}
+            {formatCount(seriesEmpty.length)} empty series (no data files)
           </span>
         </div>
         <div className="published-gaps">
@@ -465,7 +477,10 @@ export function PublishedNhsDigitalPage() {
 
           {seriesEmpty.map((item) => (
             <div className="published-gap" key={`series-${item.slug}`}>
-              <b>Empty series: {item.title ?? item.slug}</b>
+              <b>
+                {item.files_found === 0 ? 'Series with no data files' : 'Empty series'}:{' '}
+                {item.title ?? item.slug}
+              </b>
               <p>{item.note}</p>
               <p className="fine">
                 Period {item.period ?? 'not held'} · {formatCount(item.files_found)} files found
@@ -494,8 +509,9 @@ export function PublishedNhsDigitalPage() {
         <p className="health-note">
           One row per dataset in the manifest. Rows are the published tidy row counts; a 0 is a
           file with no numeric values at source, not a fetch failure or an estimate. Every file was
-          parsed in full with no per-file row cap. Source links open the digital.nhs.uk publication
-          page and the files.digital.nhs.uk data file.
+          parsed in full with no per-file row cap. A series with no data files is counted separately
+          and is not one of these datasets. Source links open the digital.nhs.uk publication page
+          and the files.digital.nhs.uk data file.
         </p>
         <div
           className="table-wrap"

@@ -72,6 +72,7 @@ import type {
   ProviderQuery,
   Rating,
   ScopeSearchRow,
+  SearchIndex,
   SignalIndex,
   SiteIndex,
   Sources,
@@ -504,6 +505,11 @@ export async function fetchNhsPublicNhsDigital(): Promise<NhsPublicNhsDigital> {
   return getJson<NhsPublicNhsDigital>(`${PUBLIC_BASE}nhs-public/nhs-digital.json?v=${APP_VERSION}`);
 }
 
+/** Compact index for #/search. Loaded only when the search page opens. */
+export async function fetchSearchIndex(): Promise<SearchIndex> {
+  return getJson<SearchIndex>(`${PUBLIC_BASE}search-index.json`);
+}
+
 export async function fetchCatchments(): Promise<Catchments> {
   return getJson<Catchments>(`${PUBLIC_BASE}catchments.json`);
 }
@@ -621,4 +627,5 @@ export type {
   WorkforcePayload,
   Districts,
   Sources,
+  SearchIndex,
 };

@@ -3,7 +3,14 @@ import L from 'leaflet';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { fetchSources, fetchTrust } from '../api/client';
-import type { LocalCapacity, Sources, TargetPath, TrustCatchment, TrustMeasure } from '../api/types';
+import type {
+  LocalCapacity,
+  Sources,
+  TargetPath,
+  TrustCatchment,
+  TrustMeasure,
+  TrustSite,
+} from '../api/types';
 import { CsvButton, CsvTableButton } from '../components/CsvButton';
 import { EvidenceButton } from '../components/EvidenceButton';
 import { OccupancyBand } from '../components/OccupancyBand';
@@ -12,8 +19,9 @@ import { SpcChart } from '../components/SpcChart';
 import { TrustProgramme } from '../components/TrustProgramme';
 import { TrustSites } from '../components/TrustSites';
 import { TrustTrend } from '../components/TrustTrend';
-import { formatNumber, providerTypeLabel, statusLabel, typeLabel } from '../lib/format';
+import { formatDate, formatNumber, providerTypeLabel, statusLabel, typeLabel } from '../lib/format';
 import { regionForName, scopeSearch } from '../lib/scope';
+import { summariseCqcSites } from '../lib/trustCqc';
 import { clearEstimate } from '../lib/insight';
 import {
   comparableNote,
@@ -24,6 +32,54 @@ import {
   periodRangeLabel,
 } from '../lib/trusts';
 import './TrustPage.css';
+
+const NOT_HELD_SOURCES: Record<string, { label: string; url: string }> = {
+  emergency_share: {
+    label: 'NHS England Hospital Episode Statistics admitted patient care',
+    url: 'https://digital.nhs.uk/data-and-information/publications/statistical/hospital-admitted-patient-care-activity',
+  },
+  left_without_seen: {
+    label:
+      'NHS England Digital — Provisional Accident and Emergency Quality Indicators for England, October 2026, by provider',
+    url: 'https://digital.nhs.uk/data-and-information/publications/statistical/provisional-accident-and-emergency-quality-indicators-for-england/october-2026-by-provider',
+  },
+};
+
+function TrustCqcPanel({ sites }: { sites?: TrustSite[] }) {
+  const cqc = summariseCqcSites(sites);
+  return (
+    <section
+      className="trust-standards trust-cqc-summary"
+      aria-label="CQC location rating summary"
+    >
+      <div className="chart-title">
+        <h2 className="label">CQC location ratings</h2>
+        <span className="fine">Locations matched by ODS site code</span>
+      </div>
+      <p className="fine trust-cqc-coverage">{cqc.coverageText}</p>
+      {cqc.matchedSites > 0 && (
+        <>
+          <dl className="trust-cqc-counts" aria-label="Matched site ratings">
+            {cqc.buckets.map((bucket) => (
+              <div key={bucket.label}>
+                <dt>{bucket.label}</dt>
+                <dd>{bucket.count}</dd>
+              </div>
+            ))}
+          </dl>
+          {cqc.latestRatingDate && (
+            <p className="fine">Latest matched rating date: {formatDate(cqc.latestRatingDate)}.</p>
+          )}
+        </>
+      )}
+      <p className="fine trust-cqc-caveat">
+        CQC rates individual locations, not the trust head office. This is not a trust rating.
+        Only sites whose ODS site code matches a CQC location are counted. Open a site in the{' '}
+        <Link to="/explore">directory</Link> to see its CQC record.
+      </p>
+    </section>
+  );
+}
 
 function regionCode(region: string): string {
   return (
@@ -743,6 +799,8 @@ export function TrustPage({ code: given }: { code?: string } = {}) {
         </section>
       </div>
 
+      <TrustCqcPanel sites={data.sites} />
+
       <TrustSites sites={data.sites ?? []} source={data.site_source} code={data.code} />
 
       {data.has_published_measures === false && (
@@ -1142,6 +1200,18 @@ export function TrustPage({ code: given }: { code?: string } = {}) {
                   <span className="glance-chip flat">Not held</span>
                 </div>
                 <p className="fine trust-note">{item.why}</p>
+                {NOT_HELD_SOURCES[item.key] && (
+                  <p className="fine trust-not-held-source">
+                    Source:{' '}
+                    <a
+                      href={NOT_HELD_SOURCES[item.key].url}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      {NOT_HELD_SOURCES[item.key].label} ↗
+                    </a>
+                  </p>
+                )}
               </section>
             ))}
           </div>

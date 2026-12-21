@@ -1,6 +1,7 @@
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { APP_BUILD_DATE, APP_COMMIT, APP_VERSION, buildDateLabel } from '../lib/version';
 import { AutoCsv } from './AutoCsv';
+import { FreshnessNotice } from './FreshnessNotice';
 import './Doors.css';
 
 type DoorKind = 'entry' | 'data' | 'insights';
@@ -140,6 +141,8 @@ export function DoorLayout() {
           </div>
         </header>
       )}
+
+      <FreshnessNotice />
 
       <main id="main" tabIndex={-1}>
         <Outlet />

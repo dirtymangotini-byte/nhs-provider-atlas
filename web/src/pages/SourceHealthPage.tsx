@@ -6,7 +6,9 @@ import type { HealthStatus } from '../lib/sourceHealth';
 import {
   buildHealthRows,
   filterHealth,
+  publishedCoverageText,
   summariseHealth,
+  summarisePublishedCoverage,
 } from '../lib/sourceHealth';
 import { monthLabel } from '../lib/standards';
 import './health-pages.css';
@@ -50,6 +52,7 @@ export function SourceHealthPage() {
     [sources, index],
   );
   const summary = useMemo(() => summariseHealth(rows), [rows]);
+  const coverage = useMemo(() => summarisePublishedCoverage(rows), [rows]);
   const shown = useMemo(() => filterHealth(rows, status, query), [rows, status, query]);
 
   if (isPending) {
@@ -98,6 +101,15 @@ export function SourceHealthPage() {
           ),
         )}
       </section>
+
+      <p className="fine health-note">
+        {coverage.unparsedAreas} work areas are not ingested: {coverage.noParser} have no parser and{' '}
+        {coverage.rejected} were rejected. Of these, {coverage.withPublished} have related rows in the
+        published <span className="mono">nhs-public-data</span> release ({coverage.providerTables} with a
+        per-trust provider table and {coverage.catalogueOnly} in the published catalogue only).{' '}
+        The other {coverage.withoutPublished} have no matched published rows. The{' '}
+        <Link to="/gaps">gap register</Link> shows what would close each one.
+      </p>
 
       <div className="health-controls">
         <div className="health-control">
@@ -169,6 +181,15 @@ export function SourceHealthPage() {
                     <span className="subline mono">{row.dataset}</span>
                     {row.reason && row.reason !== row.expected && (
                       <span className="subline">{row.reason}</span>
+                    )}
+                    {row.published && (
+                      <span className="subline">
+                        Also in published data:{' '}
+                        <Link to={row.published.route}>{publishedCoverageText(row.published)}</Link>
+                        {row.published.example && (
+                          <span className="fine"> Example: {row.published.example}.</span>
+                        )}
+                      </span>
                     )}
                   </th>
                   <td>

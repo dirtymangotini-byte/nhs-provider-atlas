@@ -1,9 +1,10 @@
 import { useQuery } from '@tanstack/react-query';
 import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { fetchCapacity, fetchPopulationFlow } from '../api/client';
-import type { FlowChain, FlowChainTrust, FlowChainStage } from '../api/types';
+import { fetchCapacity, fetchPopulationFlow, fetchSiteIndex } from '../api/client';
+import type { FlowChainTrust, FlowChainStage } from '../api/types';
 import { CapacityTestPanel } from '../components/CapacityTest';
+import { readScope, resolveRegion } from '../lib/scope';
 import { periodLabel } from '../lib/trusts';
 import './FlowChainPage.css';
 
@@ -73,20 +74,23 @@ function StageCell({ row, stage }: { row: FlowChainTrust; stage: (typeof STAGES)
   );
 }
 
-function LabelCounts({ flow }: { flow: FlowChain }) {
-  const order: FlowChainTrust['label'][] = [
-    'front-door pressure',
-    'back-door block',
-    'whole-path',
-    'no breach',
-    'incomplete',
-  ];
+const LABEL_ORDER: FlowChainTrust['label'][] = [
+  'front-door pressure',
+  'back-door block',
+  'whole-path',
+  'no breach',
+  'incomplete',
+];
+
+function LabelCounts({ rows }: { rows: FlowChainTrust[] }) {
+  const counts: Partial<Record<FlowChainTrust['label'], number>> = {};
+  for (const row of rows) counts[row.label] = (counts[row.label] ?? 0) + 1;
   return (
     <div className="flow-counts" aria-label="Flow chain labels">
-      {order.map((label) => (
+      {LABEL_ORDER.map((label) => (
         <div className="flow-count" key={label}>
           <span className="label">{LABEL_TEXT[label]}</span>
-          <b>{flow.meta.counts[label] ?? 0}</b>
+          <b>{counts[label] ?? 0}</b>
           <span className="fine">trusts</span>
         </div>
       ))}
@@ -105,20 +109,51 @@ export function FlowChainPage() {
     queryFn: fetchCapacity,
     staleTime: Infinity,
   });
+  const siteIndex = useQuery({
+    queryKey: ['site-index'],
+    queryFn: fetchSiteIndex,
+    staleTime: Infinity,
+  });
   const [params] = useSearchParams();
-  const scoped = (params.get('trust') ?? '').toUpperCase();
+  const scope = readScope(params);
   const [query, setQuery] = useState('');
   const [label, setLabel] = useState('');
+
+  const scopeInfo = useMemo(() => {
+    if (scope.kind === 'national' || !scope.code) return { label: null, codes: null as Set<string> | null };
+    if (scope.kind === 'trust') return { label: `trust ${scope.code}`, codes: new Set([scope.code]) };
+    const trusts = siteIndex.data?.trusts ?? [];
+    if (scope.kind === 'icb') {
+      const name =
+        siteIndex.data?.systems?.icbs.find((item) => item.code === scope.code)?.name ?? scope.code;
+      const codes = siteIndex.data
+        ? new Set(trusts.filter((trust) => trust.icb === scope.code).map((trust) => trust.code))
+        : null;
+      return { label: name, codes };
+    }
+    if (scope.kind === 'region') {
+      const region = resolveRegion(scope.code);
+      const codes = siteIndex.data
+        ? new Set(
+            trusts
+              .filter((trust) => resolveRegion(trust.region)?.code === region?.code)
+              .map((trust) => trust.code),
+          )
+        : null;
+      return { label: region?.name ?? scope.code, codes };
+    }
+    return { label: null, codes: null as Set<string> | null };
+  }, [scope, siteIndex.data]);
 
   const rows = useMemo(() => {
     const needle = query.trim().toLowerCase();
     return (data?.flowchain.trusts ?? []).filter((row) => {
-      if (scoped && row.code !== scoped) return false;
+      if (scopeInfo.codes && !scopeInfo.codes.has(row.code)) return false;
       if (label && row.label !== label) return false;
       if (!needle) return true;
       return row.name.toLowerCase().includes(needle) || row.code.toLowerCase().includes(needle);
     });
-  }, [data, query, label, scoped]);
+  }, [data, query, label, scopeInfo]);
 
   if (isPending) {
     return (
@@ -142,6 +177,11 @@ export function FlowChainPage() {
   const flow = data.flowchain;
   const medians = flow.meta.medians.acute;
   const shown = rows;
+  const scopeLoading =
+    (scope.kind === 'icb' || scope.kind === 'region') && siteIndex.isPending;
+  const scopeUnavailable =
+    (scope.kind === 'icb' || scope.kind === 'region') && siteIndex.isError;
+  const monthMismatch = scope.month !== null && scope.month !== flow.meta.period;
 
   return (
     <div className="container page flow-chain-page">
@@ -159,7 +199,23 @@ export function FlowChainPage() {
         {flow.meta.not_score} {flow.meta.rule}
       </p>
 
-      <LabelCounts flow={flow} />
+      {scope.kind !== 'national' && scopeInfo.label && (
+        <p className="flow-rule" role="note">
+          Scope: {scopeInfo.label}. Showing {shown.length} of {flow.trusts.length} acute trusts
+          {scopeLoading ? ' while the trust list loads' : ''}
+          {scopeUnavailable ? ' (the trust list did not load, so all acute trusts are shown)' : ''}.
+          Labels use the England peer medians, not a local median.{' '}
+          <Link to="/flowchain?scope=national">Show all England</Link>
+        </p>
+      )}
+      {monthMismatch && (
+        <p className="flow-rule" role="note">
+          This page holds one month only: {periodLabel(flow.meta.period)}. The month in the address
+          ({scope.month}) is not shown and no figure is scaled to it.
+        </p>
+      )}
+
+      <LabelCounts rows={shown} />
 
       <section className="flow-medians" aria-label="Peer medians">
         <div className="chart-title">

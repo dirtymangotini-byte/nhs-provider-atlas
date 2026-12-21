@@ -54,6 +54,19 @@ const sources: Sources = {
       last_refresh: '',
       reason: 'No current open return was found.',
     },
+    {
+      dataset: 'vte',
+      title: 'Venous thromboembolism (VTE) risk assessment',
+      page_url: 'https://example.nhs.uk/vte',
+      status: 'not ingested',
+      level: '',
+      cadence: '',
+      trusts: 0,
+      facts: 0,
+      latest: '',
+      last_refresh: '',
+      reason: 'No parser and no joinable trust-level file in this build.',
+    },
   ],
   measures: [],
   nof: { nof: 86, nof_held: 11, nof_missing: 75 },
@@ -131,5 +144,21 @@ describe('GapsPage', () => {
     const nofTable = tables[1];
     expect(within(nofTable).getByText('Under-75 cancer mortality rate')).toBeVisible();
     expect(within(nofTable).getByText(/official trust-level series/)).toBeVisible();
+  });
+
+  it('shows the coverage plan and the published crosswalk link', async () => {
+    renderPage();
+    expect(await screen.findByRole('heading', { name: 'Coverage plan' })).toBeVisible();
+    expect(screen.getByText(/1 unparsed areas have related rows in the/)).toBeVisible();
+    expect(screen.getByText(/2 unparsed areas have no matched published/)).toBeVisible();
+    expect(screen.getByText(/1 have a per-trust provider table/)).toBeVisible();
+    expect(screen.getByText(/Loading them needs new files and a parser/)).toBeVisible();
+    const link = screen.getByRole('link', {
+      name: /Venous thromboembolism \(VTE\): 186 metrics, 118 providers/,
+    });
+    expect(link).toHaveAttribute(
+      'href',
+      '/data/metric?metric=nhs-england-vte__venous-thromboembolism-vte-total-admissions-icb-name-nhs-north-east-and',
+    );
   });
 });

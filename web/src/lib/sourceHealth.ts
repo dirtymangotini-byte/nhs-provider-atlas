@@ -9,6 +9,17 @@ import type {
 
 export type HealthStatus = 'Current' | 'Stale' | 'No parser' | 'Rejected' | 'Not ingested';
 
+export type PublishedCoverage = {
+  kind: 'provider-table' | 'catalogue';
+  label: string;
+  route: string;
+  metrics?: number;
+  providers?: number;
+  datasets?: number;
+  rows: number;
+  example?: string;
+};
+
 export type HealthRow = {
   dataset: string;
   title: string;
@@ -22,6 +33,7 @@ export type HealthRow = {
   reason: string;
   expected: string;
   freshness: FreshnessRow | null;
+  published: PublishedCoverage | null;
   searchText: string;
 };
 
@@ -37,6 +49,7 @@ export type GapItem = {
   closure: string;
   sourceUrl: string;
   domain: string;
+  published: PublishedCoverage | null;
 };
 
 export type CommunityGroup = {
@@ -75,6 +88,221 @@ export function matchFreshness(
   return freshness.find((row) => row.key === workArea.dataset) ?? null;
 }
 
+const PUBLISHED_TABLES: Record<
+  string,
+  {
+    title: string;
+    metrics: number;
+    providers: number;
+    rows: number;
+    metricId: string;
+  }
+> = {
+  'acute-provider-table': {
+    title: 'Acute provider table',
+    metrics: 8,
+    providers: 134,
+    rows: 13641,
+    metricId: 'nhs-england-acute-provider-table__acute-provider-table-metric-value-metric-name-cancer-31-day-treatment-st',
+  },
+  'corridor-care-urgent-and-emergency-care-daily-situation-reports': {
+    title: 'Corridor care daily situation reports',
+    metrics: 559,
+    providers: 127,
+    rows: 146726,
+    metricId: 'nhs-england-corridor__corridor-care-daily-situation-reports-daily-icb-name-nhs-north-east-and',
+  },
+  'cyped-waiting-times': {
+    title: 'Children and young people eating disorder waiting times',
+    metrics: 12,
+    providers: 51,
+    rows: 3155,
+    metricId: 'nhs-england-cyped__children-and-young-people-eating-disorder-waiting-times-12-plus-2-sheet',
+  },
+  dementia: {
+    title: 'Dementia',
+    metrics: 9,
+    providers: 115,
+    rows: 1146,
+    metricId: 'nhs-england-dementia__dementia-number-of-cases-referred',
+  },
+  'direct-access-audiology': {
+    title: 'Direct access audiology',
+    metrics: 406,
+    providers: 113,
+    rows: 176997,
+    metricId: 'nhs-england-direct-access-audiology__direct-access-audiology-0-1-region-code-y63-sheet-provider',
+  },
+  'flu-vaccinations': {
+    title: 'Flu vaccinations',
+    metrics: 3,
+    providers: 201,
+    rows: 741,
+    metricId: 'nhs-england-flu__flu-vaccinations-number-of-frontline-healthcare-workers-organisation-typ',
+  },
+  'mixed-sex-accommodation': {
+    title: 'Mixed-sex accommodation',
+    metrics: 3,
+    providers: 187,
+    rows: 1728,
+    metricId: 'nhs-england-msa__mixed-sex-accommodation-msa-breaches',
+  },
+  'outpatient-referrals': {
+    title: 'Outpatient referrals',
+    metrics: 4,
+    providers: 160,
+    rows: 2918,
+    metricId: 'nhs-england-outpatient-referrals__outpatient-referrals-gp-referrals-made-all',
+  },
+  'supplementary-information': {
+    title: 'Supplementary information',
+    metrics: 2,
+    providers: 10,
+    rows: 3659,
+    metricId: 'nhs-england-supplementary__supplementary-information-999-calls-answered-metric-value',
+  },
+  vte: {
+    title: 'Venous thromboembolism (VTE)',
+    metrics: 186,
+    providers: 118,
+    rows: 2538,
+    metricId: 'nhs-england-vte__venous-thromboembolism-vte-total-admissions-icb-name-nhs-north-east-and',
+  },
+};
+
+const PUBLISHED_CATALOGUE: Record<
+  string,
+  { datasets: number; rows: number; example: string }
+> = {
+  'covid-19-deaths': {
+    datasets: 2,
+    rows: 314898,
+    example: 'COVID 19 total announced deaths 30 March 2023',
+  },
+  'covid-19-post-covid-assessment-service': {
+    datasets: 1,
+    rows: 353,
+    example: 'Long Covid 01022024 29022024',
+  },
+  'critical-care-capacity': {
+    datasets: 1,
+    rows: 1380,
+    example: 'MSitRep Timeseries February 2020 alHTC',
+  },
+  'discharge-delays-community-data': {
+    datasets: 1,
+    rows: 23843,
+    example: 'Community discharge sitrep monthly webfile July2024',
+  },
+  'extended-access-general-practice': {
+    datasets: 2,
+    rows: 38276,
+    example: 'GP Extended Access September 2018',
+  },
+  'integrated-performance-measures-monitoring': {
+    datasets: 3,
+    rows: 2475,
+    example: 'Diabetes Web file Q4 2012 13',
+  },
+  'mental-health-community-teams-activity': {
+    datasets: 2,
+    rows: 3321,
+    example: 'MH Community Teams Activity 2019 20 Q3',
+  },
+  'nhs-chc-fnc': {
+    datasets: 1,
+    rows: 12607,
+    example: 'AACCDS CHC and FNC Quarterly Q1 2026 2027 20261112 f38',
+  },
+  'dental-workforce': {
+    datasets: 2,
+    rows: 20647,
+    example: 'Dental Workforce Publication December 2024',
+  },
+  'genomic-testing-activity': {
+    datasets: 1,
+    rows: 559,
+    example: 'Genomics performance Q2 26 27',
+  },
+  'health-visitors': {
+    datasets: 1,
+    rows: 355,
+    example: 'September 20151',
+  },
+  'intermediate-care': {
+    datasets: 4,
+    rows: 346895,
+    example: 'Intermediate care monthly November 2026',
+  },
+  'outpatient-transformation': {
+    datasets: 1,
+    rows: 3127,
+    example: 'ICB specialist advice activity from April 2026',
+  },
+  '2-hour-urgent-community-response': {
+    datasets: 1,
+    rows: 5838,
+    example: 'Urgent Community Response Performance Metrics 2026 27 October',
+  },
+  'vaccinations-menb': {
+    datasets: 1,
+    rows: 155,
+    example: 'MenB vaccinations 10 December 2026',
+  },
+  'vaccinations-for-mpox': {
+    datasets: 1,
+    rows: 8,
+    example: 'MVA vaccinations 28 September 2023',
+  },
+  'vaccinations-rsv': {
+    datasets: 1,
+    rows: 875,
+    example: 'RSV vaccinations 17 December 2026',
+  },
+  'national-wheelchair': {
+    datasets: 2,
+    rows: 3008,
+    example: 'National Wheelchair Collection Results July September 2026',
+  },
+};
+
+/** Curated crosswalk from unparsed NHSE work areas to matching rows in the published pipeline.
+ *  It is static on purpose: no figure is inferred and the legacy source stays 'not ingested'.
+ */
+export function publishedCoverageFor(dataset: string): PublishedCoverage | null {
+  const table = PUBLISHED_TABLES[dataset];
+  if (table) {
+    return {
+      kind: 'provider-table',
+      label: table.title,
+      route: `/data/metric?metric=${encodeURIComponent(table.metricId)}`,
+      metrics: table.metrics,
+      providers: table.providers,
+      rows: table.rows,
+    };
+  }
+  const catalogue = PUBLISHED_CATALOGUE[dataset];
+  if (catalogue) {
+    return {
+      kind: 'catalogue',
+      label: 'Published catalogue',
+      route: '/published',
+      datasets: catalogue.datasets,
+      rows: catalogue.rows,
+      example: catalogue.example,
+    };
+  }
+  return null;
+}
+
+export function publishedCoverageText(covered: PublishedCoverage): string {
+  if (covered.kind === 'provider-table') {
+    return `${covered.label}: ${covered.metrics} metrics, ${covered.providers} providers →`;
+  }
+  const count = covered.datasets === 1 ? 'dataset' : 'datasets';
+  return `Catalogue only: ${covered.datasets} ${count}, ${covered.rows.toLocaleString('en-GB')} rows →`;
+}
+
 export function healthStatus(workArea: SourceWorkArea, freshness: FreshnessRow | null): HealthStatus {
   if (workArea.status === 'rejected') return 'Rejected';
   if (workArea.status === 'ingested') {
@@ -99,6 +327,7 @@ export function buildHealthRows(sources: Sources, freshness: FreshnessRow[] = []
   return sources.work_areas.map((workArea) => {
     const row = matchFreshness(workArea, freshness);
     const status = healthStatus(workArea, row);
+    const published = workArea.status === 'ingested' ? null : publishedCoverageFor(workArea.dataset);
     return {
       dataset: workArea.dataset,
       title: workArea.title,
@@ -112,6 +341,7 @@ export function buildHealthRows(sources: Sources, freshness: FreshnessRow[] = []
       reason: clean(workArea.reason),
       expected: expectedText(workArea, row),
       freshness: row,
+      published,
       searchText: [
         workArea.title,
         workArea.dataset,
@@ -120,6 +350,7 @@ export function buildHealthRows(sources: Sources, freshness: FreshnessRow[] = []
         workArea.cadence,
         workArea.reason,
         row?.label,
+        published?.label,
       ]
         .filter(Boolean)
         .join(' ')
@@ -139,6 +370,49 @@ export function summariseHealth(rows: HealthRow[]): HealthSummary {
   };
   for (const row of rows) summary[row.status] += 1;
   return summary;
+}
+
+export type PublishedCoverageSummary = {
+  totalAreas: number;
+  ingestedAreas: number;
+  unparsedAreas: number;
+  noParser: number;
+  rejected: number;
+  withPublished: number;
+  providerTables: number;
+  catalogueOnly: number;
+  withoutPublished: number;
+  unmatchedNotIngested: number;
+  unmatchedRejected: number;
+  blockerGroups: { reason: string; count: number }[];
+};
+
+export function summarisePublishedCoverage(rows: HealthRow[]): PublishedCoverageSummary {
+  const unparsed = rows.filter((row) => row.sourceStatus !== 'ingested');
+  const withPublished = unparsed.filter((row) => row.published !== null);
+  const providerTables = withPublished.filter((row) => row.published?.kind === 'provider-table');
+  const unmatched = unparsed.filter((row) => row.published === null);
+  const blockers = new Map<string, number>();
+  for (const row of unparsed) {
+    const reason = row.reason || 'No reason recorded.';
+    blockers.set(reason, (blockers.get(reason) ?? 0) + 1);
+  }
+  return {
+    totalAreas: rows.length,
+    ingestedAreas: rows.filter((row) => row.sourceStatus === 'ingested').length,
+    unparsedAreas: unparsed.length,
+    noParser: rows.filter((row) => row.status === 'No parser').length,
+    rejected: rows.filter((row) => row.status === 'Rejected').length,
+    withPublished: withPublished.length,
+    providerTables: providerTables.length,
+    catalogueOnly: withPublished.length - providerTables.length,
+    withoutPublished: unmatched.length,
+    unmatchedNotIngested: unmatched.filter((row) => row.sourceStatus !== 'rejected').length,
+    unmatchedRejected: unmatched.filter((row) => row.sourceStatus === 'rejected').length,
+    blockerGroups: [...blockers.entries()]
+      .map(([reason, count]) => ({ reason, count }))
+      .sort((left, right) => right.count - left.count || left.reason.localeCompare(right.reason)),
+  };
 }
 
 export function filterHealth(
@@ -195,6 +469,7 @@ export function buildGapRegister(
         closure: workAreaClosure(clean(row.reason)),
         sourceUrl: row.page_url,
         domain: '',
+        published: publishedCoverageFor(row.dataset),
       };
     });
 
@@ -210,6 +485,7 @@ export function buildGapRegister(
       : 'A published trust-level series for this measure.',
     sourceUrl: '',
     domain: gap.domain,
+    published: null,
   }));
 
   return {

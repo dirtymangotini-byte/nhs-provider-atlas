@@ -856,6 +856,9 @@ describe('published data pages', () => {
     expect(screen.getAllByText(/14,779,275/).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/21,529,629/).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/genuinely empty at source, not fetch failures/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/4 files have no numeric values at source/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/4 empty files plus 1 empty series: 5 empty items in total/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Series with no data files: A&E Attendances and Emergency Admissions/).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/November 2026, 104,507 rows, 5 files/).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/ae-waiting-times-and-activity/).length).toBeGreaterThan(0);
     expect(screen.getByText('QOF_2526_v2.zip')).toBeVisible();

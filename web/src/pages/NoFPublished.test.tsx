@@ -313,6 +313,36 @@ describe('NOF published compare, providers, verification, reference and about', 
     expect(details).toBeInTheDocument();
   });
 
+  it('makes each unverified code actionable and groups derivation gaps by missing input', async () => {
+    renderAt('/nof/verification', '/nof/verification', <NoFVerificationPage />);
+    expect(
+      await screen.findByRole('heading', { name: 'What would unlock the remaining codes' }),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/34 base codes need a missing input/)).toBeInTheDocument();
+    expect(screen.getByText(/39 base codes need a matching period or definition/)).toBeInTheDocument();
+    expect(screen.getByText(/46 score codes need the 2026\/27 technical metric specification/)).toBeInTheDocument();
+    expect(screen.getAllByRole('link', { name: 'Data gap register' }).some((link) => link.getAttribute('href') === '/gaps')).toBe(true);
+    expect(screen.getAllByRole('link', { name: 'Dataset freshness' }).length).toBeGreaterThan(0);
+    expect(screen.getAllByRole('link', { name: 'Published data catalogue' }).length).toBeGreaterThan(0);
+    expect(screen.getAllByRole('link', { name: 'Thresholds and 2025/26 rules' }).length).toBeGreaterThan(0);
+    expect(screen.getByRole('columnheader', { name: 'What would unlock it' })).toBeInTheDocument();
+    expect(screen.getAllByText(/What would unlock it:/).length).toBeGreaterThanOrEqual(154);
+    expect(screen.getByText(/Grouped by missing input \(/)).toBeInTheDocument();
+    expect(screen.getByText(/All recorded gaps \(17\)/)).toBeInTheDocument();
+    expect(screen.getAllByText(/No community waiting-list workbook for the reporting month/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/No RTT full CSV rows for the reporting month/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/UKHSA monthly ODS does not cover the NOF 12-month reporting window/).length).toBeGreaterThan(0);
+    fireEvent.change(screen.getByLabelText('Status category'), { target: { value: 'unbuilt_missing_input' } });
+    expect(screen.getAllByText(/Load the input named in the reason/).length).toBeGreaterThan(0);
+    fireEvent.change(screen.getByLabelText('Status category'), { target: { value: 'unverified_input_or_period' } });
+    expect(screen.getAllByText(/Load the matching reporting period and definition/).length).toBeGreaterThan(0);
+    fireEvent.change(screen.getByLabelText('Status category'), { target: { value: 'all' } });
+    fireEvent.change(screen.getByLabelText('Search code, metric or reason'), {
+      target: { value: 'technical metric specification' },
+    });
+    expect(screen.getByText('Showing 46 of 154 published codes.')).toBeInTheDocument();
+  });
+
   it('shows fixed 2026/27 thresholds, the 2025/26 label, 154 codes and 36 sources', async () => {
     renderAt('/nof/reference', '/nof/reference', <NoFReferencePage />);
     expect(await screen.findByRole('heading', { name: '2026/27 fixed average-score thresholds' })).toBeInTheDocument();

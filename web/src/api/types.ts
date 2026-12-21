@@ -2911,3 +2911,26 @@ export type WorkforcePayload = {
   groups: WorkforceGroup[];
   trusts: WorkforceTrust[];
 };
+
+/* ---------- Global search index (static file, loaded only on /search) ---------- */
+
+export type SearchIndex = {
+  schema: string;
+  generated: string;
+  counts: {
+    trusts: number;
+    curated: number;
+    coverage: number;
+    providerMetrics: number;
+    datasets: number;
+  };
+  note: string;
+  sources: string[];
+  areas: string[];
+  metricTables: string[];
+  trusts: [string, string, string, string, string][];
+  curated: [string, string, string, string][];
+  coverage: [string, string, string, string][];
+  providerMetrics: [string, string, number, string][];
+  datasets: [number, number, string, string, string, number][];
+};

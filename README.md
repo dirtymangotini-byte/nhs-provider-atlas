@@ -26,10 +26,10 @@ files. It needs no API and no network.
 
 Every page in the static build:
 
-`#/` Atlas map · `#/explore` Explore · `#/providers/<id>` one provider ·
+`#/` Atlas map · `#/explore` Explore · `#/search` Search everything · `#/providers/<id>` one provider ·
 `#/coverage` Coverage · `#/at-a-glance` NHS at a glance · `#/trusts` Trusts ·
 `#/trusts/<code>` one trust · `#/trusts/<code>/brief` printable brief ·
-`#/flow` Flow · `#/pressure` Pressure · `#/systems` Systems ·
+`#/flow` Flow · `#/flowchain` Flow chain · `#/pressure` Pressure · `#/systems` Systems ·
 `#/systems/<code>` one ICB or region · `#/watch` Watch · `#/international`
 How England compares · `#/standards` Standards · `#/postcode` Postcode ·
 `#/downloads` Downloads · `#/freshness` Freshness · `#/api` API ·
@@ -86,22 +86,32 @@ bucket from `data/search/<letter>.json` when a reader types, and
 `data/directory/parents.json` for a provider's parent trust and ICB. Those
 files come from `python scripts/export_scope_data.py`.
 
-What a scope cannot show yet: the flow chain and the national trend charts are
+The flow chain follows the scope for trust, ICB and region and keeps the
+England peer medians as its comparison; it holds one month only, so an address
+month that differs is named and not scaled. The national trend charts are
 England-wide, the pressure score is the latest published month, and the ICB and
 region rollups hold the latest month only. A provider's parent trust comes from
 the ODS trust-site report; independent providers have none.
 
+**Search everything** (`#/search`) loads a compact static index only on that
+page and finds pages, all 202 trusts, curated and published measures, and the
+5,826 catalogued datasets. It searches names and labels, not value figures, and
+every result links to the page or trust that holds the figure and its source.
+
 ### Trust pages, standards and downloads
 
-- **Trusts** (`#/trusts`): all 143 trusts with published figures, searchable by
+- **Trusts** (`#/trusts`): all 202 trusts in the index, searchable by
   name or ODS code and filterable by region. Each trust page (`#/trusts/<code>`)
   shows every statistic held for that trust, its gap to each NHS standard, two
   size-fair ratios (bed occupancy and 12-hour waits per 1,000 attendances), a
-  line per measure over every month held, its address, type and a map.
+  line per measure over every month held, its address, type and a map. A CQC
+  panel counts matched site locations by rating with the match caveat, and the
+  two not-held measures link to the official source that would supply them.
 - **Standards** (`#/standards`): A&E 4-hour (92%), RTT 18-week (92%) and cancer
   62-day (85%). Every trust is ranked by its gap in percentage points, best and
   worst, with the basis of each standard in plain words. RTT per 1,000 residents
-  is deliberately left out: the site holds no population by trust.
+  is not used as a standard on that page; trust pages show that rate with its
+  published catchment population source and the whole-list denominator caveat.
 - **Postcode** (`#/postcode`): the nearest trusts to a postcode, nearest first,
   with distance and latest figures. It asks postcodes.io for the coordinate and
   falls back to a saved postcode-district table when that call fails.
@@ -121,7 +131,9 @@ the ODS trust-site report; independent providers have none.
   what the source cannot supply.
 - **Freshness** (`#/freshness`): every dataset, the latest month it holds, the
   usual release rule, the expected next date and days since the latest month
-  ended, oldest first.
+  ended, oldest first. A slim site-wide notice shows how many datasets are
+  overdue and links to the page; `python scripts/check_freshness.py` gives the
+  same list for a scheduled job (`--fail-on-overdue` exits 1).
 - **API** (`#/api`): the JSON files the static site serves, with example
   responses, and a plain statement that no API is hosted here.
 
@@ -142,11 +154,15 @@ written into the same committed JSON files; the browser only draws them.
   average and 95% and 99.8% limits from the binomial or Poisson spread at each
   size. A dot outside the limits is worth a look, not proof. The page says how
   many trusts sit outside and whether the gap is wider than chance.
-- **Flow** (`#/flow`): seven stages in patient time order (attendances,
-  admissions, conversion, occupancy, late discharges, 12-hour waits, cancelled
-  operations), a month slider, and the stage that looks like the block in a
-  sentence. Where a source has no figure for a month (cancelled operations are
-  quarterly), the page says so instead of filling the gap.
+- **Flow chain** (`#/flowchain`): four published stages (ambulance handover,
+  A&E 12-hour waits, bed occupancy, NCTR bed days) compared with England peer
+  medians, with trust, ICB and region scope. A trust is never labelled when an
+  input is missing. The separate **Flow** page (`#/flow`) has seven stages in
+  patient time order (attendances, admissions, conversion, occupancy, late
+  discharges, 12-hour waits, cancelled operations), a month slider, and the
+  stage that looks like the block in a sentence. Where a source has no figure
+  for a month (cancelled operations are quarterly), the page says so instead of
+  filling the gap.
 - **Occupancy bands** (trust pages): 85% (RCEM), 90% (NICE NG94) and 92% (NHS
   England planning guidance), shaded, with the count of months above 92% in the
   last 12 and who sets each threshold.
@@ -320,12 +336,18 @@ builds and deploys `web/dist` on push to `main`
 
 ## Known limits
 
-- **18 of 65 statistics work areas have a parser.** The other 47 have no profile
-  yet; their files are catalogued but not loaded. The downloads page says so in
-  plain words.
+- **17 of 62 NHS England statistics work areas are ingested.** 42 are not
+  ingested and 3 were rejected. No cached files exist for the unparsed areas, so
+  they stay visible in the source health and gaps pages rather than loaded. 28 of
+  the 45 unparsed or rejected areas have an exact related dataset or provider
+  table in the published release; those links are shown as “Also in published
+  data”, but they do not change the legacy status or create a trust figure.
 - **No CQC rating at trust level.** The CQC rates locations; no NHS trust head
   office row in the register carries a rating, so trust pages say "Not rated"
-  and link to the location directory instead.
+  and link to the location directory. A trust-page summary now counts matched
+  site locations by rating and states how many sites matched by ODS code; it
+  never turns a site rating into a trust rating. Matching is exact-code only,
+  so unmatched sites stay outside the count (for example 1 of 63 sites for RNS).
 - **Cancelled operations are quarterly.** The source files are one quarter each,
   so the series and its change now compare quarters, not two Aprils.
 - **The page catalogue needs browser capture here** because of the WAF. The data
@@ -355,14 +377,20 @@ builds and deploys `web/dist` on push to `main`
 - **The elective time to clear is a straight line.** It assumes the recent
   monthly fall continues and no new patients join the list, so it is labelled an
   estimate wherever it appears.
-- **RTT per 1,000 residents is still left out.** The site holds no population by
-  trust, so the standards page says why rather than invent a denominator.
+- **RTT per 1,000 residents is a whole-list rate.** Trust pages show RTT
+  waiting-list pathways per 1,000 catchment residents with the ONS population
+  source and period. The denominator is the whole trust catchment, not only
+  residents waiting, so it is not a prevalence rate and the standards page does
+  not treat it as a standard.
 - **4 trusts have no ICB in the ODS mapping.** They are independent providers
   (Tetbury Hospital, First Community Health and Care, Sirona Care and Health,
   DHU Health Care). They appear in the region view and are listed on the
   systems page rather than assigned to an ICB by guesswork.
-- **Community health waits are national only.** The published file in this build
-  has no trust or ICB rows, so the systems page does not roll it up.
+- **Community health waits are on 132 trust pages, not rolled up to ICBs.**
+  The community waiting lists table gives trust-level waits; trust pages show
+  the waiting list and 18-week and 52-week figures where the provider is in that
+  table. The systems page does not roll them up, and the national A&E workbook
+  does not hold them.
 - **Emergency admissions as a share of all admissions is not computable.** We
   hold emergency admissions, not all admissions; the trust page names Hospital
   Episode Statistics admitted patient care as the series that would supply it.
@@ -390,8 +418,11 @@ builds and deploys `web/dist` on push to `main`
   service, not public transport and not live traffic. A failed route is not
   given an estimated time.
 - **Accessibility has automated evidence, not a manual sign-off.** The axe gate
-  covers 52 routes at 390px and desktop. A screen-reader walkthrough and
-  high-contrast review have not been done. Read `docs/accessibility-audit.md`.
+  covers 109 route requests at 390px and desktop. Extra automated checks cover
+  640×360 reflow (200% zoom equivalent), 320px reflow, keyboard focus,
+  forced-colours emulation and reduced motion on representative pages. A
+  screen-reader walkthrough and a human Windows High Contrast review have not
+  been done. Read `docs/accessibility-audit.md`.
 
 ## What this is and is not
 
@@ -412,9 +443,9 @@ builds and deploys `web/dist` on push to `main`
   arithmetic. Neither accounts for winter, strikes or policy changes.
 - **It is not a causal model.** The scatters show a pattern between trusts; they
   do not show that one thing causes the other.
-- **It is not complete.** 18 of 65 statistics work areas are loaded. Measures
-  that cannot be computed from the files we hold are shown greyed with the file
-  that would supply them, not filled in.
+- **It is not complete.** 17 of 62 legacy statistics work areas are ingested.
+  Measures that cannot be computed from the files we hold stay missing or
+  greyed with the source that would supply them, not filled in.
 - **Published data comes from a separate pipeline.** The `nhs-public-data`
   repository publishes a monthly release. The loader now reads the full pinned
   `month-2026-12` release directly (commit

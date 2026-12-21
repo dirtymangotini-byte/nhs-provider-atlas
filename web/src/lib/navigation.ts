@@ -7,6 +7,7 @@ export const ALL_NAV_GROUPS: readonly NavGroup[] = [
     title: 'Front doors',
     links: [
       ['All doors', '/'],
+      ['Search everything', '/search'],
       ['Data door', '/data'],
       ['Insights door', '/insights'],
       ['Find the path for your role', '/hub'],

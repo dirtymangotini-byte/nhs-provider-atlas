@@ -2,7 +2,14 @@ import { useQuery } from '@tanstack/react-query';
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { fetchNoFIndex, fetchSiteIndex, fetchSources } from '../api/client';
-import { GAP_OWNER, GAP_PRIORITY, buildGapRegister } from '../lib/sourceHealth';
+import {
+  GAP_OWNER,
+  GAP_PRIORITY,
+  buildGapRegister,
+  buildHealthRows,
+  publishedCoverageText,
+  summarisePublishedCoverage,
+} from '../lib/sourceHealth';
 import './health-pages.css';
 
 export function GapsPage() {
@@ -27,6 +34,13 @@ export function GapsPage() {
     () => (sources ? buildGapRegister(sources, nof ?? null, index ?? null) : null),
     [sources, nof, index],
   );
+  const coverage = useMemo(
+    () =>
+      sources
+        ? summarisePublishedCoverage(buildHealthRows(sources, index?.freshness ?? []))
+        : null,
+    [sources, index],
+  );
 
   if (isPending) {
     return (
@@ -37,7 +51,7 @@ export function GapsPage() {
     );
   }
 
-  if (isError || !sources || !register) {
+  if (isError || !sources || !register || !coverage) {
     return (
       <div className="container page">
         <p className="eyebrow">Data gaps</p>
@@ -87,6 +101,14 @@ export function GapsPage() {
           <span>Work areas catalogued</span>
         </div>
         <div className="health-card">
+          <b>{coverage.withPublished.toLocaleString('en-GB')}</b>
+          <span>Unparsed areas with published rows</span>
+        </div>
+        <div className="health-card">
+          <b>{coverage.withoutPublished.toLocaleString('en-GB')}</b>
+          <span>Unparsed areas with no published match</span>
+        </div>
+        <div className="health-card">
           <b>Not held</b>
           <span>Owners assigned</span>
         </div>
@@ -96,6 +118,43 @@ export function GapsPage() {
         Owner and priority are not held by this build. The tables show “{GAP_OWNER}” and “
         {GAP_PRIORITY}”. They are not inferred from a title, a status or a date.
       </p>
+
+      <section className="health-section" aria-labelledby="gap-plan-heading">
+        <div className="health-section-head">
+          <h2 className="label" id="gap-plan-heading">
+            Coverage plan
+          </h2>
+          <span className="fine">
+            What the {coverage.unparsedAreas.toLocaleString('en-GB')} unparsed work areas need
+          </span>
+        </div>
+        <p className="health-note">
+          Of {coverage.totalAreas.toLocaleString('en-GB')} catalogued work areas,{' '}
+          {coverage.ingestedAreas.toLocaleString('en-GB')} are ingested by the legacy NHS England
+          loader and {coverage.unparsedAreas.toLocaleString('en-GB')} are not ({coverage.noParser}{' '}
+          have no parser and {coverage.rejected} were rejected).
+        </p>
+        <p className="health-note">
+          {coverage.withPublished.toLocaleString('en-GB')} unparsed areas have related rows in the
+          published <span className="mono">nhs-public-data</span> release:{' '}
+          {coverage.providerTables.toLocaleString('en-GB')} have a per-trust provider table and{' '}
+          {coverage.catalogueOnly.toLocaleString('en-GB')} are catalogued datasets without a per-trust
+          extract. A matching published row does not change the legacy source status or create a
+          second score; it shows where the data can be inspected now.
+        </p>
+        <p className="health-note">
+          {coverage.withoutPublished.toLocaleString('en-GB')} unparsed areas have no matched published
+          rows in this build ({coverage.unmatchedRejected} rejected and {coverage.unmatchedNotIngested}{' '}
+          not ingested). Loading them needs new files and a parser, or a published source whose rows
+          carry a joinable NHS trust code. No value is inferred.
+        </p>
+        <p className="fine health-note">
+          Recorded blockers:{' '}
+          {coverage.blockerGroups
+            .map((group) => `${group.count} × ${group.reason}`)
+            .join(' · ')}
+        </p>
+      </section>
 
       <section className="health-section" aria-labelledby="gap-work-heading">
         <div className="health-section-head">
@@ -131,6 +190,12 @@ export function GapsPage() {
                   <th scope="row" className="gap-title">
                     {row.title}
                     <span className="subline mono">{row.id.replace(/^work:/, '')}</span>
+                    {row.published && (
+                      <span className="subline">
+                        Also in published data:{' '}
+                        <Link to={row.published.route}>{publishedCoverageText(row.published)}</Link>
+                      </span>
+                    )}
                   </th>
                   <td>{row.level}</td>
                   <td className="gap-blocker">{row.blocker}</td>

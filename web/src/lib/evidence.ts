@@ -76,6 +76,33 @@ export function citationText(figure: EvidenceFigure, atlas: ManifestAtlas | null
   return `${figure.name}: ${value}${unit}${period}. Source: ${source}${url}.${version}`.trim();
 }
 
+function csvCell(value: string): string {
+  return /[",\r\n]/.test(value) ? `"${value.replaceAll('"', '""')}"` : value;
+}
+
+export function evidenceCsv(figure: EvidenceFigure, atlas: ManifestAtlas | null = null): string {
+  const payload = evidencePayload(figure, atlas);
+  const { figure: row } = payload;
+  const rows: [string, string][] = [
+    ['figure_id', row.id],
+    ['name', row.name],
+    ['value', row.value === null || row.value === undefined ? '' : String(row.value)],
+    ['unit', row.unit],
+    ['period', row.period ?? ''],
+    ['numerator', row.numerator === null || row.numerator === undefined ? '' : String(row.numerator)],
+    ['denominator', row.denominator === null || row.denominator === undefined ? '' : String(row.denominator)],
+    ['source', row.source],
+    ['source_url', row.sourceUrl ?? ''],
+    ['note', row.note ?? ''],
+    ['atlas_version', payload.atlas?.version ?? ''],
+    ['atlas_commit', payload.atlas?.commit ?? ''],
+    ['atlas_build_id', payload.atlas?.build_id ?? ''],
+    ['generated_at', payload.generated_at],
+    ['missing_value_note', payload.note],
+  ];
+  return ['field,value', ...rows.map(([key, value]) => `${csvCell(key)},${csvCell(value)}`)].join('\r\n') + '\r\n';
+}
+
 export function escapeHtml(value: string): string {
   return value
     .replaceAll('&', '&amp;')
