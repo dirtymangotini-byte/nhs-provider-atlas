@@ -1,13 +1,17 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { TrustSite, TrustSiteSource } from '../api/types';
 import { formatDate } from '../lib/format';
+import { CsvButton } from './CsvButton';
 import { RatingBadge } from './RatingBadge';
 import './TrustSites.css';
+
+const SITES_PER_PAGE = 50;
 
 type Props = {
   sites: TrustSite[];
   source?: TrustSiteSource;
+  code?: string;
 };
 
 function normalise(value: string): string {
@@ -22,8 +26,9 @@ function addressOf(site: TrustSite): string[] {
   return lines;
 }
 
-export function TrustSites({ sites, source }: Props) {
+export function TrustSites({ sites, source, code }: Props) {
   const [query, setQuery] = useState('');
+  const [page, setPage] = useState(1);
   const filtered = useMemo(() => {
     const needle = normalise(query);
     if (!needle) return sites;
@@ -35,6 +40,14 @@ export function TrustSites({ sites, source }: Props) {
         normalise(site.type_label).includes(needle),
     );
   }, [sites, query]);
+  useEffect(() => {
+    setPage(1);
+  }, [query, sites]);
+  const pages = Math.max(1, Math.ceil(filtered.length / SITES_PER_PAGE));
+  const safePage = Math.min(page, pages);
+  const visible = filtered.slice((safePage - 1) * SITES_PER_PAGE, safePage * SITES_PER_PAGE);
+  const start = filtered.length === 0 ? 0 : (safePage - 1) * SITES_PER_PAGE + 1;
+  const end = Math.min(filtered.length, safePage * SITES_PER_PAGE);
   const matched = sites.filter((site) => site.cqc_matched).length;
   const refreshed = formatDate(source?.refreshed);
   const sourceLine = source && (
@@ -81,8 +94,8 @@ export function TrustSites({ sites, source }: Props) {
             </label>
           )}
 
-          <div className="table-wrap" tabIndex={0}>
-            <table className="results-table sites-table">
+          <div className="table-wrap" tabIndex={0} data-csv-skip>
+            <table id="trust-sites-table" className="results-table sites-table">
               <thead>
                 <tr>
                   <th scope="col">Site</th>
@@ -94,7 +107,7 @@ export function TrustSites({ sites, source }: Props) {
                 </tr>
               </thead>
               <tbody>
-                {filtered.map((site) => {
+                {visible.map((site) => {
                   const address = addressOf(site);
                   return (
                     <tr key={site.id}>
@@ -161,10 +174,58 @@ export function TrustSites({ sites, source }: Props) {
             )}
           </div>
 
+          {pages > 1 && (
+            <div className="sites-pager" role="group" aria-label="Pages for sites">
+              <button
+                type="button"
+                disabled={safePage <= 1}
+                onClick={() => setPage(safePage - 1)}
+              >
+                Previous page
+              </button>
+              <span>
+                Page {safePage} of {pages}
+              </span>
+              <button
+                type="button"
+                disabled={safePage >= pages}
+                onClick={() => setPage(safePage + 1)}
+              >
+                Next page
+              </button>
+            </div>
+          )}
           <p className="fine sites-count">
-            Showing {filtered.length.toLocaleString('en-GB')} of{' '}
-            {sites.length.toLocaleString('en-GB')} sites.
+            {filtered.length <= SITES_PER_PAGE
+              ? `Showing ${filtered.length.toLocaleString('en-GB')} of ${sites.length.toLocaleString('en-GB')} sites.`
+              : query.trim()
+                ? `Showing ${start}–${end} of ${filtered.length.toLocaleString('en-GB')} matching sites (${sites.length.toLocaleString('en-GB')} in total).`
+                : `Showing ${start}–${end} of ${filtered.length.toLocaleString('en-GB')} sites.`}
           </p>
+          <div className="csv-action">
+            <CsvButton
+              filename={`${code ?? 'trust'}-sites`}
+              headers={['Site', 'Code', 'Type', 'Address', 'Postcode', 'CQC rating', 'Directory link']}
+              rows={() =>
+                sites.map((site) => [
+                  site.name,
+                  site.code,
+                  site.type_label,
+                  addressOf(site).join(', ') || 'Not held',
+                  site.postcode ?? 'Not held',
+                  site.cqc_url ? (site.rating ?? 'Not rated') : 'Not held',
+                  `${window.location.origin}${window.location.pathname}#/providers?provider=${site.id}`,
+                ])
+              }
+              meta={{
+                source: source
+                  ? `${source.label}${refreshed ? `, refreshed ${refreshed}` : ''}. ${source.note}`.trim()
+                  : 'NHS England Organisation Data Service',
+                period: refreshed ? `Refreshed ${refreshed}` : 'As published',
+                note: `All ${sites.length.toLocaleString('en-GB')} sites for this trust, not only the visible page.`,
+              }}
+            />
+          </div>
         </>
       )}
     </section>

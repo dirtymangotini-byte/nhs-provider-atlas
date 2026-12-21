@@ -240,7 +240,12 @@ export function MapView({
       if (pointClick.current) {
         marker.on('click', () => pointClick.current?.(provider));
       } else {
-        marker.bindPopup(popupHtml(provider), { closeButton: true, minWidth: 220 });
+        // Build popup markup only when a marker is opened, so large maps do not
+        // create thousands of popup DOM strings before the user taps one.
+        marker.on('click', () => {
+          marker.unbindPopup();
+          marker.bindPopup(popupHtml(provider), { closeButton: true, minWidth: 220 }).openPopup();
+        });
       }
       layers.push(marker);
       layerProviders.push({ layer: marker, provider });

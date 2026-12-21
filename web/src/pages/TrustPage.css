@@ -28,6 +28,32 @@
   gap: 26px 36px;
 }
 
+.trust-measure-pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 0 0 18px;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.trust-measure-pager button {
+  min-height: 38px;
+  padding: 6px 12px;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.trust-measure-pager button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
 .trust-figure {
   min-width: 0;
   border-top: 1px solid var(--rule);

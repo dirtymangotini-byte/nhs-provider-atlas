@@ -120,6 +120,10 @@ export const CHANGELOG: ChangelogEntry[] = [
     version: '1.28',
     text: 'UX and data-analyst review fixes: the trust page opens with a summary of existing headline figures and uses a sticky, keyboard- and URL-reachable section index; task headings and nav use plain English with the method name second and explain NCTR and XmR on first use; One metric defaults to the 199 curated measures grouped by question with all 11,774 published table metrics behind a separate mode and search across both; the pressure score is marked as an atlas index everywhere it leads a page or rank, with every band edge marked as a published standard or atlas choice; coverage counts sit beside ranks and comparisons; charts and tables download CSV with source, period and build stamp, and each metric links to its underlying static file; the phone header is one compact bar with Finance, Workforce and Save view under Menu and the version shown as plain text; the scope picker has type-ahead search; the menu is trimmed to the doors and named tasks with a new Sitemap page linked from footer and Docs; NOF map dots carry a segment number and outline cue that matches the legend without colour.',
   },
+  {
+    version: '1.29',
+    text: 'Performance for the widest metric pages: One metric across every provider shows 50 holders per page with Previous/Next, jump-to-page and search over holder name, ODS code, ICB and region; not-mapped and unplaced provider lists reveal one page at a time; Download CSV builds the full holder set from loaded data on click; the clustered map loads when scrolled into view and builds popups on tap; the trust page paginates Every figure we hold in pages of 10 measures and long site tables in pages of 50 sites, with the sites CSV built from the full loaded list. At 390px cqc_overall opens in under a second with about 2,000 DOM nodes, and every one of the 199 curated metrics and the trust page stay under 5,000 nodes.',
+  },
 ];
 
 export function buildDateLabel(iso: string): string {

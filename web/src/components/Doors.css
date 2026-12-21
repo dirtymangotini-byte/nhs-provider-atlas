@@ -2563,9 +2563,50 @@ details.insights-panel.insights-details {
   min-width: 0;
 }
 
-.metric-toolbar .metric-sort {
+.metric-toolbar .metric-sort,
+.metric-toolbar .metric-holder-search {
   flex: 1 1 220px;
   max-width: 340px;
+}
+
+.metric-holder-search {
+  max-width: 340px;
+}
+
+.metric-pager-jump {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--data-muted);
+}
+
+.metric-pager-jump .data-input {
+  width: 72px;
+  min-height: 34px;
+  padding: 4px 6px;
+}
+
+.metric-pager-jump .data-button {
+  min-height: 34px;
+  padding: 4px 10px;
+}
+
+.metric-search-status {
+  margin: 0;
+}
+
+.metric-map-pending {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 140px;
+  margin: 0;
+  padding: 12px;
+  border: 1px dashed var(--data-line);
+  background: #fff;
+  text-align: center;
 }
 
 .metric-direction {
@@ -2704,6 +2745,10 @@ details.insights-panel.insights-details {
   font-weight: 600;
 }
 
+.metric-long-list .metric-pager {
+  margin-top: 8px;
+}
+
 .metric-breakdown-table {
   min-width: 640px;
 }
@@ -2713,7 +2758,8 @@ details.insights-panel.insights-details {
     align-items: stretch;
   }
 
-  .metric-toolbar .metric-sort {
+  .metric-toolbar .metric-sort,
+  .metric-toolbar .metric-holder-search {
     max-width: none;
   }
 

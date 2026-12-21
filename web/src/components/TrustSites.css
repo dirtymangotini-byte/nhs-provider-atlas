@@ -91,6 +91,32 @@
   min-height: 24px;
 }
 
+.sites-pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.sites-pager button {
+  min-height: 38px;
+  padding: 6px 12px;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.sites-pager button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
 .sites-count {
   margin-top: 8px;
 }

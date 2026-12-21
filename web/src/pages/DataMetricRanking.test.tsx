@@ -337,4 +337,65 @@ describe('one metric ranking, map and breakdowns', () => {
     expect(screen.getByText(/No provider with a value has coordinates/)).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Providers not mapped (2)' })).toBeInTheDocument();
   });
+
+  it('pages and searches holders and exports the full holder set as CSV on click', async () => {
+    const createObjectURL = vi.fn((_blob: Blob) => 'blob:test');
+    const revokeObjectURL = vi.fn();
+    Object.defineProperty(URL, 'createObjectURL', { configurable: true, writable: true, value: createObjectURL });
+    Object.defineProperty(URL, 'revokeObjectURL', { configurable: true, writable: true, value: revokeObjectURL });
+    vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+    const manyFile: DataDoorMetricFile = {
+      id: 'ae_4h',
+      has: Array.from({ length: 60 }, (_, index) => [
+        `trust-X${index}`,
+        `Provider ${String(index).padStart(2, '0')}`,
+        'Acute trust',
+        60 + index * 0.1,
+        '2026-11',
+      ]),
+      missing: [],
+      has_count: 60,
+      missing_count: 0,
+      has_by_type: { acute_trust: 60 },
+      missing_by_type: {},
+      applicable_types: ['acute_trust'],
+    };
+    vi.mocked(fetchDataDoorMetric).mockResolvedValue(manyFile);
+    vi.mocked(fetchDataDoorLocations).mockResolvedValue({});
+    renderPage('/data/metric?metric=ae_4h');
+    const table = await screen.findByRole('table', {
+      name: 'Providers with data for A&E patients seen within 4 hours',
+    });
+    expect(within(table).getAllByRole('row')).toHaveLength(51);
+    expect(screen.getByText(/Showing 1–50 of 60 holders/)).toBeInTheDocument();
+
+    const pager = screen.getByRole('group', { name: /Pages for providers with data/ });
+    fireEvent.change(within(pager).getByLabelText('Jump to page'), { target: { value: '2' } });
+    fireEvent.click(within(pager).getByRole('button', { name: 'Go' }));
+    expect(within(table).getAllByRole('row')).toHaveLength(11);
+    expect(within(table).getAllByRole('row')[1]).toHaveTextContent('Provider 09');
+    expect(screen.getByText(/Showing 51–60 of 60 holders/)).toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText('Search holders'), { target: { value: 'Provider 59' } });
+    expect(within(table).getAllByRole('row')).toHaveLength(2);
+    expect(within(table).getAllByRole('row')[1]).toHaveTextContent('Provider 59');
+    expect(screen.getByText(/1 of 60 holders match/)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Download CSV' }));
+    expect(createObjectURL).toHaveBeenCalledTimes(1);
+    const blob = createObjectURL.mock.calls[0][0] as Blob;
+    const text = await new Promise<string>((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result));
+      reader.onerror = () => reject(reader.error);
+      reader.readAsText(blob);
+    });
+    const lines = text.split('\r\n');
+    const headerIndex = lines.findIndex((line) => line.startsWith('Rank,Provider'));
+    const dataLines = lines.slice(headerIndex + 1).filter((line) => line.length > 0);
+    expect(headerIndex).toBeGreaterThanOrEqual(0);
+    expect(dataLines).toHaveLength(60);
+    expect(dataLines[0]).toContain('Provider 59');
+    expect(dataLines[dataLines.length - 1]).toContain('Provider 00');
+  });
 });

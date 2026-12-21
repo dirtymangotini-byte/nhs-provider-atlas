@@ -3,7 +3,7 @@ import { downloadCsv, type CsvMeta } from '../lib/csv';
 type Props = {
   filename: string;
   headers: string[];
-  rows: unknown[][];
+  rows: unknown[][] | (() => unknown[][]);
   meta?: CsvMeta;
   label?: string;
 };
@@ -14,7 +14,10 @@ export function CsvButton({ filename, headers, rows, meta, label = 'Download CSV
     <button
       type="button"
       className="csv-button"
-      onClick={() => downloadCsv(filename, headers, rows, meta)}
+      onClick={() => {
+        const resolvedRows = typeof rows === 'function' ? rows() : rows;
+        downloadCsv(filename, headers, resolvedRows, meta);
+      }}
     >
       {label}
     </button>

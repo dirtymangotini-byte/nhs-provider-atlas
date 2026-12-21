@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import type { FormEvent } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
   fetchDataDoorCatalog,
@@ -92,6 +93,22 @@ function slugFile(value: string): string {
   return value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 100) || 'metric';
 }
 
+function odsCodeFor(key: string): string {
+  const separator = key.indexOf('-');
+  return separator >= 0 ? key.slice(separator + 1) : key;
+}
+
+function periodRange(rows: MetricValueRow[]): string {
+  if (rows.length === 0) return 'Latest held';
+  let first = rows[0].period;
+  let last = first;
+  for (const row of rows) {
+    if (row.period < first) first = row.period;
+    if (row.period > last) last = row.period;
+  }
+  return first === last ? first : `${first} to ${last}`;
+}
+
 function downloadJson(filename: string, payload: unknown): void {
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
@@ -140,16 +157,27 @@ function Pager({
   total,
   onChange,
   label,
+  jump = false,
 }: {
   page: number;
   total: number;
   onChange: (page: number) => void;
   label: string;
+  jump?: boolean;
 }) {
+  const jumpId = useId();
+  const [jumpValue, setJumpValue] = useState('');
   const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
   if (pages <= 1) return null;
   const start = (page - 1) * PAGE_SIZE + 1;
   const end = Math.min(total, page * PAGE_SIZE);
+  const submitJump = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const parsed = Number.parseInt(jumpValue, 10);
+    if (!Number.isFinite(parsed)) return;
+    onChange(Math.min(pages, Math.max(1, parsed)));
+    setJumpValue('');
+  };
   return (
     <div className="metric-pager" role="group" aria-label={label}>
       <button
@@ -171,6 +199,24 @@ function Pager({
       >
         Next page
       </button>
+      {jump && (
+        <form className="metric-pager-jump" onSubmit={submitJump}>
+          <label htmlFor={jumpId}>Jump to page</label>
+          <input
+            id={jumpId}
+            className="data-input"
+            type="number"
+            min={1}
+            max={pages}
+            inputMode="numeric"
+            value={jumpValue}
+            onChange={(event) => setJumpValue(event.target.value)}
+          />
+          <button type="submit" className="data-button data-button--secondary">
+            Go
+          </button>
+        </form>
+      )}
     </div>
   );
 }
@@ -184,6 +230,11 @@ function NotMappedList({
   ranks: Map<string, { rank: number | null; tied: boolean }>;
   unit: string;
 }) {
+  const [open, setOpen] = useState(false);
+  const [page, setPage] = useState(1);
+  useEffect(() => {
+    setPage(1);
+  }, [rows]);
   if (rows.length === 0) {
     return (
       <p className="data-status" role="status">
@@ -191,7 +242,7 @@ function NotMappedList({
       </p>
     );
   }
-  const items = rows.map((row) => {
+  const buildItem = (row: MetricValueRow) => {
     const rank = ranks.get(row.key);
     const value = formatDoorValue(row.value, unit);
     const reason = row.postcode
@@ -206,16 +257,33 @@ function NotMappedList({
         {reason}.
       </li>
     );
-  });
-  if (rows.length > 50) {
+  };
+  if (rows.length > PAGE_SIZE) {
+    const pages = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
+    const safePage = Math.min(page, pages);
+    const visibleRows = rows.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
     return (
-      <details className="metric-long-list">
+      <details
+        className="metric-long-list"
+        onToggle={(event) => setOpen(event.currentTarget.open)}
+      >
         <summary>Show all {rows.length} providers not mapped</summary>
-        <ul>{items}</ul>
+        {open && (
+          <>
+            <ul>{visibleRows.map(buildItem)}</ul>
+            <Pager
+              page={safePage}
+              total={rows.length}
+              onChange={setPage}
+              label="Pages for providers not mapped"
+              jump
+            />
+          </>
+        )}
       </details>
     );
   }
-  return <ul className="metric-unmapped-list">{items}</ul>;
+  return <ul className="metric-unmapped-list">{rows.map(buildItem)}</ul>;
 }
 
 function UnplacedList({
@@ -225,15 +293,54 @@ function UnplacedList({
   field: 'icb' | 'region';
   rows: BreakdownResult['unplaced'];
 }) {
+  const [open, setOpen] = useState(false);
+  const [page, setPage] = useState(1);
+  useEffect(() => {
+    setPage(1);
+  }, [rows]);
   if (rows.length === 0) return null;
   const label = field === 'icb' ? 'ICB' : 'region';
   const article = field === 'icb' ? 'an' : 'a';
-  const items = rows.map((row) => (
+  const buildItem = (row: BreakdownResult['unplaced'][number]) => (
     <li key={row.key}>
       <Link to={`/data/find?provider=${encodeURIComponent(row.key)}`}>{row.name}</Link> —{' '}
       {row.reason}
     </li>
-  ));
+  );
+  if (rows.length > PAGE_SIZE) {
+    const pages = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
+    const safePage = Math.min(page, pages);
+    const visibleRows = rows.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
+    return (
+      <div className="metric-unplaced">
+        <h3>
+          Providers not placed in {article} {label} ({rows.length})
+        </h3>
+        <p className="data-note">
+          These providers hold a value but cannot be placed in {article} {label} using the membership
+          recorded in the atlas. They stay in the ranking and on the map where coordinates exist.
+        </p>
+        <details
+          className="metric-long-list"
+          onToggle={(event) => setOpen(event.currentTarget.open)}
+        >
+          <summary>Show all {rows.length} providers not placed</summary>
+          {open && (
+            <>
+              <ul>{visibleRows.map(buildItem)}</ul>
+              <Pager
+                page={safePage}
+                total={rows.length}
+                onChange={setPage}
+                label={`Pages for providers not placed in ${article} ${label}`}
+                jump
+              />
+            </>
+          )}
+        </details>
+      </div>
+    );
+  }
   return (
     <div className="metric-unplaced">
       <h3>
@@ -243,14 +350,7 @@ function UnplacedList({
         These providers hold a value but cannot be placed in {article} {label} using the membership
         recorded in the atlas. They stay in the ranking and on the map where coordinates exist.
       </p>
-      {rows.length > 50 ? (
-        <details className="metric-long-list">
-          <summary>Show all {rows.length} providers not placed</summary>
-          <ul>{items}</ul>
-        </details>
-      ) : (
-        <ul className="metric-unplaced-list">{items}</ul>
-      )}
+      <ul className="metric-unplaced-list">{rows.map(buildItem)}</ul>
     </div>
   );
 }
@@ -346,6 +446,100 @@ function BreakdownSection({
   );
 }
 
+type MetricMapProps = {
+  located: MetricValueRow[];
+  unit: string;
+  totalRows: number;
+  bestRankByKey: Map<string, { rank: number | null; tied: boolean }>;
+  colouring: ReturnType<typeof buildMapColouring>;
+  mapLabel: string;
+};
+
+function MetricMapPanel({
+  located,
+  unit,
+  totalRows,
+  bestRankByKey,
+  colouring,
+  mapLabel,
+}: MetricMapProps) {
+  const markers: MapMarker[] = useMemo(
+    () =>
+      located.map((row) => {
+        const formatted = formatDoorValue(row.value, unit);
+        const rank = bestRankByKey.get(row.key);
+        const lines = [
+          { label: 'Value', value: formatted },
+          {
+            label: 'Rank',
+            value: rank?.rank
+              ? `${rank.rank}${rank.tied ? ' (tied)' : ''} of ${totalRows}`
+              : 'Not ranked',
+          },
+          { label: 'Period', value: row.period },
+        ];
+        if (row.icbName || row.icbCode) {
+          lines.push({ label: 'ICB', value: row.icbName || row.icbCode || 'Not recorded' });
+        }
+        if (row.region) lines.push({ label: 'Region', value: row.region });
+        return {
+          id: row.key,
+          name: row.name,
+          type: row.type || row.typeLabel,
+          postcode: row.postcode ?? null,
+          region: row.region,
+          lat: row.lat,
+          lon: row.lon,
+          href: `/data/find?provider=${encodeURIComponent(row.key)}`,
+          fillColor: colouring.colourFor(row.value),
+          popupLines: lines,
+        };
+      }),
+    [located, unit, totalRows, bestRankByKey, colouring],
+  );
+  return <MapView points={markers} radius={6} fitToPoints mapLabel={mapLabel} />;
+}
+
+function LazyMetricMap(props: MetricMapProps) {
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    if (visible) return;
+    if (typeof IntersectionObserver === 'undefined') {
+      setVisible(true);
+      return;
+    }
+    const node = containerRef.current;
+    if (!node) {
+      setVisible(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '300px' },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [visible]);
+  return (
+    <div ref={containerRef} className="metric-map">
+      {visible ? (
+        <MetricMapPanel {...props} />
+      ) : (
+        <p className="fine metric-map-pending">
+          Map of {props.located.length.toLocaleString('en-GB')} providers loads when it scrolls into
+          view.
+        </p>
+      )}
+    </div>
+  );
+}
+
 function MetricData({
   metric,
   rows,
@@ -362,6 +556,7 @@ function MetricData({
   const direction = useMemo(() => metricDirection(metric), [metric]);
   const [sort, setSort] = useState<MetricSortOption>(direction.defaultSort);
   const [page, setPage] = useState(1);
+  const [holderSearch, setHolderSearch] = useState('');
   const [missingPage, setMissingPage] = useState(1);
   const [compareKeys, setCompareKeys] = useState<string[]>([]);
   const [compareNotice, setCompareNotice] = useState('');
@@ -369,7 +564,12 @@ function MetricData({
   useEffect(() => {
     setPage(1);
     setMissingPage(1);
-  }, [metric.id, sort]);
+    setHolderSearch('');
+  }, [metric.id]);
+
+  useEffect(() => {
+    setPage(1);
+  }, [sort, holderSearch]);
 
   useEffect(() => {
     setCompareKeys([]);
@@ -377,6 +577,21 @@ function MetricData({
   }, [metric.id]);
 
   const rankedRows = useMemo(() => rankMetricRows(rows, metric, sort), [rows, metric, sort]);
+  const filteredRows = useMemo(() => {
+    const query = holderSearch.trim().toLowerCase();
+    if (!query) return rankedRows;
+    return rankedRows.filter((row) => {
+      const code = odsCodeFor(row.key).toLowerCase();
+      return (
+        row.name.toLowerCase().includes(query) ||
+        row.key.toLowerCase().includes(query) ||
+        code.includes(query) ||
+        (row.icbName ?? '').toLowerCase().includes(query) ||
+        (row.icbCode ?? '').toLowerCase().includes(query) ||
+        (row.region ?? '').toLowerCase().includes(query)
+      );
+    });
+  }, [rankedRows, holderSearch]);
   const ranked = sort === 'value-desc' || sort === 'value-asc';
   const defaultRanked = useMemo(
     () => rankMetricRows(rows, metric, direction.defaultSort),
@@ -401,9 +616,11 @@ function MetricData({
   const regionBreakdown = useMemo(() => buildBreakdown(rows, metric, 'region'), [rows, metric]);
   const unmappedCount = rows.length - located.length;
 
-  const pages = Math.max(1, Math.ceil(rankedRows.length / PAGE_SIZE));
+  const pages = Math.max(1, Math.ceil(filteredRows.length / PAGE_SIZE));
   const safePage = Math.min(page, pages);
-  const visible = rankedRows.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
+  const visible = filteredRows.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
+  const holderPeriod = useMemo(() => periodRange(rows), [rows]);
+  const searchActive = holderSearch.trim().length > 0;
   const missingPages = Math.max(1, Math.ceil(missing.length / PAGE_SIZE));
   const safeMissingPage = Math.min(missingPage, missingPages);
   const visibleMissing = missing.slice(
@@ -495,41 +712,6 @@ function MetricData({
     downloadJson(`atlas-metric-${slugFile(metric.id)}.json`, payload);
   };
 
-  const markers: MapMarker[] = useMemo(
-    () =>
-      located.map((row) => {
-        const formatted = formatDoorValue(row.value, metric.unit);
-        const rank = bestRankByKey.get(row.key);
-        const lines = [
-          { label: 'Value', value: formatted },
-          {
-            label: 'Rank',
-            value: rank?.rank
-              ? `${rank.rank}${rank.tied ? ' (tied)' : ''} of ${rows.length}`
-              : 'Not ranked',
-          },
-          { label: 'Period', value: row.period },
-        ];
-        if (row.icbName || row.icbCode) {
-          lines.push({ label: 'ICB', value: row.icbName || row.icbCode || 'Not recorded' });
-        }
-        if (row.region) lines.push({ label: 'Region', value: row.region });
-        return {
-          id: row.key,
-          name: row.name,
-          type: row.type || row.typeLabel,
-          postcode: row.postcode ?? null,
-          region: row.region,
-          lat: row.lat,
-          lon: row.lon,
-          href: `/data/find?provider=${encodeURIComponent(row.key)}`,
-          fillColor: colouring.colourFor(row.value),
-          popupLines: lines,
-        };
-      }),
-    [located, metric, rows.length, bestRankByKey, colouring],
-  );
-
   return (
     <>
       <section className="data-summary metric-summary" aria-label="Metric coverage">
@@ -589,6 +771,19 @@ function MetricData({
         ) : (
           <>
             <div className="metric-toolbar">
+              <div className="data-field metric-holder-search">
+                <label className="data-field-label" htmlFor="metric-holder-search">
+                  Search holders
+                </label>
+                <input
+                  id="metric-holder-search"
+                  className="data-input"
+                  type="search"
+                  value={holderSearch}
+                  placeholder="Name, ODS code, ICB or region"
+                  onChange={(event) => setHolderSearch(event.target.value)}
+                />
+              </div>
               <div className="data-field metric-sort">
                 <label className="data-field-label" htmlFor="metric-sort">
                   Sort providers
@@ -617,7 +812,7 @@ function MetricData({
                 Export JSON
               </button>
               <CsvButton
-                filename={`${slugFile(metric.id)}-providers-page-${safePage}`}
+                filename={`${slugFile(metric.id)}-providers`}
                 headers={[
                   ...(ranked ? ['Rank'] : []),
                   'Provider',
@@ -626,21 +821,28 @@ function MetricData({
                   'Period',
                   'Source and date',
                 ]}
-                rows={visible.map((row) => [
-                  ...(ranked ? [row.rank] : []),
-                  row.name,
-                  row.typeLabel,
-                  formatDoorValue(row.value, metric.unit),
-                  row.period,
-                  `${metric.source}; fetched ${formatDoorDate(metric.fetched_at)}`,
-                ])}
+                rows={() =>
+                  rankedRows.map((row) => [
+                    ...(ranked ? [row.rank] : []),
+                    row.name,
+                    row.typeLabel,
+                    formatDoorValue(row.value, metric.unit),
+                    row.period,
+                    `${metric.source}; fetched ${formatDoorDate(metric.fetched_at)}`,
+                  ])
+                }
                 meta={{
                   source: metric.source,
-                  period: [...new Set(visible.map((row) => row.period))].sort().join(' to ') || 'Latest held',
-                  note: 'Exports exactly the rows shown on this page of the table. Missing providers are listed separately and are not shown as zero.',
+                  period: holderPeriod,
+                  note: `Exports all ${rankedRows.length.toLocaleString('en-GB')} providers with a value in the current sort order. Missing providers are listed separately and are not shown as zero.`,
                 }}
               />
             </div>
+            <p className="data-note metric-search-status" role="status">
+              {searchActive
+                ? `${filteredRows.length.toLocaleString('en-GB')} of ${rankedRows.length.toLocaleString('en-GB')} holders match “${holderSearch.trim()}”. Ranks are over all ${rankedRows.length.toLocaleString('en-GB')} holders.`
+                : `Showing ${(safePage - 1) * PAGE_SIZE + 1}–${Math.min(filteredRows.length, safePage * PAGE_SIZE)} of ${rankedRows.length.toLocaleString('en-GB')} holders. Ranks are over all ${rankedRows.length.toLocaleString('en-GB')} holders.`}
+            </p>
             <p className="data-note">
               <a
                 className="fine"
@@ -678,6 +880,14 @@ function MetricData({
                   </tr>
                 </thead>
                 <tbody>
+                  {visible.length === 0 && (
+                    <tr>
+                      <td colSpan={ranked ? 7 : 6}>
+                        No providers match “{holderSearch.trim()}”. Clear the search to see all{' '}
+                        {rankedRows.length.toLocaleString('en-GB')} holders.
+                      </td>
+                    </tr>
+                  )}
                   {visible.map((row) => (
                     <tr key={row.key}>
                       {ranked && (
@@ -695,6 +905,7 @@ function MetricData({
                           </span>
                         )}
                         <span className="subline">
+                          Code {odsCodeFor(row.key)} ·{' '}
                           {row.icbName || row.icbCode || 'ICB not recorded'} ·{' '}
                           {row.region || 'Region not recorded'}
                         </span>
@@ -736,9 +947,10 @@ function MetricData({
             </div>
             <Pager
               page={safePage}
-              total={rankedRows.length}
+              total={filteredRows.length}
               onChange={setPage}
               label={`Pages for providers with data for ${metric.label}`}
+              jump
             />
             {compareNotice && (
               <p className="data-warning" role="status">
@@ -813,14 +1025,14 @@ function MetricData({
                 ))}
               </ul>
             </div>
-            <div className="metric-map">
-              <MapView
-                points={markers}
-                radius={6}
-                fitToPoints
-                mapLabel={`Map of ${located.length} providers with a value for ${metric.label}`}
-              />
-            </div>
+            <LazyMetricMap
+              located={located}
+              unit={metric.unit}
+              totalRows={rows.length}
+              bestRankByKey={bestRankByKey}
+              colouring={colouring}
+              mapLabel={`Map of ${located.length} providers with a value for ${metric.label}`}
+            />
           </>
         ) : (
           <p className="data-status" role="status">

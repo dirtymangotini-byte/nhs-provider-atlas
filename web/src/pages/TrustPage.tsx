@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import L from 'leaflet';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { fetchSources, fetchTrust } from '../api/client';
 import type { LocalCapacity, Sources, TargetPath, TrustCatchment, TrustMeasure } from '../api/types';
@@ -388,10 +388,13 @@ function MeasureCard({ measure, sources, code }: { measure: TrustMeasure; source
   );
 }
 
+const FIGURES_PER_PAGE = 10;
+
 export function TrustPage({ code: given }: { code?: string } = {}) {
   const params = useParams();
   const [searchParams] = useSearchParams();
   const code = (given ?? params.code ?? searchParams.get('trust') ?? '').toUpperCase();
+  const [measurePage, setMeasurePage] = useState(1);
   const { data, isPending, isError } = useQuery({
     queryKey: ['trust', code],
     queryFn: () => fetchTrust(code),
@@ -411,6 +414,10 @@ export function TrustPage({ code: given }: { code?: string } = {}) {
     const target = document.getElementById(`trust-${sectionParam}`);
     target?.scrollIntoView({ block: 'start' });
   }, [data, sectionParam]);
+
+  useEffect(() => {
+    setMeasurePage(1);
+  }, [code]);
 
   if (isPending) {
     return (
@@ -435,6 +442,12 @@ export function TrustPage({ code: given }: { code?: string } = {}) {
   }
 
   const located = data.lat !== null && data.lon !== null;
+  const measurePages = Math.max(1, Math.ceil(data.measures.length / FIGURES_PER_PAGE));
+  const safeMeasurePage = Math.min(measurePage, measurePages);
+  const visibleMeasures = data.measures.slice(
+    (safeMeasurePage - 1) * FIGURES_PER_PAGE,
+    safeMeasurePage * FIGURES_PER_PAGE,
+  );
   const pathMeasures = data.measures.filter((measure) => measure.path);
   const measureFor = (...keys: string[]) =>
     data.measures.find((measure) => keys.includes(measure.key)) ?? null;
@@ -723,7 +736,7 @@ export function TrustPage({ code: given }: { code?: string } = {}) {
         </section>
       </div>
 
-      <TrustSites sites={data.sites ?? []} source={data.site_source} />
+      <TrustSites sites={data.sites ?? []} source={data.site_source} code={data.code} />
 
       {data.has_published_measures === false && (
         <section className="trust-standards" aria-label="No published measure">
@@ -1077,11 +1090,41 @@ export function TrustPage({ code: given }: { code?: string } = {}) {
         {data.measures.length === 0 ? (
           <p className="muted">No data held for this trust.</p>
         ) : (
-          <div className="trust-figures">
-            {data.measures.map((measure) => (
-              <MeasureCard key={measure.key} measure={measure} sources={sources} code={data.code} />
-            ))}
-          </div>
+          <>
+            {measurePages > 1 && (
+              <div
+                className="trust-measure-pager"
+                role="group"
+                aria-label="Pages for every figure we hold"
+              >
+                <button
+                  type="button"
+                  disabled={safeMeasurePage <= 1}
+                  onClick={() => setMeasurePage(safeMeasurePage - 1)}
+                >
+                  Previous page
+                </button>
+                <span>
+                  Showing {(safeMeasurePage - 1) * FIGURES_PER_PAGE + 1}–
+                  {Math.min(data.measures.length, safeMeasurePage * FIGURES_PER_PAGE)} of{' '}
+                  {data.measures.length} measures · page {safeMeasurePage} of {measurePages}. Every
+                  figure stays available across these pages.
+                </span>
+                <button
+                  type="button"
+                  disabled={safeMeasurePage >= measurePages}
+                  onClick={() => setMeasurePage(safeMeasurePage + 1)}
+                >
+                  Next page
+                </button>
+              </div>
+            )}
+            <div className="trust-figures">
+              {visibleMeasures.map((measure) => (
+                <MeasureCard key={measure.key} measure={measure} sources={sources} code={data.code} />
+              ))}
+            </div>
+          </>
         )}
         {data.not_held && data.not_held.length > 0 && (
           <div className="trust-figures trust-not-held">
