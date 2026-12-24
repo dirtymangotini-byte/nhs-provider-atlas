@@ -34,6 +34,13 @@ import { DataBulkPage } from './pages/DataBulkPage';
 import { ComparePage } from './pages/ComparePage';
 import { CorridorCarePage } from './pages/CorridorCarePage';
 import { CoveragePage } from './pages/CoveragePage';
+import {
+  DeprivationPage,
+  DsptPage,
+  GpListSizesPage,
+  SiteOutcomesPage,
+  WaitingTimesPage,
+} from './pages/PublicGapPages';
 import { CurrentStandardsPage } from './pages/CurrentStandardsPage';
 import { DischargeFlowPage } from './pages/DischargeFlowPage';
 import { WinterWeekPage } from './pages/WinterWeekPage';
@@ -140,6 +147,11 @@ export function App() {
         <Route path="providers" element={<ProviderPage />} />
         <Route path="providers/:id" element={<ProviderPage />} />
         <Route path="coverage" element={<CoveragePage />} />
+        <Route path="waiting-times" element={<WaitingTimesPage />} />
+        <Route path="site-outcomes" element={<SiteOutcomesPage />} />
+        <Route path="gp-list-sizes" element={<GpListSizesPage />} />
+        <Route path="deprivation" element={<DeprivationPage />} />
+        <Route path="dspt" element={<DsptPage />} />
         <Route path="at-a-glance" element={<AtAGlancePage />} />
         <Route path="triage" element={<TriagePage />} />
         <Route path="diagnose" element={<DiagnosePage />} />

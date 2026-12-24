@@ -22,6 +22,11 @@ vi.mock('../api/client', () => ({
   fetchFinanceAccounts: vi.fn(),
   fetchEstate: vi.fn(),
   fetchManifest: vi.fn(),
+  fetchChppd: vi.fn(),
+  fetchDspt: vi.fn(),
+  fetchGpListSizes: vi.fn(),
+  fetchRttWaits: vi.fn(),
+  fetchSiteOutcomes: vi.fn(),
 }));
 
 const programmeSource = {

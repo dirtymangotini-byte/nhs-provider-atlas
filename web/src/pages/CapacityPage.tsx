@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { fetchCapacity } from '../api/client';
+import { fetchCapacity, fetchCareHomeStaffing } from '../api/client';
 import type { CapacityPayload, LocalCapacity } from '../api/types';
 import { CapacityTestPanel } from '../components/CapacityTest';
 import { formatNumber } from '../lib/format';
@@ -58,6 +58,73 @@ function SortHeader({
         <span aria-hidden="true">{active === sortKey ? (direction === 'asc' ? ' ↑' : ' ↓') : ' ↕'}</span>
       </button>
     </th>
+  );
+}
+
+function CareHomeStaffingSection() {
+  const { data } = useQuery({
+    queryKey: ['care-home-staffing'],
+    queryFn: fetchCareHomeStaffing,
+    staleTime: Infinity,
+    retry: false,
+  });
+  if (!data) return null;
+  return (
+    <section className="capacity-comparator" aria-label="Care home staffing">
+      <div className="chart-title">
+        <h2 className="label">Care home staffing, regional and England</h2>
+        <span className="fine">
+          Skills for Care 2025-26 · {data.meta.sector_label} · care homes only
+        </span>
+      </div>
+      <p className="fine">
+        Filled posts, vacant posts and vacancy rate for all job roles in CQC care homes with nursing and
+        care homes without nursing. Skills for Care publishes these figures by region and service type,
+        not for an individual care home or trust; provider-level care-home staffing is on the unverified,
+        not built list. Care-home beds for each provider are shown on its provider page.
+      </p>
+      <div className="table-wrap" tabIndex={0}>
+        <table className="results-table capacity-staffing-table">
+          <caption className="fine">
+            Skills for Care Regional data 2025-26, all sectors (local authority, independent and direct
+            payment recipients), all job roles. Counts are rounded as published; vacancy rate is published decimal converted to percent.
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Area</th>
+              <th scope="col">Service</th>
+              <th scope="col">Filled posts</th>
+              <th scope="col">Vacant posts</th>
+              <th scope="col">Vacancy rate</th>
+              <th scope="col">Total posts</th>
+            </tr>
+          </thead>
+          <tbody>
+            {data.areas.map((row) => (
+              <tr key={`${row.level}-${row.area}-${row.service}`}>
+                <th scope="row" className="name-cell">{row.area}</th>
+                <td data-label="Service">{row.service.replace('CQC ', '')}</td>
+                <td className="num" data-label="Filled posts">{row.filled_posts === null ? '—' : formatNumber(row.filled_posts)}</td>
+                <td className="num" data-label="Vacant posts">{row.vacant_posts === null ? '—' : formatNumber(row.vacant_posts)}</td>
+                <td className="num" data-label="Vacancy rate">{row.vacancy_rate_pct === null ? '—' : `${row.vacancy_rate_pct.toFixed(1)}%`}</td>
+                <td className="num" data-label="Total posts">{row.total_posts === null ? '—' : formatNumber(row.total_posts)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="fine">
+        {data.meta.caveat}{' '}
+        <a href={data.meta.source_page} target="_blank" rel="noreferrer">
+          Skills for Care data downloads
+        </a>{' '}
+        · period {data.meta.period} · fetched {data.meta.fetched}.{' '}
+        <a href={data.meta.file_url} target="_blank" rel="noreferrer">
+          Source workbook
+        </a>{' '}
+        · SHA-256 <span className="mono">{data.meta.sha256}</span>.
+      </p>
+    </section>
   );
 }
 
@@ -189,6 +256,10 @@ function CapacityView({
         A count is not a score, a ranking of quality or a claim about access. It describes what
         is registered at a postcode inside the catchment, not what is available on a given day.
       </p>
+      <p className="fine">
+        <Link to="/gp-list-sizes">Registered GP list sizes by core catchment →</Link> (NHS England,
+        December 2026). This is a registered list, not the resident population counted here.
+      </p>
 
       <section className="capacity-method" aria-label="Core catchment method">
         <div className="chart-title">
@@ -284,12 +355,15 @@ function CapacityView({
           </table>
         </div>
         <p className="fine">
-          The GP count is every active practice at a postcode inside the catchment. GP registered
-          list sizes are not published by catchment, so a practice whose list is mostly inside the
-          catchment cannot be counted separately. The care-home bed figure is the sum of published
-          registered beds, not occupancy.
+          The GP count is every active practice at a postcode inside the catchment. Registered GP
+          list sizes are now shown on the GP list sizes page as sums for practices whose postcode
+          falls in each core catchment; that sum is a registered list, not the resident population
+          counted here. The care-home bed figure is the sum of published registered beds, not
+          occupancy; each care home's registered beds are shown on its provider page.
         </p>
       </section>
+
+      <CareHomeStaffingSection />
 
       <section className="capacity-sources" aria-label="Sources">
         <div className="chart-title">

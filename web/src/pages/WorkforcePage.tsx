@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { fetchWorkforce } from '../api/client';
+import { fetchChppd, fetchWorkforce } from '../api/client';
 import type { DataSource, WorkforceGroup, WorkforceTrust } from '../api/types';
 import './WorkforcePage.css';
 
@@ -117,6 +117,12 @@ export function WorkforcePage() {
     staleTime: Infinity,
     retry: false,
   });
+  const { data: chppd } = useQuery({
+    queryKey: ['chppd'],
+    queryFn: fetchChppd,
+    staleTime: Infinity,
+    retry: false,
+  });
   const [type, setType] = useState('acute');
 
   if (isPending) {
@@ -178,6 +184,84 @@ export function WorkforcePage() {
           <span className="cell-note">individual trust limits</span>
         </div>
       </section>
+
+      {chppd && (
+        <section className="workforce-agent" aria-label="Care hours per patient day">
+          <div className="chart-title">
+            <h2 className="label">Care hours per patient day (CHPPD)</h2>
+            <span className="fine">
+              Curated workforce measure · trust level · {chppd.meta.period}
+            </span>
+          </div>
+          <div className="agency-grid">
+            <div>
+              <h3>
+                Median trust CHPPD:{' '}
+                {chppd.meta.summary.median_overall_published_trusts ?? '—'} care hours per patient day
+              </h3>
+              <p>
+                Across {num(chppd.meta.summary.with_overall)} NHS trusts with a published overall value in{' '}
+                {chppd.meta.period}. CHPPD is the hours of clinical care on inpatient wards divided by
+                patient days. It describes staff deployment, not the quality or safety of care.
+              </p>
+              <p className="fine">
+                The median is an atlas calculation across the published trust values, not an official
+                England figure. Source:{' '}
+                <a href={chppd.meta.source_page} target="_blank" rel="noreferrer">
+                  NHS England, Care hours per patient day (CHPPD) data
+                </a>{' '}
+                · page updated {chppd.meta.page_updated} · fetched {chppd.meta.fetched} ·{' '}
+                <a href={chppd.meta.file_url} target="_blank" rel="noreferrer">
+                  trust-level workbook
+                </a>
+                .
+              </p>
+            </div>
+            <div>
+              <h3>What is in the measure</h3>
+              <p>
+                Registered nurses and midwives, nursing associates, healthcare support workers and
+                allied health professionals on inpatient wards, split out in the table. A trust with no
+                row is not shown as zero.
+              </p>
+              <p className="fine">{chppd.meta.caveat}</p>
+            </div>
+          </div>
+          <details className="workforce-chppd-details">
+            <summary>Show all {chppd.trusts.length} trusts with a published CHPPD value</summary>
+            <div className="table-wrap" tabIndex={0}>
+              <table className="results-table">
+                <caption className="fine">
+                  NHS England trust-level CHPPD, {chppd.meta.period}. Values are care hours per patient day and are copied as published.
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Trust</th>
+                    <th scope="col">CHPPD overall</th>
+                    <th scope="col">Registered nurses &amp; midwives</th>
+                    <th scope="col">Healthcare support workers</th>
+                    <th scope="col">Total AHPs</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {chppd.trusts.map((trust) => (
+                    <tr key={trust.code}>
+                      <th scope="row" className="name-cell">
+                        <Link to={`/trusts/${trust.code}`}>{trust.name}</Link>{' '}
+                        <span className="mono fine">{trust.code}</span>
+                      </th>
+                      <td className="num">{num(trust.overall, 2)}</td>
+                      <td className="num">{num(trust.registered_nurses_midwives, 2)}</td>
+                      <td className="num">{num(trust.healthcare_support_workers, 2)}</td>
+                      <td className="num">{num(trust.total_ahps, 2)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </section>
+      )}
 
       <p className="workforce-callout">
         The {data.england_sickness.value}% England sickness figure is the published headline.

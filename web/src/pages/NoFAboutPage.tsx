@@ -128,13 +128,15 @@ export function NoFAboutPage() {
             </p>
           </article>
           <article className="nofp-limit-card">
-            <h3>Three atlas trusts have no map position; ICB from the ODS care trusts report</h3>
+            <h3>TAD, TAH and TAJ: ICB from the ODS care trusts report and map points from published postcodes</h3>
             <p>
-              {quality.unmapped_codes.length} trusts ({quality.unmapped_codes.join(', ')}) have no coordinates in the atlas
-              directory, so they are not on the map. The published NOF CSVs do not contain ICB or coordinates. ICB for the other{' '}
+              {quality.unmapped_codes.length > 0
+                ? `${quality.unmapped_codes.length} trusts (${quality.unmapped_codes.join(', ')}) have no coordinates in the atlas directory, so they are not on the map. `
+                : 'All 202 atlas trusts have a map position. '}
+              The published NOF CSVs do not contain ICB or coordinates. ICB for the other{' '}
               {quality.icb_source_counts?.atlas_directory ?? 199} trusts comes from the atlas directory, built from the NHS
               England ODS trust reference report (etr). ICB for TAD, TAH and TAJ comes from the separate NHS England ODS care
-              trusts report (ect).
+              trusts report (ect), and their published postcodes are geocoded with postcodes.io so they appear on the NOF map.
             </p>
             {index.icb_mapping ? (
               <>
@@ -142,7 +144,12 @@ export function NoFAboutPage() {
                   {Object.values(index.icb_mapping.mapping)
                     .map((entry) => `${entry.code} → ${entry.icb_name} (${entry.icb})`)
                     .join('; ')}
-                  . The same report gives postcode and town. It has no coordinates, so these trusts stay off the map.
+                  . The same report gives postcode and town. The report has no coordinates; the published postcodes are
+                  geocoded with postcodes.io (an ONS Postcode Directory service) to a postcode centroid (
+                  {Object.values(index.icb_mapping.mapping)
+                    .map((entry) => `${entry.code} ${entry.lat ?? '—'}, ${entry.lon ?? '—'}`)
+                    .join('; ')}
+                  ), so these trusts appear on the map. A postcode centroid marks the postcode, not a building entrance.
                 </p>
                 <p className="nofp-fine">
                   <ExternalLink href={index.icb_mapping.source.url}>ODS care trusts report (ect)</ExternalLink>, fetched{' '}

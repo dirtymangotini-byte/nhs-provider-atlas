@@ -211,7 +211,8 @@ export function NoFOverviewPage() {
         </p>
         <p className="nofp-note">
           Map position uses postcode coordinates in the atlas directory; the NOF CSV files do not publish coordinates or ICB.
-          ICB for TAD, TAH and TAJ comes from the separate NHS England ODS care trusts report (ect), which has no coordinates.
+          ICB for TAD, TAH and TAJ comes from the separate NHS England ODS care trusts report (ect). Their published postcodes
+          are geocoded with postcodes.io to a postcode centroid, so all atlas trusts appear on the map; the centroid marks the postcode, not a building entrance.
           Basemap © OpenStreetMap contributors.
         </p>
         <p className="nofp-published-line nofp-map-source">
@@ -556,8 +557,9 @@ export function NoFOverviewPage() {
                 </ExternalLink>{' '}
                 for the ICB, postcode and town of {(index.icb_mapping.trusts_without_icb_in_atlas ?? []).join(', ')} (fetched{' '}
                 {formatPublishedDate(index.icb_mapping.source.fetched)}, SHA-256{' '}
-                <code className="nofp-sha">{index.icb_mapping.source.sha256}</code>). It has no coordinates, so those trusts remain
-                off the map. ICB for the other {index.data_quality.icb_source_counts?.atlas_directory ?? 199} trusts comes from
+                <code className="nofp-sha">{index.icb_mapping.source.sha256}</code>). That report has no coordinates;
+                the published postcodes are geocoded with postcodes.io (an ONS Postcode Directory service) to a postcode centroid,
+                so TAD, TAH and TAJ appear on the map. ICB for the other {index.data_quality.icb_source_counts?.atlas_directory ?? 199} trusts comes from
                 the atlas directory.
               </li>
             ) : null}

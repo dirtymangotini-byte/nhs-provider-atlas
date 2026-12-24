@@ -114,6 +114,11 @@ export const AUTOMATED_ROUTES = [
   '/dictionary',
   '/offline',
   '/accessibility',
+  '/waiting-times',
+  '/site-outcomes',
+  '/gp-list-sizes',
+  '/deprivation',
+  '/dspt',
 ] as const;
 
 export type ManualCheck = {
@@ -126,27 +131,27 @@ export type ManualCheck = {
 export const MANUAL_CHECKS: ManualCheck[] = [
   {
     id: 'screen-reader',
-    label: 'Screen-reader walkthrough (NVDA or VoiceOver)',
-    status: 'Not done',
-    note: 'No person has completed a screen-reader walkthrough. Automated checks cannot replace it.',
+    label: 'Screen-reader labels and walkthrough (NVDA or VoiceOver)',
+    status: 'Automated only',
+    note: 'An automated Chromium accessibility-tree check on 21 main screens at 390px confirms one named main landmark and level-1 heading per screen, named navigation landmarks, and no unnamed buttons, links, fields or headings. A person using NVDA or VoiceOver has not done a walkthrough; automated labels cannot replace it.',
   },
   {
     id: 'keyboard',
     label: 'Keyboard-only use',
     status: 'Automated only',
-    note: 'Playwright tests cover the skip link, menu, keyboard focus and a visible focus outline. A person has not done a full keyboard walkthrough.',
+    note: 'Playwright tests cover the skip link, menu, visible focus outline, and a keyboard-only walk through the Data door: Tab reaches every task link in order, Shift+Tab returns, Enter opens Compare providers, typing searches, and Space adds a provider. A person has not done a full keyboard walkthrough.',
   },
   {
     id: 'zoom',
     label: '200% zoom and 320px reflow',
     status: 'Automated only',
-    note: 'Automated reflow checks cover key pages at 640x360 (the CSS size at 200% zoom on a 1280x720 screen) and at 320px. Other browser zoom settings and every page are not checked by hand.',
+    note: 'Playwright checks no page-level horizontal scroll at 640x360 (200% zoom equivalent on a 1280x720 screen) on 21 main screens, including the five new data pages, and at 320px on five key routes. Other browser zoom settings and every page are not checked by hand.',
   },
   {
     id: 'contrast',
     label: 'High-contrast mode and manual contrast review',
     status: 'Automated only',
-    note: 'Axe checks contrast, and a browser forced-colours test checks primary content and focus outlines on one key page. Windows High Contrast and a manual contrast review are not done.',
+    note: 'Axe checks contrast in normal mode, and a browser forced-colours test checks primary content and focus outlines on 21 main screens, including the five new data pages and the NOF filter buttons. Windows High Contrast and a manual contrast review are not done.',
   },
   {
     id: 'reduced-motion',

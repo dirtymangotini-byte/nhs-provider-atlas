@@ -43,7 +43,7 @@ def test_six_published_quarters_and_36_source_files():
         assert source["bytes"] > 1000
         assert source["rows_total"] > 0
         assert source["rows_for_quarter"] > 0
-        assert source["retrieved"] == "2026-12-20"
+        assert source["retrieved"] == "2026-12-24"
     # The ambulance Q2 league table is the published underscore filename.
     q2_amb = next(s for s in sources if s["id"] == "2026-27-Q2-league-ambulance")
     assert q2_amb["filename"] == "nhs-oversight-framework-q2-26-27-ambulance_trust_league_table.csv"
@@ -55,7 +55,7 @@ def test_index_is_a_separate_published_source_not_the_atlas_nof_file():
     assert index["source"]["published"] == "2026-12-15"
     assert index["thresholds"]["technical_specification"]["latest_year"] == "2025/26"
     assert "No 2026/27 technical metric specification was found" in index["thresholds"]["technical_specification"]["note"]
-    assert index["generated"] == "2026-12-20"
+    assert index["generated"] == "2026-12-24"
 
 
 def test_q2_2026_27_counts_segments_and_providers():
@@ -265,7 +265,7 @@ def test_financial_override_and_merger_notes_are_explicit():
     not_latest = [p["code"] for p in index["providers"] if not p["in_latest"]]
     assert not_latest == ["RVJ"]
     assert index["data_quality"]["atlas_vs_published_providers"]["published_2025_26_not_in_atlas"] == ["RNK", "RY2", "RYV"]
-    assert sorted(index["data_quality"]["unmapped_codes"]) == ["TAD", "TAH", "TAJ"]
+    assert index["data_quality"]["unmapped_codes"] == []
     assert index["data_quality"]["no_icb_codes"] == []
     assert sorted(index["data_quality"]["icb_fallback_codes"]) == ["TAD", "TAH", "TAJ"]
     assert index["data_quality"]["icb_source_counts"] == {"atlas_directory": 199, "ods_care_trusts_ect": 3}
@@ -286,7 +286,8 @@ def test_financial_override_and_merger_notes_are_explicit():
         assert data["icb_source_sha256"] == index["icb_mapping"]["source"]["sha256"]
         assert data["postcode"] == postcode
         assert data["town"] == town
-        assert data["lat"] is None and data["lon"] is None
+        assert isinstance(data["lat"], float) and isinstance(data["lon"], float)
+        assert data["location_source"] == "ods_care_trusts_ect_postcode"
     assert provider("R0A")["icb_source"] == "atlas_directory"
     assert any("ICB for TAD, TAH and TAJ comes from the separate" in note for note in index["data_quality"]["notes"])
     assert any("ICB source check" in check for check in index["data_quality"]["checks"])

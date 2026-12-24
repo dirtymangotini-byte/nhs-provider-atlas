@@ -471,16 +471,18 @@ export function NoFProviderPage() {
           {provider.town ? ` (${provider.town})` : ''} · source:{' '}
           {provider.location_source_label ?? (provider.postcode ? 'Atlas directory' : 'not held')}.
           {provider.lat !== null && provider.lon !== null
-            ? ' Map position uses atlas directory postcode coordinates.'
-            : ' The source has no coordinates, so this trust is not on the map.'}
+            ? provider.location_source === 'ods_care_trusts_ect_postcode'
+              ? ' Map position uses the published ODS postcode geocoded with postcodes.io to a postcode centroid.'
+              : ' Map position uses atlas directory postcode coordinates.'
+            : ' No coordinates are held, so this trust is not on the map.'}
         </p>
         <p className="nofp-fine">
           ICB for {index.data_quality.icb_source_counts?.atlas_directory ?? 199} atlas trusts comes from the atlas directory,
           built from the NHS England ODS trust reference report (etr). ICB for{' '}
           {(index.data_quality.icb_fallback_codes ?? []).join(', ') || 'any other trust'} comes from the separate NHS England
           ODS care trusts report (ect), recorded in its own source file with URL and SHA-256. The ODS ect report gives
-          postcode and town but no coordinates. The NOF published CSVs do not publish ICB. No ICB or map position is inferred
-          where a source is silent.
+          postcode and town but no coordinates; the published postcodes are geocoded with postcodes.io to a postcode centroid.
+          The NOF published CSVs do not publish ICB. No ICB or map position is inferred where a source is silent.
         </p>
       </section>
 

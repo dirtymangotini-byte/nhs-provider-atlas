@@ -40,7 +40,10 @@ import type {
 import type {
   BriefingsPayload,
   CapacityPayload,
+  CareHomeBedsPayload,
+  CareHomeStaffingPayload,
   Catchments,
+  ChppdPayload,
   ChoicesPayload,
   CouplingPayload,
   CouplingSummary,
@@ -49,6 +52,7 @@ import type {
   DirectoryFile,
   DirectoryIndex,
   Districts,
+  DsptPayload,
   EscalationPayload,
   EscalationSummary,
   ExceptionSummary,
@@ -57,8 +61,10 @@ import type {
   Filters,
   FinancePayload,
   Glance,
+  GpListSizesPayload,
   ManifestPayload,
   Meta,
+  MsoaImdPayload,
   NoFIndex,
   NoFPublishedIndex,
   NoFPublishedProvider,
@@ -71,10 +77,12 @@ import type {
   ProviderPage,
   ProviderQuery,
   Rating,
+  RttPayload,
   ScopeSearchRow,
   SearchIndex,
   SignalIndex,
   SiteIndex,
+  SiteOutcomesPayload,
   Sources,
   SystemDetail,
   TrustDetail,
@@ -147,6 +155,16 @@ function parseDirectoryFile(file: DirectoryFile): ProviderDetail[] {
       status: String(cell(row, 'status') ?? 'active'),
       sources: String(cell(row, 'sources') ?? '').split(',').filter(Boolean),
       rating: (cell(row, 'rating') as string | null) ?? null,
+      msoa: (cell(row, 'msoa') as string | null) ?? null,
+      imd_score: cell(row, 'imd_score') === null || cell(row, 'imd_score') === undefined
+        ? null
+        : Number(cell(row, 'imd_score')),
+      imd_rank: cell(row, 'imd_rank') === null || cell(row, 'imd_rank') === undefined
+        ? null
+        : Number(cell(row, 'imd_rank')),
+      imd_decile: cell(row, 'imd_decile') === null || cell(row, 'imd_decile') === undefined
+        ? null
+        : Number(cell(row, 'imd_decile')),
     } as Provider;
     const raw = cell(row, 'rating_detail');
     const rating = raw
@@ -516,6 +534,38 @@ export async function fetchCatchments(): Promise<Catchments> {
 
 export async function fetchCapacity(): Promise<CapacityPayload> {
   return getJson<CapacityPayload>(`${PUBLIC_BASE}capacity.json`);
+}
+
+export async function fetchSiteOutcomes(): Promise<SiteOutcomesPayload> {
+  return getJson<SiteOutcomesPayload>(`${PUBLIC_BASE}site-outcomes.json?v=${APP_VERSION}`);
+}
+
+export async function fetchRttWaits(): Promise<RttPayload> {
+  return getJson<RttPayload>(`${PUBLIC_BASE}rtt.json?v=${APP_VERSION}`);
+}
+
+export async function fetchGpListSizes(): Promise<GpListSizesPayload> {
+  return getJson<GpListSizesPayload>(`${PUBLIC_BASE}gp-list-sizes.json?v=${APP_VERSION}`);
+}
+
+export async function fetchChppd(): Promise<ChppdPayload> {
+  return getJson<ChppdPayload>(`${PUBLIC_BASE}chppd.json?v=${APP_VERSION}`);
+}
+
+export async function fetchCareHomeStaffing(): Promise<CareHomeStaffingPayload> {
+  return getJson<CareHomeStaffingPayload>(`${PUBLIC_BASE}care-home-staffing.json?v=${APP_VERSION}`);
+}
+
+export async function fetchCareHomeBeds(): Promise<CareHomeBedsPayload> {
+  return getJson<CareHomeBedsPayload>(`${PUBLIC_BASE}care-home-beds.json?v=${APP_VERSION}`);
+}
+
+export async function fetchDspt(): Promise<DsptPayload> {
+  return getJson<DsptPayload>(`${PUBLIC_BASE}dspt.json?v=${APP_VERSION}`);
+}
+
+export async function fetchMsoaImd(): Promise<MsoaImdPayload> {
+  return getJson<MsoaImdPayload>(`${PUBLIC_BASE}msoa-imd.json?v=${APP_VERSION}`);
 }
 
 export async function fetchStandards2027(): Promise<Standards2027> {

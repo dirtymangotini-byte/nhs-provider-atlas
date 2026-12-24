@@ -116,19 +116,19 @@ describe('NOF published overview', () => {
   it('shows the 201-provider Q2 position, filters the map and lists segment movers', async () => {
     renderAt('/nof', '/nof', <NoFOverviewPage />);
     expect(await screen.findByText('22 in segment 4')).toBeInTheDocument();
-    expect(screen.getByText('Showing 199 of 202 atlas trusts. 3 trusts (TAD, TAH, TAJ) have no coordinates in the atlas directory, so they are not on the map.')).toBeInTheDocument();
+    expect(screen.getByText('Showing 202 of 202 atlas trusts.')).toBeInTheDocument();
     const map = screen.getByTestId('nofp-map');
-    expect(map).toHaveAttribute('data-count', '199');
+    expect(map).toHaveAttribute('data-count', '202');
     const segmentGroup = screen.getByRole('group', { name: 'Filter map by segment' });
     expect(within(segmentGroup).getByRole('button', { name: /Segment 1, 26 trusts on the map/ })).toBeInTheDocument();
-    expect(within(segmentGroup).getByRole('button', { name: /Segment 2, 47 trusts on the map/ })).toBeInTheDocument();
-    expect(within(segmentGroup).getByRole('button', { name: /Segment 3, 104 trusts on the map/ })).toBeInTheDocument();
+    expect(within(segmentGroup).getByRole('button', { name: /Segment 2, 48 trusts on the map/ })).toBeInTheDocument();
+    expect(within(segmentGroup).getByRole('button', { name: /Segment 3, 106 trusts on the map/ })).toBeInTheDocument();
     expect(within(segmentGroup).getByRole('button', { name: /Segment 4, 22 trusts on the map/ })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Map' })).toHaveAttribute('href', '/nof/map');
 
     fireEvent.click(within(segmentGroup).getByRole('button', { name: /Segment 4/ }));
     expect(screen.getByTestId('nofp-map')).toHaveAttribute('data-count', '22');
-    expect(screen.getByText('Showing 22 of 202 atlas trusts · Overall segment 4. 3 trusts (TAD, TAH, TAJ) have no coordinates in the atlas directory, so they are not on the map.')).toBeInTheDocument();
+    expect(screen.getByText('Showing 22 of 202 atlas trusts · Overall segment 4.')).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: 'Acute trusts' }));
     expect(screen.getByTestId('nofp-map')).toHaveAttribute('data-count', '20');
@@ -137,7 +137,7 @@ describe('NOF published overview', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'All types' }));
     fireEvent.click(screen.getByRole('button', { name: 'All segments' }));
-    expect(screen.getByTestId('nofp-map')).toHaveAttribute('data-count', '199');
+    expect(screen.getByTestId('nofp-map')).toHaveAttribute('data-count', '202');
     expect(screen.getAllByText(/32 trusts changed segment between/).length).toBeGreaterThan(0);
     expect(screen.getByText('3 of 154')).toBeInTheDocument();
     expect(screen.getAllByText(/The other 151 codes are not verified/).length).toBeGreaterThan(0);
@@ -233,13 +233,13 @@ describe('NOF published provider page', () => {
     expect(screen.getByText(/Percentage of cases where a patient is waiting more than 52 weeks/)).toBeInTheDocument();
   });
 
-  it('shows the ODS care trusts source for TAD ICB, postcode and missing coordinates', async () => {
+  it('shows the ODS care trusts source and postcode-centroid map position for TAD', async () => {
     renderAt('/nof/providers/TAD', '/nof/providers/:code', <NoFProviderPage />);
     expect(await screen.findByRole('heading', { name: 'Bradford District Care NHS Foundation Trust' })).toBeInTheDocument();
     expect(screen.getAllByText(/NHS West Yorkshire Integrated Care Board/).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/NHS England ODS care trusts report \(ect\)/).length).toBeGreaterThan(0);
     expect(screen.getByText(/BD18 3LD/)).toBeInTheDocument();
-    expect(screen.getByText(/The source has no coordinates, so this trust is not on the map\./)).toBeInTheDocument();
+    expect(screen.getAllByText(/geocoded with postcodes\.io to a postcode centroid/).length).toBeGreaterThan(0);
     expect(screen.getByText(/Source file SHA-256:/)).toBeInTheDocument();
   });
 
@@ -353,7 +353,7 @@ describe('NOF published compare, providers, verification, reference and about', 
     expect(screen.getAllByText(/No 2026\/27 technical metric specification was found/).length).toBeGreaterThan(0);
     expect(screen.getByText(/Scoring rules on these pages are 2025\/26 rules, not 2026\/27 rules\./)).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'ICB mapping for trusts with no ICB in the atlas directory' })).toBeInTheDocument();
-    expect(screen.getByText(/It has no latitude or longitude, so these trusts have no map position/)).toBeInTheDocument();
+    expect(screen.getByText(/The report has no latitude or longitude\. Their published postcodes were geocoded with postcodes\.io/)).toBeInTheDocument();
     expect(document.querySelectorAll('.nofp-ref-card')).toHaveLength(154);
     const sourceRows = document.querySelectorAll('.nofp-source-table tbody tr');
     expect(sourceRows).toHaveLength(36);
@@ -374,11 +374,11 @@ describe('NOF published compare, providers, verification, reference and about', 
     expect(screen.getByText(/scripts\/fetch_nof_published\.py/)).toBeInTheDocument();
     expect(screen.getByText(/Kept out of scheduled runs/)).toBeInTheDocument();
     expect(screen.getAllByText(/RVJ \(North Bristol NHS Trust\)/).length).toBeGreaterThan(0);
-    const unmappedHeading = screen.getByRole('heading', { name: 'Three atlas trusts have no map position; ICB from the ODS care trusts report' });
+    const unmappedHeading = screen.getByRole('heading', { name: 'TAD, TAH and TAJ: ICB from the ODS care trusts report and map points from published postcodes' });
     expect(unmappedHeading).toBeInTheDocument();
     const card = unmappedHeading.closest('article')?.textContent ?? '';
-    expect(card).toContain('TAD, TAH, TAJ');
-    expect(card).toContain('NHS West Yorkshire Integrated Care Board (QWO)');
+    expect(card).toContain('TAD → NHS West Yorkshire Integrated Care Board (QWO)');
+    expect(card).toContain('postcodes.io');
     expect(card).toContain('samples/ods/ect.csv');
   });
 });

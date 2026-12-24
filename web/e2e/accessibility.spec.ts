@@ -7,13 +7,25 @@ const VIEWPORTS = [
   { name: 'desktop', width: 1440, height: 900 },
 ];
 
+// The full gate is the default. AXE_SLICE=0/3 lets a local run split the list
+// into chunks when the shell has a short command timeout.
+const SLICE = process.env.AXE_SLICE;
+const ROUTES = (() => {
+  if (!SLICE) return [...AUTOMATED_ROUTES];
+  const [index, total] = SLICE.split('/').map(Number);
+  if (!Number.isInteger(index) || !Number.isInteger(total) || total < 1 || index < 0 || index >= total) {
+    throw new Error(`Invalid AXE_SLICE=${SLICE}; use index/total, for example 0/3`);
+  }
+  return AUTOMATED_ROUTES.filter((_, routeIndex) => routeIndex % total === index);
+})();
+
 test('main routes have no WCAG 2.2 A or AA axe violations', async ({ page }) => {
   test.setTimeout(600_000);
   const failures: string[] = [];
 
   for (const viewport of VIEWPORTS) {
     await page.setViewportSize({ width: viewport.width, height: viewport.height });
-    for (const route of AUTOMATED_ROUTES) {
+    for (const route of ROUTES) {
       await page.goto(`/#${route}`);
       try {
         await expect(page.locator('h1').first()).toBeVisible({ timeout: 30_000 });

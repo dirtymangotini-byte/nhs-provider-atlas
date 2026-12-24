@@ -37,8 +37,9 @@ export function AccessibilityPage() {
           The gate runs axe-core with the WCAG 2.2 A and AA tags on {AUTOMATED_ROUTES.length} routes
           at 390 pixels and at desktop width. It fails the build on a violation. Separate automated
           tests check the skip link, keyboard focus, target sizes, chart text tables, table scroll
-          focus, reflow at 640 by 360 pixels (200% zoom equivalent) and 320 pixels, forced-colours
-          mode on a key page, and the reduced-motion preference.
+          focus, accessibility-tree labels on 21 main screens, a keyboard-only walk through the
+          Data door, reflow at 640 by 360 pixels (200% zoom equivalent) on 21 main screens and at
+          320 pixels, forced-colours mode on 21 main screens, and the reduced-motion preference.
         </p>
         <details>
           <summary>Show the routes in the gate</summary>
@@ -107,9 +108,11 @@ export function AccessibilityPage() {
             are third-party content.
           </li>
           <li>
-            A screen-reader walkthrough has not been done. Automated forced-colours and reflow
-            checks are evidence only; a manual high-contrast and browser zoom review is still open.
-            No wider WCAG conformance claim is made.
+            A person using NVDA or VoiceOver has not done a screen-reader walkthrough. The
+            automated accessibility-tree check confirms labels and landmarks, not whether the pages
+            are understandable by ear. Automated forced-colours and reflow checks are evidence
+            only; a manual high-contrast, browser zoom and mobile screen-reader review is still
+            open. No wider WCAG conformance claim is made.
           </li>
           <li>
             The map is a canvas. The same providers are listed in text on the Atlas page. Other

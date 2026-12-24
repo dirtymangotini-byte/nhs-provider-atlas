@@ -1,9 +1,16 @@
 import { useQuery } from '@tanstack/react-query';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
-import { fetchParents, fetchProvider, fetchSiteIndex, fetchTrust } from '../api/client';
+import {
+  fetchCareHomeBeds,
+  fetchParents,
+  fetchProvider,
+  fetchSiteIndex,
+  fetchSiteOutcomes,
+  fetchTrust,
+} from '../api/client';
 import { MapView } from '../components/MapView';
 import { RatingBadge } from '../components/RatingBadge';
-import { addressLines, cqcUrl, formatDate, statusLabel, typeLabel } from '../lib/format';
+import { addressLines, cqcUrl, formatDate, formatNumber, statusLabel, typeLabel } from '../lib/format';
 import { regionForName, scopeSearch } from '../lib/scope';
 
 type DomainKey = 'safe' | 'effective' | 'caring' | 'responsive' | 'well_led';
@@ -49,6 +56,20 @@ export function ProviderPage() {
     retry: false,
     staleTime: Infinity,
   });
+  const { data: bedsData } = useQuery({
+    queryKey: ['care-home-beds'],
+    queryFn: fetchCareHomeBeds,
+    enabled: Number.isFinite(id),
+    retry: false,
+    staleTime: Infinity,
+  });
+  const { data: shmiData } = useQuery({
+    queryKey: ['site-outcomes'],
+    queryFn: fetchSiteOutcomes,
+    enabled: Number.isFinite(id),
+    retry: false,
+    staleTime: Infinity,
+  });
 
   if (isPending) {
     return (
@@ -85,6 +106,12 @@ export function ProviderPage() {
     ? scopeSearch({ kind: 'region', code: region.code, month: null })
     : 'scope=national';
   const trustScope = trustCode ? scopeSearch({ kind: 'trust', code: trustCode, month: null }) : null;
+  const bedMatch = provider.cqc_location_id
+    ? bedsData?.locations[provider.cqc_location_id] ?? null
+    : null;
+  const siteOutcome = provider.ods_code
+    ? shmiData?.sites.find((site) => site.site_code === provider.ods_code) ?? null
+    : null;
 
   return (
     <div className="container page provider-page">
@@ -131,7 +158,25 @@ export function ProviderPage() {
               <dt>CQC location</dt>
               <dd className="mono">{provider.cqc_location_id ?? '—'}</dd>
             </div>
+            <div className="meta-row">
+              <dt>MSOA (2021)</dt>
+              <dd className="mono">{provider.msoa ?? 'No match'}</dd>
+            </div>
+            <div className="meta-row">
+              <dt>IMD 2025 (MSOA, derived)</dt>
+              <dd>
+                {provider.imd_score != null
+                  ? `${provider.imd_score.toFixed(2)} · decile ${provider.imd_decile ?? '—'} of 10 · rank ${provider.imd_rank == null ? '—' : formatNumber(provider.imd_rank)}`
+                  : 'No MSOA match'}
+              </dd>
+            </div>
           </dl>
+          <p className="fine">
+            {provider.msoa
+              ? 'MSOA 2021 and derived IoD 2025 score are joined from the provider postcode. The MSOA score is a population-weighted aggregation of published LSOA scores; see the method on the Deprivation page.'
+              : 'This postcode has no England MSOA match in the ONS lookup, so no IMD value is shown. The postcode is held; no score is inferred.'}{' '}
+            <Link to="/deprivation">MSOA deprivation method</Link>.
+          </p>
 
           <div className="rating-panel">
             <div className="panel-head">
@@ -200,6 +245,38 @@ export function ProviderPage() {
           </p>
         </section>
       </div>
+
+      {(bedMatch || siteOutcome) && (
+        <section className="trust-standards" aria-label="Published site details">
+          <div className="chart-title">
+            <h2 className="label">Published site details</h2>
+            <span className="fine">Linked by CQC location or ODS site code</span>
+          </div>
+          {bedMatch && (
+            <p>
+              <b>CQC registered beds:</b>{' '}
+              {bedMatch.beds === null ? 'Not published' : formatNumber(bedMatch.beds)} (
+              {bedMatch.nursing ? 'care home with nursing' : 'care home without nursing'}). Registered beds,
+              not occupancy. Source: CQC care directory, {bedsData?.meta.period ?? 'latest'}.
+            </p>
+          )}
+          {siteOutcome && (
+            <p>
+              <b>SHMI:</b>{' '}
+              {siteOutcome.shmi === null
+                ? 'Not published in the source (not zero)'
+                : `${siteOutcome.shmi.toFixed(4)} (${siteOutcome.banding_label ?? 'band not published'})`}{' '}
+              · {siteOutcome.spells === null ? 'spells not published' : `${formatNumber(siteOutcome.spells)} spells`} ·{' '}
+              {shmiData?.meta.period}.{' '}
+              <Link to={`/site-outcomes?trust=${siteOutcome.provider_code ?? ''}`}>SHMI site outcomes</Link>.
+            </p>
+          )}
+          <p className="fine">
+            Sources: CQC care directory (beds) and NHS England SHMI site-level extract. A missing match is
+            shown as not published, never as zero.
+          </p>
+        </section>
+      )}
 
       <section className="trust-standards" aria-label="Related links">
         <div className="chart-title">

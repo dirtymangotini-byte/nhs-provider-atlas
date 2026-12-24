@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-12",
+ "checked": "2026-12-24",
  "note": "Every claim was checked against a public source before it was encoded. A claim marked unverified is not used as a figure, threshold, filter or label.",
  "claims": [
   {
@@ -139,6 +139,58 @@
    "status": "unverified",
    "finding": "The 30 per cent core catchment is a descriptive patient-flow heuristic. No public validation was found that it is the right geography for discharge-delay, care-home or primary-care capacity analysis. It is not used as a threshold or filter.",
    "sources": []
+  },
+  {
+   "id": 12,
+   "claim": "NHS England publishes a monthly trust-level provider finance return with income, expenditure and variance for each trust.",
+   "status": "unverified",
+   "finding": "Not built. No reusable public trust-level monthly finance return was found. NHS England publishes the Provider Finance Return (PFR) accounts timetable and annual Trust Accounts Consolidation (TAC) data. The finance pages show annual accounts and the latest quarterly oversight finance metrics; they do not show a monthly finance return.",
+   "sources": [
+    {
+     "label": "NHS England, Accounts and reporting timetable for 2026/27 (20 November 2026)",
+     "url": "https://www.england.nhs.uk/wp-content/uploads/2026/11/NHS-provider-accounts-timetable-2026-27-20-November.pdf"
+    },
+    {
+     "label": "NHS England, NHS providers: trust accounts consolidation (TAC) data publications",
+     "url": "https://www.england.nhs.uk/financial-accounting-and-reporting/nhs-providers-tac-data-publications"
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "claim": "NHS England publishes bank staff spend at trust level.",
+   "status": "unverified",
+   "finding": "Not built. No public trust-level bank spend dataset was found. NHS England collects monthly bank and agency staffing through the Temporary Staffing Data Collection and the Provider Financial Return, and annual TAC accounts publish agency and contract staff cost per trust. Annual agency spend is shown where published; bank spend per trust is not shown.",
+   "sources": [
+    {
+     "label": "NHS England Digital, Temporary Staffing Data Collection",
+     "url": "https://digital.nhs.uk/data-and-information/data-collections-and-data-sets/data-collections/temporary-staffing-data-collection"
+    },
+    {
+     "label": "NHS England, Agency rules (Appendix 3 reporting requirements)",
+     "url": "https://www.england.nhs.uk/long-read/agency-rules/"
+    },
+    {
+     "label": "NHS England, NHS providers: trust accounts consolidation (TAC) data publications",
+     "url": "https://www.england.nhs.uk/financial-accounting-and-reporting/nhs-providers-tac-data-publications"
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "claim": "Skills for Care publishes care home staffing or vacancy rates for each individual care home or NHS trust.",
+   "status": "unverified",
+   "finding": "Not built. The Skills for Care 2025-26 Regional data download publishes care-home filled posts, vacant posts and vacancy rate by region and service type (CQC care home with nursing; CQC care only home), not by individual care home or trust. The atlas shows the regional figures and CQC care-home beds.",
+   "sources": [
+    {
+     "label": "Skills for Care, Adult Social Care Workforce Data: Regional data 2025-26",
+     "url": "https://www.skillsforcare.org.uk/Adult-Social-Care-Workforce-Data/Workforce-intelligence/resources/Our-data/Regional-area-data-download-2025-26.xlsx"
+    },
+    {
+     "label": "Skills for Care, data downloads",
+     "url": "https://www.skillsforcare.org.uk/Adult-Social-Care-Workforce-Data/Workforce-intelligence/about-our-data/data-downloads.aspx"
+    }
+   ]
   }
  ]
 }

@@ -128,6 +128,10 @@ export const CHANGELOG: ChangelogEntry[] = [
     version: '1.30',
     text: 'Round-2 small fixes: each trust summary card has its own section link label so the four flow cards no longer share one name, the sitemap lists What happens if? (Simulate) once at /simulate instead of also listing /escalation, and the header version chip is plain non-focusable text with the app version and build. All figures, sources, periods, counts and caveats are unchanged.',
   },
+  {
+    version: '1.31',
+    text: 'Known gaps closed: SHMI site-level outcomes; national and trust RTT median series with a full-extract duplicate-rate check; GP registered list sizes and core-catchment sums; care-home registered beds on provider pages and Skills for Care regional staffing; derived MSOA IoD 2025 joined to provider postcodes; DSPT status for NHS trusts and ICBs; a trust-level CHPPD workforce measure; full-directory coverage counts replacing the sample 31 and 2,571 figures; TAD, TAH and TAJ geocoded onto the NOF map from their published postcodes; monthly trust finance return and trust-level bank spend recorded on the unverified, not built list with reasons.',
+  },
 ];
 
 export function buildDateLabel(iso: string): string {

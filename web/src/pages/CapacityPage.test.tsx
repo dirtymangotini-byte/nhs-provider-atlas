@@ -8,6 +8,7 @@ import { CapacityPage } from './CapacityPage';
 
 vi.mock('../api/client', () => ({
   fetchCapacity: vi.fn(),
+  fetchCareHomeStaffing: vi.fn(),
 }));
 
 const payload = {

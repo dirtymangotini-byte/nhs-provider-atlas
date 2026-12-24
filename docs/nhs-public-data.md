@@ -231,10 +231,14 @@ The exact fetched bytes are kept at `samples/ods/ect.csv` and the URL, fetch dat
 and SHA-256 are recorded in the mapping file; it is separate from the NOF extract
 and from `atlas/data/icbs.json`. TAD maps to NHS West Yorkshire ICB (QWO), TAH to
 NHS South Yorkshire ICB (QF7) and TAJ to NHS Black Country ICB (QUA). The ODS ect
-report has postcode and town but no coordinates, so those three trusts stay off
-the map and are never given an inferred ICB or position. The UI names the source
-for each trust on the provider page and in the directory, rankings and about
-notes.
+report has postcode and town but no coordinates. On 24 December 2026 the published
+ODS postcodes were geocoded with postcodes.io (an ONS Postcode Directory
+service) to a postcode centroid: TAD 53.839689, -1.788608; TAH 53.398204,
+-1.443225; TAJ 52.587057, -2.129572. The centroid marks the postcode, not a
+building entrance. The mapping file records the coordinate source and each
+lookup URL, so all 202 atlas trusts appear on the NOF map. No ICB or coordinate is
+inferred where the source is silent. The UI names the source for each trust on
+the provider page and in the directory, rankings and about notes.
 Routes: `#/nof`, `#/nof/map`, `#/nof/rankings`, `#/nof/providers`,
 `#/nof/providers/:code`, `#/nof/compare`, `#/nof/verification`, `#/nof/reference`,
 `#/nof/about`.
@@ -244,9 +248,79 @@ before the headline stats and quick links. The map shows every mapped trust as
 an individual dot coloured by its published segment (no clustering at England
 zoom), with a segment legend that gives the mapped count for each segment and a
 provider type filter beside the map. Tapping a dot opens the trust page, and the
-Map tab in the NOF nav goes straight to the map from any NOF page. The three
-trusts without coordinates (TAD, TAH, TAJ) stay off the map and are listed in
-the status line.
+Map tab in the NOF nav goes straight to the map from any NOF page. TAD, TAH and TAJ use
+their published ODS postcode geocoded with postcodes.io to a postcode centroid,
+so all 202 atlas trusts appear on the map; the centroid is not a building
+entrance. The status line names any trust without a map position.
+
+## Gap closure sources (v1.31.0)
+
+All new extracts are built by `scripts/build_gap_extracts.py` into
+`samples/public/data/`, with raw downloads kept under `data/cache/` (not
+committed) and SHA-256/URL/period recorded in each JSON file. The five new pages
+are `#/waiting-times`, `#/site-outcomes`, `#/gp-list-sizes`, `#/deprivation` and
+`#/dspt`; trust panels add RTT, SHMI, CHPPD, DSPT and GP list figures; provider
+pages add MSOA/IMD, CQC registered beds and matched SHMI site rows; Workforce
+adds CHPPD and Capacity adds regional care-home staffing.
+
+- **Site outcomes (gap 1):** NHS England Summary Hospital-level Mortality
+  Indicator (SHMI), site-level extract for August 2025 to July 2026, published
+  10 December 2026. 816 sites, 117 provider codes, 758 matched to atlas
+  providers; 196 sites have a SHMI value, 620 are suppressed (`*`) and shown as
+  not published, never zero. Threshold: SHMI not calculated under 1,000
+  discharges or when one clinical area exceeds 35% of discharges.
+- **RTT median series and duplicate check (gaps 2 and 3):** national median and
+  92nd percentile from the RTT Overview Time Series (230 months, April 2007 to
+  October 2026; latest median 12.1 weeks and 92nd percentile 37.9 weeks). Trust
+  median series from the Total treatment function row of 12 monthly
+  Incomplete-Provider workbooks (November 2025 to October 2026), 150 trusts; 8
+  trusts with no October row are shown missing. The duplicate check uses the full
+  October 2026 extract: 182,776 rows, 0 exact duplicates and 0 natural-key
+  duplicates; the parsed national median and 92nd percentile match the published
+  overview values (12.1065 and 37.935 weeks).
+- **Care-home capacity and staffing (gap 6):** CQC care directory at 1 December
+  2026 gives 14,333 active care homes and 456,472 registered beds, shown on each
+  provider page by CQC location ID. Skills for Care Regional data 2025-26 gives
+  filled posts, vacant posts and vacancy rate for care homes with nursing and
+  care homes without nursing (all sectors, 20 regional/England rows). Skills for
+  Care does not publish provider-level care-home staffing; claim 14 is on the
+  unverified, not built list.
+- **GP registered list sizes (gap 7):** NHS England Patients Registered at a GP
+  Practice, December 2026 (extract date 1 December 2026): 6,119 practices and
+  62,753,164 registered patients. Practices are joined by postcode to MSOA core
+  catchments: 6,113 practices and 62,687,747 registered patients sit in 118 trust
+  core catchments; 6 practices are outside every core catchment. A registered
+  list is held at the practice, not the patient's residence, and is not a
+  resident population count.
+- **MSOA deprivation (gap 8):** MHCLG English Indices of Deprivation 2025 File 7
+  (LSOA 2021, mid-2022 population denominators) and the ONS Postcode Directory
+  NSPCL November 2026. MHCLG does not publish an official MSOA 2025 table, so
+  MSOA scores are derived by population-weighting published LSOA scores; ranks
+  and deciles are recalculated across 6,856 MSOAs. 312,890 providers join to an
+  MSOA and score; 12,335 have no England MSOA match and no score is imputed.
+- **Coverage counts (gap 9):** full directory has 325,225 providers, 0 without a
+  postcode, 3,825 without a map coordinate, 35,086 with a CQC overall rating and
+  290,139 without one. Of the unrated, 267,722 are ODS-only records and 22,417
+  are CQC-sourced records with no overall rating, including 352 with a blank
+  overall field. The earlier figures of 31 without a location and 2,571 unrated
+  came from the 2,784-row sample coverage file; the Coverage page now explains
+  both. Missing ratings are not inferred.
+- **DSPT (gap 10):** NHS England Data Security and Protection Toolkit
+  organisation search export, NHS Trust and CCG/ICB sectors: 337 rows (295 NHS
+  Trust sector, 42 ICB), matching 201 atlas trusts and 30 active ICBs. Status,
+  year and date are copied as published; the DSPT is an annual self-assessment
+  and an older year is not a current pass or fail.
+- **Curated workforce measure (gap 12):** NHS England Care hours per patient day
+  (CHPPD), September 2026 release (official page updated 27 November 2026), 188
+  trusts, all matched to atlas trusts. Median overall CHPPD across the 188
+  published trust values is 8.98 hours per patient day, labelled an atlas
+  calculation, not an official England figure and not a quality rating.
+- **Not built (gaps 4, 5 and provider-level care-home staffing):** the monthly
+  trust Provider Finance Return and trust-level agency/bank spend are not
+  published as open trust-level datasets. Claims 12, 13 and 14 in
+  `atlas/data/verification.json` record the reasons and official sources, and
+  appear on the Data gaps page as unverified, not built. Annual accounts agency
+  share remains the separate curated figure it was before.
 
 ## Tests
 

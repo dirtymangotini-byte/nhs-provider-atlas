@@ -12,8 +12,9 @@ describe('AccessibilityPage', () => {
       </MemoryRouter>,
     );
     expect(screen.getByText(String(AUTOMATED_ROUTES.length))).toBeInTheDocument();
-    expect(screen.getByText('Not done')).toBeInTheDocument();
-    expect(screen.getByText(/Screen-reader walkthrough/)).toBeInTheDocument();
+    expect(screen.getAllByText('Automated only').length).toBeGreaterThan(0);
+    expect(screen.getByText(/Screen-reader labels and walkthrough/)).toBeInTheDocument();
+    expect(screen.getByText(/has not done a walkthrough/)).toBeInTheDocument();
     expect(screen.queryByText(/WCAG certified/i)).not.toBeInTheDocument();
   });
 });

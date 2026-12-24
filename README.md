@@ -39,7 +39,10 @@ How England compares · `#/standards` Standards · `#/postcode` Postcode ·
 `#/accessibility` Accessibility record · `#/published` Published data ·
 `#/published/ukhsa` UKHSA health protection · `#/published/fingertips` OHID Fingertips ·
 `#/published/ons` ONS mortality and life expectancy · `#/published/nhsbsa` NHSBSA prescribing ·
-`#/published/nhs-england` NHS England series · `#/published/nhs-digital` NHS Digital series.
+`#/published/nhs-england` NHS England series · `#/published/nhs-digital` NHS Digital series ·
+`#/waiting-times` RTT waiting series and duplicate check · `#/site-outcomes` SHMI site outcomes ·
+`#/gp-list-sizes` GP registered list sizes · `#/deprivation` MSOA deprivation ·
+`#/dspt` DSPT security status.
 
 - **Map** of every provider with a postcode coordinate, coloured by type, with a
   clickable legend and bounding-box search. Choose a region to load it; the map
@@ -59,6 +62,65 @@ How England compares · `#/standards` Standards · `#/postcode` Postcode ·
 
 The report is [`docs/nhs-at-a-glance.md`](docs/nhs-at-a-glance.md). The API serves
 the same payload at `GET /at-a-glance`.
+
+### Known gaps closed in v1.31.0
+
+Twelve gaps were worked through on 24 December 2026. Every new figure is copied
+from a real public source, with source, period, threshold and caveat shown next to
+it. The gap pages and trust/provider cards use the same static JSON files.
+
+1. **Site outcomes (SHMI):** NHS England SHMI site-level extract, August 2025 to
+   July 2026, published 10 December 2026. 816 sites, 196 with a SHMI value; 620
+   suppressed (`*`) and shown as not published, never zero. See `#/site-outcomes`.
+2. **Median-wait series:** RTT Overview Time Series, 230 months from April 2007 to
+   October 2026 (latest median 12.1 weeks and 92nd percentile 37.9 weeks), plus a
+   12-month trust series from monthly Incomplete-Provider workbooks (150 trusts;
+   8 trusts with no October row shown missing). See `#/waiting-times`.
+3. **RTT duplicate rate:** the full October 2026 extract has 182,776 rows, 0 exact
+   duplicates and 0 natural-key duplicates; parsed national values match the
+   published overview. The method is shown on `#/waiting-times`.
+4. **Monthly trust finance return (not built):** no open trust-level monthly
+   Provider Finance Return dataset is published. Claim 12 on the unverified, not
+   built list gives the official source and reason.
+5. **Agency and bank spend per trust (not built):** trust-level bank and agency
+   spend is not published as an open dataset. Claim 13 on the unverified, not built
+   list gives the official source and reason. Annual accounts agency share remains
+   the separate curated figure it was before.
+6. **Care home capacity and staffing:** CQC care directory at 1 December 2026
+   gives 14,333 active care homes and 456,472 registered beds, shown per provider.
+   Skills for Care Regional data 2025-26 gives filled posts, vacant posts and
+   vacancy rate for care homes with nursing and care only homes by region and
+   England (all sectors). Provider-level care-home staffing is not published;
+   claim 14 is on the unverified, not built list. See `#/capacity`.
+7. **GP list size by catchment:** NHS England Patients Registered at a GP Practice,
+   December 2026: 6,119 practices and 62,753,164 registered patients; 6,113
+   practices and 62,687,747 of those lists fall inside 118 trust core catchments.
+   A registered list is held at the practice, not the patient's residence. See
+   `#/gp-list-sizes`.
+8. **MSOA deprivation:** MHCLG IoD 2025 LSOA scores population-weighted to MSOA
+   2021 using File 7 mid-2022 denominators and the ONS NSPCL November 2026 lookup.
+   This is a derived figure, not an official MHCLG MSOA release. 312,890 providers
+   join to an MSOA and score; 12,335 have no England MSOA match and no score is
+   imputed. See `#/deprivation`.
+9. **Providers without a postcode or rating:** the full directory has 0 providers
+   without a postcode, 3,825 without a map coordinate, and 290,139 without a CQC
+   overall rating (267,722 ODS-only and 22,417 CQC-sourced, including 352 with a
+   blank overall field). The earlier 31 and 2,571 figures came from the 2,784-row
+   sample file; the Coverage page now explains both. No rating is inferred.
+10. **DSPT:** NHS England DSPT organisation search export, NHS Trust and CCG/ICB
+    sectors, 337 rows (201 atlas trusts and 30 active ICBs matched). Status, year
+    and date are copied as published; the DSPT is an annual self-assessment and an
+    older year is not a current pass or fail. See `#/dspt`.
+11. **TAD, TAH and TAJ on the NOF map:** their ICB, postcode and town come from the
+    NHS England ODS care trusts report (ect). The report has no coordinates; the
+    published postcodes were geocoded with postcodes.io to a postcode centroid, so
+    all 202 atlas trusts appear on the NOF map. The centroid is not a building
+    entrance. No ICB or position is inferred where the source is silent.
+12. **Curated workforce measure:** NHS England Care hours per patient day (CHPPD),
+    September 2026 release, 188 trusts. Median overall CHPPD across the 188
+    published trust values is 8.98 hours per patient day; this is an atlas
+    calculation, not an official England figure and not a quality rating. See
+    `#/workforce`.
 
 ### Scope and the address bar
 
@@ -353,7 +415,9 @@ builds and deploys `web/dist` on push to `main`
 - **The page catalogue needs browser capture here** because of the WAF. The data
   files do not.
 - **3,825 providers have no coordinates** (plus 1,101 in Guernsey, Jersey and the
-  Isle of Man, which the map does not cover).
+  Isle of Man, which the map does not cover). Every record in the full 325,225
+  directory has a postcode. The earlier 31 without a location figure came from the
+  2,784-row sample coverage file; the coverage page explains both.
 - **23,688 rows have no region**, mostly care home groups and independent head
   offices with no NHS region in ODS.
 - **The provider directory is full, not a sample.** The static build holds all
@@ -362,8 +426,10 @@ builds and deploys `web/dist` on push to `main`
   page loads one region at a time, so it opens fast on a phone.
 - **290,139 providers have no CQC overall rating.** CQC rates the services it
   regulates; most ODS-only entries (GP practices, pharmacies, dentists and
-  independent sites) have no overall rating. 352 CQC records also have no
-  overall rating yet. The coverage page states this.
+  independent sites) have no overall rating. Of the unrated, 267,722 are ODS-only
+  records and 22,417 are CQC-sourced records with no overall rating, including 352
+  with a blank overall field. The earlier 2,571 figure came from the 2,784-row
+  sample coverage file; the coverage page explains both and no rating is inferred.
 - **Patient safety** loads only its organisation-level table; the other published
   files have no organisation column.
 - **Two RTT files failed to parse** and stay visible as failed batches.
@@ -418,11 +484,13 @@ builds and deploys `web/dist` on push to `main`
   service, not public transport and not live traffic. A failed route is not
   given an estimated time.
 - **Accessibility has automated evidence, not a manual sign-off.** The axe gate
-  covers 109 route requests at 390px and desktop. Extra automated checks cover
-  640×360 reflow (200% zoom equivalent), 320px reflow, keyboard focus,
-  forced-colours emulation and reduced motion on representative pages. A
-  screen-reader walkthrough and a human Windows High Contrast review have not
-  been done. Read `docs/accessibility-audit.md`.
+  covers 114 route requests at 390px and desktop. Extra automated checks cover
+  640×360 reflow (200% zoom equivalent) on 21 main screens, 320px reflow, a
+  keyboard-only walk through the Data door, accessibility-tree labels on 21 main
+  screens, forced-colours emulation on 21 main screens, and reduced motion. A
+  person using NVDA or VoiceOver has not done a screen-reader walkthrough, and a
+  human Windows High Contrast review has not been done. Read
+  `docs/accessibility-audit.md`.
 
 ## What this is and is not
 

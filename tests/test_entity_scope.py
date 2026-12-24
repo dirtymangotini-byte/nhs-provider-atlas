@@ -93,10 +93,10 @@ def test_peer_percentile_stays_inside_provider_type() -> None:
     assert payload["rows"][0]["median"] == 20
 
 
-def test_verification_has_all_eleven_claims_and_keeps_unverified_out() -> None:
+def test_verification_has_all_claims_and_keeps_unverified_out() -> None:
     payload = verification.payload()
-    assert payload["counts"]["all"] == 11
-    assert {claim["id"] for claim in payload["claims"]} == set(range(1, 12))
+    assert payload["counts"]["all"] == 14
+    assert {claim["id"] for claim in payload["claims"]} == set(range(1, 15))
     unverified = {claim["id"] for claim in payload["unverified"]}
-    assert {8, 9, 11} <= unverified
+    assert {8, 9, 11, 12, 13, 14} <= unverified
     assert payload["counts"]["unverified"] == len(payload["unverified"])

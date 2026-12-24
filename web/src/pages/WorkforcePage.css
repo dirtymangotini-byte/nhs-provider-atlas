@@ -172,3 +172,17 @@
     content: '';
   }
 }
+
+.workforce-page .workforce-chppd-details summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-weight: 600;
+  margin: 10px 0;
+}
+
+.workforce-page .workforce-chppd-details summary:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}

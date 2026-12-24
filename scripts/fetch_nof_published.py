@@ -42,7 +42,7 @@ ATLAS_INDEX = ROOT / "samples" / "public" / "data" / "index.json"
 ICB_MAPPING_INDEX = ROOT / "samples" / "public" / "data" / "icb-mapping.json"
 ODS_ETR_URL = "https://www.odsdatasearchandexport.nhs.uk/api/getReport?report=etr"
 
-TODAY = "2026-12-20"
+TODAY = "2026-12-24"
 USER_AGENT = "nhs-provider-atlas/1.0 (manual NOF published extract; +https://github.com/dirtymangotini-byte/nhs-provider-atlas)"
 
 METHOD_2026_27_URL = "https://www.england.nhs.uk/long-read/nhs-oversight-framework-2026-27-methodology-manual/"
@@ -1262,6 +1262,7 @@ def main() -> int:
         icb_source_fetched: str | None = None
         location_source: str | None = None
         location_source_label: str | None = None
+        fallback: dict[str, Any] = {}
         if icb and icb_name:
             icb_source = "atlas_directory"
             icb_source_label = "Atlas directory (NHS England ODS trust reference report etr)"
@@ -1280,9 +1281,11 @@ def main() -> int:
                 icb_source_url = icb_mapping_source.get("url")
                 icb_source_sha256 = icb_mapping_source.get("sha256")
                 icb_source_fetched = icb_mapping_source.get("fetched")
-                location_source = "ods_care_trusts_ect"
+                location_source = "ods_care_trusts_ect_postcode"
                 location_source_label = (
-                    "NHS England ODS care trusts report (ect); postcode and town only, no coordinates in the source"
+                    "NHS England ODS care trusts report (ect) postcode, geocoded with postcodes.io (postcode centroid)"
+                    if fallback.get("lat") is not None and fallback.get("lon") is not None
+                    else "NHS England ODS care trusts report (ect); postcode and town only, no coordinates"
                 )
                 icb_fallback_codes.append(code)
         if location_source is None and (postcode or town):
@@ -1290,6 +1293,13 @@ def main() -> int:
             location_source_label = "Atlas directory"
         lat = atlas_trust.get("lat")
         lon = atlas_trust.get("lon")
+        if (lat is None or lon is None) and fallback.get("lat") is not None and fallback.get("lon") is not None:
+            lat = fallback.get("lat")
+            lon = fallback.get("lon")
+            location_source = "ods_care_trusts_ect_postcode"
+            location_source_label = (
+                "NHS England ODS care trusts report (ect) postcode, geocoded with postcodes.io (postcode centroid)"
+            )
         if lat is None or lon is None:
             unmapped_codes.append(code)
         if not icb or not icb_name:
@@ -1718,7 +1728,7 @@ def main() -> int:
         "notes": [
             "Q2 2026/27 was published on 15 December 2026 and covers 201 providers. RVJ (North Bristol NHS Trust) was in the Q1 2026/27 table (202 providers) but not Q2: NHS England's Q2 2026/27 segmentation summary says North Bristol NHS Trust merged into Bristol NHS Foundation Trust (RA7) at the start of the quarter. RA7 was named University Hospitals Bristol and Weston NHS Foundation Trust in Q1 and Bristol NHS Foundation Trust in Q2.",
             "Three providers in the 2025/26 league tables are not in the atlas directory: RNK, RY2 and RYV. They are excluded from the atlas provider list, but their 2025/26 data remain in the published source files.",
-            "Provider region comes from the published league table; the NOF CSVs do not publish ICB or coordinates. ICB for 199 atlas trusts comes from the atlas directory, which uses the NHS England ODS trust reference report (etr). ICB for TAD, TAH and TAJ comes from the separate NHS England ODS care trusts report (ect), recorded with its URL and SHA-256 in samples/public/data/icb-mapping.json. That report also gives their postcode and town, but it has no coordinates, so TAD, TAH and TAJ stay off the map and are never given an inferred position.",
+            "Provider region comes from the published league table; the NOF CSVs do not publish ICB or coordinates. ICB for 199 atlas trusts comes from the atlas directory, which uses the NHS England ODS trust reference report (etr). ICB for TAD, TAH and TAJ comes from the separate NHS England ODS care trusts report (ect), recorded with its URL and SHA-256 in samples/public/data/icb-mapping.json. That report gives their postcode and town but no coordinates; the published postcodes are geocoded with postcodes.io to a postcode centroid and shown on the NOF map. The centroid marks the postcode, not a building entrance.",
             "2025/26 and 2026/27 are different models: 2025/26 had five domains and quartile segments; 2026/27 has six domains and fixed thresholds. Domain labels and codes differ. Compare within a year, not across the methodology change.",
             "Q1 2025/26 league and data files have no Quarter column; rows are labelled Q1 2025/26 from the file's Reporting_date field and the published metadata page.",
             "Q1 2026/27 files used are the v3 versions published from the October 2026 upload folder. The Q1 2026/27 metadata page was last updated on 10 December 2026. The Q2 2026/27 file restates the same Q1 rows: see restatement_check.",

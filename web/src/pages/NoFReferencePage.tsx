@@ -362,11 +362,16 @@ export function NoFReferencePage() {
                 <span key={entry.code}>
                   <strong>{entry.code}</strong> → {entry.icb_name} ({entry.icb}), postcode {entry.postcode ?? 'not given'}, town{' '}
                   {entry.town ?? 'not given'}
+                  {entry.lat != null && entry.lon != null
+                    ? `, postcode centroid ${entry.lat}, ${entry.lon}`
+                    : ', no coordinates'}
                   {position < list.length - 1 ? '; ' : '.'}
                 </span>
               ))}{' '}
-              It has no latitude or longitude, so these trusts have no map position. No ICB or coordinate is inferred where the
-              source is silent.
+              The report has no latitude or longitude. Their published postcodes were geocoded with postcodes.io (an ONS
+              Postcode Directory service; {icbMapping.coordinates_source?.url ?? 'https://postcodes.io/'}) to a postcode
+              centroid, so these trusts appear on the NOF map. A postcode centroid marks the postcode, not a building entrance.
+              No ICB or coordinate is inferred where the source is silent.
             </p>
             {icbMapping.not_mapped.length > 0 ? (
               <p>

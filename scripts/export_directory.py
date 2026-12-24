@@ -50,6 +50,10 @@ FIELDS = [
     "cqc_location_id",
     "rating",
     "rating_detail",
+    "msoa",
+    "imd_score",
+    "imd_rank",
+    "imd_decile",
 ]
 
 RATING_FIELDS = [
@@ -64,9 +68,23 @@ RATING_FIELDS = [
 ]
 
 UNRATED_NOTE = (
-    "CQC publishes an overall rating for the services it regulates. Most of the "
-    "unrated entries are ODS-only records (GP practices, pharmacies, dentists and "
-    "independent sites). Some CQC records also have no overall rating yet."
+    "CQC publishes an overall rating for the services it regulates. Unrated records "
+    "are either ODS-only entries with no CQC overall rating joined (mostly GP practices, "
+    "pharmacies, dentists and independent sites) or CQC-sourced records where the CQC "
+    "extract has no published overall rating. The atlas shows 'Not rated' and does not "
+    "infer a rating."
+)
+
+LOCATION_NOTE = (
+    "Every provider record in the full directory carries a postcode. Records without "
+    "a map coordinate have a postcode that did not join to the coordinate lookup; they "
+    "are still listed and are not dropped."
+)
+
+IMD_NOTE = (
+    "Provider postcodes are joined to the ONS MSOA 2021 lookup and to a population-weighted "
+    "MSOA aggregation of the published IoD 2025 LSOA scores. A provider outside England or "
+    "whose postcode has no MSOA in the lookup has no IMD value; it is not imputed."
 )
 
 
@@ -85,7 +103,27 @@ def main() -> int:
     parser.add_argument(
         "--out", default=str(PROJECT_ROOT / "samples" / "public"), help="public folder"
     )
+    parser.add_argument(
+        "--imd-postcodes",
+        default=str(PROJECT_ROOT / "samples" / "stats" / "msoa" / "postcode_msoa.csv"),
+        help="postcode to derived MSOA/IMD lookup from scripts/build_gap_extracts.py",
+    )
     args = parser.parse_args()
+
+    imd_lookup: dict[str, list[object]] = {}
+    imd_path = Path(args.imd_postcodes)
+    if imd_path.exists():
+        with imd_path.open(encoding="utf-8", newline="") as handle:
+            for item in csv.DictReader(handle):
+                key = re.sub(r"[^A-Z0-9]", "", str(item.get("postcode") or "").upper())
+                if not key:
+                    continue
+                imd_lookup[key] = [
+                    item.get("msoa") or None,
+                    float(item["imd_score"]) if item.get("imd_score") not in (None, "") else None,
+                    int(float(item["imd_rank"])) if item.get("imd_rank") not in (None, "") else None,
+                    int(float(item["imd_decile"])) if item.get("imd_decile") not in (None, "") else None,
+                ]
 
     conn = sqlite3.connect(args.db)
     conn.row_factory = sqlite3.Row
@@ -116,7 +154,11 @@ def main() -> int:
     sector_counts: Counter[str] = Counter()
     region_counts: Counter[str] = Counter()
     with_location = 0
+    with_imd = 0
+    no_postcode = 0
     open_count = 0
+    cqc_count = 0
+    cqc_rated = 0
 
     for row in rows:
         region = row["region"] or None
@@ -126,6 +168,9 @@ def main() -> int:
         if row["overall"]:
             detail = {field: row[field] for field in RATING_FIELDS}
             rating_counts[row["overall"]] += 1
+        postcode_key = re.sub(r"[^A-Z0-9]", "", str(row["postcode"] or "").upper())
+        imd_values = imd_lookup.get(postcode_key) if postcode_key else None
+        msoa, imd_score, imd_rank, imd_decile = imd_values if imd_values else [None, None, None, None]
         values = [
             row["id"],
             row["name"],
@@ -146,6 +191,10 @@ def main() -> int:
             row["cqc_location_id"],
             row["overall"],
             detail,
+            msoa,
+            imd_score,
+            imd_rank,
+            imd_decile,
         ]
         grouped[(rslug, tslug)].append(values)
         lookup[int(row["id"]) % 256][str(row["id"])] = [rslug, tslug]
@@ -154,6 +203,14 @@ def main() -> int:
         region_counts[rslug] += 1
         if row["lat"] is not None:
             with_location += 1
+        if msoa is not None:
+            with_imd += 1
+        if not str(row["postcode"] or "").strip():
+            no_postcode += 1
+        if "cqc" in str(row["sources"] or "").lower():
+            cqc_count += 1
+            if row["overall"]:
+                cqc_rated += 1
         if row["status"] == "active":
             open_count += 1
 
@@ -190,6 +247,11 @@ def main() -> int:
     generated = date.today().isoformat()
 
     rating_records = conn.execute("SELECT COUNT(*) FROM ratings").fetchone()[0]
+    cqc_unrated = cqc_count - cqc_rated
+    ods_only_unrated = (total - ratings_total) - cqc_unrated
+    cqc_blank_overall = conn.execute(
+        "SELECT COUNT(*) FROM ratings WHERE overall IS NULL OR TRIM(overall) = ''"
+    ).fetchone()[0]
 
     index = {
         "generated": generated,
@@ -199,6 +261,16 @@ def main() -> int:
         "rated": ratings_total,
         "unrated": total - ratings_total,
         "rating_records": rating_records,
+        "with_imd": with_imd,
+        "without_imd": total - with_imd,
+        "no_postcode": no_postcode,
+        "no_location": total - with_location,
+        "cqc_records": cqc_count,
+        "cqc_unrated": cqc_unrated,
+        "cqc_blank_overall": cqc_blank_overall,
+        "ods_only_unrated": ods_only_unrated,
+        "with_location_note": LOCATION_NOTE,
+        "imd_note": IMD_NOTE,
         "unrated_note": UNRATED_NOTE,
         "regions": region_list,
         "types": [
@@ -242,14 +314,24 @@ def main() -> int:
                 "providers": total,
                 "open_providers": open_count,
                 "with_location": with_location,
+                "no_location": total - with_location,
                 "rated_providers": ratings_total,
                 "unrated_providers": total - ratings_total,
                 "rating_records": rating_records,
+                "with_imd": with_imd,
+                "without_imd": total - with_imd,
+                "no_postcode": no_postcode,
+                "cqc_records": cqc_count,
+                "cqc_unrated": cqc_unrated,
+                "cqc_blank_overall": cqc_blank_overall,
+                "ods_only_unrated": ods_only_unrated,
                 "refreshed": generated,
                 "by_type": dict(type_counts.most_common()),
                 "by_sector": dict(sector_counts.most_common()),
                 "by_rating": dict(rating_counts.most_common()),
                 "unrated_note": UNRATED_NOTE,
+                "with_location_note": LOCATION_NOTE,
+                "imd_note": IMD_NOTE,
             },
             separators=(",", ":"),
         ),
@@ -310,9 +392,16 @@ def main() -> int:
                 "lat",
                 "lon",
                 "rating",
+                "msoa",
+                "imd_score",
+                "imd_rank",
+                "imd_decile",
             ]
         )
         for row in rows:
+            postcode_key = re.sub(r"[^A-Z0-9]", "", str(row["postcode"] or "").upper())
+            imd_values = imd_lookup.get(postcode_key) if postcode_key else None
+            msoa, imd_score, imd_rank, imd_decile = imd_values if imd_values else [None, None, None, None]
             writer.writerow(
                 [
                     row["id"],
@@ -332,6 +421,10 @@ def main() -> int:
                     row["lat"],
                     row["lon"],
                     row["overall"],
+                    msoa,
+                    imd_score,
+                    imd_rank,
+                    imd_decile,
                 ]
             )
 
@@ -343,6 +436,11 @@ def main() -> int:
                 "with_location": with_location,
                 "rated": ratings_total,
                 "unrated": total - ratings_total,
+                "with_imd": with_imd,
+                "without_imd": total - with_imd,
+                "no_postcode": no_postcode,
+                "cqc_unrated": cqc_unrated,
+                "ods_only_unrated": ods_only_unrated,
                 "regions": len(region_list),
                 "types": len(index["types"]),
                 "directory_files": len(all_files),

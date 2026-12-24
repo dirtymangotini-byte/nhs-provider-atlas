@@ -24,7 +24,7 @@ def test_icb_mapping_is_its_own_checksummed_source():
     assert source["url"] == "https://www.odsdatasearchandexport.nhs.uk/api/getReport?report=ect"
     assert source["report"] == "ect"
     assert source["raw_file"] == "samples/ods/ect.csv"
-    assert source["fetched"] == "2026-12-20"
+    assert source["fetched"] == "2026-12-24"
     assert source["sha256"] == hashlib.sha256(raw).hexdigest()
     assert source["bytes"] == len(raw)
     assert payload["trusts_without_icb_in_atlas"] == ["TAD", "TAH", "TAJ"]
@@ -57,7 +57,9 @@ def test_icb_mapping_values_come_from_the_ods_report_and_active_icbs():
         assert entry["icb_name"] == icb_name
         assert entry["postcode"] == postcode
         assert entry["town"] == town
-        assert entry["lat"] is None and entry["lon"] is None
+        assert isinstance(entry["lat"], float) and isinstance(entry["lon"], float)
+        assert entry["coordinates_source"]["name"] == "postcodes.io (ONS Postcode Directory)"
+        assert entry["coordinates_source"]["service"] == "https://postcodes.io/"
         assert active_icbs[icb] == icb_name
         row = rows[code]
         assert row[1].strip() == entry["name"]

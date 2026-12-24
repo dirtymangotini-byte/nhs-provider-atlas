@@ -1,4 +1,4 @@
-"""The eleven-claim verification table used on the coverage page."""
+"""The verification table used on the coverage page."""
 
 from __future__ import annotations
 

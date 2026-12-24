@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
+import { Link } from 'react-router-dom';
 import {
   Bar,
   BarChart,
@@ -118,6 +119,13 @@ export function CoveragePage() {
   const unrated = coverage.unrated_providers ?? coverage.providers - coverage.rated_providers;
   const recordsWithoutOverall =
     coverage.rating_records !== undefined ? coverage.rating_records - coverage.rated_providers : 0;
+  const noPostcode = coverage.no_postcode ?? 0;
+  const noLocation = coverage.no_location ?? coverage.providers - coverage.with_location;
+  const cqcUnrated = coverage.cqc_unrated ?? 0;
+  const odsOnlyUnrated = coverage.ods_only_unrated ?? 0;
+  const cqcBlankOverall = coverage.cqc_blank_overall ?? recordsWithoutOverall;
+  const withImd = coverage.with_imd;
+  const withoutImd = coverage.without_imd;
   const refreshed = longDate(coverage.refreshed);
   const providerTypes = index?.provider_types;
   const verification = index?.verification;
@@ -296,7 +304,7 @@ export function CoveragePage() {
           <div className="table-wrap" tabIndex={0}>
             <table className="results-table coverage-data-table">
               <caption className="fine">
-                The eleven claims checked before any of them was encoded.
+                The {verification.counts.all} claims checked before any of them was encoded.
               </caption>
               <thead>
                 <tr>
@@ -576,11 +584,11 @@ export function CoveragePage() {
           <span className="fine">Checked, not claimed</span>
         </div>
         <p className="coverage-line">
-          Automated axe-core checks run on 12 main routes with the WCAG 2.2 A and AA rule tags. A
-          violation fails the build. The current static build passed on all 12 routes at 390px and
-          desktop width with <b>zero</b> automated violations. The build also has a skip link,
-          visible focus, 24×24 CSS-pixel control targets, reduced-motion handling, text summaries,
-          and a data table where a chart carries a figure.
+          Automated axe-core checks run on every route in the accessibility gate (the current list
+          is on the Accessibility page) with the WCAG 2.2 A and AA rule tags. A violation fails the
+          build. The current build passed at 390px and desktop width with <b>zero</b> automated
+          violations. The build also has a skip link, visible focus, 24×24 CSS-pixel control targets,
+          reduced-motion handling, text summaries, and a data table where a chart carries a figure.
         </p>
         <p className="fine">
           <b>Not met:</b> none of the automated A or AA criteria failed on the tested routes.
@@ -603,12 +611,51 @@ export function CoveragePage() {
           {coverage.unrated_note ??
             'CQC publishes ratings for the services it regulates; many ODS-only records are not rated.'}
         </p>
-        {recordsWithoutOverall > 0 && (
+        {cqcUnrated > 0 && (
           <p className="fine">
-            {formatNumber(recordsWithoutOverall)} CQC records have no overall rating yet, so they are
-            included in the unrated count.
+            {formatNumber(odsOnlyUnrated)} are ODS-only records with no CQC overall rating joined.{' '}
+            {formatNumber(cqcUnrated)} are CQC-sourced records with no overall rating published in the
+            CQC extract, including {formatNumber(cqcBlankOverall)} where the overall field is blank.
           </p>
         )}
+      </section>
+
+      <section className="coverage-catchment" aria-label="Postcode, rating and deprivation completeness">
+        <div className="chart-title">
+          <h2 className="label">Postcodes, ratings and MSOA joins in the full source</h2>
+          <span className="fine">Counts from the full directory, not a sample</span>
+        </div>
+        <p>
+          <b>{formatNumber(noPostcode)} providers have no postcode.</b> Every one of the{' '}
+          {formatNumber(coverage.providers)} records in the full directory carries a postcode from its ODS
+          or CQC source. {formatNumber(noLocation)} records have no map coordinate because the postcode did
+          not join to the coordinate lookup; they stay in Explore and on their own pages. The earlier “31
+          without a map location” figure came from the 2,784-row sample coverage file, not the full
+          directory.
+        </p>
+        <p>
+          <b>{formatNumber(unrated)} providers have no CQC overall rating.</b> This is the full-directory
+          count; the earlier 2,571 figure came from the same sample file. {formatNumber(odsOnlyUnrated)}{' '}
+          are ODS-only records (mostly GP practices, pharmacies, dentists and independent sites) with no
+          CQC overall rating joined. {formatNumber(cqcUnrated)} are CQC-sourced records with no overall
+          rating published in the CQC extract, including {formatNumber(cqcBlankOverall)} where a rating
+          row exists but the overall field is blank. The atlas shows “Not rated” and does not infer a rating.
+        </p>
+        {withImd !== undefined && (
+          <p>
+            <b>{formatNumber(withImd)} providers are joined to an MSOA 2021 and the derived IoD 2025 IMD.</b>{' '}
+            {formatNumber(withoutImd ?? 0)} have no England MSOA match, for example because the postcode is
+            outside England or not in the ONS lookup; no score is inferred. <Link to="/deprivation">Open the
+            MSOA deprivation page</Link>.
+          </p>
+        )}
+        <p className="fine">
+          {coverage.with_location_note} {coverage.imd_note} Source: NHS England Organisation Data Service
+          and Care Quality Commission directory. <Link to="/waiting-times">RTT waiting series</Link> ·{' '}
+          <Link to="/site-outcomes">SHMI site outcomes</Link> ·{' '}
+          <Link to="/gp-list-sizes">GP list sizes</Link> ·{' '}
+          <Link to="/dspt">DSPT status</Link>.
+        </p>
       </section>
 
       <section className="chart-block" aria-label="Providers by type">

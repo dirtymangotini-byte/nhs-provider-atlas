@@ -19,11 +19,11 @@ test.describe('published NOF pages at 390px', () => {
     await page.goto('/#/nof');
     await expect(page.getByRole('heading', { name: 'The Oversight Framework, trust by trust.' })).toBeVisible();
     const map = page.locator('.nofp-map-wrap .map');
-    await expect(map).toHaveAttribute('data-marker-count', '199');
+    await expect(map).toHaveAttribute('data-marker-count', '202');
     await expect(map).toHaveAttribute('data-renderer', 'svg');
     await expect(map).toHaveAttribute('data-clustering', 'off');
     await expect(page.locator('.atlas-cluster')).toHaveCount(0);
-    await expect(page.locator('.atlas-point')).toHaveCount(199);
+    await expect(page.locator('.atlas-point')).toHaveCount(202);
 
     const mapBox = await map.boundingBox();
     expect(mapBox).not.toBeNull();
@@ -40,12 +40,12 @@ test.describe('published NOF pages at 390px', () => {
     expect(box.y).toBeLessThan(statsBox!.y);
     expect(box.y).toBeLessThan(quickBox!.y);
 
-    await expect(page.getByText('Showing 199 of 202 atlas trusts. 3 trusts (TAD, TAH, TAJ) have no coordinates in the atlas directory, so they are not on the map.')).toBeVisible();
+    await expect(page.getByText('Showing 202 of 202 atlas trusts.')).toBeVisible();
 
     const segmentGroup = page.getByRole('group', { name: 'Filter map by segment' });
     await expect(segmentGroup.getByRole('button', { name: /Segment 1, 26 trusts on the map/ })).toContainText('26');
-    await expect(segmentGroup.getByRole('button', { name: /Segment 2, 47 trusts on the map/ })).toContainText('47');
-    await expect(segmentGroup.getByRole('button', { name: /Segment 3, 104 trusts on the map/ })).toContainText('104');
+    await expect(segmentGroup.getByRole('button', { name: /Segment 2, 48 trusts on the map/ })).toContainText('48');
+    await expect(segmentGroup.getByRole('button', { name: /Segment 3, 106 trusts on the map/ })).toContainText('106');
     await expect(segmentGroup.getByRole('button', { name: /Segment 4, 22 trusts on the map/ })).toContainText('22');
     await segmentGroup.getByRole('button', { name: /Segment 4/ }).click();
     await expect(page.locator('.map')).toHaveAttribute('data-marker-count', '22');
@@ -71,8 +71,8 @@ test.describe('published NOF pages at 390px', () => {
     await expect(page.getByRole('heading', { name: 'The Oversight Framework, trust by trust.' })).toBeVisible();
     const map = page.locator('.nofp-map-wrap .map');
     await expect(map).toBeVisible();
-    await expect(map).toHaveAttribute('data-marker-count', '199');
-    await expect(page.locator('.atlas-point')).toHaveCount(199);
+    await expect(map).toHaveAttribute('data-marker-count', '202');
+    await expect(page.locator('.atlas-point')).toHaveCount(202);
     const box = await map.boundingBox();
     expect(box).not.toBeNull();
     expect(box!.y).toBeLessThanOrEqual(900 - 120);
@@ -82,7 +82,7 @@ test.describe('published NOF pages at 390px', () => {
 
   test('overview map: provider type filter updates dots and legend, and tapping a dot opens the trust page', async ({ page }) => {
     await page.goto('/#/nof');
-    await expect(page.locator('.map')).toHaveAttribute('data-marker-count', '199');
+    await expect(page.locator('.map')).toHaveAttribute('data-marker-count', '202');
     const typeGroup = page.getByRole('group', { name: 'Filter map by provider type' });
     const segmentGroup = page.getByRole('group', { name: 'Filter map by segment' });
 
@@ -171,7 +171,7 @@ test.describe('published NOF pages at 390px', () => {
     const icbPanel = page.getByRole('region', { name: 'ICB and location source' });
     await expect(icbPanel).toContainText('NHS West Yorkshire Integrated Care Board (QWO)');
     await expect(icbPanel).toContainText('NHS England ODS care trusts report (ect)');
-    await expect(icbPanel).toContainText('The source has no coordinates, so this trust is not on the map.');
+    await expect(icbPanel).toContainText('geocoded with postcodes.io to a postcode centroid');
     await expect(icbPanel).toContainText('BD18 3LD');
     await expectNoOverflow(page);
 
@@ -250,7 +250,7 @@ test.describe('published NOF pages at 390px', () => {
     await expect(page.getByRole('heading', { name: "NHS England's published NOF extract, kept honest." })).toBeVisible();
     await expect(page.getByText(/13,716 Q1 rows/)).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Kept out of scheduled runs' })).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Three atlas trusts have no map position; ICB from the ODS care trusts report' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'TAD, TAH and TAJ: ICB from the ODS care trusts report and map points from published postcodes' })).toBeVisible();
     await expectNoOverflow(page);
   });
 

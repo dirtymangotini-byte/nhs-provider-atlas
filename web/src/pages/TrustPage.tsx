@@ -17,6 +17,7 @@ import { OccupancyBand } from '../components/OccupancyBand';
 import { RatingBadge } from '../components/RatingBadge';
 import { SpcChart } from '../components/SpcChart';
 import { TrustProgramme } from '../components/TrustProgramme';
+import { TrustGapPanels } from '../components/TrustGapPanels';
 import { TrustSites } from '../components/TrustSites';
 import { TrustTrend } from '../components/TrustTrend';
 import { formatDate, formatNumber, providerTypeLabel, statusLabel, typeLabel } from '../lib/format';
@@ -636,6 +637,7 @@ export function TrustPage({ code: given }: { code?: string } = {}) {
           Pressure league
         </Link>
         <Link to={`/trusts/${data.code}/domains`}>Scores by domain</Link>
+        <Link to={`/site-outcomes?trust=${data.code}`}>Site outcomes (SHMI)</Link>
         <Link to={`/standards?trust=${data.code}`}>Its standards entry</Link>
         {data.system?.region && (
           <Link
@@ -840,6 +842,8 @@ export function TrustPage({ code: given }: { code?: string } = {}) {
       )}
 
       </section>
+
+      <TrustGapPanels code={data.code} />
 
       <section id="trust-flow" className="trust-section" aria-labelledby="trust-flow-title">
         <h2 className="trust-section-title" id="trust-flow-title">Flow and waiting</h2>

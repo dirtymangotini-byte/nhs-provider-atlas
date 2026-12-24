@@ -35,6 +35,7 @@ import hashlib
 import io
 import json
 import shutil
+import urllib.parse
 import urllib.request
 from pathlib import Path
 from typing import Any
@@ -47,8 +48,9 @@ WEB_OUT = ROOT / "web" / "public" / "data" / "icb-mapping.json"
 ATLAS_INDEX = ROOT / "samples" / "public" / "data" / "index.json"
 ICBS = ROOT / "atlas" / "data" / "icbs.json"
 
-TODAY = "2026-12-20"
+TODAY = "2026-12-24"
 USER_AGENT = "nhs-provider-atlas/1.0 (manual NOF ICB mapping; +https://github.com/dirtymangotini-byte/nhs-provider-atlas)"
+POSTCODES_IO_URL = "https://api.postcodes.io/postcodes/"
 ECT_URL = "https://www.odsdatasearchandexport.nhs.uk/api/getReport?report=ect"
 ECT_CATALOGUE_URL = "https://www.odsdatasearchandexport.nhs.uk/referenceDataCatalogue/Care-Trusts-and-Care-Trust-Sites_571327967.html"
 OTHER_NHS_URL = "https://digital.nhs.uk/services/organisation-data-service/data-search-and-export/csv-downloads/other-nhs-organisations"
@@ -74,6 +76,27 @@ COLUMNS = {
 
 def sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
+
+
+def geocode_postcode(postcode: str | None) -> tuple[float | None, float | None]:
+    """Return the ONS postcode centroid from postcodes.io, or (None, None)."""
+    if not postcode:
+        return None, None
+    request = urllib.request.Request(
+        POSTCODES_IO_URL + urllib.parse.quote(postcode.strip()),
+        headers={"User-Agent": USER_AGENT},
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            payload = json.loads(response.read().decode("utf-8"))
+    except Exception:
+        return None, None
+    result = payload.get("result") or {}
+    latitude = result.get("latitude")
+    longitude = result.get("longitude")
+    if latitude is None or longitude is None:
+        return None, None
+    return round(float(latitude), 6), round(float(longitude), 6)
 
 
 def write_json(path: Path, payload: Any) -> None:
@@ -178,6 +201,7 @@ def main() -> int:
                 }
             )
             continue
+        latitude, longitude = geocode_postcode(row["postcode"])
         mapping[code] = {
             "code": code,
             "name": row["source_name"],
@@ -190,8 +214,18 @@ def main() -> int:
             "open_date": row["open_date"],
             "region_code": row["region_code"],
             "gor_code": row["gor_code"],
-            "lat": None,
-            "lon": None,
+            "lat": latitude,
+            "lon": longitude,
+            "coordinates_source": (
+                {
+                    "name": "postcodes.io (ONS Postcode Directory)",
+                    "url": POSTCODES_IO_URL + urllib.parse.quote(row["postcode"] or ""),
+                    "service": "https://postcodes.io/",
+                    "field": "Postcode centroid latitude and longitude, rounded to 6 decimal places.",
+                }
+                if latitude is not None and longitude is not None
+                else None
+            ),
         }
 
     payload = {
@@ -217,10 +251,21 @@ def main() -> int:
             "columns": COLUMNS,
             "note": (
                 "ODS Data Search and Export predefined reports are dynamic and update nightly. The SHA-256 is over the "
-                "exact bytes fetched on 20 December 2026 and kept at samples/ods/ect.csv. Column 4 is the ODS ICB code "
+                f"exact bytes fetched on {TODAY} and kept at samples/ods/ect.csv. Column 4 is the ODS ICB code "
                 "(High Level Health Geography). ICB names come from the active 2026/27 ICB list in atlas/data/icbs.json. "
-                "The report has postcode and town but no latitude or longitude, so coordinates stay null."
+                "The report has postcode and town but no latitude or longitude. Coordinates in this file come from a "
+                "separate postcodes.io lookup of the published postcode (postcode centroid), not from the ODS report."
             ),
+        },
+        "coordinates_source": {
+            "name": "postcodes.io (ONS Postcode Directory)",
+            "url": "https://postcodes.io/",
+            "method": (
+                "The published ODS postcode is looked up in postcodes.io. The returned latitude and longitude are "
+                "the ONS postcode centroid, rounded to 6 decimal places. A postcode centroid marks the postcode, "
+                "not a building entrance."
+            ),
+            "fetched": TODAY,
         },
         "atlas_directory_source": {
             "name": "Atlas directory (NHS England ODS trust reference report etr)",
@@ -232,7 +277,7 @@ def main() -> int:
         "notes": [
             f"{len(mapping)} of {len(missing_codes)} atlas trusts without an atlas-directory ICB are mapped from the ODS ect report: {', '.join(sorted(mapping)) or 'none'}.",
             "No ICB is inferred where the ODS row is missing, closed, has no ICB code, or names an ICB that is not in the active 2026/27 ICB list.",
-            "The ODS ect report gives postcode and town for the mapped trusts. It gives no coordinates, so those trusts stay off the map.",
+            "The ODS ect report gives postcode and town for the mapped trusts. It gives no coordinates; their published postcodes are geocoded with postcodes.io to a postcode centroid so they can appear on the NOF map.",
             "The NOF published extract reads this file when it is present. The mapping is not written into the NOF CSV source list and does not change atlas/data/icbs.json.",
         ],
     }

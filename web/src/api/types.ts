@@ -89,6 +89,10 @@ export type Provider = {
   status: ProviderStatus | string;
   sources: string[];
   rating: string | null;
+  msoa?: string | null;
+  imd_score?: number | null;
+  imd_rank?: number | null;
+  imd_decile?: number | null;
 };
 
 export type Rating = {
@@ -127,6 +131,16 @@ export type Coverage = {
   by_sector: Record<string, number>;
   by_rating: Record<string, number>;
   unrated_note?: string;
+  no_location?: number;
+  with_imd?: number;
+  without_imd?: number;
+  no_postcode?: number;
+  cqc_records?: number;
+  cqc_unrated?: number;
+  cqc_blank_overall?: number;
+  ods_only_unrated?: number;
+  with_location_note?: string;
+  imd_note?: string;
 };
 
 export type SourceWorkArea = {
@@ -199,6 +213,16 @@ export type DirectoryIndex = {
   unrated: number;
   rating_records: number;
   unrated_note: string;
+  with_imd?: number;
+  without_imd?: number;
+  no_postcode?: number;
+  no_location?: number;
+  cqc_records?: number;
+  cqc_unrated?: number;
+  cqc_blank_overall?: number;
+  ods_only_unrated?: number;
+  with_location_note?: string;
+  imd_note?: string;
   regions: DirectoryRegion[];
   types: { type: string; count: number }[];
   sectors: { sector: string; count: number }[];
@@ -1976,10 +2000,15 @@ export type NoFPublishedIcbMappingEntry = {
   open_date: string | null;
   region_code: string | null;
   gor_code: string | null;
-  lat: number | null;
+    lat: number | null;
   lon: number | null;
+  coordinates_source?: {
+    name: string;
+    url: string;
+    service: string;
+    field: string;
+  };
 };
-
 export type NoFPublishedIcbMapping = {
   generated: string;
   purpose: string;
@@ -2004,6 +2033,12 @@ export type NoFPublishedIcbMapping = {
     name: string;
     url: string;
     note: string;
+  };
+  coordinates_source?: {
+    name: string;
+    url: string;
+    method: string;
+    fetched: string;
   };
   mapping: Record<string, NoFPublishedIcbMappingEntry>;
   not_mapped: { code: string; name: string; reason: string }[];
@@ -2933,4 +2968,265 @@ export type SearchIndex = {
   coverage: [string, string, string, string][];
   providerMetrics: [string, string, number, string][];
   datasets: [number, number, string, string, string, number][];
+};
+
+/* ---------- Public-gap extracts (December 2026) ---------- */
+
+export type SiteOutcome = {
+  site_code: string | null;
+  site_name: string | null;
+  provider_code: string | null;
+  provider_name: string | null;
+  provider_id: number | null;
+  shmi: number | null;
+  banding: number | null;
+  banding_label: string | null;
+  spells: number | null;
+  observed: number | null;
+  expected: number | null;
+  site_type: string | null;
+  postcode: string | null;
+};
+
+export type SiteOutcomesPayload = {
+  meta: {
+    source: string;
+    publisher: string;
+    source_page: string;
+    file_url: string;
+    file_name?: string;
+    sha256: string;
+    bytes?: number;
+    period: string;
+    published: string;
+    fetched: string;
+    licence: string;
+    method: string;
+    suppressed_note: string;
+    counts: Record<string, number>;
+  };
+  band_labels: Record<string, string>;
+  sites: SiteOutcome[];
+};
+
+export type RttNationalPoint = {
+  month: string;
+  median_weeks: number;
+  p92_weeks: number | null;
+  within_18_weeks: number | null;
+  within_18_pct: number | null;
+};
+
+export type RttTrustPoint = {
+  month: string;
+  median_weeks: number;
+  p92_weeks: number | null;
+  waiting_list: number | null;
+  within_18_pct: number | null;
+};
+
+export type RttProvider = {
+  code: string;
+  name: string;
+  region_code: string | null;
+  series: RttTrustPoint[];
+  latest: RttTrustPoint | null;
+};
+
+export type RttPayload = {
+  meta: {
+    source: string;
+    publisher: string;
+    source_page: string;
+    period: string;
+    national_period: string;
+    trust_period: string;
+    fetched: string;
+    licence: string;
+    national_file: { file_name: string; url: string | null; sha256: string };
+    trust_files: { month: string; file_name: string; url: string | null; sha256: string }[];
+    method: Record<string, string>;
+    validation: Record<string, string | number | boolean>;
+    counts: Record<string, number | string>;
+  };
+  quality: {
+    source: string;
+    file_name: string;
+    file_url: string;
+    sha256: string;
+    period: string;
+    rows: number;
+    columns: number;
+    exact_duplicate_rows: number;
+    exact_duplicate_rate_pct: number | null;
+    natural_key_duplicate_rows: number;
+    natural_key_duplicate_rate_pct: number | null;
+    natural_key_fields: string[];
+    method: string;
+  };
+  national: RttNationalPoint[];
+  providers: RttProvider[];
+};
+
+export type GpListPractice = {
+  code: string;
+  name: string;
+  postcode: string;
+  list_size: number;
+  msoa: string | null;
+  trust_code: string | null;
+  trust_name: string | null;
+};
+
+export type GpListCatchment = {
+  trust_code: string;
+  trust_name: string;
+  practices: number;
+  list_size: number;
+};
+
+export type GpListSizesPayload = {
+  meta: {
+    source: string;
+    source_page: string;
+    file_url: string;
+    extract_date: string;
+    publication: string;
+    fetched: string;
+    licence: string;
+    method: string;
+    caveat: string;
+    summary: Record<string, number>;
+  };
+  practices: GpListPractice[];
+  catchments: GpListCatchment[];
+};
+
+export type ChppdTrust = {
+  code: string;
+  name: string;
+  overall: number | null;
+  nurses_midwives_nursing_associates: number | null;
+  registered_nurses_midwives: number | null;
+  healthcare_support_workers: number | null;
+  registered_nursing_associates: number | null;
+  total_ahps: number | null;
+  registered_ahps: number | null;
+  atlas_trust: boolean;
+};
+
+export type ChppdPayload = {
+  meta: {
+    source: string;
+    source_page: string;
+    file_url: string;
+    period: string;
+    page_updated: string;
+    fetched: string;
+    licence: string;
+    method: string;
+    caveat: string;
+    summary: Record<string, number | null>;
+  };
+  trusts: ChppdTrust[];
+};
+
+export type CareHomeStaffingRow = {
+  area: string;
+  level: string;
+  service: string;
+  filled_posts: number | null;
+  vacant_posts: number | null;
+  total_posts: number | null;
+  vacancy_rate_pct: number | null;
+};
+
+export type CareHomeStaffingPayload = {
+  meta: {
+    source: string;
+    source_page: string;
+    file_url: string;
+    sha256: string;
+    period: string;
+    fetched: string;
+    licence: string;
+    sector_label: string;
+    method: string;
+    caveat: string;
+    summary: Record<string, unknown>;
+  };
+  areas: CareHomeStaffingRow[];
+};
+
+export type CareHomeBedsPayload = {
+  meta: {
+    source: string;
+    source_page: string;
+    file_url: string | null;
+    period: string | null;
+    fetched: string | null;
+    method: string;
+    caveat: string;
+    summary: Record<string, number>;
+  };
+  locations: Record<string, { beds: number | null; nursing: boolean }>;
+};
+
+export type DsptOrganisation = {
+  code: string;
+  name: string;
+  sector: 'NHS Trust' | 'ICB';
+  status: string;
+  status_year: string | null;
+  status_band: string;
+  date_of_publication: string | null;
+  atlas_match: boolean;
+  organisation_url: string;
+};
+
+export type DsptPayload = {
+  meta: {
+    source: string;
+    source_page: string;
+    toolkit_url: string;
+    export_url: string;
+    sha256: string;
+    fetched: string;
+    licence: string;
+    method: string;
+    caveat: string;
+    summary: Record<string, unknown>;
+  };
+  organisations: DsptOrganisation[];
+};
+
+export type MsoaImdRow = {
+  code: string;
+  name: string;
+  score: number;
+  rank: number;
+  decile: number;
+  population: number;
+  lsoa_count: number;
+};
+
+export type MsoaImdPayload = {
+  meta: {
+    source: string;
+    source_page: string;
+    file_url: string;
+    file_name?: string;
+    sha256: string;
+    lookup_url: string;
+    lookup_sha256: string;
+    published: string;
+    fetched: string;
+    licence: string;
+    period: string;
+    derived: boolean;
+    method: string;
+    caveat: string;
+    summary: Record<string, number>;
+  };
+  msoas: MsoaImdRow[];
 };
