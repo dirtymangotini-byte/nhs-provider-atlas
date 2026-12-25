@@ -93,6 +93,64 @@ def sidecar(path: Path) -> dict[str, Any]:
     return read_json(target) if target.exists() else {}
 
 
+def trust_metadata() -> dict[str, dict[str, Any]]:
+    """Trust code -> atlas trust metadata from index.json (type, ICB, region)."""
+    index = read_json(OUT / "index.json")
+    return {
+        str(row.get("code") or "").upper(): row
+        for row in index.get("trusts", [])
+        if row.get("code")
+    }
+
+
+def add_trust_context(row: dict[str, Any], trusts: dict[str, dict[str, Any]]) -> None:
+    meta = trusts.get(str(row.get("code") or "").upper(), {})
+    row["provider_type"] = meta.get("provider_type")
+    row["provider_type_label"] = meta.get("provider_type_label") or "Other or not matched"
+    row["region"] = meta.get("region")
+    row["icb"] = meta.get("icb")
+    row["icb_name"] = meta.get("icb_name")
+
+
+def median_rollups(
+    rows: list[dict[str, Any]],
+    trusts: dict[str, dict[str, Any]],
+    value_key: str,
+) -> dict[str, list[dict[str, Any]]]:
+    """Median of trust values grouped by ICB and region. Atlas calculation, not official."""
+    by_code = {str(row["code"]).upper(): row for row in rows if row.get("code")}
+    output: dict[str, list[dict[str, Any]]] = {}
+    for dimension, total_key, name_key in (
+        ("icb", "icb", "icb_name"),
+        ("region", "region", "region"),
+    ):
+        groups: dict[str, list[str]] = defaultdict(list)
+        names: dict[str, str] = {}
+        for code, meta in trusts.items():
+            key = str(meta.get(total_key) or "Not matched")
+            groups[key].append(code)
+            names[key] = str(meta.get(name_key) or key)
+        pooled: list[dict[str, Any]] = []
+        for key in sorted(groups, key=lambda item: names.get(item, item)):
+            codes = groups[key]
+            values = [
+                by_code[code][value_key]
+                for code in codes
+                if by_code.get(code, {}).get(value_key) is not None
+            ]
+            pooled.append(
+                {
+                    "area_code": key,
+                    "area": names.get(key, key),
+                    "trusts_total": len(codes),
+                    "trusts_with_value": len(values),
+                    "median": round(statistics.median(values), 3) if values else None,
+                }
+            )
+        output[dimension] = pooled
+    return output
+
+
 def build_shmi() -> None:
     raw_path = CACHE / "shmi" / "SHMI_data_at_site_level_Aug25-Jul26_csv.csv"
     rows = list(csv.DictReader(raw_path.open(encoding="utf-8-sig")))
@@ -161,6 +219,13 @@ def build_shmi() -> None:
                 "A value of '*' in the source means not calculated or suppressed, not zero. "
                 "The atlas stores it as null and shows 'Not published'."
             ),
+            "not_ranked": True,
+            "revision": {
+                "note": (
+                    "One annual SHMI release (August 2025 to July 2026, published 10 December 2026). Earlier "
+                    "periods are not held in this file. SHMI bands are not a ranking of site quality."
+                )
+            },
             "counts": {
                 "sites": len(sites),
                 "with_shmi": with_values,
@@ -324,6 +389,29 @@ def build_rtt() -> None:
         entry["series"].sort(key=lambda item: item["month"])
         entry["latest"] = entry["series"][-1] if entry["series"] else None
     provider_list = sorted(providers.values(), key=lambda item: (item["name"] or "", item["code"]))
+    trust_meta = trust_metadata()
+    for entry in provider_list:
+        add_trust_context(entry, trust_meta)
+    peer_values: dict[str, list[float]] = defaultdict(list)
+    for entry in provider_list:
+        if entry.get("latest") and entry["latest"].get("median_weeks") is not None:
+            peer_values[str(entry.get("provider_type_label") or "Other")].append(entry["latest"]["median_weeks"])
+    peer_medians = {
+        key: {"value": round(statistics.median(values), 3), "trusts": len(values)}
+        for key, values in peer_values.items()
+    }
+    for entry in provider_list:
+        peer = peer_medians.get(str(entry.get("provider_type_label") or "Other"))
+        entry["peer_median_weeks"] = peer["value"] if peer else None
+        entry["peer_trusts"] = peer["trusts"] if peer else 0
+    rtt_rollups = median_rollups(
+        [
+            {"code": entry["code"], **({"latest_median": entry["latest"]["median_weeks"]} if entry.get("latest") else {})}
+            for entry in provider_list
+        ],
+        trust_meta,
+        "latest_median",
+    )
 
     # Duplicate check on the October 2026 full RTT extract.
     zip_path = CACHE / "rtt" / "Full-CSV-data-file-Oct26-ZIP-4M-OxlPCI.zip"
@@ -418,6 +506,26 @@ def build_rtt() -> None:
                     "series includes NHS England's estimates for missing trusts; the trust table shows "
                     "only trusts with a published row."
                 ),
+                "peer_median": (
+                    "Peer median is the median of latest published trust median waits across trusts of "
+                    "the same atlas provider type. It is an atlas summary calculation, not an official "
+                    "NHS England figure, and includes the trust itself. Trusts are not ranked."
+                ),
+                "rollups": (
+                    "ICB and region rows are atlas calculations: the median of latest published trust "
+                    "medians for trusts in the atlas list, grouped by the trust's ICB or region. They are "
+                    "not official ICB or regional RTT statistics and carry no estimate for missing trusts."
+                ),
+            },
+            "peer_medians_by_type": peer_medians,
+            "revision": {
+                "trust_series_months": len(provider_files),
+                "national_series_months": len(national),
+                "note": (
+                    "Figures are shown as published at the fetch date. Later NHS England releases may "
+                    "revise earlier months; the atlas does not restate old months. The trust table holds "
+                    "the latest 12 monthly workbooks, the national chart 230 months."
+                ),
             },
             "validation": validation,
             "counts": {
@@ -453,6 +561,7 @@ def build_rtt() -> None:
         },
         "national": national,
         "providers": provider_list,
+        "rollups": rtt_rollups,
     }
     write_json(OUT / "rtt.json", payload)
     print(
@@ -592,6 +701,34 @@ def build_msoa() -> tuple[dict[str, dict[str, Any]], dict[str, dict[str, Any]], 
         writer.writerow(["postcode", "msoa", "imd_score", "imd_rank", "imd_decile"])
         writer.writerows(postcode_lookup_rows)
 
+    centroid_path = CACHE / "msoa-pwc" / "MSOA_December_2021_EW_PWC_V2.csv"
+    centroids: dict[str, list[float]] = {}
+    centroid_meta: dict[str, Any] = {}
+    if centroid_path.exists():
+        with centroid_path.open(encoding="utf-8-sig", newline="") as handle:
+            for row in csv.DictReader(handle):
+                code = (row.get("Code") or "").strip()
+                if code not in msoas_by_code:
+                    continue
+                try:
+                    centroids[code] = [round(float(row["x"]), 1), round(float(row["y"]), 1)]
+                except (KeyError, TypeError, ValueError):
+                    continue
+        xs = [value[0] for value in centroids.values()]
+        ys = [value[1] for value in centroids.values()]
+        centroid_meta = {
+            "centroid_source": "Office for National Statistics, Middle layer Super Output Areas (December 2021) EW Population Weighted Centroids (V2)",
+            "centroid_url": "https://geoportal.statistics.gov.uk/datasets/ons::middle-layer-super-output-areas-december-2021-ew-population-weighted-centroids-v2--1/about",
+            "centroid_download_url": "https://alpha-ons-geoportal.hub.arcgis.com/api/download/v1/items/f8ca1904553d4d2e86093e2978de9f30/csv?layers=0",
+            "centroid_file_name": centroid_path.name,
+            "centroid_sha256": sha256(centroid_path),
+            "centroid_note": (
+                "x and y are the published ONS centroid coordinates used only to position each MSOA on "
+                "a simple map. No base map is drawn and the points are not provider locations."
+            ),
+            "map_bounds": [min(xs), min(ys), max(xs), max(ys)],
+        }
+
     payload = {
         "meta": {
             "source": "Ministry of Housing, Communities and Local Government (MHCLG), English Indices of Deprivation 2025, File 7 (LSOA 2021); ONS Postcode Directory (NSPCL, November 2026)",
@@ -621,11 +758,20 @@ def build_msoa() -> tuple[dict[str, dict[str, Any]], dict[str, dict[str, Any]], 
                 "not an official MHCLG MSOA release. A provider outside England or with a postcode that has no "
                 "MSOA in the ONS lookup has no IMD value; it is not imputed."
             ),
+            **centroid_meta,
+            "revision": {
+                "note": (
+                    "Single snapshot derived from the corrected 17 November 2025 IoD 2025 release. "
+                    "No earlier derived MSOA version is held, and the map is a visual aid, not a ranking "
+                    "of places or people."
+                )
+            },
             "summary": {
                 "lsoa_total": len(iod),
                 "lsoa_mapped": len(iod) - lsoa_unmapped,
                 "lsoa_unmapped": lsoa_unmapped,
                 "msoa_count": total_msoas,
+                "msoas_with_centroid": len(centroids),
                 "population": sum(item["population"] for item in msoas),
                 "providers_total": len(provider_rows),
                 "providers_with_imd": providers_with_imd,
@@ -635,6 +781,7 @@ def build_msoa() -> tuple[dict[str, dict[str, Any]], dict[str, dict[str, Any]], 
             },
         },
         "msoas": msoas,
+        "centroids": centroids,
     }
     write_json(OUT / "msoa-imd.json", payload)
     print("msoa-imd", payload["meta"]["summary"])
@@ -697,7 +844,58 @@ def build_gp(
             bucket["list_size"] += list_size
 
     practices.sort(key=lambda item: (-item["list_size"], item["name"]))
+    trust_meta = trust_metadata()
+    capacity_population = {
+        row["code"]: row.get("population") for row in capacity.get("trusts", []) if row.get("code")
+    }
+    for item in catchment.values():
+        meta = trust_meta.get(item["trust_code"], {})
+        item["provider_type"] = meta.get("provider_type")
+        item["provider_type_label"] = meta.get("provider_type_label") or "Other or not matched"
+        item["region"] = meta.get("region")
+        item["icb"] = meta.get("icb")
+        item["icb_name"] = meta.get("icb_name")
+        population = capacity_population.get(item["trust_code"])
+        item["resident_population"] = population
+        item["list_per_1000_residents"] = (
+            round(item["list_size"] / population * 1000, 1)
+            if population and item["list_size"] is not None
+            else None
+        )
     catchments = sorted(catchment.values(), key=lambda item: (-item["list_size"], item["trust_code"]))
+    gp_rollups: dict[str, list[dict[str, Any]]] = {}
+    for dimension, code_key, name_key in (
+        ("icb", "icb", "icb_name"),
+        ("region", "region", "region"),
+    ):
+        groups: dict[str, dict[str, Any]] = {}
+        for item in catchments:
+            key = str(item.get(code_key) or "Not matched")
+            bucket = groups.setdefault(
+                key,
+                {
+                    "area_code": key,
+                    "area": str(item.get(name_key) or key),
+                    "trusts_with_catchment": 0,
+                    "practices": 0,
+                    "list_size": 0,
+                    "resident_population": 0,
+                    "trusts_with_population": 0,
+                },
+            )
+            bucket["trusts_with_catchment"] += 1
+            bucket["practices"] += item["practices"]
+            bucket["list_size"] += item["list_size"]
+            if item.get("resident_population"):
+                bucket["resident_population"] += item["resident_population"]
+                bucket["trusts_with_population"] += 1
+        for bucket in groups.values():
+            bucket["list_per_1000_residents"] = (
+                round(bucket["list_size"] / bucket["resident_population"] * 1000, 1)
+                if bucket["resident_population"]
+                else None
+            )
+        gp_rollups[dimension] = [groups[key] for key in sorted(groups, key=lambda k: groups[k]["area"])]
     total_list = sum(item["list_size"] for item in practices)
     payload = {
         "meta": {
@@ -725,6 +923,17 @@ def build_gp(
                 "be compared directly with ONS population. Practices outside every core catchment are shown with "
                 "no trust. A postcode with no MSOA match has no catchment, not a zero list."
             ),
+            "resident_population_note": (
+                "resident_population is the OHID core-catchment population used in capacity.json for "
+                "the same trust code. It is a core-catchment total, not a count of the patients on the "
+                "practices' lists, so the ratio is a rough context comparison only, not an official rate."
+            ),
+            "revision": {
+                "note": (
+                    "One monthly snapshot (1 December 2026 extract, published 10 December 2026). Earlier "
+                    "months are not held in this file, so no change over time is shown."
+                )
+            },
             "summary": {
                 "practices": len(practices),
                 "list_size_total": total_list,
@@ -738,6 +947,7 @@ def build_gp(
         },
         "practices": practices,
         "catchments": catchments,
+        "rollups": gp_rollups,
     }
     write_json(OUT / "gp-list-sizes.json", payload)
     print("gp-list-sizes", payload["meta"]["summary"])
@@ -777,6 +987,22 @@ def build_chppd() -> None:
             }
         )
     sites.sort(key=lambda item: (item["name"], item["code"]))
+    trust_meta = trust_metadata()
+    for entry in sites:
+        add_trust_context(entry, trust_meta)
+    peer_values: dict[str, list[float]] = defaultdict(list)
+    for entry in sites:
+        if entry.get("overall") is not None:
+            peer_values[str(entry.get("provider_type_label") or "Other")].append(entry["overall"])
+    peer_medians = {
+        key: {"value": round(statistics.median(vals), 2), "trusts": len(vals)}
+        for key, vals in peer_values.items()
+    }
+    for entry in sites:
+        peer = peer_medians.get(str(entry.get("provider_type_label") or "Other"))
+        entry["peer_median_overall"] = peer["value"] if peer else None
+        entry["peer_trusts"] = peer["trusts"] if peer else 0
+    chppd_rollups = median_rollups(sites, trust_meta, "overall")
     values = [item["overall"] for item in sites if item["overall"] is not None]
     payload = {
         "meta": {
@@ -802,6 +1028,23 @@ def build_chppd() -> None:
                 "or efficiency rating. It covers inpatient wards only; a trust with few or no inpatient wards may "
                 "have no value. Blank values in the source are stored as null, not zero."
             ),
+            "peer_median_note": (
+                "Peer median is the median overall CHPPD of trusts of the same atlas provider type "
+                "with a published overall value. It is an atlas summary, not an official benchmark, "
+                "and includes the trust itself. No ranking is made."
+            ),
+            "rollup_note": (
+                "ICB and region rows are atlas medians of published trust CHPPD overall values, shown "
+                "only where at least one trust in the group has a value. They are not official ICB or "
+                "regional figures."
+            ),
+            "revision": {
+                "note": (
+                    "One monthly trust-level workbook (September 2026, page updated 27 November 2026). "
+                    "Earlier months are not held in this file."
+                )
+            },
+            "peer_medians_by_type": peer_medians,
             "summary": {
                 "trusts_published": len(sites),
                 "with_overall": len(values),
@@ -810,6 +1053,7 @@ def build_chppd() -> None:
             },
         },
         "trusts": sites,
+        "rollups": chppd_rollups,
     }
     write_json(OUT / "chppd.json", payload)
     print("chppd", payload["meta"]["summary"])
@@ -941,6 +1185,13 @@ def build_care_homes() -> None:
                 "homes or NHS trusts. Turnover rate is not published for all sectors by care-home service in "
                 "this release, so it is not shown. A vacancy rate is a percentage of posts, not beds."
             ),
+            "not_ranked": True,
+            "revision": {
+                "note": (
+                    "One Skills for Care regional release (2025-26). Earlier years are not held in this file; "
+                    "vacancy rate describes posts, not beds, and is not a quality rating."
+                )
+            },
             "summary": {
                 "rows": len(rows),
                 "regions_and_england": len({item["area"] for item in rows}),
@@ -983,6 +1234,13 @@ def build_care_homes() -> None:
                 "Beds are registered beds, not occupied beds. A care home without a published bed count "
                 "has no match and no bed figure is inferred."
             ),
+            "not_ranked": True,
+            "revision": {
+                "note": (
+                    "One CQC care directory snapshot at the fetch date. Earlier snapshots are not held; "
+                    "beds are registered beds, not occupancy."
+                )
+            },
             "summary": {
                 "care_homes": len(beds),
                 "total_beds": total_beds,
@@ -1029,8 +1287,49 @@ def build_dspt() -> None:
                 }
             )
     rows.sort(key=lambda item: (0 if item["sector"] == "NHS Trust" else 1, item["name"], item["code"]))
+    trust_meta = trust_metadata()
+    for item in rows:
+        if item["sector"] != "NHS Trust":
+            continue
+        meta = trust_meta.get(item["code"], {})
+        item["provider_type"] = meta.get("provider_type")
+        item["provider_type_label"] = meta.get("provider_type_label") or "Other or not matched"
+        item["region"] = meta.get("region")
+        item["icb"] = meta.get("icb")
+        item["icb_name"] = meta.get("icb_name")
     nhs = [row for row in rows if row["sector"] == "NHS Trust"]
     icbs = [row for row in rows if row["sector"] == "ICB"]
+    dspt_by_code = {row["code"]: row for row in nhs if row["atlas_match"]}
+    dspt_rollups: dict[str, list[dict[str, Any]]] = {}
+    latest_year = "2025-26"
+    for dimension, code_key, name_key in (
+        ("icb", "icb", "icb_name"),
+        ("region", "region", "region"),
+    ):
+        groups: dict[str, list[str]] = defaultdict(list)
+        names: dict[str, str] = {}
+        for code, meta in trust_meta.items():
+            key = str(meta.get(code_key) or "Not matched")
+            groups[key].append(code)
+            names[key] = str(meta.get(name_key) or key)
+        pooled: list[dict[str, Any]] = []
+        for key in sorted(groups, key=lambda item: names.get(item, item)):
+            codes = groups[key]
+            with_row = [code for code in codes if code in dspt_by_code]
+            current = [code for code in with_row if dspt_by_code[code].get("status_year") == latest_year]
+            pooled.append(
+                {
+                    "area_code": key,
+                    "area": names.get(key, key),
+                    "trusts_total": len(codes),
+                    "trusts_with_dspt_row": len(with_row),
+                    "published_2025_26": len(current),
+                    "older_year_or_other": len(with_row) - len(current),
+                    "no_dspt_row": len(codes) - len(with_row),
+                    "published_2025_26_pct": round(len(current) / len(codes) * 100, 1) if codes else None,
+                }
+            )
+        dspt_rollups[dimension] = pooled
     payload = {
         "meta": {
             "source": "NHS England Data Security and Protection Toolkit (DSPT) organisation search export",
@@ -1054,6 +1353,18 @@ def build_dspt() -> None:
                 "pass or fail. 'Not Published' means no published status in the export, not a failed assessment. "
                 "The export also lists organisations in the NHS Trust sector that are not in the atlas trust list."
             ),
+            "rollup_note": (
+                "ICB and region rows count atlas-listed NHS trusts by their atlas ICB or region. A trust "
+                "matches a DSPT row by ODS code; an older-year publication is not counted as 2025-26. "
+                "These are atlas counts of published statuses, not official ICB or regional DSPT ratings."
+            ),
+            "revision": {
+                "note": (
+                    "One snapshot of the DSPT organisation export at the fetch date. Each organisation "
+                    "keeps the published status text and assessment year; older years are not treated as "
+                    "a current pass or fail, and no earlier atlas snapshot is held."
+                )
+            },
             "summary": {
                 "rows": len(rows),
                 "nhs_trusts": len(nhs),
@@ -1064,9 +1375,83 @@ def build_dspt() -> None:
             },
         },
         "organisations": rows,
+        "rollups": dspt_rollups,
     }
     write_json(OUT / "dspt.json", payload)
     print("dspt", payload["meta"]["summary"])
+
+
+def _month_shift(period: str, months: int) -> str:
+    year, month = (int(part) for part in period.split("-"))
+    month += months
+    year += (month - 1) // 12
+    month = (month - 1) % 12 + 1
+    return f"{year:04d}-{month:02d}"
+
+
+def _expected_date(period: str, months: int, extra_days: int) -> str:
+    from datetime import timedelta
+    import calendar
+
+    shifted = _month_shift(period, months)
+    year, month = (int(part) for part in shifted.split("-"))
+    return (date(year, month, calendar.monthrange(year, month)[1]) + timedelta(days=extra_days + 1)).isoformat()
+
+
+def build_gap_freshness() -> None:
+    """Freshness rows for the gap extracts, derived from their own metadata and fixed release rules."""
+    import calendar
+
+    as_of = date.fromisoformat(TODAY)
+    definitions = [
+        ("rtt-waits", "data/rtt.json", "rtt.json", "Referral to treatment waiting times (national and trust median series)", "2026-10", "Monthly", 1, 14, "Monthly releases, about two weeks after the month ends", "RTT latest month mirrored from the published overview time series."),
+        ("shmi-site-outcomes", "data/site-outcomes.json", "site-outcomes.json", "Summary Hospital-level Mortality Indicator (site level)", "2026-07", "Annual", 12, 45, "Annual release, expected about a year after the period ends", "Period is August 2025 to July 2026; latest month is the period end."),
+        ("msoa-imd-2025", "data/msoa-imd.json", "msoa-imd.json", "Derived MSOA 2021 deprivation (IoD 2025)", "2025-10", "Irregular", 48, 0, "English Indices of Deprivation publish at irregular multi-year intervals; date is a review estimate", "Latest month is the month of the corrected IoD 2025 publication; no official MSOA release exists."),
+        ("gp-registered-lists", "data/gp-list-sizes.json", "gp-list-sizes.json", "Patients registered at a GP practice, practice lists and core catchments", "2026-12", "Monthly", 1, 14, "Monthly extract, usually published in the second week of the following month", "Latest month is the 1 December 2026 extract date."),
+        ("chppd-trust-level", "data/chppd.json", "chppd.json", "Care hours per patient day (CHPPD), trust level", "2026-09", "Monthly", 3, 15, "Monthly trust-level workbook, usually published two to three months after the month ends", "Expected date is conservative; page updated 27 November 2026."),
+        ("care-home-staffing", "data/care-home-staffing.json", "care-home-staffing.json", "Skills for Care regional care-home workforce", "2026-03", "Annual", 12, 90, "Annual regional workforce release for the financial year ending March", "2025-26 release already held; next annual release expected in 2027."),
+        ("care-home-beds", "data/care-home-beds.json", "care-home-beds.json", "CQC care-home registered beds lookup", "2026-12", "Monthly", 1, 14, "CQC care directory refresh, checked monthly by the atlas monitor", "Snapshot at the fetch date."),
+        ("dspt-status", "data/dspt.json", "dspt.json", "Data Security and Protection Toolkit organisation status export", "2026-12", "Monthly", 1, 14, "Monthly re-check of the DSPT organisation export; assessment years are shown in each status", "Snapshot at the fetch date; annual assessment statuses are not restated."),
+    ]
+    rows: list[dict[str, Any]] = []
+    for key, path, data_key, label, latest, cadence, shift, extra, rule, note in definitions:
+        payload = read_json(OUT / data_key)
+        meta = payload.get("meta", {})
+        expected_period = _month_shift(latest, shift)
+        expected = _expected_date(latest, shift, extra)
+        year, month = (int(part) for part in latest.split("-"))
+        last_day = date(year, month, calendar.monthrange(year, month)[1])
+        rows.append(
+            {
+                "key": key,
+                "label": label,
+                "latest": latest,
+                "first": latest,
+                "months": 0,
+                "cadence": cadence,
+                "expected_period": expected_period,
+                "expected": expected,
+                "days_since": max(0, (as_of - last_day).days),
+                "stale": date.fromisoformat(expected) < as_of,
+                "rule": rule,
+                "source_url": str(meta.get("source_page") or ""),
+                "file": path,
+                "note": note,
+            }
+        )
+    rows.sort(key=lambda row: row["latest"])
+    payload = {
+        "schema": "atlas-gap-freshness/1",
+        "generated": TODAY,
+        "note": (
+            "Freshness of the public-gap extracts. Expected dates are atlas estimates from the stated "
+            "release rule, not a promise from the publisher. Counts of months held are not kept for these "
+            "one-period extracts unless stated in the source note."
+        ),
+        "rows": rows,
+    }
+    write_json(OUT / "gap-freshness.json", payload)
+    print("gap-freshness", len(rows), "rows")
 
 
 def main() -> int:
@@ -1078,6 +1463,7 @@ def main() -> int:
     build_chppd()
     build_care_homes()
     build_dspt()
+    build_gap_freshness()
     return 0
 
 

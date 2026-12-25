@@ -26,6 +26,78 @@ function num(value: number | null | undefined, digits = 1): string {
   return value === null || value === undefined ? '—' : value.toFixed(digits);
 }
 
+function RevisionNote({ note }: { note?: string }) {
+  if (!note) return null;
+  return (
+    <p className="fine gap-revision">
+      <b>History and revisions.</b> {note}
+    </p>
+  );
+}
+
+const MAP_FILLS = ['#08306b', '#08519c', '#2171b5', '#4292c6', '#6baed6', '#9ecae1', '#c6dbef', '#deebf7', '#f0f0f0', '#fdd0a2'];
+
+function MsoaCentroidMap({
+  centroids,
+  bounds,
+  deciles,
+}: {
+  centroids: Record<string, [number, number]>;
+  bounds: [number, number, number, number];
+  deciles: Record<string, number>;
+}) {
+  const width = 700;
+  const height = 760;
+  const pad = 24;
+  const [minX, minY, maxX, maxY] = bounds;
+  const spanX = maxX - minX || 1;
+  const spanY = maxY - minY || 1;
+  const points = Object.entries(centroids).map(([code, [x, y]]) => ({
+    code,
+    x: pad + ((x - minX) / spanX) * (width - pad * 2),
+    y: height - pad - ((y - minY) / spanY) * (height - pad * 2),
+    decile: deciles[code] ?? 10,
+  }));
+  return (
+    <div className="gap-map-wrap">
+      <svg
+        className="gap-map"
+        viewBox={`0 0 ${width} ${height}`}
+        role="img"
+        aria-labelledby="msoa-map-title msoa-map-desc"
+      >
+        <title id="msoa-map-title">Map of derived MSOA deprivation deciles in England</title>
+        <desc id="msoa-map-desc">
+          A point for each MSOA at its published ONS population-weighted centroid. Darker blue marks a
+          more deprived decile (decile 1 is most deprived). The same figures are in the tables on this
+          page; there is no base map or provider overlay.
+        </desc>
+        {points.map((point) => (
+          <circle
+            key={point.code}
+            cx={point.x.toFixed(1)}
+            cy={point.y.toFixed(1)}
+            r={2.6}
+            fill={MAP_FILLS[Math.min(9, Math.max(0, point.decile - 1))]}
+            fillOpacity={0.85}
+          />
+        ))}
+      </svg>
+      <div className="gap-map-legend">
+        <span className="label">Decile</span>
+        <span className="fine">1 = most deprived</span>
+        <span className="gap-map-scale" aria-hidden="true">
+          {MAP_FILLS.slice(0, 9).map((fill, index) => (
+            <i key={fill} style={{ background: fill }} title={`Decile ${index + 1}`} />
+          ))}
+          <i style={{ background: MAP_FILLS[9] }} title="Decile 10" />
+        </span>
+        <span className="fine">10 = least deprived</span>
+      </div>
+    </div>
+  );
+}
+
 function Loading({ eyebrow, children }: { eyebrow: string; children: string }) {
   return (
     <div className="container page gap-page">
@@ -218,6 +290,24 @@ export function WaitingTimesPage() {
             </tbody>
           </table>
         </div>
+        <div className="csv-action">
+          <CsvButton
+            filename="rtt-national-recent-months"
+            headers={['Month', 'Median wait (weeks)', '92nd percentile (weeks)', 'Within 18 weeks', 'Within 18 weeks %']}
+            rows={recent.map((item) => [
+              item.month,
+              item.median_weeks,
+              item.p92_weeks ?? '',
+              item.within_18_weeks ?? '',
+              item.within_18_pct === null ? '' : (item.within_18_pct * 100).toFixed(1),
+            ])}
+            meta={{
+              source: 'NHS England RTT waiting times: overview time series including estimates for missing trusts',
+              period: recent[recent.length - 1]?.month ? `${recent[recent.length - 1].month} to ${recent[0].month}` : data.meta.national_period,
+              note: 'Latest 12 months shown in the table; the full monthly series is in the download above.',
+            }}
+          />
+        </div>
       </section>
 
       <section className="chart-block" aria-label="RTT duplicate rate">
@@ -283,9 +373,12 @@ export function WaitingTimesPage() {
             <thead>
               <tr>
                 <th scope="col">Trust</th>
+                <th scope="col">Provider type</th>
                 <th scope="col">Latest month</th>
                 <th scope="col">Median wait (weeks)</th>
                 <th scope="col">92nd percentile (weeks)</th>
+                <th scope="col">Peer median (weeks, same type)</th>
+                <th scope="col">Peer trusts</th>
                 <th scope="col">Waiting list</th>
                 <th scope="col">Within 18 weeks %</th>
               </tr>
@@ -297,9 +390,12 @@ export function WaitingTimesPage() {
                     <Link to={`/trusts/${item.code}`}>{item.name}</Link>{' '}
                     <span className="mono fine">{item.code}</span>
                   </th>
+                  <td>{item.provider_type_label ?? '—'}</td>
                   <td>{item.latest?.month ?? 'No published row'}</td>
                   <td className="num">{num(item.latest?.median_weeks)}</td>
                   <td className="num">{num(item.latest?.p92_weeks)}</td>
+                  <td className="num">{num(item.peer_median_weeks)}</td>
+                  <td className="num">{item.peer_trusts ?? '—'}</td>
                   <td className="num">
                     {item.latest?.waiting_list == null ? '—' : formatNumber(item.latest.waiting_list)}
                   </td>
@@ -310,6 +406,91 @@ export function WaitingTimesPage() {
               ))}
             </tbody>
           </table>
+        </div>
+        <div className="csv-action">
+          <CsvButton
+            filename="rtt-trust-median-waits"
+            headers={['Trust code', 'Trust', 'Provider type', 'Latest month', 'Median wait (weeks)', '92nd percentile (weeks)', 'Peer median (weeks, same type)', 'Peer trusts', 'Waiting list', 'Within 18 weeks %']}
+            rows={providers.map((item) => [
+              item.code,
+              item.name,
+              item.provider_type_label ?? '',
+              item.latest?.month ?? '',
+              item.latest?.median_weeks ?? '',
+              item.latest?.p92_weeks ?? '',
+              item.peer_median_weeks ?? '',
+              item.peer_trusts ?? '',
+              item.latest?.waiting_list ?? '',
+              item.latest?.within_18_pct ?? '',
+            ])}
+            meta={{
+              source: data.meta.source,
+              period: `${data.meta.trust_period}; latest published row for each trust`,
+              note: `${data.meta.method.peer_median ?? ''} ${data.meta.method.missing_trusts ?? ''}`.trim(),
+            }}
+          />
+        </div>
+        <p className="fine">
+          <b>Peer and area context.</b> {data.meta.method.peer_median} {data.meta.method.rollups} Trusts are not
+          ranked; peer and area rows are context, not an England figure.
+        </p>
+      </section>
+
+      <section className="chart-block" aria-label="RTT ICB and region rollups">
+        <div className="chart-title">
+          <h2 className="label">ICB and region rollups</h2>
+          <span className="fine">Atlas calculation · median of latest published trust medians · not official ICB statistics</span>
+        </div>
+        <p className="fine">{data.meta.method.rollups}</p>
+        <div className="table-wrap gap-scroll" tabIndex={0}>
+          <table className="results-table">
+            <caption className="fine">
+              Median of latest published trust median waits, grouped by the trust&apos;s atlas ICB or region.
+              Groups with no published trust value show a dash.
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Area type</th>
+                <th scope="col">Area</th>
+                <th scope="col">Trusts in atlas</th>
+                <th scope="col">Trusts with latest value</th>
+                <th scope="col">Median of trust medians (weeks)</th>
+              </tr>
+            </thead>
+            <tbody>
+              {([
+                { label: 'ICB', rows: data.rollups?.icb ?? [] },
+                { label: 'Region', rows: data.rollups?.region ?? [] },
+              ] as const).flatMap(({ label, rows }) =>
+                rows.map((row) => (
+                  <tr key={`${label}-${row.area_code}`}>
+                    <td>{label}</td>
+                    <th scope="row" className="name-cell">{row.area}</th>
+                    <td className="num">{formatNumber(row.trusts_total)}</td>
+                    <td className="num">{formatNumber(row.trusts_with_value)}</td>
+                    <td className="num">{num(row.median)}</td>
+                  </tr>
+                )),
+              )}
+            </tbody>
+          </table>
+        </div>
+        <div className="csv-action">
+          <CsvButton
+            filename="rtt-icb-region-rollups"
+            headers={['Area type', 'Area code', 'Area', 'Trusts in atlas', 'Trusts with latest value', 'Median of trust medians (weeks)']}
+            rows={([
+              { label: 'ICB', rows: data.rollups?.icb ?? [] },
+              { label: 'Region', rows: data.rollups?.region ?? [] },
+            ] as const).flatMap(({ label, rows }) =>
+              rows.map((row) => [label, row.area_code, row.area, row.trusts_total, row.trusts_with_value, row.median ?? '']),
+            )}
+            meta={{
+              source: 'Atlas calculation from NHS England RTT trust median workbooks',
+              period: data.meta.trust_period,
+              note: data.meta.method.rollups,
+            }}
+          />
         </div>
       </section>
 
@@ -361,6 +542,7 @@ export function WaitingTimesPage() {
           count of patients and should not be averaged into a new England figure. See the{' '}
           <Link to="/workforce">workforce page</Link> for why a waiting list is not activity.
         </p>
+        <RevisionNote note={data.meta.revision?.note} />
       </section>
     </div>
   );
@@ -572,6 +754,7 @@ export function SiteOutcomesPage() {
           atlas directory by ODS site code. Sites without a match stay in the table and are not linked to
           a provider page. Source file SHA-256: <span className="mono">{data.meta.sha256}</span>.
         </p>
+        <RevisionNote note={data.meta.revision?.note} />
       </section>
     </div>
   );
@@ -652,6 +835,7 @@ export function GpListSizesPage() {
         <b>Read this as a registered list, not a resident count.</b> {data.meta.caveat} The source file has
         one row per practice with sex and age both set to ALL, so the published number is the total list.
       </p>
+      <RevisionNote note={data.meta.revision?.note} />
 
       <section className="chart-block" aria-label="GP list size by catchment">
         <div className="chart-title">
@@ -662,8 +846,9 @@ export function GpListSizesPage() {
         </div>
         <p className="fine">
           For each trust, this sums the registered lists of practices whose practice postcode sits inside
-          an MSOA assigned to that trust&apos;s core catchment. It is not a count of residents and should
-          not be compared directly with ONS catchment population.
+          an MSOA assigned to that trust&apos;s core catchment. It is not a count of residents. The resident
+          population is the OHID core-catchment population used in the capacity page for the same trust;
+          the per-1,000 figure is rough context only, not an official rate.
         </p>
         <div className="table-wrap gap-scroll" tabIndex={0}>
           <table className="results-table">
@@ -675,6 +860,8 @@ export function GpListSizesPage() {
                 <th scope="col">Trust</th>
                 <th scope="col">GP practices in core catchment</th>
                 <th scope="col">Registered patients</th>
+                <th scope="col">Resident population (core catchment)</th>
+                <th scope="col">Registered list per 1,000 residents (context)</th>
                 <th scope="col">Share of all registered lists</th>
               </tr>
             </thead>
@@ -687,6 +874,8 @@ export function GpListSizesPage() {
                   </th>
                   <td className="num">{formatNumber(row.practices)}</td>
                   <td className="num">{formatNumber(row.list_size)}</td>
+                  <td className="num">{row.resident_population == null ? '—' : formatNumber(row.resident_population)}</td>
+                  <td className="num">{row.list_per_1000_residents == null ? '—' : formatNumber(row.list_per_1000_residents)}</td>
                   <td className="num">
                     {summary.list_size_total
                       ? `${((row.list_size / summary.list_size_total) * 100).toFixed(2)}%`
@@ -700,18 +889,94 @@ export function GpListSizesPage() {
         <div className="csv-action">
           <CsvButton
             filename="gp-list-size-by-core-catchment"
-            headers={['Trust code', 'Trust', 'GP practices in core catchment', 'Registered patients', 'Share of all registered lists']}
+            headers={['Trust code', 'Trust', 'GP practices in core catchment', 'Registered patients', 'Resident population (core catchment)', 'Registered list per 1,000 residents (context)', 'Share of all registered lists']}
             rows={data.catchments.map((row) => [
               row.trust_code,
               row.trust_name,
               row.practices,
               row.list_size,
+              row.resident_population ?? '',
+              row.list_per_1000_residents ?? '',
               summary.list_size_total ? `${((row.list_size / summary.list_size_total) * 100).toFixed(2)}%` : '',
             ])}
             meta={{
               source: data.meta.source,
               period: `${data.meta.extract_date} snapshot; published ${data.meta.publication}`,
-              note: data.meta.caveat,
+              note: `${data.meta.caveat} ${data.meta.resident_population_note ?? ''}`.trim(),
+            }}
+          />
+        </div>
+      </section>
+
+      <section className="chart-block" aria-label="GP list ICB and region rollups">
+        <div className="chart-title">
+          <h2 className="label">ICB and region rollups</h2>
+          <span className="fine">Atlas sums of core-catchment registered lists · not a resident count or official rate</span>
+        </div>
+        <p className="fine">
+          {data.meta.resident_population_note} These sums add registered lists and core-catchment resident
+          populations for trusts in the same atlas ICB or region. They are context only and are not official
+          ICB or regional population figures.
+        </p>
+        <div className="table-wrap gap-scroll" tabIndex={0}>
+          <table className="results-table">
+            <caption className="fine">
+              Registered patients and resident population summed across trust core catchments by atlas ICB and region, December 2026.
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Area type</th>
+                <th scope="col">Area</th>
+                <th scope="col">Trusts with catchment</th>
+                <th scope="col">GP practices</th>
+                <th scope="col">Registered patients</th>
+                <th scope="col">Resident population</th>
+                <th scope="col">List per 1,000 residents (context)</th>
+              </tr>
+            </thead>
+            <tbody>
+              {([
+                { label: 'ICB', rows: data.rollups?.icb ?? [] },
+                { label: 'Region', rows: data.rollups?.region ?? [] },
+              ] as const).flatMap(({ label, rows }) =>
+                rows.map((row) => (
+                  <tr key={`${label}-${row.area_code}`}>
+                    <td>{label}</td>
+                    <th scope="row" className="name-cell">{row.area}</th>
+                    <td className="num">{formatNumber(row.trusts_with_catchment)}</td>
+                    <td className="num">{formatNumber(row.practices)}</td>
+                    <td className="num">{formatNumber(row.list_size)}</td>
+                    <td className="num">{row.resident_population ? formatNumber(row.resident_population) : '—'}</td>
+                    <td className="num">{row.list_per_1000_residents == null ? '—' : formatNumber(row.list_per_1000_residents)}</td>
+                  </tr>
+                )),
+              )}
+            </tbody>
+          </table>
+        </div>
+        <div className="csv-action">
+          <CsvButton
+            filename="gp-list-icb-region-rollups"
+            headers={['Area type', 'Area code', 'Area', 'Trusts with catchment', 'GP practices', 'Registered patients', 'Resident population', 'List per 1,000 residents (context)']}
+            rows={([
+              { label: 'ICB', rows: data.rollups?.icb ?? [] },
+              { label: 'Region', rows: data.rollups?.region ?? [] },
+            ] as const).flatMap(({ label, rows }) =>
+              rows.map((row) => [
+                label,
+                row.area_code,
+                row.area,
+                row.trusts_with_catchment,
+                row.practices,
+                row.list_size,
+                row.resident_population || '',
+                row.list_per_1000_residents ?? '',
+              ]),
+            )}
+            meta={{
+              source: 'Atlas calculation from NHS England GP registered lists and OHID core-catchment populations',
+              period: `${data.meta.extract_date} snapshot`,
+              note: data.meta.resident_population_note,
             }}
           />
         </div>
@@ -812,6 +1077,7 @@ export function GpListSizesPage() {
           · snapshot {data.meta.extract_date} · published {data.meta.publication} · fetched {data.meta.fetched} ·{' '}
           {data.meta.licence}.
         </p>
+        <RevisionNote note={data.meta.revision?.note} />
       </section>
     </div>
   );
@@ -860,6 +1126,9 @@ export function DeprivationPage() {
         return item.name.toLowerCase().includes(needle) || item.code.toLowerCase().includes(needle);
       }).length
     : data.msoas.length;
+  const centroids = data.centroids ?? {};
+  const bounds = data.meta.map_bounds;
+  const deciles = Object.fromEntries(data.msoas.map((item) => [item.code, item.decile]));
 
   return (
     <div className="container page gap-page">
@@ -899,6 +1168,38 @@ export function DeprivationPage() {
       <p className="gap-note">
         <b>This is a derived MSOA figure, not an official MSOA release.</b> {data.meta.caveat}
       </p>
+
+      <section className="chart-block" aria-label="MSOA deprivation map">
+        <div className="chart-title">
+          <h2 className="label">Where the most deprived MSOAs are</h2>
+          <span className="fine">
+            {formatNumber(Object.keys(centroids).length)} MSOAs · ONS population-weighted centroids · not a base map
+          </span>
+        </div>
+        {bounds && Object.keys(centroids).length > 0 ? (
+          <>
+            <MsoaCentroidMap centroids={centroids} bounds={bounds} deciles={deciles} />
+            <p className="fine">
+              Each point is an MSOA at its ONS population-weighted centroid; darker blue marks a more
+              deprived decile. Points are not provider locations and the map is not a boundary map. It is a
+              visual aid: the score is a derived area measure, not a judgement about the people who live
+              there. {data.meta.centroid_note}
+            </p>
+            <p className="fine">
+              Centroid source:{' '}
+              <a href={data.meta.centroid_url} target="_blank" rel="noreferrer">
+                {data.meta.centroid_source}
+              </a>{' '}
+              · OGL v3.0 · SHA-256 <span className="mono">{String((data.meta as Record<string, unknown>).centroid_sha256 ?? '')}</span>.
+            </p>
+          </>
+        ) : (
+          <p className="fine">
+            Centroid coordinates are not held in this build, so the map is not drawn. The tables below
+            still show every MSOA.
+          </p>
+        )}
+      </section>
 
       <section className="chart-block" aria-label="MSOA deprivation method">
         <div className="chart-title">
@@ -956,6 +1257,25 @@ export function DeprivationPage() {
               ))}
             </tbody>
           </table>
+        </div>
+        <div className="csv-action">
+          <CsvButton
+            filename="msoa-imd-2025-top-ten-derived"
+            headers={['MSOA 2021 code', 'MSOA name', 'IMD score (derived)', 'Rank', 'Decile', 'Population']}
+            rows={defaultTop.map((item) => [
+              item.code,
+              item.name,
+              item.score.toFixed(3),
+              item.rank,
+              item.decile,
+              item.population,
+            ])}
+            meta={{
+              source: data.meta.source,
+              period: data.meta.period,
+              note: `${data.meta.caveat} Rank is the derived table rank, not a ranking of people or provider quality.`,
+            }}
+          />
         </div>
       </section>
 
@@ -1043,6 +1363,7 @@ export function DeprivationPage() {
           {formatNumber(summary.providers_total)}. See the <Link to="/coverage">Coverage page</Link> for
           the full postcode and rating counts.
         </p>
+        <RevisionNote note={data.meta.revision?.note} />
       </section>
     </div>
   );
@@ -1214,6 +1535,80 @@ export function DsptPage() {
         />
       </div>
 
+      <section className="chart-block" aria-label="DSPT ICB and region rollups">
+        <div className="chart-title">
+          <h2 className="label">ICB and region rollups</h2>
+          <span className="fine">Atlas counts of atlas-listed NHS trusts · 2025-26 publication status · not a rating</span>
+        </div>
+        <p className="fine">{data.meta.rollup_note}</p>
+        <div className="table-wrap gap-scroll" tabIndex={0}>
+          <table className="results-table">
+            <caption className="fine">
+              Atlas-listed NHS trusts grouped by atlas ICB and region. A trust with only an older-year DSPT
+              status is counted separately from 2025-26.
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Area type</th>
+                <th scope="col">Area</th>
+                <th scope="col">Trusts in atlas</th>
+                <th scope="col">With a DSPT row</th>
+                <th scope="col">Published 2025-26</th>
+                <th scope="col">Older year or other</th>
+                <th scope="col">No DSPT row</th>
+                <th scope="col">2025-26 share</th>
+              </tr>
+            </thead>
+            <tbody>
+              {([
+                { label: 'ICB', rows: data.rollups?.icb ?? [] },
+                { label: 'Region', rows: data.rollups?.region ?? [] },
+              ] as const).flatMap(({ label, rows }) =>
+                rows.map((row) => (
+                  <tr key={`${label}-${row.area_code}`}>
+                    <td>{label}</td>
+                    <th scope="row" className="name-cell">{row.area}</th>
+                    <td className="num">{formatNumber(row.trusts_total)}</td>
+                    <td className="num">{formatNumber(row.trusts_with_dspt_row)}</td>
+                    <td className="num">{formatNumber(row.published_2025_26)}</td>
+                    <td className="num">{formatNumber(row.older_year_or_other)}</td>
+                    <td className="num">{formatNumber(row.no_dspt_row)}</td>
+                    <td className="num">{row.published_2025_26_pct == null ? '—' : `${row.published_2025_26_pct.toFixed(1)}%`}</td>
+                  </tr>
+                )),
+              )}
+            </tbody>
+          </table>
+        </div>
+        <div className="csv-action">
+          <CsvButton
+            filename="dspt-icb-region-rollups"
+            headers={['Area type', 'Area code', 'Area', 'Trusts in atlas', 'With a DSPT row', 'Published 2025-26', 'Older year or other', 'No DSPT row', '2025-26 share %']}
+            rows={([
+              { label: 'ICB', rows: data.rollups?.icb ?? [] },
+              { label: 'Region', rows: data.rollups?.region ?? [] },
+            ] as const).flatMap(({ label, rows }) =>
+              rows.map((row) => [
+                label,
+                row.area_code,
+                row.area,
+                row.trusts_total,
+                row.trusts_with_dspt_row,
+                row.published_2025_26,
+                row.older_year_or_other,
+                row.no_dspt_row,
+                row.published_2025_26_pct ?? '',
+              ]),
+            )}
+            meta={{
+              source: 'Atlas calculation from the NHS England DSPT organisation export and atlas trust list',
+              period: `Fetched ${data.meta.fetched}; 2025-26 assessment year counted separately`,
+              note: data.meta.rollup_note,
+            }}
+          />
+        </div>
+      </section>
+
       <section className="coverage-catchment" aria-label="DSPT source">
         <h2 className="label">Source and method</h2>
         <p className="fine">
@@ -1233,6 +1628,7 @@ export function DsptPage() {
           some rows carry an older assessment year. The atlas shows every row as published and does not turn
           an older year into a current pass or fail. A trust with no row is shown as “No DSPT row”, not as a failure.
         </p>
+        <RevisionNote note={data.meta.revision?.note} />
       </section>
     </div>
   );

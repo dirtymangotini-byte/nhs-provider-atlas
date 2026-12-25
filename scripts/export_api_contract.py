@@ -412,6 +412,69 @@ def build_openapi() -> dict[str, Any]:
                 },
             }
         },
+        "/data/site-outcomes.json": {
+            "get": {
+                "summary": "SHMI site-level outcomes",
+                "description": "SHMI values and bands for hospital sites, with source, period and suppression notes.",
+                "responses": {"200": json_response("The site-outcomes gap extract.")},
+            }
+        },
+        "/data/rtt.json": {
+            "get": {
+                "summary": "Referral to treatment waiting times",
+                "description": "National and trust median wait series, peer medians, ICB and region rollups and the full-file duplicate check.",
+                "responses": {"200": json_response("The RTT gap extract.")},
+            }
+        },
+        "/data/msoa-imd.json": {
+            "get": {
+                "summary": "Derived MSOA deprivation",
+                "description": "Derived MSOA 2021 IMD scores, deciles and ONS population-weighted centroids for the map.",
+                "responses": {"200": json_response("The MSOA deprivation gap extract.")},
+            }
+        },
+        "/data/gp-list-sizes.json": {
+            "get": {
+                "summary": "GP registered list sizes",
+                "description": "Practice registered lists, core-catchment sums, resident-population context and ICB and region rollups.",
+                "responses": {"200": json_response("The GP list-size gap extract.")},
+            }
+        },
+        "/data/chppd.json": {
+            "get": {
+                "summary": "Care hours per patient day",
+                "description": "Trust-level CHPPD values, provider-type peer medians and ICB and region rollups.",
+                "responses": {"200": json_response("The CHPPD gap extract.")},
+            }
+        },
+        "/data/care-home-staffing.json": {
+            "get": {
+                "summary": "Care-home workforce staffing",
+                "description": "Regional and England filled posts, vacant posts and vacancy rate for CQC care homes.",
+                "responses": {"200": json_response("The care-home staffing gap extract.")},
+            }
+        },
+        "/data/care-home-beds.json": {
+            "get": {
+                "summary": "Care-home registered beds",
+                "description": "Registered bed counts keyed by CQC location ID, for provider pages.",
+                "responses": {"200": json_response("The care-home beds gap extract.")},
+            }
+        },
+        "/data/dspt.json": {
+            "get": {
+                "summary": "DSPT security status",
+                "description": "Published DSPT status for NHS trusts and ICBs, plus atlas ICB and region rollups.",
+                "responses": {"200": json_response("The DSPT gap extract.")},
+            }
+        },
+        "/data/gap-freshness.json": {
+            "get": {
+                "summary": "Gap extract freshness",
+                "description": "Expected next date, stale flag and release rule for each public-gap extract.",
+                "responses": {"200": json_response("The gap freshness payload.")},
+            }
+        },
         "/api/metrics.json": {
             "get": {
                 "summary": "Metric dictionary",

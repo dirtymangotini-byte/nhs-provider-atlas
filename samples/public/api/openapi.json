@@ -191,6 +191,63 @@
         "summary": "National at-a-glance series"
       }
     },
+    "/data/care-home-beds.json": {
+      "get": {
+        "description": "Registered bed counts keyed by CQC location ID, for provider pages.",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object"
+                }
+              }
+            },
+            "description": "The care-home beds gap extract."
+          }
+        },
+        "summary": "Care-home registered beds"
+      }
+    },
+    "/data/care-home-staffing.json": {
+      "get": {
+        "description": "Regional and England filled posts, vacant posts and vacancy rate for CQC care homes.",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object"
+                }
+              }
+            },
+            "description": "The care-home staffing gap extract."
+          }
+        },
+        "summary": "Care-home workforce staffing"
+      }
+    },
+    "/data/chppd.json": {
+      "get": {
+        "description": "Trust-level CHPPD values, provider-type peer medians and ICB and region rollups.",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object"
+                }
+              }
+            },
+            "description": "The CHPPD gap extract."
+          }
+        },
+        "summary": "Care hours per patient day"
+      }
+    },
     "/data/coverage.json": {
       "get": {
         "description": "Provider counts by type, sector and CQC rating.",
@@ -208,6 +265,63 @@
           }
         },
         "summary": "Provider coverage"
+      }
+    },
+    "/data/dspt.json": {
+      "get": {
+        "description": "Published DSPT status for NHS trusts and ICBs, plus atlas ICB and region rollups.",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object"
+                }
+              }
+            },
+            "description": "The DSPT gap extract."
+          }
+        },
+        "summary": "DSPT security status"
+      }
+    },
+    "/data/gap-freshness.json": {
+      "get": {
+        "description": "Expected next date, stale flag and release rule for each public-gap extract.",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object"
+                }
+              }
+            },
+            "description": "The gap freshness payload."
+          }
+        },
+        "summary": "Gap extract freshness"
+      }
+    },
+    "/data/gp-list-sizes.json": {
+      "get": {
+        "description": "Practice registered lists, core-catchment sums, resident-population context and ICB and region rollups.",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object"
+                }
+              }
+            },
+            "description": "The GP list-size gap extract."
+          }
+        },
+        "summary": "GP registered list sizes"
       }
     },
     "/data/index.json": {
@@ -246,6 +360,63 @@
           }
         },
         "summary": "Governance manifest"
+      }
+    },
+    "/data/msoa-imd.json": {
+      "get": {
+        "description": "Derived MSOA 2021 IMD scores, deciles and ONS population-weighted centroids for the map.",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object"
+                }
+              }
+            },
+            "description": "The MSOA deprivation gap extract."
+          }
+        },
+        "summary": "Derived MSOA deprivation"
+      }
+    },
+    "/data/rtt.json": {
+      "get": {
+        "description": "National and trust median wait series, peer medians, ICB and region rollups and the full-file duplicate check.",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object"
+                }
+              }
+            },
+            "description": "The RTT gap extract."
+          }
+        },
+        "summary": "Referral to treatment waiting times"
+      }
+    },
+    "/data/site-outcomes.json": {
+      "get": {
+        "description": "SHMI values and bands for hospital sites, with source, period and suppression notes.",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object"
+                }
+              }
+            },
+            "description": "The site-outcomes gap extract."
+          }
+        },
+        "summary": "SHMI site-level outcomes"
       }
     },
     "/data/sources.json": {

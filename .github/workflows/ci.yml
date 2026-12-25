@@ -25,6 +25,11 @@ jobs:
       - name: Tests
         run: python -m pytest
 
+      - name: Check gap source files and freshness
+        run: |
+          python scripts/check_gap_sources.py
+          python scripts/check_freshness.py
+
       - name: Source shape smoke test on committed samples
         run: python scripts/fetch_sources.py --samples
 

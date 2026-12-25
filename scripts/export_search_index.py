@@ -102,6 +102,32 @@ def build_index(public_dir: Path | None = None) -> dict[str, Any]:
         if row.get("id") and row.get("label")
     ]
 
+    gap_metrics = [
+        ["gap.shmi_site_value", "SHMI site-level mortality ratio", "ratio", "/site-outcomes", "Site outcomes"],
+        ["gap.shmi_site_band", "SHMI site-level banding", "band (1-3)", "/site-outcomes", "Site outcomes"],
+        ["gap.rtt_national_median_weeks", "RTT national median wait", "weeks", "/waiting-times", "Waiting times"],
+        ["gap.rtt_national_p92_weeks", "RTT national 92nd percentile wait", "weeks", "/waiting-times", "Waiting times"],
+        ["gap.rtt_trust_median_weeks", "RTT trust median wait", "weeks", "/waiting-times", "Waiting times"],
+        ["gap.rtt_trust_p92_weeks", "RTT trust 92nd percentile wait", "weeks", "/waiting-times", "Waiting times"],
+        ["gap.rtt_peer_median_weeks", "RTT peer median wait by provider type", "weeks", "/waiting-times", "Waiting times"],
+        ["gap.rtt_icb_region_median_weeks", "RTT ICB and region median of trust medians", "weeks", "/waiting-times", "Waiting times"],
+        ["gap.rtt_duplicate_rate_pct", "RTT full CSV exact duplicate rate", "%", "/waiting-times", "Waiting times"],
+        ["gap.rtt_natural_key_duplicate_rate_pct", "RTT full CSV natural-key duplicate rate", "%", "/waiting-times", "Waiting times"],
+        ["gap.gp_practice_registered_list", "GP practice registered list size", "patients", "/gp-list-sizes", "GP registered list sizes"],
+        ["gap.gp_catchment_registered_list", "GP registered patients in core catchment", "patients", "/gp-list-sizes", "GP registered list sizes"],
+        ["gap.gp_catchment_practices", "GP practices in core catchment", "practices", "/gp-list-sizes", "GP registered list sizes"],
+        ["gap.gp_catchment_list_per_1000_residents", "GP registered list per 1,000 core-catchment residents", "per 1,000 residents", "/gp-list-sizes", "GP registered list sizes"],
+        ["gap.msoa_imd_score", "Derived MSOA 2021 Index of Multiple Deprivation score", "IMD score", "/deprivation", "Deprivation (MSOA)"],
+        ["gap.chppd_overall", "Care hours per patient day (CHPPD), overall", "hours per patient day", "/workforce", "Workforce"],
+        ["gap.chppd_peer_median_overall", "CHPPD peer median overall by provider type", "hours per patient day", "/workforce", "Workforce"],
+        ["gap.chppd_icb_region_median_overall", "CHPPD ICB and region median of trust values", "hours per patient day", "/workforce", "Workforce"],
+        ["gap.care_home_staffing_vacancy_rate", "Care-home workforce vacancy rate", "%", "/capacity", "Capacity"],
+        ["gap.care_home_staffing_filled_posts", "Care-home workforce filled posts", "posts", "/capacity", "Capacity"],
+        ["gap.care_home_registered_beds", "Care-home registered beds", "registered beds", "/capacity", "Capacity"],
+        ["gap.dspt_published_status", "DSPT published status", "status text", "/dspt", "DSPT security status"],
+        ["gap.dspt_icb_region_published_pct", "DSPT 2025-26 published status share by ICB or region", "%", "/dspt", "DSPT security status"],
+    ]
+
     raw_datasets = overview.get("datasets") or []
     source_labels, source_pos = _unique(
         [str(row.get("source_label") or row.get("source") or "") for row in raw_datasets]
@@ -131,6 +157,7 @@ def build_index(public_dir: Path | None = None) -> dict[str, Any]:
             "coverage": len(coverage),
             "providerMetrics": len(provider_metrics),
             "datasets": len(datasets),
+            "gapMetrics": len(gap_metrics),
         },
         "note": (
             "Names and labels only. Value figures, sources and periods stay on the pages "
@@ -143,6 +170,7 @@ def build_index(public_dir: Path | None = None) -> dict[str, Any]:
         "curated": curated,
         "coverage": coverage,
         "providerMetrics": provider_metrics,
+        "gapMetrics": gap_metrics,
         "datasets": datasets,
     }
 
@@ -161,7 +189,7 @@ def main() -> int:
         encoding="utf-8",
     )
     counts = payload["counts"]
-    total = counts["trusts"] + counts["curated"] + counts["coverage"] + counts["providerMetrics"] + counts["datasets"]
+    total = counts["trusts"] + counts["curated"] + counts["coverage"] + counts["providerMetrics"] + counts.get("gapMetrics", 0) + counts["datasets"]
     print(
         f"wrote {target}  {target.stat().st_size / 1024:.0f} KB  "
         f"{total:,} entries  (trusts {counts['trusts']}, measures "

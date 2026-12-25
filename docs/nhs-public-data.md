@@ -322,6 +322,41 @@ adds CHPPD and Capacity adds regional care-home staffing.
   appear on the Data gaps page as unverified, not built. Annual accounts agency
   share remains the separate curated figure it was before.
 
+## Gap follow-up sources and contract (v1.32.0)
+
+- **Contract and manifest:** `scripts/export_manifest.py` adds 23 `gap.*`
+  measure definitions from the gap metadata to `manifest.json`, and
+  `scripts/export_api_contract.py` adds nine gap paths (eight extracts plus
+  `gap-freshness.json`) to `openapi.json`. The metric dictionary reads the
+  manifest, so the same rows appear in `api/metrics.json`. Gap files are already
+  checksummed by the manifest file walker; the API files are added on the second
+  manifest pass.
+- **RTT extra sources:** ONS `MSOA_December_2021_EW_PWC_V2` population-weighted
+  centroid CSV (7,264 rows; all 6,856 atlas MSOAs matched) is the only map
+  source. It supplies x/y positions, not a base map. Centroid URL, file name and
+  SHA-256 are in `msoa-imd.json` meta.
+- **GP resident context:** core-catchment resident population is reused from
+  `capacity.json` (OHID core-catchment counts) for the same trust code. The
+  ratio is context only; it is not a patient-level join and not an official
+  registered-list rate.
+- **ICB and region rollups:** RTT and CHPPD rollups are the median of latest
+  published trust values; GP rollups sum core-catchment registered lists and
+  resident populations; DSPT rollups count atlas-listed trusts with a 2025-26
+  status separate from older years or no row. All are atlas calculations from
+  trust metadata in `index.json`, not official area statistics.
+- **Freshness and monitor:** `gap-freshness.json` holds eight rows with latest
+  period, estimated next date, release rule, source link and note.
+  `scripts/check_gap_sources.py` validates shape, metadata, centroids, rollups
+  and RTT duplicate arithmetic; `scripts/check_freshness.py` also reads the gap
+  freshness file. `.github/workflows/gap-monitor.yml` runs monthly and on
+  demand. Neither downloads fresh sources.
+- **Search:** `search-index.json` adds a `gapMetrics` list of 23 names, units,
+  page routes and page labels; no values are copied.
+- **Human-only follow-ups:** `docs/manual-accessibility-checklist.md`,
+  `docs/user-testing-guide.md` and `docs/data-watchlist.md` cover the manual
+  review, phone user testing and three not-built gaps. They are not completed by
+  the agent and are not claimed as done.
+
 ## Tests
 
 ```bash

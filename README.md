@@ -122,6 +122,45 @@ it. The gap pages and trust/provider cards use the same static JSON files.
     calculation, not an official England figure and not a quality rating. See
     `#/workforce`.
 
+### Gap follow-up in v1.32.0
+
+- **API contract, manifest, dictionary:** `/data/site-outcomes.json`,
+  `/data/rtt.json`, `/data/msoa-imd.json`, `/data/gp-list-sizes.json`,
+  `/data/chppd.json`, `/data/care-home-staffing.json`,
+  `/data/care-home-beds.json`, `/data/dspt.json` and
+  `/data/gap-freshness.json` are paths in `/api/openapi.json`. The eight gap
+  files are in the governance manifest, and their 23 measures are in the
+  manifest and `/api/metrics.json` with numerator, denominator, period, source,
+  caveat and file link.
+- **CSV everywhere:** every table on the gap pages, the trust Published extracts
+  RTT series, the care-home staffing table and the CHPPD and rollup tables has
+  a download button. Each CSV carries source, period and note.
+- **Peer context and rollups:** RTT and CHPPD show peer medians by atlas
+  provider type. RTT, CHPPD, GP lists and DSPT show ICB and region rollups,
+  labelled as atlas calculations and not official area statistics. GP core
+  catchments now show the OHID core-catchment resident population beside the
+  registered list, with the per-1,000 figure marked as rough context only.
+- **MSOA map:** a point map of 6,856 MSOAs at their published ONS
+  population-weighted centroids, coloured by derived decile, with a text legend,
+  a written description and the same figures in tables. No base map and no
+  provider overlay; no coordinate is invented.
+- **Search, freshness, source health and monitoring:** gap measures appear in
+  search, gap extracts have a freshness table with release rules, source health
+  shows the current/overdue count, and `.github/workflows/gap-monitor.yml` runs
+  `scripts/check_gap_sources.py` and `scripts/check_freshness.py` monthly. The
+  monitor is offline: a new source month still needs a raw refresh and rebuild.
+  The RTT duplicate rate is checked arithmetically each run, not only once.
+- **Guardrails and history:** gap files carry revision notes and no-ranking
+  caveats; derived, suppressed and self-assessment values stay labelled and are
+  never shown as zero or a ranking.
+- **Not built, still watched:** the monthly trust finance return, trust-level
+  bank spend and provider-level care-home staffing stay unverified, not built.
+  See `docs/data-watchlist.md` for official sources and build conditions.
+- **Human work still open:** `docs/manual-accessibility-checklist.md` and
+  `docs/user-testing-guide.md` are prepared but no person has done the
+  screen-reader review or real phone-user testing yet. Report those as open, not
+  done.
+
 ### Scope and the address bar
 
 The site opens on a hub with three doors: the national picture, an area, or a
@@ -490,7 +529,10 @@ builds and deploys `web/dist` on push to `main`
   screens, forced-colours emulation on 21 main screens, and reduced motion. A
   person using NVDA or VoiceOver has not done a screen-reader walkthrough, and a
   human Windows High Contrast review has not been done. Read
-  `docs/accessibility-audit.md`.
+  `docs/accessibility-audit.md` and the open `docs/manual-accessibility-checklist.md`.
+  Real phone-user testing has not been run; the task guide is
+  `docs/user-testing-guide.md`. The three not-built gaps are watched in
+  `docs/data-watchlist.md`.
 
 ## What this is and is not
 

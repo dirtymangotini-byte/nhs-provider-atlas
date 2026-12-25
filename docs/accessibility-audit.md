@@ -2,7 +2,7 @@
 
 ## Scope
 
-This record covers the NHS Provider Atlas static site at the current build (v1.31.0, 24 December 2026). It records automated evidence and the manual protocol that is still open. It is not a conformance certificate.
+This record covers the NHS Provider Atlas static site at the current build (v1.32.0, 25 December 2026). It records automated evidence and the manual protocol that is still open. It is not a conformance certificate.
 
 ## Automated method
 
@@ -22,6 +22,17 @@ This record covers the NHS Provider Atlas static site at the current build (v1.3
 - **Keyboard walk through the Data door:** starting at `/data` at 390 × 844, the Tab order reached the skip link and every task tile (`Find my provider`, `Compare providers`, `One metric across every provider`), with a visible focus ring at each step. Shift+Tab returned to `Compare providers`; Enter opened `/data/compare`; Tab reached the provider search, typing `Manchester` showed provider checkboxes, Tab reached the first checkbox, and Space added it (`Selected providers (1 of 8)`). A person has not done a full keyboard walkthrough of every page.
 - **Layout at 200% zoom:** at 640 × 360 CSS pixels (the viewport at 200% zoom on a 1280 × 720 screen), all 21 main screens had no page-level horizontal scroll (overflow at most 1px). The five new data pages are included. Real browser zoom and clipped text were not checked by hand.
 - **High contrast:** with Chromium forced-colours emulation active at 390 × 844, all 21 main screens kept a visible main heading, and primary links and controls stayed visible. The skip-link and NOF filter-button focus outlines remained visible in forced colours. Windows High Contrast and a manual contrast review were not done; axe checks normal-mode contrast separately.
+
+## v1.32.0 additions
+
+The follow-up release adds new tables (RTT recent months, RTT peer columns,
+ICB and region rollups, GP resident-population context, top-ten MSOA CSV, DSPT
+rollups, care-home staffing CSV, CHPPD peer columns and rollups) and an SVG
+point map of MSOA centroids. The map has a title, description, text legend and
+the same figures in tables; it does not rely on colour alone. All new tables
+have CSV buttons. The automated axe, reflow and accessibility-tree checks must
+be re-run on this build. The detailed human route list is now
+`docs/manual-accessibility-checklist.md` and remains open.
 
 ## Manual protocol
 

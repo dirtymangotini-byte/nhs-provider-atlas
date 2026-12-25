@@ -27,6 +27,7 @@ def test_search_index_matches_committed_sources() -> None:
     assert counts["coverage"] == len(sources["measures"]) == 46
     assert counts["providerMetrics"] == len(provider["metrics"])
     assert counts["datasets"] == len(overview["datasets"]) == 5826
+    assert counts["gapMetrics"] == len(payload["gapMetrics"]) == 23
     assert len(payload["trusts"]) == counts["trusts"]
     assert len(payload["curated"]) == counts["curated"]
     assert len(payload["coverage"]) == counts["coverage"]
@@ -55,6 +56,8 @@ def test_search_index_rows_are_compact_and_linkable() -> None:
     assert all(0 <= row[2] < table_count for row in payload["providerMetrics"])
     assert any("LEFT_DEPARTMENT_TOTAL" in row[1] for row in payload["providerMetrics"])
 
+    assert all(len(row) == 5 for row in payload["gapMetrics"])
+    assert any(row[0] == "gap.rtt_trust_median_weeks" and row[3] == "/waiting-times" for row in payload["gapMetrics"])
     assert all(len(row) == 6 for row in payload["datasets"])
     assert all(0 <= row[0] < len(payload["sources"]) for row in payload["datasets"])
     assert all(0 <= row[1] < len(payload["areas"]) for row in payload["datasets"])

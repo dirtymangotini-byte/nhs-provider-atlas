@@ -7,6 +7,7 @@ import {
   fetchRttWaits,
   fetchSiteOutcomes,
 } from '../api/client';
+import { CsvButton } from './CsvButton';
 import { formatNumber } from '../lib/format';
 
 function num(value: number | null | undefined, digits = 1): string {
@@ -87,6 +88,12 @@ export function TrustGapPanels({ code }: { code: string }) {
                 {rttRow.latest.waiting_list === null ? '—' : formatNumber(rttRow.latest.waiting_list)} ·{' '}
                 {rttRow.latest.within_18_pct === null ? '—' : `${rttRow.latest.within_18_pct.toFixed(1)}%`} within 18 weeks
               </p>
+              <p className="fine">
+                {rttRow.provider_type_label ?? 'Provider type not matched'} peer median:{' '}
+                {rttRow.peer_median_weeks == null ? '—' : `${num(rttRow.peer_median_weeks, 1)} weeks`} across{' '}
+                {rttRow.peer_trusts ?? '—'} trusts of the same atlas type. Peer median is an atlas calculation,
+                includes this trust, and is not a ranking.
+              </p>
               {rttRow.series.length > 1 && (
                 <div className="table-wrap" tabIndex={0}>
                   <table className="results-table">
@@ -108,6 +115,26 @@ export function TrustGapPanels({ code }: { code: string }) {
                       ))}
                     </tbody>
                   </table>
+                </div>
+              )}
+              {rttRow.series.length > 0 && (
+                <div className="csv-action">
+                  <CsvButton
+                    filename={`rtt-trust-series-${rttRow.code}`}
+                    headers={['Month', 'Median wait (weeks)', '92nd percentile (weeks)', 'Waiting list', 'Within 18 weeks %']}
+                    rows={rttRow.series.map((point) => [
+                      point.month,
+                      point.median_weeks,
+                      point.p92_weeks ?? '',
+                      point.waiting_list ?? '',
+                      point.within_18_pct ?? '',
+                    ])}
+                    meta={{
+                      source: rtt.data?.meta.source ?? 'NHS England RTT waiting times',
+                      period: `${rttRow.series[0].month} to ${rttRow.series[rttRow.series.length - 1].month}`,
+                      note: 'Published monthly median wait for this trust. Trust figures are not ranked.',
+                    }}
+                  />
                 </div>
               )}
             </>
@@ -156,11 +183,18 @@ export function TrustGapPanels({ code }: { code: string }) {
             </span>
           </div>
           {chppdRow?.overall != null ? (
-            <p className="fine">
-              {chppd.data?.meta.period} · registered nurses and midwives {num(chppdRow.registered_nurses_midwives, 2)} ·
-              healthcare support workers {num(chppdRow.healthcare_support_workers, 2)} · total AHPs{' '}
-              {num(chppdRow.total_ahps, 2)}. CHPPD overall is care hours per patient day on inpatient wards.
-            </p>
+            <>
+              <p className="fine">
+                {chppd.data?.meta.period} · registered nurses and midwives {num(chppdRow.registered_nurses_midwives, 2)} ·
+                healthcare support workers {num(chppdRow.healthcare_support_workers, 2)} · total AHPs{' '}
+                {num(chppdRow.total_ahps, 2)}. CHPPD overall is care hours per patient day on inpatient wards.
+              </p>
+              <p className="fine">
+                {chppdRow.provider_type_label ?? 'Provider type not matched'} peer median:{' '}
+                {num(chppdRow.peer_median_overall, 2)} hours across {chppdRow.peer_trusts ?? '—'} trusts of the same
+                atlas type. This is an atlas calculation, not a ranking or quality rating.
+              </p>
+            </>
           ) : (
             <p className="fine">
               No CHPPD row for this trust in the {chppd.data?.meta.period ?? 'latest'} trust-level workbook. This
@@ -208,6 +242,14 @@ export function TrustGapPanels({ code }: { code: string }) {
               {formatNumber(gpRow.practices)} GP practices with a postcode in this trust&apos;s core MSOAs,
               with {formatNumber(gpRow.list_size)} patients registered at those practices. This is a registered
               list, not the resident population of the catchment.
+              {gpRow.resident_population != null && (
+                <>
+                  {' '}OHID core-catchment resident population: {formatNumber(gpRow.resident_population)};{' '}
+                  {gpRow.list_per_1000_residents == null
+                    ? 'per-1,000 context not available.'
+                    : `${gpRow.list_per_1000_residents.toFixed(1)} registered patients per 1,000 residents (rough context only, not an official rate).`}
+                </>
+              )}
             </p>
           ) : (
             <p className="fine">

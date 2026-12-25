@@ -1580,6 +1580,13 @@ export type FreshnessRow = {
   source_url: string;
 };
 
+export type GapFreshnessPayload = {
+  schema: string;
+  generated: string;
+  note: string;
+  rows: (FreshnessRow & { file?: string; note?: string })[];
+};
+
 export type Districts = {
   districts: Record<string, [number, number]>;
 };
@@ -2958,6 +2965,7 @@ export type SearchIndex = {
     coverage: number;
     providerMetrics: number;
     datasets: number;
+    gapMetrics?: number;
   };
   note: string;
   sources: string[];
@@ -2967,6 +2975,7 @@ export type SearchIndex = {
   curated: [string, string, string, string][];
   coverage: [string, string, string, string][];
   providerMetrics: [string, string, number, string][];
+  gapMetrics?: [string, string, string, string, string][];
   datasets: [number, number, string, string, string, number][];
 };
 
@@ -3003,6 +3012,8 @@ export type SiteOutcomesPayload = {
     licence: string;
     method: string;
     suppressed_note: string;
+    not_ranked?: boolean;
+    revision?: { note?: string };
     counts: Record<string, number>;
   };
   band_labels: Record<string, string>;
@@ -3031,6 +3042,21 @@ export type RttProvider = {
   region_code: string | null;
   series: RttTrustPoint[];
   latest: RttTrustPoint | null;
+  provider_type?: string | null;
+  provider_type_label?: string;
+  region?: string | null;
+  icb?: string | null;
+  icb_name?: string | null;
+  peer_median_weeks?: number | null;
+  peer_trusts?: number;
+};
+
+export type RttRollup = {
+  area_code: string;
+  area: string;
+  trusts_total: number;
+  trusts_with_value: number;
+  median: number | null;
 };
 
 export type RttPayload = {
@@ -3048,6 +3074,8 @@ export type RttPayload = {
     method: Record<string, string>;
     validation: Record<string, string | number | boolean>;
     counts: Record<string, number | string>;
+    peer_medians_by_type?: Record<string, { value: number; trusts: number }>;
+    revision?: { note?: string; trust_series_months?: number; national_series_months?: number };
   };
   quality: {
     source: string;
@@ -3066,6 +3094,7 @@ export type RttPayload = {
   };
   national: RttNationalPoint[];
   providers: RttProvider[];
+  rollups?: { icb: RttRollup[]; region: RttRollup[] };
 };
 
 export type GpListPractice = {
@@ -3083,6 +3112,24 @@ export type GpListCatchment = {
   trust_name: string;
   practices: number;
   list_size: number;
+  provider_type?: string | null;
+  provider_type_label?: string;
+  region?: string | null;
+  icb?: string | null;
+  icb_name?: string | null;
+  resident_population?: number | null;
+  list_per_1000_residents?: number | null;
+};
+
+export type GpRollup = {
+  area_code: string;
+  area: string;
+  trusts_with_catchment: number;
+  practices: number;
+  list_size: number;
+  resident_population: number;
+  trusts_with_population: number;
+  list_per_1000_residents: number | null;
 };
 
 export type GpListSizesPayload = {
@@ -3096,10 +3143,13 @@ export type GpListSizesPayload = {
     licence: string;
     method: string;
     caveat: string;
+    resident_population_note?: string;
+    revision?: { note?: string };
     summary: Record<string, number>;
   };
   practices: GpListPractice[];
   catchments: GpListCatchment[];
+  rollups?: { icb: GpRollup[]; region: GpRollup[] };
 };
 
 export type ChppdTrust = {
@@ -3113,6 +3163,13 @@ export type ChppdTrust = {
   total_ahps: number | null;
   registered_ahps: number | null;
   atlas_trust: boolean;
+  provider_type?: string | null;
+  provider_type_label?: string;
+  region?: string | null;
+  icb?: string | null;
+  icb_name?: string | null;
+  peer_median_overall?: number | null;
+  peer_trusts?: number;
 };
 
 export type ChppdPayload = {
@@ -3126,9 +3183,14 @@ export type ChppdPayload = {
     licence: string;
     method: string;
     caveat: string;
+    peer_median_note?: string;
+    rollup_note?: string;
+    revision?: { note?: string };
+    peer_medians_by_type?: Record<string, { value: number; trusts: number }>;
     summary: Record<string, number | null>;
   };
   trusts: ChppdTrust[];
+  rollups?: { icb: RttRollup[]; region: RttRollup[] };
 };
 
 export type CareHomeStaffingRow = {
@@ -3153,6 +3215,8 @@ export type CareHomeStaffingPayload = {
     sector_label: string;
     method: string;
     caveat: string;
+    not_ranked?: boolean;
+    revision?: { note?: string };
     summary: Record<string, unknown>;
   };
   areas: CareHomeStaffingRow[];
@@ -3182,6 +3246,22 @@ export type DsptOrganisation = {
   date_of_publication: string | null;
   atlas_match: boolean;
   organisation_url: string;
+  provider_type?: string | null;
+  provider_type_label?: string;
+  region?: string | null;
+  icb?: string | null;
+  icb_name?: string | null;
+};
+
+export type DsptRollup = {
+  area_code: string;
+  area: string;
+  trusts_total: number;
+  trusts_with_dspt_row: number;
+  published_2025_26: number;
+  older_year_or_other: number;
+  no_dspt_row: number;
+  published_2025_26_pct: number | null;
 };
 
 export type DsptPayload = {
@@ -3195,9 +3275,12 @@ export type DsptPayload = {
     licence: string;
     method: string;
     caveat: string;
+    rollup_note?: string;
+    revision?: { note?: string };
     summary: Record<string, unknown>;
   };
   organisations: DsptOrganisation[];
+  rollups?: { icb: DsptRollup[]; region: DsptRollup[] };
 };
 
 export type MsoaImdRow = {
@@ -3226,7 +3309,13 @@ export type MsoaImdPayload = {
     derived: boolean;
     method: string;
     caveat: string;
+    revision?: { note?: string };
+    centroid_source?: string;
+    centroid_url?: string;
+    centroid_note?: string;
+    map_bounds?: [number, number, number, number];
     summary: Record<string, number>;
   };
   msoas: MsoaImdRow[];
+  centroids?: Record<string, [number, number]>;
 };

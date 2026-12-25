@@ -15,6 +15,7 @@ import { SourceHealthPage } from './SourceHealthPage';
 vi.mock('../api/client', () => ({
   fetchSources: vi.fn(),
   fetchSiteIndex: vi.fn(),
+  fetchGapFreshness: vi.fn(),
 }));
 
 const sources: Sources = {

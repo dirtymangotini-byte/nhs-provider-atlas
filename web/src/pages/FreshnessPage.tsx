@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
-import { fetchSiteIndex } from '../api/client';
+import { fetchGapFreshness, fetchSiteIndex } from '../api/client';
 import type { FreshnessRow } from '../api/types';
 import { monthLabel } from '../lib/standards';
 import { APP_BUILD_DATE, APP_COMMIT, APP_VERSION, buildDateLabel } from '../lib/version';
@@ -41,6 +41,9 @@ function FreshnessTable({ rows }: { rows: FreshnessRow[] }) {
                 {row.label}
                 <span className="subline mono">{row.key}</span>
                 <span className="subline">{row.rule}</span>
+                {(row as FreshnessRow & { note?: string }).note && (
+                  <span className="subline">{(row as FreshnessRow & { note?: string }).note}</span>
+                )}
                 {row.source_url && (
                   <a className="fresh-source" href={row.source_url} target="_blank" rel="noreferrer">
                     Source ↗
@@ -48,7 +51,7 @@ function FreshnessTable({ rows }: { rows: FreshnessRow[] }) {
                 )}
               </td>
               <td className="fresh-latest">{monthLabel(row.latest)}</td>
-              <td className="fresh-optional">{row.months}</td>
+              <td className="fresh-optional">{row.months > 0 ? row.months : '—'}</td>
               <td className="fresh-optional">{row.cadence}</td>
               <td>
                 {monthLabel(row.expected_period)}
@@ -73,6 +76,12 @@ export function FreshnessPage() {
     queryKey: ['site-index'],
     queryFn: fetchSiteIndex,
     staleTime: Infinity,
+  });
+  const { data: gapFreshness } = useQuery({
+    queryKey: ['gap-freshness'],
+    queryFn: fetchGapFreshness,
+    staleTime: Infinity,
+    retry: false,
   });
 
   if (isPending) {
@@ -136,6 +145,30 @@ export function FreshnessPage() {
             NHS England statistics, Open Government Licence v3.0.
           </p>
         </>
+      )}
+
+      {gapFreshness && gapFreshness.rows.length > 0 && (
+        <section id="gap-extracts" aria-labelledby="gap-extracts-title">
+          <div className="chart-title">
+            <h2 className="label" id="gap-extracts-title">
+              Public-gap extracts
+            </h2>
+            <span className="fine">
+              {gapFreshness.rows.length} files · {gapFreshness.rows.filter((row) => row.stale).length} past the
+              estimated date
+            </span>
+          </div>
+          <p className="fine">
+            These extracts are separate from the indexed facts table above. The expected date is an
+            estimate from the stated release rule, not a promise from the publisher. {gapFreshness.note}
+          </p>
+          <FreshnessTable rows={gapFreshness.rows} />
+          <p className="fine fresh-note">
+            The RTT duplicate check and file-shape checks run monthly in the offline gap source
+            monitor. They check the committed extract; a new source month still needs a rebuild from
+            the raw source file.
+          </p>
+        </section>
       )}
     </div>
   );

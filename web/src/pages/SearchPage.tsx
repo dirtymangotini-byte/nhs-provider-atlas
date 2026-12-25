@@ -106,6 +106,18 @@ export function buildSearchGroups(index: SearchIndex): SearchResultGroups {
       searchText: [id, label, unit, dataset, 'nhs england measure'].join(' ').toLowerCase(),
     });
   }
+  for (const [id, label, unit, page, pageLabel] of index.gapMetrics ?? []) {
+    if (seenMeasures.has(id)) continue;
+    seenMeasures.add(id);
+    measures.push({
+      key: `measure:${id}`,
+      label,
+      col1: unit,
+      col2: [pageLabel, 'Gap extract'].filter(Boolean).join(' · '),
+      href: page,
+      searchText: [id, label, unit, page, pageLabel, 'gap extract'].join(' ').toLowerCase(),
+    });
+  }
   for (const [id, label, tableIndex, unit] of index.providerMetrics) {
     if (seenMeasures.has(id)) continue;
     seenMeasures.add(id);

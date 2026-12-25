@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom';
 import { fetchCapacity, fetchCareHomeStaffing } from '../api/client';
 import type { CapacityPayload, LocalCapacity } from '../api/types';
 import { CapacityTestPanel } from '../components/CapacityTest';
+import { CsvButton } from '../components/CsvButton';
 import { formatNumber } from '../lib/format';
 import './CapacityPage.css';
 
@@ -113,6 +114,30 @@ function CareHomeStaffingSection() {
           </tbody>
         </table>
       </div>
+      <div className="csv-action">
+        <CsvButton
+          filename="care-home-staffing-regions-england"
+          headers={['Area', 'Level', 'Service', 'Filled posts', 'Vacant posts', 'Vacancy rate %', 'Total posts']}
+          rows={data.areas.map((row) => [
+            row.area,
+            row.level,
+            row.service,
+            row.filled_posts ?? '',
+            row.vacant_posts ?? '',
+            row.vacancy_rate_pct ?? '',
+            row.total_posts ?? '',
+          ])}
+          meta={{
+            source: data.meta.source,
+            period: data.meta.period,
+            note: `${data.meta.caveat} Regional and England figures only; not ranked and not a quality rating.`,
+          }}
+        />
+      </div>
+      <p className="fine">
+        <b>Read this with care.</b> These are regional and England figures, not an individual care home or
+        NHS trust. They are not ranked and a vacancy rate is not a quality rating.
+      </p>
       <p className="fine">
         {data.meta.caveat}{' '}
         <a href={data.meta.source_page} target="_blank" rel="noreferrer">
@@ -124,6 +149,7 @@ function CareHomeStaffingSection() {
         </a>{' '}
         · SHA-256 <span className="mono">{data.meta.sha256}</span>.
       </p>
+      <p className="fine"><b>History and revisions.</b> {data.meta.revision?.note}</p>
     </section>
   );
 }

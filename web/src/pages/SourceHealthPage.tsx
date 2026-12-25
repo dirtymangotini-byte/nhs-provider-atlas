@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { fetchSiteIndex, fetchSources } from '../api/client';
+import { fetchGapFreshness, fetchSiteIndex, fetchSources } from '../api/client';
 import type { HealthStatus } from '../lib/sourceHealth';
 import {
   buildHealthRows,
@@ -43,6 +43,12 @@ export function SourceHealthPage() {
     queryKey: ['site-index'],
     queryFn: fetchSiteIndex,
     staleTime: Infinity,
+  });
+  const { data: gapFreshness } = useQuery({
+    queryKey: ['gap-freshness'],
+    queryFn: fetchGapFreshness,
+    staleTime: Infinity,
+    retry: false,
   });
   const [status, setStatus] = useState<HealthStatus | 'all'>('all');
   const [query, setQuery] = useState('');
@@ -110,6 +116,16 @@ export function SourceHealthPage() {
         The other {coverage.withoutPublished} have no matched published rows. The{' '}
         <Link to="/gaps">gap register</Link> shows what would close each one.
       </p>
+
+      {gapFreshness && (
+        <p className="fine health-note">
+          Public-gap extracts: {gapFreshness.rows.length - gapFreshness.rows.filter((row) => row.stale).length}{' '}
+          of {gapFreshness.rows.length} are within the estimated release date and{' '}
+          {gapFreshness.rows.filter((row) => row.stale).length} are overdue. These are separate files,
+          checked by the offline gap source monitor; see the{' '}
+          <Link to="/freshness#gap-extracts">gap extracts on the freshness page</Link>.
+        </p>
+      )}
 
       <div className="health-controls">
         <div className="health-control">

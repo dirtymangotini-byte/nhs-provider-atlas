@@ -3,10 +3,10 @@ import { render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { SiteIndex } from '../api/types';
-import { fetchSiteIndex } from '../api/client';
+import { fetchGapFreshness, fetchSiteIndex } from '../api/client';
 import { FreshnessPage } from './FreshnessPage';
 
-vi.mock('../api/client', () => ({ fetchSiteIndex: vi.fn() }));
+vi.mock('../api/client', () => ({ fetchSiteIndex: vi.fn(), fetchGapFreshness: vi.fn() }));
 
 const index = {
   generated: '2026-12-12',
@@ -65,6 +65,12 @@ function renderPage() {
 describe('FreshnessPage', () => {
   beforeEach(() => {
     vi.mocked(fetchSiteIndex).mockResolvedValue(index);
+    vi.mocked(fetchGapFreshness).mockResolvedValue({
+      schema: 'atlas-gap-freshness/1',
+      generated: '2026-12-24',
+      note: 'Expected dates are estimates.',
+      rows: [],
+    });
   });
 
   it('lists the datasets oldest first with a status chip', async () => {
@@ -89,5 +95,36 @@ describe('FreshnessPage', () => {
     vi.mocked(fetchSiteIndex).mockResolvedValue({ ...index, freshness: undefined });
     renderPage();
     expect(await screen.findByText(/does not hold freshness dates/)).toBeVisible();
+  });
+
+  it('shows the public-gap extracts with their release rule and status', async () => {
+    vi.mocked(fetchGapFreshness).mockResolvedValue({
+      schema: 'atlas-gap-freshness/1',
+      generated: '2026-12-24',
+      note: 'Expected dates are estimates.',
+      rows: [
+        {
+          key: 'rtt-waits',
+          label: 'Referral to treatment waiting times',
+          latest: '2026-10',
+          first: '2026-10',
+          months: 0,
+          cadence: 'Monthly',
+          expected_period: '2026-11',
+          expected: '2026-12-15',
+          days_since: 54,
+          stale: true,
+          rule: 'Monthly releases, about two weeks after the month ends',
+          source_url: 'https://example.nhs.uk/rtt',
+          file: 'data/rtt.json',
+          note: 'Latest month mirrored from the overview.',
+        },
+      ],
+    });
+    renderPage();
+    expect(await screen.findByRole('heading', { name: 'Public-gap extracts' })).toBeVisible();
+    expect(screen.getByText('Referral to treatment waiting times')).toBeVisible();
+    expect(screen.getByText(/Latest month mirrored from the overview/)).toBeVisible();
+    expect(screen.getAllByText(/Monthly releases, about two weeks after the month ends/).length).toBeGreaterThan(0);
   });
 });

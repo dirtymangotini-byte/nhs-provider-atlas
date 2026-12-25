@@ -1,0 +1,27 @@
+name: Gap source monitor
+
+on:
+  schedule:
+    - cron: "15 7 2 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Check gap source files, checksums and RTT duplicate arithmetic
+        run: python scripts/check_gap_sources.py
+
+      - name: Check dataset and gap freshness dates
+        run: python scripts/check_freshness.py
+
+      - name: Run gap source checks
+        run: python -m pytest tests/test_gap_sources.py tests/test_check_freshness.py -q

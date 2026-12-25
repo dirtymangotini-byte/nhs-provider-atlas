@@ -132,6 +132,10 @@ export const CHANGELOG: ChangelogEntry[] = [
     version: '1.31',
     text: 'Known gaps closed: SHMI site-level outcomes; national and trust RTT median series with a full-extract duplicate-rate check; GP registered list sizes and core-catchment sums; care-home registered beds on provider pages and Skills for Care regional staffing; derived MSOA IoD 2025 joined to provider postcodes; DSPT status for NHS trusts and ICBs; a trust-level CHPPD workforce measure; full-directory coverage counts replacing the sample 31 and 2,571 figures; TAD, TAH and TAJ geocoded onto the NOF map from their published postcodes; monthly trust finance return and trust-level bank spend recorded on the unverified, not built list with reasons.',
   },
+  {
+    version: '1.32',
+    text: 'Gap follow-up: the eight gap files and their 23 measures are in the static API contract, governance manifest and metric dictionary, and every new table has a CSV download. RTT and CHPPD add provider-type peer medians; RTT, CHPPD, GP lists and DSPT add ICB and region rollups as labelled atlas calculations; GP lists show core-catchment resident-population context; MSOA deprivation has a map from ONS population-weighted centroids and an existing-top-ten CSV; gap extracts appear on freshness, source health and search; gap files record revision notes and no-ranking caveats; an offline monthly gap monitor checks shapes, checksums, duplicate arithmetic and freshness. A manual accessibility checklist and phone user-testing guide are added but not completed by people; the three not-built gaps are on a documented watchlist.',
+  },
 ];
 
 export function buildDateLabel(iso: string): string {

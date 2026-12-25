@@ -212,7 +212,153 @@ def metric_entries(public_dir: Path, meta: dict[str, Any], atlas: dict[str, str]
                 "atlas": atlas,
                 "manifest_entry": metric.get("manifest_entry") or "data/index.json",
             }
+    entries.update(
+        {
+            row["id"]: row
+            for row in gap_metric_entries(public_dir, atlas)
+            if row["id"] not in entries
+        }
+    )
     return sorted(entries.values(), key=lambda row: row["id"])
+
+
+def gap_metric_entries(public_dir: Path, atlas: dict[str, str]) -> list[dict[str, Any]]:
+    """Metric definitions for the public-gap extracts, read from each file's own metadata."""
+    def load(name: str) -> dict[str, Any]:
+        path = public_dir / name
+        if not path.exists():
+            return {}
+        try:
+            value = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            return {}
+        return value if isinstance(value, dict) else {}
+
+    shmi = load("site-outcomes.json")
+    rtt = load("rtt.json")
+    msoa = load("msoa-imd.json")
+    gp = load("gp-list-sizes.json")
+    chppd = load("chppd.json")
+    staffing = load("care-home-staffing.json")
+    beds = load("care-home-beds.json")
+    dspt = load("dspt.json")
+
+    metas = {
+        "data/site-outcomes.json": shmi.get("meta", {}),
+        "data/rtt.json": rtt.get("meta", {}),
+        "data/msoa-imd.json": msoa.get("meta", {}),
+        "data/gp-list-sizes.json": gp.get("meta", {}),
+        "data/chppd.json": chppd.get("meta", {}),
+        "data/care-home-staffing.json": staffing.get("meta", {}),
+        "data/care-home-beds.json": beds.get("meta", {}),
+        "data/dspt.json": dspt.get("meta", {}),
+    }
+    definitions: list[tuple[str, str, str, str, str, str, str, str]] = []
+
+    def add(file_name, key, name, unit, numerator, denominator, period=None, notes=""):
+        meta = metas.get(file_name) or {}
+        if not meta:
+            return
+        notes = " ".join(part for part in (notes, str(meta.get("caveat") or "")) if part).strip()
+        definitions.append(
+            (
+                key,
+                name,
+                unit,
+                numerator,
+                denominator,
+                str(period or meta.get("period") or "Snapshot at fetch date"),
+                file_name,
+                notes,
+            )
+        )
+
+    for key, name, unit, numerator, denominator, notes in (
+        ("gap.shmi_site_value", "SHMI site-level mortality ratio", "ratio", "Observed deaths (OBSERVED)", "Expected deaths (EXPECTED), case-mix adjusted", "Bands compare the ratio with the expected range; not a ranking."),
+        ("gap.shmi_site_band", "SHMI site-level banding", "band (1-3)", "SHMI banding code: 1 higher, 2 as expected, 3 lower than expected", "Not applicable: statistical classification", "A missing SHMI is null, not zero or average."),
+    ):
+        add("data/site-outcomes.json", key, name, unit, numerator, denominator, None, notes)
+
+    rmeta = metas["data/rtt.json"]
+    quality = rtt.get("quality", {})
+    for key, name, unit, numerator, denominator, period, notes in (
+        ("gap.rtt_national_median_weeks", "RTT national median wait", "weeks", "Estimated median wait from aggregate RTT bands", "Not applicable: waiting time", rmeta.get("national_period"), rmeta.get("method", {}).get("national_median", "")),
+        ("gap.rtt_national_p92_weeks", "RTT national 92nd percentile wait", "weeks", "Estimated 92nd percentile wait from the overview series", "Not applicable: waiting time", rmeta.get("national_period"), rmeta.get("method", {}).get("national_p92", "")),
+        ("gap.rtt_trust_median_weeks", "RTT trust median wait", "weeks", "Average (median) waiting time in weeks, total treatment function", "Not applicable: waiting time", rmeta.get("trust_period"), rmeta.get("method", {}).get("trust_median", "") + " " + rmeta.get("method", {}).get("missing_trusts", "")),
+        ("gap.rtt_trust_p92_weeks", "RTT trust 92nd percentile wait", "weeks", "92nd percentile waiting time in weeks, total treatment function", "Not applicable: waiting time", rmeta.get("trust_period"), rmeta.get("method", {}).get("trust_p92", "")),
+        ("gap.rtt_peer_median_weeks", "RTT peer median wait by provider type", "weeks", "Median of latest published trust median waits in the same atlas provider type", "Not applicable: atlas summary median", rmeta.get("trust_period"), rmeta.get("method", {}).get("peer_median", "")),
+        ("gap.rtt_icb_region_median_weeks", "RTT ICB and region median of trust medians", "weeks", "Median of latest published trust median waits for atlas trusts in the area", "Not applicable: atlas summary median", rmeta.get("trust_period"), rmeta.get("method", {}).get("rollups", "")),
+        ("gap.rtt_duplicate_rate_pct", "RTT full CSV exact duplicate rate", "%", "Exact duplicate data rows in the full RTT extract", "All data rows in the full RTT extract", quality.get("period"), " ".join([str(quality.get("method") or ""), str(quality.get("source") or "")]).strip()),
+        ("gap.rtt_natural_key_duplicate_rate_pct", "RTT full CSV natural-key duplicate rate", "%", "Rows repeating Period, Provider, Commissioner, Part Type, Treatment Function Code and Name", "All data rows in the full RTT extract", quality.get("period"), str(quality.get("method") or "")),
+    ):
+        add("data/rtt.json", key, name, unit, numerator, denominator, period, notes)
+
+    gmeta = metas["data/gp-list-sizes.json"]
+    for key, name, unit, numerator, denominator, notes in (
+        ("gap.gp_practice_registered_list", "GP practice registered list size", "patients", "Patients registered at the practice (NUMBER_OF_PATIENTS, SEX and AGE both ALL)", "Not applicable: count of registered patients", gmeta.get("caveat", "")),
+        ("gap.gp_catchment_registered_list", "GP registered patients in core catchment", "patients", "Sum of registered lists of practices whose postcode is in the trust's core MSOAs", "Not applicable: count of registered patients", gmeta.get("caveat", "")),
+        ("gap.gp_catchment_practices", "GP practices in core catchment", "practices", "GP practices with an active practice postcode in the trust's core MSOAs", "Not applicable: count of practices", gmeta.get("caveat", "")),
+        ("gap.gp_catchment_list_per_1000_residents", "GP registered list per 1,000 core-catchment residents", "per 1,000 residents", "Registered patients at practices in the core catchment", "OHID core-catchment resident population from capacity.json for the same trust", gmeta.get("resident_population_note", "")),
+    ):
+        add("data/gp-list-sizes.json", key, name, unit, numerator, denominator, gmeta.get("extract_date"), notes)
+
+    add(
+        "data/msoa-imd.json", "gap.msoa_imd_score", "Derived MSOA 2021 Index of Multiple Deprivation score", "IMD score",
+        "Population-weighted sum of LSOA 2021 IMD scores (mid-2022 population denominators)",
+        "MSOA total population from the published LSOA population denominators", None,
+        "Derived by the atlas from published LSOA scores; not an official MHCLG MSOA release; no ranking of people or places.",
+    )
+
+    cmeta = metas["data/chppd.json"]
+    for key, name, unit, numerator, denominator, notes in (
+        ("gap.chppd_overall", "Care hours per patient day (CHPPD), overall", "hours per patient day", "Clinical care hours on inpatient wards (registered and non-registered staff)", "Patient days on inpatient wards", cmeta.get("caveat", "")),
+        ("gap.chppd_peer_median_overall", "CHPPD peer median overall by provider type", "hours per patient day", "Median overall CHPPD of published trusts in the same atlas provider type", "Not applicable: atlas summary median", cmeta.get("peer_median_note", "")),
+        ("gap.chppd_icb_region_median_overall", "CHPPD ICB and region median of trust values", "hours per patient day", "Median overall CHPPD of published atlas trusts in the area", "Not applicable: atlas summary median", cmeta.get("rollup_note", "")),
+    ):
+        add("data/chppd.json", key, name, unit, numerator, denominator, cmeta.get("period"), notes)
+
+    smeta = metas["data/care-home-staffing.json"]
+    for key, name, unit, numerator, denominator in (
+        ("gap.care_home_staffing_vacancy_rate", "Care-home workforce vacancy rate", "%", "Vacant posts", "Total posts"),
+        ("gap.care_home_staffing_filled_posts", "Care-home workforce filled posts", "posts", "Filled posts (all job roles)", "Not applicable: count of posts"),
+    ):
+        add("data/care-home-staffing.json", key, name, unit, numerator, denominator, smeta.get("period"), "Regional and England figures only; not a provider-level or quality rating.")
+
+    add(
+        "data/care-home-beds.json", "gap.care_home_registered_beds", "Care-home registered beds", "registered beds",
+        "Registered beds published for an active CQC care-home location", "Not applicable: count of beds",
+        None, "Registered beds, not occupied beds. Beds are shown only where CQC publishes a count.",
+    )
+
+    dmeta = metas["data/dspt.json"]
+    for key, name, unit, numerator, denominator, notes in (
+        ("gap.dspt_published_status", "DSPT published status", "status text", "Published DSPT assessment status, assessment year and standards band", "Not applicable: annual self-assessment status", dmeta.get("caveat", "")),
+        ("gap.dspt_icb_region_published_pct", "DSPT 2025-26 published status share by ICB or region", "%", "Atlas-listed NHS trusts with a DSPT row for 2025-26", "Atlas-listed NHS trusts in the ICB or region", dmeta.get("rollup_note", "")),
+    ):
+        add("data/dspt.json", key, name, unit, numerator, denominator, dmeta.get("fetched"), notes)
+
+    result = []
+    for key, name, unit, numerator, denominator, period, file_name, notes in definitions:
+        meta = metas[file_name]
+        result.append(
+            {
+                "id": key,
+                "name": name,
+                "unit": unit,
+                "numerator": numerator,
+                "denominator": denominator,
+                "source_publication": str(meta.get("source") or "Public source"),
+                "source_url": str(meta.get("source_page") or ""),
+                "period": period,
+                "fetched_at": str(meta.get("fetched") or atlas["built_at"]),
+                "transform": str(meta.get("method") or TRANSFORM),
+                "suppression": str(meta.get("suppressed_note") or meta.get("caveat") or SUPPRESSION),
+                "atlas": atlas,
+                "manifest_entry": file_name,
+                "notes": notes,
+            }
+        )
+    return result
 
 
 def file_entry(path: Path, root: Path, atlas: dict[str, str], dataset: dict[str, Any] | None) -> dict[str, Any]:

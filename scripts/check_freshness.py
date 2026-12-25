@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Report datasets whose expected next release date has passed.
 
-Reads the same site index the Freshness page uses. Read-only.
+Reads the same site index the Freshness page uses, plus the gap-extract
+freshness file when it exists. Read-only.
 Exit 0 by default so a scheduled job can use the output as a notice.
 Use --fail-on-overdue to exit 1 when any dataset is overdue.
 """
@@ -15,15 +16,27 @@ from pathlib import Path
 DEFAULT_INDEX = Path("samples/public/data/index.json")
 
 
-def load_overdue(path: Path) -> tuple[list[dict], int]:
+def load_rows(path: Path) -> list[dict]:
     data = json.loads(path.read_text(encoding="utf-8"))
-    rows = data.get("freshness") or []
+    return data.get("freshness") or data.get("rows") or []
+
+
+def load_overdue(path: Path, gap_path: Path | None = None) -> tuple[list[dict], int]:
+    rows = load_rows(path)
+    if gap_path and gap_path.exists():
+        rows = rows + load_rows(gap_path)
     return [row for row in rows if row.get("stale")], len(rows)
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--index", type=Path, default=DEFAULT_INDEX)
+    parser.add_argument(
+        "--gap-file",
+        type=Path,
+        default=None,
+        help="Optional gap-freshness.json; defaults to gap-freshness.json beside --index if present.",
+    )
     parser.add_argument("--fail-on-overdue", action="store_true")
     args = parser.parse_args(argv)
 
@@ -31,7 +44,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Freshness index not found: {args.index}", file=sys.stderr)
         return 2
 
-    overdue, total = load_overdue(args.index)
+    gap_path = args.gap_file if args.gap_file is not None else args.index.with_name("gap-freshness.json")
+    overdue, total = load_overdue(args.index, gap_path)
     if not overdue:
         print(f"Freshness OK: 0 of {total} datasets overdue.")
         return 0

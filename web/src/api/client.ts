@@ -60,6 +60,7 @@ import type {
   ExceptionsPayload,
   Filters,
   FinancePayload,
+  GapFreshnessPayload,
   Glance,
   GpListSizesPayload,
   ManifestPayload,
@@ -566,6 +567,10 @@ export async function fetchDspt(): Promise<DsptPayload> {
 
 export async function fetchMsoaImd(): Promise<MsoaImdPayload> {
   return getJson<MsoaImdPayload>(`${PUBLIC_BASE}msoa-imd.json?v=${APP_VERSION}`);
+}
+
+export async function fetchGapFreshness(): Promise<GapFreshnessPayload> {
+  return getJson<GapFreshnessPayload>(`${PUBLIC_BASE}gap-freshness.json?v=${APP_VERSION}`);
 }
 
 export async function fetchStandards2027(): Promise<Standards2027> {

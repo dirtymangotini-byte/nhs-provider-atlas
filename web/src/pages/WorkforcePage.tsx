@@ -2,6 +2,8 @@ import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { fetchChppd, fetchWorkforce } from '../api/client';
+import { CsvButton } from '../components/CsvButton';
+import { formatNumber } from '../lib/format';
 import type { DataSource, WorkforceGroup, WorkforceTrust } from '../api/types';
 import './WorkforcePage.css';
 
@@ -225,6 +227,7 @@ export function WorkforcePage() {
                 row is not shown as zero.
               </p>
               <p className="fine">{chppd.meta.caveat}</p>
+              <p className="fine">{chppd.meta.peer_median_note}</p>
             </div>
           </div>
           <details className="workforce-chppd-details">
@@ -237,7 +240,9 @@ export function WorkforcePage() {
                 <thead>
                   <tr>
                     <th scope="col">Trust</th>
+                    <th scope="col">Provider type</th>
                     <th scope="col">CHPPD overall</th>
+                    <th scope="col">Peer median (same type)</th>
                     <th scope="col">Registered nurses &amp; midwives</th>
                     <th scope="col">Healthcare support workers</th>
                     <th scope="col">Total AHPs</th>
@@ -250,7 +255,9 @@ export function WorkforcePage() {
                         <Link to={`/trusts/${trust.code}`}>{trust.name}</Link>{' '}
                         <span className="mono fine">{trust.code}</span>
                       </th>
+                      <td>{trust.provider_type_label ?? '—'}</td>
                       <td className="num">{num(trust.overall, 2)}</td>
+                      <td className="num">{num(trust.peer_median_overall, 2)}</td>
                       <td className="num">{num(trust.registered_nurses_midwives, 2)}</td>
                       <td className="num">{num(trust.healthcare_support_workers, 2)}</td>
                       <td className="num">{num(trust.total_ahps, 2)}</td>
@@ -259,7 +266,85 @@ export function WorkforcePage() {
                 </tbody>
               </table>
             </div>
+            <div className="csv-action">
+              <CsvButton
+                filename="chppd-trust-level"
+                headers={['Trust code', 'Trust', 'Provider type', 'CHPPD overall', 'Peer median (same type)', 'Peer trusts', 'Registered nurses & midwives', 'Healthcare support workers', 'Total AHPs']}
+                rows={chppd.trusts.map((trust) => [
+                  trust.code,
+                  trust.name,
+                  trust.provider_type_label ?? '',
+                  trust.overall ?? '',
+                  trust.peer_median_overall ?? '',
+                  trust.peer_trusts ?? '',
+                  trust.registered_nurses_midwives ?? '',
+                  trust.healthcare_support_workers ?? '',
+                  trust.total_ahps ?? '',
+                ])}
+                meta={{
+                  source: chppd.meta.source,
+                  period: chppd.meta.period,
+                  note: `${chppd.meta.caveat} ${chppd.meta.peer_median_note ?? ''}`.trim(),
+                }}
+              />
+            </div>
           </details>
+
+          <div className="chart-title">
+            <h2 className="label">CHPPD ICB and region rollups</h2>
+            <span className="fine">Atlas median of published trust values · not an official ICB or regional figure · trusts are not ranked</span>
+          </div>
+          <p className="fine">{chppd.meta.rollup_note}</p>
+          <div className="table-wrap" tabIndex={0}>
+            <table className="results-table">
+              <caption className="fine">
+                Median overall CHPPD of published trust values grouped by the trust&apos;s atlas ICB or region, {chppd.meta.period}.
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Area type</th>
+                  <th scope="col">Area</th>
+                  <th scope="col">Trusts in atlas</th>
+                  <th scope="col">Trusts with a CHPPD value</th>
+                  <th scope="col">Median overall CHPPD</th>
+                </tr>
+              </thead>
+              <tbody>
+                {([
+                  { label: 'ICB', rows: chppd.rollups?.icb ?? [] },
+                  { label: 'Region', rows: chppd.rollups?.region ?? [] },
+                ] as const).flatMap(({ label, rows }) =>
+                  rows.map((row) => (
+                    <tr key={`${label}-${row.area_code}`}>
+                      <td>{label}</td>
+                      <th scope="row" className="name-cell">{row.area}</th>
+                      <td className="num">{formatNumber(row.trusts_total)}</td>
+                      <td className="num">{formatNumber(row.trusts_with_value)}</td>
+                      <td className="num">{num(row.median, 2)}</td>
+                    </tr>
+                  )),
+                )}
+              </tbody>
+            </table>
+          </div>
+          <div className="csv-action">
+            <CsvButton
+              filename="chppd-icb-region-rollups"
+              headers={['Area type', 'Area code', 'Area', 'Trusts in atlas', 'Trusts with a CHPPD value', 'Median overall CHPPD']}
+              rows={([
+                { label: 'ICB', rows: chppd.rollups?.icb ?? [] },
+                { label: 'Region', rows: chppd.rollups?.region ?? [] },
+              ] as const).flatMap(({ label, rows }) =>
+                rows.map((row) => [label, row.area_code, row.area, row.trusts_total, row.trusts_with_value, row.median ?? '']),
+              )}
+              meta={{
+                source: 'Atlas calculation from NHS England trust-level CHPPD workbook',
+                period: chppd.meta.period,
+                note: chppd.meta.rollup_note,
+              }}
+            />
+          </div>
+          <p className="fine"><b>History and revisions.</b> {chppd.meta.revision?.note}</p>
         </section>
       )}
 
