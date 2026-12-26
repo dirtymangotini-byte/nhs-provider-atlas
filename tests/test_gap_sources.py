@@ -70,6 +70,13 @@ def test_rtt_and_chppd_context_are_present() -> None:
 
     dspt = json.loads((DATA / "dspt.json").read_text(encoding="utf-8"))
     assert dspt["rollups"]["icb"]
+
+    freshness = json.loads((DATA / "gap-freshness.json").read_text(encoding="utf-8"))
+    rtt_freshness = next(row for row in freshness["rows"] if row["key"] == "rtt-waits")
+    assert rtt_freshness["latest"] == "2026-10"
+    assert rtt_freshness["stale"] is True
+    assert "26 December 2026" in rtt_freshness["note"]
+    assert "14 January 2027" in rtt_freshness["note"]
     assert all("revision" in payload["meta"] for name, payload in [
         (p.name, json.loads(p.read_text(encoding="utf-8"))) for p in DATA.glob("*.json")
         if p.name in {"rtt.json", "msoa-imd.json", "gp-list-sizes.json", "chppd.json", "care-home-staffing.json", "care-home-beds.json", "dspt.json"}

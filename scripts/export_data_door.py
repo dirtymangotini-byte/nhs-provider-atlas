@@ -1378,7 +1378,25 @@ def write_provider_tables_and_geography(
                     urls.append(str(url))
             if entry.get("last_fetch"):
                 fetched_dates.append(str(entry["last_fetch"]))
+        if not urls and source_key == "nhs-digital":
+            nd_source = load_json(base / "nhs-digital.json", {}) or {}
+            series_item = next(
+                (
+                    item
+                    for item in nd_source.get("series") or []
+                    if isinstance(item, dict) and str(item.get("slug") or "") == str(table.get("area") or "")
+                ),
+                {},
+            )
+            fallback_url = str(series_item.get("series_url") or (nd_source.get("source") or {}).get("publication_url") or "")
+            if fallback_url:
+                urls.append(fallback_url)
         source_url = urls[0] if urls else ""
+        if not fetched_dates and source_key == "nhs-digital":
+            nd_source = load_json(base / "nhs-digital.json", {}) or {}
+            nd_fetch = str((nd_source.get("source") or {}).get("last_fetch") or "")
+            if nd_fetch:
+                fetched_dates.append(nd_fetch)
         fetched_at = max(fetched_dates) if fetched_dates else (
             str(overview.get("generated") or "") or None
         )

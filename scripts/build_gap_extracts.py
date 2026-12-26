@@ -42,7 +42,7 @@ CACHE = ROOT / "data" / "cache"
 OUT = ROOT / "samples" / "public" / "data"
 STATS_OUT = ROOT / "samples" / "stats" / "msoa"
 DB = ROOT / "data" / "atlas.db"
-TODAY = "2026-12-24"
+TODAY = "2026-12-26"
 
 
 def sha256(path: Path) -> str:
@@ -1404,7 +1404,7 @@ def build_gap_freshness() -> None:
 
     as_of = date.fromisoformat(TODAY)
     definitions = [
-        ("rtt-waits", "data/rtt.json", "rtt.json", "Referral to treatment waiting times (national and trust median series)", "2026-10", "Monthly", 1, 14, "Monthly releases, about two weeks after the month ends", "RTT latest month mirrored from the published overview time series."),
+        ("rtt-waits", "data/rtt.json", "rtt.json", "Referral to treatment waiting times (national and trust median series)", "2026-10", "Monthly", 1, 14, "Monthly releases, about two weeks after the month ends", "RTT latest month mirrored from the published overview time series. Checked 26 December 2026: the NHS England RTT page (updated 10 December 2026) still lists October 2026 as the latest month; November 2026 is due 14 January 2027. The stale flag stays until then."),
         ("shmi-site-outcomes", "data/site-outcomes.json", "site-outcomes.json", "Summary Hospital-level Mortality Indicator (site level)", "2026-07", "Annual", 12, 45, "Annual release, expected about a year after the period ends", "Period is August 2025 to July 2026; latest month is the period end."),
         ("msoa-imd-2025", "data/msoa-imd.json", "msoa-imd.json", "Derived MSOA 2021 deprivation (IoD 2025)", "2025-10", "Irregular", 48, 0, "English Indices of Deprivation publish at irregular multi-year intervals; date is a review estimate", "Latest month is the month of the corrected IoD 2025 publication; no official MSOA release exists."),
         ("gp-registered-lists", "data/gp-list-sizes.json", "gp-list-sizes.json", "Patients registered at a GP practice, practice lists and core catchments", "2026-12", "Monthly", 1, 14, "Monthly extract, usually published in the second week of the following month", "Latest month is the 1 December 2026 extract date."),

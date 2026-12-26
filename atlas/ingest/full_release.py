@@ -27,23 +27,23 @@ ROOT = Path(__file__).resolve().parents[2]
 
 PINNED = {
     "repository": "dirtymangotini-byte/nhs-public-data",
-    "commit": "6113b946af9610e075561b58350759a09c48cce9",
+    "commit": "777a0d20abed9f2f15c5e2dce7a5c3f39ed88f1e",
     "release_tag": "month-2026-12",
     "month": "2026-12",
     "monthly_index_url": "https://github.com/dirtymangotini-byte/nhs-public-data/releases/download/month-2026-12/monthly_index.json",
-    "monthly_index_sha256": "bfac651392b238375b0f9522bf1794f9f856881b59af72e93628281649ce5201",
-    "manifest_sha256": "81b4ab5e42347a28476dd303a1b41f90682d1868f3c89058d968e313681e6c47",
-    "report_sha256": "02fece8bfa39acc93b4573e88183e2f592a62c95df04a044d784b3ab3d375df0",
-    "storage_index_sha256": "d4ae81742d51fec372e8021b833c3327486e6fe9c712835875f0352715cf7a4b",
-    "manifest_run_date": "2026-12-18T22:05:08Z",
-    "datasets": 5826,
-    "rows": 5307022696,
-    "dataset_files": 10849,
-    "dataset_bytes": 14863745799,
-    "raw_files": 5554,
+    "monthly_index_sha256": "fc768a4149443226afda18440e44fdcc4689f53651563c5d7e88ed8c1ce0595f",
+    "manifest_sha256": "aa34b7ad0aa295fd00dd6ca44cf9c9098dcba97b2abf0a404091c48242642f45",
+    "report_sha256": "4f24740b47d0f18097481e5920fb89ca0f805d3e14ddeeab147471574c6429b4",
+    "storage_index_sha256": "029146abd4bcbb0a6f5a718b3b7fe07aad86fbe53fbb0e9bd34859589b9a5819",
+    "manifest_run_date": "2026-12-25T14:39:31Z",
+    "datasets": 5834,
+    "rows": 5911819074,
+    "dataset_files": 12085,
+    "dataset_bytes": 15795617557,
+    "raw_files": 5521,
     "sources": 12,
     "license": "MIT",
-    "release_bytes_month_label": "55.8 GB",
+    "release_bytes_month_label": "62.3 GB",
 }
 
 SOURCE_LABELS = {
@@ -229,12 +229,12 @@ def validate_monthly_index(index: dict[str, Any]) -> None:
         raise ValueError("monthly_index manifest checksum differs from the pinned manifest checksum")
     totals = index.get("totals") or {}
     expected = {
-        "content_bytes": 55788995396,
-        "content_assets": 143,
-        "assets_including_index": 144,
+        "content_bytes": 62277625177,
+        "content_assets": 192,
+        "assets_including_index": 193,
         "metadata_files": 5,
         "snapshot_archives": 2,
-        "big_assets": 136,
+        "big_assets": 185,
     }
     for key, value in expected.items():
         if totals.get(key) is not None and int(totals[key]) != value:
@@ -267,6 +267,50 @@ def download_asset(url: str, target: Path, expected_sha256: str | None = None, e
     return {"path": str(target), "sha256": digest, "bytes": size, "cached": False}
 
 
+def _extract_snapshot_tidy(cache_dir: Path, index: dict[str, Any], index_sha256: str) -> None:
+    """Extract the tidy Parquet files from the verified snapshot tars when the pin is new."""
+    import tarfile
+
+    snapshot_assets = index.get("snapshot_archives") or index.get("snapshot") or []
+    marker = cache_dir / ".snapshot_extracted.json"
+    expected = {
+        "monthly_index_sha256": index_sha256,
+        "snapshots": [{"name": a["name"], "sha256": a.get("sha256")} for a in snapshot_assets],
+    }
+    if marker.exists():
+        try:
+            if json.loads(marker.read_text(encoding="utf-8")) == expected:
+                return
+        except (OSError, ValueError):
+            pass
+    tidy_root = cache_dir / "tidy"
+    if tidy_root.exists():
+        shutil.rmtree(tidy_root)
+    tidy_root.mkdir(parents=True, exist_ok=True)
+    extracted = 0
+    for asset in snapshot_assets:
+        tar_path = cache_dir / "assets" / asset["name"]
+        with tarfile.open(tar_path, "r") as archive:
+            for member in archive.getmembers():
+                if not member.isfile() or not member.name.startswith("tidy/"):
+                    continue
+                if not member.name.endswith(".parquet"):
+                    continue
+                relative = Path(member.name[len("tidy/"):])
+                target = (tidy_root / relative).resolve()
+                if tidy_root.resolve() not in target.parents:
+                    raise ValueError(f"Unsafe snapshot member path: {member.name}")
+                target.parent.mkdir(parents=True, exist_ok=True)
+                source = archive.extractfile(member)
+                if source is None:
+                    continue
+                with source, target.open("wb") as handle:
+                    shutil.copyfileobj(source, handle, length=1024 * 1024)
+                extracted += 1
+    marker.write_text(json.dumps({**expected, "extracted_files": extracted}, indent=2) + "\n", encoding="utf-8")
+    print(f"Extracted {extracted} tidy Parquet files from the verified snapshot archives", flush=True)
+
+
 def verify_release(
     cache_dir: Path,
     *,
@@ -278,12 +322,13 @@ def verify_release(
 
     Existing verified files in cache_dir are reused.  Bigfile archives are
     streamed to a temporary file, checked, listed and then removed so the full
-    55.8 GB release does not need to stay on disk.
+    62.3 GB release does not need to stay on disk.
     """
     import tarfile
 
     cache_dir.mkdir(parents=True, exist_ok=True)
     index, used_index_path = load_monthly_index(index_path)
+    index_sha256 = sha256_file(used_index_path)
     metadata = index.get("metadata") or []
     if isinstance(metadata, dict):
         metadata = [dict(value, name=key) for key, value in metadata.items()]
@@ -315,31 +360,42 @@ def verify_release(
     snapshot_results = []
     for asset in index.get("snapshot_archives") or index.get("snapshot") or []:
         target = cache_dir / "assets" / asset["name"]
+        url = asset.get("url") or release_asset_url(asset["name"], asset.get("release_tag"))
         if target.exists():
             digest = sha256_file(target)
             size = target.stat().st_size
-            if digest != asset["sha256"] or size != asset["bytes"]:
+            if digest == asset["sha256"] and size == asset["bytes"]:
+                result = {"cached": True}
+            elif download_missing:
+                target.unlink()
+                result = download_asset(url, target, asset["sha256"], asset["bytes"])
+            else:
                 raise ValueError(f"Snapshot asset checksum mismatch: {asset['name']}")
-            result = {"cached": True}
         elif download_missing:
-            url = asset.get("url") or release_asset_url(asset["name"], asset.get("release_tag"))
             result = download_asset(url, target, asset["sha256"], asset["bytes"])
         else:
             raise FileNotFoundError(f"Missing snapshot asset: {target}")
         snapshot_results.append({"name": asset["name"], "sha256_ok": True, **{k: result[k] for k in ("cached",)}})
+
+    _extract_snapshot_tidy(cache_dir, index, index_sha256)
 
     big_archives = []
     big_assets = index.get("big_assets") or index.get("bigfiles") or index.get("assets") or []
     tidy_big = [a for a in big_assets if a.get("kind") == "tidy_archive" or str(a.get("name", "")).startswith("tidy-")]
     report_path = cache_dir / "bigfiles_verified.json"
     existing_report = json.loads(report_path.read_text()) if report_path.exists() else None
+    if existing_report and (existing_report.get("monthly_index") or {}).get("sha256") != index_sha256:
+        existing_report = None
     existing_archives = (existing_report or {}).get("bigfiles_archives") or (existing_report or {}).get("archives") or []
     by_name = {a["name"]: a for a in existing_archives if a.get("name")}
     existing_compact = existing_report if existing_report and existing_report.get("files") and not existing_report.get("bigfiles_archives") else None
+    seen_big_members: set[str] = set()
     if verify_bigfiles:
         for asset in tidy_big:
             name = asset["name"]
-            if name in by_name and by_name[name].get("sha256_ok"):
+            cached_entry = by_name.get(name)
+            if cached_entry and cached_entry.get("sha256_ok") and cached_entry.get("sha256") == asset["sha256"]:
+                seen_big_members.update(cached_entry.get("member_names") or [])
                 continue
             if not download_missing:
                 raise FileNotFoundError(f"Bigfile archive not verified and downloads disabled: {name}")
@@ -348,6 +404,8 @@ def verify_release(
             result = download_asset(url, temp, asset["sha256"], asset["bytes"])
             rows = 0
             members = 0
+            duplicate_members = 0
+            member_names: list[str] = []
             bad_members: list[str] = []
             extract_dir = cache_dir / "tmp-extract" / name.removesuffix(".tar")
             if extract_dir.exists():
@@ -357,6 +415,12 @@ def verify_release(
                 for member in archive.getmembers():
                     if not member.isfile():
                         continue
+                    if member.name in seen_big_members:
+                        # The release can ship an overlapping chunk archive beside the full archive.
+                        duplicate_members += 1
+                        continue
+                    seen_big_members.add(member.name)
+                    member_names.append(member.name)
                     members += 1
                     if not member.name.endswith(".parquet"):
                         continue
@@ -372,9 +436,12 @@ def verify_release(
             temp.unlink(missing_ok=True)
             entry = {
                 "name": name,
+                "sha256": result["sha256"],
                 "sha256_ok": result["sha256"] == asset["sha256"],
                 "members": members,
                 "rows": rows,
+                "duplicate_members_skipped": duplicate_members,
+                "member_names": member_names,
                 "bytes": asset.get("bytes"),
                 "bad_members": bad_members,
             }
@@ -390,7 +457,7 @@ def verify_release(
     verification = {
         "monthly_index": {
             "path": str(used_index_path),
-            "sha256": sha256_file(used_index_path),
+            "sha256": index_sha256,
             "assets": len(index.get("metadata") or []) + len(index.get("snapshot_archives") or []) + len(index.get("big_assets") or []),
             "totals": index.get("totals") or {},
         },
@@ -1326,15 +1393,37 @@ def scan_trust_rows_by_area(
     return out
 
 
+def manifest_unique_totals(manifest: dict[str, Any]) -> dict[str, int]:
+    """Count distinct dataset file paths and their rows; the manifest can repeat a path."""
+    seen: set[str] = set()
+    files = 0
+    rows = 0
+    duplicates = 0
+    for entry in manifest.get("dataset_files") or []:
+        name = str(entry.get("path") or "").replace("data/tidy/", "")
+        if name in seen:
+            duplicates += 1
+            continue
+        seen.add(name)
+        files += 1
+        rows += int(entry.get("rows") or 0)
+    listed_rows = sum(int(entry.get("rows") or 0) for entry in manifest.get("dataset_files") or [])
+    return {"files": files, "rows": rows, "duplicate_entries": duplicates, "duplicate_rows": listed_rows - rows}
+
+
 def read_snapshot_counts(cache_dir: Path) -> dict[str, Any]:
     manifest = json.loads((cache_dir / "manifest.json").read_text(encoding="utf-8"))
     tidy_root = cache_dir / "tidy"
+    seen: set[str] = set()
     files = []
     rows = 0
     missing = []
     for entry in manifest.get("dataset_files") or []:
         path = entry.get("path") or ""
         name = path.replace("data/tidy/", "")
+        if name in seen:
+            continue
+        seen.add(name)
         local = tidy_root / name
         if local.exists():
             files.append(name)
@@ -1521,14 +1610,19 @@ def build_full_release(
     snapshot_counts = read_snapshot_counts(cache_dir)
     big_rows = int(release_verification.get("bigfiles_rows") or 0)
     big_files = int(release_verification.get("bigfiles_files") or 0)
+    unique_manifest = manifest_unique_totals(manifest)
     total_rows_verified = snapshot_counts["rows"] + big_rows
-    if total_rows_verified != PINNED["rows"]:
+    total_files_verified = snapshot_counts["files"] + big_files
+    # Verify the distinct physical files against the distinct manifest paths. The
+    # published manifest lists 1,240 repeated en-output-html paths; the headline
+    # manifest totals count those repeats, so they are recorded separately.
+    if total_rows_verified != unique_manifest["rows"]:
         raise ValueError(
             f"Verified rows {total_rows_verified} (snapshot {snapshot_counts['rows']} + bigfiles {big_rows}) "
-            f"!= pinned release rows {PINNED['rows']}"
+            f"!= distinct manifest rows {unique_manifest['rows']}"
         )
-    if snapshot_counts["files"] + big_files != PINNED["dataset_files"]:
-        raise ValueError("Verified Parquet file count does not match the pinned release")
+    if total_files_verified != unique_manifest["files"]:
+        raise ValueError("Verified Parquet file count does not match the distinct manifest file count")
     if not release_verification.get("bigfiles_all_sha256_ok"):
         raise ValueError("Bigfile archives were not all verified")
 
@@ -1566,16 +1660,34 @@ def build_full_release(
             "bigfiles_all_sha256_ok": bool(release_verification.get("bigfiles_all_sha256_ok")),
             "bigfiles_tidy": {"files": big_files, "rows": big_rows},
             "total_tidy_rows": total_rows_verified,
-            "total_tidy_files": snapshot_counts["files"] + big_files,
+            "total_tidy_files": total_files_verified,
+            "manifest_reported_rows": int(manifest.get("rows") or 0),
+            "manifest_reported_files": int(manifest.get("dataset_file_count") or 0),
+            "manifest_unique_files": unique_manifest["files"],
+            "manifest_unique_rows": unique_manifest["rows"],
+            "manifest_duplicate_entries": unique_manifest["duplicate_entries"],
+            "manifest_duplicate_rows": unique_manifest["duplicate_rows"],
+            "rows_match_unique_manifest": total_rows_verified == unique_manifest["rows"],
+            "files_match_unique_manifest": total_files_verified == unique_manifest["files"],
             "rows_match_manifest": total_rows_verified == int(manifest.get("rows") or 0),
-            "files_match_manifest": snapshot_counts["files"] + big_files == int(manifest.get("dataset_file_count") or 0),
-            "note": "Snapshot tar members and all 21 bigfile tidy archives were SHA-256 verified against the pinned monthly_index. Bigfile archives are streamed, counted and removed, so the 55.8 GB release does not stay on the build disk.",
+            "files_match_manifest": total_files_verified == int(manifest.get("dataset_file_count") or 0),
+            "note": (
+                f"Snapshot tar members and all {len(release_verification.get('bigfiles_archives') or [])} bigfile tidy archives were SHA-256 verified "
+                f"against the pinned monthly_index. Bigfile archives are streamed, counted and removed, so the "
+                f"{PINNED['release_bytes_month_label']} release does not stay on the build disk. "
+                f"Distinct files hold {total_rows_verified:,} rows across {total_files_verified:,} Parquet files, "
+                f"which matches the distinct manifest paths. The manifest headline ({int(manifest.get('rows') or 0):,} "
+                f"rows / {int(manifest.get('dataset_file_count') or 0):,} files) repeats "
+                f"{unique_manifest['duplicate_entries']:,} en-output-html entries "
+                f"({unique_manifest['duplicate_rows']:,} rows); those repeated entries are not extra files on disk. "
+                f"The catalogue and headline totals show the published manifest figures; no figure is recalculated."
+            ),
         },
         "monthly_index": release_verification.get("monthly_index"),
         "browser_policy": {
             "browser_downloads_full_release": False,
             "what_browser_loads": "Overview and catalogue (metadata: rows, periods, source links, classification, rules) plus the provider index and one per-provider extract on demand. No raw Parquet, raw workbooks or big-file archive is shipped to the browser.",
-            "what_store_holds": "The atlas store holds every one of the 5,826 datasets in the catalogue; 30 provider-level tables have per-trust extracts built from all atlas-trust rows in the pinned release; non-provider rows remain counted in the catalogue and in the companion release.",
+            "what_store_holds": f"The atlas store holds every one of the {len(manifest.get('datasets') or []):,} datasets in the catalogue; 30 provider-level tables have per-trust extracts built from all atlas-trust rows in the pinned release; non-provider rows remain counted in the catalogue and in the companion release.",
             "note": "Pages load only indexes, aggregates and one per-provider extract at a time.",
         },
     }

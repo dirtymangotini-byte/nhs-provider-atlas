@@ -1,20 +1,20 @@
 {
-  "generated": "2026-12-20T10:34:43+00:00",
-  "manifest_run_date": "2026-12-18T22:05:08Z",
+  "generated": "2026-12-26T23:31:19+00:00",
+  "manifest_run_date": "2026-12-25T14:39:31Z",
   "source": {
     "key": "nhs-digital",
     "label": "NHS Digital",
     "long_name": "NHS Digital",
     "status": "ok",
-    "rows": 167050768,
-    "datasets": 137,
-    "parquet_files": 346,
-    "areas": 19,
+    "rows": 164036865,
+    "datasets": 123,
+    "parquet_files": 339,
+    "areas": 18,
     "series_total": 20,
-    "series_with_rows": 19,
-    "series_empty": 1,
-    "datasets_with_rows": 133,
-    "datasets_ok": 133,
+    "series_with_rows": 18,
+    "series_empty": 2,
+    "datasets_with_rows": 119,
+    "datasets_ok": 119,
     "datasets_empty": 4,
     "datasets_empty_no_numeric": 4,
     "datasets_row_cap": 0,
@@ -26,35 +26,35 @@
     "files_capped": 0,
     "file_size_guard_mb": 1024.0,
     "files_blocked": 0,
-    "series_blocked": 0,
+    "series_blocked": 1,
     "license": "Open Government Licence v3.0 (OGL)",
     "license_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
     "method": "playwright-chromium",
     "update_rhythm": "varies by series (monthly, quarterly and annual)",
     "discovery_proxy": {
       "base": "https://nhsd-proxy.openprescribing.net",
-      "pages": 42
+      "pages": 40
     },
-    "browser_requests": 184,
-    "last_fetch": "2026-12-18T17:09:54Z",
-    "manifest_run_date": "2026-12-18T22:05:08Z",
+    "browser_requests": 340,
+    "last_fetch": "2026-12-25T14:34:30Z",
+    "manifest_run_date": "2026-12-25T14:39:31Z",
     "publication_url": "https://digital.nhs.uk/data-and-information/publications/statistical",
     "manifest_url": "https://raw.githubusercontent.com/dirtymangotini-byte/nhs-public-data/main/data/manifest.json",
     "report_url": "https://raw.githubusercontent.com/dirtymangotini-byte/nhs-public-data/main/data/report.json",
     "repo_url": "https://github.com/dirtymangotini-byte/nhs-public-data",
-    "cells_left_out": 14779275,
+    "cells_left_out": 14752193,
     "cells_left_out_reasons": [
       {
         "reason": "marker '*' in the source",
-        "count": 5815251
+        "count": 5805603
       },
       {
         "reason": "blank cell",
-        "count": 3939013
+        "count": 3922075
       },
       {
         "reason": "not a number",
-        "count": 3455512
+        "count": 3455406
       },
       {
         "reason": "marker 'NONE' in the source",
@@ -65,15 +65,16 @@
         "count": 691665
       }
     ],
-    "all_sources_cells_left_out": 264657780
+    "all_sources_cells_left_out": 277998353
   },
   "notes": [
-    "The row cap is removed: there is no source row cap and no per-file row cap. All 137 NHS Digital files were parsed in full: 133 produced rows and 4 are empty metadata or reference files. The 167,050,768 rows are the full parsed total.",
-    "Discovery used the public OpenPrescribing mirror (42 pages in this run). The mirror is a third-party service and its future availability is not guaranteed. Direct digital.nhs.uk pages returned an interactive Cloudflare challenge from GitHub-hosted runners. No CAPTCHA was clicked. Recorded source URLs stay on digital.nhs.uk, and data files download direct from files.digital.nhs.uk.",
-    "CSV data pack 2023-24 (V2).zip (23,100,557 bytes) now downloads through Playwright and parses. 0 files and 0 pages were blocked in this run.",
+    "The row cap is removed: there is no source row cap and no per-file row cap. All 123 NHS Digital files were parsed in full: 119 produced rows and 4 have no numeric values (metadata or reference files). The 164,036,865 rows are the full parsed total.",
+    "Discovery used the public OpenPrescribing mirror (40 pages in this run). The mirror is a third-party service and its future availability is not guaranteed. Direct digital.nhs.uk pages returned an interactive Cloudflare challenge from GitHub-hosted runners. No CAPTCHA was clicked. Recorded source URLs stay on digital.nhs.uk, and data files download direct from files.digital.nhs.uk.",
+    "CSV data pack 2023-24 (V2).zip (23,100,557 bytes) now downloads through Playwright and parses. 0 files and 1 pages were blocked in this run.",
     "The NHS Digital file guard is 1,024 MB. All 6 files over 50 MB downloaded in full.",
-    "NHS Digital files have 14,779,275 cells left out rather than invented. Across all sources, the pipeline left out 264,657,780 cells.",
+    "NHS Digital files have 14,752,193 cells left out rather than invented. Across all sources, the pipeline left out 277,998,353 cells.",
     "4 NHS Digital files have no numeric values. They are genuinely empty at source, not fetch failures.",
+    "Empty items are counted separately: 4 files with no numeric values plus 2 series with no data files, giving 6 empty items in total.",
     "NHS Digital data is published under the Open Government Licence v3.0 (OGL)."
   ],
   "series": [
@@ -102,7 +103,7 @@
         "ok": 3,
         "empty": 1
       },
-      "last_fetch": "2026-12-18T17:09:54Z"
+      "last_fetch": "2026-12-25T14:34:30Z"
     },
     {
       "slug": "nhs-dental-statistics",
@@ -128,7 +129,7 @@
       "file_statuses": {
         "ok": 15
       },
-      "last_fetch": "2026-12-18T17:09:54Z"
+      "last_fetch": "2026-12-25T14:34:30Z"
     },
     {
       "slug": "appointments-in-general-practice",
@@ -154,7 +155,7 @@
       "file_statuses": {
         "ok": 11
       },
-      "last_fetch": "2026-12-18T17:09:54Z"
+      "last_fetch": "2026-12-25T14:34:30Z"
     },
     {
       "slug": "adult-social-care-activity-and-finance-report",
@@ -180,7 +181,7 @@
       "file_statuses": {
         "ok": 5
       },
-      "last_fetch": "2026-12-18T17:09:54Z"
+      "last_fetch": "2026-12-25T14:34:30Z"
     },
     {
       "slug": "quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data",
@@ -206,7 +207,7 @@
       "file_statuses": {
         "ok": 14
       },
-      "last_fetch": "2026-12-18T17:09:54Z"
+      "last_fetch": "2026-12-25T14:34:30Z"
     },
     {
       "slug": "nhs-workforce-statistics",
@@ -233,7 +234,7 @@
         "ok": 9,
         "empty": 1
       },
-      "last_fetch": "2026-12-18T17:09:54Z"
+      "last_fetch": "2026-12-25T14:34:30Z"
     },
     {
       "slug": "nhs-outcomes-framework",
@@ -259,33 +260,7 @@
       "file_statuses": {
         "ok": 3
       },
-      "last_fetch": "2026-12-18T17:09:54Z"
-    },
-    {
-      "slug": "hospital-admitted-patient-care-activity",
-      "title": "Hospital Admitted Patient Care Activity",
-      "work_area": "hospital-activity",
-      "series_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-admitted-patient-care-activity",
-      "edition_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-admitted-patient-care-activity/2025-26",
-      "edition_title": "Hospital Admitted Patient Care Activity, 2025-26",
-      "period": "2025-26",
-      "update_rhythm": "annual",
-      "status": "ok",
-      "rows": 3013903,
-      "files_found": 14,
-      "notes": [
-        "selected first edition link outside Upcoming publications"
-      ],
-      "error": null,
-      "datasets": 14,
-      "datasets_with_rows": 14,
-      "datasets_empty": 0,
-      "datasets_skipped_oversize": 0,
-      "datasets_failed": 0,
-      "file_statuses": {
-        "ok": 14
-      },
-      "last_fetch": "2026-12-18T17:09:54Z"
+      "last_fetch": "2026-12-25T14:34:30Z"
     },
     {
       "slug": "community-services-statistics-for-children-young-people-and-adults",
@@ -311,7 +286,7 @@
       "file_statuses": {
         "ok": 5
       },
-      "last_fetch": "2026-12-18T17:09:54Z"
+      "last_fetch": "2026-12-25T14:34:30Z"
     },
     {
       "slug": "general-and-personal-medical-services",
@@ -337,7 +312,7 @@
       "file_statuses": {
         "ok": 3
       },
-      "last_fetch": "2026-12-18T17:09:54Z"
+      "last_fetch": "2026-12-25T14:34:30Z"
     },
     {
       "slug": "mental-health-services-monthly-statistics",
@@ -364,7 +339,7 @@
         "ok": 10,
         "empty": 1
       },
-      "last_fetch": "2026-12-18T17:09:54Z"
+      "last_fetch": "2026-12-25T14:34:30Z"
     },
     {
       "slug": "hospital-accident--emergency-activity",
@@ -391,7 +366,7 @@
         "ok": 8,
         "empty": 1
       },
-      "last_fetch": "2026-12-18T17:09:54Z"
+      "last_fetch": "2026-12-25T14:34:30Z"
     },
     {
       "slug": "nhs-staff-earnings-estimates",
@@ -417,7 +392,7 @@
       "file_statuses": {
         "ok": 8
       },
-      "last_fetch": "2026-12-18T17:09:54Z"
+      "last_fetch": "2026-12-25T14:34:30Z"
     },
     {
       "slug": "hospital-outpatient-activity",
@@ -443,7 +418,7 @@
       "file_statuses": {
         "ok": 15
       },
-      "last_fetch": "2026-12-18T17:09:54Z"
+      "last_fetch": "2026-12-25T14:34:30Z"
     },
     {
       "slug": "nhs-talking-therapies-monthly-statistics-including-employment-advisors",
@@ -469,7 +444,7 @@
       "file_statuses": {
         "ok": 5
       },
-      "last_fetch": "2026-12-18T17:09:54Z"
+      "last_fetch": "2026-12-25T14:34:30Z"
     },
     {
       "slug": "out-of-area-placements-in-mental-health-services",
@@ -495,7 +470,7 @@
       "file_statuses": {
         "ok": 2
       },
-      "last_fetch": "2026-12-18T17:09:54Z"
+      "last_fetch": "2026-12-25T14:34:30Z"
     },
     {
       "slug": "prescriptions-dispensed-in-the-community",
@@ -521,7 +496,7 @@
       "file_statuses": {
         "ok": 1
       },
-      "last_fetch": "2026-12-18T17:09:54Z"
+      "last_fetch": "2026-12-25T14:34:30Z"
     },
     {
       "slug": "general-ophthalmic-services-activity-statistics",
@@ -547,7 +522,7 @@
       "file_statuses": {
         "ok": 1
       },
-      "last_fetch": "2026-12-18T17:09:54Z"
+      "last_fetch": "2026-12-25T14:34:30Z"
     },
     {
       "slug": "prescribing-costs-in-hospitals-and-the-community",
@@ -573,7 +548,7 @@
       "file_statuses": {
         "ok": 1
       },
-      "last_fetch": "2026-12-18T17:09:54Z"
+      "last_fetch": "2026-12-25T14:34:30Z"
     },
     {
       "slug": "nhse-ae-attendances-and-emergency-admissions",
@@ -599,7 +574,29 @@
       "datasets_skipped_oversize": 0,
       "datasets_failed": 0,
       "file_statuses": {},
-      "last_fetch": "2026-12-18T17:09:54Z"
+      "last_fetch": "2026-12-25T14:34:30Z"
+    },
+    {
+      "slug": "hospital-admitted-patient-care-activity",
+      "title": "Hospital Admitted Patient Care Activity",
+      "work_area": "hospital-activity",
+      "series_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-admitted-patient-care-activity",
+      "edition_url": "",
+      "edition_title": "",
+      "period": "",
+      "update_rhythm": "annual",
+      "status": "failed",
+      "rows": 0,
+      "files_found": 0,
+      "notes": [],
+      "error": "Cloudflare/WAF browser challenge did not clear for https://digital.nhs.uk/data-and-information/publications/statistical/hospital-admitted-patient-care-activity (HTTP 403, title 'Just a moment...'); mirror fallback failed: browser navigation failed for https://nhsd-proxy.openprescribing.net/data-and-information/publications/statistical/hospital-admitted-patient-care-activity: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://nhsd-proxy.openprescribing.net/data-and-information/publications/statistical/hospital-admitted-patient-care-activity\", waiting until \"domcontentloaded\"\n",
+      "datasets": 0,
+      "datasets_with_rows": 0,
+      "datasets_empty": 0,
+      "datasets_skipped_oversize": 0,
+      "datasets_failed": 0,
+      "file_statuses": {},
+      "last_fetch": "2026-12-25T14:34:30Z"
     }
   ],
   "datasets": [
@@ -618,7 +615,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/practice-level-prescribing-data/december-2019",
       "file_name": "2019_12_Dec.zip",
       "file_bytes": 214337948,
-      "last_fetch": "2026-12-16T08:32:38Z"
+      "last_fetch": "2026-12-25T14:04:49Z"
     },
     {
       "area": "practice-level-prescribing-data",
@@ -635,7 +632,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/practice-level-prescribing-data/december-2019",
       "file_name": "T201912PDPI BNFT.csv",
       "file_bytes": 776786604,
-      "last_fetch": "2026-12-16T08:33:54Z"
+      "last_fetch": "2026-12-25T14:18:42Z"
     },
     {
       "area": "nhs-dental-statistics",
@@ -652,7 +649,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-dental-statistics/2022-23-annual-report",
       "file_name": "dental_patients_seen_201819_202324_v2.zip",
       "file_bytes": 89202738,
-      "last_fetch": "2026-12-16T08:31:56Z"
+      "last_fetch": "2026-12-25T13:58:06Z"
     },
     {
       "area": "appointments-in-general-practice",
@@ -669,7 +666,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/appointments-in-general-practice/october-2026",
       "file_name": "Appointments_GP_Daily_CSV_Oct_26.zip",
       "file_bytes": 55401449,
-      "last_fetch": "2026-12-16T08:30:10Z"
+      "last_fetch": "2026-12-25T13:50:16Z"
     },
     {
       "area": "adult-social-care-activity-and-finance-report",
@@ -686,7 +683,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/adult-social-care-activity-and-finance-report/2023-24",
       "file_name": "CSV data pack 2023-24 (V2).zip",
       "file_bytes": 23100557,
-      "last_fetch": "2026-12-16T08:23:38Z"
+      "last_fetch": "2026-12-25T13:36:29Z"
     },
     {
       "area": "nhs-dental-statistics",
@@ -703,7 +700,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-dental-statistics/2022-23-annual-report",
       "file_name": "dental_activity_201819_202223.zip",
       "file_bytes": 38203973,
-      "last_fetch": "2026-12-16T02:44:11Z"
+      "last_fetch": "2026-12-25T13:46:35Z"
     },
     {
       "area": "nhs-workforce-statistics",
@@ -720,7 +717,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-workforce-statistics/september-2026",
       "file_name": "NHS HCHS Workforce Statistics, Trusts and core organisations - CSV data files, September 2026.zip",
       "file_bytes": 30363600,
-      "last_fetch": "2026-12-16T02:44:02Z"
+      "last_fetch": "2026-12-25T13:41:23Z"
     },
     {
       "area": "appointments-in-general-practice",
@@ -737,7 +734,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/appointments-in-general-practice/october-2026",
       "file_name": "Practice_Level_Crosstab_Oct_26.zip",
       "file_bytes": 21320916,
-      "last_fetch": "2026-12-16T02:43:44Z"
+      "last_fetch": "2026-12-25T13:33:53Z"
     },
     {
       "area": "appointments-in-general-practice",
@@ -754,7 +751,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/appointments-in-general-practice/october-2026",
       "file_name": "Appointments_GP_National_Categories_CSV_Oct_26.zip",
       "file_bytes": 16305522,
-      "last_fetch": "2026-12-16T02:43:34Z"
+      "last_fetch": "2026-12-25T13:30:38Z"
     },
     {
       "area": "nhs-dental-statistics",
@@ -771,7 +768,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-dental-statistics/2022-23-annual-report",
       "file_name": "geo_dental_clinical_201819_2022223_v2.zip",
       "file_bytes": 19179257,
-      "last_fetch": "2026-12-16T02:43:41Z"
+      "last_fetch": "2026-12-25T13:32:36Z"
     },
     {
       "area": "nhs-outcomes-framework",
@@ -788,7 +785,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-outcomes-framework/february-2025",
       "file_name": "nhs-out-fram-feb-25-csv.zip",
       "file_bytes": 6093215,
-      "last_fetch": "2026-12-16T02:42:43Z"
+      "last_fetch": "2026-12-25T13:26:38Z"
     },
     {
       "area": "nhs-outcomes-framework",
@@ -805,7 +802,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-outcomes-framework/february-2025",
       "file_name": "nhs-out-fram-feb-25-xlsx.zip",
       "file_bytes": 23273194,
-      "last_fetch": "2026-12-16T02:43:53Z"
+      "last_fetch": "2026-12-25T13:40:10Z"
     },
     {
       "area": "general-and-personal-medical-services",
@@ -822,7 +819,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/general-and-personal-medical-services/30-november-2026",
       "file_name": "GPWPracticeCSV.112026.zip",
       "file_bytes": 6376807,
-      "last_fetch": "2026-12-17T14:15:25Z"
+      "last_fetch": "2026-12-25T13:24:57Z"
     },
     {
       "area": "quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data",
@@ -839,7 +836,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data/2025-26",
       "file_name": "QOF_2526_v2.zip",
       "file_bytes": 7591228,
-      "last_fetch": "2026-12-16T02:42:59Z"
+      "last_fetch": "2026-12-25T13:28:02Z"
     },
     {
       "area": "quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data",
@@ -856,7 +853,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data/2025-26",
       "file_name": "qof-2526-prac-prev-ach-pca-cv-v2.xlsx",
       "file_bytes": 10042093,
-      "last_fetch": "2026-12-16T02:43:18Z"
+      "last_fetch": "2026-12-25T13:29:20Z"
     },
     {
       "area": "nhs-dental-statistics",
@@ -873,7 +870,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-dental-statistics/2022-23-annual-report",
       "file_name": "geo_dental_patients_seen_201819_202324_v2.zip",
       "file_bytes": 6185318,
-      "last_fetch": "2026-12-16T02:42:35Z"
+      "last_fetch": "2026-12-25T13:25:45Z"
     },
     {
       "area": "community-services-statistics-for-children-young-people-and-adults",
@@ -890,7 +887,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/community-services-statistics-for-children-young-people-and-adults/september-2026",
       "file_name": "csds-sep26-exp-core-data.zip",
       "file_bytes": 2891498,
-      "last_fetch": "2026-12-16T02:44:29Z"
+      "last_fetch": "2026-12-25T14:32:00Z"
     },
     {
       "area": "community-services-statistics-for-children-young-people-and-adults",
@@ -907,7 +904,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/community-services-statistics-for-children-young-people-and-adults/september-2026",
       "file_name": "csds-oct26-exp-prov-data.zip",
       "file_bytes": 2847212,
-      "last_fetch": "2026-12-16T02:44:40Z"
+      "last_fetch": "2026-12-25T14:34:30Z"
     },
     {
       "area": "nhs-workforce-statistics",
@@ -924,24 +921,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-workforce-statistics/september-2026",
       "file_name": "NHS HCHS Workforce Statistics, Trusts and core organisations - data tables, September 2026.xlsx",
       "file_bytes": 8580018,
-      "last_fetch": "2026-12-16T02:43:01Z"
-    },
-    {
-      "area": "hospital-admitted-patient-care-activity",
-      "dataset": "hosp-epis-stat-admi-diag-imd-2025-26-tab",
-      "period": "2025-26",
-      "rows": 1106132,
-      "metrics": 87,
-      "status": "ok",
-      "capped": false,
-      "note": "Diagnosis Introduction: no numeric metric columns",
-      "source_urls": [
-        "https://files.digital.nhs.uk/93/0AF1FC/hosp-epis-stat-admi-diag-imd-2025-26-tab.xlsx"
-      ],
-      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-admitted-patient-care-activity/2025-26",
-      "file_name": "hosp-epis-stat-admi-diag-imd-2025-26-tab.xlsx",
-      "file_bytes": 7903219,
-      "last_fetch": "2026-12-16T02:42:56Z"
+      "last_fetch": "2026-12-25T13:28:46Z"
     },
     {
       "area": "mental-health-services-monthly-statistics",
@@ -958,7 +938,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/mental-health-services-monthly-statistics/performance-october-2026",
       "file_name": "MHSDS Time_Series_data_April_2016_Mar_Final_2026_Apr_Oct_26_Perf.zip",
       "file_bytes": 33067078,
-      "last_fetch": "2026-12-17T14:32:01Z"
+      "last_fetch": "2026-12-25T13:43:52Z"
     },
     {
       "area": "quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data",
@@ -975,7 +955,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data/2025-26",
       "file_name": "qof-2526-prac-prev-ach-pca-hd.xlsx",
       "file_bytes": 6748578,
-      "last_fetch": "2026-12-16T02:42:53Z"
+      "last_fetch": "2026-12-25T13:27:43Z"
     },
     {
       "area": "nhs-workforce-statistics",
@@ -992,7 +972,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-workforce-statistics/september-2026",
       "file_name": "NHS HCHS Workforce Statistics, Support organisations and central bodies - CSV data files, September 2026.zip",
       "file_bytes": 4670119,
-      "last_fetch": "2026-12-16T02:42:22Z"
+      "last_fetch": "2026-12-25T13:22:45Z"
     },
     {
       "area": "quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data",
@@ -1009,24 +989,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data/2025-26",
       "file_name": "qof-2526-prac-prev-ach-pca-neu.xlsx",
       "file_bytes": 6158550,
-      "last_fetch": "2026-12-16T02:42:41Z"
-    },
-    {
-      "area": "hospital-admitted-patient-care-activity",
-      "dataset": "hosp-epis-stat-admi-proc-2025-26-tab",
-      "period": "2025-26",
-      "rows": 738515,
-      "metrics": 77,
-      "status": "ok",
-      "capped": false,
-      "note": "Procedure Introduction: no numeric metric columns",
-      "source_urls": [
-        "https://files.digital.nhs.uk/42/F2F800/hosp-epis-stat-admi-proc-2025-26-tab.xlsx"
-      ],
-      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-admitted-patient-care-activity/2025-26",
-      "file_name": "hosp-epis-stat-admi-proc-2025-26-tab.xlsx",
-      "file_bytes": 4891628,
-      "last_fetch": "2026-12-16T02:42:20Z"
+      "last_fetch": "2026-12-25T13:26:18Z"
     },
     {
       "area": "appointments-in-general-practice",
@@ -1043,7 +1006,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/appointments-in-general-practice/october-2026",
       "file_name": "Appointments_GP_Regional_CSV_Oct_26.zip",
       "file_bytes": 4458333,
-      "last_fetch": "2026-12-16T02:42:08Z"
+      "last_fetch": "2026-12-25T13:21:22Z"
     },
     {
       "area": "appointments-in-general-practice",
@@ -1060,7 +1023,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/appointments-in-general-practice/october-2026",
       "file_name": "GPAD_Annex1_Practice_Level_Breakdown_Summary_October_2026.xlsx",
       "file_bytes": 7185177,
-      "last_fetch": "2026-12-16T02:42:50Z"
+      "last_fetch": "2026-12-25T13:27:21Z"
     },
     {
       "area": "quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data",
@@ -1077,7 +1040,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data/2025-26",
       "file_name": "qof-2526-prac-dom-pca-v2.xlsx",
       "file_bytes": 4467216,
-      "last_fetch": "2026-12-16T02:42:17Z"
+      "last_fetch": "2026-12-25T13:22:27Z"
     },
     {
       "area": "general-and-personal-medical-services",
@@ -1094,7 +1057,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/general-and-personal-medical-services/30-november-2026",
       "file_name": "GPWIndividualCSV.112026.zip",
       "file_bytes": 4252918,
-      "last_fetch": "2026-12-17T14:12:00Z"
+      "last_fetch": "2026-12-25T13:21:01Z"
     },
     {
       "area": "appointments-in-general-practice",
@@ -1111,7 +1074,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/appointments-in-general-practice/october-2026",
       "file_name": "Appointments_GP_Actual_Duration_CSV_Oct_26.zip",
       "file_bytes": 3416730,
-      "last_fetch": "2026-12-16T02:41:39Z"
+      "last_fetch": "2026-12-25T13:19:43Z"
     },
     {
       "area": "nhs-dental-statistics",
@@ -1128,7 +1091,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-dental-statistics/2022-23-annual-report",
       "file_name": "geo_dental_activity_201819_202223_v2.zip",
       "file_bytes": 2112496,
-      "last_fetch": "2026-12-16T02:40:49Z"
+      "last_fetch": "2026-12-25T13:18:41Z"
     },
     {
       "area": "mental-health-services-monthly-statistics",
@@ -1145,24 +1108,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/mental-health-services-monthly-statistics/performance-october-2026",
       "file_name": "MHSDS OAPs_Time_Series_Apr_23_Mar_Final_2026_April_Oct_26_Perf.zip",
       "file_bytes": 6298917,
-      "last_fetch": "2026-12-17T14:14:54Z"
-    },
-    {
-      "area": "hospital-admitted-patient-care-activity",
-      "dataset": "hosp-epis-stat-admi-diag-2025-26",
-      "period": "2025-26",
-      "rows": 509037,
-      "metrics": 2,
-      "status": "ok",
-      "capped": false,
-      "note": "",
-      "source_urls": [
-        "https://files.digital.nhs.uk/8B/C76110/hosp-epis-stat-admi-diag-2025-26.csv"
-      ],
-      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-admitted-patient-care-activity/2025-26",
-      "file_name": "hosp-epis-stat-admi-diag-2025-26.csv",
-      "file_bytes": 24030798,
-      "last_fetch": "2026-12-16T02:43:56Z"
+      "last_fetch": "2026-12-25T13:24:20Z"
     },
     {
       "area": "hospital-accident--emergency-activity",
@@ -1179,7 +1125,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-accident--emergency-activity/2025-26",
       "file_name": "AE_2526_ECDS_open_data_csv.csv",
       "file_bytes": 47476792,
-      "last_fetch": "2026-12-16T02:44:15Z"
+      "last_fetch": "2026-12-25T13:49:34Z"
     },
     {
       "area": "hospital-accident--emergency-activity",
@@ -1196,7 +1142,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-accident--emergency-activity/2025-26",
       "file_name": "AE2526_ECDS_National_Data_Tables.xlsx",
       "file_bytes": 13580652,
-      "last_fetch": "2026-12-16T02:43:27Z"
+      "last_fetch": "2026-12-25T13:30:09Z"
     },
     {
       "area": "quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data",
@@ -1213,7 +1159,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data/2025-26",
       "file_name": "qof-2526-prac-prev-ach-pca-resp.xlsx",
       "file_bytes": 3252311,
-      "last_fetch": "2026-12-16T02:41:59Z"
+      "last_fetch": "2026-12-25T13:20:08Z"
     },
     {
       "area": "nhs-workforce-statistics",
@@ -1230,7 +1176,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-workforce-statistics/september-2026",
       "file_name": "NHS HCHS Workforce Statistics, Turnover - CSV data files, September 2026.zip",
       "file_bytes": 2299246,
-      "last_fetch": "2026-12-16T02:41:02Z"
+      "last_fetch": "2026-12-25T13:18:58Z"
     },
     {
       "area": "quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data",
@@ -1247,7 +1193,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data/2025-26",
       "file_name": "qof-2526-prac-dom-ach.xlsx",
       "file_bytes": 3586759,
-      "last_fetch": "2026-12-16T02:42:14Z"
+      "last_fetch": "2026-12-25T13:22:13Z"
     },
     {
       "area": "appointments-in-general-practice",
@@ -1264,24 +1210,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/appointments-in-general-practice/october-2026",
       "file_name": "Appointments_GP_SDS_Role_CSV_Oct_26.zip",
       "file_bytes": 2419779,
-      "last_fetch": "2026-12-16T02:40:37Z"
-    },
-    {
-      "area": "hospital-admitted-patient-care-activity",
-      "dataset": "hosp-epis-stat-admi-proc-2025-26",
-      "period": "2025-26",
-      "rows": 367088,
-      "metrics": 2,
-      "status": "ok",
-      "capped": false,
-      "note": "",
-      "source_urls": [
-        "https://files.digital.nhs.uk/F8/2E9779/hosp-epis-stat-admi-proc-2025-26.csv"
-      ],
-      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-admitted-patient-care-activity/2025-26",
-      "file_name": "hosp-epis-stat-admi-proc-2025-26.csv",
-      "file_bytes": 15838681,
-      "last_fetch": "2026-12-16T02:43:30Z"
+      "last_fetch": "2026-12-25T13:18:25Z"
     },
     {
       "area": "appointments-in-general-practice",
@@ -1298,7 +1227,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/appointments-in-general-practice/october-2026",
       "file_name": "PCN_GRANULAR.csv",
       "file_bytes": 64505577,
-      "last_fetch": "2026-12-16T08:31:29Z"
+      "last_fetch": "2026-12-25T13:57:41Z"
     },
     {
       "area": "quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data",
@@ -1315,7 +1244,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data/2025-26",
       "file_name": "qof-2526-prac-prev-ach-pca-ls.xlsx",
       "file_bytes": 2203083,
-      "last_fetch": "2026-12-16T02:41:25Z"
+      "last_fetch": "2026-12-25T13:19:24Z"
     },
     {
       "area": "quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data",
@@ -1332,7 +1261,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data/2025-26",
       "file_name": "qof-2526-prac-prev-ach-pca-vi.xlsx",
       "file_bytes": 1837994,
-      "last_fetch": "2026-12-16T02:41:32Z"
+      "last_fetch": "2026-12-25T13:19:33Z"
     },
     {
       "area": "nhs-staff-earnings-estimates",
@@ -1349,24 +1278,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-staff-earnings-estimates/september-2026",
       "file_name": "Monthly Earnings Estimates to September 2026, NHS Trusts and other core orgs, CSV.csv",
       "file_bytes": 6241878,
-      "last_fetch": "2026-12-16T02:42:38Z"
-    },
-    {
-      "area": "hospital-admitted-patient-care-activity",
-      "dataset": "hosp-epis-stat-admi-pla-2025-26",
-      "period": "2025-26",
-      "rows": 199349,
-      "metrics": 579,
-      "status": "ok",
-      "capped": false,
-      "note": "",
-      "source_urls": [
-        "https://files.digital.nhs.uk/59/6F78FA/hosp-epis-stat-admi-pla-2025-26.csv"
-      ],
-      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-admitted-patient-care-activity/2025-26",
-      "file_name": "hosp-epis-stat-admi-pla-2025-26.csv",
-      "file_bytes": 6880158,
-      "last_fetch": "2026-12-16T02:42:47Z"
+      "last_fetch": "2026-12-25T13:26:11Z"
     },
     {
       "area": "nhs-staff-earnings-estimates",
@@ -1383,7 +1295,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-staff-earnings-estimates/september-2026",
       "file_name": "Monthly Earnings Estimates to September 2026, NHS Support Orgs and Central Bodies, CSV.csv",
       "file_bytes": 5049347,
-      "last_fetch": "2026-12-16T02:42:25Z"
+      "last_fetch": "2026-12-25T13:23:11Z"
     },
     {
       "area": "hospital-accident--emergency-activity",
@@ -1400,7 +1312,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-accident--emergency-activity/2025-26",
       "file_name": "AE_2526_ECDS_pla_output.csv",
       "file_bytes": 60846489,
-      "last_fetch": "2026-12-16T08:31:07Z"
+      "last_fetch": "2026-12-25T13:57:20Z"
     },
     {
       "area": "quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data",
@@ -1417,7 +1329,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data/2025-26",
       "file_name": "qof-2526-prac-prev-ach-pca-gyn.xlsx",
       "file_bytes": 1484773,
-      "last_fetch": "2026-12-16T02:40:11Z"
+      "last_fetch": "2026-12-25T13:17:52Z"
     },
     {
       "area": "mental-health-services-monthly-statistics",
@@ -1434,7 +1346,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/mental-health-services-monthly-statistics/performance-october-2026",
       "file_name": "MHSDS Data_OctPerf_2026.zip",
       "file_bytes": 4383598,
-      "last_fetch": "2026-12-16T02:42:04Z"
+      "last_fetch": "2026-12-25T13:20:25Z"
     },
     {
       "area": "community-services-statistics-for-children-young-people-and-adults",
@@ -1451,7 +1363,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/community-services-statistics-for-children-young-people-and-adults/september-2026",
       "file_name": "csds-sep26-exp-dq.csv",
       "file_bytes": 6102603,
-      "last_fetch": "2026-12-16T02:44:34Z"
+      "last_fetch": "2026-12-25T14:33:27Z"
     },
     {
       "area": "quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data",
@@ -1468,7 +1380,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data/2025-26",
       "file_name": "qof-2526-prac-prev-ach-pca-ms.xlsx",
       "file_bytes": 1386422,
-      "last_fetch": "2026-12-16T02:40:06Z"
+      "last_fetch": "2026-12-25T13:17:46Z"
     },
     {
       "area": "nhs-staff-earnings-estimates",
@@ -1485,7 +1397,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-staff-earnings-estimates/september-2026",
       "file_name": "Monthly Non Basic Pay to September 2026, NHS Trusts and other core orgs, CSV.csv",
       "file_bytes": 3445152,
-      "last_fetch": "2026-12-16T02:41:56Z"
+      "last_fetch": "2026-12-25T13:20:05Z"
     },
     {
       "area": "nhs-workforce-statistics",
@@ -1502,7 +1414,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-workforce-statistics/september-2026",
       "file_name": "NHS HCHS Workforce Statistics, Turnover - data tables, September 2026.xlsx",
       "file_bytes": 1646086,
-      "last_fetch": "2026-12-16T02:40:58Z"
+      "last_fetch": "2026-12-25T13:18:54Z"
     },
     {
       "area": "mental-health-services-monthly-statistics",
@@ -1519,7 +1431,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/mental-health-services-monthly-statistics/performance-october-2026",
       "file_name": "MHSDS Data_Rstr_Oct2026_Prf.zip",
       "file_bytes": 2411327,
-      "last_fetch": "2026-12-16T02:40:17Z"
+      "last_fetch": "2026-12-25T13:17:59Z"
     },
     {
       "area": "mental-health-services-monthly-statistics",
@@ -1536,7 +1448,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/mental-health-services-monthly-statistics/performance-october-2026",
       "file_name": "MHSDS Data_OAPs_OctPerf_2026.zip",
       "file_bytes": 6295416,
-      "last_fetch": "2026-12-16T02:42:28Z"
+      "last_fetch": "2026-12-25T13:23:18Z"
     },
     {
       "area": "general-and-personal-medical-services",
@@ -1553,7 +1465,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/general-and-personal-medical-services/30-november-2026",
       "file_name": "GPW Bulletin Tables - November 2026.xlsx",
       "file_bytes": 1482977,
-      "last_fetch": "2026-12-17T14:09:26Z"
+      "last_fetch": "2026-12-25T13:17:27Z"
     },
     {
       "area": "nhs-dental-statistics",
@@ -1570,7 +1482,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-dental-statistics/2022-23-annual-report",
       "file_name": "dental_mapping_2023_v2.csv",
       "file_bytes": 9545835,
-      "last_fetch": "2026-12-16T02:43:15Z"
+      "last_fetch": "2026-12-25T13:29:12Z"
     },
     {
       "area": "quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data",
@@ -1587,7 +1499,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data/2025-26",
       "file_name": "qof-2526-sicbl-prev-ach-pca-v2.xlsx",
       "file_bytes": 1027196,
-      "last_fetch": "2026-12-16T02:40:01Z"
+      "last_fetch": "2026-12-25T13:17:40Z"
     },
     {
       "area": "nhs-talking-therapies-monthly-statistics-including-employment-advisors",
@@ -1604,7 +1516,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-talking-therapies-monthly-statistics-including-employment-advisors/performance-october-2026",
       "file_name": "nhstalkingtherapies_month_oct_2026_activity_performance.csv",
       "file_bytes": 48765976,
-      "last_fetch": "2026-12-18T17:09:54Z"
+      "last_fetch": "2026-12-25T13:50:03Z"
     },
     {
       "area": "nhs-workforce-statistics",
@@ -1621,7 +1533,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-workforce-statistics/september-2026",
       "file_name": "NHS HCHS Workforce Statistics, Turnover benchmarking - data tables, September 2026.xlsx",
       "file_bytes": 1079530,
-      "last_fetch": "2026-12-16T02:39:57Z"
+      "last_fetch": "2026-12-25T13:17:37Z"
     },
     {
       "area": "nhs-staff-earnings-estimates",
@@ -1638,7 +1550,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-staff-earnings-estimates/september-2026",
       "file_name": "Monthly Non Basic Pay to September 2026, NHS Support Orgs and Central Bodies, CSV.csv",
       "file_bytes": 1920095,
-      "last_fetch": "2026-12-16T02:41:17Z"
+      "last_fetch": "2026-12-25T13:19:17Z"
     },
     {
       "area": "nhs-staff-earnings-estimates",
@@ -1655,7 +1567,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-staff-earnings-estimates/september-2026",
       "file_name": "Monthly Earnings by AfC band and grade step to September 2026, NHS Trusts and other core orgs, CSV.csv",
       "file_bytes": 1581075,
-      "last_fetch": "2026-12-16T02:41:21Z"
+      "last_fetch": "2026-12-25T13:19:22Z"
     },
     {
       "area": "hospital-outpatient-activity",
@@ -1672,7 +1584,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-outpatient-activity/2025-26",
       "file_name": "hosp-epis-stat-outp-prim-diag-main-proc-2025-26-data.csv",
       "file_bytes": 7009668,
-      "last_fetch": "2026-12-16T02:42:48Z"
+      "last_fetch": "2026-12-25T13:27:15Z"
     },
     {
       "area": "out-of-area-placements-in-mental-health-services",
@@ -1689,7 +1601,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/out-of-area-placements-in-mental-health-services/march-2024",
       "file_name": "oaps-additional-data-mar-2024.xlsx",
       "file_bytes": 849354,
-      "last_fetch": "2026-12-16T02:39:40Z"
+      "last_fetch": "2026-12-25T13:17:18Z"
     },
     {
       "area": "out-of-area-placements-in-mental-health-services",
@@ -1706,7 +1618,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/out-of-area-placements-in-mental-health-services/march-2024",
       "file_name": "oaps-open-data-mar-2024.csv",
       "file_bytes": 11562667,
-      "last_fetch": "2026-12-16T02:43:21Z"
+      "last_fetch": "2026-12-25T13:29:57Z"
     },
     {
       "area": "mental-health-services-monthly-statistics",
@@ -1723,7 +1635,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/mental-health-services-monthly-statistics/performance-october-2026",
       "file_name": "MHSDS ASCOF_OctPerf_2026.zip",
       "file_bytes": 655474,
-      "last_fetch": "2026-12-16T02:39:19Z"
+      "last_fetch": "2026-12-25T13:16:48Z"
     },
     {
       "area": "nhs-talking-therapies-monthly-statistics-including-employment-advisors",
@@ -1740,7 +1652,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-talking-therapies-monthly-statistics-including-employment-advisors/performance-october-2026",
       "file_name": "nhstalkingtherapies_time_series_oct_2025_oct_2026_key_measures.csv",
       "file_bytes": 29116158,
-      "last_fetch": "2026-12-18T17:04:31Z"
+      "last_fetch": "2026-12-25T13:41:14Z"
     },
     {
       "area": "hospital-outpatient-activity",
@@ -1757,7 +1669,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-outpatient-activity/2025-26",
       "file_name": "hosp-epis-stat-outp-prim-diag-2025-26-tab.xlsx",
       "file_bytes": 628803,
-      "last_fetch": "2026-12-16T02:39:13Z"
+      "last_fetch": "2026-12-25T13:16:40Z"
     },
     {
       "area": "appointments-in-general-practice",
@@ -1774,7 +1686,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/appointments-in-general-practice/october-2026",
       "file_name": "National_Overview.csv",
       "file_bytes": 6156600,
-      "last_fetch": "2026-12-16T02:42:32Z"
+      "last_fetch": "2026-12-25T13:25:39Z"
     },
     {
       "area": "mental-health-services-monthly-statistics",
@@ -1791,7 +1703,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/mental-health-services-monthly-statistics/performance-october-2026",
       "file_name": "MHSDS Data_4WW_OctPerf_2026.zip",
       "file_bytes": 803859,
-      "last_fetch": "2026-12-16T02:39:32Z"
+      "last_fetch": "2026-12-25T13:17:07Z"
     },
     {
       "area": "hospital-accident--emergency-activity",
@@ -1808,7 +1720,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-accident--emergency-activity/2025-26",
       "file_name": "AE2526_CQI_Open_Data_AR.csv",
       "file_bytes": 4303505,
-      "last_fetch": "2026-12-16T02:42:02Z"
+      "last_fetch": "2026-12-25T13:20:20Z"
     },
     {
       "area": "hospital-outpatient-activity",
@@ -1825,7 +1737,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-outpatient-activity/2025-26",
       "file_name": "hosp-epis-stat-outp-pla-2025-26-tab.csv",
       "file_bytes": 6618690,
-      "last_fetch": "2026-12-16T02:42:49Z"
+      "last_fetch": "2026-12-25T13:27:18Z"
     },
     {
       "area": "nhs-talking-therapies-monthly-statistics-including-employment-advisors",
@@ -1842,7 +1754,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-talking-therapies-monthly-statistics-including-employment-advisors/performance-october-2026",
       "file_name": "nhstalkingtherapies_dq_oct_2026_performance.csv",
       "file_bytes": 2609388,
-      "last_fetch": "2026-12-16T02:41:37Z"
+      "last_fetch": "2026-12-25T13:19:41Z"
     },
     {
       "area": "adult-social-care-activity-and-finance-report",
@@ -1859,7 +1771,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/adult-social-care-activity-and-finance-report/2023-24",
       "file_name": "ASCFR and SALT Data Tables 2023-24.xlsx",
       "file_bytes": 781490,
-      "last_fetch": "2026-12-16T02:39:30Z"
+      "last_fetch": "2026-12-25T13:17:03Z"
     },
     {
       "area": "nhs-workforce-statistics",
@@ -1876,7 +1788,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-workforce-statistics/september-2026",
       "file_name": "NHS HCHS Workforce Statistics, Turnover benchmarking - CSV data files, September 2026.zip",
       "file_bytes": 272516,
-      "last_fetch": "2026-12-16T02:38:52Z"
+      "last_fetch": "2026-12-25T13:16:18Z"
     },
     {
       "area": "hospital-outpatient-activity",
@@ -1893,7 +1805,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-outpatient-activity/2025-26",
       "file_name": "hosp-epis-stat-outp-main-proc-2025-26-tab.xlsx",
       "file_bytes": 352992,
-      "last_fetch": "2026-12-16T02:39:03Z"
+      "last_fetch": "2026-12-25T13:16:30Z"
     },
     {
       "area": "nhs-staff-earnings-estimates",
@@ -1910,7 +1822,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-staff-earnings-estimates/september-2026",
       "file_name": "Monthly Earnings by AfC band and grade step to September 2026, NHS Support Organisations and Central Bodies, CSV.csv",
       "file_bytes": 729911,
-      "last_fetch": "2026-12-16T02:39:23Z"
+      "last_fetch": "2026-12-25T13:16:55Z"
     },
     {
       "area": "mental-health-services-monthly-statistics",
@@ -1927,24 +1839,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/mental-health-services-monthly-statistics/performance-october-2026",
       "file_name": "DQ_vodim_OctPerf_2026.csv",
       "file_bytes": 12515499,
-      "last_fetch": "2026-12-16T02:43:24Z"
-    },
-    {
-      "area": "hospital-admitted-patient-care-activity",
-      "dataset": "hosp-epis-stat-admi-oth-2025-26",
-      "period": "2025-26",
-      "rows": 31590,
-      "metrics": 5,
-      "status": "ok",
-      "capped": false,
-      "note": "",
-      "source_urls": [
-        "https://files.digital.nhs.uk/23/3E51F8/hosp-epis-stat-admi-oth-2025-26.csv"
-      ],
-      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-admitted-patient-care-activity/2025-26",
-      "file_name": "hosp-epis-stat-admi-oth-2025-26.csv",
-      "file_bytes": 1226863,
-      "last_fetch": "2026-12-16T02:39:47Z"
+      "last_fetch": "2026-12-25T13:30:03Z"
     },
     {
       "area": "nhs-dental-statistics",
@@ -1961,7 +1856,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-dental-statistics/2022-23-annual-report",
       "file_name": "geo_dental_population_2019_2020.zip",
       "file_bytes": 160138,
-      "last_fetch": "2026-12-16T02:38:29Z"
+      "last_fetch": "2026-12-25T13:15:54Z"
     },
     {
       "area": "quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data",
@@ -1978,7 +1873,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data/2025-26",
       "file_name": "qof-2526-icb-prev-ach-pca-v2.xlsx",
       "file_bytes": 634721,
-      "last_fetch": "2026-12-16T02:39:16Z"
+      "last_fetch": "2026-12-25T13:16:44Z"
     },
     {
       "area": "nhs-dental-statistics",
@@ -1995,7 +1890,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-dental-statistics/2022-23-annual-report",
       "file_name": "dental_workforce_201819_202223.zip",
       "file_bytes": 157018,
-      "last_fetch": "2026-12-16T02:38:26Z"
+      "last_fetch": "2026-12-25T13:15:50Z"
     },
     {
       "area": "nhs-talking-therapies-monthly-statistics-including-employment-advisors",
@@ -2012,7 +1907,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-talking-therapies-monthly-statistics-including-employment-advisors/performance-october-2026",
       "file_name": "nhstalkingtherapies_month_oct_2026_ea_performance.csv",
       "file_bytes": 18591350,
-      "last_fetch": "2026-12-18T16:58:58Z"
+      "last_fetch": "2026-12-25T13:32:29Z"
     },
     {
       "area": "appointments-in-general-practice",
@@ -2029,24 +1924,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/appointments-in-general-practice/october-2026",
       "file_name": "GP_Appointment_Publication_Summary_October_2026.xlsx",
       "file_bytes": 458242,
-      "last_fetch": "2026-12-16T02:39:11Z"
-    },
-    {
-      "area": "hospital-admitted-patient-care-activity",
-      "dataset": "hosp-epis-stat-admi-hosp-prov-2025-26-tab",
-      "period": "2025-26",
-      "rows": 23635,
-      "metrics": 43,
-      "status": "ok",
-      "capped": false,
-      "note": "",
-      "source_urls": [
-        "https://files.digital.nhs.uk/65/079AF5/hosp-epis-stat-admi-hosp-prov-2025-26-tab.xlsx"
-      ],
-      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-admitted-patient-care-activity/2025-26",
-      "file_name": "hosp-epis-stat-admi-hosp-prov-2025-26-tab.xlsx",
-      "file_bytes": 242766,
-      "last_fetch": "2026-12-16T02:38:48Z"
+      "last_fetch": "2026-12-25T13:16:37Z"
     },
     {
       "area": "nhs-staff-earnings-estimates",
@@ -2063,7 +1941,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-staff-earnings-estimates/september-2026",
       "file_name": "NHS Staff Annual Earnings Estimates to September 2026, NHS Trusts and other core orgs, Tables.xlsx",
       "file_bytes": 294644,
-      "last_fetch": "2026-12-16T02:38:59Z"
+      "last_fetch": "2026-12-25T13:16:25Z"
     },
     {
       "area": "nhs-workforce-statistics",
@@ -2080,7 +1958,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-workforce-statistics/september-2026",
       "file_name": "NHS HCHS Workforce Statistics, Support organisations and central bodies - data tables, September 2026.xlsx",
       "file_bytes": 183057,
-      "last_fetch": "2026-12-16T02:38:36Z"
+      "last_fetch": "2026-12-25T13:16:04Z"
     },
     {
       "area": "nhs-staff-earnings-estimates",
@@ -2097,24 +1975,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-staff-earnings-estimates/september-2026",
       "file_name": "NHS Staff Annual Earnings Estimates to September 2026, NHS Support Orgs and Central Bodies, Tables.xlsx",
       "file_bytes": 265128,
-      "last_fetch": "2026-12-16T02:38:50Z"
-    },
-    {
-      "area": "hospital-admitted-patient-care-activity",
-      "dataset": "hosp-epis-stat-admi-ext-cause-2025-26-tab",
-      "period": "2025-26",
-      "rows": 15836,
-      "metrics": 43,
-      "status": "ok",
-      "capped": false,
-      "note": "",
-      "source_urls": [
-        "https://files.digital.nhs.uk/7C/C66AF4/hosp-epis-stat-admi-ext-cause-2025-26-tab.xlsx"
-      ],
-      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-admitted-patient-care-activity/2025-26",
-      "file_name": "hosp-epis-stat-admi-ext-cause-2025-26-tab.xlsx",
-      "file_bytes": 155298,
-      "last_fetch": "2026-12-16T02:38:21Z"
+      "last_fetch": "2026-12-25T13:16:15Z"
     },
     {
       "area": "nhs-dental-statistics",
@@ -2131,7 +1992,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-dental-statistics/2022-23-annual-report",
       "file_name": "dental_geographical_breakdown_22_23_v2.0.xlsx",
       "file_bytes": 750551,
-      "last_fetch": "2026-12-16T02:39:26Z"
+      "last_fetch": "2026-12-25T13:16:59Z"
     },
     {
       "area": "hospital-outpatient-activity",
@@ -2148,7 +2009,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-outpatient-activity/2025-26",
       "file_name": "hosp-epis-stat-outp-all-firs-atte-2025-26-data.csv",
       "file_bytes": 1051150,
-      "last_fetch": "2026-12-16T02:39:49Z"
+      "last_fetch": "2026-12-25T13:17:24Z"
     },
     {
       "area": "nhs-dental-statistics",
@@ -2165,24 +2026,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-dental-statistics/2022-23-annual-report",
       "file_name": "Corrected contractor V code mapping.csv",
       "file_bytes": 399213,
-      "last_fetch": "2026-12-16T02:39:08Z"
-    },
-    {
-      "area": "hospital-admitted-patient-care-activity",
-      "dataset": "hosp-epis-stat-admi-spec-2025-26-tab",
-      "period": "2025-26",
-      "rows": 11470,
-      "metrics": 45,
-      "status": "ok",
-      "capped": false,
-      "note": "Specialty Introduction: no numeric metric columns",
-      "source_urls": [
-        "https://files.digital.nhs.uk/5A/DD47E9/hosp-epis-stat-admi-spec-2025-26-tab.xlsx"
-      ],
-      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-admitted-patient-care-activity/2025-26",
-      "file_name": "hosp-epis-stat-admi-spec-2025-26-tab.xlsx",
-      "file_bytes": 213156,
-      "last_fetch": "2026-12-16T02:38:43Z"
+      "last_fetch": "2026-12-25T13:16:36Z"
     },
     {
       "area": "adult-social-care-activity-and-finance-report",
@@ -2199,7 +2043,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/adult-social-care-activity-and-finance-report/2023-24",
       "file_name": "ASCFR (NCE) Data Tables 2023-24.xlsx",
       "file_bytes": 374781,
-      "last_fetch": "2026-12-16T02:39:05Z"
+      "last_fetch": "2026-12-25T13:16:33Z"
     },
     {
       "area": "community-services-statistics-for-children-young-people-and-adults",
@@ -2216,7 +2060,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/community-services-statistics-for-children-young-people-and-adults/september-2026",
       "file_name": "csds-sep26-exp-hv-data.csv",
       "file_bytes": 1465725,
-      "last_fetch": "2026-12-16T02:44:31Z"
+      "last_fetch": "2026-12-25T14:32:56Z"
     },
     {
       "area": "practice-level-prescribing-data",
@@ -2233,7 +2077,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/practice-level-prescribing-data/december-2019",
       "file_name": "T201912ADDR BNFT.csv",
       "file_bytes": 964677,
-      "last_fetch": "2026-12-16T02:39:45Z"
+      "last_fetch": "2026-12-25T13:17:21Z"
     },
     {
       "area": "nhs-dental-statistics",
@@ -2250,7 +2094,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-dental-statistics/2022-23-annual-report",
       "file_name": "geo_dental_charges_201819_202223_v2.zip",
       "file_bytes": 118494,
-      "last_fetch": "2026-12-16T02:38:08Z"
+      "last_fetch": "2026-12-25T13:15:37Z"
     },
     {
       "area": "hospital-outpatient-activity",
@@ -2267,7 +2111,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-outpatient-activity/2025-26",
       "file_name": "hosp-epis-stat-outp-all-atte-2025-26-tab.xlsx",
       "file_bytes": 119175,
-      "last_fetch": "2026-12-16T02:38:09Z"
+      "last_fetch": "2026-12-25T13:15:39Z"
     },
     {
       "area": "hospital-outpatient-activity",
@@ -2284,24 +2128,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-outpatient-activity/2025-26",
       "file_name": "hosp-epis-stat-outp-first-atte-2025-26-tab.xlsx",
       "file_bytes": 127839,
-      "last_fetch": "2026-12-16T02:38:13Z"
-    },
-    {
-      "area": "hospital-admitted-patient-care-activity",
-      "dataset": "hosp-epis-stat-admi-icb-2025-26-tab",
-      "period": "2025-26",
-      "rows": 6946,
-      "metrics": 171,
-      "status": "ok",
-      "capped": false,
-      "note": "",
-      "source_urls": [
-        "https://files.digital.nhs.uk/F6/E2DEA4/hosp-epis-stat-admi-icb-2025-26-tab.xlsx"
-      ],
-      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-admitted-patient-care-activity/2025-26",
-      "file_name": "hosp-epis-stat-admi-icb-2025-26-tab.xlsx",
-      "file_bytes": 123236,
-      "last_fetch": "2026-12-16T02:38:11Z"
+      "last_fetch": "2026-12-25T13:15:42Z"
     },
     {
       "area": "quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data",
@@ -2318,7 +2145,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data/2025-26",
       "file_name": "qof-2526-nat-reg-prev-ach-pca-v2.xlsx",
       "file_bytes": 313484,
-      "last_fetch": "2026-12-16T02:39:01Z"
+      "last_fetch": "2026-12-25T13:16:28Z"
     },
     {
       "area": "mental-health-services-monthly-statistics",
@@ -2335,7 +2162,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/mental-health-services-monthly-statistics/performance-october-2026",
       "file_name": "DQ_coverage_OctPerf_2026.csv",
       "file_bytes": 2303961,
-      "last_fetch": "2026-12-16T02:40:36Z"
+      "last_fetch": "2026-12-25T13:18:23Z"
     },
     {
       "area": "nhs-dental-statistics",
@@ -2352,7 +2179,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-dental-statistics/2022-23-annual-report",
       "file_name": "nhs-dent-stats-22-23-workforce.xlsx",
       "file_bytes": 146531,
-      "last_fetch": "2026-12-16T02:38:17Z"
+      "last_fetch": "2026-12-25T13:15:47Z"
     },
     {
       "area": "nhs-dental-statistics",
@@ -2369,7 +2196,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-dental-statistics/2022-23-annual-report",
       "file_name": "dental_national_overview_22_23_v2.0.xlsx",
       "file_bytes": 285131,
-      "last_fetch": "2026-12-16T02:38:56Z"
+      "last_fetch": "2026-12-25T13:16:22Z"
     },
     {
       "area": "hospital-accident--emergency-activity",
@@ -2386,7 +2213,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-accident--emergency-activity/2025-26",
       "file_name": "AE2526_ECDS_MSitAE_Tables.xlsx",
       "file_bytes": 195892,
-      "last_fetch": "2026-12-16T02:38:39Z"
+      "last_fetch": "2026-12-25T13:16:07Z"
     },
     {
       "area": "hospital-accident--emergency-activity",
@@ -2403,7 +2230,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-accident--emergency-activity/2025-26",
       "file_name": "AE_2526 acci-emer-workforce-data.xlsx",
       "file_bytes": 164653,
-      "last_fetch": "2026-12-16T02:38:31Z"
+      "last_fetch": "2026-12-25T13:15:57Z"
     },
     {
       "area": "prescriptions-dispensed-in-the-community",
@@ -2420,24 +2247,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/prescriptions-dispensed-in-the-community/prescriptions-dispensed-in-the-community-england---2007---2017",
       "file_name": "PDitC_2017_Appendix_Tables.xls",
       "file_bytes": 152576,
-      "last_fetch": "2026-12-16T02:38:19Z"
-    },
-    {
-      "area": "hospital-admitted-patient-care-activity",
-      "dataset": "hosp-epis-stat-admi-acc-2025-26-tab",
-      "period": "2025-26",
-      "rows": 2587,
-      "metrics": 47,
-      "status": "ok",
-      "capped": false,
-      "note": "Title Sheet: no header row found; Contents: no header row found",
-      "source_urls": [
-        "https://files.digital.nhs.uk/76/9F1338/hosp-epis-stat-admi-acc-2025-26-tab.xlsx"
-      ],
-      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-admitted-patient-care-activity/2025-26",
-      "file_name": "hosp-epis-stat-admi-acc-2025-26-tab.xlsx",
-      "file_bytes": 157056,
-      "last_fetch": "2026-12-16T02:38:24Z"
+      "last_fetch": "2026-12-25T13:15:48Z"
     },
     {
       "area": "nhs-workforce-statistics",
@@ -2454,7 +2264,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-workforce-statistics/september-2026",
       "file_name": "NHS HCHS Workforce Statistics, Reasons for Leaving - data tables, September 2026.xlsx",
       "file_bytes": 51568,
-      "last_fetch": "2026-12-16T02:37:39Z"
+      "last_fetch": "2026-12-25T13:15:09Z"
     },
     {
       "area": "appointments-in-general-practice",
@@ -2471,7 +2281,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/appointments-in-general-practice/october-2026",
       "file_name": "NIMS Covid Vaccine counts_Oct_26.csv",
       "file_bytes": 169596,
-      "last_fetch": "2026-12-16T02:38:33Z"
+      "last_fetch": "2026-12-25T13:16:00Z"
     },
     {
       "area": "hospital-outpatient-activity",
@@ -2488,7 +2298,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-outpatient-activity/2025-26",
       "file_name": "hosp-epis-stat-outp-main-spec-tret_spec-2025-26-data.csv",
       "file_bytes": 205867,
-      "last_fetch": "2026-12-16T02:38:41Z"
+      "last_fetch": "2026-12-25T13:16:11Z"
     },
     {
       "area": "nhs-dental-statistics",
@@ -2505,7 +2315,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-dental-statistics/2022-23-annual-report",
       "file_name": "geo_dental_orthodontic_201819_202223_v2.zip",
       "file_bytes": 30948,
-      "last_fetch": "2026-12-16T02:37:36Z"
+      "last_fetch": "2026-12-25T13:15:07Z"
     },
     {
       "area": "hospital-outpatient-activity",
@@ -2522,24 +2332,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-outpatient-activity/2025-26",
       "file_name": "hosp-epis-stat-outp-trea-spec-2025-26-tab.xlsx",
       "file_bytes": 69685,
-      "last_fetch": "2026-12-16T02:37:46Z"
-    },
-    {
-      "area": "hospital-admitted-patient-care-activity",
-      "dataset": "hosp-epis-stat-admi-demog-2025-26-tab",
-      "period": "2025-26",
-      "rows": 1290,
-      "metrics": 43,
-      "status": "ok",
-      "capped": false,
-      "note": "Demographic Introduction: no numeric metric columns",
-      "source_urls": [
-        "https://files.digital.nhs.uk/FE/D3D518/hosp-epis-stat-admi-demog-2025-26-tab.xlsx"
-      ],
-      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-admitted-patient-care-activity/2025-26",
-      "file_name": "hosp-epis-stat-admi-demog-2025-26-tab.xlsx",
-      "file_bytes": 102244,
-      "last_fetch": "2026-12-16T02:38:01Z"
+      "last_fetch": "2026-12-25T13:15:20Z"
     },
     {
       "area": "hospital-outpatient-activity",
@@ -2556,7 +2349,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-outpatient-activity/2025-26",
       "file_name": "hosp-epis-stat-outp-main-spec-2025-26-tab.xlsx",
       "file_bytes": 62377,
-      "last_fetch": "2026-12-16T02:37:43Z"
+      "last_fetch": "2026-12-25T13:15:16Z"
     },
     {
       "area": "general-ophthalmic-services-activity-statistics",
@@ -2573,7 +2366,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/general-ophthalmic-services-activity-statistics/england-year-ending-31-march-2020",
       "file_name": "gene-opht-serv-acti-eng-year-eng-mar-20-ann-a.xlsx",
       "file_bytes": 112263,
-      "last_fetch": "2026-12-16T02:38:05Z"
+      "last_fetch": "2026-12-25T13:15:34Z"
     },
     {
       "area": "nhs-talking-therapies-monthly-statistics-including-employment-advisors",
@@ -2590,7 +2383,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-talking-therapies-monthly-statistics-including-employment-advisors/performance-october-2026",
       "file_name": "nhstalkingtherapies_rolling_quarterly_aug_sep_oct_2026.csv",
       "file_bytes": 226358,
-      "last_fetch": "2026-12-18T16:48:51Z"
+      "last_fetch": "2026-12-25T13:16:12Z"
     },
     {
       "area": "hospital-accident--emergency-activity",
@@ -2607,7 +2400,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-accident--emergency-activity/2025-26",
       "file_name": "AE2526_ECDS_Summary_Report_Tables.xlsx",
       "file_bytes": 93013,
-      "last_fetch": "2026-12-16T02:37:57Z"
+      "last_fetch": "2026-12-25T13:15:31Z"
     },
     {
       "area": "adult-social-care-activity-and-finance-report",
@@ -2624,7 +2417,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/adult-social-care-activity-and-finance-report/2023-24",
       "file_name": "Data Quality Summary 2023-24.xlsx",
       "file_bytes": 4344967,
-      "last_fetch": "2026-12-16T02:42:11Z"
+      "last_fetch": "2026-12-25T13:22:02Z"
     },
     {
       "area": "hospital-outpatient-activity",
@@ -2641,7 +2434,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-outpatient-activity/2025-26",
       "file_name": "hosp-epis-stat-outp-rep-tabs-2025-26-tab.xlsx",
       "file_bytes": 142119,
-      "last_fetch": "2026-12-16T02:38:14Z"
+      "last_fetch": "2026-12-25T13:15:44Z"
     },
     {
       "area": "mental-health-services-monthly-statistics",
@@ -2658,24 +2451,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/mental-health-services-monthly-statistics/performance-october-2026",
       "file_name": "MHSDS Combined_Backlog_metrics_Perf_Oct_2026.zip",
       "file_bytes": 4946,
-      "last_fetch": "2026-12-16T02:37:31Z"
-    },
-    {
-      "area": "hospital-admitted-patient-care-activity",
-      "dataset": "hosp-epis-stat-admi-summary-tabs-2025-26",
-      "period": "2025-26",
-      "rows": 340,
-      "metrics": 20,
-      "status": "ok",
-      "capped": false,
-      "note": "Title sheet: no header row found; Contents: no numeric metric columns",
-      "source_urls": [
-        "https://files.digital.nhs.uk/94/B80261/hosp-epis-stat-admi-summary-tabs-2025-26.xlsx"
-      ],
-      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-admitted-patient-care-activity/2025-26",
-      "file_name": "hosp-epis-stat-admi-summary-tabs-2025-26.xlsx",
-      "file_bytes": 99129,
-      "last_fetch": "2026-12-16T02:37:59Z"
+      "last_fetch": "2026-12-25T13:15:01Z"
     },
     {
       "area": "adult-social-care-activity-and-finance-report",
@@ -2692,7 +2468,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/adult-social-care-activity-and-finance-report/2023-24",
       "file_name": "User Numbers Time series 2023-24.xlsx",
       "file_bytes": 204659,
-      "last_fetch": "2026-12-16T02:38:40Z"
+      "last_fetch": "2026-12-25T13:16:10Z"
     },
     {
       "area": "hospital-outpatient-activity",
@@ -2709,7 +2485,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-outpatient-activity/2025-26",
       "file_name": "hosp-epis-stat-outp-eth-imd-dec-2025-26-data.csv",
       "file_bytes": 19170,
-      "last_fetch": "2026-12-16T02:37:32Z"
+      "last_fetch": "2026-12-25T13:15:03Z"
     },
     {
       "area": "prescribing-costs-in-hospitals-and-the-community",
@@ -2726,7 +2502,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/prescribing-costs-in-hospitals-and-the-community/2019-2020",
       "file_name": "hosp-pres-eng-201920-tables.xlsx",
       "file_bytes": 84440,
-      "last_fetch": "2026-12-16T02:37:50Z"
+      "last_fetch": "2026-12-25T13:15:25Z"
     },
     {
       "area": "hospital-outpatient-activity",
@@ -2743,7 +2519,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-outpatient-activity/2025-26",
       "file_name": "hosp-epis-stat-outp-ethn-cat-2025-26-tab.xlsx",
       "file_bytes": 54885,
-      "last_fetch": "2026-12-16T02:37:40Z"
+      "last_fetch": "2026-12-25T13:15:12Z"
     },
     {
       "area": "community-services-statistics-for-children-young-people-and-adults",
@@ -2760,24 +2536,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/community-services-statistics-for-children-young-people-and-adults/september-2026",
       "file_name": "csds-exp-metadata-v3-2.xlsx",
       "file_bytes": 227989,
-      "last_fetch": "2026-12-16T02:44:36Z"
-    },
-    {
-      "area": "hospital-admitted-patient-care-activity",
-      "dataset": "hosp-epis-stat-admi-metadata-2025-26",
-      "period": "2025-26",
-      "rows": 88,
-      "metrics": 2,
-      "status": "ok",
-      "capped": false,
-      "note": "Front Sheet: no header row found; Table Descriptions: no numeric metric columns; Column Descriptions: no numeric metric columns; Column Descriptions-csv: no numeric metric columns",
-      "source_urls": [
-        "https://files.digital.nhs.uk/75/F4E659/hosp-epis-stat-admi-metadata-2025-26.xlsx"
-      ],
-      "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-admitted-patient-care-activity/2025-26",
-      "file_name": "hosp-epis-stat-admi-metadata-2025-26.xlsx",
-      "file_bytes": 88726,
-      "last_fetch": "2026-12-16T02:37:52Z"
+      "last_fetch": "2026-12-25T14:33:59Z"
     },
     {
       "area": "hospital-outpatient-activity",
@@ -2794,7 +2553,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-outpatient-activity/2025-26",
       "file_name": "hosp-epis-stat-outp-imd-dec-2025-26-tab.xlsx",
       "file_bytes": 56418,
-      "last_fetch": "2026-12-16T02:37:41Z"
+      "last_fetch": "2026-12-25T13:15:14Z"
     },
     {
       "area": "hospital-accident--emergency-activity",
@@ -2811,7 +2570,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-accident--emergency-activity/2025-26",
       "file_name": "AE2526_Home_Nations_Comparison.xlsx",
       "file_bytes": 65951,
-      "last_fetch": "2026-12-16T02:37:44Z"
+      "last_fetch": "2026-12-25T13:15:18Z"
     },
     {
       "area": "nhs-outcomes-framework",
@@ -2828,7 +2587,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-outcomes-framework/february-2025",
       "file_name": "NHS OF Indicators - Data Source Links v2.2.xlsx",
       "file_bytes": 74209,
-      "last_fetch": "2026-12-16T02:37:48Z"
+      "last_fetch": "2026-12-25T13:15:23Z"
     },
     {
       "area": "nhs-dental-statistics",
@@ -2845,7 +2604,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-dental-statistics/2022-23-annual-report",
       "file_name": "dental_metadata_202223.xlsx",
       "file_bytes": 20901,
-      "last_fetch": "2026-12-16T02:37:34Z"
+      "last_fetch": "2026-12-25T13:15:05Z"
     },
     {
       "area": "hospital-outpatient-activity",
@@ -2862,7 +2621,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-outpatient-activity/2025-26",
       "file_name": "hosp-epis-stat-outp-meta-2025-26-tab.xlsx",
       "file_bytes": 90885,
-      "last_fetch": "2026-12-16T02:37:56Z"
+      "last_fetch": "2026-12-25T13:15:28Z"
     },
     {
       "area": "hospital-accident--emergency-activity",
@@ -2879,7 +2638,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-accident--emergency-activity/2025-26",
       "file_name": "AE_2526_Metadata.xlsx",
       "file_bytes": 89400,
-      "last_fetch": "2026-12-16T02:37:54Z"
+      "last_fetch": "2026-12-25T13:15:27Z"
     },
     {
       "area": "mental-health-services-monthly-statistics",
@@ -2896,7 +2655,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/mental-health-services-monthly-statistics/performance-october-2026",
       "file_name": "MHSDS_DQ_prov_comms_Oct26.csv",
       "file_bytes": 1430,
-      "last_fetch": "2026-12-16T02:37:29Z"
+      "last_fetch": "2026-12-25T13:14:59Z"
     },
     {
       "area": "nhs-workforce-statistics",
@@ -2913,7 +2672,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-workforce-statistics/september-2026",
       "file_name": "NHS HCHS Workforce Statistics - Data Quality Annex, September 2026.xlsx",
       "file_bytes": 174003,
-      "last_fetch": "2026-12-16T02:38:34Z"
+      "last_fetch": "2026-12-25T13:16:02Z"
     },
     {
       "area": "practice-level-prescribing-data",
@@ -2930,7 +2689,7 @@
       "area_url": "https://digital.nhs.uk/data-and-information/publications/statistical/practice-level-prescribing-data/december-2019",
       "file_name": "T201912CHEM SUBS.csv",
       "file_bytes": 101637,
-      "last_fetch": "2026-12-16T02:38:03Z"
+      "last_fetch": "2026-12-25T13:15:32Z"
     }
   ],
   "large_files": [
@@ -3049,6 +2808,14 @@
         "files_found": 0,
         "note": "The monthly A&E attendances series is not on NHS Digital. It comes from NHS England as ae-waiting-times-and-activity (November 2026, 397,926 rows, 17 files in this snapshot). Source: https://www.england.nhs.uk/statistics/statistical-work-areas/ae-waiting-times-and-activity/. The NHS Digital edition page has no CSV, XLSX, XLS, ODS or ZIP data files.",
         "url": "https://digital.nhs.uk/data-and-information/publications/statistical/nhse-ae-attendances-and-emergency-admissions/for-february-2026"
+      },
+      {
+        "slug": "hospital-admitted-patient-care-activity",
+        "title": "Hospital Admitted Patient Care Activity",
+        "period": "",
+        "files_found": 0,
+        "note": "This series has no data files on its NHS Digital edition page. The pipeline found no CSV, XLSX, XLS, ODS or ZIP file links on the latest edition page.",
+        "url": "https://digital.nhs.uk/data-and-information/publications/statistical/hospital-admitted-patient-care-activity"
       }
     ]
   }

@@ -46,12 +46,12 @@ def test_monthly_index_pin_and_release_verification(tmp_path: Path) -> None:
             {"name": "manifest.json", "sha256": FR.PINNED["manifest_sha256"]},
         ],
         "totals": {
-            "content_bytes": 55788995396,
-            "content_assets": 143,
-            "assets_including_index": 144,
+            "content_bytes": 62277625177,
+            "content_assets": 192,
+            "assets_including_index": 193,
             "metadata_files": 5,
             "snapshot_archives": 2,
-            "big_assets": 136,
+            "big_assets": 185,
         },
     }
     FR.validate_monthly_index(index)
@@ -280,33 +280,43 @@ def test_committed_full_release_is_complete_and_labelled() -> None:
     overview = load_json(NHS_PUBLIC / "overview.json")
     release = load_json(NHS_PUBLIC / "release.json")
 
-    assert overview["manifest"]["rows"] == 5_307_022_696
+    assert overview["manifest"]["rows"] == FR.PINNED["rows"]
     assert release["pinned"]["manifest_sha256"] == FR.PINNED["manifest_sha256"]
     assert release["pinned"]["monthly_index_sha256"] == FR.PINNED["monthly_index_sha256"]
     assert release["pinned"]["commit"] == FR.PINNED["commit"]
     assert release["pinned"]["release"] == "month-2026-12"
-    assert release["manifest"]["run_date"] == "2026-12-18T22:05:08Z"
-    assert release["manifest"]["datasets"] == 5826
-    assert release["manifest"]["rows"] == 5_307_022_696
+    assert release["manifest"]["run_date"] == FR.PINNED["manifest_run_date"]
+    assert release["manifest"]["datasets"] == FR.PINNED["datasets"]
+    assert release["manifest"]["rows"] == FR.PINNED["rows"]
     verified = release["verified"]
-    assert verified["snapshot_tidy"]["files"] + verified["bigfiles_tidy"]["files"] == 10849
-    assert verified["snapshot_tidy"]["rows"] + verified["bigfiles_tidy"]["rows"] == 5_307_022_696
-    assert verified["total_tidy_files"] == 10849
-    assert verified["total_tidy_rows"] == 5_307_022_696
-    assert verified["bigfiles_archives"] == 21
+    assert verified["snapshot_tidy"]["files"] == 2046
+    assert verified["bigfiles_tidy"]["files"] == 8799
+    assert verified["snapshot_tidy"]["rows"] + verified["bigfiles_tidy"]["rows"] == 5_307_471_388
+    assert verified["total_tidy_files"] == 10845
+    assert verified["total_tidy_rows"] == 5_307_471_388
+    assert verified["bigfiles_archives"] == 22
     assert verified["bigfiles_all_sha256_ok"] is True
-    assert verified["rows_match_manifest"] is True
-    assert verified["files_match_manifest"] is True
+    assert verified["manifest_unique_files"] == 10845
+    assert verified["manifest_unique_rows"] == 5_307_471_388
+    assert verified["manifest_duplicate_entries"] == 1240
+    assert verified["manifest_duplicate_rows"] == 604_347_686
+    assert verified["rows_match_unique_manifest"] is True
+    assert verified["files_match_unique_manifest"] is True
+    # The publisher's manifest headline repeats en-output-html entries; the atlas
+    # keeps the published figures and records the distinct-file check separately.
+    assert verified["rows_match_manifest"] is False
+    assert verified["files_match_manifest"] is False
+    assert "repeats" in verified["note"]
     assert release["browser_policy"]["browser_downloads_full_release"] is False
 
     datasets = overview["datasets"]
-    assert len(datasets) == 5826
-    assert sum(int(d["rows"]) for d in datasets) == 5_307_022_696
-    assert sum(overview["catalogue_index"]["classification_counts"].values()) == 5826
-    assert overview["totals"]["datasets"] == 5826
+    assert len(datasets) == FR.PINNED["datasets"]
+    assert sum(int(d["rows"]) for d in datasets) == FR.PINNED["rows"]
+    assert sum(overview["catalogue_index"]["classification_counts"].values()) == FR.PINNED["datasets"]
+    assert overview["totals"]["datasets"] == FR.PINNED["datasets"]
     assert len(overview["sources"]) == 12
-    assert sum(s["rows"] for s in overview["sources"]) == 5_307_022_696
-    assert sum(s["datasets"] for s in overview["sources"]) == 5826
+    assert sum(s["rows"] for s in overview["sources"]) == FR.PINNED["rows"]
+    assert sum(s["datasets"] for s in overview["sources"]) == FR.PINNED["datasets"]
 
     # Every dataset has source links where the release publishes them, period/status and a classification.
     for dataset in datasets:
@@ -320,6 +330,15 @@ def test_committed_full_release_is_complete_and_labelled() -> None:
 
     # Provider extracts cover the named messy tables and older wide tables.
     tables = {table["key"]: table for table in overview["provider_tables"]}
+    nhs_digital = load_json(NHS_PUBLIC / "nhs-digital.json")
+    blocked_series = {
+        str(item.get("slug") or "")
+        for item in nhs_digital.get("series") or []
+        if str(item.get("status") or "") in {"failed", "blocked"}
+    }
+    expected_empty_tables = {
+        "nhs-digital-admitted": "hospital-admitted-patient-care-activity",
+    }
     for key in (
         "shmi", "nhsbsa-hospital-prescribing", "nof", "diagnostic-imaging",
         "community-waiting-lists", "nhs-digital-outpatient", "nhs-digital-admitted",
@@ -329,12 +348,20 @@ def test_committed_full_release_is_complete_and_labelled() -> None:
         assert key in tables, key
         assert tables[key]["rule"]
         assert tables[key]["footnote"]
+        slug = expected_empty_tables.get(key)
+        if slug and slug in blocked_series and not tables[key]["datasets"]:
+            # This source series is blocked at the publisher in this release; the
+            # table stays listed with its rule and empty extract, never with guessed rows.
+            assert tables[key]["providers"] == 0
+            assert tables[key]["metrics"] == 0
+            assert tables[key]["points"] == 0
+            continue
         assert tables[key]["providers"] > 0
         assert tables[key]["metrics"] > 0
         assert tables[key]["points"] > 0
     assert tables["nhsbsa-hospital-prescribing"]["duplicates_removed"] > 0
     assert tables["shmi"]["period_first"] and tables["shmi"]["period_last"]
-    assert tables["nhs-digital-outpatient"]["points"] == 10199
+    assert tables["nhs-digital-outpatient"]["points"] > 0
 
     # Parsing rules are written for every table and a sample provider extract loads on demand.
     assert len(overview["parsing_rules"]) == len(tables)

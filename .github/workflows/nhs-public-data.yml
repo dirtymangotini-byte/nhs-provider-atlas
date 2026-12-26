@@ -1,10 +1,14 @@
-name: Monthly published data refresh
+name: Published data refresh
 
 on:
   schedule:
-    # 09:00 UTC on the 15th: after the separate pipeline publishes its monthly
-    # manifest and after the NHS England statistics ingest starts at 06:00 UTC.
-    - cron: "0 9 15 * *"
+    # 02:00 UTC every day. The nhs-public-data pipeline refreshes month-2026-12
+    # at 23:17 UTC (build-month.yml), so 02:00 UTC next day is 2 h 43 min after
+    # that refresh. The pipeline's daily collect runs at 05:17 UTC. The pin
+    # check below compares the pipeline's current monthly_index.json SHA-256 and
+    # main commit with the atlas pin and exits green without a rebuild when they
+    # match.
+    - cron: "0 2 * * *"
   workflow_dispatch:
 
 permissions:
@@ -19,7 +23,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
         with:
@@ -29,20 +33,48 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-          cache: pip
+
+      - name: Check the pipeline pin
+        id: pin
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/check_nhs_public_pin.py --github-output "$GITHUB_OUTPUT"
+
+      - name: Note that the pin is unchanged
+        if: steps.pin.outputs.changed != 'true'
+        run: |
+          {
+            echo "# Published data refresh"
+            echo
+            echo "The atlas pin matches the pipeline."
+            echo
+            echo "- Pipeline commit: \`${{ steps.pin.outputs.pipeline_commit }}\`"
+            echo "- Pipeline monthly_index.json SHA-256: \`${{ steps.pin.outputs.pipeline_index_sha256 }}\`"
+            echo "- Result: no rebuild or commit was needed."
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "Pin unchanged; exiting green without rebuilding."
 
       - name: Install the Python package
+        if: steps.pin.outputs.changed == 'true'
         run: pip install -e .
 
       - name: Restore the Parquet cache
+        if: steps.pin.outputs.changed == 'true'
         uses: actions/cache@v4
         with:
           path: data/cache/npd-full
-          key: npd-full-release-${{ github.run_id }}
+          key: npd-full-release-${{ steps.pin.outputs.pipeline_index_sha256 }}
           restore-keys: |
             npd-full-release-
 
+      - name: Re-pin to the current pipeline release
+        if: steps.pin.outputs.changed == 'true'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/refresh_nhs_public_pin.py
+
       - name: Read the manifest and build the site files
+        if: steps.pin.outputs.changed == 'true'
         id: load
         run: |
           set +e
@@ -61,7 +93,7 @@ jobs:
           fi
 
       - name: Check release integrity against the built files
-        if: steps.load.outputs.exit_code == '0'
+        if: steps.pin.outputs.changed == 'true' && steps.load.outputs.exit_code == '0'
         run: |
           python scripts/check_release_integrity.py \
             --report data/cache/npd-full/report.json \
@@ -69,7 +101,7 @@ jobs:
             --public samples/public/data/nhs-public
 
       - name: Add the run report to the job summary
-        if: always()
+        if: steps.pin.outputs.changed == 'true' && always()
         run: |
           {
             echo "# Published data refresh"
@@ -84,11 +116,11 @@ jobs:
 
       - name: Commit the refreshed site files to main when they change
         id: commit
-        if: steps.load.outputs.exit_code == '0'
+        if: steps.pin.outputs.changed == 'true' && steps.load.outputs.exit_code == '0'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add samples/public/data/nhs-public
+          git add samples/public/data/nhs-public atlas/ingest/full_release.py
           if git diff --cached --quiet; then
             echo "No change to the published data files; nothing to commit."
             echo "committed=false" >> "$GITHUB_OUTPUT"
@@ -106,7 +138,7 @@ jobs:
         run: gh workflow run pages.yml --ref main
 
       - name: Open an issue for a failed refresh
-        if: steps.load.outputs.exit_code != '0'
+        if: steps.pin.outputs.changed == 'true' && steps.load.outputs.exit_code != '0'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -139,7 +171,7 @@ jobs:
           fi
 
       - name: Fail the job when the refresh needs attention
-        if: steps.load.outputs.exit_code != '0'
+        if: steps.pin.outputs.changed == 'true' && steps.load.outputs.exit_code != '0'
         run: |
           echo "::error::Published data refresh failed with exit code ${{ steps.load.outputs.exit_code }}. The site files were left unchanged. See the job log and the open issue."
           exit 1

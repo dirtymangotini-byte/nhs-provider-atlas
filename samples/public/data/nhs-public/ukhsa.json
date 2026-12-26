@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-20T10:34:37+00:00",
-  "manifest_run_date": "2026-12-18T22:05:08Z",
+  "generated": "2026-12-26T23:31:15+00:00",
+  "manifest_run_date": "2026-12-25T14:39:31Z",
   "healthcare_infections": {
     "area": "healthcare-associated-infections",
     "dataset": "ukhsa-hcai-monthly",
@@ -415,7 +415,7 @@
         "https://assets.publishing.service.gov.uk/media/6b0726fa091d49d03c56c073/MSSA-monthly-table-2026-october.ods",
         "https://assets.publishing.service.gov.uk/media/6b0727101467fac8f01bd71a/CDI-monthly-table-2026-october.ods"
       ],
-      "fetched_at": "2026-12-16T00:49:27Z"
+      "fetched_at": "2026-12-25T12:49:17Z"
     },
     "trust_join": {
       "source": "ukhsa",
@@ -474,7 +474,7 @@
         "value": 17.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "EAST MIDLANDS",
@@ -482,7 +482,7 @@
         "value": 1.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "EAST MIDLANDS",
@@ -490,7 +490,7 @@
         "value": 3.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "EAST MIDLANDS",
@@ -498,7 +498,7 @@
         "value": 6.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "EAST MIDLANDS",
@@ -506,7 +506,7 @@
         "value": 11.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "EAST MIDLANDS",
@@ -514,7 +514,7 @@
         "value": 2.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "EAST MIDLANDS",
@@ -522,7 +522,7 @@
         "value": 8.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "EASTERN",
@@ -530,7 +530,7 @@
         "value": 1.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "EASTERN",
@@ -538,7 +538,7 @@
         "value": 15.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "EASTERN",
@@ -546,7 +546,7 @@
         "value": 1.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "EASTERN",
@@ -554,7 +554,7 @@
         "value": 4.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "EASTERN",
@@ -562,7 +562,7 @@
         "value": 7.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "EASTERN",
@@ -570,7 +570,7 @@
         "value": 29.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "EASTERN",
@@ -578,7 +578,7 @@
         "value": 10.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "EASTERN",
@@ -586,7 +586,7 @@
         "value": 4.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "LONDON",
@@ -594,7 +594,7 @@
         "value": 1.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "LONDON",
@@ -602,7 +602,7 @@
         "value": 2.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "LONDON",
@@ -610,7 +610,7 @@
         "value": 13.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "LONDON",
@@ -618,7 +618,7 @@
         "value": 5.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "LONDON",
@@ -626,7 +626,7 @@
         "value": 5.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "LONDON",
@@ -634,7 +634,7 @@
         "value": 1.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "LONDON",
@@ -642,7 +642,7 @@
         "value": 8.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "LONDON",
@@ -650,7 +650,7 @@
         "value": 4.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "LONDON",
@@ -658,7 +658,7 @@
         "value": 23.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "LONDON",
@@ -666,7 +666,7 @@
         "value": 37.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "LONDON",
@@ -674,7 +674,7 @@
         "value": 14.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "NORTH EAST",
@@ -682,7 +682,7 @@
         "value": 2.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "NORTH EAST",
@@ -690,7 +690,7 @@
         "value": 1.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "NORTH EAST",
@@ -698,7 +698,7 @@
         "value": 16.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "NORTH EAST",
@@ -706,7 +706,7 @@
         "value": 2.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "NORTH EAST",
@@ -714,7 +714,7 @@
         "value": 1.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "NORTH EAST",
@@ -722,7 +722,7 @@
         "value": 2.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "NORTH EAST",
@@ -730,7 +730,7 @@
         "value": 7.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "NORTH EAST",
@@ -738,7 +738,7 @@
         "value": 39.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "NORTH EAST",
@@ -746,7 +746,7 @@
         "value": 13.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "NORTH EAST",
@@ -754,7 +754,7 @@
         "value": 2.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "NORTH WEST",
@@ -762,7 +762,7 @@
         "value": 1.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "NORTH WEST",
@@ -770,7 +770,7 @@
         "value": 32.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "NORTH WEST",
@@ -778,7 +778,7 @@
         "value": 9.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "NORTH WEST",
@@ -786,7 +786,7 @@
         "value": 8.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "NORTH WEST",
@@ -794,7 +794,7 @@
         "value": 13.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "NORTH WEST",
@@ -802,7 +802,7 @@
         "value": 1.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "NORTH WEST",
@@ -810,7 +810,7 @@
         "value": 11.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "NORTH WEST",
@@ -818,7 +818,7 @@
         "value": 7.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "SOUTH EAST",
@@ -826,7 +826,7 @@
         "value": 39.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "SOUTH EAST",
@@ -834,7 +834,7 @@
         "value": 3.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "SOUTH EAST",
@@ -842,7 +842,7 @@
         "value": 3.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "SOUTH EAST",
@@ -850,7 +850,7 @@
         "value": 14.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "SOUTH EAST",
@@ -858,7 +858,7 @@
         "value": 5.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "SOUTH EAST",
@@ -866,7 +866,7 @@
         "value": 15.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "SOUTH EAST",
@@ -874,7 +874,7 @@
         "value": 13.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "SOUTH EAST",
@@ -882,7 +882,7 @@
         "value": 1.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "SOUTH EAST",
@@ -890,7 +890,7 @@
         "value": 8.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "SOUTH WEST",
@@ -898,7 +898,7 @@
         "value": 1.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "SOUTH WEST",
@@ -906,7 +906,7 @@
         "value": 6.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "SOUTH WEST",
@@ -914,7 +914,7 @@
         "value": 1.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "SOUTH WEST",
@@ -922,7 +922,7 @@
         "value": 1.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "SOUTH WEST",
@@ -930,7 +930,7 @@
         "value": 1.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "SOUTH WEST",
@@ -938,7 +938,7 @@
         "value": 4.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "SOUTH WEST",
@@ -946,7 +946,7 @@
         "value": 24.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "SOUTH WEST",
@@ -954,7 +954,7 @@
         "value": 4.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "SOUTH WEST",
@@ -962,7 +962,7 @@
         "value": 4.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "WALES",
@@ -970,7 +970,7 @@
         "value": 1.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "WALES",
@@ -978,7 +978,7 @@
         "value": 1.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "WALES",
@@ -986,7 +986,7 @@
         "value": 7.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "WALES",
@@ -994,7 +994,7 @@
         "value": 5.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "WALES",
@@ -1002,7 +1002,7 @@
         "value": 34.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "WALES",
@@ -1010,7 +1010,7 @@
         "value": 1.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "WALES",
@@ -1018,7 +1018,7 @@
         "value": 10.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "WEST MIDLANDS",
@@ -1026,7 +1026,7 @@
         "value": 1.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "WEST MIDLANDS",
@@ -1034,7 +1034,7 @@
         "value": 24.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "WEST MIDLANDS",
@@ -1042,7 +1042,7 @@
         "value": 2.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "WEST MIDLANDS",
@@ -1050,7 +1050,7 @@
         "value": 1.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "WEST MIDLANDS",
@@ -1058,7 +1058,7 @@
         "value": 6.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "WEST MIDLANDS",
@@ -1066,7 +1066,7 @@
         "value": 8.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "WEST MIDLANDS",
@@ -1074,7 +1074,7 @@
         "value": 1.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "WEST MIDLANDS",
@@ -1082,7 +1082,7 @@
         "value": 17.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "WEST MIDLANDS",
@@ -1090,7 +1090,7 @@
         "value": 11.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "WEST MIDLANDS",
@@ -1098,7 +1098,7 @@
         "value": 5.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "YORKSHIRE & HUMBERSIDE",
@@ -1106,7 +1106,7 @@
         "value": 1.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "YORKSHIRE & HUMBERSIDE",
@@ -1114,7 +1114,7 @@
         "value": 1.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "YORKSHIRE & HUMBERSIDE",
@@ -1122,7 +1122,7 @@
         "value": 14.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "YORKSHIRE & HUMBERSIDE",
@@ -1130,7 +1130,7 @@
         "value": 2.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "YORKSHIRE & HUMBERSIDE",
@@ -1138,7 +1138,7 @@
         "value": 2.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "YORKSHIRE & HUMBERSIDE",
@@ -1146,7 +1146,7 @@
         "value": 6.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "YORKSHIRE & HUMBERSIDE",
@@ -1154,7 +1154,7 @@
         "value": 9.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "YORKSHIRE & HUMBERSIDE",
@@ -1162,7 +1162,7 @@
         "value": 32.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "YORKSHIRE & HUMBERSIDE",
@@ -1170,7 +1170,7 @@
         "value": 7.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "YORKSHIRE & HUMBERSIDE",
@@ -1178,7 +1178,7 @@
         "value": 1.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "YORKSHIRE & HUMBERSIDE",
@@ -1186,7 +1186,7 @@
         "value": 4.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       }
     ],
     "grand_totals": [
@@ -1195,77 +1195,77 @@
         "value": 48.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "EASTERN",
         "value": 71.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "LONDON",
         "value": 113.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "NORTH EAST",
         "value": 85.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "NORTH WEST",
         "value": 82.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "SOUTH EAST",
         "value": 101.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "SOUTH WEST",
         "value": 46.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "WALES",
         "value": 59.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "WEST MIDLANDS",
         "value": 76.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       },
       {
         "region": "YORKSHIRE & HUMBERSIDE",
         "value": 79.0,
         "period": "2025",
         "source_url": "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls",
-        "fetched_at": "2026-12-16T00:49:55Z"
+        "fetched_at": "2026-12-25T12:49:32Z"
       }
     ],
     "source": {
       "source_urls": [
         "https://assets.publishing.service.gov.uk/media/67ed64e253fa8521c3248c1a/weekly-tables-revised-2025-week-13.xls"
       ],
-      "fetched_at": "2026-12-16T00:49:55Z"
+      "fetched_at": "2026-12-25T12:49:32Z"
     },
     "note": "Counts from the Statutory notifiable diseases sheet by UK region. A missing cell stays missing; it is not shown as zero. These rows have a region name and no trust or provider code, so no trust join is possible."
   },
@@ -1294,7 +1294,7 @@
           "value": 66.6332858298348,
           "period": "2025-08",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979f60c5da1fd4ddea98cb3/hpr0126-menacwy-vc-data-tables.xlsx",
-          "fetched_at": "2026-12-16T00:50:02Z"
+          "fetched_at": "2026-12-25T12:49:39Z"
         },
         {
           "area": "London",
@@ -1302,7 +1302,7 @@
           "value": 64.8896739445184,
           "period": "2025-08",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979f60c5da1fd4ddea98cb3/hpr0126-menacwy-vc-data-tables.xlsx",
-          "fetched_at": "2026-12-16T00:50:02Z"
+          "fetched_at": "2026-12-25T12:49:39Z"
         },
         {
           "area": "South East",
@@ -1310,7 +1310,7 @@
           "value": 78.4686387992173,
           "period": "2025-08",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979f60c5da1fd4ddea98cb3/hpr0126-menacwy-vc-data-tables.xlsx",
-          "fetched_at": "2026-12-16T00:50:02Z"
+          "fetched_at": "2026-12-25T12:49:39Z"
         },
         {
           "area": "South East",
@@ -1318,7 +1318,7 @@
           "value": 80.0276822414227,
           "period": "2025-08",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979f60c5da1fd4ddea98cb3/hpr0126-menacwy-vc-data-tables.xlsx",
-          "fetched_at": "2026-12-16T00:50:02Z"
+          "fetched_at": "2026-12-25T12:49:39Z"
         },
         {
           "area": "South West",
@@ -1326,7 +1326,7 @@
           "value": 71.9539186978458,
           "period": "2025-08",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979f60c5da1fd4ddea98cb3/hpr0126-menacwy-vc-data-tables.xlsx",
-          "fetched_at": "2026-12-16T00:50:02Z"
+          "fetched_at": "2026-12-25T12:49:39Z"
         },
         {
           "area": "South West",
@@ -1334,7 +1334,7 @@
           "value": 74.8861399652314,
           "period": "2025-08",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979f60c5da1fd4ddea98cb3/hpr0126-menacwy-vc-data-tables.xlsx",
-          "fetched_at": "2026-12-16T00:50:02Z"
+          "fetched_at": "2026-12-25T12:49:39Z"
         },
         {
           "area": "East of England",
@@ -1342,7 +1342,7 @@
           "value": 77.8102172934673,
           "period": "2025-08",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979f60c5da1fd4ddea98cb3/hpr0126-menacwy-vc-data-tables.xlsx",
-          "fetched_at": "2026-12-16T00:50:02Z"
+          "fetched_at": "2026-12-25T12:49:39Z"
         },
         {
           "area": "East of England",
@@ -1350,7 +1350,7 @@
           "value": 83.0123747790218,
           "period": "2025-08",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979f60c5da1fd4ddea98cb3/hpr0126-menacwy-vc-data-tables.xlsx",
-          "fetched_at": "2026-12-16T00:50:02Z"
+          "fetched_at": "2026-12-25T12:49:39Z"
         },
         {
           "area": "Midlands",
@@ -1358,7 +1358,7 @@
           "value": 73.2406170980481,
           "period": "2025-08",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979f60c5da1fd4ddea98cb3/hpr0126-menacwy-vc-data-tables.xlsx",
-          "fetched_at": "2026-12-16T00:50:02Z"
+          "fetched_at": "2026-12-25T12:49:39Z"
         },
         {
           "area": "Midlands",
@@ -1366,7 +1366,7 @@
           "value": 74.4756824508475,
           "period": "2025-08",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979f60c5da1fd4ddea98cb3/hpr0126-menacwy-vc-data-tables.xlsx",
-          "fetched_at": "2026-12-16T00:50:02Z"
+          "fetched_at": "2026-12-25T12:49:39Z"
         },
         {
           "area": "North East and Yorkshire",
@@ -1374,7 +1374,7 @@
           "value": 74.1430389214286,
           "period": "2025-08",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979f60c5da1fd4ddea98cb3/hpr0126-menacwy-vc-data-tables.xlsx",
-          "fetched_at": "2026-12-16T00:50:02Z"
+          "fetched_at": "2026-12-25T12:49:39Z"
         },
         {
           "area": "North East and Yorkshire",
@@ -1382,7 +1382,7 @@
           "value": 75.045331357601,
           "period": "2025-08",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979f60c5da1fd4ddea98cb3/hpr0126-menacwy-vc-data-tables.xlsx",
-          "fetched_at": "2026-12-16T00:50:02Z"
+          "fetched_at": "2026-12-25T12:49:39Z"
         },
         {
           "area": "North West",
@@ -1390,7 +1390,7 @@
           "value": 66.4625695550545,
           "period": "2025-08",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979f60c5da1fd4ddea98cb3/hpr0126-menacwy-vc-data-tables.xlsx",
-          "fetched_at": "2026-12-16T00:50:02Z"
+          "fetched_at": "2026-12-25T12:49:39Z"
         },
         {
           "area": "North West",
@@ -1398,7 +1398,7 @@
           "value": 73.7794884266847,
           "period": "2025-08",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979f60c5da1fd4ddea98cb3/hpr0126-menacwy-vc-data-tables.xlsx",
-          "fetched_at": "2026-12-16T00:50:02Z"
+          "fetched_at": "2026-12-25T12:49:39Z"
         },
         {
           "area": "England",
@@ -1406,7 +1406,7 @@
           "value": 72.8087627415162,
           "period": "2025-08",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979f60c5da1fd4ddea98cb3/hpr0126-menacwy-vc-data-tables.xlsx",
-          "fetched_at": "2026-12-16T00:50:02Z"
+          "fetched_at": "2026-12-25T12:49:39Z"
         },
         {
           "area": "England",
@@ -1414,14 +1414,14 @@
           "value": 75.0577539205216,
           "period": "2025-08",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979f60c5da1fd4ddea98cb3/hpr0126-menacwy-vc-data-tables.xlsx",
-          "fetched_at": "2026-12-16T00:50:02Z"
+          "fetched_at": "2026-12-25T12:49:39Z"
         }
       ],
       "source": {
         "source_urls": [
           "https://assets.publishing.service.gov.uk/media/6979f60c5da1fd4ddea98cb3/hpr0126-menacwy-vc-data-tables.xlsx"
         ],
-        "fetched_at": "2026-12-16T00:50:02Z"
+        "fetched_at": "2026-12-25T12:49:39Z"
       },
       "note": "Published values are percentages for NHS England regions. The file also holds local authority and ICB rows. It has no trust or provider code, so no trust join is possible."
     },
@@ -1449,7 +1449,7 @@
           "value": 66.7141701652351,
           "period": "2025-08",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979f6ebd6ab92f1d3a4d73b/hpr0126-tdipv-vc-data-tables.xlsx",
-          "fetched_at": "2026-12-16T00:50:00Z"
+          "fetched_at": "2026-12-25T12:49:37Z"
         },
         {
           "area": "London",
@@ -1457,7 +1457,7 @@
           "value": 64.8124553580047,
           "period": "2025-08",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979f6ebd6ab92f1d3a4d73b/hpr0126-tdipv-vc-data-tables.xlsx",
-          "fetched_at": "2026-12-16T00:50:00Z"
+          "fetched_at": "2026-12-25T12:49:37Z"
         },
         {
           "area": "South East",
@@ -1465,7 +1465,7 @@
           "value": 77.8940068196267,
           "period": "2025-08",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979f6ebd6ab92f1d3a4d73b/hpr0126-tdipv-vc-data-tables.xlsx",
-          "fetched_at": "2026-12-16T00:50:00Z"
+          "fetched_at": "2026-12-25T12:49:37Z"
         },
         {
           "area": "South East",
@@ -1473,7 +1473,7 @@
           "value": 79.8188071470514,
           "period": "2025-08",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979f6ebd6ab92f1d3a4d73b/hpr0126-tdipv-vc-data-tables.xlsx",
-          "fetched_at": "2026-12-16T00:50:00Z"
+          "fetched_at": "2026-12-25T12:49:37Z"
         },
         {
           "area": "South West",
@@ -1481,7 +1481,7 @@
           "value": 71.0974553553017,
           "period": "2025-08",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979f6ebd6ab92f1d3a4d73b/hpr0126-tdipv-vc-data-tables.xlsx",
-          "fetched_at": "2026-12-16T00:50:00Z"
+          "fetched_at": "2026-12-25T12:49:37Z"
         },
         {
           "area": "South West",
@@ -1489,7 +1489,7 @@
           "value": 73.9005502636381,
           "period": "2025-08",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979f6ebd6ab92f1d3a4d73b/hpr0126-tdipv-vc-data-tables.xlsx",
-          "fetched_at": "2026-12-16T00:50:00Z"
+          "fetched_at": "2026-12-25T12:49:37Z"
         },
         {
           "area": "East of England",
@@ -1497,7 +1497,7 @@
           "value": 77.323239899835,
           "period": "2025-08",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979f6ebd6ab92f1d3a4d73b/hpr0126-tdipv-vc-data-tables.xlsx",
-          "fetched_at": "2026-12-16T00:50:00Z"
+          "fetched_at": "2026-12-25T12:49:37Z"
         },
         {
           "area": "East of England",
@@ -1505,7 +1505,7 @@
           "value": 82.5103123158515,
           "period": "2025-08",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979f6ebd6ab92f1d3a4d73b/hpr0126-tdipv-vc-data-tables.xlsx",
-          "fetched_at": "2026-12-16T00:50:00Z"
+          "fetched_at": "2026-12-25T12:49:37Z"
         },
         {
           "area": "Midlands",
@@ -1513,7 +1513,7 @@
           "value": 73.0268204676535,
           "period": "2025-08",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979f6ebd6ab92f1d3a4d73b/hpr0126-tdipv-vc-data-tables.xlsx",
-          "fetched_at": "2026-12-16T00:50:00Z"
+          "fetched_at": "2026-12-25T12:49:37Z"
         },
         {
           "area": "Midlands",
@@ -1521,7 +1521,7 @@
           "value": 74.144112631717,
           "period": "2025-08",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979f6ebd6ab92f1d3a4d73b/hpr0126-tdipv-vc-data-tables.xlsx",
-          "fetched_at": "2026-12-16T00:50:00Z"
+          "fetched_at": "2026-12-25T12:49:37Z"
         },
         {
           "area": "North East and Yorkshire",
@@ -1529,7 +1529,7 @@
           "value": 73.6923390739284,
           "period": "2025-08",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979f6ebd6ab92f1d3a4d73b/hpr0126-tdipv-vc-data-tables.xlsx",
-          "fetched_at": "2026-12-16T00:50:00Z"
+          "fetched_at": "2026-12-25T12:49:37Z"
         },
         {
           "area": "North East and Yorkshire",
@@ -1537,7 +1537,7 @@
           "value": 74.7548207217922,
           "period": "2025-08",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979f6ebd6ab92f1d3a4d73b/hpr0126-tdipv-vc-data-tables.xlsx",
-          "fetched_at": "2026-12-16T00:50:00Z"
+          "fetched_at": "2026-12-25T12:49:37Z"
         },
         {
           "area": "North West",
@@ -1545,7 +1545,7 @@
           "value": 66.1398754731812,
           "period": "2025-08",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979f6ebd6ab92f1d3a4d73b/hpr0126-tdipv-vc-data-tables.xlsx",
-          "fetched_at": "2026-12-16T00:50:00Z"
+          "fetched_at": "2026-12-25T12:49:37Z"
         },
         {
           "area": "North West",
@@ -1553,7 +1553,7 @@
           "value": 73.4220849943429,
           "period": "2025-08",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979f6ebd6ab92f1d3a4d73b/hpr0126-tdipv-vc-data-tables.xlsx",
-          "fetched_at": "2026-12-16T00:50:00Z"
+          "fetched_at": "2026-12-25T12:49:37Z"
         },
         {
           "area": "England",
@@ -1561,7 +1561,7 @@
           "value": 72.4315531542669,
           "period": "2025-08",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979f6ebd6ab92f1d3a4d73b/hpr0126-tdipv-vc-data-tables.xlsx",
-          "fetched_at": "2026-12-16T00:50:00Z"
+          "fetched_at": "2026-12-25T12:49:37Z"
         },
         {
           "area": "England",
@@ -1569,14 +1569,14 @@
           "value": 74.7019560451914,
           "period": "2025-08",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979f6ebd6ab92f1d3a4d73b/hpr0126-tdipv-vc-data-tables.xlsx",
-          "fetched_at": "2026-12-16T00:50:00Z"
+          "fetched_at": "2026-12-25T12:49:37Z"
         }
       ],
       "source": {
         "source_urls": [
           "https://assets.publishing.service.gov.uk/media/6979f6ebd6ab92f1d3a4d73b/hpr0126-tdipv-vc-data-tables.xlsx"
         ],
-        "fetched_at": "2026-12-16T00:50:00Z"
+        "fetched_at": "2026-12-25T12:49:37Z"
       },
       "note": "Published values are percentages for NHS England regions. The file also holds local authority and ICB rows. It has no trust or provider code, so no trust join is possible."
     },
@@ -1608,7 +1608,7 @@
           "value": 63.8,
           "period": "2024",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
-          "fetched_at": "2026-12-16T00:49:57Z"
+          "fetched_at": "2026-12-25T12:49:33Z"
         },
         {
           "area": "London",
@@ -1616,7 +1616,7 @@
           "value": 59.7,
           "period": "2024",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
-          "fetched_at": "2026-12-16T00:49:57Z"
+          "fetched_at": "2026-12-25T12:49:33Z"
         },
         {
           "area": "London",
@@ -1624,7 +1624,7 @@
           "value": 62.6,
           "period": "2024",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
-          "fetched_at": "2026-12-16T00:49:57Z"
+          "fetched_at": "2026-12-25T12:49:33Z"
         },
         {
           "area": "London",
@@ -1632,7 +1632,7 @@
           "value": 57.7,
           "period": "2024",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
-          "fetched_at": "2026-12-16T00:49:57Z"
+          "fetched_at": "2026-12-25T12:49:33Z"
         },
         {
           "area": "London",
@@ -1640,7 +1640,7 @@
           "value": 61.0,
           "period": "2024",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
-          "fetched_at": "2026-12-16T00:49:57Z"
+          "fetched_at": "2026-12-25T12:49:33Z"
         },
         {
           "area": "London",
@@ -1648,7 +1648,7 @@
           "value": 56.9,
           "period": "2024",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
-          "fetched_at": "2026-12-16T00:49:57Z"
+          "fetched_at": "2026-12-25T12:49:33Z"
         },
         {
           "area": "South East",
@@ -1656,7 +1656,7 @@
           "value": 73.3,
           "period": "2024",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
-          "fetched_at": "2026-12-16T00:49:57Z"
+          "fetched_at": "2026-12-25T12:49:33Z"
         },
         {
           "area": "South East",
@@ -1664,7 +1664,7 @@
           "value": 68.7,
           "period": "2024",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
-          "fetched_at": "2026-12-16T00:49:57Z"
+          "fetched_at": "2026-12-25T12:49:33Z"
         },
         {
           "area": "South East",
@@ -1672,7 +1672,7 @@
           "value": 79.9,
           "period": "2024",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
-          "fetched_at": "2026-12-16T00:49:57Z"
+          "fetched_at": "2026-12-25T12:49:33Z"
         },
         {
           "area": "South East",
@@ -1680,7 +1680,7 @@
           "value": 74.5,
           "period": "2024",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
-          "fetched_at": "2026-12-16T00:49:57Z"
+          "fetched_at": "2026-12-25T12:49:33Z"
         },
         {
           "area": "South East",
@@ -1688,7 +1688,7 @@
           "value": 79.7,
           "period": "2024",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
-          "fetched_at": "2026-12-16T00:49:57Z"
+          "fetched_at": "2026-12-25T12:49:33Z"
         },
         {
           "area": "South East",
@@ -1696,7 +1696,7 @@
           "value": 75.1,
           "period": "2024",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
-          "fetched_at": "2026-12-16T00:49:57Z"
+          "fetched_at": "2026-12-25T12:49:33Z"
         },
         {
           "area": "South West",
@@ -1704,7 +1704,7 @@
           "value": 73.7,
           "period": "2024",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
-          "fetched_at": "2026-12-16T00:49:57Z"
+          "fetched_at": "2026-12-25T12:49:33Z"
         },
         {
           "area": "South West",
@@ -1712,7 +1712,7 @@
           "value": 68.5,
           "period": "2024",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
-          "fetched_at": "2026-12-16T00:49:57Z"
+          "fetched_at": "2026-12-25T12:49:33Z"
         },
         {
           "area": "South West",
@@ -1720,7 +1720,7 @@
           "value": 77.5,
           "period": "2024",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
-          "fetched_at": "2026-12-16T00:49:57Z"
+          "fetched_at": "2026-12-25T12:49:33Z"
         },
         {
           "area": "South West",
@@ -1728,7 +1728,7 @@
           "value": 73.0,
           "period": "2024",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
-          "fetched_at": "2026-12-16T00:49:57Z"
+          "fetched_at": "2026-12-25T12:49:33Z"
         },
         {
           "area": "South West",
@@ -1736,7 +1736,7 @@
           "value": 78.0,
           "period": "2024",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
-          "fetched_at": "2026-12-16T00:49:57Z"
+          "fetched_at": "2026-12-25T12:49:33Z"
         },
         {
           "area": "South West",
@@ -1744,7 +1744,7 @@
           "value": 73.8,
           "period": "2024",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
-          "fetched_at": "2026-12-16T00:49:57Z"
+          "fetched_at": "2026-12-25T12:49:33Z"
         },
         {
           "area": "East of England",
@@ -1752,7 +1752,7 @@
           "value": 76.7,
           "period": "2024",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
-          "fetched_at": "2026-12-16T00:49:57Z"
+          "fetched_at": "2026-12-25T12:49:33Z"
         },
         {
           "area": "East of England",
@@ -1760,7 +1760,7 @@
           "value": 73.1,
           "period": "2024",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
-          "fetched_at": "2026-12-16T00:49:57Z"
+          "fetched_at": "2026-12-25T12:49:33Z"
         },
         {
           "area": "East of England",
@@ -1768,7 +1768,7 @@
           "value": 81.1,
           "period": "2024",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
-          "fetched_at": "2026-12-16T00:49:57Z"
+          "fetched_at": "2026-12-25T12:49:33Z"
         },
         {
           "area": "East of England",
@@ -1776,7 +1776,7 @@
           "value": 76.2,
           "period": "2024",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
-          "fetched_at": "2026-12-16T00:49:57Z"
+          "fetched_at": "2026-12-25T12:49:33Z"
         },
         {
           "area": "East of England",
@@ -1784,7 +1784,7 @@
           "value": 82.8,
           "period": "2024",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
-          "fetched_at": "2026-12-16T00:49:57Z"
+          "fetched_at": "2026-12-25T12:49:33Z"
         },
         {
           "area": "East of England",
@@ -1792,7 +1792,7 @@
           "value": 78.2,
           "period": "2024",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
-          "fetched_at": "2026-12-16T00:49:57Z"
+          "fetched_at": "2026-12-25T12:49:33Z"
         },
         {
           "area": "Midlands",
@@ -1800,7 +1800,7 @@
           "value": 71.7,
           "period": "2024",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
-          "fetched_at": "2026-12-16T00:49:57Z"
+          "fetched_at": "2026-12-25T12:49:33Z"
         },
         {
           "area": "Midlands",
@@ -1808,7 +1808,7 @@
           "value": 65.9,
           "period": "2024",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
-          "fetched_at": "2026-12-16T00:49:57Z"
+          "fetched_at": "2026-12-25T12:49:33Z"
         },
         {
           "area": "Midlands",
@@ -1816,7 +1816,7 @@
           "value": 74.3,
           "period": "2024",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
-          "fetched_at": "2026-12-16T00:49:57Z"
+          "fetched_at": "2026-12-25T12:49:33Z"
         },
         {
           "area": "Midlands",
@@ -1824,7 +1824,7 @@
           "value": 69.9,
           "period": "2024",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
-          "fetched_at": "2026-12-16T00:49:57Z"
+          "fetched_at": "2026-12-25T12:49:33Z"
         },
         {
           "area": "Midlands",
@@ -1832,7 +1832,7 @@
           "value": 75.0,
           "period": "2024",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
-          "fetched_at": "2026-12-16T00:49:57Z"
+          "fetched_at": "2026-12-25T12:49:33Z"
         },
         {
           "area": "Midlands",
@@ -1840,7 +1840,7 @@
           "value": 67.7,
           "period": "2024",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
-          "fetched_at": "2026-12-16T00:49:57Z"
+          "fetched_at": "2026-12-25T12:49:33Z"
         },
         {
           "area": "North East and Yorkshire",
@@ -1848,7 +1848,7 @@
           "value": 73.6,
           "period": "2024",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
-          "fetched_at": "2026-12-16T00:49:57Z"
+          "fetched_at": "2026-12-25T12:49:33Z"
         },
         {
           "area": "North East and Yorkshire",
@@ -1856,7 +1856,7 @@
           "value": 70.1,
           "period": "2024",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
-          "fetched_at": "2026-12-16T00:49:57Z"
+          "fetched_at": "2026-12-25T12:49:33Z"
         },
         {
           "area": "North East and Yorkshire",
@@ -1864,7 +1864,7 @@
           "value": 76.5,
           "period": "2024",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
-          "fetched_at": "2026-12-16T00:49:57Z"
+          "fetched_at": "2026-12-25T12:49:33Z"
         },
         {
           "area": "North East and Yorkshire",
@@ -1872,7 +1872,7 @@
           "value": 72.4,
           "period": "2024",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
-          "fetched_at": "2026-12-16T00:49:57Z"
+          "fetched_at": "2026-12-25T12:49:33Z"
         },
         {
           "area": "North East and Yorkshire",
@@ -1880,7 +1880,7 @@
           "value": 76.2,
           "period": "2024",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
-          "fetched_at": "2026-12-16T00:49:57Z"
+          "fetched_at": "2026-12-25T12:49:33Z"
         },
         {
           "area": "North East and Yorkshire",
@@ -1888,7 +1888,7 @@
           "value": 72.3,
           "period": "2024",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
-          "fetched_at": "2026-12-16T00:49:57Z"
+          "fetched_at": "2026-12-25T12:49:33Z"
         },
         {
           "area": "North West",
@@ -1896,7 +1896,7 @@
           "value": 70.4,
           "period": "2024",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
-          "fetched_at": "2026-12-16T00:49:57Z"
+          "fetched_at": "2026-12-25T12:49:33Z"
         },
         {
           "area": "North West",
@@ -1904,7 +1904,7 @@
           "value": 64.6,
           "period": "2024",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
-          "fetched_at": "2026-12-16T00:49:57Z"
+          "fetched_at": "2026-12-25T12:49:33Z"
         },
         {
           "area": "North West",
@@ -1912,7 +1912,7 @@
           "value": 76.7,
           "period": "2024",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
-          "fetched_at": "2026-12-16T00:49:57Z"
+          "fetched_at": "2026-12-25T12:49:33Z"
         },
         {
           "area": "North West",
@@ -1920,7 +1920,7 @@
           "value": 70.8,
           "period": "2024",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
-          "fetched_at": "2026-12-16T00:49:57Z"
+          "fetched_at": "2026-12-25T12:49:33Z"
         },
         {
           "area": "North West",
@@ -1928,7 +1928,7 @@
           "value": 77.9,
           "period": "2024",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
-          "fetched_at": "2026-12-16T00:49:57Z"
+          "fetched_at": "2026-12-25T12:49:33Z"
         },
         {
           "area": "North West",
@@ -1936,7 +1936,7 @@
           "value": 71.9,
           "period": "2024",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
-          "fetched_at": "2026-12-16T00:49:57Z"
+          "fetched_at": "2026-12-25T12:49:33Z"
         },
         {
           "area": "England",
@@ -1944,7 +1944,7 @@
           "value": 71.7,
           "period": "2024",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
-          "fetched_at": "2026-12-16T00:49:57Z"
+          "fetched_at": "2026-12-25T12:49:33Z"
         },
         {
           "area": "England",
@@ -1952,7 +1952,7 @@
           "value": 67.0,
           "period": "2024",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
-          "fetched_at": "2026-12-16T00:49:57Z"
+          "fetched_at": "2026-12-25T12:49:33Z"
         },
         {
           "area": "England",
@@ -1960,7 +1960,7 @@
           "value": 75.3,
           "period": "2024",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
-          "fetched_at": "2026-12-16T00:49:57Z"
+          "fetched_at": "2026-12-25T12:49:33Z"
         },
         {
           "area": "England",
@@ -1968,7 +1968,7 @@
           "value": 70.5,
           "period": "2024",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
-          "fetched_at": "2026-12-16T00:49:57Z"
+          "fetched_at": "2026-12-25T12:49:33Z"
         },
         {
           "area": "England",
@@ -1976,7 +1976,7 @@
           "value": 75.5,
           "period": "2024",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
-          "fetched_at": "2026-12-16T00:49:57Z"
+          "fetched_at": "2026-12-25T12:49:33Z"
         },
         {
           "area": "England",
@@ -1984,14 +1984,14 @@
           "value": 70.5,
           "period": "2024",
           "source_url": "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods",
-          "fetched_at": "2026-12-16T00:49:57Z"
+          "fetched_at": "2026-12-25T12:49:33Z"
         }
       ],
       "source": {
         "source_urls": [
           "https://assets.publishing.service.gov.uk/media/6979e9c8128d9c1d09a98c8e/HPV-data-tables-2024-to-2025.ods"
         ],
-        "fetched_at": "2026-12-16T00:49:57Z"
+        "fetched_at": "2026-12-25T12:49:33Z"
       },
       "note": "Published values are percentages for NHS England regions. The file also holds local authority and ICB rows. It has no trust or provider code, so no trust join is possible."
     },

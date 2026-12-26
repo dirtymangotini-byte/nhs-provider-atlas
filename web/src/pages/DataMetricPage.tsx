@@ -1427,7 +1427,7 @@ export function DataMetricPage() {
                   placeholder={
                     metricMode === 'curated'
                       ? 'For example: A&E, beds, CQC rating, SHMI or QOF'
-                      : 'Search all 11,774 published table metrics'
+                      : 'Search all 11,584 published table metrics'
                   }
                   autoComplete="off"
                   onChange={(event) => setMetricSearch(event.target.value)}

@@ -174,7 +174,15 @@ def check_release_integrity(
     nd_file_statuses = Counter(str(item.get("status") or "") for item in nd_files if isinstance(item, dict))
     nd_series = nd_report.get("series") if isinstance(nd_report, dict) and isinstance(nd_report.get("series"), list) else []
     nd_series_ok = sum(1 for item in nd_series if isinstance(item, dict) and _int(item.get("rows")) > 0)
-    nd_series_empty = len([item for item in nd_series if isinstance(item, dict)]) - nd_series_ok
+    nd_series_failed = sum(
+        1 for item in nd_series
+        if isinstance(item, dict) and str(item.get("status") or "") in {"failed", "blocked"}
+    )
+    nd_series_empty = max(
+        0,
+        len([item for item in nd_series if isinstance(item, dict)]) - nd_series_ok - nd_series_failed,
+    )
+    nd_series_zero = nd_series_empty + nd_series_failed
     nd_empty_files = nd_file_statuses.get("empty", 0)
 
     if isinstance(nd_report, dict):
@@ -193,10 +201,16 @@ def check_release_integrity(
                 f"NHS Digital report series_empty={_int(nd_report.get('series_empty'))} "
                 f"but its series list has {nd_series_empty} empty series"
             )
+        if nd_report.get("series_failed") is not None and _int(nd_report.get("series_failed")) != nd_series_failed:
+            fail(
+                f"NHS Digital report series_failed={_int(nd_report.get('series_failed'))} "
+                f"but its series list has {nd_series_failed} failed or blocked series"
+            )
         if nd_report.get("series_ok") is not None and nd_report.get("series_empty") is not None:
-            if _int(nd_report.get("series_ok")) + _int(nd_report.get("series_empty")) != len(nd_series):
+            failed_count = _int(nd_report.get("series_failed")) if nd_report.get("series_failed") is not None else 0
+            if _int(nd_report.get("series_ok")) + _int(nd_report.get("series_empty")) + failed_count != len(nd_series):
                 fail(
-                    "NHS Digital report series_ok + series_empty does not equal the series list length"
+                    "NHS Digital report series_ok + series_empty + series_failed does not equal the series list length"
                 )
         if nd_report.get("datasets_recorded") is not None and _int(nd_report.get("datasets_recorded")) != len(nd_manifest_datasets):
             fail(
@@ -254,7 +268,7 @@ def check_release_integrity(
             "datasets": _int(nd_report.get("datasets_recorded")),
             "series_total": len(nd_series),
             "series_with_rows": nd_series_ok,
-            "series_empty": nd_series_empty,
+            "series_empty": nd_series_zero,
             "datasets_ok": nd_manifest_statuses.get("ok", 0),
             "datasets_empty": nd_manifest_statuses.get("empty", 0),
             "datasets_empty_no_numeric": nd_empty_files,
@@ -267,7 +281,7 @@ def check_release_integrity(
             ("datasets", len(datasets)),
             ("series_total", len(series)),
             ("series_with_rows", nd_series_ok),
-            ("series_empty", nd_series_empty),
+            ("series_empty", nd_series_zero),
         ):
             if _int(source.get(key)) != expected:
                 fail(f"nhs-digital.json source {key}={_int(source.get(key))}, expected {expected}")
@@ -329,8 +343,8 @@ def check_release_integrity(
         series_empty_rows = sum(1 for item in series if isinstance(item, dict) and _int(item.get("rows")) == 0)
         if series_with_rows != nd_series_ok:
             fail(f"nhs-digital.json has {series_with_rows} series with rows, expected {nd_series_ok}")
-        if series_empty_rows != nd_series_empty:
-            fail(f"nhs-digital.json has {series_empty_rows} series with 0 rows, expected {nd_series_empty}")
+        if series_empty_rows != nd_series_zero:
+            fail(f"nhs-digital.json has {series_empty_rows} series with 0 rows, expected {nd_series_zero}")
         if series_statuses.get("ok", 0) != 0 and series_statuses.get("ok", 0) != series_with_rows:
             fail("nhs-digital.json series status ok count does not match series with rows")
         empty_series_slugs = {

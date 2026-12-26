@@ -206,6 +206,29 @@ def test_nhs_digital_empty_counts_must_agree(tmp_path: Path) -> None:
     assert any("NHS Digital report files_empty=0" in error for error in result["errors"])
 
 
+def test_failed_series_is_kept_separate_from_empty_series(tmp_path: Path) -> None:
+    report, manifest, nhs_digital, overview = valid_fixture()
+    report = copy.deepcopy(report)
+    nhs_digital = copy.deepcopy(nhs_digital)
+    report["sources"][1]["series"].append(
+        {"title": "Blocked series", "rows": 0, "status": "failed", "blocked": True, "files_found": 0}
+    )
+    report["sources"][1]["series_failed"] = 1
+    report["sources"][1]["series_blocked"] = 1
+    nhs_digital["source"]["series_total"] = 3
+    nhs_digital["source"]["series_empty"] = 2
+    nhs_digital["source"]["series_blocked"] = 1
+    nhs_digital["series"].append(
+        {"slug": "series-blocked", "status": "failed", "rows": 0, "files_found": 0}
+    )
+    nhs_digital["gaps"]["series_empty"].append(
+        {"slug": "series-blocked", "title": "Blocked series", "files_found": 0, "rows": 0}
+    )
+    result = run_fixture(tmp_path, report=report, manifest=manifest, nhs_digital=nhs_digital, overview=overview)
+    assert result["ok"] is True
+    assert result["nhs_digital"]["empty_items_total"] == 3
+
+
 def test_public_dataset_status_must_match_rows(tmp_path: Path) -> None:
     _, _, nhs_digital, _ = valid_fixture()
     nhs_digital = copy.deepcopy(nhs_digital)
