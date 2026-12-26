@@ -1,7 +1,7 @@
-# NHS England statistics ingest: 2026-12-14T22:53:18+00:00-11c1fb
+# NHS England statistics ingest: 2026-12-26T23:19:30+00:00-5d9987
 
-- Started: 2026-12-14T22:53:18+00:00
-- Finished: 2026-12-14T23:31:42+00:00 (2304.2s)
+- Started: 2026-12-26T23:19:30+00:00
+- Finished: 2026-12-26T23:50:45+00:00 (1875.1s)
 - Site: https://www.england.nhs.uk
 
 | Measure | Count |
@@ -10,12 +10,12 @@
 | Areas ok | 54 |
 | Areas failed | 0 |
 | Areas with no files | 9 |
-| Files fetched | 7 |
-| Files reused from cache | 156 |
+| Files fetched | 171 |
+| Files reused from cache | 0 |
 | Files skipped | 0 |
-| Rows in | 556566 |
-| Rows out | 10299366 |
-| Metrics | 302559 |
+| Rows in | 558652 |
+| Rows out | 10403538 |
+| Metrics | 306768 |
 | Unmatched provider names | 103 |
 
 ## Areas
@@ -23,7 +23,7 @@
 | Area | Status | Period | Files | Rows in | Rows out | Metrics |
 | --- | --- | --- | ---: | ---: | ---: | ---: |
 | 2-hour-urgent-community-response | ok | - | 5 | 3155 | 29083 | 55 |
-| acute-provider-table | ok | December 2026 | 2 | 14173 | 14695 | 112 |
+| acute-provider-table | ok | December 2026 | 2 | 14173 | 14692 | 112 |
 | ae-waiting-times-and-activity | ok | November 2026 | 5 | 9084 | 106648 | 802 |
 | ambulance-quality-indicators | ok | November 2026 | 3 | 3448 | 258409 | 12155 |
 | bed-availability-and-occupancy | ok | Q2 2026/27 | 3 | 865 | 34251 | 833 |
@@ -37,7 +37,7 @@
 | covid-19-deaths | ok | March 2023 | 6 | 7651 | 646080 | 28029 |
 | covid-19-hospital-activity | ok | November 2026 | 1 | 282 | 8460 | 240 |
 | covid-19-post-covid-assessment-service | ok | February 2024 | 1 | 77 | 359 | 311 |
-| covid-19-vaccinations | ok | December 2026 | 3 | 1247 | 2387 | 60 |
+| covid-19-vaccinations | ok | December 2026 | 5 | 2079 | 3791 | 68 |
 | covid-19-vaccinations-archive-publications | empty | - | 0 | 0 | 0 | 0 |
 | covid-therapeutics-antivirals-and-neutralising-monoclonal-antibodies | ok | July 2023 | 2 | 598 | 14487 | 89 |
 | critical-care-capacity | ok | February 2020 | 1 | 234 | 1380 | 12 |
@@ -46,15 +46,15 @@
 | dementia | ok | February 2020 | 2 | 284 | 2238 | 7 |
 | dental-commissioning | empty | - | 0 | 0 | 0 | 0 |
 | dental-workforce | ok | December 2024 | 1 | 2160 | 16952 | 2887 |
-| diagnostic-imaging-dataset | ok | November 2026 | 2 | 1833 | 9056 | 1835 |
+| diagnostic-imaging-dataset | ok | December 2026 | 2 | 1944 | 11136 | 2131 |
 | diagnostics-waiting-times-and-activity | ok | June 2026 | 1 | 145 | 145 | 21 |
 | direct-access-audiology | ok | February 2020 | 4 | 3339 | 177337 | 15999 |
-| discharge-delays | ok | November 2026 | 2 | 43840 | 86329 | 2245 |
+| discharge-delays | ok | November 2026 | 2 | 43840 | 87267 | 2253 |
 | discharge-delays-acute-data | ok | October 2024 | 2 | 26741 | 53225 | 1501 |
 | discharge-delays-community-data | ok | July 2024 | 1 | 851 | 22125 | 10 |
 | eip-waiting-times | ok | September 2019 | 3 | 612 | 3088 | 257 |
 | extended-access-general-practice | ok | September 2018 | 2 | 14724 | 38316 | 6067 |
-| flu-vaccinations | ok | December 2026 | 4 | 671 | 1480 | 45 |
+| flu-vaccinations | ok | December 2026 | 8 | 1346 | 2968 | 49 |
 | genomic-testing-activity | ok | - | 5 | 1558 | 12396 | 2278 |
 | health-visitors | ok | September 2015 | 1 | 142 | 355 | 9 |
 | hospital-activity | empty | - | 0 | 0 | 0 | 0 |
@@ -78,40 +78,41 @@
 | screening | empty | - | 0 | 0 | 0 | 0 |
 | serious-mental-illness-smi | ok | Q4 2023/24 | 1 | 385 | 2658 | 129 |
 | supplementary-information | ok | April 2026 | 1 | 12 | 96 | 13 |
-| uec-sitrep | ok | 2026/27 | 4 | 6444 | 144031 | 4327 |
+| uec-sitrep | ok | 2026/27 | 4 | 6458 | 240357 | 8202 |
 | vaccinations-for-mpox | ok | September 2023 | 4 | 68 | 64 | 16 |
 | vaccinations-menb | ok | December 2026 | 1 | 63 | 155 | 5 |
-| vaccinations-rsv | ok | December 2026 | 2 | 446 | 1903 | 27 |
+| vaccinations-rsv | ok | December 2026 | 4 | 900 | 3842 | 45 |
 | virtual-ward | ok | November 2026 | 1 | 209 | 644 | 45 |
 | vte | ok | August 2026 | 1 | 846 | 2538 | 159 |
 | winter-daily-sitreps | ok | February 2020 | 4 | 4896 | 85913 | 4583 |
 
 ## Changed since the previous run
 
-- New or changed files: 19
-- New periods: 0
-- Metrics with changed values: 8154
+- New or changed files: 18
+- New periods: 1
+- Metrics with changed values: 1234
 - Areas missing: 0
-  - ambulance-quality-indicators `ambulance-quality-indicators.rx6-north-east`: 72 rows (before 36)
-  - ambulance-quality-indicators `ambulance-quality-indicators.rx7-north-west`: 72 rows (before 36)
-  - ambulance-quality-indicators `ambulance-quality-indicators.rx8-yorkshire`: 72 rows (before 36)
-  - ambulance-quality-indicators `ambulance-quality-indicators.rx9-east-midlands`: 72 rows (before 36)
-  - ambulance-quality-indicators `ambulance-quality-indicators.rya-west-midlands`: 72 rows (before 36)
-  - ambulance-quality-indicators `ambulance-quality-indicators.ryc-east-of-england`: 72 rows (before 36)
-  - ambulance-quality-indicators `ambulance-quality-indicators.rru-london`: 72 rows (before 36)
-  - ambulance-quality-indicators `ambulance-quality-indicators.ryd-south-east-coast`: 72 rows (before 36)
-  - ambulance-quality-indicators `ambulance-quality-indicators.rye-south-central`: 72 rows (before 36)
-  - ambulance-quality-indicators `ambulance-quality-indicators.ryf-south-western`: 72 rows (before 36)
-  - ambulance-quality-indicators `ambulance-quality-indicators.r1f-isle-of-wight`: 72 rows (before 36)
-  - ambulance-quality-indicators `ambulance-quality-indicators.de41cbbfa7`: 112 rows (before 85)
-  - ambulance-quality-indicators `ambulance-quality-indicators.f6c79f20c7`: 112 rows (before 85)
-  - ambulance-quality-indicators `ambulance-quality-indicators.ca38948c1b`: 112 rows (before 85)
-  - ambulance-quality-indicators `ambulance-quality-indicators.22fee2afff`: 112 rows (before 85)
-  - ambulance-quality-indicators `ambulance-quality-indicators.49ef476ce3`: 112 rows (before 85)
-  - ambulance-quality-indicators `ambulance-quality-indicators.9b35f584a3`: 112 rows (before 85)
-  - ambulance-quality-indicators `ambulance-quality-indicators.d7af4a44a3`: 112 rows (before 85)
-  - ambulance-quality-indicators `ambulance-quality-indicators.115cacae42`: 112 rows (before 85)
-  - ambulance-quality-indicators `ambulance-quality-indicators.08bb1da51a`: 112 rows (before 85)
+  - diagnostic-imaging-dataset: November 2026 -> December 2026
+  - covid-19-vaccinations `covid-19-vaccinations.number-of-covid-vaccinations`: 176 rows (before 88)
+  - covid-19-vaccinations `covid-19-vaccinations.number-of-covid-vaccinations-cohort2-total`: 4 rows (before 2)
+  - covid-19-vaccinations `covid-19-vaccinations.number-of-covid-vaccinations-cohort2-older-adult-care-home-residents`: 4 rows (before 2)
+  - covid-19-vaccinations `covid-19-vaccinations.number-of-covid-vaccinations-cohort2-adults-aged-75-and-over`: 4 rows (before 2)
+  - covid-19-vaccinations `covid-19-vaccinations.2cc33c09f9`: 4 rows (before 2)
+  - covid-19-vaccinations `covid-19-vaccinations.number-of-covid-vaccinations-week-commencing-total`: 4 rows (before 2)
+  - covid-19-vaccinations `covid-19-vaccinations.number-of-covid-vaccinations-week-commencing-2026-09-28-00-00-00`: 4 rows (before 2)
+  - covid-19-vaccinations `covid-19-vaccinations.e24a66cda9`: 4 rows (before 2)
+  - covid-19-vaccinations `covid-19-vaccinations.number-of-covid-vaccinations-week-commencing-2026-10-05-00-00-00`: 4 rows (before 2)
+  - covid-19-vaccinations `covid-19-vaccinations.70a8504d1d`: 4 rows (before 2)
+  - covid-19-vaccinations `covid-19-vaccinations.number-of-covid-vaccinations-week-commencing-2026-10-12-00-00-00`: 4 rows (before 2)
+  - covid-19-vaccinations `covid-19-vaccinations.1f12171ee2`: 4 rows (before 2)
+  - covid-19-vaccinations `covid-19-vaccinations.number-of-covid-vaccinations-week-commencing-2026-10-19-00-00-00`: 4 rows (before 2)
+  - covid-19-vaccinations `covid-19-vaccinations.f7af48e488`: 4 rows (before 2)
+  - covid-19-vaccinations `covid-19-vaccinations.number-of-covid-vaccinations-week-commencing-2026-10-26-00-00-00`: 4 rows (before 2)
+  - covid-19-vaccinations `covid-19-vaccinations.395b2ec444`: 4 rows (before 2)
+  - covid-19-vaccinations `covid-19-vaccinations.number-of-covid-vaccinations-week-commencing-2026-11-02-00-00-00`: 4 rows (before 2)
+  - covid-19-vaccinations `covid-19-vaccinations.fcf44959c1`: 4 rows (before 2)
+  - covid-19-vaccinations `covid-19-vaccinations.number-of-covid-vaccinations-week-commencing-2026-11-09-00-00-00`: 4 rows (before 2)
+  - covid-19-vaccinations `covid-19-vaccinations.92a09e8741`: 4 rows (before 2)
 
 ## Provider names with no ODS code
 
@@ -168,4 +169,5 @@
 
 ## Notes
 
+- CSV row files were not written (--no-csv); this run wrote the report and state only.
 - Areas read from the JSON index at /statistics/wp-json/.

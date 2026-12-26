@@ -1,11 +1,11 @@
 {
- "generated": "2026-12-14T23:31:42+00:00",
+ "generated": "2026-12-26T23:50:45+00:00",
  "status": "ok",
  "run": {
-  "run_id": "2026-12-14T22:53:18+00:00-11c1fb",
-  "started_at": "2026-12-14T22:53:18+00:00",
-  "finished_at": "2026-12-14T23:31:42+00:00",
-  "seconds": 2304.2,
+  "run_id": "2026-12-26T23:19:30+00:00-5d9987",
+  "started_at": "2026-12-26T23:19:30+00:00",
+  "finished_at": "2026-12-26T23:50:45+00:00",
+  "seconds": 1875.1,
   "base_url": "https://www.england.nhs.uk",
   "discovery": "rest",
   "exit_code": 0,
@@ -17,22 +17,23 @@
   "failed": 0,
   "empty": 9,
   "skipped": 0,
-  "files_fetched": 7,
-  "files_cached": 156,
+  "files_fetched": 171,
+  "files_cached": 0,
   "files_skipped": 0,
-  "rows_in": 556566,
-  "rows_out": 10299366,
-  "metrics": 302559,
+  "rows_in": 558652,
+  "rows_out": 10403538,
+  "metrics": 306768,
   "unmatched": 103
  },
  "failed": [],
  "changes": {
-  "new_files": 19,
-  "new_periods": 0,
-  "changed_values": 8154,
+  "new_files": 18,
+  "new_periods": 1,
+  "changed_values": 1234,
   "areas_missing": []
  },
  "notes": [
+  "CSV row files were not written (--no-csv); this run wrote the report and state only.",
   "Areas read from the JSON index at /statistics/wp-json/."
  ],
  "areas": [
@@ -59,8 +60,8 @@
     "format": "xlsx",
     "bytes": 677969,
     "sha256": "f449e1943138578de6d4435afcc2caf9cdc81300c75daf894dc2cccb8c5361e0",
-    "fetched_at": "2026-12-14T12:29:56+00:00",
-    "from_cache": true
+    "fetched_at": "2026-12-26T23:19:39+00:00",
+    "from_cache": false
    }
   },
   {
@@ -75,17 +76,17 @@
    "period_end": "2026-12-31",
    "files": 2,
    "rows_in": 14173,
-   "rows_out": 14695,
+   "rows_out": 14692,
    "metrics": 112,
    "notes": [],
    "latest_file": {
-    "file_name": "acute-provider-timeseries-december-2026.csv",
-    "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/acute-provider-timeseries-december-2026.csv",
+    "file_name": "acute-provider-timeseries-december-2026-update.csv",
+    "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/acute-provider-timeseries-december-2026-update.csv",
     "format": "csv",
-    "bytes": 1531646,
-    "sha256": "16705b2dae6ae7ecc671e85286d8f85780b910f45999a0ebb8bd6bfbdf646321",
-    "fetched_at": "2026-12-14T12:30:04+00:00",
-    "from_cache": true
+    "bytes": 1530563,
+    "sha256": "fbb5acb5ba29c46714650d539cb0885e1e8ca617a6ea00ff48e0ac5f07dfb232",
+    "fetched_at": "2026-12-26T23:19:48+00:00",
+    "from_cache": false
    }
   },
   {
@@ -111,8 +112,8 @@
     "format": "xlsx",
     "bytes": 187823,
     "sha256": "58e278cbf4257305fc2f92c395d7c1c4fb3f5b760978f5f07080bbbfbd0e2176",
-    "fetched_at": "2026-12-14T12:30:16+00:00",
-    "from_cache": true
+    "fetched_at": "2026-12-26T23:20:04+00:00",
+    "from_cache": false
    }
   },
   {
@@ -138,8 +139,8 @@
     "format": "xlsx",
     "bytes": 109222,
     "sha256": "822bde93351dd4e9d46d46e4cc21708126474d65822ebc60422fbb871dd153dc",
-    "fetched_at": "2026-12-14T22:00:05+00:00",
-    "from_cache": true
+    "fetched_at": "2026-12-26T23:20:32+00:00",
+    "from_cache": false
    }
   },
   {
@@ -165,8 +166,8 @@
     "format": "xlsx",
     "bytes": 137980,
     "sha256": "d83cc1a9e4f5e84c812013ea8ca9aaa4804761d3f0dabcdff60889b6deed7a45",
-    "fetched_at": "2026-12-14T12:46:36+00:00",
-    "from_cache": true
+    "fetched_at": "2026-12-26T23:20:41+00:00",
+    "from_cache": false
    }
   },
   {
@@ -192,8 +193,8 @@
     "format": "xlsx",
     "bytes": 185262,
     "sha256": "2f383db5c02b12e1520f83687892ce7e5bec732c2999db8f9795100e11e02a71",
-    "fetched_at": "2026-12-14T12:46:43+00:00",
-    "from_cache": true
+    "fetched_at": "2026-12-26T23:20:48+00:00",
+    "from_cache": false
    }
   },
   {
@@ -219,8 +220,8 @@
     "format": "xlsx",
     "bytes": 20116,
     "sha256": "675bfd7d001e56287260e4bac9bb11359c99fbbaa4eb54cda7b9d2f93316eee1",
-    "fetched_at": "2026-12-14T12:30:46+00:00",
-    "from_cache": true
+    "fetched_at": "2026-12-26T23:21:03+00:00",
+    "from_cache": false
    }
   },
   {
@@ -284,8 +285,8 @@
     "format": "xlsx",
     "bytes": 80249,
     "sha256": "c31d6aa9296ffcae8da0a4ef43fff3e5116c12c185480d19a5ffa0679dd14357",
-    "fetched_at": "2026-12-14T12:30:53+00:00",
-    "from_cache": true
+    "fetched_at": "2026-12-26T23:21:10+00:00",
+    "from_cache": false
    }
   },
   {
@@ -309,8 +310,8 @@
     "format": "xlsx",
     "bytes": 1427241,
     "sha256": "c5fd2d4afaf82ddcc50e9b7f8c50bf5b324d0ac3e84c2638468ce4f8dd4bc144",
-    "fetched_at": "2026-12-14T12:30:56+00:00",
-    "from_cache": true
+    "fetched_at": "2026-12-26T23:21:13+00:00",
+    "from_cache": false
    }
   },
   {
@@ -334,8 +335,8 @@
     "format": "csv",
     "bytes": 3141606,
     "sha256": "99f4aaf46facc7510254bffeb83e737271a1a94725c770b91af9ee492c7b8dff",
-    "fetched_at": "2026-12-14T12:31:45+00:00",
-    "from_cache": true
+    "fetched_at": "2026-12-26T23:22:05+00:00",
+    "from_cache": false
    }
   },
   {
@@ -361,8 +362,8 @@
     "format": "xlsx",
     "bytes": 201314,
     "sha256": "739150cff99c3b938e8ba7b09a8c0937a9bf261fc3c391c4d38ccb879b4b2229",
-    "fetched_at": "2026-12-14T22:02:58+00:00",
-    "from_cache": true
+    "fetched_at": "2026-12-26T23:22:46+00:00",
+    "from_cache": false
    }
   },
   {
@@ -386,8 +387,8 @@
     "format": "xlsx",
     "bytes": 64021,
     "sha256": "99a00caa6860228b6a73a8d7b385ef41ad38b8cb7c976cc3ee2cf0fae196d91c",
-    "fetched_at": "2026-12-14T12:32:19+00:00",
-    "from_cache": true
+    "fetched_at": "2026-12-26T23:22:49+00:00",
+    "from_cache": false
    }
   },
   {
@@ -411,8 +412,8 @@
     "format": "xlsx",
     "bytes": 54519,
     "sha256": "ed50b3935d59583b4dc913f574c52004b46f26d4e4814f69b6f37de1c46df442",
-    "fetched_at": "2026-12-14T12:32:22+00:00",
-    "from_cache": true
+    "fetched_at": "2026-12-26T23:22:52+00:00",
+    "from_cache": false
    }
   },
   {
@@ -425,10 +426,10 @@
    "period_kind": "month",
    "period_start": "2026-12-01",
    "period_end": "2026-12-31",
-   "files": 3,
-   "rows_in": 1247,
-   "rows_out": 2387,
-   "metrics": 60,
+   "files": 5,
+   "rows_in": 2079,
+   "rows_out": 3791,
+   "metrics": 68,
    "notes": [
     "4 file(s) have no published period. They are skipped rather than given a period that the page does not state."
    ],
@@ -438,8 +439,8 @@
     "format": "xlsx",
     "bytes": 139082,
     "sha256": "3bf15dcd9bc9eebb2da5af267b3b042222883d06217c7097ec07252b2ba3a51c",
-    "fetched_at": "2026-12-14T12:32:27+00:00",
-    "from_cache": true
+    "fetched_at": "2026-12-26T23:23:01+00:00",
+    "from_cache": false
    }
   },
   {
@@ -483,8 +484,8 @@
     "format": "xlsx",
     "bytes": 78415,
     "sha256": "cfffb0d637e7d0b023cb88e374d65ec60e7303da9ea5151e09e2b4e708bedc96",
-    "fetched_at": "2026-12-14T12:32:33+00:00",
-    "from_cache": true
+    "fetched_at": "2026-12-26T23:23:07+00:00",
+    "from_cache": false
    }
   },
   {
@@ -508,8 +509,8 @@
     "format": "xls",
     "bytes": 71168,
     "sha256": "36d60e8e52b41e19646f872f10720682d5e28459d52e99b5eabc912170bed2b6",
-    "fetched_at": "2026-12-14T12:32:39+00:00",
-    "from_cache": true
+    "fetched_at": "2026-12-26T23:23:13+00:00",
+    "from_cache": false
    }
   },
   {
@@ -535,8 +536,8 @@
     "format": "xlsx",
     "bytes": 81206,
     "sha256": "ce2aa1422dd4ccdfa423a384508642ade8d74cdd516d9a7eee553bbd2ce9a1d5",
-    "fetched_at": "2026-12-14T12:32:44+00:00",
-    "from_cache": true
+    "fetched_at": "2026-12-26T23:23:18+00:00",
+    "from_cache": false
    }
   },
   {
@@ -560,8 +561,8 @@
     "format": "xls",
     "bytes": 158720,
     "sha256": "c0fccf12fa46594cb293cea5819872d20ff395cdd2317041100a9140cbc68c46",
-    "fetched_at": "2026-12-14T12:32:51+00:00",
-    "from_cache": true
+    "fetched_at": "2026-12-26T23:23:25+00:00",
+    "from_cache": false
    }
   },
   {
@@ -585,8 +586,8 @@
     "format": "csv",
     "bytes": 14683,
     "sha256": "f76f4c4c3483a92d8c01998eafd0425b6d86a1048f7655f9c7b8260ab70b7b2e",
-    "fetched_at": "2026-12-14T12:32:58+00:00",
-    "from_cache": true
+    "fetched_at": "2026-12-26T23:23:33+00:00",
+    "from_cache": false
    }
   },
   {
@@ -630,8 +631,8 @@
     "format": "xlsx",
     "bytes": 1045171,
     "sha256": "20f8c098c1a24fd4ac7d8fe98c3ef73d67f343b35924fbc618e800853d442d1d",
-    "fetched_at": "2026-12-14T12:33:03+00:00",
-    "from_cache": true
+    "fetched_at": "2026-12-26T23:23:38+00:00",
+    "from_cache": false
    }
   },
   {
@@ -640,25 +641,25 @@
    "url": "https://www.england.nhs.uk/statistics/statistical-work-areas/diagnostic-imaging-dataset/",
    "status": "ok",
    "error": null,
-   "period": "November 2026",
+   "period": "December 2026",
    "period_kind": "month",
-   "period_start": "2026-11-01",
-   "period_end": "2026-11-30",
+   "period_start": "2026-12-01",
+   "period_end": "2026-12-31",
    "files": 2,
-   "rows_in": 1833,
-   "rows_out": 9056,
-   "metrics": 1835,
+   "rows_in": 1944,
+   "rows_out": 11136,
+   "metrics": 2131,
    "notes": [
     "8 file(s) have no published period. They are skipped rather than given a period that the page does not state."
    ],
    "latest_file": {
-    "file_name": "Coverage-Completeness-Data-Quality-Summary-2026-11-26-XLSX-248KB-1.xlsx",
-    "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/11/Coverage-Completeness-Data-Quality-Summary-2026-11-26-XLSX-248KB-1.xlsx",
+    "file_name": "Coverage-Completeness-Data-Quality-Summary-2026-12-17-XLSX-256KB.xlsx",
+    "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/Coverage-Completeness-Data-Quality-Summary-2026-12-17-XLSX-256KB.xlsx",
     "format": "xlsx",
-    "bytes": 253008,
-    "sha256": "abb11d8b6525534225bf4c40eb9e15a88fbde011c758b075ef8f03f1e406289a",
-    "fetched_at": "2026-12-14T12:33:10+00:00",
-    "from_cache": true
+    "bytes": 261584,
+    "sha256": "f029c284968a4095fc4c2b91f57c0a338f79f16871dc3acce40ff792d182f711",
+    "fetched_at": "2026-12-26T23:23:47+00:00",
+    "from_cache": false
    }
   },
   {
@@ -684,8 +685,8 @@
     "format": "xlsx",
     "bytes": 23054,
     "sha256": "2b062b636a551598617b2777205f939eefd200f8287913e4d8d1086e589f468a",
-    "fetched_at": "2026-12-14T12:49:09+00:00",
-    "from_cache": true
+    "fetched_at": "2026-12-26T23:23:55+00:00",
+    "from_cache": false
    }
   },
   {
@@ -711,8 +712,8 @@
     "format": "csv",
     "bytes": 1086597,
     "sha256": "da0bae3513526255ec5802b31a87cffa0302db17c41ebe3dadc158533b4836ab",
-    "fetched_at": "2026-12-14T12:49:16+00:00",
-    "from_cache": true
+    "fetched_at": "2026-12-26T23:24:02+00:00",
+    "from_cache": false
    }
   },
   {
@@ -727,19 +728,19 @@
    "period_end": "2026-11-30",
    "files": 2,
    "rows_in": 43840,
-   "rows_out": 86329,
-   "metrics": 2245,
+   "rows_out": 87267,
+   "metrics": 2253,
    "notes": [
     "5 file(s) have no published period. They are skipped rather than given a period that the page does not state."
    ],
    "latest_file": {
-    "file_name": "Daily-discharge-sitrep-monthly-data-webfile-08-CSV-nov26.csv",
-    "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/Daily-discharge-sitrep-monthly-data-webfile-08-CSV-nov26.csv",
+    "file_name": "Daily-discharge-sitrep-monthly-data-webfile-8-CSV-nov26.csv",
+    "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/Daily-discharge-sitrep-monthly-data-webfile-8-CSV-nov26.csv",
     "format": "csv",
-    "bytes": 10311732,
-    "sha256": "77af2b484d964b9560e0e2c6f20c36f445addec364db75c01561dc72b3ccf3b3",
-    "fetched_at": "2026-12-14T12:49:38+00:00",
-    "from_cache": true
+    "bytes": 10315606,
+    "sha256": "c2567d50f0ed0371e4dd9eaa0e9053bf4cd8a2803e79ccbaa6cd27e907f44c22",
+    "fetched_at": "2026-12-26T23:24:26+00:00",
+    "from_cache": false
    }
   },
   {
@@ -765,8 +766,8 @@
     "format": "csv",
     "bytes": 6038770,
     "sha256": "ca45c267b3c92d88877300036b5ca3056f65ff2f4abf813d6943201e9ec4b080",
-    "fetched_at": "2026-12-14T12:33:21+00:00",
-    "from_cache": true
+    "fetched_at": "2026-12-26T23:24:36+00:00",
+    "from_cache": false
    }
   },
   {
@@ -790,8 +791,8 @@
     "format": "xlsx",
     "bytes": 226561,
     "sha256": "ddab275b944e7978a62fd6f79b516e82d7513c9399d40a0cd62de21689657459",
-    "fetched_at": "2026-12-14T12:33:27+00:00",
-    "from_cache": true
+    "fetched_at": "2026-12-26T23:24:42+00:00",
+    "from_cache": false
    }
   },
   {
@@ -815,8 +816,8 @@
     "format": "xls",
     "bytes": 168960,
     "sha256": "d65686f156e883be7b2f22f5fc6a35cabeadc25b316aae81eb817d0a49994890",
-    "fetched_at": "2026-12-14T12:33:32+00:00",
-    "from_cache": true
+    "fetched_at": "2026-12-26T23:24:47+00:00",
+    "from_cache": false
    }
   },
   {
@@ -840,8 +841,8 @@
     "format": "csv",
     "bytes": 1781586,
     "sha256": "35e5c39eea73c851c874b361c8a46f3c334c91a8d25313cd35d97f673e98ef84",
-    "fetched_at": "2026-12-14T12:33:42+00:00",
-    "from_cache": true
+    "fetched_at": "2026-12-26T23:24:56+00:00",
+    "from_cache": false
    }
   },
   {
@@ -854,10 +855,10 @@
    "period_kind": "month",
    "period_start": "2026-12-01",
    "period_end": "2026-12-31",
-   "files": 4,
-   "rows_in": 671,
-   "rows_out": 1480,
-   "metrics": 45,
+   "files": 8,
+   "rows_in": 1346,
+   "rows_out": 2968,
+   "metrics": 49,
    "notes": [],
    "latest_file": {
     "file_name": "Flu-vaccinations-for-frontline-healthcare-workers-3-December-2026.xlsx",
@@ -865,8 +866,8 @@
     "format": "xlsx",
     "bytes": 99343,
     "sha256": "8d6f7f8812074fb82d8b6f290c1a5efa0598b30958bf8eccba625aa8f5bbec8c",
-    "fetched_at": "2026-12-14T12:33:50+00:00",
-    "from_cache": true
+    "fetched_at": "2026-12-26T23:25:10+00:00",
+    "from_cache": false
    }
   },
   {
@@ -892,8 +893,8 @@
     "format": "xlsx",
     "bytes": 204011,
     "sha256": "714e73bcebf7cb6700ee9e4eb0936d5a721b725317e8518f27491704bedb8d6c",
-    "fetched_at": "2026-12-14T12:33:53+00:00",
-    "from_cache": true
+    "fetched_at": "2026-12-26T23:25:13+00:00",
+    "from_cache": false
    }
   },
   {
@@ -919,8 +920,8 @@
     "format": "xlsx",
     "bytes": 29520,
     "sha256": "f1b786cab2ff5803ec41caeb7f819b16962f76f05c614ae3a893ecb38722c02b",
-    "fetched_at": "2026-12-14T12:50:14+00:00",
-    "from_cache": true
+    "fetched_at": "2026-12-26T23:25:22+00:00",
+    "from_cache": false
    }
   },
   {
@@ -964,8 +965,8 @@
     "format": "xls",
     "bytes": 59392,
     "sha256": "0d36afe8fd4e481e001b5b6979ce79c8beb50244835d83401f252a4c240715f4",
-    "fetched_at": "2026-12-14T12:50:32+00:00",
-    "from_cache": true
+    "fetched_at": "2026-12-26T23:25:40+00:00",
+    "from_cache": false
    }
   },
   {
@@ -989,8 +990,8 @@
     "format": "xlsx",
     "bytes": 599073,
     "sha256": "272829d037e9c376c38c91a8929e23d6a160d7bfb92ed927cb2535b7461e9156",
-    "fetched_at": "2026-12-14T12:34:06+00:00",
-    "from_cache": true
+    "fetched_at": "2026-12-26T23:25:43+00:00",
+    "from_cache": false
    }
   },
   {
@@ -1016,8 +1017,8 @@
     "format": "xlsx",
     "bytes": 55547,
     "sha256": "c9d066445aa9e8b2e485c21a76d3cf75ad81cb9a13133dc973660374046b740b",
-    "fetched_at": "2026-12-14T12:51:03+00:00",
-    "from_cache": true
+    "fetched_at": "2026-12-26T23:26:17+00:00",
+    "from_cache": false
    }
   },
   {
@@ -1061,8 +1062,8 @@
     "format": "xlsx",
     "bytes": 846558,
     "sha256": "81fd963c5ffba5e6c491ad2770a52d7a7dee8f79f8cd81c63fbda9c9d28987fd",
-    "fetched_at": "2026-12-14T12:34:26+00:00",
-    "from_cache": true
+    "fetched_at": "2026-12-26T23:26:31+00:00",
+    "from_cache": false
    }
   },
   {
@@ -1086,8 +1087,8 @@
     "format": "csv",
     "bytes": 152373,
     "sha256": "9b404eb97a578abf6282cbd0d2590ad4c930b3fe052301c9ad7be1e9b6e79228",
-    "fetched_at": "2026-12-14T12:34:31+00:00",
-    "from_cache": true
+    "fetched_at": "2026-12-26T23:26:36+00:00",
+    "from_cache": false
    }
   },
   {
@@ -1111,8 +1112,8 @@
     "format": "xlsx",
     "bytes": 62002,
     "sha256": "dc9328d25ef53a308d03b6f7df50c5e762feda7239d4b93f53b0a029cbbd1534",
-    "fetched_at": "2026-12-14T12:51:22+00:00",
-    "from_cache": true
+    "fetched_at": "2026-12-26T23:26:40+00:00",
+    "from_cache": false
    }
   },
   {
@@ -1136,8 +1137,8 @@
     "format": "csv",
     "bytes": 8284,
     "sha256": "7fec76c00dfce6c2237a9ce7ae44963f259587a6caa999331a08101826d5d29a",
-    "fetched_at": "2026-12-14T12:34:53+00:00",
-    "from_cache": true
+    "fetched_at": "2026-12-26T23:27:03+00:00",
+    "from_cache": false
    }
   },
   {
@@ -1163,8 +1164,8 @@
     "format": "xlsx",
     "bytes": 232569,
     "sha256": "661439fd214173214fde729b61f87a48a263bacf7aed57bbd20f337a32750e50",
-    "fetched_at": "2026-12-14T12:34:59+00:00",
-    "from_cache": true
+    "fetched_at": "2026-12-26T23:27:11+00:00",
+    "from_cache": false
    }
   },
   {
@@ -1188,8 +1189,8 @@
     "format": "xlsx",
     "bytes": 61723,
     "sha256": "7b828c7a468eefa902c221257a170e3baccff2c8ca60d39295328009dcf9c813",
-    "fetched_at": "2026-12-14T12:51:52+00:00",
-    "from_cache": true
+    "fetched_at": "2026-12-26T23:27:17+00:00",
+    "from_cache": false
    }
   },
   {
@@ -1215,8 +1216,8 @@
     "format": "xlsx",
     "bytes": 83835,
     "sha256": "9ab8806bd6943d7168b86353fe04bb18dfc884b8b9da84a477602a63d7a78ba5",
-    "fetched_at": "2026-12-14T12:51:57+00:00",
-    "from_cache": true
+    "fetched_at": "2026-12-26T23:27:22+00:00",
+    "from_cache": false
    }
   },
   {
@@ -1242,8 +1243,8 @@
     "format": "csv",
     "bytes": 152525,
     "sha256": "14090edd327bbe898b86b9806e16c389411fdb437491588e8971b669ce1eb206",
-    "fetched_at": "2026-12-14T12:52:08+00:00",
-    "from_cache": true
+    "fetched_at": "2026-12-26T23:27:34+00:00",
+    "from_cache": false
    }
   },
   {
@@ -1269,8 +1270,8 @@
     "format": "csv",
     "bytes": 39054,
     "sha256": "3e029aaf7363229d5e340f46db1c4c20dbcf66c29bca34e06d71c1d40cd7f134",
-    "fetched_at": "2026-12-14T12:52:25+00:00",
-    "from_cache": true
+    "fetched_at": "2026-12-26T23:27:52+00:00",
+    "from_cache": false
    }
   },
   {
@@ -1314,8 +1315,8 @@
     "format": "xlsx",
     "bytes": 69010,
     "sha256": "aaa35cf32ae573379a3c3f20ab392da65d30896fcd22146ac475d16a2dbcfb6a",
-    "fetched_at": "2026-12-14T12:35:19+00:00",
-    "from_cache": true
+    "fetched_at": "2026-12-26T23:28:09+00:00",
+    "from_cache": false
    }
   },
   {
@@ -1361,7 +1362,7 @@
     "format": "csv",
     "bytes": 311664,
     "sha256": "829e412d8739b759d8309e8034d9baa1bf49cf7cd57b1f615630b13238ddf239",
-    "fetched_at": "2026-12-14T23:30:39+00:00",
+    "fetched_at": "2026-12-26T23:49:29+00:00",
     "from_cache": false
    }
   },
@@ -1408,8 +1409,8 @@
     "format": "xlsx",
     "bytes": 326047,
     "sha256": "41acbac78a51b18cf6962a4bcf4bc9deb809c80fe45ac9438752bfc7ee929a2b",
-    "fetched_at": "2026-12-14T12:38:39+00:00",
-    "from_cache": true
+    "fetched_at": "2026-12-26T23:49:34+00:00",
+    "from_cache": false
    }
   },
   {
@@ -1435,8 +1436,8 @@
     "format": "xlsx",
     "bytes": 22449,
     "sha256": "f6f349c7cf2560bdbbf7f894a99fad2fe5e915595292d8ae5e4532f8f4eabca8",
-    "fetched_at": "2026-12-14T12:38:42+00:00",
-    "from_cache": true
+    "fetched_at": "2026-12-26T23:49:37+00:00",
+    "from_cache": false
    }
   },
   {
@@ -1450,18 +1451,18 @@
    "period_start": "2026-04-01",
    "period_end": "2027-03-31",
    "files": 4,
-   "rows_in": 6444,
-   "rows_out": 144031,
-   "metrics": 4327,
+   "rows_in": 6458,
+   "rows_out": 240357,
+   "metrics": 8202,
    "notes": [],
    "latest_file": {
-    "file_name": "Web-File-Timeseries-Acute-Discharges-Sd86th.xlsx",
-    "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/Web-File-Timeseries-Acute-Discharges-Sd86th.xlsx",
+    "file_name": "Web-File-Timeseries-Acute-Discharges-rt76g8.xlsx",
+    "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/Web-File-Timeseries-Acute-Discharges-rt76g8.xlsx",
     "format": "xlsx",
-    "bytes": 118581,
-    "sha256": "6078a3f54a93c31d1b75b377b514a16fe354be30b13e5a29509fc4829cf1b191",
-    "fetched_at": "2026-12-14T12:38:54+00:00",
-    "from_cache": true
+    "bytes": 199209,
+    "sha256": "391d1692133b0e68a2e24f220c349855c1930575f861374cca601ec7f2bee55f",
+    "fetched_at": "2026-12-26T23:49:53+00:00",
+    "from_cache": false
    }
   },
   {
@@ -1487,8 +1488,8 @@
     "format": "xlsx",
     "bytes": 69984,
     "sha256": "daa47a6b1d8799ddeea1e101433146a14d2cefccf1e8b66d1705735ef9aad58a",
-    "fetched_at": "2026-12-14T12:39:00+00:00",
-    "from_cache": true
+    "fetched_at": "2026-12-26T23:49:59+00:00",
+    "from_cache": false
    }
   },
   {
@@ -1512,8 +1513,8 @@
     "format": "xlsx",
     "bytes": 106380,
     "sha256": "9b8141591aa36c50eb3a553270eacbc1ff44c8fd78ca32e294530d0ba837ba25",
-    "fetched_at": "2026-12-14T12:39:03+00:00",
-    "from_cache": true
+    "fetched_at": "2026-12-26T23:50:02+00:00",
+    "from_cache": false
    }
   },
   {
@@ -1526,10 +1527,10 @@
    "period_kind": "month",
    "period_start": "2026-12-01",
    "period_end": "2026-12-31",
-   "files": 2,
-   "rows_in": 446,
-   "rows_out": 1903,
-   "metrics": 27,
+   "files": 4,
+   "rows_in": 900,
+   "rows_out": 3842,
+   "metrics": 45,
    "notes": [],
    "latest_file": {
     "file_name": "RSV-vaccinations-3-December-2026.xlsx",
@@ -1537,8 +1538,8 @@
     "format": "xlsx",
     "bytes": 217937,
     "sha256": "e29b4f1b7b8c7cf31c0806e430fae4efff5b929baf1a881e0528e38fa509473e",
-    "fetched_at": "2026-12-14T12:39:07+00:00",
-    "from_cache": true
+    "fetched_at": "2026-12-26T23:50:09+00:00",
+    "from_cache": false
    }
   },
   {
@@ -1562,8 +1563,8 @@
     "format": "xlsx",
     "bytes": 45404,
     "sha256": "61ef3a73934b513cd5b074411497cd906fadaba2b39d8d967ff4cb90a9a1fde2",
-    "fetched_at": "2026-12-14T12:39:10+00:00",
-    "from_cache": true
+    "fetched_at": "2026-12-26T23:50:12+00:00",
+    "from_cache": false
    }
   },
   {
@@ -1587,8 +1588,8 @@
     "format": "csv",
     "bytes": 160701,
     "sha256": "fd9a8bb246372c1319bcc97f3b0e0a618775e707903d3a8d5a228c30264fdc4c",
-    "fetched_at": "2026-12-14T12:56:40+00:00",
-    "from_cache": true
+    "fetched_at": "2026-12-26T23:50:27+00:00",
+    "from_cache": false
    }
   },
   {
@@ -1612,8 +1613,8 @@
     "format": "xlsx",
     "bytes": 192453,
     "sha256": "884478165b59cd3907b7c18b8d5b858a6dd5dc86ff933aa4ec364770e721c84b",
-    "fetched_at": "2026-12-14T12:39:21+00:00",
-    "from_cache": true
+    "fetched_at": "2026-12-26T23:50:33+00:00",
+    "from_cache": false
    }
   }
  ],
