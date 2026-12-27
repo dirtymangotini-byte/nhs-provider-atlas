@@ -1,76 +1,76 @@
 {
  "schema": "atlas-full-release/1",
- "generated": "2026-12-26",
+ "generated": "2026-12-27",
  "pinned": {
   "repository": "dirtymangotini-byte/nhs-public-data",
   "repo_url": "https://github.com/dirtymangotini-byte/nhs-public-data",
-  "commit": "777a0d20abed9f2f15c5e2dce7a5c3f39ed88f1e",
+  "commit": "d9bb784b2d08ab4bc8254165de07a6515b7aa1c0",
   "release": "month-2026-12",
   "release_url": "https://github.com/dirtymangotini-byte/nhs-public-data/releases/tag/month-2026-12",
   "month": "2026-12",
   "monthly_index_url": "https://github.com/dirtymangotini-byte/nhs-public-data/releases/download/month-2026-12/monthly_index.json",
-  "monthly_index_sha256": "fc768a4149443226afda18440e44fdcc4689f53651563c5d7e88ed8c1ce0595f",
-  "manifest_sha256": "aa34b7ad0aa295fd00dd6ca44cf9c9098dcba97b2abf0a404091c48242642f45",
-  "manifest_run_date": "2026-12-25T14:39:31Z",
+  "monthly_index_sha256": "7a5c3606e4e6a710d1829ebec08fe69d88295cc56f9bcc98277fb692fc7fc68d",
+  "manifest_sha256": "6cff3447d7499e46e3f8c5b5ce32cabe0c329f18bf820a7ee2071c62fe68d773",
+  "manifest_run_date": "2026-12-26T13:34:19Z",
   "license": "MIT"
  },
  "manifest": {
   "name": "nhs-public-data",
   "version": 1,
-  "run_date": "2026-12-25T14:39:31Z",
-  "rows": 5911819074,
-  "datasets": 5834,
-  "parquet_files": 12085,
-  "dataset_bytes": 15795617557,
-  "raw_files": 5521,
+  "run_date": "2026-12-26T13:34:19Z",
+  "rows": 5361338261,
+  "datasets": 5914,
+  "parquet_files": 10959,
+  "dataset_bytes": 15019543272,
+  "raw_files": 5605,
   "sources": 12,
-  "dataset_sha256": "a99e90ab4f939738834acd062649f2d3b505ef7b3cb007e60233c3bd0d08e4c1"
+  "dataset_sha256": "40b7c80f4a762a3f580b3b20deb3d519f5e11d6611278ec7c7d5e16f4d6c047b"
  },
  "verified": {
   "snapshot_tidy": {
-   "files": 2046,
-   "rows": 922175190,
-   "missing_in_cache": 8799,
-   "listed": 12085
+   "files": 2054,
+   "rows": 925255315,
+   "missing_in_cache": 8905,
+   "listed": 10959
   },
-  "bigfiles_archives": 22,
+  "bigfiles_archives": 28,
   "bigfiles_all_sha256_ok": true,
   "bigfiles_tidy": {
-   "files": 8799,
-   "rows": 4385296198
+   "files": 8905,
+   "rows": 4436082946
   },
-  "total_tidy_rows": 5307471388,
-  "total_tidy_files": 10845,
-  "manifest_reported_rows": 5911819074,
-  "manifest_reported_files": 12085,
-  "manifest_unique_files": 10845,
-  "manifest_unique_rows": 5307471388,
-  "manifest_duplicate_entries": 1240,
-  "manifest_duplicate_rows": 604347686,
+  "total_tidy_rows": 5361338261,
+  "total_tidy_files": 10959,
+  "manifest_reported_rows": 5361338261,
+  "manifest_reported_files": 10959,
+  "manifest_unique_files": 10959,
+  "manifest_unique_rows": 5361338261,
+  "manifest_duplicate_entries": 0,
+  "manifest_duplicate_rows": 0,
   "rows_match_unique_manifest": true,
   "files_match_unique_manifest": true,
-  "rows_match_manifest": false,
-  "files_match_manifest": false,
-  "note": "Snapshot tar members and all 22 bigfile tidy archives were SHA-256 verified against the pinned monthly_index. Bigfile archives are streamed, counted and removed, so the 62.3 GB release does not stay on the build disk. Distinct files hold 5,307,471,388 rows across 10,845 Parquet files, which matches the distinct manifest paths. The manifest headline (5,911,819,074 rows / 12,085 files) repeats 1,240 en-output-html entries (604,347,686 rows); those repeated entries are not extra files on disk. The catalogue and headline totals show the published manifest figures; no figure is recalculated."
+  "rows_match_manifest": true,
+  "files_match_manifest": true,
+  "note": "Snapshot tar members and all 28 bigfile tidy archives were SHA-256 verified against the pinned monthly_index. Bigfile archives are streamed, counted and removed, so the 63.3 GB release does not stay on the build disk. Distinct files hold 5,361,338,261 rows across 10,959 Parquet files, which matches the distinct manifest paths. The manifest lists each distinct Parquet path once; the distinct file count matches the published manifest headline."
  },
  "monthly_index": {
   "path": "/workspace/chats/7b44ca72d1fd6c988875efe5/data/cache/npd-full/monthly_index.json",
-  "sha256": "fc768a4149443226afda18440e44fdcc4689f53651563c5d7e88ed8c1ce0595f",
-  "assets": 192,
+  "sha256": "7a5c3606e4e6a710d1829ebec08fe69d88295cc56f9bcc98277fb692fc7fc68d",
+  "assets": 206,
   "totals": {
-   "assets_including_index": 193,
-   "content_assets": 192,
-   "content_bytes": 62277625177,
+   "assets_including_index": 207,
+   "content_assets": 206,
+   "content_bytes": 63341158948,
    "metadata_files": 5,
    "snapshot_archives": 2,
-   "snapshot_files": 11140,
-   "big_assets": 185
+   "snapshot_files": 11226,
+   "big_assets": 199
   }
  },
  "browser_policy": {
   "browser_downloads_full_release": false,
   "what_browser_loads": "Overview and catalogue (metadata: rows, periods, source links, classification, rules) plus the provider index and one per-provider extract on demand. No raw Parquet, raw workbooks or big-file archive is shipped to the browser.",
-  "what_store_holds": "The atlas store holds every one of the 5,834 datasets in the catalogue; 30 provider-level tables have per-trust extracts built from all atlas-trust rows in the pinned release; non-provider rows remain counted in the catalogue and in the companion release.",
+  "what_store_holds": "The atlas store holds every one of the 5,914 datasets in the catalogue; 30 provider-level tables have per-trust extracts built from all atlas-trust rows in the pinned release; non-provider rows remain counted in the catalogue and in the companion release.",
   "note": "Pages load only indexes, aggregates and one per-provider extract at a time."
  }
 }

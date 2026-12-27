@@ -313,7 +313,7 @@ export function WaitingTimesPage() {
       <section className="chart-block" aria-label="RTT duplicate rate">
         <div className="chart-title">
           <h2 className="label">RTT duplicate rate</h2>
-          <span className="fine">October 2026 full CSV extract · {formatNumber(quality.rows)} data rows</span>
+          <span className="fine">{quality.period} full CSV extract · {formatNumber(quality.rows)} data rows</span>
         </div>
         <p className="gap-note">
           <b>Exact duplicate rows:</b> {formatNumber(quality.exact_duplicate_rows)} of{' '}
@@ -328,11 +328,10 @@ export function WaitingTimesPage() {
           (SHA-256 <span className="mono">{quality.sha256}</span>).
         </p>
         <p className="fine">
-          <b>Source check.</b> The national overview series gives {num(latest.median_weeks)} weeks and{' '}
-          {num(latest.p92_weeks)} weeks for {latest.month}; the atlas also summed the October 2026 full
-          extract weekly bands for national incomplete pathways (excluding non-commissioned rows) and
-          interpolated the same 12.1-week median and 37.9-week 92nd percentile. The headline values
-          therefore agree with the published file.
+          <b>Source check.</b> The national overview series gives {num(latest.median_weeks)} weeks median and{' '}
+          {num(latest.p92_weeks)} weeks 92nd percentile for {latest.month}. The check requires the national
+          overview, the latest trust workbook and the latest full CSV extract to cover the same month, and
+          records that latest month with the extract. No value is extrapolated or filled in by the atlas.
         </p>
       </section>
 
@@ -345,7 +344,8 @@ export function WaitingTimesPage() {
         </div>
         <p className="fine">
           Published median and 92nd percentile from the monthly Incomplete-Provider workbooks, Total
-          treatment function row. The workbooks cover {data.providers.length} trusts across the 12 months;{' '}
+          treatment function row. The workbooks cover {data.providers.length} trusts across the{' '}
+          {data.meta.revision?.trust_series_months ?? data.meta.trust_files.length} months;{' '}
           {data.meta.counts.trusts_without_latest_row} of them have no {data.meta.counts.latest_month} row.
           The national overview series includes NHS England estimates for missing trusts; the trust table
           shows only published rows. No England total is summed from trust medians.
@@ -532,7 +532,7 @@ export function WaitingTimesPage() {
             . Each file checksum is recorded in the atlas data.
           </li>
           <li>
-            Duplicate check source: NHS England RTT October 2026 full CSV extract,{' '}
+            Duplicate check source: {quality.source},{' '}
             <span className="mono">{quality.file_name}</span> (SHA-256 <span className="mono">{quality.sha256}</span>).
           </li>
         </ul>

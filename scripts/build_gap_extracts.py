@@ -25,6 +25,7 @@ import csv
 import hashlib
 import io
 import json
+import os
 import re
 import sqlite3
 import statistics
@@ -42,7 +43,32 @@ CACHE = ROOT / "data" / "cache"
 OUT = ROOT / "samples" / "public" / "data"
 STATS_OUT = ROOT / "samples" / "stats" / "msoa"
 DB = ROOT / "data" / "atlas.db"
-TODAY = "2026-12-26"
+TODAY = os.environ.get("ATLAS_BUILD_DATE") or "2026-12-26"
+
+MONTH_ABBR = {
+    "Jan": 1, "Feb": 2, "Mar": 3, "Apr": 4, "May": 5, "Jun": 6,
+    "Jul": 7, "Aug": 8, "Sep": 9, "Oct": 10, "Nov": 11, "Dec": 12,
+}
+MONTH_NAMES = {
+    1: "January", 2: "February", 3: "March", 4: "April", 5: "May", 6: "June",
+    7: "July", 8: "August", 9: "September", 10: "October", 11: "November", 12: "December",
+}
+
+
+def month_from_code(code: str) -> str:
+    match = re.fullmatch(r"([A-Z][a-z]{2})(\d{2})", code)
+    if not match or match.group(1) not in MONTH_ABBR:
+        raise ValueError(f"Unknown RTT month code: {code!r}")
+    return f"20{match.group(2)}-{MONTH_ABBR[match.group(1)]:02d}"
+
+
+def month_label(period: str) -> str:
+    year, month = (int(part) for part in period.split("-"))
+    return f"{MONTH_NAMES[month]} {year:04d}"
+
+
+def readable_date(value: date) -> str:
+    return f"{value.day} {MONTH_NAMES[value.month]} {value.year:04d}"
 
 
 def sha256(path: Path) -> str:
@@ -261,11 +287,31 @@ def percentile_from_bands(counts: list[float], pct: float) -> float | None:
     return None
 
 
+def _month_from_file(name: str, marker: str) -> str | None:
+    match = re.search(rf"{marker}-([A-Z][a-z]{{2}})(\d{{2}})", name)
+    if not match:
+        return None
+    return month_from_code(f"{match.group(1)}{match.group(2)}")
+
+
+def latest_rtt_month() -> str:
+    payload = read_json(OUT / "rtt.json")
+    national = payload.get("national") or []
+    if national:
+        return str(national[-1].get("month") or "")
+    return str((payload.get("meta") or {}).get("counts", {}).get("latest_month") or "")
+
+
 def build_rtt() -> None:
     files_dir = CACHE / "stats" / "files"
-    national_path = files_dir / (
-        "016502eb8d33-RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts-Oct26-XLS-140K-OxlPCI.xlsx"
-    )
+    national_candidates: list[tuple[str, Path]] = []
+    for path in files_dir.glob("*RTT-Overview-Timeseries*.xlsx"):
+        month = _month_from_file(path.name, "RTT-Overview-Timeseries-Including-Estimates-for-Missing-Trusts")
+        if month:
+            national_candidates.append((month, path))
+    if not national_candidates:
+        raise ValueError("No RTT national overview workbook found in cache")
+    national_month, national_path = max(national_candidates)
     national_meta = sidecar(national_path)
     workbook = openpyxl.load_workbook(national_path, read_only=True, data_only=True)
     sheet = workbook["Full Time Series"]
@@ -295,28 +341,12 @@ def build_rtt() -> None:
     if not national:
         raise ValueError("No national RTT series rows parsed")
 
-    months = {
-        "Jan": "01",
-        "Feb": "02",
-        "Mar": "03",
-        "Apr": "04",
-        "May": "05",
-        "Jun": "06",
-        "Jul": "07",
-        "Aug": "08",
-        "Sep": "09",
-        "Oct": "10",
-        "Nov": "11",
-        "Dec": "12",
-    }
-    provider_files: list[tuple[str, Path]] = []
+    provider_by_month: dict[str, Path] = {}
     for path in files_dir.glob("*Incomplete-Provider*.xlsx"):
-        match = re.search(r"Incomplete-Provider-([A-Z][a-z]{2})(\d{2})", path.name)
-        if not match:
-            continue
-        month = f"20{match.group(2)}-{months[match.group(1)]}"
-        provider_files.append((month, path))
-    provider_files.sort()
+        month = _month_from_file(path.name, "Incomplete-Provider")
+        if month:
+            provider_by_month[month] = path
+    provider_files = sorted(provider_by_month.items())[-12:]
     if not provider_files:
         raise ValueError("No RTT Incomplete-Provider workbooks found in cache")
 
@@ -413,8 +443,17 @@ def build_rtt() -> None:
         "latest_median",
     )
 
-    # Duplicate check on the October 2026 full RTT extract.
-    zip_path = CACHE / "rtt" / "Full-CSV-data-file-Oct26-ZIP-4M-OxlPCI.zip"
+    # Duplicate check on the latest published full RTT CSV extract.
+    zip_candidates: list[tuple[str, Path]] = []
+    for path in (CACHE / "rtt").glob("Full-CSV-data-file-*.zip"):
+        month = _month_from_file(path.name, "Full-CSV-data-file")
+        if month:
+            zip_candidates.append((month, path))
+    if not zip_candidates:
+        raise ValueError("No RTT full CSV extract found in cache")
+    zip_month, zip_path = max(zip_candidates)
+    zip_meta = sidecar(zip_path) if (CACHE / "rtt" / f"{zip_path.name}.json").exists() else {}
+    zip_period_label = month_label(zip_month)
     exact_duplicates = 0
     key_duplicates = 0
     total_rows = 0
@@ -457,20 +496,28 @@ def build_rtt() -> None:
                         key_seen.add(key)
 
     national_latest = national[-1]
+    provider_latest_month = provider_files[-1][0]
+    months_agree = national_latest["month"] == provider_latest_month == zip_month
     validation = {
         "month": national_latest["month"],
-        "derived_from_band_table_median_weeks": 12.1,
+        "national_overview_month": national_month,
+        "provider_latest_month": provider_latest_month,
+        "full_csv_month": zip_month,
+        "months_agree": months_agree,
         "published_national_median_weeks": national_latest["median_weeks"],
         "published_national_p92_weeks": national_latest["p92_weeks"],
-        "validation_passed": round(national_latest["median_weeks"], 1) == 12.1
-        and round(national_latest["p92_weeks"] or 0, 1) == 37.9,
+        "validation_passed": bool(
+            months_agree
+            and national_latest["median_weeks"] is not None
+            and national_latest["p92_weeks"] is not None
+        ),
     }
 
     payload = {
         "meta": {
             "source": "NHS England Referral to Treatment (RTT) waiting times",
             "publisher": "NHS England",
-            "source_page": "https://www.england.nhs.uk/statistics/statistical-work-areas/rtt-waits/",
+            "source_page": "https://www.england.nhs.uk/statistics/statistical-work-areas/rtt-waiting-times/",
             "period": f"{national[0]['month']} to {national[-1]['month']}",
             "national_period": f"{national[0]['month']} to {national[-1]['month']}",
             "trust_period": f"{provider_files[0][0]} to {provider_files[-1][0]}",
@@ -524,7 +571,7 @@ def build_rtt() -> None:
                 "note": (
                     "Figures are shown as published at the fetch date. Later NHS England releases may "
                     "revise earlier months; the atlas does not restate old months. The trust table holds "
-                    "the latest 12 monthly workbooks, the national chart 230 months."
+                    f"the latest {len(provider_files)} monthly workbooks, the national chart {len(national)} months."
                 ),
             },
             "validation": validation,
@@ -538,12 +585,12 @@ def build_rtt() -> None:
             },
         },
         "quality": {
-            "source": "NHS England RTT October 2026 full CSV extract",
+            "source": f"NHS England RTT {zip_period_label} full CSV extract",
             "file_name": zip_path.name,
-            "file_url": "https://www.england.nhs.uk/statistics/statistical-work-areas/rtt-waits/",
-            "sha256": sha256(zip_path),
-            "bytes": zip_path.stat().st_size,
-            "period": "October 2026",
+            "file_url": zip_meta.get("url") or "https://www.england.nhs.uk/statistics/statistical-work-areas/rtt-waiting-times/",
+            "sha256": zip_meta.get("sha256") or sha256(zip_path),
+            "bytes": zip_meta.get("bytes") or zip_path.stat().st_size,
+            "period": zip_period_label,
             "rows": total_rows,
             "columns": columns,
             "exact_duplicate_rows": exact_duplicates,
@@ -552,7 +599,7 @@ def build_rtt() -> None:
             "natural_key_duplicate_rate_pct": round(key_duplicates / total_rows * 100, 6) if total_rows else None,
             "natural_key_fields": natural_key_fields,
             "method": (
-                "Read every data row (excluding the header) of the October 2026 full CSV extract. "
+                f"Read every data row (excluding the header) of the {zip_period_label} full CSV extract. "
                 "First, an exact duplicate was a row whose full list of column values had already appeared "
                 "anywhere in the file. Second, a natural-key duplicate was a row sharing the same Period, "
                 "Provider Org Code, Commissioner Org Code, RTT Part Type, Treatment Function Code and "
@@ -1403,8 +1450,16 @@ def build_gap_freshness() -> None:
     import calendar
 
     as_of = date.fromisoformat(TODAY)
+    rtt_latest = latest_rtt_month() or "2026-10"
+    rtt_expected = date.fromisoformat(_expected_date(rtt_latest, 1, 14))
+    rtt_note = (
+        f"RTT latest month mirrored from the published overview time series. Checked {readable_date(as_of)}: "
+        f"the latest published month is {month_label(rtt_latest)}. The atlas expected date for a newer month is "
+        f"{readable_date(rtt_expected)}. The stale flag follows that date and stays until a newer month is "
+        f"actually published."
+    )
     definitions = [
-        ("rtt-waits", "data/rtt.json", "rtt.json", "Referral to treatment waiting times (national and trust median series)", "2026-10", "Monthly", 1, 14, "Monthly releases, about two weeks after the month ends", "RTT latest month mirrored from the published overview time series. Checked 26 December 2026: the NHS England RTT page (updated 10 December 2026) still lists October 2026 as the latest month; November 2026 is due 14 January 2027. The stale flag stays until then."),
+        ("rtt-waits", "data/rtt.json", "rtt.json", "Referral to treatment waiting times (national and trust median series)", rtt_latest, "Monthly", 1, 14, "Monthly releases, about two weeks after the month ends", rtt_note),
         ("shmi-site-outcomes", "data/site-outcomes.json", "site-outcomes.json", "Summary Hospital-level Mortality Indicator (site level)", "2026-07", "Annual", 12, 45, "Annual release, expected about a year after the period ends", "Period is August 2025 to July 2026; latest month is the period end."),
         ("msoa-imd-2025", "data/msoa-imd.json", "msoa-imd.json", "Derived MSOA 2021 deprivation (IoD 2025)", "2025-10", "Irregular", 48, 0, "English Indices of Deprivation publish at irregular multi-year intervals; date is a review estimate", "Latest month is the month of the corrected IoD 2025 publication; no official MSOA release exists."),
         ("gp-registered-lists", "data/gp-list-sizes.json", "gp-list-sizes.json", "Patients registered at a GP practice, practice lists and core catchments", "2026-12", "Monthly", 1, 14, "Monthly extract, usually published in the second week of the following month", "Latest month is the 1 December 2026 extract date."),

@@ -1,0 +1,74 @@
+name: RTT gap refresh
+
+on:
+  schedule:
+    # 03:00 UTC every Monday. Checks the NHS England RTT statistics page for a
+    # newer month than the one held; exits green without writing or committing
+    # when no newer month is published.
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: rtt-gap-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install the Python package
+        run: pip install -e .
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Install browser for the NHS England WAF challenge
+        working-directory: web
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+
+      - name: Fetch the RTT statistics pages
+        working-directory: web
+        run: node scripts/fetch-rtt-page.mjs /tmp/rtt-pages
+
+      - name: Check for a newer published month and refresh if needed
+        id: refresh
+        run: python scripts/refresh_rtt.py --pages-dir /tmp/rtt-pages --github-output "$GITHUB_OUTPUT"
+
+      - name: Commit the refreshed RTT extract and gap freshness
+        if: steps.refresh.outputs.updated == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add samples/public/data/rtt.json samples/public/data/gap-freshness.json
+          if git diff --cached --quiet; then
+            echo "No change to the RTT files; nothing to commit."
+            exit 0
+          fi
+          git commit -m "Refresh the RTT gap extract ($(date -u +%Y-%m-%d))"
+          git pull --rebase origin main
+          git push origin HEAD:main
+
+      - name: Start the Pages build
+        if: steps.refresh.outputs.updated == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main

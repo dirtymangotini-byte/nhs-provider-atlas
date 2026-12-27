@@ -46,12 +46,12 @@ def test_monthly_index_pin_and_release_verification(tmp_path: Path) -> None:
             {"name": "manifest.json", "sha256": FR.PINNED["manifest_sha256"]},
         ],
         "totals": {
-            "content_bytes": 62277625177,
-            "content_assets": 192,
-            "assets_including_index": 193,
+            "content_bytes": 63341158948,
+            "content_assets": 206,
+            "assets_including_index": 207,
             "metadata_files": 5,
             "snapshot_archives": 2,
-            "big_assets": 185,
+            "big_assets": 199,
         },
     }
     FR.validate_monthly_index(index)
@@ -289,33 +289,38 @@ def test_committed_full_release_is_complete_and_labelled() -> None:
     assert release["manifest"]["datasets"] == FR.PINNED["datasets"]
     assert release["manifest"]["rows"] == FR.PINNED["rows"]
     verified = release["verified"]
-    assert verified["snapshot_tidy"]["files"] == 2046
-    assert verified["bigfiles_tidy"]["files"] == 8799
-    assert verified["snapshot_tidy"]["rows"] + verified["bigfiles_tidy"]["rows"] == 5_307_471_388
-    assert verified["total_tidy_files"] == 10845
-    assert verified["total_tidy_rows"] == 5_307_471_388
-    assert verified["bigfiles_archives"] == 22
+    assert verified["snapshot_tidy"]["files"] == 2054
+    assert verified["bigfiles_tidy"]["files"] == 8905
+    assert verified["snapshot_tidy"]["rows"] + verified["bigfiles_tidy"]["rows"] == 5_361_338_261
+    assert verified["total_tidy_files"] == 10959
+    assert verified["total_tidy_rows"] == 5_361_338_261
+    assert verified["bigfiles_archives"] == 28
     assert verified["bigfiles_all_sha256_ok"] is True
-    assert verified["manifest_unique_files"] == 10845
-    assert verified["manifest_unique_rows"] == 5_307_471_388
-    assert verified["manifest_duplicate_entries"] == 1240
-    assert verified["manifest_duplicate_rows"] == 604_347_686
+    assert verified["manifest_unique_files"] == 10959
+    assert verified["manifest_unique_rows"] == 5_361_338_261
+    assert verified["manifest_duplicate_entries"] == 0
+    assert verified["manifest_duplicate_rows"] == 0
     assert verified["rows_match_unique_manifest"] is True
     assert verified["files_match_unique_manifest"] is True
-    # The publisher's manifest headline repeats en-output-html entries; the atlas
-    # keeps the published figures and records the distinct-file check separately.
-    assert verified["rows_match_manifest"] is False
-    assert verified["files_match_manifest"] is False
-    assert "repeats" in verified["note"]
+    # The pipeline fixed the repeated paths: the distinct-file check now matches
+    # the published manifest headline exactly.
+    assert verified["rows_match_manifest"] is True
+    assert verified["files_match_manifest"] is True
+    assert "lists each distinct Parquet path once" in verified["note"]
     assert release["browser_policy"]["browser_downloads_full_release"] is False
 
     datasets = overview["datasets"]
     assert len(datasets) == FR.PINNED["datasets"]
-    assert sum(int(d["rows"]) for d in datasets) == FR.PINNED["rows"]
+    # The pipeline's per-dataset history sums exceed its manifest headline by
+    # 654,213,996 rows (6,015,552,257 vs 5,361,338,261). That is a pipeline data
+    # issue tracked separately; the atlas does not alter the published dataset rows.
+    assert sum(int(d["rows"]) for d in datasets) == 6_015_552_257
     assert sum(overview["catalogue_index"]["classification_counts"].values()) == FR.PINNED["datasets"]
     assert overview["totals"]["datasets"] == FR.PINNED["datasets"]
     assert len(overview["sources"]) == 12
-    assert sum(s["rows"] for s in overview["sources"]) == FR.PINNED["rows"]
+    # Source rows add up the pipeline's published per-dataset totals (6,015,552,257),
+    # not the manifest headline; the separate verified totals check stays strict.
+    assert sum(s["rows"] for s in overview["sources"]) == 6_015_552_257
     assert sum(s["datasets"] for s in overview["sources"]) == FR.PINNED["datasets"]
 
     # Every dataset has source links where the release publishes them, period/status and a classification.

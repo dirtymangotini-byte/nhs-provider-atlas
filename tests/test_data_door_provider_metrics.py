@@ -20,19 +20,19 @@ def load_shard(name: str):
     return load_json(DOOR / "provider-metrics" / f"{name}.json")
 
 
-def test_provider_catalog_covers_all_30_tables_and_11584_metrics() -> None:
+def test_provider_catalog_covers_all_30_tables_and_11774_metrics() -> None:
     catalog = load_json(DOOR / "provider-catalog.json")
     main_catalog = load_json(DOOR / "catalog.json")
     assert catalog["theme"] == "Published provider tables"
     assert len(catalog["tables"]) == 30
-    assert len(catalog["metrics"]) == 11584
-    assert main_catalog["provider_table_metrics"] == 11584
+    assert len(catalog["metrics"]) == 11774
+    assert main_catalog["provider_table_metrics"] == 11774
     assert main_catalog["provider_tables"] == 30
     assert catalog["generated"]
 
     ids = [item["id"] for item in catalog["metrics"]]
     assert len(ids) == len(set(ids))
-    assert sum(item["provider_count"] for item in catalog["metrics"]) == 594036
+    assert sum(item["provider_count"] for item in catalog["metrics"]) == 614982
     for metric in catalog["metrics"]:
         assert metric["id"] and metric["label"] and metric["unit"]
         assert metric["table"] in catalog["tables"]
@@ -84,7 +84,7 @@ def test_every_provider_metric_is_in_one_small_shard_and_holds_real_trust_values
             assert isinstance(value, (int, float)) and not isinstance(value, bool)
             assert period
         total_rows += len(rows)
-    assert total_rows == 594036
+    assert total_rows == 614982
     assert len(loaded_shards) <= 256
 
 
@@ -132,7 +132,7 @@ def test_locations_file_has_icb_region_and_coordinates_for_curated_metric_provid
     # Counts in curated metrics still add up after adding the side files.
     provider_tables = load_json(ROOT / "samples" / "public" / "data" / "nhs-public" / "provider-tables.json")
     assert len(provider_tables["tables"]) == 30
-    assert sum(table["metrics"] for table in provider_tables["tables"]) == 11584
+    assert sum(table["metrics"] for table in provider_tables["tables"]) == 11774
 
     metric_files = list((DOOR / "metrics").glob("*.json"))
     assert len(metric_files) == 199

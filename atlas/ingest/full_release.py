@@ -27,23 +27,23 @@ ROOT = Path(__file__).resolve().parents[2]
 
 PINNED = {
     "repository": "dirtymangotini-byte/nhs-public-data",
-    "commit": "777a0d20abed9f2f15c5e2dce7a5c3f39ed88f1e",
+    "commit": "d9bb784b2d08ab4bc8254165de07a6515b7aa1c0",
     "release_tag": "month-2026-12",
     "month": "2026-12",
     "monthly_index_url": "https://github.com/dirtymangotini-byte/nhs-public-data/releases/download/month-2026-12/monthly_index.json",
-    "monthly_index_sha256": "fc768a4149443226afda18440e44fdcc4689f53651563c5d7e88ed8c1ce0595f",
-    "manifest_sha256": "aa34b7ad0aa295fd00dd6ca44cf9c9098dcba97b2abf0a404091c48242642f45",
-    "report_sha256": "4f24740b47d0f18097481e5920fb89ca0f805d3e14ddeeab147471574c6429b4",
-    "storage_index_sha256": "029146abd4bcbb0a6f5a718b3b7fe07aad86fbe53fbb0e9bd34859589b9a5819",
-    "manifest_run_date": "2026-12-25T14:39:31Z",
-    "datasets": 5834,
-    "rows": 5911819074,
-    "dataset_files": 12085,
-    "dataset_bytes": 15795617557,
-    "raw_files": 5521,
+    "monthly_index_sha256": "7a5c3606e4e6a710d1829ebec08fe69d88295cc56f9bcc98277fb692fc7fc68d",
+    "manifest_sha256": "6cff3447d7499e46e3f8c5b5ce32cabe0c329f18bf820a7ee2071c62fe68d773",
+    "report_sha256": "2412f45a32405b81c8e0417c6e8f08d33fd649dea1e8e2beb0a238182d0b3766",
+    "storage_index_sha256": "4c704bbe4da53b077ac59f4daa8044e8106577e940035c806e29f7b94d24ac96",
+    "manifest_run_date": "2026-12-26T13:34:19Z",
+    "datasets": 5914,
+    "rows": 5361338261,
+    "dataset_files": 10959,
+    "dataset_bytes": 15019543272,
+    "raw_files": 5605,
     "sources": 12,
     "license": "MIT",
-    "release_bytes_month_label": "62.3 GB",
+    "release_bytes_month_label": "63.3 GB",
 }
 
 SOURCE_LABELS = {
@@ -229,12 +229,12 @@ def validate_monthly_index(index: dict[str, Any]) -> None:
         raise ValueError("monthly_index manifest checksum differs from the pinned manifest checksum")
     totals = index.get("totals") or {}
     expected = {
-        "content_bytes": 62277625177,
-        "content_assets": 192,
-        "assets_including_index": 193,
+        "content_bytes": 63341158948,
+        "content_assets": 206,
+        "assets_including_index": 207,
         "metadata_files": 5,
         "snapshot_archives": 2,
-        "big_assets": 185,
+        "big_assets": 199,
     }
     for key, value in expected.items():
         if totals.get(key) is not None and int(totals[key]) != value:
@@ -311,6 +311,18 @@ def _extract_snapshot_tidy(cache_dir: Path, index: dict[str, Any], index_sha256:
     print(f"Extracted {extracted} tidy Parquet files from the verified snapshot archives", flush=True)
 
 
+def storage_member_map(storage_payload: dict[str, Any]) -> dict[tuple[str, str], str]:
+    """Map each listed (archive, tar member) to its distinct logical file path."""
+    mapping: dict[tuple[str, str], str] = {}
+    for item in storage_payload.get("dataset_files") or []:
+        storage = item.get("storage") if isinstance(item.get("storage"), dict) else {}
+        asset = str(storage.get("asset") or "")
+        member = str(storage.get("member") or "")
+        if asset and member:
+            mapping[(asset, member)] = str(item.get("path") or member)
+    return mapping
+
+
 def verify_release(
     cache_dir: Path,
     *,
@@ -322,7 +334,7 @@ def verify_release(
 
     Existing verified files in cache_dir are reused.  Bigfile archives are
     streamed to a temporary file, checked, listed and then removed so the full
-    62.3 GB release does not need to stay on disk.
+    63.3 GB release does not need to stay on disk.
     """
     import tarfile
 
@@ -333,6 +345,7 @@ def verify_release(
     if isinstance(metadata, dict):
         metadata = [dict(value, name=key) for key, value in metadata.items()]
     metadata_results = []
+    storage_index_path: Path | None = None
     expected_meta = {
         "manifest.json": PINNED["manifest_sha256"],
         "report.json": PINNED["report_sha256"],
@@ -342,6 +355,8 @@ def verify_release(
         name = str(meta.get("name") or meta.get("target") or "")
         target_name = str(meta.get("target") or name)
         target = cache_dir / target_name
+        if name == "bigfiles_storage.json":
+            storage_index_path = target
         url = meta.get("url") or release_asset_url(name)
         if target.exists():
             digest = sha256_file(target)
@@ -356,6 +371,16 @@ def verify_release(
             metadata_results.append({"name": name, **{k: result[k] for k in ("sha256", "bytes", "cached")}})
         else:
             raise FileNotFoundError(f"Missing release metadata file: {target}")
+
+    # The storage index is the authority on which archive members are distinct
+    # logical files. Several tidy archives can use the same member name (for
+    # example part-000.parquet) for different files, while a full archive can
+    # also hold an unindexed physical copy of a chunk's members. Count a member
+    # only when its (archive, member) pair is listed in bigfiles_storage.json.
+    storage_members: dict[tuple[str, str], str] = {}
+    if storage_index_path is not None and storage_index_path.exists():
+        storage_payload = json.loads(storage_index_path.read_text(encoding="utf-8"))
+        storage_members = storage_member_map(storage_payload)
 
     snapshot_results = []
     for asset in index.get("snapshot_archives") or index.get("snapshot") or []:
@@ -384,7 +409,10 @@ def verify_release(
     tidy_big = [a for a in big_assets if a.get("kind") == "tidy_archive" or str(a.get("name", "")).startswith("tidy-")]
     report_path = cache_dir / "bigfiles_verified.json"
     existing_report = json.loads(report_path.read_text()) if report_path.exists() else None
-    if existing_report and (existing_report.get("monthly_index") or {}).get("sha256") != index_sha256:
+    if existing_report and (
+        existing_report.get("verification_version") != 2
+        or (existing_report.get("monthly_index") or {}).get("sha256") != index_sha256
+    ):
         existing_report = None
     existing_archives = (existing_report or {}).get("bigfiles_archives") or (existing_report or {}).get("archives") or []
     by_name = {a["name"]: a for a in existing_archives if a.get("name")}
@@ -395,7 +423,7 @@ def verify_release(
             name = asset["name"]
             cached_entry = by_name.get(name)
             if cached_entry and cached_entry.get("sha256_ok") and cached_entry.get("sha256") == asset["sha256"]:
-                seen_big_members.update(cached_entry.get("member_names") or [])
+                seen_big_members.update(cached_entry.get("member_keys") or [])
                 continue
             if not download_missing:
                 raise FileNotFoundError(f"Bigfile archive not verified and downloads disabled: {name}")
@@ -406,6 +434,7 @@ def verify_release(
             members = 0
             duplicate_members = 0
             member_names: list[str] = []
+            member_keys: list[str] = []
             bad_members: list[str] = []
             extract_dir = cache_dir / "tmp-extract" / name.removesuffix(".tar")
             if extract_dir.exists():
@@ -415,12 +444,21 @@ def verify_release(
                 for member in archive.getmembers():
                     if not member.isfile():
                         continue
-                    if member.name in seen_big_members:
-                        # The release can ship an overlapping chunk archive beside the full archive.
-                        duplicate_members += 1
-                        continue
-                    seen_big_members.add(member.name)
+                    storage_key = (name, member.name)
+                    if storage_members:
+                        logical_key = storage_members.get(storage_key)
+                        if logical_key is None or logical_key in seen_big_members:
+                            # Unindexed physical copy inside a full archive, or an already counted logical file.
+                            duplicate_members += 1
+                            continue
+                    else:
+                        logical_key = member.name
+                        if logical_key in seen_big_members:
+                            duplicate_members += 1
+                            continue
+                    seen_big_members.add(logical_key)
                     member_names.append(member.name)
+                    member_keys.append(logical_key)
                     members += 1
                     if not member.name.endswith(".parquet"):
                         continue
@@ -442,6 +480,7 @@ def verify_release(
                 "rows": rows,
                 "duplicate_members_skipped": duplicate_members,
                 "member_names": member_names,
+                "member_keys": member_keys,
                 "bytes": asset.get("bytes"),
                 "bad_members": bad_members,
             }
@@ -455,6 +494,7 @@ def verify_release(
     if not big_list and existing_report and existing_report.get("files"):
         big_list = existing_report.get("archives") or []
     verification = {
+        "verification_version": 2,
         "monthly_index": {
             "path": str(used_index_path),
             "sha256": index_sha256,
@@ -1613,9 +1653,9 @@ def build_full_release(
     unique_manifest = manifest_unique_totals(manifest)
     total_rows_verified = snapshot_counts["rows"] + big_rows
     total_files_verified = snapshot_counts["files"] + big_files
-    # Verify the distinct physical files against the distinct manifest paths. The
-    # published manifest lists 1,240 repeated en-output-html paths; the headline
-    # manifest totals count those repeats, so they are recorded separately.
+    # Verify the distinct physical files against the distinct manifest paths. If
+    # the published manifest repeats a path, the headline total and the distinct
+    # total are recorded separately; the strict checks cover both file count and rows.
     if total_rows_verified != unique_manifest["rows"]:
         raise ValueError(
             f"Verified rows {total_rows_verified} (snapshot {snapshot_counts['rows']} + bigfiles {big_rows}) "
@@ -1625,6 +1665,19 @@ def build_full_release(
         raise ValueError("Verified Parquet file count does not match the distinct manifest file count")
     if not release_verification.get("bigfiles_all_sha256_ok"):
         raise ValueError("Bigfile archives were not all verified")
+    if unique_manifest["duplicate_entries"]:
+        duplicate_note = (
+            f"The manifest headline ({int(manifest.get('rows') or 0):,} rows / "
+            f"{int(manifest.get('dataset_file_count') or 0):,} files) repeats "
+            f"{unique_manifest['duplicate_entries']:,} en-output-html entries "
+            f"({unique_manifest['duplicate_rows']:,} rows); those repeated entries are not extra files on disk. "
+            "The catalogue and headline totals show the published manifest figures; no figure is recalculated."
+        )
+    else:
+        duplicate_note = (
+            "The manifest lists each distinct Parquet path once; the distinct file count matches the "
+            "published manifest headline."
+        )
 
     release = {
         "schema": "atlas-full-release/1",
@@ -1676,11 +1729,7 @@ def build_full_release(
                 f"against the pinned monthly_index. Bigfile archives are streamed, counted and removed, so the "
                 f"{PINNED['release_bytes_month_label']} release does not stay on the build disk. "
                 f"Distinct files hold {total_rows_verified:,} rows across {total_files_verified:,} Parquet files, "
-                f"which matches the distinct manifest paths. The manifest headline ({int(manifest.get('rows') or 0):,} "
-                f"rows / {int(manifest.get('dataset_file_count') or 0):,} files) repeats "
-                f"{unique_manifest['duplicate_entries']:,} en-output-html entries "
-                f"({unique_manifest['duplicate_rows']:,} rows); those repeated entries are not extra files on disk. "
-                f"The catalogue and headline totals show the published manifest figures; no figure is recalculated."
+                f"which matches the distinct manifest paths. {duplicate_note}"
             ),
         },
         "monthly_index": release_verification.get("monthly_index"),
@@ -1924,9 +1973,13 @@ def build_full_release(
         },
     }
     if old_overview:
+        old_verified = (old_overview.get("release") or {}).get("verified") or {}
+        old_rows = old_verified.get("total_tidy_rows")
+        if old_rows is None:
+            old_rows = sum(int(d.get("rows") or 0) for d in old_overview.get("datasets") or [])
         overview["previous_snapshot"] = {
             "datasets": len(old_overview.get("datasets") or []),
-            "rows": sum(int(d.get("rows") or 0) for d in old_overview.get("datasets") or []),
+            "rows": int(old_rows),
             "run_date": (old_overview.get("manifest") or {}).get("run_date"),
         }
     (out_dir / "overview.json").write_text(

@@ -6,26 +6,29 @@ tidy Parquet layer, a raw layer and a manifest. This repository takes that data
 and presents it on the static site.
 
 The atlas loader now reads the full pinned **month-2026-12** release directly:
-commit `777a0d20abed9f2f15c5e2dce7a5c3f39ed88f1e`, manifest run
-`2026-12-25T14:39:31Z`. The published manifest has **5,911,819,074 rows** across
-**5,834 datasets**, **12 sources** and **12,085 Parquet file entries**
-(15,795,617,557 tidy bytes; 62.3 GB of release assets across 193 assets, release
-updated `2026-12-26T09:58:49Z`). The monthly index, manifest and all 22 bigfile
-tidy archives are SHA-256 verified. The snapshot has 2,046 Parquet files and
-922,175,190 rows; the bigfile tidy archives have 8,799 distinct files and
-4,385,296,198 rows. Distinct physical files hold **5,307,471,388 rows across
-10,845 files**, matching the distinct manifest paths. The publisher's manifest
-lists 1,240 repeated `en-output-html` file entries (604,347,686 repeated rows)
-in addition to those files; the atlas keeps the published headline figures and
-records both checks in `release.json`.
+commit `d9bb784b2d08ab4bc8254165de07a6515b7aa1c0`, manifest run
+`2026-12-26T13:34:19Z`. The published manifest has **5,361,338,261 rows** across
+**5,914 datasets**, **12 sources** and **10,959 distinct Parquet files**
+(15,019,543,272 tidy bytes; 63.3 GB of release assets across 207 assets, release
+updated `2026-12-27T04:16:19Z`). The monthly index, manifest and all 28 bigfile
+tidy archives are SHA-256 verified. The snapshot has 2,054 Parquet files and
+925,255,315 rows; the bigfile tidy archives have 8,905 distinct files and
+4,436,082,946 rows. The full release holds **5,361,338,261 rows across 10,959
+files**. The pipeline fixed the repeated `en-output-html` entries and restored
+106 real files in chunk archives, so the manifest lists each distinct path once
+and the strict file and row checks agree with the published headline. Bigfile
+members are identified by `(archive, member)` in `bigfiles_storage.json`, not by
+member name alone: chunk archives can reuse names such as `part-000.parquet`
+for different files, while a full archive can also hold unindexed physical
+copies of a chunk's members.
 
 Every dataset is catalogued, including non-provider data and datasets with no
-tidy rows (statuses: 4,109 ok, 1,574 empty, 149 failed, 2 skipped oversize).
+tidy rows (statuses: 4,190 ok, 1,576 empty, 146 failed, 2 skipped oversize).
 Thirty provider-level tables have per-trust extracts loaded one trust at a time
 from `providers/<CODE>.json`; metric labels, parsing rules and source footnotes
-are in `tables/<key>.json`. The 62.3 GB release is never sent to the browser.
+are in `tables/<key>.json`. The 63.3 GB release is never sent to the browser.
 
-The Data door “One metric across every provider” view also reads the 11,584
+The Data door “One metric across every provider” view also reads the 11,774
 metrics across those 30 tables through 256 sparse latest-value shards
 (`samples/public/data/data-door/provider-metrics/`), with `provider-catalog.json`,
 `trusts.json` and `locations.json` holding metadata, trust ICB/region membership
@@ -45,7 +48,7 @@ python -m atlas.ingest.nhs_public_data \
 ```
 
 `--full-release` verifies the pinned `monthly_index.json` (SHA-256
-`fc768a41…`), downloads or reuses the release metadata and snapshot archives,
+`7a5c3606…`), downloads or reuses the release metadata and snapshot archives,
 verifies every bigfile tidy archive against the index (streamed, counted and
 removed), then builds the full catalogue, `release.json`, `tables/` and
 `providers/`. The full loader rules and reasons are in
@@ -61,7 +64,7 @@ What the older manifest-only path does:
 3. Downloads every Parquet file named in `dataset_files` to the cache and
    checks its size and SHA-256 against the manifest. A mismatch stops the run.
 4. Builds small typed JSON files in `samples/public/data/nhs-public/`:
-   - `overview.json`: the freshness strip, source totals, all 435 datasets and
+   - `overview.json`: the freshness strip, source totals, all 5,914 datasets and
      their last fetch date, the gaps, the report summary counts and the join
      results.
    - `ukhsa.json`: healthcare-associated infections, notifiable diseases,
@@ -84,13 +87,13 @@ verifies every cached file on each run, so a changed file is downloaded again.
 
 | Route | What it shows |
 | --- | --- |
-| `#/published` | Verified full-release totals, what the browser loads, per-trust provider extracts (table rule and source footnote shown), source totals, report limits, gaps, join results and the paginated catalogue of all 5,834 datasets with rows, periods, source links, classification and reason. |
+| `#/published` | Verified full-release totals, what the browser loads, per-trust provider extracts (table rule and source footnote shown), source totals, report limits, gaps, join results and the paginated catalogue of all 5,914 datasets with rows, periods, source links, classification and reason. |
 | `#/published/ukhsa` | UKHSA healthcare-associated infections by month and organism, notifiable diseases by region, and MenACWY, Td/IPV and HPV coverage by NHS England region. |
 | `#/published/fingertips` | OHID Fingertips Mortality Profile indicators for 153 local authorities and General Practice profile indicators for 42 ICBs. |
 | `#/published/ons` | ONS healthy life expectancy by area, older local authority life expectancy, weekly deaths by region and suicides. |
 | `#/published/nhsbsa` | NHSBSA hospital prescribing by trust joined to the atlas trust directory, community pharmacy items by ICB, and pharmacy flu vaccine doses by region. |
 | `#/published/nhs-england` | The NHS England work areas, rows and files held by Part 1, with links to the existing atlas pages. |
-| `#/published/nhs-digital` | NHS Digital: 164,036,865 rows across 123 datasets and 20 series (18 with rows, 2 empty). There is no source row cap and no per-file row cap. Four files have no numeric values (metadata or reference files). A&E Attendances and Emergency Admissions has no data files on its NHS Digital edition page. Hospital Admitted Patient Care Activity is blocked at the publisher (Cloudflare/WAF) in this pipeline run and is reported as failed, so its table is shown with 0 rows and its rule, not as zero values for trusts. Empty items are counted separately: 4 empty files plus 2 empty series, giving 6 empty items in total, not 6 missing files. The file guard is 1,024 MB. Shows the discovery mirror note, OGL licence, large files, fetch date and remaining gaps. |
+| `#/published/nhs-digital` | NHS Digital: 167,050,768 rows across 137 datasets and 20 series (19 with rows, 1 empty). There is no source row cap and no per-file row cap. Four files have no numeric values (metadata or reference files). A&E Attendances and Emergency Admissions has no data files on its NHS Digital edition page. Hospital Admitted Patient Care Activity is now present in this snapshot with 169 matched trust providers and 190 metrics, so the table shows values. Empty items are counted separately: 4 empty files plus 1 empty series, giving 5 empty items in total, not 5 missing files. The file guard is 1,024 MB. Shows the discovery mirror note, OGL licence, large files, fetch date and remaining gaps. |
 
 Every figure carries its period, source URL and fetch date. An older period is
 marked with an "Older period" label. A missing row says "not held"; it is never
@@ -101,14 +104,19 @@ unchanged.
 
 | Source | Rows | Datasets | Parquet parts |
 | --- | ---: | ---: | ---: |
-| NHS England | 17,499,385 | 101 | 82 |
-| CQC | 396,190 | 2 | 2 |
-| NHSBSA | 7,264,986 | 60 | 27 |
-| ONS | 476,136 | 17 | 1 |
-| UKHSA | 260,000 | 10 | 10 |
-| OHID Fingertips | 86,815 | 108 | 5 |
+| Facts and Dimensions: bigfiles | 5,090,296,942 | 180 | 8,905 |
+| Facts and Dimensions: England | 525,731,445 | 2,699 | 1,112 |
+| Facts and Dimensions: open | 150,916,834 | 2,222 | 343 |
 | NHS Digital | 167,050,768 | 137 | 346 |
-| **Total** | **193,034,280** | **435** | **473** |
+| NHS England | 51,543,251 | 144 | 149 |
+| NHSBSA | 18,783,577 | 63 | 52 |
+| NOF inputs | 9,411,329 | 30 | 19 |
+| ONS | 767,448 | 17 | 2 |
+| OHID Fingertips | 215,656 | 376 | 18 |
+| UKHSA | 260,000 | 10 | 10 |
+| CQC | 396,203 | 2 | 2 |
+| NHS Oversight Framework | 178,804 | 34 | 1 |
+| **Total** | **5,361,338,261** | **5,914** | **10,959** |
 
 ## Joins
 
@@ -138,7 +146,9 @@ unchanged.
 ## Workflow
 
 `.github/workflows/nhs-public-data.yml` runs daily at **02:00 UTC**
-(`0 2 * * *`) and can be started by hand with `workflow_dispatch`. The
+(`0 2 * * *`) and can be started by hand with `workflow_dispatch`. The manual
+form has a `force` input (default `false`) to run the full rebuild even when the
+pin is unchanged. The
 nhs-public-data pipeline refreshes month-2026-12 at 23:17 UTC every day
 (`build-month.yml`), so 02:00 UTC is 2 h 43 min after that refresh and before
 the pipeline's daily collect at 05:17 UTC. A run that starts after the refresh
@@ -163,17 +173,29 @@ picks up the new month instead of a stale one.
 6. When the loader stops (including a manifest or report schema change), it
    writes the error to the job summary, opens or comments on an issue titled
    "Published data refresh failed", prints a `::error::` line and fails the job.
-   The previously committed site files stay unchanged.
+   The previously committed site files stay unchanged. A failure opens or comments
+   on the open "Published data refresh failed" issue.
+
+`.github/workflows/rtt-refresh.yml` checks the NHS England RTT waiting-times page
+weekly on Monday at **03:00 UTC** (`0 3 * * 1`) and on demand. It fetches the
+page and its linked year pages with a headless browser because the publisher
+uses a JavaScript WAF challenge. `scripts/refresh_rtt.py` finds the latest
+published month from the source links. When the latest month is not newer than
+the month in `data/rtt.json`, the job exits green without writing or committing.
+When a newer month is published, it downloads the new overview workbook, the
+latest 12 monthly Incomplete-Provider workbooks and the latest full CSV extract,
+then rebuilds only `data/rtt.json` and `data/gap-freshness.json` and commits
+them to main. No month is extrapolated or filled in.
 
 ## Known gaps
 
 - **Row cap removed:** the pipeline has no source row cap and no per-file row
-  cap. The report records 0 capped files and 0 capped sources. All 123 NHS
-  Digital datasets in this release are counted in full; 119 produced rows and 4
-  have no numeric values (metadata or reference files). The 164,036,865 NHS
+  cap. The report records 0 capped files and 0 capped sources. All 137 NHS
+  Digital datasets in this release are counted in full; 133 produced rows and 4
+  have no numeric values (metadata or reference files). The 167,050,768 NHS
   Digital rows are the full parsed total. Hospital Admitted Patient Care
-  Activity failed at the publisher (Cloudflare/WAF) in this run and has 0 rows;
-  it is reported as failed, not estimated.
+  Activity is present in this snapshot with 169 matched trust providers and 190
+  metrics; it is no longer blocked.
 - **Invalid XML workbook closed:** `CYPED-Publication-Q4-2022-23-Provider-SubICB-new-codes-V2-1.xlsx`
   now parses (2,353 rows, 13 metrics). The run records 0 failed files. A 0 in the
   report summary is shown as 0, not as an old gap.
@@ -216,7 +238,7 @@ picks up the new month instead of a stale one.
   distinguishing row name. The atlas does not pick one, so it shows no avoidable
   mortality figure and says so.
 - **Not every table in every published area is shown yet.** The catalogue on
-  `#/published` lists all 435 datasets; the pages above show the main series
+  `#/published` lists all 5,914 datasets; the pages above show the main series
   from each source.
 
 ## NHS Oversight Framework published extract
@@ -301,7 +323,9 @@ adds CHPPD and Capacity adds regional care-home staffing.
   the NHS England RTT statistics page (updated 10 December 2026) still lists
   October 2026 as the latest published month. November 2026 is due on 14 January
   2027, so `data/rtt.json` is not refreshed and the rtt-waits freshness row keeps
-  its stale flag and records the check date and next release date.
+  its stale flag and records the check date and next release date. The weekly
+  Monday 03:00 UTC `rtt-refresh.yml` job checks the page and rebuilds only when a
+  newer month is actually published.
 - **Care-home capacity and staffing (gap 6):** CQC care directory at 1 December
   2026 gives 14,333 active care homes and 456,472 registered beds, shown on each
   provider page by CQC location ID. Skills for Care Regional data 2025-26 gives

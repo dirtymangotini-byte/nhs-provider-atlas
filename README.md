@@ -196,7 +196,7 @@ the ODS trust-site report; independent providers have none.
 
 **Search everything** (`#/search`) loads a compact static index only on that
 page and finds pages, all 202 trusts, curated and published measures, and the
-  5,834 catalogued datasets. It searches names and labels, not value figures, and
+  5,914 catalogued datasets. It searches names and labels, not value figures, and
 every result links to the page or trust that holds the figure and its source.
 
 ### Trust pages, standards and downloads
@@ -559,15 +559,15 @@ builds and deploys `web/dist` on push to `main`
 - **Published data comes from a separate pipeline.** The `nhs-public-data`
   repository publishes a monthly release. The loader now reads the full pinned
   `month-2026-12` release directly (commit
-  `777a0d20abed9f2f15c5e2dce7a5c3f39ed88f1e`, manifest run
-  `2026-12-25T14:39:31Z`): the published manifest lists 5,911,819,074 rows across
-  5,834 datasets and 12,085 Parquet file entries. The monthly index, manifest and
-  all 22 bigfile tidy archives are SHA-256 verified; 2,046 snapshot Parquet files
-  hold 922,175,190 rows and 8,799 distinct bigfile Parquet files hold 4,385,296,198
-  rows, so distinct files hold 5,307,471,388 rows across 10,845 files. The
-  manifest repeats 1,240 `en-output-html` entries (604,347,686 repeated rows);
-  both the published headline and the distinct-file verification are recorded in
-  `release.json`. Routes under `#/published`
+  `d9bb784b2d08ab4bc8254165de07a6515b7aa1c0`, manifest run
+  `2026-12-26T13:34:19Z`): the published manifest lists 5,361,338,261 rows across
+  5,914 datasets and 10,959 distinct Parquet files. The monthly index, manifest and
+  all 28 bigfile tidy archives are SHA-256 verified; 2,054 snapshot Parquet files
+  hold 925,255,315 rows and 8,905 distinct bigfile Parquet files hold 4,436,082,946
+  rows, so the full release holds **5,361,338,261 rows across 10,959 files**.
+  The manifest lists each distinct path once, so the distinct-file check and the
+  published headline agree. Bigfile members are counted through the storage
+  index, so same-named files in different archives are not skipped. Routes under `#/published`
   catalogue every dataset with rows, period, source link, classification,
   parsing rule and reason where it is not a trust metric. Thirty provider-level
   tables have per-trust extracts loaded one trust at a time: SHMI (including
@@ -579,8 +579,11 @@ builds and deploys `web/dist` on push to `main`
   bigfiles, local-authority data, open pages) and unclear tables (2-hour UCR,
   CHC/FNC, RTT site codes, workforce breakdowns) are counted in the catalogue
   and labelled with the reason they cannot be a trust metric. The browser never
-  downloads the 62.3 GB release: it loads the catalogue and one trust extract at
-  a time. `#/data/bulk` and `#/insights/bulk` keep the earlier 24 curated bulk
+  downloads the 63.3 GB release: it loads the catalogue and one trust extract at
+  a time. The daily 02:00 UTC refresh workflow exits green without a rebuild or
+  commit when the pipeline pin is unchanged, and a weekly Monday 03:00 UTC RTT
+  checker rebuilds the RTT gap extract only when a newer month is published.
+  `#/data/bulk` and `#/insights/bulk` keep the earlier 24 curated bulk
   metrics. See [`docs/nhs-public-data.md`](docs/nhs-public-data.md).
 - **The international page is context, not a trust measure.** It uses OECD
   Health at a Glance 2025 figures for 2023. The note reports the United Kingdom,

@@ -10,6 +10,15 @@ on:
     # match.
     - cron: "0 2 * * *"
   workflow_dispatch:
+    inputs:
+      force:
+        description: "Rebuild even when the pin is unchanged"
+        required: false
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
 
 permissions:
   contents: write
@@ -41,7 +50,7 @@ jobs:
         run: python3 scripts/check_nhs_public_pin.py --github-output "$GITHUB_OUTPUT"
 
       - name: Note that the pin is unchanged
-        if: steps.pin.outputs.changed != 'true'
+        if: steps.pin.outputs.changed != 'true' && inputs.force != 'true'
         run: |
           {
             echo "# Published data refresh"
@@ -55,11 +64,11 @@ jobs:
           echo "Pin unchanged; exiting green without rebuilding."
 
       - name: Install the Python package
-        if: steps.pin.outputs.changed == 'true'
+        if: steps.pin.outputs.changed == 'true' || inputs.force == 'true'
         run: pip install -e .
 
       - name: Restore the Parquet cache
-        if: steps.pin.outputs.changed == 'true'
+        if: steps.pin.outputs.changed == 'true' || inputs.force == 'true'
         uses: actions/cache@v4
         with:
           path: data/cache/npd-full
@@ -68,13 +77,13 @@ jobs:
             npd-full-release-
 
       - name: Re-pin to the current pipeline release
-        if: steps.pin.outputs.changed == 'true'
+        if: steps.pin.outputs.changed == 'true' || inputs.force == 'true'
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 scripts/refresh_nhs_public_pin.py
 
       - name: Read the manifest and build the site files
-        if: steps.pin.outputs.changed == 'true'
+        if: steps.pin.outputs.changed == 'true' || inputs.force == 'true'
         id: load
         run: |
           set +e
@@ -93,7 +102,7 @@ jobs:
           fi
 
       - name: Check release integrity against the built files
-        if: steps.pin.outputs.changed == 'true' && steps.load.outputs.exit_code == '0'
+        if: (steps.pin.outputs.changed == 'true' || inputs.force == 'true') && steps.load.outputs.exit_code == '0'
         run: |
           python scripts/check_release_integrity.py \
             --report data/cache/npd-full/report.json \
@@ -101,7 +110,7 @@ jobs:
             --public samples/public/data/nhs-public
 
       - name: Add the run report to the job summary
-        if: steps.pin.outputs.changed == 'true' && always()
+        if: (steps.pin.outputs.changed == 'true' || inputs.force == 'true') && always()
         run: |
           {
             echo "# Published data refresh"
@@ -116,7 +125,7 @@ jobs:
 
       - name: Commit the refreshed site files to main when they change
         id: commit
-        if: steps.pin.outputs.changed == 'true' && steps.load.outputs.exit_code == '0'
+        if: (steps.pin.outputs.changed == 'true' || inputs.force == 'true') && steps.load.outputs.exit_code == '0'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -138,7 +147,7 @@ jobs:
         run: gh workflow run pages.yml --ref main
 
       - name: Open an issue for a failed refresh
-        if: steps.pin.outputs.changed == 'true' && steps.load.outputs.exit_code != '0'
+        if: (steps.pin.outputs.changed == 'true' || inputs.force == 'true') && steps.load.outputs.exit_code != '0'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -171,7 +180,7 @@ jobs:
           fi
 
       - name: Fail the job when the refresh needs attention
-        if: steps.pin.outputs.changed == 'true' && steps.load.outputs.exit_code != '0'
+        if: (steps.pin.outputs.changed == 'true' || inputs.force == 'true') && steps.load.outputs.exit_code != '0'
         run: |
           echo "::error::Published data refresh failed with exit code ${{ steps.load.outputs.exit_code }}. The site files were left unchanged. See the job log and the open issue."
           exit 1
