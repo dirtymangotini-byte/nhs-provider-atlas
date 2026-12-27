@@ -4,13 +4,13 @@
  "pinned": {
   "repository": "dirtymangotini-byte/nhs-public-data",
   "repo_url": "https://github.com/dirtymangotini-byte/nhs-public-data",
-  "commit": "f6e0212949b5337a15755b53893de4bfc10580a2",
+  "commit": "86c2922a1437d0e496a1de6ccd1edeb7b488e04c",
   "release": "month-2026-12",
   "release_url": "https://github.com/dirtymangotini-byte/nhs-public-data/releases/tag/month-2026-12",
   "month": "2026-12",
   "monthly_index_url": "https://github.com/dirtymangotini-byte/nhs-public-data/releases/download/month-2026-12/monthly_index.json",
-  "monthly_index_sha256": "ff923970567ca25e77d360f51737fe971dccc64ace5a3b507b676cf485e83ae8",
-  "manifest_sha256": "d0030b29e19e80ef13b438c171c0cbe17e350c762198ecc9933e9fcaebc4f23e",
+  "monthly_index_sha256": "a3f7dfc6c25ea665f2e720eb8aa9c3ed7499fe748481c2eff44e1db362f19154",
+  "manifest_sha256": "eaa94ec2c9b5db85467188b5e4b482202c529635ebe31cf70fa2c01de12c026f",
   "manifest_run_date": "2026-12-26T13:34:19Z",
   "license": "MIT"
  },
@@ -54,13 +54,13 @@
   "note": "Snapshot tar members and all 28 bigfile tidy archives were SHA-256 verified against the pinned monthly_index. Bigfile archives are streamed, counted and removed, so the 63.3 GB release does not stay on the build disk. Distinct files hold 5,361,338,261 rows across 10,959 Parquet files, which matches the distinct manifest paths. The manifest lists each distinct Parquet path once; the distinct file count matches the published manifest headline."
  },
  "monthly_index": {
-  "path": "/home/runner/work/nhs-provider-atlas/nhs-provider-atlas/data/cache/npd-full/monthly_index.json",
-  "sha256": "ff923970567ca25e77d360f51737fe971dccc64ace5a3b507b676cf485e83ae8",
+  "path": "/workspace/chats/7b44ca72d1fd6c988875efe5/data/cache/npd-full/monthly_index.json",
+  "sha256": "a3f7dfc6c25ea665f2e720eb8aa9c3ed7499fe748481c2eff44e1db362f19154",
   "assets": 206,
   "totals": {
    "assets_including_index": 207,
    "content_assets": 206,
-   "content_bytes": 63269323764,
+   "content_bytes": 63269323767,
    "metadata_files": 5,
    "snapshot_archives": 2,
    "snapshot_files": 11226,

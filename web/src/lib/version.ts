@@ -144,6 +144,10 @@ export const CHANGELOG: ChangelogEntry[] = [
     version: '1.33.1',
     text: 'Published data refresh fix and RTT automation: re-pinned to the month-2026-12 release at pipeline commit f6e02129 (manifest run 26 December 2026; published manifest 5,361,338,261 rows, 5,866 datasets, 10,959 distinct Parquet files, 63.3 GB). The bigfile verifier now counts archive members by the storage index, so the 106 restored en-output-html files in chunk archives are included and the strict rows and files checks pass. The refreshed pipeline metadata removes 48 duplicate dataset entries; one zero-row dataset marked ok is counted as empty so the site matches the report. The refresh workflow keeps its daily 02:00 UTC schedule and adds a manual force option for a full rebuild on the current pin. A weekly Monday 03:00 UTC RTT checker reads the NHS England RTT page with a browser for the WAF challenge, stays green without writing while October 2026 is latest, and rebuilds rtt.json and gap-freshness when a newer month is published.',
   },
+  {
+    version: '1.33.2',
+    text: 'Metadata re-pin: pinned the month-2026-12 release at pipeline commit 86c2922 (manifest run 26 December 2026; 5,361,338,261 rows, 10,959 files, 5,866 datasets, 48 superseded, 199 big assets, 2 snapshot archives). BasicCompanyData-2026-12-18-part4_7 is now marked empty in the manifest with 0 rows, 7,524,246 historical rows and partially held true, so the manifest and report agree at 4,141 ok and 1,725 not ok. The site and integrity check now read the manifest status directly; the zero-row ok special case from v1.33.1 is removed. All row and file equality checks are unchanged and still pass.',
+  },
 ];
 
 export function buildDateLabel(iso: string): string {

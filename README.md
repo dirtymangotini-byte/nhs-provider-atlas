@@ -559,14 +559,18 @@ builds and deploys `web/dist` on push to `main`
 - **Published data comes from a separate pipeline.** The `nhs-public-data`
   repository publishes a monthly release. The loader now reads the full pinned
   `month-2026-12` release directly (commit
-  `f6e0212949b5337a15755b53893de4bfc10580a2`, manifest run
+  `86c2922a1437d0e496a1de6ccd1edeb7b488e04c`, manifest run
   `2026-12-26T13:34:19Z`): the published manifest lists 5,361,338,261 rows across
   5,866 datasets and 10,959 distinct Parquet files. The monthly index, manifest and
   all 28 bigfile tidy archives are SHA-256 verified; 2,054 snapshot Parquet files
   hold 925,255,315 rows and 8,905 distinct bigfile Parquet files hold 4,436,082,946
   rows, so the full release holds **5,361,338,261 rows across 10,959 files**.
   The pipeline removed 48 duplicate dataset entries, so the manifest lists each
-  distinct path once and its per-dataset row sum matches the headline. Bigfile
+  distinct path once and its per-dataset row sum matches the headline. The
+  refreshed release manifest marks `BasicCompanyData-2026-12-18-part4_7` as
+  `empty` with 0 rows, 7,524,246 historical rows and `partially_held` true, so the
+  manifest and report agree at 4,141 ok and 1,725 not ok. Site status counts follow
+  the manifest status directly. Bigfile
   members are counted through the storage index, so same-named files in different
   archives are not skipped. Routes under `#/published`
   catalogue every dataset with rows, period, source link, classification,

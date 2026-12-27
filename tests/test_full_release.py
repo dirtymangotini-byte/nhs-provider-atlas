@@ -46,7 +46,7 @@ def test_monthly_index_pin_and_release_verification(tmp_path: Path) -> None:
             {"name": "manifest.json", "sha256": FR.PINNED["manifest_sha256"]},
         ],
         "totals": {
-            "content_bytes": 63269323764,
+            "content_bytes": 63269323767,
             "content_assets": 206,
             "assets_including_index": 207,
             "metadata_files": 5,
@@ -311,6 +311,14 @@ def test_committed_full_release_is_complete_and_labelled() -> None:
 
     datasets = overview["datasets"]
     assert len(datasets) == FR.PINNED["datasets"]
+    target = next(d for d in datasets if d["dataset"] == "BasicCompanyData-2026-12-18-part4_7")
+    assert target["status"] == "empty"
+    assert target["rows"] == 0
+    assert not [d for d in datasets if d["status"] == "ok" and d["rows"] == 0]
+    from collections import Counter
+    statuses = Counter(d["status"] for d in datasets)
+    assert statuses["ok"] == overview["report_summary"]["datasets_ok"]
+    assert sum(v for k, v in statuses.items() if k != "ok") == overview["report_summary"]["datasets_not_ok"]
     assert sum(int(d["rows"]) for d in datasets) == FR.PINNED["rows"]
     assert sum(overview["catalogue_index"]["classification_counts"].values()) == FR.PINNED["datasets"]
     assert overview["totals"]["datasets"] == FR.PINNED["datasets"]

@@ -6,11 +6,11 @@ tidy Parquet layer, a raw layer and a manifest. This repository takes that data
 and presents it on the static site.
 
 The atlas loader now reads the full pinned **month-2026-12** release directly:
-commit `f6e0212949b5337a15755b53893de4bfc10580a2`, manifest run
+commit `86c2922a1437d0e496a1de6ccd1edeb7b488e04c`, manifest run
 `2026-12-26T13:34:19Z`. The published manifest has **5,361,338,261 rows** across
 **5,866 datasets**, **12 sources** and **10,959 distinct Parquet files**
 (15,019,543,272 tidy bytes; 63.3 GB of release assets across 207 assets, release
-updated `2026-12-27T04:16:19Z`). The monthly index, manifest and all 28 bigfile
+updated `2026-12-27T10:06:54Z`). The monthly index, manifest and all 28 bigfile
 tidy archives are SHA-256 verified. The snapshot has 2,054 Parquet files and
 925,255,315 rows; the bigfile tidy archives have 8,905 distinct files and
 4,436,082,946 rows. The full release holds **5,361,338,261 rows across 10,959
@@ -21,10 +21,11 @@ strict file and row checks agree with the published headline. Bigfile members ar
 identified by `(archive, member)` in `bigfiles_storage.json`, not by member name
 alone: chunk archives can reuse names such as `part-000.parquet` for different
 files, while a full archive can also hold unindexed physical copies of a chunk's
-members. One dataset (`BasicCompanyData-2026-12-18-part4_7`) is marked `ok` with
-0 rows in the manifest while the pipeline report counts it not ok; the atlas
-counts a zero-row `ok` dataset as empty so site status counts match the report,
-without changing any row or file total.
+members. The refreshed manifest marks `BasicCompanyData-2026-12-18-part4_7` as
+`empty` with 0 rows, 7,524,246 historical rows and `partially_held` true. The
+manifest and pipeline report now agree at 4,141 ok and 1,725 not ok. The atlas
+reads the manifest status directly; it has no zero-row `ok` special case. Row and
+file equality checks are unchanged.
 
 Every dataset is catalogued, including non-provider data and datasets with no
 tidy rows (statuses: 4,141 ok, 1,577 empty, 146 failed, 2 skipped oversize).
@@ -52,7 +53,8 @@ python -m atlas.ingest.nhs_public_data \
 ```
 
 `--full-release` verifies the pinned `monthly_index.json` (SHA-256
-`ff923970…`), downloads or reuses the release metadata and snapshot archives,
+`a3f7dfc6…`) and release manifest (SHA-256 `eaa94ec2…`), downloads or reuses
+the release metadata and snapshot archives,
 verifies every bigfile tidy archive against the index (streamed, counted and
 removed), then builds the full catalogue, `release.json`, `tables/` and
 `providers/`. The full loader rules and reasons are in
