@@ -1570,6 +1570,31 @@ main dd a,
   min-height: 24px;
 }
 
+/* Touch targets stay at least 24 px with extra room for phone use. */
+.sitemap-page li a,
+.sitemap-group li a,
+.trust-related a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: var(--grid-1) 0;
+}
+
+.pc-button,
+.evidence-page-actions .pc-button,
+.evidence-actions .pc-button,
+.csv-button,
+.csv-auto-button,
+#region,
+.rail select {
+  min-height: 44px !important;
+}
+
+.evidence-page-actions .pc-button {
+  padding-top: var(--grid-2);
+  padding-bottom: var(--grid-2);
+}
+
 /* ---------- Accessibility modes ---------- */
 
 @media (forced-colors: active) {
