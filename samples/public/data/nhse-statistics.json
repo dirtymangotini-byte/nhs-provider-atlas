@@ -243,7 +243,8 @@
    "metrics": 0,
    "notes": [
     "No CSV, XLSX, XLS, ODS or ZIP file was linked from the area pages. A table printed only in the page body is not read.",
-    "no data files for the latest period"
+    "no data files for the latest period",
+    "Childhood vaccination coverage is published by the UK Health Security Agency (COVER) and NHS Digital on other sites. This work-area page links to those publications; it does not link to a data file."
    ],
    "latest_file": null
   },
@@ -263,7 +264,8 @@
    "metrics": 0,
    "notes": [
     "No CSV, XLSX, XLS, ODS or ZIP file was linked from the area pages. A table printed only in the page body is not read.",
-    "no data files for the latest period"
+    "no data files for the latest period",
+    "The Combined Performance Summary was decommissioned in March 2020 (final publication 13 February 2020). The page links to PDF summaries and the separate work areas, not to a data file."
    ],
    "latest_file": null
   },
@@ -462,7 +464,8 @@
    "metrics": 0,
    "notes": [
     "No CSV, XLSX, XLS, ODS or ZIP file was linked from the area pages. A table printed only in the page body is not read.",
-    "no data files for the latest period"
+    "no data files for the latest period",
+    "Archive index page. It links only to a reference document; the historical vaccination files are not linked from this page."
    ],
    "latest_file": null
   },
@@ -609,7 +612,8 @@
    "metrics": 0,
    "notes": [
     "No CSV, XLSX, XLS, ODS or ZIP file was linked from the area pages. A table printed only in the page body is not read.",
-    "no data files for the latest period"
+    "no data files for the latest period",
+    "The DC01 dental commissioning collection stopped after March 2020. The page links to the publication archive and to NHS Digital dental statistics, not to a data file."
    ],
    "latest_file": null
   },
@@ -1045,7 +1049,8 @@
    "metrics": 0,
    "notes": [
     "No CSV, XLSX, XLS, ODS or ZIP file was linked from the area pages. A table printed only in the page body is not read.",
-    "no data files for the latest period"
+    "no data files for the latest period",
+    "Martha’s Rule is published as management information in HTML tables on monthly pages. No CSV or XLSX file is linked, and the tables are not provider-level rows."
    ],
    "latest_file": null
   },
@@ -1298,7 +1303,8 @@
    "metrics": 0,
    "notes": [
     "No CSV, XLSX, XLS, ODS or ZIP file was linked from the area pages. A table printed only in the page body is not read.",
-    "no data files for the latest period"
+    "no data files for the latest period",
+    "Survey results are published by partner sites such as CQC, nhssurveys, the GP Patient Survey and NHS Staff Survey. The work-area pages link to those sites, not to data files."
    ],
    "latest_file": null
   },
@@ -1343,7 +1349,8 @@
    "metrics": 0,
    "notes": [
     "No CSV, XLSX, XLS, ODS or ZIP file was linked from the area pages. A table printed only in the page body is not read.",
-    "no data files for the latest period"
+    "no data files for the latest period",
+    "PROMs data are published through the NHS Digital PROMs data tool page. This work-area page links to that page and to PDF methods papers, not to a data file."
    ],
    "latest_file": null
   },
@@ -1390,7 +1397,8 @@
    "metrics": 0,
    "notes": [
     "No CSV, XLSX, XLS, ODS or ZIP file was linked from the area pages. A table printed only in the page body is not read.",
-    "no data files for the latest period"
+    "no data files for the latest period",
+    "Screening data are published by NHS England, DHSC and NHS Digital on other pages and dashboards. This work-area page links to those publications, not to a data file."
    ],
    "latest_file": null
   },

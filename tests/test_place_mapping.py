@@ -171,6 +171,17 @@ def test_committed_report_and_site_data_classify_every_name() -> None:
         "screening",
     ):
         assert areas[slug]["status"] == "empty"
-        assert any(
-            note != "no data files for the latest period" for note in areas[slug]["notes"]
-        ), slug
+    overrides = json.loads(
+        (ROOT / "atlas/ingest/work_area_overrides.json").read_text(encoding="utf-8")
+    )["areas"]
+    for slug in (
+        "child-immunisation",
+        "combined-performance-summary",
+        "covid-19-vaccinations-archive-publications",
+        "dental-commissioning",
+        "marthas-rule",
+        "patient-surveys",
+        "proms",
+        "screening",
+    ):
+        assert overrides[slug]["reason"] in areas[slug]["notes"], slug
