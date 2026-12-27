@@ -79,7 +79,10 @@ const stats: NhseStatistics = {
       rows_in: 0,
       rows_out: 0,
       metrics: 0,
-      notes: ['no data files for the latest period'],
+      notes: [
+        'no data files for the latest period',
+        'Childhood vaccination coverage is published by UKHSA and NHS Digital on other sites.',
+      ],
       latest_file: null,
     },
     {
@@ -103,6 +106,17 @@ const stats: NhseStatistics = {
   unmatched: {
     count: 1,
     names: [{ area: 'maternity', name: 'A HOSPITAL NOT IN THE LIST', rows: 4 }],
+  },
+  excluded: {
+    count: 1,
+    names: [
+      {
+        area: 'maternity',
+        name: '10',
+        rows: 1,
+        reason: 'Numeric row label, not a provider or an atlas area.',
+      },
+    ],
   },
   source: {
     title: 'NHS England statistics',
@@ -149,6 +163,7 @@ describe('StatisticsPage', () => {
     expect(within(emptyRow).getByText('Not held')).toBeVisible();
     expect(within(emptyRow).getAllByText('not held').length).toBeGreaterThanOrEqual(4);
     expect(within(emptyRow).queryByText('0')).toBeNull();
+    expect(within(emptyRow).getByText(/published by UKHSA/)).toBeVisible();
   });
 
   it('lists unmatched provider names and says no code is guessed', async () => {
@@ -158,6 +173,14 @@ describe('StatisticsPage', () => {
     const summary = screen.getByText('Show the 1 unmatched names');
     fireEvent.click(summary);
     expect(screen.getByText('A HOSPITAL NOT IN THE LIST')).toBeVisible();
+  });
+
+  it('lists excluded names separately with their reason', async () => {
+    renderPage();
+    await screen.findByRole('table', { name: /One row per NHS England statistics work area/ });
+    expect(screen.getByText(/not counted in the unmatched total/)).toBeVisible();
+    fireEvent.click(screen.getByText('Show the 1 excluded names'));
+    expect(screen.getByText('Numeric row label, not a provider or an atlas area.')).toBeVisible();
   });
 
   it('shows the changes since the previous run', async () => {

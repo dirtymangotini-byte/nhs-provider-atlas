@@ -111,6 +111,16 @@ def payload_from_report(report: dict[str, object]) -> dict[str, object]:
         {"area": item.get("area"), "name": item.get("name"), "rows": int(item.get("rows") or 0)}
         for item in unmatched_raw
     ]
+    excluded_raw = [item for item in (report.get("excluded_names") or []) if isinstance(item, dict)]
+    excluded = [
+        {
+            "area": item.get("area"),
+            "name": item.get("name"),
+            "rows": int(item.get("rows") or 0),
+            "reason": item.get("reason") or "",
+        }
+        for item in excluded_raw
+    ]
 
     base_url = str(report.get("base_url") or "https://www.england.nhs.uk")
     return {
@@ -132,6 +142,7 @@ def payload_from_report(report: dict[str, object]) -> dict[str, object]:
         "notes": list(report.get("notes") or []),
         "areas": areas,
         "unmatched": {"count": len(unmatched), "names": unmatched},
+        "excluded": {"count": len(excluded), "names": excluded},
         "source": {
             "title": "NHS England statistics",
             "site": base_url,

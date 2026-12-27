@@ -149,12 +149,36 @@ One row is one metric for one provider for one period.
 - CSV wins over XLSX for the same file. XLSX is read with the reader already in
   the repo (`atlas.stats.sheets`), so no new dependency is needed.
 
+## Place names
+
+Some published rows are place names, not trusts. For example, the community
+health services waiting list and virtual ward files publish ICB and region rows
+without a trust code.
+
+- An ICB name is matched by normalisation to the active 2026/27 ICB list in
+  `atlas/data/icbs.json`. The row keeps the published name, gets the ICB code in
+  the `icb` column, and is not listed as unmatched. Commas, hyphens and the
+  words `NHS` and `Integrated Care Board` do not stop a match.
+- An NHS England region name is matched to the seven atlas regions and stored in
+  the `region` column.
+- A name that is not a trust, ICB or region (for example a footnote or a
+  numeric row label) is listed with its reason in
+  `atlas/ingest/place_name_overrides.json`. It stays in the data with no code
+  and is kept out of the unmatched count. `report.json` lists these under
+  `excluded_names`, and the totals give `excluded_names` separately from
+  `unmatched`.
+- Any other name stays in `unmatched_providers`. No code is guessed.
+
 ## Report
 
 `report.json` and `report.md` hold the same facts: areas found, each area with
 its status, period, files and SHA-256, rows in and out, metrics, unmatched
-provider names, and the changes since the previous run (new files, new periods,
-changed values, areas that disappeared). A failed area carries its error.
+provider names, excluded names with their reasons, and the changes since the
+previous run (new files, new periods, changed values, areas that disappeared).
+A failed area carries its error. When a work area has no data file, an override
+`reason` in `atlas/ingest/work_area_overrides.json` explains where its data is
+published or why the page does not link a data file; the site shows that note
+with the "Not held" status.
 
 ## Trial run, 14 December 2026
 
@@ -196,6 +220,30 @@ An earlier run cut each of them at 200,000 rows. These are the true counts:
 `rtt-waiting-times` is much larger than the earlier run showed. That run read 5
 files for the month. The RTT page now lists 17 files for October 2026, so the
 area holds 7,592,324 rows. The report held no cap note: nothing was cut.
+
+## Gap repair, 27 December 2026
+
+After the 26 December run, nine work areas had status `empty`. Only one of them
+had a data file that the ingest could read:
+
+| Area | Why it was empty | Action |
+| --- | --- | --- |
+| `hospital-activity` | The JSON walk only followed dated grandchild pages. The monthly files sit under an undated `mar-data` page, and the latest matching files were annual ZIP archives the ingest does not read. | Fixed. The walk now reads undated grandchild pages, and the `hospital-activity` override uses the `MAR_Comm-Web-file` and `MAR_Prov-Web-file` monthly files. May 2020 gives 516 source rows, 7,182 output rows and 378 metrics. |
+| `child-immunisation` | Published by UKHSA (COVER) and NHS Digital on other sites; the page links to those publications, not a data file. | Explained in the override file and shown on `/statistics`. |
+| `combined-performance-summary` | Decommissioned in March 2020 (final publication 13 February 2020); the page links to PDF summaries and the separate work areas. | Explained. |
+| `covid-19-vaccinations-archive-publications` | Archive index page that links only a reference document. | Explained. |
+| `dental-commissioning` | DC01 collection stopped after March 2020; the page links to the publication archive and NHS Digital dental statistics. | Explained. |
+| `marthas-rule` | Management information printed in HTML tables on monthly pages; no CSV or XLSX file is linked and the tables are not provider-level rows. | Explained. |
+| `patient-surveys` | Results are published by partner sites (CQC, nhssurveys, GP Patient Survey, NHS Staff Survey). | Explained. |
+| `proms` | Data are published through the NHS Digital PROMs data tool page; the page links to that and PDF methods papers. | Explained. |
+| `screening` | Data are published by NHS England, DHSC and NHS Digital on other pages and dashboards. | Explained. |
+
+The run also matched published ICB and region names to the atlas. Before the
+repair, 103 unmatched provider names were listed. The mapping resolves 64 area
+entries (60 unique ICB and region names) to the active ICB list or the seven
+NHS England regions. The other 39 names are footnotes and numeric row labels;
+they are recorded with a reason in `excluded_names` and kept out of the
+unmatched count. The unmatched count is 0.
 
 ## Limits
 

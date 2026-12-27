@@ -29,17 +29,18 @@
   ],
   "totals": {
     "areas": 63,
-    "ok": 54,
+    "ok": 55,
     "failed": 0,
-    "empty": 9,
+    "empty": 8,
     "skipped": 0,
-    "files_fetched": 171,
+    "files_fetched": 173,
     "files_cached": 0,
     "files_skipped": 0,
-    "rows_in": 558652,
-    "rows_out": 10403538,
-    "metrics": 306768,
-    "unmatched": 103
+    "rows_in": 559168,
+    "rows_out": 10410720,
+    "metrics": 307146,
+    "unmatched": 0,
+    "excluded_names": 39
   },
   "areas": [
     {
@@ -7596,7 +7597,7 @@
             "w/c 23/11/2026 (daily snapshot) / Number of additional bed days, patients with length of stay of 14 days or over: blank cell": 2,
             "w/c 23/11/2026 (daily snapshot) / Number of additional bed days, patients with length of stay of 21 days or over: blank cell": 2,
             "November 2026 - Total number of patients discharged / Pathway 0: Discharge to a domestic home, hotel, or other temporary accommodation without the need for new/increased care or support from health and social care: blank cell": 2,
-            "November 2026 - Total number of patients discharged / Pathway 0: Discharge back to an original care home placement when the care home has confirmed they can continue to meet the person\u2019s needs with the same level of support: blank cell": 2,
+            "November 2026 - Total number of patients discharged / Pathway 0: Discharge back to an original care home placement when the care home has confirmed they can continue to meet the person’s needs with the same level of support: blank cell": 2,
             "November 2026 - Total number of patients discharged / Pathway 1: Discharge to a domestic home, hotel, or other temporary accommodation, or hospice at home with rehabilitation, reablement and recovery: blank cell": 2,
             "November 2026 - Total number of patients discharged / Pathway 1: Discharge to a domestic home, hotel, or other temporary accommodation, or hospice at home with other new/additional support (eg end of life care): blank cell": 2,
             "November 2026 - Total number of patients discharged / Pathway 1: Discharge back to original care home placement with rehabilitation, reablement and recovery or with an increased level of support: blank cell": 2,
@@ -7653,7 +7654,7 @@
             "col6: blank cell": 2,
             "col7: blank cell": 2,
             "November 2026 - o Total number of patients discharged, who were delayed one or more days in hospital, by discharge pathway / Pathway 0: Discharge to a domestic home, hotel, or other temporary accommodation without the need for new/increased care or support from health and social care: blank cell": 2,
-            "November 2026 - o Total number of patients discharged, who were delayed one or more days in hospital, by discharge pathway / Pathway 0: Discharge back to an original care home placement when the care home has confirmed they can continue to meet the person\u2019s needs with the same level of support: blank cell": 2,
+            "November 2026 - o Total number of patients discharged, who were delayed one or more days in hospital, by discharge pathway / Pathway 0: Discharge back to an original care home placement when the care home has confirmed they can continue to meet the person’s needs with the same level of support: blank cell": 2,
             "November 2026 - o Total number of patients discharged, who were delayed one or more days in hospital, by discharge pathway / Pathway 1: Discharge to a domestic home, hotel, or other temporary accommodation, or hospice at home with rehabilitation, reablement and recovery: blank cell": 2,
             "November 2026 - o Total number of patients discharged, who were delayed one or more days in hospital, by discharge pathway / Pathway 1: Discharge to a domestic home, hotel, or other temporary accommodation, or hospice at home with other new/additional support (eg end of life care): blank cell": 2,
             "November 2026 - o Total number of patients discharged, who were delayed one or more days in hospital, by discharge pathway / Pathway 1: Discharge back to original care home placement with rehabilitation, reablement and recovery or with an increased level of support: blank cell": 2,
@@ -7666,7 +7667,7 @@
             "November 2026 - o Total number of patients discharged, who were delayed one or more days in hospital, by discharge pathway / Pathway 3 Total: blank cell": 2,
             "November 2026 - o Total number of patients discharged, who were delayed one or more days in hospital, by discharge pathway / All pathways total: blank cell": 2,
             "November 2026 - Total number of delayed days for patients discharged, who were delayed one or more days in hospital, by discharge pathway / Pathway 0: Discharge to a domestic home, hotel, or other temporary accommodation without the need for new/increased care or support from health and social care: blank cell": 2,
-            "November 2026 - Total number of delayed days for patients discharged, who were delayed one or more days in hospital, by discharge pathway / Pathway 0: Discharge back to an original care home placement when the care home has confirmed they can continue to meet the person\u2019s needs with the same level of support: blank cell": 2,
+            "November 2026 - Total number of delayed days for patients discharged, who were delayed one or more days in hospital, by discharge pathway / Pathway 0: Discharge back to an original care home placement when the care home has confirmed they can continue to meet the person’s needs with the same level of support: blank cell": 2,
             "November 2026 - Total number of delayed days for patients discharged, who were delayed one or more days in hospital, by discharge pathway / Pathway 1: Discharge to a domestic home, hotel, or other temporary accommodation, or hospice at home with rehabilitation, reablement and recovery: blank cell": 2,
             "November 2026 - Total number of delayed days for patients discharged, who were delayed one or more days in hospital, by discharge pathway / Pathway 1: Discharge to a domestic home, hotel, or other temporary accommodation, or hospice at home with other new/additional support (eg end of life care): blank cell": 2,
             "November 2026 - Total number of delayed days for patients discharged, who were delayed one or more days in hospital, by discharge pathway / Pathway 1: Discharge back to original care home placement with rehabilitation, reablement and recovery or with an increased level of support: blank cell": 2,
@@ -7679,7 +7680,7 @@
             "November 2026 - Total number of delayed days for patients discharged, who were delayed one or more days in hospital, by discharge pathway / Pathway 3 Total: blank cell": 2,
             "November 2026 - Total number of delayed days for patients discharged, who were delayed one or more days in hospital, by discharge pathway / All pathways total: blank cell": 2,
             "November 2026 - Average number of delayed days for patients discharged, who were delayed one or more days in hospital, by discharge pathway / Pathway 0: Discharge to a domestic home, hotel, or other temporary accommodation without the need for new/increased care or support from health and social care: blank cell": 2,
-            "November 2026 - Average number of delayed days for patients discharged, who were delayed one or more days in hospital, by discharge pathway / Pathway 0: Discharge back to an original care home placement when the care home has confirmed they can continue to meet the person\u2019s needs with the same level of support: blank cell": 2,
+            "November 2026 - Average number of delayed days for patients discharged, who were delayed one or more days in hospital, by discharge pathway / Pathway 0: Discharge back to an original care home placement when the care home has confirmed they can continue to meet the person’s needs with the same level of support: blank cell": 2,
             "November 2026 - Average number of delayed days for patients discharged, who were delayed one or more days in hospital, by discharge pathway / Pathway 1: Discharge to a domestic home, hotel, or other temporary accommodation, or hospice at home with rehabilitation, reablement and recovery: blank cell": 2,
             "November 2026 - Average number of delayed days for patients discharged, who were delayed one or more days in hospital, by discharge pathway / Pathway 1: Discharge to a domestic home, hotel, or other temporary accommodation, or hospice at home with other new/additional support (eg end of life care): blank cell": 2,
             "November 2026 - Average number of delayed days for patients discharged, who were delayed one or more days in hospital, by discharge pathway / Pathway 1: Discharge back to original care home placement with rehabilitation, reablement and recovery or with an increased level of support: blank cell": 2,
@@ -7692,7 +7693,7 @@
             "November 2026 - Average number of delayed days for patients discharged, who were delayed one or more days in hospital, by discharge pathway / Pathway 3 Total: blank cell": 2,
             "November 2026 - Average number of delayed days for patients discharged, who were delayed one or more days in hospital, by discharge pathway / All pathways total: blank cell": 2,
             "November 2026 - Average number of delayed days for patients discharged, who were delayed one or more days in hospital, by discharge pathway / Pathway 1: Discharge back to original care home placement with rehabilitation, reablement and recovery or with an increased level of support: marker '-' in the source": 75,
-            "November 2026 - Average number of delayed days for patients discharged, who were delayed one or more days in hospital, by discharge pathway / Pathway 0: Discharge back to an original care home placement when the care home has confirmed they can continue to meet the person\u2019s needs with the same level of support: marker '-' in the source": 40,
+            "November 2026 - Average number of delayed days for patients discharged, who were delayed one or more days in hospital, by discharge pathway / Pathway 0: Discharge back to an original care home placement when the care home has confirmed they can continue to meet the person’s needs with the same level of support: marker '-' in the source": 40,
             "November 2026 - Average number of delayed days for patients discharged, who were delayed one or more days in hospital, by discharge pathway / Pathway 1: Discharge to a domestic home, hotel, or other temporary accommodation, or hospice at home with other new/additional support (eg end of life care): marker '-' in the source": 40,
             "November 2026 - Average number of delayed days for patients discharged, who were delayed one or more days in hospital, by discharge pathway / Pathway 3: Discharge to a care home as a new admission: marker '-' in the source": 10,
             "November 2026 - Average number of delayed days for patients discharged, who were delayed one or more days in hospital, by discharge pathway / Pathway 3: Discharge to a care home/hospice as a new admission for end-of-life care: marker '-' in the source": 47,
@@ -7996,7 +7997,7 @@
             "w/c 28/10/2024 (daily snapshot) / Number of additional bed days, patients with length of stay of 14 days or over: marker '-' in the source": 1,
             "w/c 28/10/2024 (daily snapshot) / Number of additional bed days, patients with length of stay of 21 days or over: marker '-' in the source": 1,
             "October 2024 - Total number of patients discharged / Pathway 0: Discharge to a domestic home, hotel, or other temporary accommodation without the need for new/increased care or support from health and social care: blank cell": 2,
-            "October 2024 - Total number of patients discharged / Pathway 0: Discharge back to an original care home placement when the care home has confirmed they can continue to meet the person\u2019s needs with the same level of support: blank cell": 2,
+            "October 2024 - Total number of patients discharged / Pathway 0: Discharge back to an original care home placement when the care home has confirmed they can continue to meet the person’s needs with the same level of support: blank cell": 2,
             "October 2024 - Total number of patients discharged / Pathway 1: Discharge to a domestic home, hotel, or other temporary accommodation, or hospice at home with rehabilitation, reablement and recovery: blank cell": 2,
             "October 2024 - Total number of patients discharged / Pathway 1: Discharge to a domestic home, hotel, or other temporary accommodation, or hospice at home with other new/additional support (eg end of life care): blank cell": 2,
             "October 2024 - Total number of patients discharged / Pathway 1: Discharge back to original care home placement with rehabilitation, reablement and recovery or with an increased level of support: blank cell": 2,
@@ -8936,13 +8937,13 @@
             "Total Starters, Leavers FTE (2a) / c) Other Starters: marker '..' in the source": 32,
             "Total Starters, Leavers FTE (2a) / a) Total Starters a=b+c: marker '..' in the source": 2,
             "Total Starters, Leavers FTE (2a) / Leavers: marker '..' in the source": 18,
-            "Total Starters, Leavers FTE (2a) / a) Total Starters a=b+c: marker '\u2026' in the source": 2,
+            "Total Starters, Leavers FTE (2a) / a) Total Starters a=b+c: marker '…' in the source": 2,
             "Total Starters, Leavers FTE (2a) / No. of providers: marker 'No. of providers' in the source": 1,
             "Total Starters, Leavers FTE (2a) / a) Total Starters a=b+c: marker 'a) Total Starters a=b+c' in the source": 1,
             "Total Starters, Leavers FTE (2a) / b) Newly Qualified Starters: marker 'b) Newly Qualified Starters' in the source": 1,
             "Total Starters, Leavers FTE (2a) / c) Other Starters: marker 'c) Other Starters' in the source": 1,
             "Total Starters, Leavers FTE (2a) / Leavers: marker 'Leavers' in the source": 1,
-            "Total Starters, Leavers FTE (2a) / Leavers: marker '\u2026' in the source": 1
+            "Total Starters, Leavers FTE (2a) / Leavers: marker '…' in the source": 1
           },
           "ignored_columns": [
             "Total established in workforce FTE (1a) / Geographical Code",
@@ -8964,23 +8965,105 @@
       "slug": "hospital-activity",
       "name": "(Discontinued) Hospital Activity",
       "url": "https://www.england.nhs.uk/statistics/statistical-work-areas/hospital-activity/",
-      "status": "empty",
+      "status": "ok",
       "error": null,
       "pages": [
         "https://www.england.nhs.uk/statistics/statistical-work-areas/hospital-activity/",
         "https://www.england.nhs.uk/statistics/statistical-work-areas/hospital-activity/monthly-hospital-activity/",
-        "https://www.england.nhs.uk/statistics/statistical-work-areas/hospital-activity/quarterly-hospital-activity/"
+        "https://www.england.nhs.uk/statistics/statistical-work-areas/hospital-activity/monthly-hospital-activity/mar-data/",
+        "https://www.england.nhs.uk/statistics/statistical-work-areas/hospital-activity/quarterly-hospital-activity/",
+        "https://www.england.nhs.uk/statistics/statistical-work-areas/hospital-activity/quarterly-hospital-activity/qar-data/"
       ],
-      "period": null,
-      "files": [],
-      "rows_in": 0,
-      "rows_out": 0,
-      "metrics": 0,
-      "notes": [
-        "No CSV, XLSX, XLS, ODS or ZIP file was linked from the area pages. A table printed only in the page body is not read.",
-        "no data files for the latest period"
+      "period": {
+        "kind": "month",
+        "label": "May 2020",
+        "file_key": "2020-05-01",
+        "start": "2020-05-01",
+        "end": "2020-05-31"
+      },
+      "files": [
+        {
+          "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2020/07/MAR_Comm-Web-file-May-20-qQ0K3.xls",
+          "file_name": "MAR_Comm-Web-file-May-20-qQ0K3.xls",
+          "format": "xls",
+          "status": "ok",
+          "sha256": "8e09009cb931260e88c709bf6ce774922bd9db404b076348276a470eaf20f016",
+          "bytes": 102912,
+          "fetched_at": "2026-12-27T17:19:55+00:00",
+          "from_cache": false,
+          "rows_in": 148,
+          "rows_out": 2044,
+          "metrics": 252,
+          "not_reported": {
+            "Commissioner Level Data / Elective G&A Ordinary Admissions (FFCEs): blank cell": 1,
+            "Commissioner Level Data / Elective G&A Daycase Admissions (FFCEs): blank cell": 1,
+            "Commissioner Level Data / Elective G&A Total Admissions (FFCEs): blank cell": 1,
+            "Commissioner Level Data / Elective G&A Planned Ordinary Admissions (FFCEs): blank cell": 1,
+            "Commissioner Level Data / Elective G&A Planned Daycase Admissions (FFCEs): blank cell": 1,
+            "Commissioner Level Data / Elective G&A Planned Total Admissions (FFCEs): blank cell": 1,
+            "Commissioner Level Data / Elective G&A Admissions (FFCEs) -NHS Treatment Centres (TCs): blank cell": 1,
+            "Commissioner Level Data / Total Non-elective G&A Admissions (FFCEs): blank cell": 1,
+            "Commissioner Level Data / GP Referrals Made (All specialties): blank cell": 1,
+            "Commissioner Level Data / GP Referrals Seen (All specialties): blank cell": 1,
+            "Commissioner Level Data / GP Referrals Made (G&A): blank cell": 1,
+            "Commissioner Level Data / GP Referrals Seen (G&A): blank cell": 1,
+            "Commissioner Level Data / Other Referrals Made (G&A): blank cell": 1,
+            "Commissioner Level Data / All 1st Outpatient Attendances (G&A): blank cell": 1,
+            "Region Level Data / Elective G&A Ordinary Admissions (FFCEs): blank cell": 1,
+            "Region Level Data / Elective G&A Daycase Admissions (FFCEs): blank cell": 1,
+            "Region Level Data / Elective G&A Total Admissions (FFCEs): blank cell": 1,
+            "Region Level Data / Elective G&A Planned Ordinary Admissions (FFCEs): blank cell": 1,
+            "Region Level Data / Elective G&A Planned Daycase Admissions (FFCEs): blank cell": 1,
+            "Region Level Data / Elective G&A Planned Total Admissions (FFCEs): blank cell": 1,
+            "Region Level Data / Elective G&A Admissions (FFCEs) -NHS Treatment Centres (TCs): blank cell": 1,
+            "Region Level Data / Total Non-elective G&A Admissions (FFCEs): blank cell": 1,
+            "Region Level Data / GP Referrals Made (All specialties): blank cell": 1,
+            "Region Level Data / GP Referrals Seen (All specialties): blank cell": 1,
+            "Region Level Data / GP Referrals Made (G&A): blank cell": 1,
+            "Region Level Data / GP Referrals Seen (G&A): blank cell": 1,
+            "Region Level Data / Other Referrals Made (G&A): blank cell": 1,
+            "Region Level Data / All 1st Outpatient Attendances (G&A): blank cell": 1
+          },
+          "ignored_columns": [
+            "Commissioner Level Data / Org Code",
+            "Commissioner Level Data / Org Name"
+          ]
+        },
+        {
+          "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2020/07/MAR_Prov-Web-file-May-20-qQ0K3.xls",
+          "file_name": "MAR_Prov-Web-file-May-20-qQ0K3.xls",
+          "format": "xls",
+          "status": "ok",
+          "sha256": "a14bbbe4c34702ce1b87337d18003e5119eb4baeeda8df3ee73727bb01e7fdbc",
+          "bytes": 173568,
+          "fetched_at": "2026-12-27T17:19:56+00:00",
+          "from_cache": false,
+          "rows_in": 368,
+          "rows_out": 5138,
+          "metrics": 238,
+          "not_reported": {
+            "Elective G&A Ordinary Admissions (FFCEs): blank cell": 1,
+            "Elective G&A Daycase Admissions (FFCEs): blank cell": 1,
+            "Elective G&A Total Admissions (FFCEs): blank cell": 1,
+            "Elective G&A Planned Ordinary Admissions (FFCEs): blank cell": 1,
+            "Elective G&A Planned Daycase Admissions (FFCEs): blank cell": 1,
+            "Elective G&A Planned Total Admissions (FFCEs): blank cell": 1,
+            "Elective G&A Admissions (FFCEs) -NHS Treatment Centres (TCs): blank cell": 1,
+            "Total Non-elective G&A Admissions (FFCEs): blank cell": 1,
+            "GP Referrals Made (All specialties): blank cell": 1,
+            "GP Referrals Seen (All specialties): blank cell": 1,
+            "GP Referrals Made (G&A): blank cell": 1,
+            "GP Referrals Seen (G&A): blank cell": 1,
+            "Other Referrals Made (G&A): blank cell": 1,
+            "All 1st Outpatient Attendances (G&A): blank cell": 1
+          }
+        }
       ],
-      "data_files": 0
+      "rows_in": 516,
+      "rows_out": 7182,
+      "metrics": 378,
+      "notes": [],
+      "data_files": 390
     },
     {
       "slug": "integrated-performance-measures-monitoring",
@@ -10517,7 +10600,7 @@
             "* Limited data for Bedfordshire, Luton, and Milton Keynes ICB as providers commissioned here are providing service across multiple ICBs but can only submit aggregate data under one. Notes: 1. Submitting providers choose on which day of the week their snapshot will be collected depending on local operational practices, they do not have to select the same day of the week every collection window and different submitting providers may have selected different days in any given collection window. 2. Variation in ICB, regional and national daily totals may be due to variation in the number of submitters. Dashes indicate the organisation did not submit data on that date.: marker 'RTQ' in the source": 1,
             "* Limited data for Bedfordshire, Luton, and Milton Keynes ICB as providers commissioned here are providing service across multiple ICBs but can only submit aggregate data under one. Notes: 1. Submitting providers choose on which day of the week their snapshot will be collected depending on local operational practices, they do not have to select the same day of the week every collection window and different submitting providers may have selected different days in any given collection window. 2. Variation in ICB, regional and national daily totals may be due to variation in the number of submitters. Dashes indicate the organisation did not submit data on that date.: marker 'RH5' in the source": 1,
             "Pathway 0 / Pathway 0 - Discharged to a domestic home, hotel, or other temporary accommodation without the need for new/increased care or support from health and social care: blank cell": 2,
-            "Pathway 0 / Pathway 0 - Discharged back to an original care home placement when the care home has confirmed they can continue to meet the person\u2019s needs with the same level of support: blank cell": 2,
+            "Pathway 0 / Pathway 0 - Discharged back to an original care home placement when the care home has confirmed they can continue to meet the person’s needs with the same level of support: blank cell": 2,
             "Pathway 1 / Pathway 1 - Discharged to a domestic home, hotel, or other temporary accommodation, or hospice at home with a new/increased care package to manage long term care needs: blank cell": 2,
             "Pathway 1 / Pathway 1 - Discharged to a domestic home, hotel, or other temporary accommodation, or hospice at home to continue with rehabilitation, reablement and recovery: blank cell": 2,
             "Pathway 1 / Pathway 1 - Discharged to a domestic home, hotel, or other temporary accommodation, or hospice at home to continue with rehabilitation, reablement and recovery and with the support of a care package: blank cell": 2,
@@ -10529,7 +10612,7 @@
             "Other / Person has died: blank cell": 2,
             "Other / Person has died: marker '-' in the source": 208,
             "Pathway 0 / Pathway 0 - Discharged to a domestic home, hotel, or other temporary accommodation without the need for new/increased care or support from health and social care: marker '-' in the source": 19,
-            "Pathway 0 / Pathway 0 - Discharged back to an original care home placement when the care home has confirmed they can continue to meet the person\u2019s needs with the same level of support: marker '-' in the source": 19,
+            "Pathway 0 / Pathway 0 - Discharged back to an original care home placement when the care home has confirmed they can continue to meet the person’s needs with the same level of support: marker '-' in the source": 19,
             "Pathway 1 / Pathway 1 - Discharged to a domestic home, hotel, or other temporary accommodation, or hospice at home with a new/increased care package to manage long term care needs: marker '-' in the source": 19,
             "Pathway 1 / Pathway 1 - Discharged to a domestic home, hotel, or other temporary accommodation, or hospice at home to continue with rehabilitation, reablement and recovery: marker '-' in the source": 19,
             "Pathway 1 / Pathway 1 - Discharged to a domestic home, hotel, or other temporary accommodation, or hospice at home to continue with rehabilitation, reablement and recovery and with the support of a care package: marker '-' in the source": 19,
@@ -11375,7 +11458,7 @@
     },
     {
       "slug": "marthas-rule",
-      "name": "Martha\u2019s Rule",
+      "name": "Martha’s Rule",
       "url": "https://www.england.nhs.uk/statistics/statistical-work-areas/marthas-rule/",
       "status": "empty",
       "error": null,
@@ -12686,30 +12769,30 @@
           "rows_out": 1728,
           "metrics": 88,
           "not_reported": {
-            "National & Regional Level Data / Breach Rate\u00b2: marker 'N/A' in the source": 1,
+            "National & Regional Level Data / Breach Rate²: marker 'N/A' in the source": 1,
             "National & Regional Level Data / MSA Breaches: blank cell": 7,
-            "National & Regional Level Data / Finished Consultant Episodes\u00b9,\u00b2 (from Oct-25): blank cell": 7,
-            "National & Regional Level Data / Breach Rate\u00b2: blank cell": 7,
-            "Provider by Site Data / MSA Breaches\u00b9,\u00b2: blank cell": 3,
-            "Provider Level Data / Breach Rate\u00b2,\u00b3: marker 'N/A' in the source": 25,
+            "National & Regional Level Data / Finished Consultant Episodes¹,² (from Oct-25): blank cell": 7,
+            "National & Regional Level Data / Breach Rate²: blank cell": 7,
+            "Provider by Site Data / MSA Breaches¹,²: blank cell": 3,
+            "Provider Level Data / Breach Rate²,³: marker 'N/A' in the source": 25,
             "Provider Level Data / MSA Breaches: blank cell": 6,
-            "Provider Level Data / Finished Consultant Episodes\u00b9,\u00b2 (from Oct-25): blank cell": 6,
-            "Provider Level Data / Breach Rate\u00b2,\u00b3: blank cell": 6,
+            "Provider Level Data / Finished Consultant Episodes¹,² (from Oct-25): blank cell": 6,
+            "Provider Level Data / Breach Rate²,³: blank cell": 6,
             "Acute Provider Level Data / MSA Breaches: blank cell": 8,
-            "Acute Provider Level Data / Finished Consultant Episodes\u00b9,\u00b2 (from Oct-25): blank cell": 8,
-            "Acute Provider Level Data / Breach Rate\u00b2,\u00b3: blank cell": 8,
+            "Acute Provider Level Data / Finished Consultant Episodes¹,² (from Oct-25): blank cell": 8,
+            "Acute Provider Level Data / Breach Rate²,³: blank cell": 8,
             "Acute Provider Level Data / MSA Breaches: marker 'MSA Breaches' in the source": 2,
-            "Acute Provider Level Data / Finished Consultant Episodes\u00b9,\u00b2 (from Oct-25): marker 'Finished Consultant Episodes\u00b9,\u00b2 (from Oct-25)' in the source": 2,
-            "Acute Provider Level Data / Breach Rate\u00b2,\u00b3: marker 'Breach Rate\u00b2,\u00b3' in the source": 2,
-            "Acute Provider Level Data / Breach Rate\u00b2,\u00b3: marker 'N/A' in the source": 25,
-            "ICB Level Data / Breach Rate\u00b2: marker 'N/A' in the source": 1,
+            "Acute Provider Level Data / Finished Consultant Episodes¹,² (from Oct-25): marker 'Finished Consultant Episodes¹,² (from Oct-25)' in the source": 2,
+            "Acute Provider Level Data / Breach Rate²,³: marker 'Breach Rate²,³' in the source": 2,
+            "Acute Provider Level Data / Breach Rate²,³: marker 'N/A' in the source": 25,
+            "ICB Level Data / Breach Rate²: marker 'N/A' in the source": 1,
             "ICB Level Data / MSA Breaches: blank cell": 7,
-            "ICB Level Data / Finished Consultant Episodes\u00b9,\u00b2 (from Oct-25): blank cell": 7,
-            "ICB Level Data / Breach Rate\u00b2: blank cell": 7,
-            "Sub-ICB Level Data / Breach Rate\u00b2: marker 'N/A' in the source": 1,
+            "ICB Level Data / Finished Consultant Episodes¹,² (from Oct-25): blank cell": 7,
+            "ICB Level Data / Breach Rate²: blank cell": 7,
+            "Sub-ICB Level Data / Breach Rate²: marker 'N/A' in the source": 1,
             "Sub-ICB Level Data / MSA Breaches: blank cell": 7,
-            "Sub-ICB Level Data / Finished Consultant Episodes\u00b9,\u00b2 (from Oct-25): blank cell": 7,
-            "Sub-ICB Level Data / Breach Rate\u00b2: blank cell": 7
+            "Sub-ICB Level Data / Finished Consultant Episodes¹,² (from Oct-25): blank cell": 7,
+            "Sub-ICB Level Data / Breach Rate²: blank cell": 7
           },
           "ignored_columns": [
             "Provider by Site Data / Organisation Code",
@@ -17643,523 +17726,7 @@
       "data_files": 47
     }
   ],
-  "unmatched_providers": [
-    {
-      "area": "maternity-and-breastfeeding",
-      "name": "1 RED CELLS MEAN THAT THE NUMBER OF MATERNITIES DOES NOT MEET VALIDATION CRITERIA SEE DEFINITIONS SHEET FOR DETAILS",
-      "rows": 8
-    },
-    {
-      "area": "maternity-and-breastfeeding",
-      "name": "2 BLANK CELLS MEAN THAT DATA DO NOT MEET VALIDATION CRITERIA SEE DEFINITIONS SHEET FOR DETAILS",
-      "rows": 8
-    },
-    {
-      "area": "community-health-services-waiting-lists",
-      "name": "BIRMINGHAM AND SOLIHULL",
-      "rows": 7
-    },
-    {
-      "area": "community-health-services-waiting-lists",
-      "name": "BLACK COUNTRY",
-      "rows": 7
-    },
-    {
-      "area": "community-health-services-waiting-lists",
-      "name": "BRISTOL NORTH SOMERSET AND SOUTH GLOUCESTERSHIRE",
-      "rows": 7
-    },
-    {
-      "area": "community-health-services-waiting-lists",
-      "name": "CENTRAL EAST",
-      "rows": 7
-    },
-    {
-      "area": "community-health-services-waiting-lists",
-      "name": "CHESHIRE AND MERSEYSIDE",
-      "rows": 7
-    },
-    {
-      "area": "community-health-services-waiting-lists",
-      "name": "CORNWALL AND THE ISLES OF SCILLY",
-      "rows": 7
-    },
-    {
-      "area": "community-health-services-waiting-lists",
-      "name": "COVENTRY AND WARWICKSHIRE",
-      "rows": 7
-    },
-    {
-      "area": "community-health-services-waiting-lists",
-      "name": "DEVON",
-      "rows": 7
-    },
-    {
-      "area": "community-health-services-waiting-lists",
-      "name": "DORSET",
-      "rows": 7
-    },
-    {
-      "area": "community-health-services-waiting-lists",
-      "name": "ESSEX",
-      "rows": 7
-    },
-    {
-      "area": "community-health-services-waiting-lists",
-      "name": "GLOUCESTERSHIRE",
-      "rows": 7
-    },
-    {
-      "area": "community-health-services-waiting-lists",
-      "name": "GREATER MANCHESTER",
-      "rows": 7
-    },
-    {
-      "area": "community-health-services-waiting-lists",
-      "name": "HAMPSHIRE AND ISLE OF WIGHT",
-      "rows": 7
-    },
-    {
-      "area": "community-health-services-waiting-lists",
-      "name": "HEREFORDSHIRE AND WORCESTERSHIRE",
-      "rows": 7
-    },
-    {
-      "area": "community-health-services-waiting-lists",
-      "name": "KENT AND MEDWAY",
-      "rows": 7
-    },
-    {
-      "area": "community-health-services-waiting-lists",
-      "name": "LEICESTER LEICESTERSHIRE AND RUTLAND",
-      "rows": 7
-    },
-    {
-      "area": "community-health-services-waiting-lists",
-      "name": "LINCOLNSHIRE",
-      "rows": 7
-    },
-    {
-      "area": "community-health-services-waiting-lists",
-      "name": "MIDLANDS",
-      "rows": 7
-    },
-    {
-      "area": "community-health-services-waiting-lists",
-      "name": "NORTH EAST AND NORTH CUMBRIA",
-      "rows": 7
-    },
-    {
-      "area": "community-health-services-waiting-lists",
-      "name": "NORTH WEST",
-      "rows": 7
-    },
-    {
-      "area": "community-health-services-waiting-lists",
-      "name": "NORTHAMPTONSHIRE",
-      "rows": 7
-    },
-    {
-      "area": "community-health-services-waiting-lists",
-      "name": "NOTTINGHAM AND NOTTINGHAMSHIRE",
-      "rows": 7
-    },
-    {
-      "area": "community-health-services-waiting-lists",
-      "name": "SHROPSHIRE TELFORD AND WREKIN",
-      "rows": 7
-    },
-    {
-      "area": "community-health-services-waiting-lists",
-      "name": "SOUTH EAST",
-      "rows": 7
-    },
-    {
-      "area": "community-health-services-waiting-lists",
-      "name": "SOUTH WEST",
-      "rows": 7
-    },
-    {
-      "area": "community-health-services-waiting-lists",
-      "name": "SOUTH WEST LONDON",
-      "rows": 7
-    },
-    {
-      "area": "community-health-services-waiting-lists",
-      "name": "SOUTH YORKSHIRE",
-      "rows": 7
-    },
-    {
-      "area": "community-health-services-waiting-lists",
-      "name": "STAFFORDSHIRE AND STOKE ON TRENT",
-      "rows": 7
-    },
-    {
-      "area": "community-health-services-waiting-lists",
-      "name": "SURREY AND SUSSEX",
-      "rows": 7
-    },
-    {
-      "area": "community-health-services-waiting-lists",
-      "name": "THAMES VALLEY",
-      "rows": 7
-    },
-    {
-      "area": "community-health-services-waiting-lists",
-      "name": "WEST AND NORTH LONDON",
-      "rows": 7
-    },
-    {
-      "area": "community-health-services-waiting-lists",
-      "name": "WEST YORKSHIRE",
-      "rows": 7
-    },
-    {
-      "area": "maternity-and-breastfeeding",
-      "name": "1 AN ESTIMATE OF THE NUMBER OF WOMEN WHO DELIVERED AND WOULD HAVE BEEN DUE THE 12 WEEK 6 DAY ASSESSMENT IN THE REPORTING QUARTER",
-      "rows": 4
-    },
-    {
-      "area": "maternity-and-breastfeeding",
-      "name": "3 SHADED CELLS MEAN THAT PERCENTAGE OF MOTHERS WHOSE BREASTFEEDING STATUS WAS RECORDED FALLS SHORT OF DATA QUALITY STANDARD OF 95",
-      "rows": 4
-    },
-    {
-      "area": "maternity-and-breastfeeding",
-      "name": "SEE DATA QUALITY NOTE FOR EXPLANATION",
-      "rows": 4
-    },
-    {
-      "area": "pat-exp",
-      "name": "RE ANALYSED FOR COMPARISON WITH 2011 12",
-      "rows": 3
-    },
-    {
-      "area": "pat-exp",
-      "name": "UNSUITABLE FOR COMPARISON WITH 2011 12",
-      "rows": 3
-    },
-    {
-      "area": "covid-19-hospital-activity",
-      "name": "MIDLANDS",
-      "rows": 2
-    },
-    {
-      "area": "covid-19-hospital-activity",
-      "name": "NORTH WEST",
-      "rows": 2
-    },
-    {
-      "area": "covid-19-hospital-activity",
-      "name": "SOUTH EAST",
-      "rows": 2
-    },
-    {
-      "area": "covid-19-hospital-activity",
-      "name": "SOUTH WEST",
-      "rows": 2
-    },
-    {
-      "area": "maternity-and-breastfeeding",
-      "name": "3 ENGLAND ACTUALS AND PERCENTAGES ARE CALCULATED INCLUDING THE DATA FROM THOSE CCGS WHO HAVE FAILED THE VALIDATION CRITERIA",
-      "rows": 2
-    },
-    {
-      "area": "maternity-and-breastfeeding",
-      "name": "3 NUMBER OF WOMEN SEEN AFTER 12 WEEKS AND 6 DAYS OF PREGNANCY IS DEFINED AS NUMBER OF WOMEN SEEN ANY TIME DURING PREGNANCY MINUS NUMBER OF WOMEN SEEN BY 12 WEEKS AND 6 DAYS OF PREGNANCY",
-      "rows": 2
-    },
-    {
-      "area": "maternity-and-breastfeeding",
-      "name": "4 AREA TEAM AND ENGLAND ACTUALS AND PERCENTAGES ARE CALCULATED INCLUDING THE DATA FROM THOSE CCGS WHO HAVE FAILED THE VALIDATION CRITERIA",
-      "rows": 2
-    },
-    {
-      "area": "maternity-and-breastfeeding",
-      "name": "4 CONFIDENCE INTERVALS NOT APPLICABLE FOR VALUES OVER 100",
-      "rows": 2
-    },
-    {
-      "area": "maternity-and-breastfeeding",
-      "name": "4 DATA FOR MATERNITIES BETWEEN 1 5 HAS BEEN SUPPRESSED AND REPLACED WITH IN THE DATA COLUMNS",
-      "rows": 2
-    },
-    {
-      "area": "maternity-and-breastfeeding",
-      "name": "4 NUMBER OF WOMEN SEEN AFTER 12 WEEKS AND 6 DAYS OF PREGNANCY IS DEFINED AS NUMBER OF WOMEN SEEN ANY TIME DURING PREGNANCY MINUS NUMBER OF WOMEN SEEN BY 12 WEEKS AND 6 DAYS OF PREGNANCY",
-      "rows": 2
-    },
-    {
-      "area": "maternity-and-breastfeeding",
-      "name": "6 DATA BETWEEN 1 5 HAS BEEN SUPPRESSED AND REPLACED WITH IN THE DATA COLUMNS",
-      "rows": 2
-    },
-    {
-      "area": "maternity-and-breastfeeding",
-      "name": "5 DATA BETWEEN 1 5 HAS BEEN SUPPRESSED AND REPLACED WITH IN THE DATA COLUMNS",
-      "rows": 1
-    },
-    {
-      "area": "maternity-and-breastfeeding",
-      "name": "5 DATA FOR MATERNITIES BETWEEN 1 5 HAS BEEN SUPPRESSED AND REPLACED WITH IN THE DATA COLUMNS",
-      "rows": 1
-    },
-    {
-      "area": "pat-exp",
-      "name": "10",
-      "rows": 1
-    },
-    {
-      "area": "pat-exp",
-      "name": "11",
-      "rows": 1
-    },
-    {
-      "area": "pat-exp",
-      "name": "12",
-      "rows": 1
-    },
-    {
-      "area": "pat-exp",
-      "name": "13",
-      "rows": 1
-    },
-    {
-      "area": "pat-exp",
-      "name": "14",
-      "rows": 1
-    },
-    {
-      "area": "pat-exp",
-      "name": "15",
-      "rows": 1
-    },
-    {
-      "area": "pat-exp",
-      "name": "16",
-      "rows": 1
-    },
-    {
-      "area": "pat-exp",
-      "name": "17",
-      "rows": 1
-    },
-    {
-      "area": "pat-exp",
-      "name": "18",
-      "rows": 1
-    },
-    {
-      "area": "pat-exp",
-      "name": "19",
-      "rows": 1
-    },
-    {
-      "area": "pat-exp",
-      "name": "2",
-      "rows": 1
-    },
-    {
-      "area": "pat-exp",
-      "name": "20",
-      "rows": 1
-    },
-    {
-      "area": "pat-exp",
-      "name": "21",
-      "rows": 1
-    },
-    {
-      "area": "pat-exp",
-      "name": "22",
-      "rows": 1
-    },
-    {
-      "area": "pat-exp",
-      "name": "23",
-      "rows": 1
-    },
-    {
-      "area": "pat-exp",
-      "name": "24",
-      "rows": 1
-    },
-    {
-      "area": "pat-exp",
-      "name": "3",
-      "rows": 1
-    },
-    {
-      "area": "pat-exp",
-      "name": "4",
-      "rows": 1
-    },
-    {
-      "area": "pat-exp",
-      "name": "5",
-      "rows": 1
-    },
-    {
-      "area": "pat-exp",
-      "name": "6",
-      "rows": 1
-    },
-    {
-      "area": "pat-exp",
-      "name": "7",
-      "rows": 1
-    },
-    {
-      "area": "pat-exp",
-      "name": "8",
-      "rows": 1
-    },
-    {
-      "area": "pat-exp",
-      "name": "9",
-      "rows": 1
-    },
-    {
-      "area": "virtual-ward",
-      "name": "BATH AND NORTH EAST SOMERSET SWINDON AND WILTSHIRE INTEGRATED CARE BOARD",
-      "rows": 1
-    },
-    {
-      "area": "virtual-ward",
-      "name": "BLACK COUNTRY INTEGRATED CARE BOARD",
-      "rows": 1
-    },
-    {
-      "area": "virtual-ward",
-      "name": "BRISTOL NORTH SOMERSET AND SOUTH GLOUCESTERSHIRE INTEGRATED CARE BOARD",
-      "rows": 1
-    },
-    {
-      "area": "virtual-ward",
-      "name": "CENTRAL EAST INTEGRATED CARE BOARD",
-      "rows": 1
-    },
-    {
-      "area": "virtual-ward",
-      "name": "CHESHIRE AND MERSEYSIDE INTEGRATED CARE BOARD",
-      "rows": 1
-    },
-    {
-      "area": "virtual-ward",
-      "name": "CORNWALL AND THE ISLES OF SCILLY INTEGRATED CARE BOARD",
-      "rows": 1
-    },
-    {
-      "area": "virtual-ward",
-      "name": "DERBY AND DERBYSHIRE INTEGRATED CARE BOARD",
-      "rows": 1
-    },
-    {
-      "area": "virtual-ward",
-      "name": "DEVON INTEGRATED CARE BOARD",
-      "rows": 1
-    },
-    {
-      "area": "virtual-ward",
-      "name": "DORSET INTEGRATED CARE BOARD",
-      "rows": 1
-    },
-    {
-      "area": "virtual-ward",
-      "name": "ESSEX INTEGRATED CARE BOARD",
-      "rows": 1
-    },
-    {
-      "area": "virtual-ward",
-      "name": "GLOUCESTERSHIRE INTEGRATED CARE BOARD",
-      "rows": 1
-    },
-    {
-      "area": "virtual-ward",
-      "name": "GREATER MANCHESTER INTEGRATED CARE BOARD",
-      "rows": 1
-    },
-    {
-      "area": "virtual-ward",
-      "name": "HAMPSHIRE AND ISLE OF WIGHT INTEGRATED CARE BOARD",
-      "rows": 1
-    },
-    {
-      "area": "virtual-ward",
-      "name": "HUMBER AND NORTH YORKSHIRE INTEGRATED CARE BOARD",
-      "rows": 1
-    },
-    {
-      "area": "virtual-ward",
-      "name": "KENT AND MEDWAY INTEGRATED CARE BOARD",
-      "rows": 1
-    },
-    {
-      "area": "virtual-ward",
-      "name": "LANCASHIRE AND SOUTH CUMBRIA INTEGRATED CARE BOARD",
-      "rows": 1
-    },
-    {
-      "area": "virtual-ward",
-      "name": "LINCOLNSHIRE INTEGRATED CARE BOARD",
-      "rows": 1
-    },
-    {
-      "area": "virtual-ward",
-      "name": "NORTH EAST AND NORTH CUMBRIA INTEGRATED CARE BOARD",
-      "rows": 1
-    },
-    {
-      "area": "virtual-ward",
-      "name": "NORTH EAST LONDON INTEGRATED CARE BOARD",
-      "rows": 1
-    },
-    {
-      "area": "virtual-ward",
-      "name": "NORTHAMPTONSHIRE INTEGRATED CARE BOARD",
-      "rows": 1
-    },
-    {
-      "area": "virtual-ward",
-      "name": "SHROPSHIRE TELFORD AND WREKIN INTEGRATED CARE BOARD",
-      "rows": 1
-    },
-    {
-      "area": "virtual-ward",
-      "name": "SOUTH WEST LONDON INTEGRATED CARE BOARD",
-      "rows": 1
-    },
-    {
-      "area": "virtual-ward",
-      "name": "SOUTH YORKSHIRE INTEGRATED CARE BOARD",
-      "rows": 1
-    },
-    {
-      "area": "virtual-ward",
-      "name": "STAFFORDSHIRE AND STOKE ON TRENT INTEGRATED CARE BOARD",
-      "rows": 1
-    },
-    {
-      "area": "virtual-ward",
-      "name": "SURREY AND SUSSEX INTEGRATED CARE BOARD",
-      "rows": 1
-    },
-    {
-      "area": "virtual-ward",
-      "name": "THAMES VALLEY INTEGRATED CARE BOARD",
-      "rows": 1
-    },
-    {
-      "area": "virtual-ward",
-      "name": "WEST AND NORTH LONDON INTEGRATED CARE BOARD",
-      "rows": 1
-    },
-    {
-      "area": "virtual-ward",
-      "name": "WEST YORKSHIRE INTEGRATED CARE BOARD",
-      "rows": 1
-    }
-  ],
+  "unmatched_providers": [],
   "changes": {
     "new_files": [
       {
@@ -18251,6 +17818,16 @@
         "area": "vaccinations-rsv",
         "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/RSV-vaccinations-17-December-2026.xlsx",
         "sha256": "c2a3e260f90efe721cddc0da11859c460cc1eb0e9d111b296fc278974b9eb0ec"
+      },
+      {
+        "area": "hospital-activity",
+        "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2020/07/MAR_Comm-Web-file-May-20-qQ0K3.xls",
+        "sha256": "8e09009cb931260e88c709bf6ce774922bd9db404b076348276a470eaf20f016"
+      },
+      {
+        "area": "hospital-activity",
+        "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2020/07/MAR_Prov-Web-file-May-20-qQ0K3.xls",
+        "sha256": "a14bbbe4c34702ce1b87337d18003e5119eb4baeeda8df3ee73727bb01e7fdbc"
       }
     ],
     "new_periods": [
@@ -18258,6 +17835,11 @@
         "area": "diagnostic-imaging-dataset",
         "period": "December 2026",
         "previous": "November 2026"
+      },
+      {
+        "area": "hospital-activity",
+        "period": "May 2020",
+        "previous": "none"
       }
     ],
     "changed_values": [
@@ -30744,7 +30326,9 @@
   },
   "notes": [
     "CSV row files were not written (--no-csv); this run wrote the report and state only.",
-    "Areas read from the JSON index at /statistics/wp-json/."
+    "Areas read from the JSON index at /statistics/wp-json/.",
+    "Gap repair 2026-12-27: added hospital-activity from its monthly web files, matched ICB and region names, and recorded excluded labels and footnotes. All other area counts come from the 26 December run and were rechecked unchanged.",
+    "Place names matched: 60 unique published ICB and region names were mapped (64 area entries) to an active ICB or NHS England region; 39 excluded labels and footnotes were kept out of the unmatched count."
   ],
   "previous_statuses": {
     "2-hour-urgent-community-response": "ok",
@@ -30804,5 +30388,241 @@
   },
   "exit_code": 0,
   "index_error": null,
-  "discovery": "rest"
+  "discovery": "rest",
+  "excluded_names": [
+    {
+      "area": "maternity-and-breastfeeding",
+      "name": "1 RED CELLS MEAN THAT THE NUMBER OF MATERNITIES DOES NOT MEET VALIDATION CRITERIA SEE DEFINITIONS SHEET FOR DETAILS",
+      "rows": 8,
+      "reason": "Footnote or note text in the maternity file; not a provider or an atlas area."
+    },
+    {
+      "area": "maternity-and-breastfeeding",
+      "name": "2 BLANK CELLS MEAN THAT DATA DO NOT MEET VALIDATION CRITERIA SEE DEFINITIONS SHEET FOR DETAILS",
+      "rows": 8,
+      "reason": "Footnote or note text in the maternity file; not a provider or an atlas area."
+    },
+    {
+      "area": "maternity-and-breastfeeding",
+      "name": "1 AN ESTIMATE OF THE NUMBER OF WOMEN WHO DELIVERED AND WOULD HAVE BEEN DUE THE 12 WEEK 6 DAY ASSESSMENT IN THE REPORTING QUARTER",
+      "rows": 4,
+      "reason": "Footnote or note text in the maternity file; not a provider or an atlas area."
+    },
+    {
+      "area": "maternity-and-breastfeeding",
+      "name": "3 SHADED CELLS MEAN THAT PERCENTAGE OF MOTHERS WHOSE BREASTFEEDING STATUS WAS RECORDED FALLS SHORT OF DATA QUALITY STANDARD OF 95",
+      "rows": 4,
+      "reason": "Footnote or note text in the maternity file; not a provider or an atlas area."
+    },
+    {
+      "area": "maternity-and-breastfeeding",
+      "name": "SEE DATA QUALITY NOTE FOR EXPLANATION",
+      "rows": 4,
+      "reason": "Footnote or note text in the maternity file; not a provider or an atlas area."
+    },
+    {
+      "area": "pat-exp",
+      "name": "RE ANALYSED FOR COMPARISON WITH 2011 12",
+      "rows": 3,
+      "reason": "Column note in the PAT-EXP file; not a provider or an atlas area."
+    },
+    {
+      "area": "pat-exp",
+      "name": "UNSUITABLE FOR COMPARISON WITH 2011 12",
+      "rows": 3,
+      "reason": "Column note in the PAT-EXP file; not a provider or an atlas area."
+    },
+    {
+      "area": "maternity-and-breastfeeding",
+      "name": "3 ENGLAND ACTUALS AND PERCENTAGES ARE CALCULATED INCLUDING THE DATA FROM THOSE CCGS WHO HAVE FAILED THE VALIDATION CRITERIA",
+      "rows": 2,
+      "reason": "Footnote or note text in the maternity file; not a provider or an atlas area."
+    },
+    {
+      "area": "maternity-and-breastfeeding",
+      "name": "3 NUMBER OF WOMEN SEEN AFTER 12 WEEKS AND 6 DAYS OF PREGNANCY IS DEFINED AS NUMBER OF WOMEN SEEN ANY TIME DURING PREGNANCY MINUS NUMBER OF WOMEN SEEN BY 12 WEEKS AND 6 DAYS OF PREGNANCY",
+      "rows": 2,
+      "reason": "Footnote or note text in the maternity file; not a provider or an atlas area."
+    },
+    {
+      "area": "maternity-and-breastfeeding",
+      "name": "4 AREA TEAM AND ENGLAND ACTUALS AND PERCENTAGES ARE CALCULATED INCLUDING THE DATA FROM THOSE CCGS WHO HAVE FAILED THE VALIDATION CRITERIA",
+      "rows": 2,
+      "reason": "Footnote or note text in the maternity file; not a provider or an atlas area."
+    },
+    {
+      "area": "maternity-and-breastfeeding",
+      "name": "4 CONFIDENCE INTERVALS NOT APPLICABLE FOR VALUES OVER 100",
+      "rows": 2,
+      "reason": "Footnote or note text in the maternity file; not a provider or an atlas area."
+    },
+    {
+      "area": "maternity-and-breastfeeding",
+      "name": "4 DATA FOR MATERNITIES BETWEEN 1 5 HAS BEEN SUPPRESSED AND REPLACED WITH IN THE DATA COLUMNS",
+      "rows": 2,
+      "reason": "Footnote or note text in the maternity file; not a provider or an atlas area."
+    },
+    {
+      "area": "maternity-and-breastfeeding",
+      "name": "4 NUMBER OF WOMEN SEEN AFTER 12 WEEKS AND 6 DAYS OF PREGNANCY IS DEFINED AS NUMBER OF WOMEN SEEN ANY TIME DURING PREGNANCY MINUS NUMBER OF WOMEN SEEN BY 12 WEEKS AND 6 DAYS OF PREGNANCY",
+      "rows": 2,
+      "reason": "Footnote or note text in the maternity file; not a provider or an atlas area."
+    },
+    {
+      "area": "maternity-and-breastfeeding",
+      "name": "6 DATA BETWEEN 1 5 HAS BEEN SUPPRESSED AND REPLACED WITH IN THE DATA COLUMNS",
+      "rows": 2,
+      "reason": "Footnote or note text in the maternity file; not a provider or an atlas area."
+    },
+    {
+      "area": "maternity-and-breastfeeding",
+      "name": "5 DATA BETWEEN 1 5 HAS BEEN SUPPRESSED AND REPLACED WITH IN THE DATA COLUMNS",
+      "rows": 1,
+      "reason": "Footnote or note text in the maternity file; not a provider or an atlas area."
+    },
+    {
+      "area": "maternity-and-breastfeeding",
+      "name": "5 DATA FOR MATERNITIES BETWEEN 1 5 HAS BEEN SUPPRESSED AND REPLACED WITH IN THE DATA COLUMNS",
+      "rows": 1,
+      "reason": "Footnote or note text in the maternity file; not a provider or an atlas area."
+    },
+    {
+      "area": "pat-exp",
+      "name": "10",
+      "rows": 1,
+      "reason": "Numeric row label in the PAT-EXP file; not a provider or an atlas area."
+    },
+    {
+      "area": "pat-exp",
+      "name": "11",
+      "rows": 1,
+      "reason": "Numeric row label in the PAT-EXP file; not a provider or an atlas area."
+    },
+    {
+      "area": "pat-exp",
+      "name": "12",
+      "rows": 1,
+      "reason": "Numeric row label in the PAT-EXP file; not a provider or an atlas area."
+    },
+    {
+      "area": "pat-exp",
+      "name": "13",
+      "rows": 1,
+      "reason": "Numeric row label in the PAT-EXP file; not a provider or an atlas area."
+    },
+    {
+      "area": "pat-exp",
+      "name": "14",
+      "rows": 1,
+      "reason": "Numeric row label in the PAT-EXP file; not a provider or an atlas area."
+    },
+    {
+      "area": "pat-exp",
+      "name": "15",
+      "rows": 1,
+      "reason": "Numeric row label in the PAT-EXP file; not a provider or an atlas area."
+    },
+    {
+      "area": "pat-exp",
+      "name": "16",
+      "rows": 1,
+      "reason": "Numeric row label in the PAT-EXP file; not a provider or an atlas area."
+    },
+    {
+      "area": "pat-exp",
+      "name": "17",
+      "rows": 1,
+      "reason": "Numeric row label in the PAT-EXP file; not a provider or an atlas area."
+    },
+    {
+      "area": "pat-exp",
+      "name": "18",
+      "rows": 1,
+      "reason": "Numeric row label in the PAT-EXP file; not a provider or an atlas area."
+    },
+    {
+      "area": "pat-exp",
+      "name": "19",
+      "rows": 1,
+      "reason": "Numeric row label in the PAT-EXP file; not a provider or an atlas area."
+    },
+    {
+      "area": "pat-exp",
+      "name": "2",
+      "rows": 1,
+      "reason": "Numeric row label in the PAT-EXP file; not a provider or an atlas area."
+    },
+    {
+      "area": "pat-exp",
+      "name": "20",
+      "rows": 1,
+      "reason": "Numeric row label in the PAT-EXP file; not a provider or an atlas area."
+    },
+    {
+      "area": "pat-exp",
+      "name": "21",
+      "rows": 1,
+      "reason": "Numeric row label in the PAT-EXP file; not a provider or an atlas area."
+    },
+    {
+      "area": "pat-exp",
+      "name": "22",
+      "rows": 1,
+      "reason": "Numeric row label in the PAT-EXP file; not a provider or an atlas area."
+    },
+    {
+      "area": "pat-exp",
+      "name": "23",
+      "rows": 1,
+      "reason": "Numeric row label in the PAT-EXP file; not a provider or an atlas area."
+    },
+    {
+      "area": "pat-exp",
+      "name": "24",
+      "rows": 1,
+      "reason": "Numeric row label in the PAT-EXP file; not a provider or an atlas area."
+    },
+    {
+      "area": "pat-exp",
+      "name": "3",
+      "rows": 1,
+      "reason": "Numeric row label in the PAT-EXP file; not a provider or an atlas area."
+    },
+    {
+      "area": "pat-exp",
+      "name": "4",
+      "rows": 1,
+      "reason": "Numeric row label in the PAT-EXP file; not a provider or an atlas area."
+    },
+    {
+      "area": "pat-exp",
+      "name": "5",
+      "rows": 1,
+      "reason": "Numeric row label in the PAT-EXP file; not a provider or an atlas area."
+    },
+    {
+      "area": "pat-exp",
+      "name": "6",
+      "rows": 1,
+      "reason": "Numeric row label in the PAT-EXP file; not a provider or an atlas area."
+    },
+    {
+      "area": "pat-exp",
+      "name": "7",
+      "rows": 1,
+      "reason": "Numeric row label in the PAT-EXP file; not a provider or an atlas area."
+    },
+    {
+      "area": "pat-exp",
+      "name": "8",
+      "rows": 1,
+      "reason": "Numeric row label in the PAT-EXP file; not a provider or an atlas area."
+    },
+    {
+      "area": "pat-exp",
+      "name": "9",
+      "rows": 1,
+      "reason": "Numeric row label in the PAT-EXP file; not a provider or an atlas area."
+    }
+  ]
 }

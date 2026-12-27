@@ -30,6 +30,7 @@ import json
 import re
 import sys
 import time
+import unicodedata
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta, timezone
@@ -47,6 +48,8 @@ DEFAULT_OUT = PROJECT_ROOT / "data" / "ingest"
 DEFAULT_CACHE = DEFAULT_OUT / "cache"
 DEFAULT_PROVIDERS = PROJECT_ROOT / "samples" / "public" / "downloads" / "providers.csv"
 OVERRIDES_PATH = Path(__file__).with_name("work_area_overrides.json")
+PLACE_NAMES_PATH = Path(__file__).with_name("place_name_overrides.json")
+ICB_FILE = PROJECT_ROOT / "atlas" / "data" / "icbs.json"
 
 INGEST_USER_AGENT = (
     "nhs-provider-atlas-ingest/0.1 (monthly open-data ingest; OGL v3.0; "
@@ -763,17 +766,22 @@ class RestReader:
                 # A year page holds its own files.
                 continue
             # Some areas go one level deeper: VTE puts files on quarter pages
-            # below the year page, and the surveys area puts them below a survey.
-            grandparents = [
-                item
-                for item in self.children(detail.id)
-                if item.link.startswith(area.url) and period_from_text(item.title or item.link)
+            # below the year page, and hospital activity puts its files under an
+            # undated sub-collection such as Monthly Hospital Activity Data.
+            deep_children = [
+                item for item in self.children(detail.id) if item.link.startswith(area.url)
             ]
-            grandparents.sort(
+            dated_deep = [
+                item for item in deep_children if period_from_text(item.title or item.link)
+            ]
+            undated_deep = [
+                item for item in deep_children if not period_from_text(item.title or item.link)
+            ]
+            dated_deep.sort(
                 key=lambda item: period_from_text(item.title or item.link).sort_key(),  # type: ignore[union-attr]
                 reverse=True,
             )
-            for grandchild in grandparents[:max_grandchildren]:
+            for grandchild in dated_deep[:max_grandchildren] + undated_deep[:max_grandchildren]:
                 deep = self.page_by_id(grandchild.id)
                 if deep is None:
                     continue
@@ -1036,6 +1044,117 @@ def normalise_name(name: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
+def normalise_place_name(name: str) -> str:
+    """Reduce an ICB or region name to a comparable key for place matching."""
+    text = unicodedata.normalize("NFKD", clean(name)).encode("ascii", "ignore").decode()
+    text = text.upper().replace("&", " AND ")
+    text = re.sub(r"[^A-Z0-9 ]", " ", text)
+    text = re.sub(r"\bNHS\b", " ", text)
+    text = re.sub(r"\bINTEGRATED CARE BOARD\b", " ", text)
+    text = re.sub(r"\bICB\b", " ", text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+@dataclass(frozen=True)
+class PlaceMatch:
+    kind: str
+    code: str | None = None
+    name: str | None = None
+    reason: str = ""
+
+    def as_dict(self) -> dict[str, str | None]:
+        return {"kind": self.kind, "code": self.code, "name": self.name, "reason": self.reason}
+
+
+class PlaceNames:
+    """Map published ICB and region names to atlas areas, and list exclusions."""
+
+    def __init__(
+        self,
+        icbs: dict[str, PlaceMatch],
+        regions: dict[str, PlaceMatch],
+        excluded: dict[str, str],
+    ) -> None:
+        self.icbs = icbs
+        self.regions = regions
+        self.excluded = excluded
+
+    @classmethod
+    def load(cls, path: Path | None = None, icb_path: Path | None = None) -> PlaceNames:
+        icb_file = icb_path or ICB_FILE
+        icb_data = json.loads(icb_file.read_text(encoding="utf-8")) if icb_file.exists() else {}
+        active_icbs = {
+            str(entry["code"]).upper(): str(entry["name"])
+            for entry in (icb_data.get("icbs") or [])
+            if str(entry.get("status", "")).lower() == "active" and entry.get("code") and entry.get("name")
+        }
+        icbs: dict[str, PlaceMatch] = {}
+        for code, name in active_icbs.items():
+            key = normalise_place_name(name)
+            if key:
+                icbs[key] = PlaceMatch(
+                    "icb",
+                    code=code,
+                    name=name,
+                    reason=f"ICB name matched to active ICB {name} ({code}).",
+                )
+        regions = {
+            normalise_place_name(name): PlaceMatch(
+                "region", name=name, reason=f"NHS England region name matched to {name}."
+            )
+            for name in sorted(
+                {
+                    str(entry.get("region")).strip()
+                    for entry in (icb_data.get("trusts") or {}).values()
+                    if isinstance(entry, dict) and entry.get("region")
+                }
+            )
+        }
+        payload: dict[str, object] = {}
+        if path is not None:
+            override_path = path
+        elif PLACE_NAMES_PATH.exists():
+            override_path = PLACE_NAMES_PATH
+        else:
+            override_path = None
+        if override_path is not None:
+            payload = json.loads(override_path.read_text(encoding="utf-8"))
+        aliases = payload.get("icb_aliases") or {}
+        if isinstance(aliases, dict):
+            for alias, value in aliases.items():
+                code = str(value or "").strip().upper()
+                if code not in active_icbs:
+                    continue
+                key = normalise_place_name(str(alias))
+                if key:
+                    icbs[key] = PlaceMatch(
+                        "icb",
+                        code=code,
+                        name=active_icbs[code],
+                        reason=f"ICB alias matched to active ICB {active_icbs[code]} ({code}).",
+                    )
+        excluded: dict[str, str] = {}
+        raw_excluded = payload.get("excluded") or {}
+        if isinstance(raw_excluded, dict):
+            for name, reason in raw_excluded.items():
+                key = normalise_place_name(str(name))
+                if key:
+                    excluded[key] = str(reason or "Not an atlas area.")
+        return cls(icbs, regions, excluded)
+
+    def resolve(self, name: str) -> PlaceMatch | None:
+        key = normalise_place_name(name)
+        if not key:
+            return None
+        if key in self.icbs:
+            return self.icbs[key]
+        if key in self.regions:
+            return self.regions[key]
+        if key in self.excluded:
+            return PlaceMatch("excluded", reason=self.excluded[key])
+        return None
+
+
 class Providers:
     """The provider list already in the repo, keyed by ODS code and by name."""
 
@@ -1234,6 +1353,7 @@ class TableResult:
     not_reported: dict[str, int] = field(default_factory=dict)
     ignored_columns: list[str] = field(default_factory=list)
     unresolved: list[str] = field(default_factory=list)
+    excluded: list[tuple[str, str]] = field(default_factory=list)
 
 
 @dataclass
@@ -1265,6 +1385,7 @@ def build_rows(
     providers: Providers,
     override: Override | None = None,
     emit: Callable[[dict[str, object]], None] | None = None,
+    places: PlaceNames | None = None,
 ) -> TableResult:
     """Turn one published table into tidy long rows. Never invents a value.
 
@@ -1272,6 +1393,7 @@ def build_rows(
     list in memory. Without it the rows are kept in `result.rows`.
     """
     override = override or Override()
+    places = places or PlaceNames.load()
     result = TableResult()
     header = [clean(label) for label in table.header]
     if override.provider_column:
@@ -1351,8 +1473,13 @@ def build_rows(
             or key.endswith(" ENGLAND")
             or code in AGGREGATE_CODES
         ) if (name or code) else False
+        place: PlaceMatch | None = None
         if provider is None and name and not code and not is_aggregate:
-            result.unresolved.append(name)
+            place = places.resolve(name)
+            if place is None:
+                result.unresolved.append(name)
+            elif place.kind == "excluded":
+                result.excluded.append((name, place.reason))
 
         row_period = period
         start = parse_date(_cell(row, roles.get("period_start")))
@@ -1379,14 +1506,21 @@ def build_rows(
         provider_type = (
             published_text(_cell(row, roles.get("type")))
             or (provider.type if provider else "")
+            or ("ICB" if place and place.kind == "icb" else "")
+            or ("NHS England region" if place and place.kind == "region" else "")
             or None
         )
         region = (
             published_text(_cell(row, roles.get("region")))
             or (provider.region if provider else "")
+            or (place.name if place and place.kind == "region" else "")
             or None
         )
-        icb = published_text(_cell(row, roles.get("icb"))) or None
+        icb = (
+            published_text(_cell(row, roles.get("icb")))
+            or (place.code if place and place.kind == "icb" else "")
+            or None
+        )
         dimensions = {
             header[index]: published_text(_cell(row, index))
             for index in dimension_columns
@@ -1429,6 +1563,7 @@ def build_rows(
                 or ("published code only" if code and not is_aggregate else None)
                 or ("national or regional total, not a provider" if is_aggregate else None),
                 "unit_source": unit_source,
+                "place_match": place.as_dict() if place is not None else None,
                 "null_rule": (
                     "A blank, dash, NA, . or [c] is not reported and is left out, not written as 0."
                 ),
@@ -1509,8 +1644,10 @@ def transform_file(
     providers: Providers,
     override: Override | None = None,
     emit: Callable[[dict[str, object]], None] | None = None,
+    places: PlaceNames | None = None,
 ) -> TableResult:
     """Read every table in a file and join the results."""
+    places = places or PlaceNames.load()
     combined = TableResult()
     try:
         tables = read_tables_for_ingest(path)
@@ -1518,7 +1655,7 @@ def transform_file(
         combined.ignored_columns.append(f"could not read {path.name}: {error}")
         return combined
     for table in tables:
-        result = build_rows(table, context, providers, override, emit)
+        result = build_rows(table, context, providers, override, emit, places)
         if emit is None:
             combined.rows.extend(result.rows)
         combined.rows_in += result.rows_in
@@ -1530,6 +1667,7 @@ def transform_file(
             combined.not_reported[key] = combined.not_reported.get(key, 0) + count
         combined.ignored_columns.extend(result.ignored_columns)
         combined.unresolved.extend(result.unresolved)
+        combined.excluded.extend(result.excluded)
     return combined
 
 
@@ -1707,6 +1845,7 @@ def markdown_report(report: dict[str, object]) -> str:
         ("Rows out", "rows_out"),
         ("Metrics", "metrics"),
         ("Unmatched provider names", "unmatched"),
+        ("Excluded names (not a provider or area)", "excluded_names"),
     ):
         lines.append(f"| {label} | {totals.get(key, 0)} |")
     lines.append("")
@@ -1750,6 +1889,15 @@ def markdown_report(report: dict[str, object]) -> str:
         lines.append("")
         for item in unmatched[:50]:
             lines.append(f"- {item['name']} ({item['area']}, {item['rows']} rows)")
+    excluded = report.get("excluded_names") or []
+    if excluded:
+        lines.append("")
+        lines.append("## Excluded names (not a provider or area)")
+        lines.append("")
+        for item in excluded[:50]:
+            lines.append(
+                f"- {item['name']} ({item['area']}, {item['rows']} rows): {item.get('reason') or 'excluded'}"
+            )
     notes = report.get("notes") or []
     if notes:
         lines.append("")
@@ -1794,6 +1942,8 @@ def run(
     areas_report: list[dict[str, object]] = []
     area_samples: dict[str, dict[str, list[tuple[str, str]]]] = {}
     unmatched: dict[tuple[str, str], int] = {}
+    excluded: dict[tuple[str, str, str], int] = {}
+    places = PlaceNames.load()
     combined_writer = None if dry_run or not write_csv else CsvRowWriter(out_dir / "all.csv")
     if not dry_run and not write_csv:
         notes.append(
@@ -1915,6 +2065,8 @@ def run(
         if not files:
             entry["status"] = "empty"
             entry["notes"].append("no data files for the latest period")
+            if override.reason:
+                entry["notes"].append(override.reason)
             for item in skipped:
                 entry["files"].append(
                     {
@@ -1984,7 +2136,7 @@ def run(
                 fetched_at=cached.fetched_at,
                 period=item.period or period,
             )
-            result = transform_file(cached.path, context, providers, override, keep)
+            result = transform_file(cached.path, context, providers, override, keep, places)
             file_entry["rows_in"] = result.rows_in
             file_entry["rows_out"] = result.rows_out
             file_entry["metrics"] = len(result.metrics)
@@ -1994,6 +2146,9 @@ def run(
             for name in result.unresolved:
                 key = (area.slug, normalise_name(name) or name)
                 unmatched[key] = unmatched.get(key, 0) + 1
+            for name, reason in result.excluded:
+                key = (area.slug, normalise_name(name) or name, reason)
+                excluded[key] = excluded.get(key, 0) + 1
             entry["rows_in"] = int(entry["rows_in"]) + result.rows_in
             # The rows were written as they were built, so even the largest area
             # is written whole. Only its metric digest and samples stay in memory.
@@ -2056,6 +2211,7 @@ def run(
             areas_report,
             changes,
             unmatched,
+            excluded,
             notes,
         )
         report["pages_read"] = fetcher.requests_made
@@ -2068,7 +2224,7 @@ def run(
     state_path.parent.mkdir(parents=True, exist_ok=True)
     state_path.write_text(json.dumps(current_state, indent=2), encoding="utf-8")
 
-    report = _report(started_at, started, base_url, False, areas_report, changes, unmatched, notes)
+    report = _report(started_at, started, base_url, False, areas_report, changes, unmatched, excluded, notes)
     report["previous_statuses"] = previous_statuses
     report["exit_code"] = _exit_code(report, previous_statuses)
     report["index_error"] = index_error
@@ -2086,6 +2242,7 @@ def _report(
     areas_report: list[dict[str, object]],
     changes: dict[str, object],
     unmatched: dict[tuple[str, str], int],
+    excluded: dict[tuple[str, str, str], int],
     notes: list[str],
 ) -> dict[str, object]:
     finished_at = utc_now()
@@ -2093,6 +2250,12 @@ def _report(
     unmatched_list = [
         {"area": area, "name": name, "rows": count}
         for (area, name), count in sorted(unmatched.items(), key=lambda item: (-item[1], item[0]))
+    ]
+    excluded_list = [
+        {"area": area, "name": name, "rows": count, "reason": reason}
+        for (area, name, reason), count in sorted(
+            excluded.items(), key=lambda item: (-item[1], item[0])
+        )
     ]
     totals = {
         "areas": len(areas_report),
@@ -2107,6 +2270,7 @@ def _report(
         "rows_out": sum(int(entry["rows_out"]) for entry in areas_report),
         "metrics": sum(int(entry["metrics"]) for entry in areas_report),
         "unmatched": len(unmatched_list),
+        "excluded_names": len(excluded_list),
     }
     return {
         "run_id": f"{started_at}-{hashlib.sha1(started_at.encode()).hexdigest()[:6]}",
@@ -2119,6 +2283,7 @@ def _report(
         "totals": totals,
         "areas": areas_report,
         "unmatched_providers": unmatched_list,
+        "excluded_names": excluded_list,
         "changes": changes,
         "notes": notes,
     }

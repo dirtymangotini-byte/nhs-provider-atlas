@@ -36,6 +36,13 @@ export type NhseUnmatchedName = {
   rows: number;
 };
 
+export type NhseExcludedName = {
+  area: string;
+  name: string;
+  rows: number;
+  reason: string;
+};
+
 export type NhseStatistics = {
   generated: string | null;
   status: 'ok' | 'failed';
@@ -62,6 +69,7 @@ export type NhseStatistics = {
     rows_out: number;
     metrics: number;
     unmatched?: number;
+    excluded_names?: number;
   };
   failed: { slug: string; name: string; error: string | null }[];
   changes: {
@@ -73,6 +81,7 @@ export type NhseStatistics = {
   notes: string[];
   areas: NhseArea[];
   unmatched: { count: number; names: NhseUnmatchedName[] };
+  excluded?: { count: number; names: NhseExcludedName[] };
   source: {
     title: string;
     site: string;

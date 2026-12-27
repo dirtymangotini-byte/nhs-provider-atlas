@@ -80,6 +80,7 @@ export function StatisticsPage() {
   }
 
   const totals = data.totals;
+  const excluded = data.excluded ?? { count: 0, names: [] };
   const discovery = data.run.discovery ? DISCOVERY_LABEL[data.run.discovery] ?? data.run.discovery : 'not held';
   const cards: [string, string][] = [
     [number(totals.areas), 'Areas in report'],
@@ -199,6 +200,9 @@ export function StatisticsPage() {
                     </a>
                     <span className="subline mono">{area.slug}</span>
                     {area.error && <span className="subline">{area.error}</span>}
+                    {area.status === 'empty' && area.notes.length > 0 && (
+                      <span className="subline">{area.notes.join(' ')}</span>
+                    )}
                   </th>
                   <td>
                     <span className={`health-status ${STATUS_CLASS[area.status]}`}>
@@ -284,6 +288,52 @@ export function StatisticsPage() {
           </details>
         )}
       </section>
+
+      {excluded.count > 0 && (
+        <section className="health-section" aria-label="Excluded names">
+          <div className="health-section-head">
+            <h2 className="label">Excluded names (not a provider or area)</h2>
+            <span className="fine">{number(excluded.count)} names in this run</span>
+          </div>
+          <p className="health-note">
+            These published labels and footnotes are not providers, ICBs or NHS England regions.
+            They stay in the data with no code. They are not counted in the unmatched total.
+          </p>
+          <details className="statistics-details">
+            <summary>Show the {number(excluded.count)} excluded names</summary>
+            <div
+              className="table-wrap"
+              tabIndex={0}
+              role="region"
+              aria-label="Excluded names"
+            >
+              <table className="results-table statistics-unmatched">
+                <caption className="fine">
+                  Published names recorded as excluded, with the reason. No code is guessed.
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Work area</th>
+                    <th scope="col">Published name</th>
+                    <th scope="col">Rows</th>
+                    <th scope="col">Reason</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {excluded.names.map((item, index) => (
+                    <tr key={`${item.area}-${index}`}>
+                      <td className="mono">{item.area}</td>
+                      <td>{item.name}</td>
+                      <td>{number(item.rows)}</td>
+                      <td>{item.reason}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </section>
+      )}
 
       {data.notes.length > 0 && (
         <section className="health-section" aria-label="Run notes">

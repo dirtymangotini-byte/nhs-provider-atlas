@@ -41,6 +41,7 @@ def sample_report() -> dict:
             "rows_out": 4,
             "metrics": 1,
             "unmatched": 1,
+            "excluded_names": 1,
         },
         "areas": [
             {
@@ -92,6 +93,9 @@ def sample_report() -> dict:
             },
         ],
         "unmatched_providers": [{"area": "maternity", "name": "A HOSPITAL", "rows": 2}],
+        "excluded_names": [
+            {"area": "maternity", "name": "10", "rows": 1, "reason": "Numeric row label, not a provider or an atlas area."}
+        ],
         "changes": {"new_files": [], "new_periods": [], "changed_values": [], "areas_missing": []},
         "notes": ["Areas read from the JSON index at /statistics/wp-json/."],
     }
@@ -111,6 +115,8 @@ def test_export_keeps_every_area_and_says_not_held() -> None:
     assert not_held["period"] is None
     assert not_held["latest_file"] is None
     assert payload["unmatched"]["count"] == 1
+    assert payload["excluded"]["count"] == 1
+    assert payload["excluded"]["names"][0]["reason"].startswith("Numeric row label")
 
 
 def test_export_cli_writes_the_site_file(tmp_path: Path) -> None:

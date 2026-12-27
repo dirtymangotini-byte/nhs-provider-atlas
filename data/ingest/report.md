@@ -7,16 +7,17 @@
 | Measure | Count |
 | --- | ---: |
 | Areas found | 63 |
-| Areas ok | 54 |
+| Areas ok | 55 |
 | Areas failed | 0 |
-| Areas with no files | 9 |
-| Files fetched | 171 |
+| Areas with no files | 8 |
+| Files fetched | 173 |
 | Files reused from cache | 0 |
 | Files skipped | 0 |
-| Rows in | 558652 |
-| Rows out | 10403538 |
-| Metrics | 306768 |
-| Unmatched provider names | 103 |
+| Rows in | 559168 |
+| Rows out | 10410720 |
+| Metrics | 307146 |
+| Unmatched provider names | 0 |
+| Excluded names (not a provider or area) | 39 |
 
 ## Areas
 
@@ -57,7 +58,7 @@
 | flu-vaccinations | ok | December 2026 | 8 | 1346 | 2968 | 49 |
 | genomic-testing-activity | ok | - | 5 | 1558 | 12396 | 2278 |
 | health-visitors | ok | September 2015 | 1 | 142 | 355 | 9 |
-| hospital-activity | empty | - | 0 | 0 | 0 | 0 |
+| hospital-activity | ok | May 2020 | 2 | 516 | 7182 | 378 |
 | integrated-performance-measures-monitoring | ok | Q4 2012/13 | 5 | 823 | 3782 | 484 |
 | intermediate-care | ok | November 2026 | 1 | 1622 | 86083 | 4144 |
 | iucadc-new-from-april-2021 | ok | November 2026 | 4 | 100006 | 190214 | 1248 |
@@ -88,11 +89,12 @@
 
 ## Changed since the previous run
 
-- New or changed files: 18
-- New periods: 1
+- New or changed files: 20
+- New periods: 2
 - Metrics with changed values: 1234
 - Areas missing: 0
   - diagnostic-imaging-dataset: November 2026 -> December 2026
+  - hospital-activity: none -> May 2020
   - covid-19-vaccinations `covid-19-vaccinations.number-of-covid-vaccinations`: 176 rows (before 88)
   - covid-19-vaccinations `covid-19-vaccinations.number-of-covid-vaccinations-cohort2-total`: 4 rows (before 2)
   - covid-19-vaccinations `covid-19-vaccinations.number-of-covid-vaccinations-cohort2-older-adult-care-home-residents`: 4 rows (before 2)
@@ -114,60 +116,51 @@
   - covid-19-vaccinations `covid-19-vaccinations.number-of-covid-vaccinations-week-commencing-2026-11-09-00-00-00`: 4 rows (before 2)
   - covid-19-vaccinations `covid-19-vaccinations.92a09e8741`: 4 rows (before 2)
 
-## Provider names with no ODS code
+## Excluded names (not a provider or area)
 
-- 1 RED CELLS MEAN THAT THE NUMBER OF MATERNITIES DOES NOT MEET VALIDATION CRITERIA SEE DEFINITIONS SHEET FOR DETAILS (maternity-and-breastfeeding, 8 rows)
-- 2 BLANK CELLS MEAN THAT DATA DO NOT MEET VALIDATION CRITERIA SEE DEFINITIONS SHEET FOR DETAILS (maternity-and-breastfeeding, 8 rows)
-- BIRMINGHAM AND SOLIHULL (community-health-services-waiting-lists, 7 rows)
-- BLACK COUNTRY (community-health-services-waiting-lists, 7 rows)
-- BRISTOL NORTH SOMERSET AND SOUTH GLOUCESTERSHIRE (community-health-services-waiting-lists, 7 rows)
-- CENTRAL EAST (community-health-services-waiting-lists, 7 rows)
-- CHESHIRE AND MERSEYSIDE (community-health-services-waiting-lists, 7 rows)
-- CORNWALL AND THE ISLES OF SCILLY (community-health-services-waiting-lists, 7 rows)
-- COVENTRY AND WARWICKSHIRE (community-health-services-waiting-lists, 7 rows)
-- DEVON (community-health-services-waiting-lists, 7 rows)
-- DORSET (community-health-services-waiting-lists, 7 rows)
-- ESSEX (community-health-services-waiting-lists, 7 rows)
-- GLOUCESTERSHIRE (community-health-services-waiting-lists, 7 rows)
-- GREATER MANCHESTER (community-health-services-waiting-lists, 7 rows)
-- HAMPSHIRE AND ISLE OF WIGHT (community-health-services-waiting-lists, 7 rows)
-- HEREFORDSHIRE AND WORCESTERSHIRE (community-health-services-waiting-lists, 7 rows)
-- KENT AND MEDWAY (community-health-services-waiting-lists, 7 rows)
-- LEICESTER LEICESTERSHIRE AND RUTLAND (community-health-services-waiting-lists, 7 rows)
-- LINCOLNSHIRE (community-health-services-waiting-lists, 7 rows)
-- MIDLANDS (community-health-services-waiting-lists, 7 rows)
-- NORTH EAST AND NORTH CUMBRIA (community-health-services-waiting-lists, 7 rows)
-- NORTH WEST (community-health-services-waiting-lists, 7 rows)
-- NORTHAMPTONSHIRE (community-health-services-waiting-lists, 7 rows)
-- NOTTINGHAM AND NOTTINGHAMSHIRE (community-health-services-waiting-lists, 7 rows)
-- SHROPSHIRE TELFORD AND WREKIN (community-health-services-waiting-lists, 7 rows)
-- SOUTH EAST (community-health-services-waiting-lists, 7 rows)
-- SOUTH WEST (community-health-services-waiting-lists, 7 rows)
-- SOUTH WEST LONDON (community-health-services-waiting-lists, 7 rows)
-- SOUTH YORKSHIRE (community-health-services-waiting-lists, 7 rows)
-- STAFFORDSHIRE AND STOKE ON TRENT (community-health-services-waiting-lists, 7 rows)
-- SURREY AND SUSSEX (community-health-services-waiting-lists, 7 rows)
-- THAMES VALLEY (community-health-services-waiting-lists, 7 rows)
-- WEST AND NORTH LONDON (community-health-services-waiting-lists, 7 rows)
-- WEST YORKSHIRE (community-health-services-waiting-lists, 7 rows)
-- 1 AN ESTIMATE OF THE NUMBER OF WOMEN WHO DELIVERED AND WOULD HAVE BEEN DUE THE 12 WEEK 6 DAY ASSESSMENT IN THE REPORTING QUARTER (maternity-and-breastfeeding, 4 rows)
-- 3 SHADED CELLS MEAN THAT PERCENTAGE OF MOTHERS WHOSE BREASTFEEDING STATUS WAS RECORDED FALLS SHORT OF DATA QUALITY STANDARD OF 95 (maternity-and-breastfeeding, 4 rows)
-- SEE DATA QUALITY NOTE FOR EXPLANATION (maternity-and-breastfeeding, 4 rows)
-- RE ANALYSED FOR COMPARISON WITH 2011 12 (pat-exp, 3 rows)
-- UNSUITABLE FOR COMPARISON WITH 2011 12 (pat-exp, 3 rows)
-- MIDLANDS (covid-19-hospital-activity, 2 rows)
-- NORTH WEST (covid-19-hospital-activity, 2 rows)
-- SOUTH EAST (covid-19-hospital-activity, 2 rows)
-- SOUTH WEST (covid-19-hospital-activity, 2 rows)
-- 3 ENGLAND ACTUALS AND PERCENTAGES ARE CALCULATED INCLUDING THE DATA FROM THOSE CCGS WHO HAVE FAILED THE VALIDATION CRITERIA (maternity-and-breastfeeding, 2 rows)
-- 3 NUMBER OF WOMEN SEEN AFTER 12 WEEKS AND 6 DAYS OF PREGNANCY IS DEFINED AS NUMBER OF WOMEN SEEN ANY TIME DURING PREGNANCY MINUS NUMBER OF WOMEN SEEN BY 12 WEEKS AND 6 DAYS OF PREGNANCY (maternity-and-breastfeeding, 2 rows)
-- 4 AREA TEAM AND ENGLAND ACTUALS AND PERCENTAGES ARE CALCULATED INCLUDING THE DATA FROM THOSE CCGS WHO HAVE FAILED THE VALIDATION CRITERIA (maternity-and-breastfeeding, 2 rows)
-- 4 CONFIDENCE INTERVALS NOT APPLICABLE FOR VALUES OVER 100 (maternity-and-breastfeeding, 2 rows)
-- 4 DATA FOR MATERNITIES BETWEEN 1 5 HAS BEEN SUPPRESSED AND REPLACED WITH IN THE DATA COLUMNS (maternity-and-breastfeeding, 2 rows)
-- 4 NUMBER OF WOMEN SEEN AFTER 12 WEEKS AND 6 DAYS OF PREGNANCY IS DEFINED AS NUMBER OF WOMEN SEEN ANY TIME DURING PREGNANCY MINUS NUMBER OF WOMEN SEEN BY 12 WEEKS AND 6 DAYS OF PREGNANCY (maternity-and-breastfeeding, 2 rows)
-- 6 DATA BETWEEN 1 5 HAS BEEN SUPPRESSED AND REPLACED WITH IN THE DATA COLUMNS (maternity-and-breastfeeding, 2 rows)
+- 1 RED CELLS MEAN THAT THE NUMBER OF MATERNITIES DOES NOT MEET VALIDATION CRITERIA SEE DEFINITIONS SHEET FOR DETAILS (maternity-and-breastfeeding, 8 rows): Footnote or note text in the maternity file; not a provider or an atlas area.
+- 2 BLANK CELLS MEAN THAT DATA DO NOT MEET VALIDATION CRITERIA SEE DEFINITIONS SHEET FOR DETAILS (maternity-and-breastfeeding, 8 rows): Footnote or note text in the maternity file; not a provider or an atlas area.
+- 1 AN ESTIMATE OF THE NUMBER OF WOMEN WHO DELIVERED AND WOULD HAVE BEEN DUE THE 12 WEEK 6 DAY ASSESSMENT IN THE REPORTING QUARTER (maternity-and-breastfeeding, 4 rows): Footnote or note text in the maternity file; not a provider or an atlas area.
+- 3 SHADED CELLS MEAN THAT PERCENTAGE OF MOTHERS WHOSE BREASTFEEDING STATUS WAS RECORDED FALLS SHORT OF DATA QUALITY STANDARD OF 95 (maternity-and-breastfeeding, 4 rows): Footnote or note text in the maternity file; not a provider or an atlas area.
+- SEE DATA QUALITY NOTE FOR EXPLANATION (maternity-and-breastfeeding, 4 rows): Footnote or note text in the maternity file; not a provider or an atlas area.
+- RE ANALYSED FOR COMPARISON WITH 2011 12 (pat-exp, 3 rows): Column note in the PAT-EXP file; not a provider or an atlas area.
+- UNSUITABLE FOR COMPARISON WITH 2011 12 (pat-exp, 3 rows): Column note in the PAT-EXP file; not a provider or an atlas area.
+- 3 ENGLAND ACTUALS AND PERCENTAGES ARE CALCULATED INCLUDING THE DATA FROM THOSE CCGS WHO HAVE FAILED THE VALIDATION CRITERIA (maternity-and-breastfeeding, 2 rows): Footnote or note text in the maternity file; not a provider or an atlas area.
+- 3 NUMBER OF WOMEN SEEN AFTER 12 WEEKS AND 6 DAYS OF PREGNANCY IS DEFINED AS NUMBER OF WOMEN SEEN ANY TIME DURING PREGNANCY MINUS NUMBER OF WOMEN SEEN BY 12 WEEKS AND 6 DAYS OF PREGNANCY (maternity-and-breastfeeding, 2 rows): Footnote or note text in the maternity file; not a provider or an atlas area.
+- 4 AREA TEAM AND ENGLAND ACTUALS AND PERCENTAGES ARE CALCULATED INCLUDING THE DATA FROM THOSE CCGS WHO HAVE FAILED THE VALIDATION CRITERIA (maternity-and-breastfeeding, 2 rows): Footnote or note text in the maternity file; not a provider or an atlas area.
+- 4 CONFIDENCE INTERVALS NOT APPLICABLE FOR VALUES OVER 100 (maternity-and-breastfeeding, 2 rows): Footnote or note text in the maternity file; not a provider or an atlas area.
+- 4 DATA FOR MATERNITIES BETWEEN 1 5 HAS BEEN SUPPRESSED AND REPLACED WITH IN THE DATA COLUMNS (maternity-and-breastfeeding, 2 rows): Footnote or note text in the maternity file; not a provider or an atlas area.
+- 4 NUMBER OF WOMEN SEEN AFTER 12 WEEKS AND 6 DAYS OF PREGNANCY IS DEFINED AS NUMBER OF WOMEN SEEN ANY TIME DURING PREGNANCY MINUS NUMBER OF WOMEN SEEN BY 12 WEEKS AND 6 DAYS OF PREGNANCY (maternity-and-breastfeeding, 2 rows): Footnote or note text in the maternity file; not a provider or an atlas area.
+- 6 DATA BETWEEN 1 5 HAS BEEN SUPPRESSED AND REPLACED WITH IN THE DATA COLUMNS (maternity-and-breastfeeding, 2 rows): Footnote or note text in the maternity file; not a provider or an atlas area.
+- 5 DATA BETWEEN 1 5 HAS BEEN SUPPRESSED AND REPLACED WITH IN THE DATA COLUMNS (maternity-and-breastfeeding, 1 rows): Footnote or note text in the maternity file; not a provider or an atlas area.
+- 5 DATA FOR MATERNITIES BETWEEN 1 5 HAS BEEN SUPPRESSED AND REPLACED WITH IN THE DATA COLUMNS (maternity-and-breastfeeding, 1 rows): Footnote or note text in the maternity file; not a provider or an atlas area.
+- 10 (pat-exp, 1 rows): Numeric row label in the PAT-EXP file; not a provider or an atlas area.
+- 11 (pat-exp, 1 rows): Numeric row label in the PAT-EXP file; not a provider or an atlas area.
+- 12 (pat-exp, 1 rows): Numeric row label in the PAT-EXP file; not a provider or an atlas area.
+- 13 (pat-exp, 1 rows): Numeric row label in the PAT-EXP file; not a provider or an atlas area.
+- 14 (pat-exp, 1 rows): Numeric row label in the PAT-EXP file; not a provider or an atlas area.
+- 15 (pat-exp, 1 rows): Numeric row label in the PAT-EXP file; not a provider or an atlas area.
+- 16 (pat-exp, 1 rows): Numeric row label in the PAT-EXP file; not a provider or an atlas area.
+- 17 (pat-exp, 1 rows): Numeric row label in the PAT-EXP file; not a provider or an atlas area.
+- 18 (pat-exp, 1 rows): Numeric row label in the PAT-EXP file; not a provider or an atlas area.
+- 19 (pat-exp, 1 rows): Numeric row label in the PAT-EXP file; not a provider or an atlas area.
+- 2 (pat-exp, 1 rows): Numeric row label in the PAT-EXP file; not a provider or an atlas area.
+- 20 (pat-exp, 1 rows): Numeric row label in the PAT-EXP file; not a provider or an atlas area.
+- 21 (pat-exp, 1 rows): Numeric row label in the PAT-EXP file; not a provider or an atlas area.
+- 22 (pat-exp, 1 rows): Numeric row label in the PAT-EXP file; not a provider or an atlas area.
+- 23 (pat-exp, 1 rows): Numeric row label in the PAT-EXP file; not a provider or an atlas area.
+- 24 (pat-exp, 1 rows): Numeric row label in the PAT-EXP file; not a provider or an atlas area.
+- 3 (pat-exp, 1 rows): Numeric row label in the PAT-EXP file; not a provider or an atlas area.
+- 4 (pat-exp, 1 rows): Numeric row label in the PAT-EXP file; not a provider or an atlas area.
+- 5 (pat-exp, 1 rows): Numeric row label in the PAT-EXP file; not a provider or an atlas area.
+- 6 (pat-exp, 1 rows): Numeric row label in the PAT-EXP file; not a provider or an atlas area.
+- 7 (pat-exp, 1 rows): Numeric row label in the PAT-EXP file; not a provider or an atlas area.
+- 8 (pat-exp, 1 rows): Numeric row label in the PAT-EXP file; not a provider or an atlas area.
+- 9 (pat-exp, 1 rows): Numeric row label in the PAT-EXP file; not a provider or an atlas area.
 
 ## Notes
 
 - CSV row files were not written (--no-csv); this run wrote the report and state only.
 - Areas read from the JSON index at /statistics/wp-json/.
+- Gap repair 2026-12-27: added hospital-activity from its monthly web files, matched ICB and region names, and recorded excluded labels and footnotes. All other area counts come from the 26 December run and were rechecked unchanged.
+- Place names matched: 60 unique published ICB and region names were mapped (64 area entries) to an active ICB or NHS England region; 39 excluded labels and footnotes were kept out of the unmatched count.

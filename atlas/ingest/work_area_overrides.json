@@ -15,5 +15,34 @@
     "https://www.england.nhs.uk/statistics/statistical-work-areas/diagnostic-imaging-dataset/",
     "https://www.england.nhs.uk/statistics/statistical-work-areas/patient-safety/"
   ],
-  "areas": {}
+  "areas": {
+    "child-immunisation": {
+      "reason": "Childhood vaccination coverage is published by the UK Health Security Agency (COVER) and NHS Digital on other sites. This work-area page links to those publications; it does not link to a data file."
+    },
+    "combined-performance-summary": {
+      "reason": "The Combined Performance Summary was decommissioned in March 2020 (final publication 13 February 2020). The page links to PDF summaries and the separate work areas, not to a data file."
+    },
+    "covid-19-vaccinations-archive-publications": {
+      "reason": "Archive index page. It links only to a reference document; the historical vaccination files are not linked from this page."
+    },
+    "dental-commissioning": {
+      "reason": "The DC01 dental commissioning collection stopped after March 2020. The page links to the publication archive and to NHS Digital dental statistics, not to a data file."
+    },
+    "marthas-rule": {
+      "reason": "Martha’s Rule is published as management information in HTML tables on monthly pages. No CSV or XLSX file is linked, and the tables are not provider-level rows."
+    },
+    "patient-surveys": {
+      "reason": "Survey results are published by partner sites such as CQC, nhssurveys, the GP Patient Survey and NHS Staff Survey. The work-area pages link to those sites, not to data files."
+    },
+    "proms": {
+      "reason": "PROMs data are published through the NHS Digital PROMs data tool page. This work-area page links to that page and to PDF methods papers, not to a data file."
+    },
+    "screening": {
+      "reason": "Screening data are published by NHS England, DHSC and NHS Digital on other pages and dashboards. This work-area page links to those publications, not to a data file."
+    },
+    "hospital-activity": {
+      "file_pattern": "^MAR_(Comm|Prov)-Web-file-",
+      "$comment": "Monthly web files hold the latest provider and commissioner activity. Annual ZIP archives carry a publication month in the file name, so they would otherwise look newer than the last monthly collection."
+    }
+  }
 }

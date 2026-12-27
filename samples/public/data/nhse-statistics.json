@@ -13,28 +13,31 @@
  },
  "totals": {
   "areas": 63,
-  "ok": 54,
+  "ok": 55,
   "failed": 0,
-  "empty": 9,
+  "empty": 8,
   "skipped": 0,
-  "files_fetched": 171,
+  "files_fetched": 173,
   "files_cached": 0,
   "files_skipped": 0,
-  "rows_in": 558652,
-  "rows_out": 10403538,
-  "metrics": 306768,
-  "unmatched": 103
+  "rows_in": 559168,
+  "rows_out": 10410720,
+  "metrics": 307146,
+  "unmatched": 0,
+  "excluded_names": 39
  },
  "failed": [],
  "changes": {
-  "new_files": 18,
-  "new_periods": 1,
+  "new_files": 20,
+  "new_periods": 2,
   "changed_values": 1234,
   "areas_missing": []
  },
  "notes": [
   "CSV row files were not written (--no-csv); this run wrote the report and state only.",
-  "Areas read from the JSON index at /statistics/wp-json/."
+  "Areas read from the JSON index at /statistics/wp-json/.",
+  "Gap repair 2026-12-27: added hospital-activity from its monthly web files, matched ICB and region names, and recorded excluded labels and footnotes. All other area counts come from the 26 December run and were rechecked unchanged.",
+  "Place names matched: 60 unique published ICB and region names were mapped (64 area entries) to an active ICB or NHS England region; 39 excluded labels and footnotes were kept out of the unmatched count."
  ],
  "areas": [
   {
@@ -928,21 +931,26 @@
    "slug": "hospital-activity",
    "name": "(Discontinued) Hospital Activity",
    "url": "https://www.england.nhs.uk/statistics/statistical-work-areas/hospital-activity/",
-   "status": "empty",
+   "status": "ok",
    "error": null,
-   "period": null,
-   "period_kind": null,
-   "period_start": null,
-   "period_end": null,
-   "files": 0,
-   "rows_in": 0,
-   "rows_out": 0,
-   "metrics": 0,
-   "notes": [
-    "No CSV, XLSX, XLS, ODS or ZIP file was linked from the area pages. A table printed only in the page body is not read.",
-    "no data files for the latest period"
-   ],
-   "latest_file": null
+   "period": "May 2020",
+   "period_kind": "month",
+   "period_start": "2020-05-01",
+   "period_end": "2020-05-31",
+   "files": 2,
+   "rows_in": 516,
+   "rows_out": 7182,
+   "metrics": 378,
+   "notes": [],
+   "latest_file": {
+    "file_name": "MAR_Prov-Web-file-May-20-qQ0K3.xls",
+    "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2020/07/MAR_Prov-Web-file-May-20-qQ0K3.xls",
+    "format": "xls",
+    "bytes": 173568,
+    "sha256": "a14bbbe4c34702ce1b87337d18003e5119eb4baeeda8df3ee73727bb01e7fdbc",
+    "fetched_at": "2026-12-27T17:19:56+00:00",
+    "from_cache": false
+   }
   },
   {
    "slug": "integrated-performance-measures-monitoring",
@@ -1619,522 +1627,245 @@
   }
  ],
  "unmatched": {
-  "count": 103,
+  "count": 0,
+  "names": []
+ },
+ "excluded": {
+  "count": 39,
   "names": [
    {
     "area": "maternity-and-breastfeeding",
     "name": "1 RED CELLS MEAN THAT THE NUMBER OF MATERNITIES DOES NOT MEET VALIDATION CRITERIA SEE DEFINITIONS SHEET FOR DETAILS",
-    "rows": 8
+    "rows": 8,
+    "reason": "Footnote or note text in the maternity file; not a provider or an atlas area."
    },
    {
     "area": "maternity-and-breastfeeding",
     "name": "2 BLANK CELLS MEAN THAT DATA DO NOT MEET VALIDATION CRITERIA SEE DEFINITIONS SHEET FOR DETAILS",
-    "rows": 8
-   },
-   {
-    "area": "community-health-services-waiting-lists",
-    "name": "BIRMINGHAM AND SOLIHULL",
-    "rows": 7
-   },
-   {
-    "area": "community-health-services-waiting-lists",
-    "name": "BLACK COUNTRY",
-    "rows": 7
-   },
-   {
-    "area": "community-health-services-waiting-lists",
-    "name": "BRISTOL NORTH SOMERSET AND SOUTH GLOUCESTERSHIRE",
-    "rows": 7
-   },
-   {
-    "area": "community-health-services-waiting-lists",
-    "name": "CENTRAL EAST",
-    "rows": 7
-   },
-   {
-    "area": "community-health-services-waiting-lists",
-    "name": "CHESHIRE AND MERSEYSIDE",
-    "rows": 7
-   },
-   {
-    "area": "community-health-services-waiting-lists",
-    "name": "CORNWALL AND THE ISLES OF SCILLY",
-    "rows": 7
-   },
-   {
-    "area": "community-health-services-waiting-lists",
-    "name": "COVENTRY AND WARWICKSHIRE",
-    "rows": 7
-   },
-   {
-    "area": "community-health-services-waiting-lists",
-    "name": "DEVON",
-    "rows": 7
-   },
-   {
-    "area": "community-health-services-waiting-lists",
-    "name": "DORSET",
-    "rows": 7
-   },
-   {
-    "area": "community-health-services-waiting-lists",
-    "name": "ESSEX",
-    "rows": 7
-   },
-   {
-    "area": "community-health-services-waiting-lists",
-    "name": "GLOUCESTERSHIRE",
-    "rows": 7
-   },
-   {
-    "area": "community-health-services-waiting-lists",
-    "name": "GREATER MANCHESTER",
-    "rows": 7
-   },
-   {
-    "area": "community-health-services-waiting-lists",
-    "name": "HAMPSHIRE AND ISLE OF WIGHT",
-    "rows": 7
-   },
-   {
-    "area": "community-health-services-waiting-lists",
-    "name": "HEREFORDSHIRE AND WORCESTERSHIRE",
-    "rows": 7
-   },
-   {
-    "area": "community-health-services-waiting-lists",
-    "name": "KENT AND MEDWAY",
-    "rows": 7
-   },
-   {
-    "area": "community-health-services-waiting-lists",
-    "name": "LEICESTER LEICESTERSHIRE AND RUTLAND",
-    "rows": 7
-   },
-   {
-    "area": "community-health-services-waiting-lists",
-    "name": "LINCOLNSHIRE",
-    "rows": 7
-   },
-   {
-    "area": "community-health-services-waiting-lists",
-    "name": "MIDLANDS",
-    "rows": 7
-   },
-   {
-    "area": "community-health-services-waiting-lists",
-    "name": "NORTH EAST AND NORTH CUMBRIA",
-    "rows": 7
-   },
-   {
-    "area": "community-health-services-waiting-lists",
-    "name": "NORTH WEST",
-    "rows": 7
-   },
-   {
-    "area": "community-health-services-waiting-lists",
-    "name": "NORTHAMPTONSHIRE",
-    "rows": 7
-   },
-   {
-    "area": "community-health-services-waiting-lists",
-    "name": "NOTTINGHAM AND NOTTINGHAMSHIRE",
-    "rows": 7
-   },
-   {
-    "area": "community-health-services-waiting-lists",
-    "name": "SHROPSHIRE TELFORD AND WREKIN",
-    "rows": 7
-   },
-   {
-    "area": "community-health-services-waiting-lists",
-    "name": "SOUTH EAST",
-    "rows": 7
-   },
-   {
-    "area": "community-health-services-waiting-lists",
-    "name": "SOUTH WEST",
-    "rows": 7
-   },
-   {
-    "area": "community-health-services-waiting-lists",
-    "name": "SOUTH WEST LONDON",
-    "rows": 7
-   },
-   {
-    "area": "community-health-services-waiting-lists",
-    "name": "SOUTH YORKSHIRE",
-    "rows": 7
-   },
-   {
-    "area": "community-health-services-waiting-lists",
-    "name": "STAFFORDSHIRE AND STOKE ON TRENT",
-    "rows": 7
-   },
-   {
-    "area": "community-health-services-waiting-lists",
-    "name": "SURREY AND SUSSEX",
-    "rows": 7
-   },
-   {
-    "area": "community-health-services-waiting-lists",
-    "name": "THAMES VALLEY",
-    "rows": 7
-   },
-   {
-    "area": "community-health-services-waiting-lists",
-    "name": "WEST AND NORTH LONDON",
-    "rows": 7
-   },
-   {
-    "area": "community-health-services-waiting-lists",
-    "name": "WEST YORKSHIRE",
-    "rows": 7
+    "rows": 8,
+    "reason": "Footnote or note text in the maternity file; not a provider or an atlas area."
    },
    {
     "area": "maternity-and-breastfeeding",
     "name": "1 AN ESTIMATE OF THE NUMBER OF WOMEN WHO DELIVERED AND WOULD HAVE BEEN DUE THE 12 WEEK 6 DAY ASSESSMENT IN THE REPORTING QUARTER",
-    "rows": 4
+    "rows": 4,
+    "reason": "Footnote or note text in the maternity file; not a provider or an atlas area."
    },
    {
     "area": "maternity-and-breastfeeding",
     "name": "3 SHADED CELLS MEAN THAT PERCENTAGE OF MOTHERS WHOSE BREASTFEEDING STATUS WAS RECORDED FALLS SHORT OF DATA QUALITY STANDARD OF 95",
-    "rows": 4
+    "rows": 4,
+    "reason": "Footnote or note text in the maternity file; not a provider or an atlas area."
    },
    {
     "area": "maternity-and-breastfeeding",
     "name": "SEE DATA QUALITY NOTE FOR EXPLANATION",
-    "rows": 4
+    "rows": 4,
+    "reason": "Footnote or note text in the maternity file; not a provider or an atlas area."
    },
    {
     "area": "pat-exp",
     "name": "RE ANALYSED FOR COMPARISON WITH 2011 12",
-    "rows": 3
+    "rows": 3,
+    "reason": "Column note in the PAT-EXP file; not a provider or an atlas area."
    },
    {
     "area": "pat-exp",
     "name": "UNSUITABLE FOR COMPARISON WITH 2011 12",
-    "rows": 3
-   },
-   {
-    "area": "covid-19-hospital-activity",
-    "name": "MIDLANDS",
-    "rows": 2
-   },
-   {
-    "area": "covid-19-hospital-activity",
-    "name": "NORTH WEST",
-    "rows": 2
-   },
-   {
-    "area": "covid-19-hospital-activity",
-    "name": "SOUTH EAST",
-    "rows": 2
-   },
-   {
-    "area": "covid-19-hospital-activity",
-    "name": "SOUTH WEST",
-    "rows": 2
+    "rows": 3,
+    "reason": "Column note in the PAT-EXP file; not a provider or an atlas area."
    },
    {
     "area": "maternity-and-breastfeeding",
     "name": "3 ENGLAND ACTUALS AND PERCENTAGES ARE CALCULATED INCLUDING THE DATA FROM THOSE CCGS WHO HAVE FAILED THE VALIDATION CRITERIA",
-    "rows": 2
+    "rows": 2,
+    "reason": "Footnote or note text in the maternity file; not a provider or an atlas area."
    },
    {
     "area": "maternity-and-breastfeeding",
     "name": "3 NUMBER OF WOMEN SEEN AFTER 12 WEEKS AND 6 DAYS OF PREGNANCY IS DEFINED AS NUMBER OF WOMEN SEEN ANY TIME DURING PREGNANCY MINUS NUMBER OF WOMEN SEEN BY 12 WEEKS AND 6 DAYS OF PREGNANCY",
-    "rows": 2
+    "rows": 2,
+    "reason": "Footnote or note text in the maternity file; not a provider or an atlas area."
    },
    {
     "area": "maternity-and-breastfeeding",
     "name": "4 AREA TEAM AND ENGLAND ACTUALS AND PERCENTAGES ARE CALCULATED INCLUDING THE DATA FROM THOSE CCGS WHO HAVE FAILED THE VALIDATION CRITERIA",
-    "rows": 2
+    "rows": 2,
+    "reason": "Footnote or note text in the maternity file; not a provider or an atlas area."
    },
    {
     "area": "maternity-and-breastfeeding",
     "name": "4 CONFIDENCE INTERVALS NOT APPLICABLE FOR VALUES OVER 100",
-    "rows": 2
+    "rows": 2,
+    "reason": "Footnote or note text in the maternity file; not a provider or an atlas area."
    },
    {
     "area": "maternity-and-breastfeeding",
     "name": "4 DATA FOR MATERNITIES BETWEEN 1 5 HAS BEEN SUPPRESSED AND REPLACED WITH IN THE DATA COLUMNS",
-    "rows": 2
+    "rows": 2,
+    "reason": "Footnote or note text in the maternity file; not a provider or an atlas area."
    },
    {
     "area": "maternity-and-breastfeeding",
     "name": "4 NUMBER OF WOMEN SEEN AFTER 12 WEEKS AND 6 DAYS OF PREGNANCY IS DEFINED AS NUMBER OF WOMEN SEEN ANY TIME DURING PREGNANCY MINUS NUMBER OF WOMEN SEEN BY 12 WEEKS AND 6 DAYS OF PREGNANCY",
-    "rows": 2
+    "rows": 2,
+    "reason": "Footnote or note text in the maternity file; not a provider or an atlas area."
    },
    {
     "area": "maternity-and-breastfeeding",
     "name": "6 DATA BETWEEN 1 5 HAS BEEN SUPPRESSED AND REPLACED WITH IN THE DATA COLUMNS",
-    "rows": 2
+    "rows": 2,
+    "reason": "Footnote or note text in the maternity file; not a provider or an atlas area."
    },
    {
     "area": "maternity-and-breastfeeding",
     "name": "5 DATA BETWEEN 1 5 HAS BEEN SUPPRESSED AND REPLACED WITH IN THE DATA COLUMNS",
-    "rows": 1
+    "rows": 1,
+    "reason": "Footnote or note text in the maternity file; not a provider or an atlas area."
    },
    {
     "area": "maternity-and-breastfeeding",
     "name": "5 DATA FOR MATERNITIES BETWEEN 1 5 HAS BEEN SUPPRESSED AND REPLACED WITH IN THE DATA COLUMNS",
-    "rows": 1
+    "rows": 1,
+    "reason": "Footnote or note text in the maternity file; not a provider or an atlas area."
    },
    {
     "area": "pat-exp",
     "name": "10",
-    "rows": 1
+    "rows": 1,
+    "reason": "Numeric row label in the PAT-EXP file; not a provider or an atlas area."
    },
    {
     "area": "pat-exp",
     "name": "11",
-    "rows": 1
+    "rows": 1,
+    "reason": "Numeric row label in the PAT-EXP file; not a provider or an atlas area."
    },
    {
     "area": "pat-exp",
     "name": "12",
-    "rows": 1
+    "rows": 1,
+    "reason": "Numeric row label in the PAT-EXP file; not a provider or an atlas area."
    },
    {
     "area": "pat-exp",
     "name": "13",
-    "rows": 1
+    "rows": 1,
+    "reason": "Numeric row label in the PAT-EXP file; not a provider or an atlas area."
    },
    {
     "area": "pat-exp",
     "name": "14",
-    "rows": 1
+    "rows": 1,
+    "reason": "Numeric row label in the PAT-EXP file; not a provider or an atlas area."
    },
    {
     "area": "pat-exp",
     "name": "15",
-    "rows": 1
+    "rows": 1,
+    "reason": "Numeric row label in the PAT-EXP file; not a provider or an atlas area."
    },
    {
     "area": "pat-exp",
     "name": "16",
-    "rows": 1
+    "rows": 1,
+    "reason": "Numeric row label in the PAT-EXP file; not a provider or an atlas area."
    },
    {
     "area": "pat-exp",
     "name": "17",
-    "rows": 1
+    "rows": 1,
+    "reason": "Numeric row label in the PAT-EXP file; not a provider or an atlas area."
    },
    {
     "area": "pat-exp",
     "name": "18",
-    "rows": 1
+    "rows": 1,
+    "reason": "Numeric row label in the PAT-EXP file; not a provider or an atlas area."
    },
    {
     "area": "pat-exp",
     "name": "19",
-    "rows": 1
+    "rows": 1,
+    "reason": "Numeric row label in the PAT-EXP file; not a provider or an atlas area."
    },
    {
     "area": "pat-exp",
     "name": "2",
-    "rows": 1
+    "rows": 1,
+    "reason": "Numeric row label in the PAT-EXP file; not a provider or an atlas area."
    },
    {
     "area": "pat-exp",
     "name": "20",
-    "rows": 1
+    "rows": 1,
+    "reason": "Numeric row label in the PAT-EXP file; not a provider or an atlas area."
    },
    {
     "area": "pat-exp",
     "name": "21",
-    "rows": 1
+    "rows": 1,
+    "reason": "Numeric row label in the PAT-EXP file; not a provider or an atlas area."
    },
    {
     "area": "pat-exp",
     "name": "22",
-    "rows": 1
+    "rows": 1,
+    "reason": "Numeric row label in the PAT-EXP file; not a provider or an atlas area."
    },
    {
     "area": "pat-exp",
     "name": "23",
-    "rows": 1
+    "rows": 1,
+    "reason": "Numeric row label in the PAT-EXP file; not a provider or an atlas area."
    },
    {
     "area": "pat-exp",
     "name": "24",
-    "rows": 1
+    "rows": 1,
+    "reason": "Numeric row label in the PAT-EXP file; not a provider or an atlas area."
    },
    {
     "area": "pat-exp",
     "name": "3",
-    "rows": 1
+    "rows": 1,
+    "reason": "Numeric row label in the PAT-EXP file; not a provider or an atlas area."
    },
    {
     "area": "pat-exp",
     "name": "4",
-    "rows": 1
+    "rows": 1,
+    "reason": "Numeric row label in the PAT-EXP file; not a provider or an atlas area."
    },
    {
     "area": "pat-exp",
     "name": "5",
-    "rows": 1
+    "rows": 1,
+    "reason": "Numeric row label in the PAT-EXP file; not a provider or an atlas area."
    },
    {
     "area": "pat-exp",
     "name": "6",
-    "rows": 1
+    "rows": 1,
+    "reason": "Numeric row label in the PAT-EXP file; not a provider or an atlas area."
    },
    {
     "area": "pat-exp",
     "name": "7",
-    "rows": 1
+    "rows": 1,
+    "reason": "Numeric row label in the PAT-EXP file; not a provider or an atlas area."
    },
    {
     "area": "pat-exp",
     "name": "8",
-    "rows": 1
+    "rows": 1,
+    "reason": "Numeric row label in the PAT-EXP file; not a provider or an atlas area."
    },
    {
     "area": "pat-exp",
     "name": "9",
-    "rows": 1
-   },
-   {
-    "area": "virtual-ward",
-    "name": "BATH AND NORTH EAST SOMERSET SWINDON AND WILTSHIRE INTEGRATED CARE BOARD",
-    "rows": 1
-   },
-   {
-    "area": "virtual-ward",
-    "name": "BLACK COUNTRY INTEGRATED CARE BOARD",
-    "rows": 1
-   },
-   {
-    "area": "virtual-ward",
-    "name": "BRISTOL NORTH SOMERSET AND SOUTH GLOUCESTERSHIRE INTEGRATED CARE BOARD",
-    "rows": 1
-   },
-   {
-    "area": "virtual-ward",
-    "name": "CENTRAL EAST INTEGRATED CARE BOARD",
-    "rows": 1
-   },
-   {
-    "area": "virtual-ward",
-    "name": "CHESHIRE AND MERSEYSIDE INTEGRATED CARE BOARD",
-    "rows": 1
-   },
-   {
-    "area": "virtual-ward",
-    "name": "CORNWALL AND THE ISLES OF SCILLY INTEGRATED CARE BOARD",
-    "rows": 1
-   },
-   {
-    "area": "virtual-ward",
-    "name": "DERBY AND DERBYSHIRE INTEGRATED CARE BOARD",
-    "rows": 1
-   },
-   {
-    "area": "virtual-ward",
-    "name": "DEVON INTEGRATED CARE BOARD",
-    "rows": 1
-   },
-   {
-    "area": "virtual-ward",
-    "name": "DORSET INTEGRATED CARE BOARD",
-    "rows": 1
-   },
-   {
-    "area": "virtual-ward",
-    "name": "ESSEX INTEGRATED CARE BOARD",
-    "rows": 1
-   },
-   {
-    "area": "virtual-ward",
-    "name": "GLOUCESTERSHIRE INTEGRATED CARE BOARD",
-    "rows": 1
-   },
-   {
-    "area": "virtual-ward",
-    "name": "GREATER MANCHESTER INTEGRATED CARE BOARD",
-    "rows": 1
-   },
-   {
-    "area": "virtual-ward",
-    "name": "HAMPSHIRE AND ISLE OF WIGHT INTEGRATED CARE BOARD",
-    "rows": 1
-   },
-   {
-    "area": "virtual-ward",
-    "name": "HUMBER AND NORTH YORKSHIRE INTEGRATED CARE BOARD",
-    "rows": 1
-   },
-   {
-    "area": "virtual-ward",
-    "name": "KENT AND MEDWAY INTEGRATED CARE BOARD",
-    "rows": 1
-   },
-   {
-    "area": "virtual-ward",
-    "name": "LANCASHIRE AND SOUTH CUMBRIA INTEGRATED CARE BOARD",
-    "rows": 1
-   },
-   {
-    "area": "virtual-ward",
-    "name": "LINCOLNSHIRE INTEGRATED CARE BOARD",
-    "rows": 1
-   },
-   {
-    "area": "virtual-ward",
-    "name": "NORTH EAST AND NORTH CUMBRIA INTEGRATED CARE BOARD",
-    "rows": 1
-   },
-   {
-    "area": "virtual-ward",
-    "name": "NORTH EAST LONDON INTEGRATED CARE BOARD",
-    "rows": 1
-   },
-   {
-    "area": "virtual-ward",
-    "name": "NORTHAMPTONSHIRE INTEGRATED CARE BOARD",
-    "rows": 1
-   },
-   {
-    "area": "virtual-ward",
-    "name": "SHROPSHIRE TELFORD AND WREKIN INTEGRATED CARE BOARD",
-    "rows": 1
-   },
-   {
-    "area": "virtual-ward",
-    "name": "SOUTH WEST LONDON INTEGRATED CARE BOARD",
-    "rows": 1
-   },
-   {
-    "area": "virtual-ward",
-    "name": "SOUTH YORKSHIRE INTEGRATED CARE BOARD",
-    "rows": 1
-   },
-   {
-    "area": "virtual-ward",
-    "name": "STAFFORDSHIRE AND STOKE ON TRENT INTEGRATED CARE BOARD",
-    "rows": 1
-   },
-   {
-    "area": "virtual-ward",
-    "name": "SURREY AND SUSSEX INTEGRATED CARE BOARD",
-    "rows": 1
-   },
-   {
-    "area": "virtual-ward",
-    "name": "THAMES VALLEY INTEGRATED CARE BOARD",
-    "rows": 1
-   },
-   {
-    "area": "virtual-ward",
-    "name": "WEST AND NORTH LONDON INTEGRATED CARE BOARD",
-    "rows": 1
-   },
-   {
-    "area": "virtual-ward",
-    "name": "WEST YORKSHIRE INTEGRATED CARE BOARD",
-    "rows": 1
+    "rows": 1,
+    "reason": "Numeric row label in the PAT-EXP file; not a provider or an atlas area."
    }
   ]
  },
