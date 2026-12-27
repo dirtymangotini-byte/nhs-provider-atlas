@@ -27,16 +27,16 @@ ROOT = Path(__file__).resolve().parents[2]
 
 PINNED = {
     "repository": "dirtymangotini-byte/nhs-public-data",
-    "commit": "d9bb784b2d08ab4bc8254165de07a6515b7aa1c0",
+    "commit": "f6e0212949b5337a15755b53893de4bfc10580a2",
     "release_tag": "month-2026-12",
     "month": "2026-12",
     "monthly_index_url": "https://github.com/dirtymangotini-byte/nhs-public-data/releases/download/month-2026-12/monthly_index.json",
-    "monthly_index_sha256": "7a5c3606e4e6a710d1829ebec08fe69d88295cc56f9bcc98277fb692fc7fc68d",
-    "manifest_sha256": "6cff3447d7499e46e3f8c5b5ce32cabe0c329f18bf820a7ee2071c62fe68d773",
-    "report_sha256": "2412f45a32405b81c8e0417c6e8f08d33fd649dea1e8e2beb0a238182d0b3766",
-    "storage_index_sha256": "4c704bbe4da53b077ac59f4daa8044e8106577e940035c806e29f7b94d24ac96",
+    "monthly_index_sha256": "ff923970567ca25e77d360f51737fe971dccc64ace5a3b507b676cf485e83ae8",
+    "manifest_sha256": "d0030b29e19e80ef13b438c171c0cbe17e350c762198ecc9933e9fcaebc4f23e",
+    "report_sha256": "a4cc1023a851761e991e28d34543c8c77672d17b610712672ca6e47b23a39bd6",
+    "storage_index_sha256": "209f846ff92c38c7a01f0bffd8fc749e3b2129b1659cfe9df6c3175384f64b9d",
     "manifest_run_date": "2026-12-26T13:34:19Z",
-    "datasets": 5914,
+    "datasets": 5866,
     "rows": 5361338261,
     "dataset_files": 10959,
     "dataset_bytes": 15019543272,
@@ -229,7 +229,7 @@ def validate_monthly_index(index: dict[str, Any]) -> None:
         raise ValueError("monthly_index manifest checksum differs from the pinned manifest checksum")
     totals = index.get("totals") or {}
     expected = {
-        "content_bytes": 63341158948,
+        "content_bytes": 63269323764,
         "content_assets": 206,
         "assets_including_index": 207,
         "metadata_files": 5,
@@ -1473,6 +1473,20 @@ def read_snapshot_counts(cache_dir: Path) -> dict[str, Any]:
     return {"files": len(files), "rows": rows, "missing_in_cache": len(missing), "listed": len(manifest.get("dataset_files") or [])}
 
 
+def effective_dataset_status(dataset: dict[str, Any]) -> str:
+    """Return the dataset status used by the site and integrity checks.
+
+    The pipeline can mark a zero-row dataset as ok while its report counts it
+    as not ok. Treat an ok dataset with zero rows as empty so the site and
+    report agree without changing any row or file totals.
+    """
+    status = str(dataset.get("status") or "ok")
+    rows = int(dataset.get("rows") or 0)
+    if status == "ok" and rows == 0:
+        return "empty"
+    return status
+
+
 def build_catalogue(
     manifest: dict[str, Any],
     report: dict[str, Any],
@@ -1511,8 +1525,8 @@ def build_catalogue(
             footnote = None
             can_be_trust_metric = False
             table_key = None
-        status = str(ds.get("status") or "ok")
         rows = int(ds.get("rows") or 0)
+        status = effective_dataset_status(ds)
         if status != "ok" or rows == 0:
             classification_label = "No rows held in release"
             base_reason = str(reason or ds.get("note") or f"Release status: {status}.").strip()
@@ -1797,7 +1811,7 @@ def build_full_release(
             "note": f"{int(top.get('count') or 0):,} cells were blank, markers or non-numeric and stay missing; they are not shown as zero or invented.",
             "url": None,
         })
-    status_counts = Counter(str(d.get("status") or "ok") for d in manifest.get("datasets") or [])
+    status_counts = Counter(effective_dataset_status(d) for d in manifest.get("datasets") or [])
     gaps.append({
         "kind": "datasets-not-ok", "source": "all", "source_label": "All sources",
         "area": None, "dataset": None, "period": None, "status": "gap",

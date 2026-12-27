@@ -46,7 +46,7 @@ def test_monthly_index_pin_and_release_verification(tmp_path: Path) -> None:
             {"name": "manifest.json", "sha256": FR.PINNED["manifest_sha256"]},
         ],
         "totals": {
-            "content_bytes": 63341158948,
+            "content_bytes": 63269323764,
             "content_assets": 206,
             "assets_including_index": 207,
             "metadata_files": 5,
@@ -311,16 +311,11 @@ def test_committed_full_release_is_complete_and_labelled() -> None:
 
     datasets = overview["datasets"]
     assert len(datasets) == FR.PINNED["datasets"]
-    # The pipeline's per-dataset history sums exceed its manifest headline by
-    # 654,213,996 rows (6,015,552,257 vs 5,361,338,261). That is a pipeline data
-    # issue tracked separately; the atlas does not alter the published dataset rows.
-    assert sum(int(d["rows"]) for d in datasets) == 6_015_552_257
+    assert sum(int(d["rows"]) for d in datasets) == FR.PINNED["rows"]
     assert sum(overview["catalogue_index"]["classification_counts"].values()) == FR.PINNED["datasets"]
     assert overview["totals"]["datasets"] == FR.PINNED["datasets"]
     assert len(overview["sources"]) == 12
-    # Source rows add up the pipeline's published per-dataset totals (6,015,552,257),
-    # not the manifest headline; the separate verified totals check stays strict.
-    assert sum(s["rows"] for s in overview["sources"]) == 6_015_552_257
+    assert sum(s["rows"] for s in overview["sources"]) == FR.PINNED["rows"]
     assert sum(s["datasets"] for s in overview["sources"]) == FR.PINNED["datasets"]
 
     # Every dataset has source links where the release publishes them, period/status and a classification.

@@ -40,6 +40,13 @@ def _int(value: Any) -> int:
         return 0
 
 
+def _dataset_status(item: dict[str, Any]) -> str:
+    status = str(item.get("status") or "")
+    if status == "ok" and _int(item.get("rows")) == 0:
+        return "empty"
+    return status
+
+
 def _report_source(report: dict[str, Any], key: str) -> dict[str, Any] | None:
     for item in report.get("sources") or []:
         if isinstance(item, dict) and item.get("source") == key:
@@ -93,7 +100,7 @@ def check_release_integrity(
         fail("manifest.json has no datasets list")
 
     file_statuses = Counter(str(item.get("status") or "") for item in report_files if isinstance(item, dict))
-    dataset_statuses = Counter(str(item.get("status") or "") for item in manifest_datasets if isinstance(item, dict))
+    dataset_statuses = Counter(_dataset_status(item) for item in manifest_datasets if isinstance(item, dict))
 
     # Report summary against the report's own source and file lists.
     if summary.get("sources_total") is not None:

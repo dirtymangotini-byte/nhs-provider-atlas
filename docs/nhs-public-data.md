@@ -6,24 +6,28 @@ tidy Parquet layer, a raw layer and a manifest. This repository takes that data
 and presents it on the static site.
 
 The atlas loader now reads the full pinned **month-2026-12** release directly:
-commit `d9bb784b2d08ab4bc8254165de07a6515b7aa1c0`, manifest run
+commit `f6e0212949b5337a15755b53893de4bfc10580a2`, manifest run
 `2026-12-26T13:34:19Z`. The published manifest has **5,361,338,261 rows** across
-**5,914 datasets**, **12 sources** and **10,959 distinct Parquet files**
+**5,866 datasets**, **12 sources** and **10,959 distinct Parquet files**
 (15,019,543,272 tidy bytes; 63.3 GB of release assets across 207 assets, release
 updated `2026-12-27T04:16:19Z`). The monthly index, manifest and all 28 bigfile
 tidy archives are SHA-256 verified. The snapshot has 2,054 Parquet files and
 925,255,315 rows; the bigfile tidy archives have 8,905 distinct files and
 4,436,082,946 rows. The full release holds **5,361,338,261 rows across 10,959
-files**. The pipeline fixed the repeated `en-output-html` entries and restored
-106 real files in chunk archives, so the manifest lists each distinct path once
-and the strict file and row checks agree with the published headline. Bigfile
-members are identified by `(archive, member)` in `bigfiles_storage.json`, not by
-member name alone: chunk archives can reuse names such as `part-000.parquet`
-for different files, while a full archive can also hold unindexed physical
-copies of a chunk's members.
+files**. The pipeline fixed the repeated `en-output-html` entries, restored 106 real files
+in chunk archives and removed 48 duplicate dataset entries, so the manifest
+lists each distinct path once and its per-dataset row sum is 5,361,338,261. The
+strict file and row checks agree with the published headline. Bigfile members are
+identified by `(archive, member)` in `bigfiles_storage.json`, not by member name
+alone: chunk archives can reuse names such as `part-000.parquet` for different
+files, while a full archive can also hold unindexed physical copies of a chunk's
+members. One dataset (`BasicCompanyData-2026-12-18-part4_7`) is marked `ok` with
+0 rows in the manifest while the pipeline report counts it not ok; the atlas
+counts a zero-row `ok` dataset as empty so site status counts match the report,
+without changing any row or file total.
 
 Every dataset is catalogued, including non-provider data and datasets with no
-tidy rows (statuses: 4,190 ok, 1,576 empty, 146 failed, 2 skipped oversize).
+tidy rows (statuses: 4,141 ok, 1,577 empty, 146 failed, 2 skipped oversize).
 Thirty provider-level tables have per-trust extracts loaded one trust at a time
 from `providers/<CODE>.json`; metric labels, parsing rules and source footnotes
 are in `tables/<key>.json`. The 63.3 GB release is never sent to the browser.
@@ -48,7 +52,7 @@ python -m atlas.ingest.nhs_public_data \
 ```
 
 `--full-release` verifies the pinned `monthly_index.json` (SHA-256
-`7a5c3606…`), downloads or reuses the release metadata and snapshot archives,
+`ff923970…`), downloads or reuses the release metadata and snapshot archives,
 verifies every bigfile tidy archive against the index (streamed, counted and
 removed), then builds the full catalogue, `release.json`, `tables/` and
 `providers/`. The full loader rules and reasons are in
@@ -64,7 +68,7 @@ What the older manifest-only path does:
 3. Downloads every Parquet file named in `dataset_files` to the cache and
    checks its size and SHA-256 against the manifest. A mismatch stops the run.
 4. Builds small typed JSON files in `samples/public/data/nhs-public/`:
-   - `overview.json`: the freshness strip, source totals, all 5,914 datasets and
+   - `overview.json`: the freshness strip, source totals, all 5,866 datasets and
      their last fetch date, the gaps, the report summary counts and the join
      results.
    - `ukhsa.json`: healthcare-associated infections, notifiable diseases,
@@ -87,7 +91,7 @@ verifies every cached file on each run, so a changed file is downloaded again.
 
 | Route | What it shows |
 | --- | --- |
-| `#/published` | Verified full-release totals, what the browser loads, per-trust provider extracts (table rule and source footnote shown), source totals, report limits, gaps, join results and the paginated catalogue of all 5,914 datasets with rows, periods, source links, classification and reason. |
+| `#/published` | Verified full-release totals, what the browser loads, per-trust provider extracts (table rule and source footnote shown), source totals, report limits, gaps, join results and the paginated catalogue of all 5,866 datasets with rows, periods, source links, classification and reason. |
 | `#/published/ukhsa` | UKHSA healthcare-associated infections by month and organism, notifiable diseases by region, and MenACWY, Td/IPV and HPV coverage by NHS England region. |
 | `#/published/fingertips` | OHID Fingertips Mortality Profile indicators for 153 local authorities and General Practice profile indicators for 42 ICBs. |
 | `#/published/ons` | ONS healthy life expectancy by area, older local authority life expectancy, weekly deaths by region and suicides. |
@@ -104,7 +108,7 @@ unchanged.
 
 | Source | Rows | Datasets | Parquet parts |
 | --- | ---: | ---: | ---: |
-| Facts and Dimensions: bigfiles | 5,090,296,942 | 180 | 8,905 |
+| Facts and Dimensions: bigfiles | 4,436,082,946 | 132 | 8,905 |
 | Facts and Dimensions: England | 525,731,445 | 2,699 | 1,112 |
 | Facts and Dimensions: open | 150,916,834 | 2,222 | 343 |
 | NHS Digital | 167,050,768 | 137 | 346 |
@@ -116,7 +120,7 @@ unchanged.
 | UKHSA | 260,000 | 10 | 10 |
 | CQC | 396,203 | 2 | 2 |
 | NHS Oversight Framework | 178,804 | 34 | 1 |
-| **Total** | **5,361,338,261** | **5,914** | **10,959** |
+| **Total** | **5,361,338,261** | **5,866** | **10,959** |
 
 ## Joins
 
@@ -238,7 +242,7 @@ them to main. No month is extrapolated or filled in.
   distinguishing row name. The atlas does not pick one, so it shows no avoidable
   mortality figure and says so.
 - **Not every table in every published area is shown yet.** The catalogue on
-  `#/published` lists all 5,914 datasets; the pages above show the main series
+  `#/published` lists all 5,866 datasets; the pages above show the main series
   from each source.
 
 ## NHS Oversight Framework published extract

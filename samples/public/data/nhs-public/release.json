@@ -4,13 +4,13 @@
  "pinned": {
   "repository": "dirtymangotini-byte/nhs-public-data",
   "repo_url": "https://github.com/dirtymangotini-byte/nhs-public-data",
-  "commit": "d9bb784b2d08ab4bc8254165de07a6515b7aa1c0",
+  "commit": "f6e0212949b5337a15755b53893de4bfc10580a2",
   "release": "month-2026-12",
   "release_url": "https://github.com/dirtymangotini-byte/nhs-public-data/releases/tag/month-2026-12",
   "month": "2026-12",
   "monthly_index_url": "https://github.com/dirtymangotini-byte/nhs-public-data/releases/download/month-2026-12/monthly_index.json",
-  "monthly_index_sha256": "7a5c3606e4e6a710d1829ebec08fe69d88295cc56f9bcc98277fb692fc7fc68d",
-  "manifest_sha256": "6cff3447d7499e46e3f8c5b5ce32cabe0c329f18bf820a7ee2071c62fe68d773",
+  "monthly_index_sha256": "ff923970567ca25e77d360f51737fe971dccc64ace5a3b507b676cf485e83ae8",
+  "manifest_sha256": "d0030b29e19e80ef13b438c171c0cbe17e350c762198ecc9933e9fcaebc4f23e",
   "manifest_run_date": "2026-12-26T13:34:19Z",
   "license": "MIT"
  },
@@ -19,7 +19,7 @@
   "version": 1,
   "run_date": "2026-12-26T13:34:19Z",
   "rows": 5361338261,
-  "datasets": 5914,
+  "datasets": 5866,
   "parquet_files": 10959,
   "dataset_bytes": 15019543272,
   "raw_files": 5605,
@@ -55,12 +55,12 @@
  },
  "monthly_index": {
   "path": "/workspace/chats/7b44ca72d1fd6c988875efe5/data/cache/npd-full/monthly_index.json",
-  "sha256": "7a5c3606e4e6a710d1829ebec08fe69d88295cc56f9bcc98277fb692fc7fc68d",
+  "sha256": "ff923970567ca25e77d360f51737fe971dccc64ace5a3b507b676cf485e83ae8",
   "assets": 206,
   "totals": {
    "assets_including_index": 207,
    "content_assets": 206,
-   "content_bytes": 63341158948,
+   "content_bytes": 63269323764,
    "metadata_files": 5,
    "snapshot_archives": 2,
    "snapshot_files": 11226,
@@ -70,7 +70,7 @@
  "browser_policy": {
   "browser_downloads_full_release": false,
   "what_browser_loads": "Overview and catalogue (metadata: rows, periods, source links, classification, rules) plus the provider index and one per-provider extract on demand. No raw Parquet, raw workbooks or big-file archive is shipped to the browser.",
-  "what_store_holds": "The atlas store holds every one of the 5,914 datasets in the catalogue; 30 provider-level tables have per-trust extracts built from all atlas-trust rows in the pinned release; non-provider rows remain counted in the catalogue and in the companion release.",
+  "what_store_holds": "The atlas store holds every one of the 5,866 datasets in the catalogue; 30 provider-level tables have per-trust extracts built from all atlas-trust rows in the pinned release; non-provider rows remain counted in the catalogue and in the companion release.",
   "note": "Pages load only indexes, aggregates and one per-provider extract at a time."
  }
 }

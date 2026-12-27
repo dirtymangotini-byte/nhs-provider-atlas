@@ -196,7 +196,7 @@ the ODS trust-site report; independent providers have none.
 
 **Search everything** (`#/search`) loads a compact static index only on that
 page and finds pages, all 202 trusts, curated and published measures, and the
-  5,914 catalogued datasets. It searches names and labels, not value figures, and
+  5,866 catalogued datasets. It searches names and labels, not value figures, and
 every result links to the page or trust that holds the figure and its source.
 
 ### Trust pages, standards and downloads
@@ -559,15 +559,16 @@ builds and deploys `web/dist` on push to `main`
 - **Published data comes from a separate pipeline.** The `nhs-public-data`
   repository publishes a monthly release. The loader now reads the full pinned
   `month-2026-12` release directly (commit
-  `d9bb784b2d08ab4bc8254165de07a6515b7aa1c0`, manifest run
+  `f6e0212949b5337a15755b53893de4bfc10580a2`, manifest run
   `2026-12-26T13:34:19Z`): the published manifest lists 5,361,338,261 rows across
-  5,914 datasets and 10,959 distinct Parquet files. The monthly index, manifest and
+  5,866 datasets and 10,959 distinct Parquet files. The monthly index, manifest and
   all 28 bigfile tidy archives are SHA-256 verified; 2,054 snapshot Parquet files
   hold 925,255,315 rows and 8,905 distinct bigfile Parquet files hold 4,436,082,946
   rows, so the full release holds **5,361,338,261 rows across 10,959 files**.
-  The manifest lists each distinct path once, so the distinct-file check and the
-  published headline agree. Bigfile members are counted through the storage
-  index, so same-named files in different archives are not skipped. Routes under `#/published`
+  The pipeline removed 48 duplicate dataset entries, so the manifest lists each
+  distinct path once and its per-dataset row sum matches the headline. Bigfile
+  members are counted through the storage index, so same-named files in different
+  archives are not skipped. Routes under `#/published`
   catalogue every dataset with rows, period, source link, classification,
   parsing rule and reason where it is not a trust metric. Thirty provider-level
   tables have per-trust extracts loaded one trust at a time: SHMI (including
