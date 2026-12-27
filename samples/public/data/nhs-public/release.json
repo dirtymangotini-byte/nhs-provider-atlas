@@ -54,7 +54,7 @@
   "note": "Snapshot tar members and all 28 bigfile tidy archives were SHA-256 verified against the pinned monthly_index. Bigfile archives are streamed, counted and removed, so the 63.3 GB release does not stay on the build disk. Distinct files hold 5,361,338,261 rows across 10,959 Parquet files, which matches the distinct manifest paths. The manifest lists each distinct Parquet path once; the distinct file count matches the published manifest headline."
  },
  "monthly_index": {
-  "path": "/workspace/chats/7b44ca72d1fd6c988875efe5/data/cache/npd-full/monthly_index.json",
+  "path": "/home/runner/work/nhs-provider-atlas/nhs-provider-atlas/data/cache/npd-full/monthly_index.json",
   "sha256": "a3f7dfc6c25ea665f2e720eb8aa9c3ed7499fe748481c2eff44e1db362f19154",
   "assets": 206,
   "totals": {
