@@ -559,7 +559,7 @@ builds and deploys `web/dist` on push to `main`
 - **Published data comes from a separate pipeline.** The `nhs-public-data`
   repository publishes a monthly release. The loader now reads the full pinned
   `month-2026-12` release directly (commit
-  `86c2922a1437d0e496a1de6ccd1edeb7b488e04c`, manifest run
+  `47ec89a60e8097b8d1bd048009a3564fe0db8fda`, manifest run
   `2026-12-26T13:34:19Z`): the published manifest lists 5,361,338,261 rows across
   5,866 datasets and 10,959 distinct Parquet files. The monthly index, manifest and
   all 28 bigfile tidy archives are SHA-256 verified; 2,054 snapshot Parquet files

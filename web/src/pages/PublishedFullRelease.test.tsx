@@ -70,7 +70,7 @@ const overview: NhsPublicOverview = {
     pinned: {
       repository: 'dirtymangotini-byte/nhs-public-data',
       repo_url: 'https://github.com/dirtymangotini-byte/nhs-public-data',
-      commit: '6113b946af9610e075561b58350759a09c48cce9',
+      commit: '36cf8898f966a74e5504a120687bc084dc5f1a22',
       release: 'month-2026-12',
       release_url: 'https://github.com/dirtymangotini-byte/nhs-public-data/releases/tag/month-2026-12',
       month: '2026-12',
@@ -274,7 +274,7 @@ describe('Published full release page', () => {
     expect(screen.getByText(/What this browser loads:/)).toBeVisible();
     expect(screen.getByText(/not downloaded/i)).toBeVisible();
     expect(screen.getAllByText(/month-2026-12/).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/6113b946af9610e075561b58350759a09c48cce9/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/36cf8898f966a74e5504a120687bc084dc5f1a22/).length).toBeGreaterThan(0);
   });
 
   it('loads one provider extract and one table rule on demand', async () => {

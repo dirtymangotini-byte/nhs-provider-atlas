@@ -6,7 +6,7 @@ tidy Parquet layer, a raw layer and a manifest. This repository takes that data
 and presents it on the static site.
 
 The atlas loader now reads the full pinned **month-2026-12** release directly:
-commit `86c2922a1437d0e496a1de6ccd1edeb7b488e04c`, manifest run
+commit `47ec89a60e8097b8d1bd048009a3564fe0db8fda`, manifest run
 `2026-12-26T13:34:19Z`. The published manifest has **5,361,338,261 rows** across
 **5,866 datasets**, **12 sources** and **10,959 distinct Parquet files**
 (15,019,543,272 tidy bytes; 63.3 GB of release assets across 207 assets, release

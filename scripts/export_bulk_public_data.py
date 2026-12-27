@@ -14,7 +14,7 @@ values for selected tables/sheets, filtered to atlas trust codes.  No figure, ra
 threshold or label is invented: labels either use the published measure name or
 explicitly say they are as published and unclear.
 
-The pinned source is nhs-public-data commit 6113b946af9610e075561b58350759a09c48cce9
+The pinned source is nhs-public-data commit 36cf8898f966a74e5504a120687bc084dc5f1a22
 (release month-2026-12, manifest run 2026-12-18T22:05:08Z).
 """
 from __future__ import annotations
@@ -31,7 +31,7 @@ from typing import Any, Iterable
 import pyarrow.parquet as pq
 
 ROOT = Path(__file__).resolve().parents[1]
-PINNED_COMMIT = "6113b946af9610e075561b58350759a09c48cce9"
+PINNED_COMMIT = "36cf8898f966a74e5504a120687bc084dc5f1a22"
 REPO_URL = "https://github.com/dirtymangotini-byte/nhs-public-data"
 RELEASE_URL = "https://github.com/dirtymangotini-byte/nhs-public-data/releases/tag/month-2026-12"
 SNAPSHOT_DATE = "2026-12-20"

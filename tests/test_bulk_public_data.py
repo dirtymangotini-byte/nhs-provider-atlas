@@ -209,7 +209,7 @@ def test_bulk_insights_describe_time_series_comparisons_and_flows() -> None:
     payload = load_json(BULK / "bulk_metrics.json")
     ids = {metric["id"] for metric in payload["metrics"]}
 
-    assert insights["snapshot"]["commit"] == "6113b946af9610e075561b58350759a09c48cce9"
+    assert insights["snapshot"]["commit"] == "36cf8898f966a74e5504a120687bc084dc5f1a22"
     assert insights["extract_policy"]["full_extract"]
     assert insights["extract_policy"]["summarised"]
 
