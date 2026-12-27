@@ -11,7 +11,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
-  gap: 12px 24px;
+  gap: var(--grid-3) var(--grid-4);
   margin: var(--space-4) 0 var(--space-5);
   padding-bottom: var(--space-4);
   border-bottom: 1px solid var(--rule);
@@ -22,7 +22,7 @@
 }
 
 .journey-controls-note {
-  margin: 0 0 8px;
+  margin: 0 0 var(--grid-2);
 }
 
 .journey-picked .field {
@@ -31,14 +31,14 @@
 }
 
 .journey-picked p {
-  margin: 0 0 8px;
+  margin: 0 0 var(--grid-2);
   max-width: 58ch;
 }
 
 .journey-reading {
-  margin: 0 0 12px;
+  margin: 0 0 var(--grid-3);
   max-width: 70ch;
-  font-size: 15px;
+  font-size: var(--type-14);
 }
 
 .journey-table td,
@@ -73,12 +73,12 @@
 .journey-capacity article {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: var(--grid-2);
 }
 
 .journey-capacity article b {
   font-family: var(--font-serif);
-  font-size: 38px;
+  font-size: var(--type-39);
   font-weight: 400;
   line-height: 1;
   letter-spacing: -0.02em;
@@ -87,7 +87,7 @@
 .journey-insight {
   max-width: 80ch;
   margin-top: var(--space-3);
-  font-size: 14px;
+  font-size: var(--type-14);
   color: var(--ink-2);
 }
 
@@ -102,7 +102,7 @@
 .journey-summary article {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--grid-1);
   padding: var(--space-4) var(--space-4) var(--space-4) 0;
   border-right: 1px solid var(--rule);
 }
@@ -117,7 +117,7 @@
 
 .journey-summary b {
   font-family: var(--font-serif);
-  font-size: 40px;
+  font-size: var(--type-39);
   font-weight: 400;
   line-height: 1;
 }
@@ -130,9 +130,9 @@
 }
 
 .journey-caveats li {
-  padding: 10px 0;
+  padding: var(--grid-3) 0;
   border-bottom: 1px solid var(--rule-soft);
-  font-size: 14px;
+  font-size: var(--type-14);
   line-height: 1.55;
 }
 
@@ -140,7 +140,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 20px;
+  gap: var(--grid-2) var(--grid-4);
   margin: var(--space-6) 0;
   padding: var(--space-4) 0;
   border-top: 1px solid var(--ink);
@@ -160,18 +160,18 @@
 }
 
 .method-block h2 {
-  margin-bottom: 8px;
+  margin-bottom: var(--grid-2);
 }
 
 .method-block p,
 .method-block li {
-  font-size: 13.5px;
+  font-size: var(--type-14);
   line-height: 1.55;
   color: var(--ink-2);
 }
 
 .method-block ul {
-  padding-left: 20px;
+  padding-left: var(--grid-4);
 }
 
 .choice-form {
@@ -189,7 +189,7 @@
 .choice-summary div {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--grid-1);
   padding: var(--space-4) var(--space-4) var(--space-4) 0;
   border-right: 1px solid var(--rule);
 }
@@ -204,13 +204,13 @@
 
 .choice-summary b {
   font-family: var(--font-serif);
-  font-size: 30px;
+  font-size: var(--type-31);
   font-weight: 400;
   line-height: 1.05;
 }
 
 .choice-table td {
-  font-size: 13px;
+  font-size: var(--type-14);
 }
 
 .choice-independent {
@@ -223,10 +223,10 @@
 .choice-independent li {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 4px 20px;
-  padding: 10px 0;
+  gap: var(--grid-1) var(--grid-4);
+  padding: var(--grid-3) 0;
   border-bottom: 1px solid var(--rule-soft);
-  font-size: 13.5px;
+  font-size: var(--type-14);
 }
 
 @media (max-width: 760px) {
@@ -240,7 +240,7 @@
   .journey-summary article:not(:first-child),
   .choice-summary div,
   .choice-summary div:not(:first-child) {
-    padding: 12px 0;
+    padding: var(--grid-3) 0;
     border-right: 0;
     border-bottom: 1px solid var(--rule-soft);
   }
@@ -261,13 +261,13 @@
   .choice-table tr {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    padding: 10px 0;
+    padding: var(--grid-3) 0;
     border-bottom: 1px solid var(--rule);
   }
 
   .choice-table td {
     border: 0;
-    padding: 3px 0;
+    padding: var(--grid-1) 0;
   }
 
   .choice-table td::before {
@@ -275,7 +275,7 @@
     display: inline-block;
     min-width: 130px;
     color: var(--ink-3);
-    font-size: 10px;
+    font-size: var(--type-12);
     letter-spacing: 0.08em;
     text-transform: uppercase;
   }
@@ -283,6 +283,6 @@
   .choice-table td.name-cell::before {
     display: block;
     min-width: 0;
-    margin-bottom: 2px;
+    margin-bottom: var(--grid-1);
   }
 }

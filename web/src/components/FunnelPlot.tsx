@@ -173,13 +173,13 @@ export function FunnelPlot({
               allowDataOverflow
               tickLine={false}
               axisLine={false}
-              tick={{ fontSize: 10, fill: CHART.axis }}
+              tick={{ fontSize: 12, fill: CHART.axis }}
               tickFormatter={(value: number) => new Intl.NumberFormat('en-GB').format(Math.round(value))}
               label={{
                 value: funnel.denominator_label,
                 position: 'insideBottom',
                 offset: -2,
-                fontSize: 10,
+                fontSize: 12,
                 fill: CHART.axis,
               }}
             />
@@ -187,7 +187,7 @@ export function FunnelPlot({
               width={56}
               tickLine={false}
               axisLine={false}
-              tick={{ fontSize: 10, fill: CHART.axis }}
+              tick={{ fontSize: 12, fill: CHART.axis }}
               domain={funnel.unit === '%' ? [0, 100] : ['auto', 'auto']}
               tickFormatter={(value: number) => formatFigure(value, funnel.unit)}
             />
@@ -234,7 +234,7 @@ export function FunnelPlot({
               label={{
                 value: 'national average',
                 position: 'insideTopLeft',
-                fontSize: 10,
+                fontSize: 12,
                 fill: CHART.axis,
               }}
             />

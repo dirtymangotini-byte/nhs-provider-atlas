@@ -8,12 +8,12 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 12px 20px;
+  gap: var(--grid-3) var(--grid-4);
   flex-wrap: wrap;
 }
 
 .travel-time-head h3 {
-  margin: 0 0 3px;
+  margin: 0 0 var(--grid-1);
 }
 
 .travel-button {
@@ -22,11 +22,11 @@
 
 .travel-privacy {
   max-width: 78ch;
-  margin: 8px 0 0;
+  margin: var(--grid-2) 0 0;
 }
 
 .travel-time .table-wrap {
-  margin-top: 10px;
+  margin-top: var(--grid-3);
 }
 
 .travel-table {
@@ -53,6 +53,6 @@
 
   .travel-button {
     width: 100%;
-    margin-top: 10px;
+    margin-top: var(--grid-3);
   }
 }

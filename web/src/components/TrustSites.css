@@ -8,7 +8,7 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  gap: 10px 24px;
+  gap: var(--grid-3) var(--grid-4);
   flex-wrap: wrap;
   margin-bottom: var(--space-3);
 }
@@ -95,20 +95,20 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 12px;
-  margin-top: 12px;
-  font-size: 13px;
+  gap: var(--grid-2) var(--grid-3);
+  margin-top: var(--grid-3);
+  font-size: var(--type-14);
   color: var(--ink-3);
 }
 
 .sites-pager button {
   min-height: 38px;
-  padding: 6px 12px;
+  padding: var(--grid-2) var(--grid-3);
   border: 1px solid var(--ink);
   background: var(--paper);
   color: var(--ink);
   font: inherit;
-  font-size: 12px;
+  font-size: var(--type-12);
   cursor: pointer;
 }
 
@@ -118,7 +118,7 @@
 }
 
 .sites-count {
-  margin-top: 8px;
+  margin-top: var(--grid-2);
 }
 
 .sites-source {
@@ -145,7 +145,7 @@
 
   .sites-table tr {
     border-bottom: 1px solid var(--rule);
-    padding: 14px 0;
+    padding: var(--grid-3) 0;
   }
 
   .sites-table td {
@@ -163,7 +163,7 @@
 
   .site-mobile {
     display: block;
-    margin-top: 5px;
+    margin-top: var(--grid-2);
     color: var(--ink-3);
     font-size: var(--text-xs);
     line-height: 1.55;

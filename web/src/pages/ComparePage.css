@@ -7,8 +7,8 @@
   flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 8px 20px;
-  margin-bottom: 12px;
+  gap: var(--grid-2) var(--grid-4);
+  margin-bottom: var(--grid-3);
 }
 
 .compare-section-head p {
@@ -27,28 +27,28 @@
 .compare-filters {
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr));
-  gap: 12px 18px;
-  margin-bottom: 12px;
+  gap: var(--grid-3) var(--grid-4);
+  margin-bottom: var(--grid-3);
 }
 
 .compare-trust-list {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 2px 18px;
+  gap: var(--grid-1) var(--grid-4);
   max-height: 340px;
   overflow-y: auto;
   border: 1px solid var(--rule);
-  padding: 6px 10px;
+  padding: var(--grid-2) var(--grid-3);
   background: var(--paper-2);
 }
 
 .compare-trust-row {
   display: flex;
   align-items: flex-start;
-  gap: 8px;
-  padding: 7px 4px;
+  gap: var(--grid-2);
+  padding: var(--grid-2) var(--grid-1);
   border-bottom: 1px solid var(--rule-soft);
-  font-size: 13px;
+  font-size: var(--type-14);
   cursor: pointer;
 }
 
@@ -58,7 +58,7 @@
 
 .compare-trust-row input,
 .compare-measure input {
-  margin-top: 3px;
+  margin-top: var(--grid-1);
   accent-color: var(--accent);
 }
 
@@ -75,28 +75,28 @@
 .compare-measure-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2px 18px;
+  gap: var(--grid-1) var(--grid-4);
   max-height: 280px;
   overflow-y: auto;
   border: 1px solid var(--rule);
-  padding: 8px 10px;
+  padding: var(--grid-2) var(--grid-3);
   background: var(--paper-2);
 }
 
 .compare-measure {
   display: flex;
   align-items: flex-start;
-  gap: 8px;
-  padding: 6px 4px;
+  gap: var(--grid-2);
+  padding: var(--grid-2) var(--grid-1);
   border-bottom: 1px solid var(--rule-soft);
-  font-size: 12.5px;
+  font-size: var(--type-12);
   cursor: pointer;
 }
 
 .compare-save-form {
   display: flex;
   align-items: flex-end;
-  gap: 12px;
+  gap: var(--grid-3);
   flex-wrap: wrap;
 }
 
@@ -106,12 +106,12 @@
 }
 
 .compare-primary {
-  padding: 9px 16px;
+  padding: var(--grid-3) var(--grid-3);
   border: 1px solid var(--accent);
   background: var(--accent);
   color: var(--paper);
   font: inherit;
-  font-size: 13px;
+  font-size: var(--type-14);
   cursor: pointer;
 }
 
@@ -122,7 +122,7 @@
 
 .compare-groups {
   list-style: none;
-  margin: 18px 0 0;
+  margin: var(--grid-4) 0 0;
   padding: 0;
   border-top: 1px solid var(--rule);
 }
@@ -131,8 +131,8 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 10px 20px;
-  padding: 10px 0;
+  gap: var(--grid-3) var(--grid-4);
+  padding: var(--grid-3) 0;
   border-bottom: 1px solid var(--rule-soft);
 }
 
@@ -142,13 +142,13 @@
 
 .compare-groups b {
   display: block;
-  font-size: 13px;
+  font-size: var(--type-14);
 }
 
 .compare-group-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 2px 12px;
+  gap: var(--grid-1) var(--grid-3);
   flex-shrink: 0;
 }
 
@@ -160,12 +160,12 @@
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px 10px;
+  gap: var(--grid-2) var(--grid-3);
 }
 
 .compare-rename input {
   min-width: 180px;
-  padding: 5px 7px;
+  padding: var(--grid-2) var(--grid-2);
   border: 1px solid var(--rule);
   background: var(--paper);
   color: var(--ink);
@@ -179,9 +179,9 @@
 .compare-table caption {
   caption-side: top;
   text-align: left;
-  padding: 0 0 8px;
+  padding: 0 0 var(--grid-2);
   color: var(--ink-3);
-  font-size: 11.5px;
+  font-size: var(--type-12);
   max-width: 78ch;
 }
 
@@ -191,11 +191,11 @@
 
 .compare-notice,
 .compare-warning {
-  margin: 12px 0 0;
-  padding: 9px 12px;
+  margin: var(--grid-3) 0 0;
+  padding: var(--grid-3) var(--grid-3);
   border-left: 3px solid var(--accent);
   background: var(--accent-soft);
-  font-size: 12.5px;
+  font-size: var(--type-12);
 }
 
 .compare-warning {
@@ -204,7 +204,7 @@
 }
 
 .compare-empty {
-  padding: 18px 0;
+  padding: var(--grid-4) 0;
   max-width: 66ch;
 }
 
@@ -215,11 +215,11 @@
 }
 
 .compare-limits li {
-  margin-bottom: 7px;
+  margin-bottom: var(--grid-2);
 }
 
 .compare-limits .fine {
-  margin-top: 12px;
+  margin-top: var(--grid-3);
   max-width: 78ch;
 }
 
@@ -253,7 +253,7 @@
   }
 
   .compare-group-actions {
-    margin-top: 8px;
+    margin-top: var(--grid-2);
   }
 
   .compare-save-form .field {

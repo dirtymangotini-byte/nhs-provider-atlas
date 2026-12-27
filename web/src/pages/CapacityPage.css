@@ -1,7 +1,7 @@
 .capacity-summary {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 1px;
+  gap: var(--grid-1);
   background: var(--rule);
   border: 1px solid var(--rule);
   margin: var(--space-4) 0;
@@ -9,12 +9,12 @@
 
 .capacity-stat {
   background: var(--paper);
-  padding: 12px 14px;
+  padding: var(--grid-3) var(--grid-3);
 }
 
 .capacity-stat .label {
   display: block;
-  font-size: 11px;
+  font-size: var(--type-12);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--muted);
@@ -23,9 +23,9 @@
 .capacity-stat b {
   display: block;
   font-family: var(--font-display);
-  font-size: 30px;
+  font-size: var(--type-31);
   line-height: 1;
-  margin: 5px 0;
+  margin: var(--grid-2) 0;
 }
 
 .capacity-stat .fine {
@@ -36,9 +36,9 @@
 .capacity-rule {
   border-left: 3px solid var(--accent);
   background: var(--paper-2);
-  padding: 10px 14px;
+  padding: var(--grid-3) var(--grid-3);
   margin: var(--space-4) 0;
-  font-size: 15px;
+  font-size: var(--type-14);
   line-height: 1.5;
 }
 
@@ -79,14 +79,14 @@
 .capacity-name .mono {
   display: block;
   color: var(--muted);
-  font-size: 11px;
+  font-size: var(--type-12);
 }
 
 .capacity-insight {
   display: block;
-  margin-top: 4px;
+  margin-top: var(--grid-1);
   color: var(--muted);
-  font-size: 11px;
+  font-size: var(--type-12);
   font-weight: 400;
   line-height: 1.4;
   max-width: 38ch;
@@ -118,17 +118,17 @@
 
 .capacity-limits ul {
   margin: 0;
-  padding-left: 20px;
+  padding-left: var(--grid-4);
 }
 
 .capacity-limits li {
-  margin-bottom: 8px;
+  margin-bottom: var(--grid-2);
   line-height: 1.5;
 }
 
 .capacity-foot {
   border-top: 1px solid var(--rule);
-  padding-top: 10px;
+  padding-top: var(--grid-3);
 }
 
 @media (max-width: 980px) {
@@ -151,7 +151,7 @@
   }
 
   .capacity-stat b {
-    font-size: 26px;
+    font-size: var(--type-25);
   }
 
   .capacity-table,
@@ -167,7 +167,7 @@
   .capacity-table tbody,
   .capacity-source-table tbody {
     display: grid;
-    gap: 8px;
+    gap: var(--grid-2);
   }
 
   .capacity-table tr,
@@ -175,8 +175,8 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     border: 1px solid var(--rule);
-    padding: 10px;
-    gap: 4px 10px;
+    padding: var(--grid-3);
+    gap: var(--grid-1) var(--grid-3);
   }
 
   .capacity-table th[scope='row'],
@@ -189,7 +189,7 @@
   .capacity-table td,
   .capacity-source-table td {
     border: 0;
-    padding: 3px 0;
+    padding: var(--grid-1) 0;
   }
 
   .capacity-table td::before,
@@ -198,7 +198,7 @@
     content: attr(data-label);
     display: block;
     color: var(--muted);
-    font-size: 10px;
+    font-size: var(--type-12);
     letter-spacing: 0.05em;
     text-transform: uppercase;
   }
@@ -213,15 +213,15 @@
 
   .capacity-staffing-table tbody {
     display: grid;
-    gap: 8px;
+    gap: var(--grid-2);
   }
 
   .capacity-staffing-table tr {
     display: grid;
     grid-template-columns: 1fr 1fr;
     border: 1px solid var(--rule);
-    padding: 10px;
-    gap: 4px 10px;
+    padding: var(--grid-3);
+    gap: var(--grid-1) var(--grid-3);
   }
 
   .capacity-staffing-table th[scope='row'] {
@@ -232,7 +232,7 @@
 
   .capacity-staffing-table td {
     border: 0;
-    padding: 3px 0;
+    padding: var(--grid-1) 0;
   }
 
   .capacity-source-table td::before {

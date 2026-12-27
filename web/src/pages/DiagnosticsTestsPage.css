@@ -15,16 +15,16 @@
 
 .dt-floor-value {
   font-family: var(--font-serif);
-  font-size: clamp(40px, 7vw, 68px);
+  font-size: var(--type-39);
   line-height: 0.98;
   letter-spacing: -0.02em;
-  margin: 2px 0 8px;
+  margin: var(--grid-1) 0 var(--grid-2);
 }
 
 .dt-floor-copy {
   max-width: 62ch;
   margin: 0;
-  font-size: 15px;
+  font-size: var(--type-14);
   color: var(--ink-2);
 }
 
@@ -46,7 +46,7 @@
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 12px 24px;
+  gap: var(--grid-3) var(--grid-4);
   flex-wrap: wrap;
 }
 
@@ -64,7 +64,7 @@
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 12px 24px;
+  gap: var(--grid-3) var(--grid-4);
   flex-wrap: wrap;
 }
 
@@ -85,23 +85,23 @@
 .dt-cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 1px;
+  gap: var(--grid-1);
   background: var(--rule);
   border: 1px solid var(--rule);
 }
 
 .dt-card {
   background: var(--paper);
-  padding: 12px 14px 14px;
+  padding: var(--grid-3) var(--grid-3) var(--grid-3);
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--grid-1);
   min-width: 0;
 }
 
 .dt-card-label {
   margin: 0;
-  font-size: 10px;
+  font-size: var(--type-12);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -111,7 +111,7 @@
 .dt-card-value {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: 24px;
+  font-size: var(--type-25);
   line-height: 1.1;
   overflow-wrap: anywhere;
 }
@@ -123,12 +123,12 @@
 .dt-caption {
   caption-side: top;
   text-align: left;
-  font-size: 10px;
+  font-size: var(--type-12);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink-3);
   font-weight: 600;
-  padding: 0 0 8px;
+  padding: 0 0 var(--grid-2);
 }
 
 .dt-table th {
@@ -147,14 +147,14 @@
 
 .dt-limits ul {
   max-width: 78ch;
-  padding-left: 20px;
+  padding-left: var(--grid-4);
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: var(--grid-2);
 }
 
 .dt-limits li {
-  font-size: 14px;
+  font-size: var(--type-14);
   color: var(--ink-2);
 }
 
@@ -173,14 +173,14 @@
   }
 
   .dt-card-value {
-    font-size: 20px;
+    font-size: var(--type-20);
   }
 
   .dt-table {
-    font-size: 12px;
+    font-size: var(--type-12);
   }
 
   .dt-caption {
-    font-size: 9px;
+    font-size: var(--type-12);
   }
 }

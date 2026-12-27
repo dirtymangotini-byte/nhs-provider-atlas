@@ -1,13 +1,13 @@
 .version-badge {
   display: inline-flex;
   align-items: baseline;
-  gap: 4px;
+  gap: var(--grid-1);
   padding: 0;
   border: 0;
   background: none;
   color: var(--ink-3);
   font: inherit;
-  font-size: 9.5px;
+  font-size: var(--type-12);
   letter-spacing: 0.02em;
   line-height: 1.2;
   white-space: nowrap;
@@ -15,19 +15,19 @@
 
 .version-hash {
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: var(--type-12);
   color: var(--ink-2);
   letter-spacing: 0.02em;
 }
 
 @media (max-width: 720px) {
   .version-badge {
-    gap: 4px;
-    font-size: 8.5px;
+    gap: var(--grid-1);
+    font-size: var(--type-12);
     letter-spacing: 0.02em;
   }
 
   .version-hash {
-    font-size: 8px;
+    font-size: var(--type-12);
   }
 }

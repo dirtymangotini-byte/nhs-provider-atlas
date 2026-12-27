@@ -3,7 +3,7 @@
   background: #fff4d6;
   color: #4a3600;
   border-bottom: 1px solid #d9b85c;
-  font-size: 12px;
+  font-size: var(--type-12);
   line-height: 1.4;
 }
 

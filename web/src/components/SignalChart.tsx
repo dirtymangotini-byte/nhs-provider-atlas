@@ -93,14 +93,14 @@ export function SignalChart({ chart, method, height = 250 }: Props) {
               tickFormatter={periodLabel}
               tickLine={false}
               axisLine={false}
-              tick={{ fontSize: 10, fill: CHART.axis }}
+              tick={{ fontSize: 12, fill: CHART.axis }}
               minTickGap={24}
             />
             <YAxis
               width={56}
               tickLine={false}
               axisLine={false}
-              tick={{ fontSize: 10, fill: CHART.axis }}
+              tick={{ fontSize: 12, fill: CHART.axis }}
               domain={['auto', 'auto']}
               tickFormatter={(value: number) => formatFigure(value, chart.unit)}
             />
@@ -145,7 +145,7 @@ export function SignalChart({ chart, method, height = 250 }: Props) {
               label={{
                 value: 'average',
                 position: 'insideTopRight',
-                fontSize: 10,
+                fontSize: 12,
                 fill: CHART.axis,
               }}
             />

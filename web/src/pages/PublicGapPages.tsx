@@ -208,14 +208,14 @@ export function WaitingTimesPage() {
               <CartesianGrid stroke={CHART.axis} strokeOpacity={0.25} vertical={false} />
               <XAxis
                 dataKey="month"
-                tick={{ fontSize: 11, fill: CHART.ink }}
+                tick={{ fontSize: 12, fill: CHART.ink }}
                 tickLine={false}
                 axisLine={false}
                 minTickGap={36}
               />
               <YAxis
                 width={36}
-                tick={{ fontSize: 11, fill: CHART.ink }}
+                tick={{ fontSize: 12, fill: CHART.ink }}
                 tickLine={false}
                 axisLine={false}
                 tickFormatter={(value: number) => `${value}`}

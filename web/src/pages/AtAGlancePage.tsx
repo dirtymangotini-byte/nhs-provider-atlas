@@ -96,13 +96,13 @@ function ScatterCard({ pair }: { pair: ScatterPair }) {
               name={pair.x_label}
               tickLine={false}
               axisLine={false}
-              tick={{ fontSize: 10, fill: CHART.axis }}
+              tick={{ fontSize: 12, fill: CHART.axis }}
               domain={['auto', 'auto']}
               label={{
                 value: pair.x_label,
                 position: 'insideBottom',
                 offset: -14,
-                style: { fontSize: 11, fill: CHART.axis },
+                style: { fontSize: 12, fill: CHART.axis },
               }}
             />
             <YAxis
@@ -112,13 +112,13 @@ function ScatterCard({ pair }: { pair: ScatterPair }) {
               width={46}
               tickLine={false}
               axisLine={false}
-              tick={{ fontSize: 10, fill: CHART.axis }}
+              tick={{ fontSize: 12, fill: CHART.axis }}
               domain={['auto', 'auto']}
               label={{
                 value: pair.y_label,
                 angle: -90,
                 position: 'insideLeft',
-                style: { fontSize: 11, fill: CHART.axis, textAnchor: 'middle' },
+                style: { fontSize: 12, fill: CHART.axis, textAnchor: 'middle' },
               }}
             />
             <Tooltip
@@ -251,14 +251,14 @@ function MeasureChart({ measure, source }: { measure: GlanceMeasure; source: str
                 tickFormatter={periodLabel}
                 tickLine={false}
                 axisLine={false}
-                tick={{ fontSize: 10, fill: CHART.axis }}
+                tick={{ fontSize: 12, fill: CHART.axis }}
                 minTickGap={24}
               />
               <YAxis
                 width={48}
                 tickLine={false}
                 axisLine={false}
-                tick={{ fontSize: 10, fill: CHART.axis }}
+                tick={{ fontSize: 12, fill: CHART.axis }}
                 domain={['auto', 'auto']}
                 tickFormatter={(value: number) => formatMeasure(value, measure.unit)}
               />

@@ -11,7 +11,7 @@
   max-width: 78ch;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--grid-2);
 }
 
 .hd-rule h2 {
@@ -27,7 +27,7 @@
 }
 
 .hd-rule-source {
-  font-size: 14px;
+  font-size: var(--type-14);
   color: var(--ink-2);
 }
 
@@ -42,7 +42,7 @@
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 6px 20px;
+  gap: var(--grid-2) var(--grid-4);
   flex-wrap: wrap;
   margin-bottom: var(--space-3);
 }
@@ -59,7 +59,7 @@
 .hd-cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-  gap: 12px;
+  gap: var(--grid-3);
   margin: 0;
 }
 
@@ -68,11 +68,11 @@
   padding: var(--space-3);
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--grid-1);
 }
 
 .hd-card dt {
-  font-size: 10px;
+  font-size: var(--type-12);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -82,7 +82,7 @@
 .hd-card dd {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: clamp(28px, 5vw, 40px);
+  font-size: var(--type-39);
   line-height: 1;
 }
 
@@ -92,9 +92,9 @@
 
 .hd-card-note {
   display: block;
-  margin-top: 4px;
+  margin-top: var(--grid-1);
   font-family: var(--font-sans, inherit);
-  font-size: 12px;
+  font-size: var(--type-12);
   line-height: 1.4;
 }
 
@@ -105,14 +105,14 @@
 
 .hd-chart-wrap {
   overflow-x: auto;
-  padding-bottom: 4px;
+  padding-bottom: var(--grid-1);
 }
 
 .hd-chart {
   min-width: 320px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--grid-2);
   border-top: 1px solid var(--rule);
   padding-top: var(--space-2);
 }
@@ -120,11 +120,11 @@
 .hd-chart-key {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--grid-2);
   flex-wrap: wrap;
-  font-size: 12px;
+  font-size: var(--type-12);
   color: var(--ink-2);
-  margin-bottom: 4px;
+  margin-bottom: var(--grid-1);
 }
 
 .hd-key-bar {
@@ -139,18 +139,18 @@
   height: 14px;
   border-left: 2px dashed var(--ink-2);
   display: inline-block;
-  margin-left: 10px;
+  margin-left: var(--grid-3);
 }
 
 .hd-chart-row {
   display: grid;
   grid-template-columns: minmax(110px, 28%) minmax(120px, 1fr) 64px;
   align-items: center;
-  gap: 8px;
+  gap: var(--grid-2);
 }
 
 .hd-chart-name {
-  font-size: 12px;
+  font-size: var(--type-12);
   line-height: 1.2;
   color: var(--ink-2);
   overflow: hidden;
@@ -182,7 +182,7 @@
 }
 
 .hd-chart-value {
-  font-size: 12px;
+  font-size: var(--type-12);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   text-align: right;
@@ -195,12 +195,12 @@
 .hd-caption {
   caption-side: top;
   text-align: left;
-  font-size: 10px;
+  font-size: var(--type-12);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink-3);
   font-weight: 600;
-  padding: 0 0 8px;
+  padding: 0 0 var(--grid-2);
 }
 
 .hd-table th {
@@ -210,14 +210,14 @@
 
 .hd-limits ul {
   max-width: 78ch;
-  padding-left: 20px;
+  padding-left: var(--grid-4);
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: var(--grid-2);
 }
 
 .hd-limits li {
-  font-size: 14px;
+  font-size: var(--type-14);
   color: var(--ink-2);
 }
 
@@ -228,14 +228,14 @@
 @media (max-width: 560px) {
   .hd-chart-row {
     grid-template-columns: minmax(92px, 34%) minmax(100px, 1fr) 56px;
-    gap: 6px;
+    gap: var(--grid-2);
   }
 
   .hd-chart-name {
-    font-size: 11px;
+    font-size: var(--type-12);
   }
 
   .hd-card dd {
-    font-size: 30px;
+    font-size: var(--type-31);
   }
 }

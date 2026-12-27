@@ -7,16 +7,16 @@
 .about-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1px;
+  gap: var(--grid-1);
   background: var(--rule);
   border: 1px solid var(--rule);
-  margin-top: 10px;
+  margin-top: var(--grid-3);
 }
 
 .about-card {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--grid-2);
   min-width: 0;
   padding: var(--space-4);
   background: var(--paper);
@@ -32,26 +32,26 @@
 }
 
 .about-card h2 {
-  font-size: clamp(23px, 2.4vw, 30px);
+  font-size: var(--type-31);
 }
 
 .about-card h3 {
-  font-size: clamp(20px, 1.8vw, 24px);
+  font-size: var(--type-25);
 }
 
 .about-card p {
   margin: 0;
   max-width: 62ch;
   color: var(--ink-2);
-  font-size: 14px;
+  font-size: var(--type-14);
   line-height: 1.55;
 }
 
 .about-list {
   margin: 0;
-  padding-left: 18px;
+  padding-left: var(--grid-4);
   color: var(--ink-2);
-  font-size: 13.5px;
+  font-size: var(--type-14);
   line-height: 1.5;
 }
 
@@ -59,9 +59,9 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px 16px;
+  gap: var(--grid-1) var(--grid-3);
   margin-top: auto;
-  padding-top: 4px;
+  padding-top: var(--grid-1);
 }
 
 .about-page .about-links a {
@@ -69,7 +69,7 @@
   align-items: center;
   min-height: 44px;
   color: var(--accent);
-  font-size: 13px;
+  font-size: var(--type-14);
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -87,52 +87,52 @@
   display: flex;
   flex-direction: column;
   border-top: 1px solid var(--rule);
-  margin-top: 10px;
+  margin-top: var(--grid-3);
 }
 
 .about-step {
   display: grid;
   grid-template-columns: 54px minmax(0, 1fr);
-  gap: 0 18px;
+  gap: 0 var(--grid-4);
   padding: var(--space-4) 0;
   border-bottom: 1px solid var(--rule);
 }
 
 .about-step-number {
-  padding-top: 4px;
+  padding-top: var(--grid-1);
   color: var(--accent);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: var(--type-12);
   letter-spacing: 0.08em;
 }
 
 .about-step h3 {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: clamp(21px, 2vw, 26px);
+  font-size: var(--type-25);
   font-weight: 400;
   line-height: 1.08;
   letter-spacing: -0.012em;
 }
 
 .about-step p {
-  margin: 6px 0 0;
+  margin: var(--grid-2) 0 0;
   max-width: 74ch;
   color: var(--ink-2);
-  font-size: 14px;
+  font-size: var(--type-14);
   line-height: 1.55;
 }
 
 .about-step .about-links {
-  margin-top: 2px;
+  margin-top: var(--grid-1);
   padding-top: 0;
 }
 
 .about-live-links {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 28px;
-  margin: 10px 0 0;
+  gap: 0 var(--grid-5);
+  margin: var(--grid-3) 0 0;
   padding: 0;
   list-style: none;
   border-top: 1px solid var(--rule);
@@ -141,8 +141,8 @@
 .about-live-links li {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding: 10px 0;
+  gap: var(--grid-1);
+  padding: var(--grid-3) 0;
   border-bottom: 1px solid var(--rule-soft);
   min-width: 0;
 }
@@ -152,7 +152,7 @@
   align-items: center;
   min-height: 32px;
   color: var(--ink);
-  font-size: 14px;
+  font-size: var(--type-14);
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -164,7 +164,7 @@
 
 .about-live-links span {
   color: var(--ink-3);
-  font-size: 12px;
+  font-size: var(--type-12);
   line-height: 1.4;
 }
 
@@ -175,7 +175,7 @@
   }
 
   .about-card {
-    padding: 14px 0;
+    padding: var(--grid-3) 0;
   }
 
   .about-grid {
@@ -196,8 +196,8 @@
 
   .about-step {
     grid-template-columns: 32px minmax(0, 1fr);
-    gap: 0 10px;
-    padding: 14px 0;
+    gap: 0 var(--grid-3);
+    padding: var(--grid-3) 0;
   }
 
   .about-page .about-links a {

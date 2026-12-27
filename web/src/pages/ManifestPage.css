@@ -16,8 +16,8 @@
 .manifest-summary article {
   display: flex;
   flex-direction: column;
-  gap: 3px;
-  padding: 14px 18px 14px 0;
+  gap: var(--grid-1);
+  padding: var(--grid-3) var(--grid-4) var(--grid-3) 0;
   border-right: var(--border-soft);
   min-width: 0;
 }
@@ -30,14 +30,14 @@
 .manifest-stamp b,
 .manifest-summary b {
   font-family: var(--font-serif);
-  font-size: 24px;
+  font-size: var(--type-25);
   line-height: 1.05;
   font-weight: 400;
   overflow-wrap: anywhere;
 }
 
 .manifest-summary b {
-  font-size: 38px;
+  font-size: var(--type-39);
 }
 
 .manifest-table td {
@@ -67,10 +67,10 @@
   }
 
   .manifest-summary article {
-    padding-right: 10px;
+    padding-right: var(--grid-3);
   }
 
   .manifest-summary b {
-    font-size: 28px;
+    font-size: var(--type-31);
   }
 }

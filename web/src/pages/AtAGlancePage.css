@@ -37,27 +37,27 @@
 
 .glance-scatter-chart {
   height: 320px;
-  margin: 6px 0 8px;
+  margin: var(--grid-2) 0 var(--grid-2);
 }
 
 .glance-scatter-card h2 {
   font-family: var(--font-sans);
-  font-size: 10.5px;
+  font-size: var(--type-12);
 }
 
 .glance-scatter-tip {
   background: var(--paper);
   border: 1px solid var(--ink);
-  padding: 8px 10px;
-  font-size: 12px;
+  padding: var(--grid-2) var(--grid-3);
+  font-size: var(--type-12);
   display: grid;
-  gap: 2px;
+  gap: var(--grid-1);
   max-width: 16rem;
   box-shadow: none;
 }
 
 .glance-scatter-tip strong {
-  font-size: 12.5px;
+  font-size: var(--type-12);
 }
 
 @media (max-width: 520px) {
@@ -68,12 +68,12 @@
 
 .scope-related {
   list-style: none;
-  margin: 12px 0 0;
+  margin: var(--grid-3) 0 0;
   padding: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 22px;
-  font-size: 13px;
+  gap: var(--grid-2) var(--grid-4);
+  font-size: var(--type-14);
 }
 
 .scope-related a {
@@ -81,12 +81,12 @@
 }
 
 .glance-data-table {
-  margin-top: 10px;
+  margin-top: var(--grid-3);
 }
 
 .glance-data-table summary {
   cursor: pointer;
   min-height: 24px;
-  font-size: 12px;
+  font-size: var(--type-12);
   color: var(--accent);
 }

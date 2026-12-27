@@ -37,14 +37,14 @@ export function TrustTrend({ values, unit, label, source }: Props) {
             tickFormatter={periodLabel}
             tickLine={false}
             axisLine={false}
-            tick={{ fontSize: 10, fill: CHART.axis }}
+            tick={{ fontSize: 12, fill: CHART.axis }}
             minTickGap={24}
           />
           <YAxis
             width={54}
             tickLine={false}
             axisLine={false}
-            tick={{ fontSize: 10, fill: CHART.axis }}
+            tick={{ fontSize: 12, fill: CHART.axis }}
             domain={['auto', 'auto']}
             tickFormatter={(value: number) => formatFigure(value, unit)}
           />

@@ -5,7 +5,7 @@
 .escalation-controls {
   display: grid;
   grid-template-columns: 1.6fr 1fr 0.8fr;
-  gap: 12px;
+  gap: var(--grid-3);
   align-items: end;
   margin: var(--space-4) 0 var(--space-3);
 }
@@ -29,29 +29,29 @@
 .escalation-chip {
   flex: 0 0 auto;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: var(--type-12);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   border: 1px solid var(--signal);
   color: var(--signal);
-  padding: 3px 7px;
+  padding: var(--grid-1) var(--grid-2);
 }
 
 .escalation-trustline {
-  margin: 10px 0 4px;
+  margin: var(--grid-3) 0 var(--grid-1);
   font-family: var(--font-serif);
-  font-size: clamp(19px, 4.5vw, 25px);
+  font-size: var(--type-25);
   line-height: 1.2;
 }
 
 .escalation-formula {
-  margin: 0 0 8px;
+  margin: 0 0 var(--grid-2);
   max-width: 70ch;
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: var(--type-12);
   line-height: 1.55;
   border-left: 2px solid var(--rule-strong);
-  padding-left: 10px;
+  padding-left: var(--grid-3);
 }
 
 .escalation-scenarios {
@@ -59,20 +59,20 @@
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0;
   border-top: 1px solid var(--rule);
-  margin: 14px 0 12px;
+  margin: var(--grid-3) 0 var(--grid-3);
 }
 
 .escalation-scenario {
   min-width: 0;
-  padding: 10px 10px 10px 0;
+  padding: var(--grid-3) var(--grid-3) var(--grid-3) 0;
   border-right: 1px solid var(--rule);
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--grid-1);
 }
 
 .escalation-scenario + .escalation-scenario {
-  padding-left: 10px;
+  padding-left: var(--grid-3);
 }
 
 .escalation-scenario:last-child {
@@ -82,7 +82,7 @@
 
 .escalation-scenario b {
   font-family: var(--font-mono);
-  font-size: clamp(17px, 4vw, 22px);
+  font-size: var(--type-20);
   font-weight: 500;
   line-height: 1.15;
   overflow-wrap: anywhere;
@@ -97,18 +97,18 @@
 }
 
 .escalation-change {
-  margin-top: 3px;
+  margin-top: var(--grid-1);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: var(--type-12);
   color: var(--signal);
 }
 
 .escalation-assumption {
   border-left: 3px solid var(--signal);
-  padding: 8px 0 8px 10px;
-  margin: 10px 0 0;
+  padding: var(--grid-2) 0 var(--grid-2) var(--grid-3);
+  margin: var(--grid-3) 0 0;
   max-width: 78ch;
-  font-size: 12.5px;
+  font-size: var(--type-12);
   line-height: 1.5;
 }
 
@@ -135,11 +135,11 @@
 
 .escalation-row-table .link-button {
   min-height: 34px;
-  padding: 4px 8px;
+  padding: var(--grid-1) var(--grid-2);
   border: 1px solid var(--rule-strong);
   background: transparent;
   font-family: var(--font-sans);
-  font-size: 11px;
+  font-size: var(--type-12);
   cursor: pointer;
 }
 
@@ -151,8 +151,8 @@
 
 .escalation-review-intro {
   max-width: 72ch;
-  margin: 0 0 12px;
-  font-size: 13px;
+  margin: 0 0 var(--grid-3);
+  font-size: var(--type-14);
   line-height: 1.5;
 }
 
@@ -165,37 +165,37 @@
 
 .escalation-check {
   min-width: 0;
-  padding: 12px 14px 12px 0;
+  padding: var(--grid-3) var(--grid-3) var(--grid-3) 0;
   border-bottom: 1px solid var(--rule);
 }
 
 .escalation-check:nth-child(odd) {
   border-right: 1px solid var(--rule);
-  padding-right: 14px;
+  padding-right: var(--grid-3);
 }
 
 .escalation-check:nth-child(even) {
-  padding-left: 14px;
+  padding-left: var(--grid-3);
 }
 
 .escalation-check-head {
   display: flex;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--grid-2);
   align-items: flex-start;
-  margin-bottom: 4px;
+  margin-bottom: var(--grid-1);
 }
 
 .escalation-check h3 {
   margin: 0;
   font-family: var(--font-sans);
-  font-size: 12px;
+  font-size: var(--type-12);
   letter-spacing: 0.02em;
 }
 
 .escalation-check p {
-  margin: 0 0 5px;
-  font-size: 12.5px;
+  margin: 0 0 var(--grid-2);
+  font-size: var(--type-12);
   line-height: 1.45;
 }
 
@@ -205,10 +205,10 @@
 
 .escalation-status {
   flex: 0 0 auto;
-  font-size: 9px;
+  font-size: var(--type-12);
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  padding: 2px 5px;
+  padding: var(--grid-1) var(--grid-2);
   border: 1px solid var(--rule-strong);
   white-space: nowrap;
 }
@@ -230,7 +230,7 @@
 
 .escalation-causal {
   border-top: 1px solid var(--ink);
-  padding-top: 12px;
+  padding-top: var(--grid-3);
 }
 
 .escalation-causal-list {
@@ -240,18 +240,18 @@
 }
 
 .escalation-causal-list article {
-  padding: 10px 14px 10px 0;
+  padding: var(--grid-3) var(--grid-3) var(--grid-3) 0;
   border-bottom: 1px solid var(--rule);
 }
 
 .escalation-causal-list article:nth-child(even) {
   border-left: 1px solid var(--rule);
-  padding-left: 14px;
+  padding-left: var(--grid-3);
 }
 
 .escalation-causal-list p {
-  margin: 0 0 4px;
-  font-size: 13px;
+  margin: 0 0 var(--grid-1);
+  font-size: var(--type-14);
   line-height: 1.45;
 }
 
@@ -261,7 +261,7 @@
 
 .escalation-next {
   border-top: 1px solid var(--ink);
-  padding-top: 12px;
+  padding-top: var(--grid-3);
 }
 
 @media (max-width: 760px) {
@@ -314,31 +314,31 @@
   }
 
   .escalation-panel {
-    padding-top: 10px;
+    padding-top: var(--grid-3);
   }
 
   .escalation-scenarios {
-    margin-top: 10px;
+    margin-top: var(--grid-3);
   }
 
   .escalation-scenario b {
-    font-size: 17px;
+    font-size: var(--type-16);
   }
 }
 
 .escalation-indicators {
-  margin: 18px 0;
-  padding: 14px;
+  margin: var(--grid-4) 0;
+  padding: var(--grid-3);
   border: 1px solid var(--rule);
   border-radius: var(--radius);
   background: var(--paper-2);
 }
 
 .escalation-ceiling-list {
-  margin: 10px 0;
-  padding-left: 20px;
+  margin: var(--grid-3) 0;
+  padding-left: var(--grid-4);
 }
 
 .escalation-ceiling-list li {
-  margin: 8px 0;
+  margin: var(--grid-2) 0;
 }

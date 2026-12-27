@@ -6,7 +6,7 @@
   border-left: 4px solid var(--signal);
   border-top: 1px solid var(--ink);
   border-bottom: 1px solid var(--ink);
-  padding: 14px 0 14px 16px;
+  padding: var(--grid-3) 0 var(--grid-3) var(--grid-3);
   margin: var(--space-5) 0 var(--space-4);
   max-width: 76ch;
 }
@@ -42,7 +42,7 @@
 .signal-total {
   display: block;
   font-family: var(--font-serif);
-  font-size: clamp(30px, 6vw, 46px);
+  font-size: var(--type-39);
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
@@ -53,19 +53,19 @@
 }
 
 .signal-totals .label {
-  margin-top: 5px;
+  margin-top: var(--grid-2);
   line-height: 1.25;
 }
 
 .signal-totals .fine {
-  margin-top: 3px;
+  margin-top: var(--grid-1);
   line-height: 1.25;
 }
 
 .signal-tradeoff {
   max-width: 76ch;
   border-left: 3px solid var(--accent);
-  padding-left: 14px;
+  padding-left: var(--grid-3);
   margin: 0 0 var(--space-5);
 }
 
@@ -78,7 +78,7 @@
 .signal-controls {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px 22px;
+  gap: var(--grid-3) var(--grid-4);
   align-items: flex-end;
   margin: var(--space-3) 0 var(--space-3);
 }
@@ -87,11 +87,11 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px;
+  gap: var(--grid-1);
 }
 
 .signal-toggle .label {
-  margin-right: 6px;
+  margin-right: var(--grid-2);
 }
 
 .signal-toggle button,
@@ -100,7 +100,7 @@
   border: 1px solid var(--rule);
   background: transparent;
   color: var(--ink);
-  padding: 7px 10px;
+  padding: var(--grid-2) var(--grid-3);
   cursor: pointer;
 }
 
@@ -121,7 +121,7 @@
   display: inline-block;
   width: 26px;
   vertical-align: middle;
-  margin-right: 4px;
+  margin-right: var(--grid-1);
   border-top: 1px dashed var(--chart-axis);
 }
 
@@ -147,8 +147,8 @@
 .signal-stability {
   display: inline-block;
   border: 1px solid var(--rule);
-  padding: 1px 6px;
-  font-size: 12px;
+  padding: var(--grid-1) var(--grid-2);
+  font-size: var(--type-12);
   text-transform: capitalize;
 }
 
@@ -176,23 +176,23 @@
 
 .signal-methods article {
   border-top: 1px solid var(--rule);
-  padding: 14px 0;
+  padding: var(--grid-3) 0;
 }
 
 .signal-methods h3 {
   font-family: var(--font-serif);
   font-weight: 400;
   font-size: var(--text-lg);
-  margin: 0 0 4px;
+  margin: 0 0 var(--grid-1);
 }
 
 .signal-methods p {
-  margin: 0 0 5px;
+  margin: 0 0 var(--grid-2);
   max-width: 62ch;
 }
 
 .signal-methods a {
-  font-size: 13px;
+  font-size: var(--type-14);
 }
 
 .signal-counts {
@@ -206,7 +206,7 @@
 .signal-counts button {
   border: 0;
   border-right: 1px solid var(--rule);
-  padding: 12px 8px;
+  padding: var(--grid-3) var(--grid-2);
   text-align: left;
   min-width: 0;
 }
@@ -223,21 +223,21 @@
 .signal-count-number {
   display: block;
   font-family: var(--font-serif);
-  font-size: clamp(28px, 7vw, 40px);
+  font-size: var(--type-39);
   line-height: 1;
 }
 
 .signal-counts .label {
   display: block;
-  margin-top: 4px;
-  font-size: 11px;
+  margin-top: var(--grid-1);
+  font-size: var(--type-12);
   line-height: 1.25;
 }
 
 .signal-counts .fine {
   display: block;
-  margin-top: 3px;
-  font-size: 11px;
+  margin-top: var(--grid-1);
+  font-size: var(--type-12);
   line-height: 1.25;
 }
 
@@ -268,28 +268,28 @@
   font-family: var(--font-serif);
   font-size: var(--text-xl);
   font-weight: 400;
-  margin: 0 0 8px;
+  margin: 0 0 var(--grid-2);
 }
 
 .signal-answer-head {
-  font-size: 18px;
+  font-size: var(--type-16);
   line-height: 1.45;
-  margin: 0 0 10px;
+  margin: 0 0 var(--grid-3);
 }
 
 .signal-answer ul {
-  padding-left: 20px;
-  margin: 10px 0 0;
+  padding-left: var(--grid-4);
+  margin: var(--grid-3) 0 0;
 }
 
 .signal-answer li {
-  margin-bottom: 5px;
+  margin-bottom: var(--grid-2);
 }
 
 .signal-caveat-box {
   background: var(--accent-soft);
   border-top: 2px solid var(--accent);
-  padding: 14px;
+  padding: var(--grid-3);
   margin-top: var(--space-4);
   max-width: 76ch;
 }
@@ -300,7 +300,7 @@
 
 .signal-method-box {
   border-top: 1px solid var(--rule);
-  padding-top: 14px;
+  padding-top: var(--grid-3);
   margin-top: var(--space-4);
   max-width: 76ch;
 }
@@ -328,9 +328,9 @@
 .signal-other li {
   display: flex;
   justify-content: space-between;
-  gap: 14px;
+  gap: var(--grid-3);
   border-bottom: 1px solid var(--rule);
-  padding: 8px 0;
+  padding: var(--grid-2) 0;
 }
 
 .signal-other li .fine {
@@ -360,13 +360,13 @@
 
   .signal-methods {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0 24px;
+    gap: 0 var(--grid-4);
   }
 }
 
 .signal-warning {
-  margin: 10px 0;
-  padding: 10px 12px;
+  margin: var(--grid-3) 0;
+  padding: var(--grid-3) var(--grid-3);
   border-left: 3px solid var(--signal);
   background: var(--paper-2);
   color: var(--ink-2);

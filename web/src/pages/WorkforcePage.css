@@ -16,14 +16,14 @@
 .workforce-number {
   display: block;
   font-family: var(--font-serif);
-  font-size: clamp(30px, 4vw, 46px);
+  font-size: var(--type-39);
   line-height: 1;
   color: var(--ink);
 }
 
 .workforce-summary .label {
   display: block;
-  margin-top: 4px;
+  margin-top: var(--grid-1);
 }
 
 .workforce-callout {
@@ -50,13 +50,13 @@
 
 .agency-grid h3 {
   font-family: var(--font-serif);
-  font-size: 22px;
-  margin: 0 0 6px;
+  font-size: var(--type-20);
+  margin: 0 0 var(--grid-2);
 }
 
 .agency-grid p {
   max-width: 60ch;
-  margin: 0 0 8px;
+  margin: 0 0 var(--grid-2);
 }
 
 .workforce-tabs {
@@ -146,21 +146,21 @@
 
   .workforce-table th[scope='row'] {
     font-weight: 600;
-    margin-bottom: 6px;
+    margin-bottom: var(--grid-2);
   }
 
   .workforce-table td {
     display: grid;
     grid-template-columns: minmax(118px, 42%) 1fr;
-    gap: 8px;
-    padding: 4px 0;
+    gap: var(--grid-2);
+    padding: var(--grid-1) 0;
     border: 0;
   }
 
   .workforce-table td::before {
     content: attr(data-label);
     color: var(--ink-3);
-    font-size: 12px;
+    font-size: var(--type-12);
   }
 
   .workforce-table td[colspan] {
@@ -179,7 +179,7 @@
   align-items: center;
   cursor: pointer;
   font-weight: 600;
-  margin: 10px 0;
+  margin: var(--grid-3) 0;
 }
 
 .workforce-page .workforce-chppd-details summary:focus-visible {

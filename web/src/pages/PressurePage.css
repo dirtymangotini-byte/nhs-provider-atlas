@@ -11,7 +11,7 @@
   border-bottom: 1px solid var(--rule);
   background: transparent;
   padding: var(--space-3) var(--space-4);
-  font-size: 15px;
+  font-size: var(--type-14);
   line-height: 1.55;
   max-width: 80ch;
 }
@@ -35,8 +35,8 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 3px;
-  font-size: 13px;
+  gap: var(--grid-1);
+  font-size: var(--type-14);
 }
 
 .pressure-bands b {
@@ -48,9 +48,9 @@
 .pressure-filter {
   display: flex;
   align-items: flex-end;
-  gap: 14px 22px;
+  gap: var(--grid-3) var(--grid-4);
   flex-wrap: wrap;
-  padding-bottom: 8px;
+  padding-bottom: var(--grid-2);
 }
 
 .pressure-filter .field {
@@ -69,10 +69,10 @@
   color: var(--ink);
   font: inherit;
   font-family: var(--font-sans);
-  font-size: 10px;
+  font-size: var(--type-12);
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  padding: 8px 13px;
+  padding: var(--grid-2) var(--grid-3);
   cursor: pointer;
   transition: color var(--transition), border-color var(--transition);
 }
@@ -115,7 +115,7 @@
 
 .pressure-icb-col,
 .pressure-region-col {
-  font-size: 12.5px;
+  font-size: var(--type-12);
 }
 
 @media (max-width: 900px) {
@@ -137,13 +137,13 @@
   }
 
   .pressure-rule-table .pressure-bands {
-    font-size: 12.5px;
+    font-size: var(--type-12);
   }
 
   .pressure-table td,
   .pressure-table th {
-    padding-left: 6px;
-    padding-right: 6px;
+    padding-left: var(--grid-2);
+    padding-right: var(--grid-2);
   }
 
   .pressure-region-col {
@@ -165,7 +165,7 @@
 /* v1.28.0: band edges and atlas index notes */
 .pressure-band-basis {
   display: block;
-  margin-top: 2px;
+  margin-top: var(--grid-1);
   color: var(--ink-2);
 }
 

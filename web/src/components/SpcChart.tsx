@@ -114,14 +114,14 @@ export function SpcChart({ spc, unit, label, height = 220, forecast = null, sour
               tickFormatter={periodLabel}
               tickLine={false}
               axisLine={false}
-              tick={{ fontSize: 10, fill: CHART.axis }}
+              tick={{ fontSize: 12, fill: CHART.axis }}
               minTickGap={24}
             />
             <YAxis
               width={54}
               tickLine={false}
               axisLine={false}
-              tick={{ fontSize: 10, fill: CHART.axis }}
+              tick={{ fontSize: 12, fill: CHART.axis }}
               domain={['auto', 'auto']}
               tickFormatter={(value: number) => formatFigure(value, unit)}
             />
@@ -161,21 +161,21 @@ export function SpcChart({ spc, unit, label, height = 220, forecast = null, sour
               y={spc.centre}
               stroke={CHART.axis}
               strokeWidth={1}
-              label={{ value: 'mean', position: 'insideTopRight', fontSize: 10, fill: CHART.axis }}
+              label={{ value: 'mean', position: 'insideTopRight', fontSize: 12, fill: CHART.axis }}
             />
             <ReferenceLine
               y={spc.ucl}
               stroke={CHART.axis}
               strokeDasharray="4 4"
               ifOverflow="extendDomain"
-              label={{ value: 'upper limit', position: 'insideTopRight', fontSize: 10, fill: CHART.axis }}
+              label={{ value: 'upper limit', position: 'insideTopRight', fontSize: 12, fill: CHART.axis }}
             />
             <ReferenceLine
               y={spc.lcl}
               stroke={CHART.axis}
               strokeDasharray="4 4"
               ifOverflow="extendDomain"
-              label={{ value: 'lower limit', position: 'insideBottomRight', fontSize: 10, fill: CHART.axis }}
+              label={{ value: 'lower limit', position: 'insideBottomRight', fontSize: 12, fill: CHART.axis }}
             />
             {target !== null && (
               <ReferenceLine
@@ -186,7 +186,7 @@ export function SpcChart({ spc, unit, label, height = 220, forecast = null, sour
                 label={{
                   value: `standard ${formatFigure(target, unit)}`,
                   position: 'insideBottomLeft',
-                  fontSize: 10,
+                  fontSize: 12,
                   fill: CHART.strong,
                 }}
               />

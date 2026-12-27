@@ -1,11 +1,13 @@
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import { NavLink, Outlet, useLocation, useSearchParams } from 'react-router-dom';
-import { fetchMeta, mode } from '../api/client';
+import { fetchMeta, fetchSiteIndex, mode } from '../api/client';
+import { overdueSummary } from '../lib/freshness';
 import { rememberArea } from '../lib/lastArea';
 import { PRIMARY_NAV_GROUPS } from '../lib/navigation';
 import { readScope, withScope } from '../lib/scope';
 import { APP_BUILD_DATE, APP_COMMIT, APP_VERSION, buildDateLabel } from '../lib/version';
+import { AtlasHero } from './AtlasHero';
 import { AutoCsv } from './AutoCsv';
 import { FreshnessNotice } from './FreshnessNotice';
 import { ScopeBar } from './ScopeBar';
@@ -18,6 +20,12 @@ export function Layout() {
     enabled: mode === 'static',
     staleTime: Infinity,
   });
+  const { data: index } = useQuery({
+    queryKey: ['site-index'],
+    queryFn: fetchSiteIndex,
+    staleTime: Infinity,
+  });
+  const overdue = overdueSummary(index?.freshness);
   const [params] = useSearchParams();
   const scope = readScope(params);
   const location = useLocation();
@@ -44,7 +52,7 @@ export function Layout() {
   }, [scope.kind, scope.code]);
 
   return (
-    <div className="app">
+    <div className={`app scope-${scope.kind} freshness-${overdue ? 'overdue' : 'ok'}${pathname === '/nof' ? ' page-nof-overview' : ''}`} data-scope={scope.kind} data-freshness={overdue ? 'overdue' : 'ok'}>
       <a
         className="skip-link"
         href="#main"
@@ -110,6 +118,7 @@ export function Layout() {
         </nav>
 
         <div className="header-meta">
+          <span className="header-rules-tag">NHS rules · 2025/26</span>
           {mode === 'static' && (
             <span className="sample-chip" title={meta?.note}>
               Provider directory{meta ? ` · ${meta.providers.toLocaleString('en-GB')}` : ''}
@@ -121,6 +130,7 @@ export function Layout() {
 
       <ScopeBar />
       <FreshnessNotice />
+      <AtlasHero />
 
       <main id="main" tabIndex={-1}>
         <Outlet />

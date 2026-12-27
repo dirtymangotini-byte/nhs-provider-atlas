@@ -13,7 +13,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px 28px;
+  gap: var(--grid-3) var(--grid-5);
   flex-wrap: wrap;
 }
 
@@ -21,15 +21,15 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 4px 8px;
-  font-size: 12.5px;
+  gap: var(--grid-1) var(--grid-2);
+  font-size: var(--type-12);
   min-width: 0;
 }
 
 .scope-crumb {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--grid-2);
   min-width: 0;
 }
 
@@ -65,8 +65,8 @@
   background: none;
   color: var(--ink-3);
   font: inherit;
-  font-size: 11px;
-  padding: 1px 0;
+  font-size: var(--type-12);
+  padding: var(--grid-1) 0;
   cursor: pointer;
   transition: color var(--transition), border-color var(--transition);
 }
@@ -79,7 +79,7 @@
 .scope-tools {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--grid-3);
   min-width: 0;
   flex: 1 1 400px;
   justify-content: flex-end;
@@ -98,8 +98,8 @@
   background: transparent;
   color: var(--ink);
   font: inherit;
-  font-size: 13px;
-  padding: 5px 0;
+  font-size: var(--type-14);
+  padding: var(--grid-2) 0;
 }
 
 .scope-search input::placeholder {
@@ -117,8 +117,8 @@
   background: transparent;
   color: var(--ink);
   font: inherit;
-  font-size: 12px;
-  padding: 5px 2px;
+  font-size: var(--type-12);
+  padding: var(--grid-2) var(--grid-1);
   max-width: 195px;
 }
 
@@ -144,7 +144,7 @@
   display: block;
   width: 100%;
   text-align: left;
-  padding: 9px 11px;
+  padding: var(--grid-3) var(--grid-3);
   border: 0;
   border-bottom: 1px solid var(--rule-soft);
   background: none;
@@ -161,22 +161,22 @@
 
 .scope-hit-label {
   display: block;
-  font-size: 13px;
+  font-size: var(--type-14);
   font-weight: 500;
   line-height: 1.35;
 }
 
 .scope-hit-sub {
   display: block;
-  margin-top: 1px;
-  font-size: 11.5px;
+  margin-top: var(--grid-1);
+  font-size: var(--type-12);
   color: var(--ink-3);
   text-transform: capitalize;
 }
 
 .scope-none {
-  padding: 10px 11px;
-  font-size: 12px;
+  padding: var(--grid-3) var(--grid-3);
+  font-size: var(--type-12);
   color: var(--ink-3);
 }
 
@@ -186,8 +186,8 @@
   padding: 0 var(--gutter) 7px;
   display: flex;
   justify-content: space-between;
-  gap: 10px;
-  font-size: 10.5px;
+  gap: var(--grid-3);
+  font-size: var(--type-12);
   color: var(--ink-3);
 }
 
@@ -205,7 +205,7 @@
   width: 1px;
   height: 1px;
   padding: 0;
-  margin: -1px;
+  margin: calc(-1 * var(--grid-1));
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
@@ -215,12 +215,12 @@
 @media (max-width: 720px) {
   .scope-inner {
     padding: 8px var(--gutter) 7px;
-    gap: 7px 12px;
+    gap: var(--grid-2) var(--grid-3);
   }
 
   .scope-crumbs {
     width: 100%;
-    font-size: 11.5px;
+    font-size: var(--type-12);
   }
 
   .scope-tools {
@@ -234,7 +234,7 @@
 
   .scope-switch {
     max-width: 52%;
-    font-size: 11px;
+    font-size: var(--type-12);
   }
 
   .scope-here {
@@ -262,14 +262,14 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 6px;
+  gap: var(--grid-2);
   border: 0;
   border-bottom: 1px solid var(--rule-strong);
   background: transparent;
   color: var(--ink);
   font: inherit;
-  font-size: 12px;
-  padding: 5px 2px;
+  font-size: var(--type-12);
+  padding: var(--grid-2) var(--grid-1);
   cursor: pointer;
   text-align: left;
 }
@@ -298,8 +298,8 @@
   background: var(--paper);
   color: var(--ink);
   font: inherit;
-  font-size: 14px;
-  padding: 9px 11px;
+  font-size: var(--type-14);
+  padding: var(--grid-3) var(--grid-3);
 }
 
 .scope-picker-input:focus {
@@ -316,7 +316,7 @@
   display: block;
   width: 100%;
   text-align: left;
-  padding: 8px 11px;
+  padding: var(--grid-2) var(--grid-3);
   border: 0;
   border-bottom: 1px solid var(--rule-soft);
   background: none;
@@ -339,12 +339,12 @@
   .scope-inner {
     flex-wrap: nowrap;
     padding: 6px var(--gutter);
-    gap: 8px;
+    gap: var(--grid-2);
   }
 
   .scope-tools {
     flex: 1 1 100%;
-    gap: 8px;
+    gap: var(--grid-2);
   }
 
   .scope-picker {
@@ -353,8 +353,8 @@
   }
 
   .scope-picker-toggle {
-    font-size: 11px;
-    padding: 4px 2px;
+    font-size: var(--type-12);
+    padding: var(--grid-1) var(--grid-1);
   }
 
   .scope-search {
@@ -362,7 +362,7 @@
   }
 
   .scope-search input {
-    font-size: 12px;
-    padding: 4px 0;
+    font-size: var(--type-12);
+    padding: var(--grid-1) 0;
   }
 }

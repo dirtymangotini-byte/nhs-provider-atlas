@@ -7,48 +7,48 @@
 .watchlist-picker {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px 36px;
+  gap: var(--grid-4) var(--grid-6);
   border-top: var(--border-strong);
   border-bottom: var(--border);
-  padding: 14px 0;
+  padding: var(--grid-3) 0;
 }
 
 .watchlist-add {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  gap: 12px;
+  gap: var(--grid-3);
   align-items: end;
 }
 
 .watchlist-list {
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: var(--grid-5);
 }
 
 .watchlist-entry {
   border-top: var(--border-strong);
-  padding-top: 14px;
+  padding-top: var(--grid-3);
 }
 
 .watchlist-head {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 16px;
-  padding-bottom: 8px;
+  gap: var(--grid-3);
+  padding-bottom: var(--grid-2);
 }
 
 .watchlist-head h2 {
-  font-size: 24px;
-  margin-top: 2px;
+  font-size: var(--type-25);
+  margin-top: var(--grid-1);
 }
 
 .watchlist-empty {
   color: var(--ink-2);
   max-width: 64ch;
   border-left: 3px solid var(--rule-strong);
-  padding-left: 12px;
+  padding-left: var(--grid-3);
 }
 
 .watchlist-table td {

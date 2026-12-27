@@ -8,7 +8,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
-  gap: 14px 24px;
+  gap: var(--grid-3) var(--grid-4);
   padding-bottom: var(--space-4);
   border-bottom: 1px solid var(--ink);
 }
@@ -16,15 +16,15 @@
 .watch-filters label {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--grid-1);
   min-width: 180px;
 }
 
 .watch-filters select {
   font: inherit;
   font-family: var(--font-sans);
-  font-size: 14px;
-  padding: 7px 0;
+  font-size: var(--type-14);
+  padding: var(--grid-2) 0;
   background: transparent;
   border: 0;
   border-bottom: 1px solid var(--rule-strong);
@@ -33,20 +33,20 @@
 }
 
 .watch-match {
-  margin: 0 0 6px;
-  font-size: 12.5px;
+  margin: 0 0 var(--grid-2);
+  font-size: var(--type-12);
   color: var(--ink-3);
 }
 
 .watch-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 40px;
+  gap: 0 var(--grid-6);
 }
 
 .watch-card {
   display: flex;
-  gap: 14px;
+  gap: var(--grid-3);
   border: 0;
   border-top: 1px solid var(--ink);
   border-bottom: 1px solid var(--rule);
@@ -57,9 +57,9 @@
 
 .watch-rank {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: var(--type-12);
   color: var(--accent);
-  padding-top: 4px;
+  padding-top: var(--grid-1);
   flex: 0 0 24px;
 }
 
@@ -69,10 +69,10 @@
 
 .watch-name {
   font-family: var(--font-serif);
-  font-size: 21px;
+  font-size: var(--type-20);
   font-weight: 400;
   line-height: 1.15;
-  margin: 0 0 5px;
+  margin: 0 0 var(--grid-2);
 }
 
 .watch-name a {
@@ -86,16 +86,16 @@
 }
 
 .watch-meta {
-  margin: 0 0 10px;
-  font-size: 12px;
+  margin: 0 0 var(--grid-3);
+  font-size: var(--type-12);
   color: var(--ink-3);
   overflow-wrap: anywhere;
 }
 
 .watch-count {
-  margin: 0 0 12px;
-  font-size: 13.5px;
-  padding-bottom: 9px;
+  margin: 0 0 var(--grid-3);
+  font-size: var(--type-14);
+  padding-bottom: var(--grid-3);
   border-bottom: 1px solid var(--rule);
 }
 
@@ -104,11 +104,11 @@
 }
 
 .watch-worst-row {
-  margin: 0 0 9px;
+  margin: 0 0 var(--grid-3);
 }
 
 .watch-worst-row dt {
-  font-size: 12.5px;
+  font-size: var(--type-12);
   font-weight: 600;
   line-height: 1.35;
 }
@@ -117,17 +117,17 @@
   display: block;
   font-weight: 400;
   color: var(--ink-3);
-  font-size: 12px;
+  font-size: var(--type-12);
 }
 
 .watch-worst-row dd {
-  margin: 3px 0 0;
-  font-size: 13px;
+  margin: var(--grid-1) 0 0;
+  font-size: var(--type-14);
   line-height: 1.45;
 }
 
 .watch-pressure {
-  margin: 7px 0 0;
+  margin: var(--grid-2) 0 0;
 }
 
 .watch-period,
@@ -152,6 +152,6 @@
   }
 
   .watch-card {
-    padding: 14px 0 20px;
+    padding: var(--grid-3) 0 var(--grid-4);
   }
 }

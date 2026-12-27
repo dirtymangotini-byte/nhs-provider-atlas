@@ -5,18 +5,18 @@
 .sitemap-groups {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px 40px;
+  gap: var(--grid-5) var(--grid-6);
 }
 
 .sitemap-group {
   border-top: 2px solid var(--ink);
-  padding-top: 12px;
+  padding-top: var(--grid-3);
   min-width: 0;
 }
 
 .sitemap-group h2 {
-  font-size: 24px;
-  margin-bottom: 10px;
+  font-size: var(--type-25);
+  margin-bottom: var(--grid-3);
 }
 
 .sitemap-group ul {
@@ -28,14 +28,14 @@
 .sitemap-group li {
   display: flex;
   flex-direction: column;
-  gap: 1px;
-  padding: 7px 0;
+  gap: var(--grid-1);
+  padding: var(--grid-2) 0;
   border-bottom: 1px solid var(--rule-soft);
-  font-size: 14px;
+  font-size: var(--type-14);
 }
 
 .sitemap-group .mono {
-  font-size: 11px;
+  font-size: var(--type-12);
   color: var(--ink-3);
   overflow-wrap: anywhere;
 }
@@ -43,6 +43,6 @@
 @media (max-width: 720px) {
   .sitemap-groups {
     grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
+    gap: var(--grid-4);
   }
 }

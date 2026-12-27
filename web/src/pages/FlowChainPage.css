@@ -1,16 +1,16 @@
 .flow-rule {
   border-left: 3px solid var(--accent);
-  padding: 10px 14px;
+  padding: var(--grid-3) var(--grid-3);
   margin: var(--space-4) 0;
   background: var(--paper-2);
-  font-size: 15px;
+  font-size: var(--type-14);
   line-height: 1.5;
 }
 
 .flow-counts {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 1px;
+  gap: var(--grid-1);
   background: var(--rule);
   border: 1px solid var(--rule);
   margin: var(--space-4) 0;
@@ -18,12 +18,12 @@
 
 .flow-count {
   background: var(--paper);
-  padding: 12px 14px;
+  padding: var(--grid-3) var(--grid-3);
 }
 
 .flow-count .label {
   display: block;
-  font-size: 11px;
+  font-size: var(--type-12);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--muted);
@@ -32,9 +32,9 @@
 .flow-count b {
   display: block;
   font-family: var(--font-display);
-  font-size: 30px;
+  font-size: var(--type-31);
   line-height: 1;
-  margin: 4px 0;
+  margin: var(--grid-1) 0;
 }
 
 .flow-medians,
@@ -72,13 +72,13 @@
 .flow-raw {
   display: block;
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: var(--type-14);
 }
 
 .flow-delta {
   display: block;
-  margin-top: 3px;
-  font-size: 11px;
+  margin-top: var(--grid-1);
+  font-size: var(--type-12);
   color: var(--muted);
 }
 
@@ -90,11 +90,11 @@
 .flow-label {
   display: inline-block;
   border: 1px solid var(--ink);
-  padding: 3px 7px;
-  font-size: 12px;
+  padding: var(--grid-1) var(--grid-2);
+  font-size: var(--type-12);
   font-weight: 700;
   white-space: nowrap;
-  margin-bottom: 4px;
+  margin-bottom: var(--grid-1);
 }
 
 .flow-label.is-pressure {
@@ -119,17 +119,17 @@
 }
 
 .flow-limits ul {
-  padding-left: 20px;
+  padding-left: var(--grid-4);
 }
 
 .flow-limits li {
-  margin-bottom: 8px;
+  margin-bottom: var(--grid-2);
   line-height: 1.5;
 }
 
 .flow-foot {
   border-top: 1px solid var(--rule);
-  padding-top: 10px;
+  padding-top: var(--grid-3);
 }
 
 @media (max-width: 760px) {

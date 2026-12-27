@@ -104,6 +104,7 @@ import { NoFProvidersPage } from './pages/NoFProvidersPage';
 import { NoFRankingsPage } from './pages/NoFRankingsPage';
 import { NoFReferencePage } from './pages/NoFReferencePage';
 import { NoFVerificationPage } from './pages/NoFVerificationPage';
+import './styles/visual-system.css';
 
 function NotFound() {
   return (

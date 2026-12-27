@@ -5,7 +5,7 @@
 .sort-button {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--grid-1);
   padding: 0;
   border: 0;
   background: none;
@@ -28,7 +28,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
-  gap: 14px 26px;
+  gap: var(--grid-3) var(--grid-5);
   padding-bottom: var(--space-4);
 }
 
@@ -39,14 +39,14 @@
 
 .trusts-filter .range {
   margin-left: auto;
-  padding-bottom: 8px;
+  padding-bottom: var(--grid-2);
 }
 
 .trust-rank-controls {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
-  gap: 10px 20px;
+  gap: var(--grid-3) var(--grid-4);
   padding-bottom: var(--space-3);
 }
 
@@ -55,7 +55,7 @@
 }
 
 .trust-rank-direction {
-  margin-bottom: 8px;
+  margin-bottom: var(--grid-2);
   white-space: nowrap;
 }
 
@@ -64,12 +64,12 @@
   width: 26px;
   color: var(--ink-3);
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: var(--type-12);
   text-align: right;
 }
 
 .trust-rank-note {
-  margin-top: 10px;
+  margin-top: var(--grid-3);
   max-width: 82ch;
 }
 
@@ -86,11 +86,11 @@
 .mover-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px 40px;
+  gap: var(--grid-4) var(--grid-6);
 }
 
 .mover-column h3 {
-  margin-bottom: 6px;
+  margin-bottom: var(--grid-2);
 }
 
 .mover-list {
@@ -103,10 +103,10 @@
 .mover-list li {
   display: flex;
   justify-content: space-between;
-  gap: 10px;
-  padding: 9px 0;
+  gap: var(--grid-3);
+  padding: var(--grid-3) 0;
   border-bottom: 1px solid var(--rule-soft);
-  font-size: 13.5px;
+  font-size: var(--type-14);
 }
 
 .mover-list a {
@@ -134,7 +134,7 @@
 
 .mover-value {
   display: block;
-  font-size: 11px;
+  font-size: var(--type-12);
   color: var(--ink-3);
   text-align: right;
 }
@@ -151,7 +151,7 @@
   .site-count-unit {
     display: inline;
     color: var(--ink-3);
-    font-size: 11px;
+    font-size: var(--type-12);
   }
 
   .trusts-filter .field {

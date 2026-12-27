@@ -15,7 +15,7 @@
   border-right: 1px solid var(--rule);
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: var(--grid-1);
 }
 
 .nof-counts > div:last-child {
@@ -25,7 +25,7 @@
 .nof-count {
   display: block;
   font-family: var(--font-serif);
-  font-size: clamp(26px, 4vw, 36px);
+  font-size: var(--type-39);
   line-height: 1;
   letter-spacing: -0.02em;
 }
@@ -36,7 +36,7 @@
   margin: var(--space-5) 0;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--grid-3);
 }
 
 .nof-block h2 {
@@ -67,23 +67,23 @@
 .nof-rules {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 0 28px;
+  gap: 0 var(--grid-5);
 }
 
 .nof-rule {
   border-top: 1px solid var(--rule);
-  padding: 12px 0;
+  padding: var(--grid-3) 0;
 }
 
 .nof-rule h3 {
   font-family: var(--font-serif);
   font-weight: 400;
-  font-size: 20px;
-  margin: 0 0 5px;
+  font-size: var(--type-20);
+  margin: 0 0 var(--grid-2);
 }
 
 .nof-rule p {
-  margin: 0 0 5px;
+  margin: 0 0 var(--grid-2);
 }
 
 .nof-domain {
@@ -93,11 +93,11 @@
 .nof-domain summary,
 .nof-gaps summary {
   cursor: pointer;
-  padding: 13px 0;
+  padding: var(--grid-3) 0;
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  gap: 8px 18px;
+  gap: var(--grid-2) var(--grid-4);
   flex-wrap: wrap;
   font-weight: 600;
 }
@@ -105,29 +105,29 @@
 .nof-metrics {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 0 28px;
+  gap: 0 var(--grid-5);
   padding-bottom: var(--space-4);
 }
 
 .nof-metric {
   border-top: 1px solid var(--rule);
-  padding: 13px 0;
+  padding: var(--grid-3) 0;
   min-width: 0;
 }
 
 .nof-metric-top {
   display: flex;
-  gap: 7px;
+  gap: var(--grid-2);
   align-items: center;
   flex-wrap: wrap;
 }
 
 .nof-axis,
 .nof-held {
-  font-size: 9px;
+  font-size: var(--type-12);
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  padding: 2px 6px;
+  padding: var(--grid-1) var(--grid-2);
   border: 1px solid var(--rule);
   color: var(--ink-2);
 }
@@ -148,21 +148,21 @@
 .nof-metric h4 {
   font-family: var(--font-serif);
   font-weight: 400;
-  font-size: 18px;
+  font-size: var(--type-16);
   line-height: 1.2;
-  margin: 7px 0 4px;
+  margin: var(--grid-2) 0 var(--grid-1);
 }
 
 .nof-metric p {
-  margin: 0 0 5px;
+  margin: 0 0 var(--grid-2);
 }
 
 .nof-rule-line {
-  font-size: 13.5px;
+  font-size: var(--type-14);
 }
 
 .nof-gap-line {
-  font-size: 13.5px;
+  font-size: var(--type-14);
   color: var(--ink-2);
 }
 
@@ -181,12 +181,12 @@
 
   .nof-counts > div {
     border-bottom: 1px solid var(--rule);
-    padding-right: 10px;
+    padding-right: var(--grid-3);
   }
 
   .nof-counts > div:nth-child(2n) {
     border-right: 0;
-    padding-left: 12px;
+    padding-left: var(--grid-3);
   }
 
   .nof-counts > div:nth-last-child(-n + 2) {
@@ -195,13 +195,13 @@
 
   .nof-domain-table .results-table th,
   .nof-domain-table .results-table td {
-    font-size: 12px;
-    padding-right: 8px;
+    font-size: var(--type-12);
+    padding-right: var(--grid-2);
   }
 
   .nof-domain summary {
     flex-direction: column;
-    gap: 3px;
+    gap: var(--grid-1);
   }
 }
 

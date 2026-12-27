@@ -17,13 +17,13 @@
   padding: var(--space-3);
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--grid-2);
   min-width: 0;
 }
 
 .cs-card-title {
   margin: 0;
-  font-size: 11px;
+  font-size: var(--type-12);
   letter-spacing: 0.09em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -33,20 +33,20 @@
 .cs-card-value {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: clamp(30px, 4vw, 42px);
+  font-size: var(--type-39);
   line-height: 1;
   letter-spacing: -0.02em;
 }
 
 .cs-card-line {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--type-14);
   color: var(--ink-2);
 }
 
 .cs-card-source {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--type-12);
   color: var(--ink-3);
   overflow-wrap: anywhere;
 }
@@ -64,7 +64,7 @@
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 8px 24px;
+  gap: var(--grid-2) var(--grid-4);
   flex-wrap: wrap;
 }
 
@@ -89,7 +89,7 @@
 
 .cs-table td,
 .cs-table th {
-  padding-right: 12px;
+  padding-right: var(--grid-3);
 }
 
 .cs-nowrap {
@@ -97,38 +97,38 @@
 }
 
 .cs-table .evidence-trigger {
-  margin-left: 6px;
+  margin-left: var(--grid-2);
 }
 
 .cs-caption {
   caption-side: top;
   text-align: left;
-  font-size: 10px;
+  font-size: var(--type-12);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink-3);
   font-weight: 600;
-  padding: 0 0 8px;
+  padding: 0 0 var(--grid-2);
 }
 
 .cs-note {
   margin: 0;
   max-width: 78ch;
-  font-size: 14px;
+  font-size: var(--type-14);
   color: var(--ink-2);
 }
 
 .cs-limits ul {
   max-width: 78ch;
-  padding-left: 20px;
+  padding-left: var(--grid-4);
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: var(--grid-2);
   margin: 0;
 }
 
 .cs-limits li {
-  font-size: 14px;
+  font-size: var(--type-14);
   color: var(--ink-2);
 }
 
@@ -146,11 +146,11 @@
 
 @media (max-width: 720px) {
   .cs-table {
-    font-size: 12px;
+    font-size: var(--type-12);
   }
 
   .cs-caption {
-    font-size: 9px;
+    font-size: var(--type-12);
   }
 
   .cs-card {

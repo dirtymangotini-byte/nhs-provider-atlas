@@ -12,7 +12,7 @@
 .api-text {
   max-width: 70ch;
   color: var(--ink-2);
-  font-size: 15px;
+  font-size: var(--type-14);
   padding-bottom: var(--space-3);
 }
 
@@ -35,7 +35,7 @@
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 10px;
+  gap: var(--grid-3);
   flex-wrap: wrap;
 }
 
@@ -44,13 +44,13 @@
 }
 
 .example-code {
-  margin: 8px 0 0;
-  padding: 14px 16px;
+  margin: var(--grid-2) 0 0;
+  padding: var(--grid-3) var(--grid-3);
   background: var(--paper-deep);
   border: 0;
   border-left: 2px solid var(--rule-strong);
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: var(--type-12);
   line-height: 1.55;
   color: var(--ink);
   overflow-x: auto;
@@ -70,7 +70,7 @@
   }
 
   .example-code {
-    font-size: 11.5px;
+    font-size: var(--type-12);
     max-height: 220px;
   }
 }

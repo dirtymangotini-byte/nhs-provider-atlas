@@ -137,7 +137,7 @@ function PairCard({ pair }: { pair: CouplingPair }) {
                       name={pair.x_label}
                       tickLine={false}
                       axisLine={false}
-                      tick={{ fontSize: 10, fill: CHART.axis }}
+                      tick={{ fontSize: 12, fill: CHART.axis }}
                       tickCount={4}
                       minTickGap={18}
                       tickFormatter={(value: number) => axisFigure(value, pair.x_unit)}
@@ -149,7 +149,7 @@ function PairCard({ pair }: { pair: CouplingPair }) {
                       width={46}
                       tickLine={false}
                       axisLine={false}
-                      tick={{ fontSize: 10, fill: CHART.axis }}
+                      tick={{ fontSize: 12, fill: CHART.axis }}
                       tickCount={4}
                       tickFormatter={(value: number) => axisFigure(value, pair.y_unit)}
                     />

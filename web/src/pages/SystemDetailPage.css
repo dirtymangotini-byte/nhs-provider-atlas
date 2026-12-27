@@ -19,7 +19,7 @@
   border-left: 3px solid var(--signal);
   background: transparent;
   padding: var(--space-3) var(--space-4);
-  font-size: 15px;
+  font-size: var(--type-14);
   line-height: 1.55;
   max-width: 90ch;
 }
@@ -81,7 +81,7 @@
 
 @media (max-width: 720px) {
   .sys-detail-table .mono {
-    font-size: 12px;
+    font-size: var(--type-12);
   }
 
   .sys-trusts-wrap {
@@ -101,7 +101,7 @@
   }
 
   .system-page .sys-note {
-    font-size: 14px;
-    padding: 10px 12px;
+    font-size: var(--type-14);
+    padding: var(--grid-3) var(--grid-3);
   }
 }

@@ -7,7 +7,7 @@
 .saved-form {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 12px 24px;
+  gap: var(--grid-3) var(--grid-4);
 }
 
 .saved-form-head,
@@ -20,14 +20,14 @@
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--grid-3);
   flex-wrap: wrap;
 }
 
 .saved-form-actions {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: var(--grid-3);
   flex-wrap: wrap;
 }
 
@@ -41,15 +41,15 @@
 .saved-list > li {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  gap: 6px 18px;
-  padding: 13px 0;
+  gap: var(--grid-2) var(--grid-4);
+  padding: var(--grid-3) 0;
   border-bottom: var(--border-soft);
 }
 
 .saved-main {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--grid-1);
   min-width: 0;
 }
 
@@ -64,7 +64,7 @@
 
 .saved-actions {
   display: flex;
-  gap: 12px;
+  gap: var(--grid-3);
   align-items: flex-start;
 }
 
@@ -72,9 +72,9 @@
   grid-column: 1 / -1;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
-  gap: 10px 18px;
+  gap: var(--grid-3) var(--grid-4);
   align-items: end;
-  padding: 10px 0;
+  padding: var(--grid-3) 0;
 }
 
 @media (max-width: 720px) {

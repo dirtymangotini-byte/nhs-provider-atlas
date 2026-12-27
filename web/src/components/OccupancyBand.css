@@ -1,6 +1,6 @@
 .occ {
   display: grid;
-  gap: 9px;
+  gap: var(--grid-3);
   padding: var(--space-4) 0 4px;
 }
 
@@ -8,21 +8,21 @@
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 10px;
+  gap: var(--grid-3);
 }
 
 .occ-value {
   font-family: var(--font-serif);
-  font-size: 34px;
+  font-size: var(--type-31);
   line-height: 1;
   letter-spacing: -0.02em;
 }
 
 .occ-chip {
-  font-size: 9.5px;
+  font-size: var(--type-12);
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  padding: 2px 6px;
+  padding: var(--grid-1) var(--grid-2);
   border: 1px solid currentColor;
 }
 
@@ -90,29 +90,29 @@
   top: -4px;
   width: 2px;
   height: 18px;
-  margin-left: -1px;
+  margin-left: calc(-1 * var(--grid-1));
   background: var(--accent);
 }
 
 .occ-scale {
   display: flex;
   justify-content: space-between;
-  margin-top: -4px;
+  margin-top: calc(-1 * var(--grid-1));
 }
 
 .occ-thresholds {
   margin: 0;
-  padding-left: 18px;
+  padding-left: var(--grid-4);
   display: grid;
-  gap: 4px;
+  gap: var(--grid-1);
 }
 
 .occ-compact .occ-value {
-  font-size: 24px;
+  font-size: var(--type-25);
 }
 
 @media (max-width: 520px) {
   .occ-value {
-    font-size: 28px;
+    font-size: var(--type-31);
   }
 }

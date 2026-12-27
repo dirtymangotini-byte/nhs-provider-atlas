@@ -1,42 +1,42 @@
 .gap-page .gap-stats {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-  gap: 10px;
-  margin: 18px 0;
+  gap: var(--grid-3);
+  margin: var(--grid-4) 0;
 }
 
 .gap-page .gap-stat {
   border: 1px solid var(--line, #c9d2dc);
   background: var(--paper, #fff);
-  padding: 12px 14px;
+  padding: var(--grid-3) var(--grid-3);
   min-width: 0;
 }
 
 .gap-page .gap-stat b {
   display: block;
   font-family: var(--font-serif, Georgia, serif);
-  font-size: clamp(1.35rem, 4vw, 1.9rem);
+  font-size: var(--type-31);
   line-height: 1.1;
   color: var(--ink, #111);
 }
 
 .gap-page .gap-stat span {
   display: block;
-  margin-top: 4px;
+  margin-top: var(--grid-1);
 }
 
 .gap-page .gap-filters {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: var(--grid-3);
   align-items: flex-end;
-  margin: 14px 0;
+  margin: var(--grid-3) 0;
 }
 
 .gap-page .gap-field {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--grid-1);
   flex: 1 1 220px;
   min-width: 0;
 }
@@ -49,7 +49,7 @@
 .gap-page .gap-field select {
   width: 100%;
   min-height: 44px;
-  padding: 8px 10px;
+  padding: var(--grid-2) var(--grid-3);
   border: 1px solid var(--line, #9aa7b5);
   background: var(--paper, #fff);
   color: var(--ink, #111);
@@ -59,8 +59,8 @@
 .gap-page .gap-note {
   border: 1px solid var(--line, #c9d2dc);
   border-left: 4px solid var(--accent, #005eb8);
-  padding: 10px 14px;
-  margin: 14px 0;
+  padding: var(--grid-3) var(--grid-3);
+  margin: var(--grid-3) 0;
   background: var(--paper, #fff);
 }
 
@@ -72,7 +72,7 @@
 
 .gap-page .gap-button {
   min-height: 44px;
-  padding: 8px 14px;
+  padding: var(--grid-2) var(--grid-3);
   border: 1px solid var(--accent, #005eb8);
   background: var(--paper, #fff);
   color: var(--accent, #005eb8);
@@ -98,7 +98,7 @@
 }
 
 .gap-page .gap-source-list li {
-  margin-bottom: 6px;
+  margin-bottom: var(--grid-2);
   overflow-wrap: anywhere;
 }
 
@@ -126,7 +126,7 @@
 
 .gap-page .gap-map-wrap {
   display: grid;
-  gap: 10px;
+  gap: var(--grid-3);
 }
 
 .gap-page .gap-map {
@@ -143,7 +143,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 12px;
+  gap: var(--grid-2) var(--grid-3);
   max-width: 720px;
   margin: 0 auto;
 }
@@ -160,7 +160,7 @@
 }
 
 .gap-page .gap-revision {
-  margin-top: 12px;
+  margin-top: var(--grid-3);
 }
 
 @media (max-width: 520px) {

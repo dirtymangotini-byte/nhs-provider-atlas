@@ -24,7 +24,7 @@
 
 .wnt-card-value {
   font-family: var(--display, Georgia, serif);
-  font-size: 2rem;
+  font-size: var(--type-31);
   line-height: 1.05;
   margin: 0 0 0.75rem;
 }
@@ -33,7 +33,7 @@
   display: grid;
   gap: 0.4rem;
   margin: 0 0 0.85rem;
-  font-size: 0.9rem;
+  font-size: var(--type-14);
 }
 
 .wnt-card-list div {
@@ -44,7 +44,7 @@
 
 .wnt-card-list dt {
   color: var(--muted, #5f5c55);
-  font-size: 0.78rem;
+  font-size: var(--type-12);
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
@@ -95,7 +95,7 @@
   text-align: left;
   padding: 0 0 0.5rem;
   color: var(--muted, #5f5c55);
-  font-size: 0.85rem;
+  font-size: var(--type-14);
 }
 
 .wnt-limits {
@@ -120,6 +120,6 @@
 
 @media (max-width: 560px) {
   .wnt-card-value {
-    font-size: 1.6rem;
+    font-size: var(--type-25);
   }
 }

@@ -673,14 +673,14 @@ export function CoveragePage() {
                 width={150}
                 tickLine={false}
                 axisLine={false}
-                tick={{ fontSize: 11, fill: CHART.ink }}
+                tick={{ fontSize: 12, fill: CHART.ink }}
               />
               <Bar dataKey="value" barSize={14} isAnimationActive={false}>
                 <LabelList
                   dataKey="value"
                   position="right"
                   formatter={(value: number) => formatNumber(value)}
-                  style={{ fontSize: 11, fill: CHART.axis }}
+                  style={{ fontSize: 12, fill: CHART.axis }}
                 />
                 {typeRows.map((row) => (
                   <Cell key={row.name} fill={row.colour} />
@@ -743,14 +743,14 @@ export function CoveragePage() {
                 width={110}
                 tickLine={false}
                 axisLine={false}
-                tick={{ fontSize: 11, fill: CHART.ink }}
+                tick={{ fontSize: 12, fill: CHART.ink }}
               />
               <Bar dataKey="value" barSize={18} isAnimationActive={false}>
                 <LabelList
                   dataKey="value"
                   position="right"
                   formatter={(value: number) => formatNumber(value)}
-                  style={{ fontSize: 11, fill: CHART.axis }}
+                  style={{ fontSize: 12, fill: CHART.axis }}
                 />
                 {sectorRows.map((row) => (
                   <Cell key={row.name} fill={row.colour} />

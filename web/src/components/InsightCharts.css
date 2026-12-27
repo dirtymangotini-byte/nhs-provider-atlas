@@ -2,7 +2,7 @@
 .insight-funnel {
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: var(--grid-2);
 }
 
 .insight-chart {
@@ -18,11 +18,11 @@
 .insight-tooltip {
   background: var(--paper);
   border: 1px solid var(--ink);
-  padding: 8px 10px;
-  font-size: 12px;
+  padding: var(--grid-2) var(--grid-3);
+  font-size: var(--type-12);
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--grid-1);
   box-shadow: none;
 }
 
@@ -36,15 +36,15 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  font-size: 12.5px;
+  gap: var(--grid-1);
+  font-size: var(--type-12);
   line-height: 1.45;
 }
 
 .insight-flags li {
   display: flex;
   align-items: baseline;
-  gap: 7px;
+  gap: var(--grid-2);
 }
 
 .insight-mark {
@@ -63,7 +63,7 @@
 .insight-key {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: var(--grid-2);
   flex-wrap: wrap;
 }
 
@@ -88,12 +88,12 @@
 
 .insight-outside {
   border-top: 1px solid var(--rule);
-  padding-top: 9px;
+  padding-top: var(--grid-3);
 }
 
 .insight-outside ul {
   list-style: none;
-  margin: 4px 0 0;
+  margin: var(--grid-1) 0 0;
   padding: 0;
 }
 
@@ -101,15 +101,15 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  gap: 10px;
+  gap: var(--grid-3);
   width: 100%;
-  padding: 7px 0;
+  padding: var(--grid-2) 0;
   border: 0;
   border-bottom: 1px solid var(--rule-soft);
   background: none;
   color: var(--ink);
   font: inherit;
-  font-size: 12.5px;
+  font-size: var(--type-12);
   text-align: left;
   cursor: pointer;
   transition: color var(--transition);
@@ -121,21 +121,21 @@
 
 @media (max-width: 720px) {
   .insight-note {
-    font-size: 11.5px;
+    font-size: var(--type-12);
   }
 
   .insight-outside-row {
-    font-size: 12px;
+    font-size: var(--type-12);
   }
 }
 
 .insight-data-table {
-  margin-top: 10px;
+  margin-top: var(--grid-3);
 }
 
 .insight-data-table summary {
   cursor: pointer;
   min-height: 24px;
-  font-size: 12px;
+  font-size: var(--type-12);
   color: var(--accent);
 }

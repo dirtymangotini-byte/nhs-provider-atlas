@@ -1,5 +1,10 @@
-import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
+import { useQuery } from '@tanstack/react-query';
+import { Link, NavLink, Outlet, useLocation, useSearchParams } from 'react-router-dom';
+import { fetchSiteIndex } from '../api/client';
+import { overdueSummary } from '../lib/freshness';
+import { readScope } from '../lib/scope';
 import { APP_BUILD_DATE, APP_COMMIT, APP_VERSION, buildDateLabel } from '../lib/version';
+import { AtlasHero } from './AtlasHero';
 import { AutoCsv } from './AutoCsv';
 import { FreshnessNotice } from './FreshnessNotice';
 import './Doors.css';
@@ -67,10 +72,22 @@ function DoorFooter() {
 
 export function DoorLayout() {
   const { pathname } = useLocation();
+  const [params] = useSearchParams();
+  const scope = readScope(params);
   const door = doorForPath(pathname);
+  const { data: index } = useQuery({
+    queryKey: ['site-index'],
+    queryFn: fetchSiteIndex,
+    staleTime: Infinity,
+  });
+  const overdue = overdueSummary(index?.freshness);
 
   return (
-    <div className={`door-app door-app--${door}`}>
+    <div
+      className={`door-app door-app--${door} scope-${scope.kind} freshness-${overdue ? 'overdue' : 'ok'}`}
+      data-scope={scope.kind}
+      data-freshness={overdue ? 'overdue' : 'ok'}
+    >
       <a
         className="skip-link"
         href="#main"
@@ -88,9 +105,12 @@ export function DoorLayout() {
             <Link to="/" className="door-brand">
               Provider Atlas <span>Health and care in England</span>
             </Link>
-            <Link to="/hub" className="door-legacy-link">
-              Find the path for your role
-            </Link>
+            <div className="door-header-tags">
+              <span className="atlas-badge">NHS rules · 2025/26</span>
+              <Link to="/hub" className="door-legacy-link">
+                Find the path for your role
+              </Link>
+            </div>
           </div>
         </header>
       )}
@@ -102,7 +122,10 @@ export function DoorLayout() {
               <Link to="/data" className="door-brand">
                 Provider Atlas <span>Data door</span>
               </Link>
-              <DoorSwitch active="data" />
+              <div className="door-header-tags">
+                <span className="atlas-badge">NHS rules · 2025/26</span>
+                <DoorSwitch active="data" />
+              </div>
             </div>
             <nav className="door-nav" aria-label="Data door">
               <NavLink to="/data" end>
@@ -126,7 +149,10 @@ export function DoorLayout() {
               <Link to="/insights" className="door-brand">
                 Provider Atlas <span>Insights door</span>
               </Link>
-              <DoorSwitch active="insights" />
+              <div className="door-header-tags">
+                <span className="atlas-badge">NHS rules · 2025/26</span>
+                <DoorSwitch active="insights" />
+              </div>
             </div>
             <nav className="door-nav" aria-label="Insights door">
               <NavLink to="/insights" end>
@@ -143,6 +169,7 @@ export function DoorLayout() {
       )}
 
       <FreshnessNotice />
+      <AtlasHero />
 
       <main id="main" tabIndex={-1}>
         <Outlet />

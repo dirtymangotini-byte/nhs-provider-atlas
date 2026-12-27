@@ -8,14 +8,14 @@
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 4px 12px;
-  padding: 10px 0;
+  gap: var(--grid-1) var(--grid-3);
+  padding: var(--grid-3) 0;
   border-top: 1px solid var(--ink);
   border-bottom: 1px solid var(--rule-strong);
 }
 
 .fresh-version .mono {
-  font-size: 12px;
+  font-size: var(--type-12);
   color: var(--ink);
 }
 
@@ -38,10 +38,10 @@
 
 .fresh-source {
   display: block;
-  font-size: 11.5px;
+  font-size: var(--type-12);
   color: var(--accent);
   text-decoration: none;
-  margin-top: 3px;
+  margin-top: var(--grid-1);
 }
 
 .fresh-source:hover {
@@ -71,16 +71,16 @@
 
   .fresh-table td,
   .fresh-table th {
-    padding-left: 6px;
-    padding-right: 6px;
+    padding-left: var(--grid-2);
+    padding-right: var(--grid-2);
   }
 
   .fresh-table .subline {
-    font-size: 11px;
+    font-size: var(--type-12);
   }
 
   .fresh-version {
-    gap: 3px 8px;
+    gap: var(--grid-1) var(--grid-2);
   }
 
   .fresh-version-note {

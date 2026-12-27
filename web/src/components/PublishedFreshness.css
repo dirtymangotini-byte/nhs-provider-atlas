@@ -1,10 +1,10 @@
 .published-freshness {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--grid-3);
   border-top: 1px solid var(--ink);
   border-bottom: 1px solid var(--rule-strong);
-  padding: 12px 0;
+  padding: var(--grid-3) 0;
   min-width: 0;
 }
 
@@ -13,22 +13,22 @@
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 6px 16px;
+  gap: var(--grid-2) var(--grid-3);
 }
 
 .published-freshness-head .eyebrow {
-  margin: 0 0 4px;
+  margin: 0 0 var(--grid-1);
 }
 
 .published-freshness-run {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--type-14);
 }
 
 .published-freshness-stats {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px 12px;
+  gap: var(--grid-2) var(--grid-3);
 }
 
 .published-freshness-stats div {
@@ -38,7 +38,7 @@
 .published-freshness-stats b {
   display: block;
   font-family: var(--display);
-  font-size: clamp(18px, 2.4vw, 26px);
+  font-size: var(--type-25);
   font-weight: 500;
   line-height: 1.05;
   color: var(--ink);
@@ -47,8 +47,8 @@
 
 .published-freshness-stats span {
   display: block;
-  margin-top: 2px;
-  font-size: 11px;
+  margin-top: var(--grid-1);
+  font-size: var(--type-12);
   line-height: 1.3;
   color: var(--ink-3);
   text-transform: uppercase;
@@ -58,7 +58,7 @@
 .published-source-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--grid-2);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -67,8 +67,8 @@
 .published-source-chips li {
   border: 1px solid var(--rule);
   border-radius: 999px;
-  padding: 3px 9px;
-  font-size: 12px;
+  padding: var(--grid-1) var(--grid-3);
+  font-size: var(--type-12);
   line-height: 1.3;
   color: var(--ink-2);
   overflow-wrap: anywhere;
@@ -95,7 +95,7 @@
 }
 
 .published-fetched {
-  margin-left: 8px;
+  margin-left: var(--grid-2);
   white-space: normal;
 }
 
@@ -103,8 +103,8 @@
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 5px 8px;
-  font-size: 12px;
+  gap: var(--grid-2) var(--grid-2);
+  font-size: var(--type-12);
   line-height: 1.3;
 }
 

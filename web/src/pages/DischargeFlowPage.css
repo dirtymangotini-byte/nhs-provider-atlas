@@ -10,7 +10,7 @@
   padding: var(--space-4) 0;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--grid-3);
   max-width: 78ch;
 }
 
@@ -28,9 +28,9 @@
 
 .dis-nao ul {
   margin: 0;
-  padding-left: 20px;
+  padding-left: var(--grid-4);
   display: grid;
-  gap: 4px;
+  gap: var(--grid-1);
 }
 
 .dis-summary {
@@ -45,7 +45,7 @@
   border-right: 1px solid var(--rule);
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--grid-1);
 }
 
 .dis-summary article:last-child {
@@ -54,7 +54,7 @@
 
 .dis-summary b {
   font-family: var(--font-serif);
-  font-size: 28px;
+  font-size: var(--type-31);
   font-weight: 400;
   line-height: 1.05;
 }
@@ -63,7 +63,7 @@
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 6px 20px;
+  gap: var(--grid-2) var(--grid-4);
   flex-wrap: wrap;
   margin-bottom: var(--space-3);
 }
@@ -71,9 +71,9 @@
 .dis-caption {
   caption-side: top;
   text-align: left;
-  font-size: 12px;
+  font-size: var(--type-12);
   color: var(--ink-3);
-  padding-bottom: 8px;
+  padding-bottom: var(--grid-2);
 }
 
 .dis-table {
@@ -85,39 +85,39 @@
 }
 
 .dis-table .evidence-trigger {
-  margin-left: 8px;
+  margin-left: var(--grid-2);
 }
 
 .dis-not-held {
   color: var(--ink-3);
-  font-size: 13px;
+  font-size: var(--type-14);
 }
 
 .dis-not-held-block dl {
   display: grid;
-  gap: 12px;
+  gap: var(--grid-3);
   margin: var(--space-3) 0 0;
 }
 
 .dis-not-held-block dt {
   font-weight: 600;
-  font-size: 14px;
+  font-size: var(--type-14);
 }
 
 .dis-not-held-block dd {
-  margin: 2px 0 0;
-  font-size: 14px;
+  margin: var(--grid-1) 0 0;
+  font-size: var(--type-14);
   color: var(--ink-2);
   max-width: 70ch;
 }
 
 .dis-limits {
   margin: var(--space-3) 0 0;
-  padding-left: 20px;
+  padding-left: var(--grid-4);
   display: grid;
-  gap: 8px;
+  gap: var(--grid-2);
   max-width: 78ch;
-  font-size: 14px;
+  font-size: var(--type-14);
   color: var(--ink-2);
 }
 

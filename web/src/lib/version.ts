@@ -148,6 +148,10 @@ export const CHANGELOG: ChangelogEntry[] = [
     version: '1.33.2',
     text: 'Metadata re-pin: pinned the month-2026-12 release at pipeline commit 86c2922 (manifest run 26 December 2026; 5,361,338,261 rows, 10,959 files, 5,866 datasets, 48 superseded, 199 big assets, 2 snapshot archives). BasicCompanyData-2026-12-18-part4_7 is now marked empty in the manifest with 0 rows, 7,524,246 historical rows and partially held true, so the manifest and report agree at 4,141 ok and 1,725 not ok. The site and integrity check now read the manifest status directly; the zero-row ok special case from v1.33.1 is removed. All row and file equality checks are unchanged and still pass.',
   },
+  {
+    version: '1.34',
+    text: 'Visual design pass: a light-only visual system with a seven-step type scale (12, 14, 16, 20, 25, 31, 39 px), an 8 point spacing grid, a full-bleed national summary hero with published rows, datasets, trusts, measures, freshness date and current scope, three translucent glass depth levels with solid fallbacks, and static ambient colour fields tied to scope, door and freshness. NHS rules and 2025/26 labels stay visible in the hero and headers. Every route, figure, table and source is unchanged.',
+  },
 ];
 
 export function buildDateLabel(iso: string): string {

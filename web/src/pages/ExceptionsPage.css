@@ -29,7 +29,7 @@
 .exception-total {
   display: block;
   font-family: var(--font-serif);
-  font-size: clamp(28px, 6vw, 42px);
+  font-size: var(--type-39);
   line-height: 1;
 }
 
@@ -43,19 +43,19 @@
 }
 
 .exception-summary .label {
-  margin-top: 5px;
+  margin-top: var(--grid-2);
   line-height: 1.25;
 }
 
 .exception-summary .fine {
-  margin-top: 3px;
+  margin-top: var(--grid-1);
   line-height: 1.25;
 }
 
 .exception-caveat {
   max-width: 76ch;
   border-left: 3px solid var(--accent);
-  padding-left: 14px;
+  padding-left: var(--grid-3);
   margin: 0 0 var(--space-5);
 }
 
@@ -78,7 +78,7 @@
   color: var(--ink);
   font: inherit;
   text-align: left;
-  padding: 12px;
+  padding: var(--grid-3);
   cursor: pointer;
   min-width: 0;
 }
@@ -95,14 +95,14 @@
 .tier-name {
   display: block;
   font-family: var(--font-serif);
-  font-size: 19px;
+  font-size: var(--type-20);
   line-height: 1.2;
 }
 
 .tier-sub {
   display: block;
-  margin-top: 3px;
-  font-size: 12px;
+  margin-top: var(--grid-1);
+  font-size: var(--type-12);
   line-height: 1.4;
   color: var(--ink-3);
 }
@@ -110,7 +110,7 @@
 .exception-scope-controls {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--grid-3);
   padding: var(--space-3) 0;
 }
 
@@ -120,7 +120,7 @@
 
 .exception-scope-count {
   color: var(--ink-2);
-  font-size: 14px;
+  font-size: var(--type-14);
   line-height: 1.5;
 }
 
@@ -130,9 +130,9 @@
 
 .exception-scope-name {
   font-family: var(--font-serif);
-  font-size: 22px;
+  font-size: var(--type-20);
   line-height: 1.15;
-  padding-bottom: 4px;
+  padding-bottom: var(--grid-1);
 }
 
 .exception-queue,
@@ -148,7 +148,7 @@
 .exception-method {
   max-width: 76ch;
   color: var(--ink-2);
-  font-size: 14px;
+  font-size: var(--type-14);
   line-height: 1.55;
   margin-bottom: var(--space-3);
 }
@@ -163,8 +163,8 @@
 .exception-row {
   display: grid;
   grid-template-columns: 44px minmax(0, 1fr);
-  gap: 10px;
-  padding: 16px 0;
+  gap: var(--grid-3);
+  padding: var(--grid-3) 0;
   border-bottom: 1px solid var(--rule);
 }
 
@@ -174,15 +174,15 @@
 
 .exception-rank {
   font-family: var(--font-serif);
-  font-size: 25px;
+  font-size: var(--type-25);
   line-height: 1;
   color: var(--accent);
-  padding-top: 3px;
+  padding-top: var(--grid-1);
 }
 
 .exception-row.is-held .exception-rank {
   font-family: var(--font-sans);
-  font-size: 10px;
+  font-size: var(--type-12);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--signal-deep);
@@ -198,16 +198,16 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 5px 8px;
-  margin-bottom: 4px;
+  gap: var(--grid-2) var(--grid-2);
+  margin-bottom: var(--grid-1);
 }
 
 .gate-chip {
   display: inline-block;
-  font-size: 9.5px;
+  font-size: var(--type-12);
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  padding: 2px 6px;
+  padding: var(--grid-1) var(--grid-2);
   border: 1px solid var(--rule-strong);
   color: var(--ink-3);
   white-space: normal;
@@ -232,7 +232,7 @@
 
 .rule-chip {
   display: inline-block;
-  font-size: 10px;
+  font-size: var(--type-12);
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -248,10 +248,10 @@
 
 .exception-trust {
   font-family: var(--font-serif);
-  font-size: 21px;
+  font-size: var(--type-20);
   font-weight: 400;
   line-height: 1.15;
-  margin: 0 0 3px;
+  margin: 0 0 var(--grid-1);
   overflow-wrap: anywhere;
 }
 
@@ -267,19 +267,19 @@
 
 .exception-measure {
   color: var(--ink-2);
-  font-size: 14px;
+  font-size: var(--type-14);
   line-height: 1.4;
-  margin-bottom: 10px;
+  margin-bottom: var(--grid-3);
   overflow-wrap: anywhere;
 }
 
 .exception-figures {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 8px;
-  margin: 0 0 10px;
+  gap: var(--grid-2);
+  margin: 0 0 var(--grid-3);
   border-top: 1px solid var(--rule-soft);
-  padding-top: 9px;
+  padding-top: var(--grid-3);
 }
 
 .exception-figures > div {
@@ -287,7 +287,7 @@
 }
 
 .exception-figures dt {
-  font-size: 9.5px;
+  font-size: var(--type-12);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -295,17 +295,17 @@
 }
 
 .exception-figures dd {
-  margin: 1px 0 0;
+  margin: var(--grid-1) 0 0;
   font-family: var(--font-serif);
-  font-size: 18px;
+  font-size: var(--type-16);
   line-height: 1.2;
   overflow-wrap: anywhere;
 }
 
 .exception-figures span {
   display: block;
-  margin-top: 1px;
-  font-size: 11px;
+  margin-top: var(--grid-1);
+  font-size: var(--type-12);
   line-height: 1.35;
   color: var(--ink-3);
 }
@@ -313,24 +313,24 @@
 .exception-z-line {
   display: flex;
   flex-wrap: wrap;
-  gap: 2px 10px;
+  gap: var(--grid-1) var(--grid-3);
   font-family: var(--font-sans) !important;
-  font-size: 12.5px !important;
+  font-size: var(--type-12) !important;
   line-height: 1.4 !important;
 }
 
 .exception-z-line span {
   display: inline;
   margin: 0;
-  font-size: 12.5px;
+  font-size: var(--type-12);
   color: var(--ink-2);
 }
 
 .exception-gate-line {
-  font-size: 12.5px;
+  font-size: var(--type-12);
   line-height: 1.45;
   color: var(--ink-2);
-  margin-bottom: 7px;
+  margin-bottom: var(--grid-2);
 }
 
 .exception-gate-line.is-held {
@@ -341,7 +341,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 6px 16px;
+  gap: var(--grid-2) var(--grid-3);
 }
 
 .exception-actions .fine {
@@ -349,19 +349,19 @@
 }
 
 .exception-more {
-  margin-top: 10px;
+  margin-top: var(--grid-3);
   max-width: 72ch;
 }
 
 .held-summary {
   display: flex;
   flex-wrap: wrap;
-  gap: 5px 18px;
+  gap: var(--grid-2) var(--grid-4);
   border-top: 1px solid var(--rule);
   border-bottom: 1px solid var(--rule);
-  padding: 9px 0;
+  padding: var(--grid-3) 0;
   margin: 0 0 var(--space-3);
-  font-size: 13px;
+  font-size: var(--type-14);
   color: var(--ink-2);
 }
 
@@ -373,55 +373,55 @@
 
 .threshold-list article {
   border-top: 1px solid var(--rule);
-  padding: 13px 0;
+  padding: var(--grid-3) 0;
 }
 
 .threshold-head {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 10px;
+  gap: var(--grid-3);
 }
 
 .threshold-head h3 {
   font-family: var(--font-serif);
-  font-size: 19px;
+  font-size: var(--type-20);
   font-weight: 400;
   margin: 0;
 }
 
 .threshold-list p {
   max-width: 68ch;
-  margin: 4px 0 5px;
-  font-size: 14px;
+  margin: var(--grid-1) 0 var(--grid-2);
+  font-size: var(--type-14);
   line-height: 1.5;
 }
 
 .threshold-list a,
 .exception-caveats a {
-  font-size: 12.5px;
+  font-size: var(--type-12);
 }
 
 .exception-caveats article {
   border-top: 1px solid var(--rule);
-  padding: 13px 0;
+  padding: var(--grid-3) 0;
 }
 
 .exception-caveats h3 {
   font-family: var(--font-serif);
-  font-size: 19px;
+  font-size: var(--type-20);
   font-weight: 400;
-  margin: 0 0 4px;
+  margin: 0 0 var(--grid-1);
 }
 
 .exception-caveats p {
   max-width: 70ch;
-  margin: 3px 0 5px;
+  margin: var(--grid-1) 0 var(--grid-2);
 }
 
 .exception-sources p {
   max-width: 76ch;
-  margin: 5px 0;
+  margin: var(--grid-2) 0;
 }
 
 /* ---------- Detail ---------- */
@@ -442,15 +442,15 @@
 
 .exception-verdict h2 {
   font-family: var(--font-serif);
-  font-size: 25px;
+  font-size: var(--type-25);
   line-height: 1.12;
-  margin: 8px 0 6px;
+  margin: var(--grid-2) 0 var(--grid-2);
 }
 
 .exception-verdict p {
   max-width: 66ch;
   color: var(--ink-2);
-  font-size: 14.5px;
+  font-size: var(--type-14);
   line-height: 1.55;
 }
 
@@ -465,11 +465,11 @@
 .exception-facts > div {
   min-width: 0;
   border-bottom: 1px solid var(--rule);
-  padding: 8px 10px 8px 0;
+  padding: var(--grid-2) var(--grid-3) var(--grid-2) 0;
 }
 
 .exception-facts dt {
-  font-size: 9.5px;
+  font-size: var(--type-12);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -477,17 +477,17 @@
 }
 
 .exception-facts dd {
-  margin: 2px 0 0;
+  margin: var(--grid-1) 0 0;
   font-family: var(--font-serif);
-  font-size: 17px;
+  font-size: var(--type-16);
   line-height: 1.25;
   overflow-wrap: anywhere;
 }
 
 .exception-facts span {
   display: block;
-  margin-top: 2px;
-  font-size: 11px;
+  margin-top: var(--grid-1);
+  font-size: var(--type-12);
   line-height: 1.35;
   color: var(--ink-3);
 }
@@ -501,39 +501,39 @@
 
 .gate-check {
   border-bottom: 1px solid var(--rule);
-  padding: 13px 0;
+  padding: var(--grid-3) 0;
   min-width: 0;
 }
 
 .gate-check.is-fail {
   border-left: 3px solid var(--signal);
-  padding-left: 12px;
+  padding-left: var(--grid-3);
 }
 
 .gate-check.is-not_available {
   border-left: 3px solid var(--rule-strong);
-  padding-left: 12px;
+  padding-left: var(--grid-3);
 }
 
 .gate-check-head {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  gap: 10px;
+  gap: var(--grid-3);
 }
 
 .gate-check-head h3 {
   font-family: var(--font-serif);
-  font-size: 19px;
+  font-size: var(--type-20);
   font-weight: 400;
   margin: 0;
 }
 
 .gate-status {
-  font-size: 10px;
+  font-size: var(--type-12);
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  padding: 2px 6px;
+  padding: var(--grid-1) var(--grid-2);
   border: 1px solid var(--rule-strong);
   color: var(--ink-3);
   white-space: nowrap;
@@ -554,21 +554,21 @@
 }
 
 .gate-check-value {
-  margin: 5px 0;
-  font-size: 14.5px;
+  margin: var(--grid-2) 0;
+  font-size: var(--type-14);
   line-height: 1.5;
   color: var(--ink);
 }
 
 .gate-check-rule {
-  margin: 5px 0;
-  font-size: 12.5px;
+  margin: var(--grid-2) 0;
+  font-size: var(--type-12);
   line-height: 1.45;
   color: var(--ink-2);
 }
 
 .gate-check p.fine {
-  margin: 4px 0;
+  margin: var(--grid-1) 0;
 }
 
 .exception-ranking {
@@ -596,9 +596,9 @@
 .drill-head {
   display: grid;
   grid-template-columns: 28px minmax(0, 1fr) auto;
-  gap: 10px;
+  gap: var(--grid-3);
   align-items: start;
-  margin-bottom: 9px;
+  margin-bottom: var(--grid-3);
 }
 
 .drill-number {
@@ -609,14 +609,14 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 12px;
+  font-size: var(--type-12);
 }
 
 .drill-head h2 {
   font-family: var(--font-serif);
-  font-size: 23px;
+  font-size: var(--type-25);
   line-height: 1.1;
-  margin: 0 0 2px;
+  margin: 0 0 var(--grid-1);
 }
 
 .drill-head .fine {
@@ -626,10 +626,10 @@
 .drill-gap {
   max-width: 72ch;
   border-left: 3px solid var(--signal);
-  padding-left: 12px;
+  padding-left: var(--grid-3);
   margin: 10px 0 var(--space-3);
   color: var(--ink-2);
-  font-size: 14px;
+  font-size: var(--type-14);
   line-height: 1.55;
 }
 
@@ -639,7 +639,7 @@
 
 .diagnosis-table caption {
   text-align: left;
-  padding: 0 0 8px;
+  padding: 0 0 var(--grid-2);
 }
 
 .diagnosis-table td,
@@ -657,7 +657,7 @@
 }
 
 .imd-facts > div {
-  padding: 8px 0;
+  padding: var(--grid-2) 0;
   border-bottom: 1px solid var(--rule-soft);
 }
 
@@ -666,7 +666,7 @@
 }
 
 .imd-facts dt {
-  font-size: 9.5px;
+  font-size: var(--type-12);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -674,9 +674,9 @@
 }
 
 .imd-facts dd {
-  margin: 2px 0 0;
+  margin: var(--grid-1) 0 0;
   font-family: var(--font-serif);
-  font-size: 20px;
+  font-size: var(--type-20);
   line-height: 1.2;
 }
 
@@ -716,12 +716,12 @@
 
   .exception-figures {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
+    gap: var(--grid-3);
   }
 
   .exception-figures > div + div {
     border-left: 1px solid var(--rule-soft);
-    padding-left: 10px;
+    padding-left: var(--grid-3);
   }
 
   .exception-scope-controls {
@@ -739,7 +739,7 @@
   .threshold-list,
   .gate-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 28px;
+    column-gap: var(--grid-5);
   }
 
   .exception-verdict {
@@ -753,11 +753,11 @@
   .imd-facts > div {
     border-bottom: 0;
     border-right: 1px solid var(--rule);
-    padding: 8px 12px 8px 0;
+    padding: var(--grid-2) var(--grid-3) var(--grid-2) 0;
   }
 
   .imd-facts > div + div {
-    padding-left: 12px;
+    padding-left: var(--grid-3);
   }
 
   .imd-facts > div:last-child {
@@ -768,11 +768,11 @@
 @media (max-width: 420px) {
   .exception-row {
     grid-template-columns: 35px minmax(0, 1fr);
-    gap: 8px;
+    gap: var(--grid-2);
   }
 
   .exception-trust {
-    font-size: 19px;
+    font-size: var(--type-20);
   }
 
   .drill-head {
@@ -788,9 +788,9 @@
 .exception-correction {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
-  margin: 14px 0;
-  padding: 14px;
+  gap: var(--grid-3);
+  margin: var(--grid-3) 0;
+  padding: var(--grid-3);
   border: 1px solid var(--rule);
   border-radius: var(--radius);
   background: var(--paper-2);
@@ -798,13 +798,13 @@
 
 .exception-correction b {
   display: block;
-  font-size: 22px;
+  font-size: var(--type-20);
   font-weight: 600;
 }
 
 .exception-correction p {
   grid-column: 1 / -1;
-  margin: 4px 0 0;
+  margin: var(--grid-1) 0 0;
 }
 
 .exception-correction .is-signal {
@@ -818,7 +818,7 @@
 }
 
 .exception-sub {
-  margin-top: 2px;
-  font-size: 12px;
+  margin-top: var(--grid-1);
+  font-size: var(--type-12);
   color: var(--ink-3);
 }

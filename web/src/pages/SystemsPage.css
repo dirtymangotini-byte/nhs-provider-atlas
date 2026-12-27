@@ -21,7 +21,7 @@
   border-left: 3px solid var(--signal);
   background: transparent;
   padding: var(--space-3) var(--space-4);
-  font-size: 15px;
+  font-size: var(--type-14);
   line-height: 1.55;
   max-width: 90ch;
 }
@@ -43,10 +43,10 @@
 
 .sys-mobile {
   display: none;
-  font-size: 11.5px;
+  font-size: var(--type-12);
   line-height: 1.4;
   color: var(--ink-3);
-  margin-top: 4px;
+  margin-top: var(--grid-1);
 }
 
 .sys-picker {
@@ -56,34 +56,34 @@
 .sys-spreads {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 16px 26px;
+  gap: var(--grid-3) var(--grid-5);
 }
 
 .sys-spread-card {
   border-bottom: 1px solid var(--rule);
-  padding: 10px 0 12px;
+  padding: var(--grid-3) 0 var(--grid-3);
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: var(--grid-2);
 }
 
 .sys-spread-head {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  gap: 10px;
+  gap: var(--grid-3);
 }
 
 .sys-spread-head h3 {
   font-family: var(--font-sans);
-  font-size: 12.5px;
+  font-size: var(--type-12);
   font-weight: 600;
   margin: 0;
   line-height: 1.35;
 }
 
 .sys-spread-head .mono {
-  font-size: 13px;
+  font-size: var(--type-14);
   white-space: nowrap;
 }
 
@@ -107,7 +107,7 @@
   top: -4px;
   width: 2px;
   height: 16px;
-  margin-left: -1px;
+  margin-left: calc(-1 * var(--grid-1));
   background: var(--accent);
 }
 
@@ -118,11 +118,11 @@
 
 .sys-unmapped {
   margin: 0;
-  padding-left: 18px;
+  padding-left: var(--grid-4);
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  font-size: 13.5px;
+  gap: var(--grid-2);
+  font-size: var(--type-14);
 }
 
 .sys-trusts td,
@@ -157,13 +157,13 @@
 
 @media (max-width: 520px) {
   .sys-note {
-    font-size: 14px;
-    padding: 10px 12px;
+    font-size: var(--type-14);
+    padding: var(--grid-3) var(--grid-3);
   }
 
   .sys-table td,
   .sys-table th {
-    padding-left: 6px;
-    padding-right: 6px;
+    padding-left: var(--grid-2);
+    padding-right: var(--grid-2);
   }
 }

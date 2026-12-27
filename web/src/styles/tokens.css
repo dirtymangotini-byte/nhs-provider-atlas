@@ -1,27 +1,28 @@
 /* Provider Atlas design tokens.
-   Change the look of the whole site from this file. */
+   Change the look of the whole site from this file.
+   The grid, type scale and depth levels are documented in docs/VISUAL_SYSTEM.md. */
 
 :root {
-  /* Colour */
-  --paper: #faf8f4;
-  --paper-deep: #f2eee6;
-  --paper-raised: #f7f3ec;
-  --ink: #14130f;
-  --ink-2: #4b463c;
-  --ink-3: #6b655a;
-  --accent: #14503c;
-  --accent-deep: #0d382a;
-  --accent-soft: #e6eee9;
+  /* ---------- Colour ---------- */
+  --paper: #f4f7f3;
+  --paper-deep: #e9efe9;
+  --paper-raised: rgba(255, 255, 255, 0.72);
+  --ink: #10201a;
+  --ink-2: #3c4b44;
+  --ink-3: #56665e;
+  --accent: #0f5a43;
+  --accent-deep: #0a3d2e;
+  --accent-soft: #dcebe2;
   --signal: #9c3512;
   --signal-deep: #7a2810;
   --signal-soft: #f5e6df;
-  --rule: #d9d2c5;
-  --rule-soft: #e7e1d6;
-  --rule-strong: #b9b0a0;
-  --focus: #14503c;
+  --rule: #cdd9d1;
+  --rule-soft: #e0e8e2;
+  --rule-strong: #aebdb4;
+  --focus: #0f5a43;
 
   /* Chart palette: one source for every chart and map. */
-  --chart-accent: #14503c;
+  --chart-accent: #0f5a43;
   --chart-strong: #2f6a53;
   --chart-mid: #5c8a75;
   --chart-soft: #93b2a1;
@@ -30,50 +31,109 @@
   --chart-signal: #9c3512;
   --chart-signal-deep: #7a2810;
   --chart-muted: #c9c2b4;
-  --chart-axis: #6b655a;
+  --chart-axis: #56665e;
   --chart-grid: #e5dfd4;
 
-  /* Type */
+  /* ---------- Type ---------- */
   --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
   --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --text-xs: 12px;
-  --text-sm: 13px;
-  --text-base: 16.5px;
-  --text-lg: 19px;
-  --text-xl: 24px;
-  --text-2xl: 30px;
-  --text-display: clamp(34px, 4.4vw, 42px);
-  --leading-tight: 1.02;
-  --leading-head: 1.12;
-  --leading-body: 1.62;
-  --tracking-label: 0.13em;
 
-  /* Space */
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 24px;
-  --space-6: 32px;
-  --space-7: 40px;
-  --space-8: 56px;
-  --space-9: 72px;
-  --space-10: 96px;
+  /* Type scale: seven steps. Line height is set per step. */
+  --type-12: 12px;
+  --type-14: 14px;
+  --type-16: 16px;
+  --type-20: 20px;
+  --type-25: 25px;
+  --type-31: 31px;
+  --type-39: 39px;
 
-  /* Layout */
-  --gutter: clamp(20px, 3.6vw, 56px);
+  --lh-12: 1.45;
+  --lh-14: 1.45;
+  --lh-16: 1.55;
+  --lh-20: 1.3;
+  --lh-25: 1.2;
+  --lh-31: 1.15;
+  --lh-39: 1.1;
+
+  /* Legacy aliases kept so existing components stay on the same scale. */
+  --text-xs: var(--type-12);
+  --text-sm: var(--type-14);
+  --text-base: var(--type-16);
+  --text-lg: var(--type-20);
+  --text-xl: var(--type-25);
+  --text-2xl: var(--type-31);
+  --text-display: var(--type-39);
+  --leading-tight: var(--lh-39);
+  --leading-head: var(--lh-25);
+  --leading-body: var(--lh-16);
+  --tracking-label: 0.12em;
+
+  /* ---------- 8 point grid ---------- */
+  --grid-1: 4px;
+  --grid-2: 8px;
+  --grid-3: 16px;
+  --grid-4: 24px;
+  --grid-5: 32px;
+  --grid-6: 48px;
+  --grid-7: 64px;
+
+  /* Legacy step aliases. Use --grid-* on new work. */
+  --space-1: var(--grid-1);
+  --space-2: var(--grid-2);
+  --space-3: var(--grid-3);
+  --space-4: var(--grid-3);
+  --space-5: var(--grid-4);
+  --space-6: var(--grid-5);
+  --space-7: var(--grid-6);
+  --space-8: var(--grid-7);
+  --space-9: var(--grid-7);
+  --space-10: var(--grid-7);
+
+  /* ---------- Layout ---------- */
+  --gutter: clamp(16px, 3.6vw, 48px);
   --content: 1240px;
   --wide: 1320px;
   --measure: 68ch;
 
-  /* Borders, radii, motion */
+  /* ---------- Depth levels ---------- */
+  /* Level 0: base page. Level 1: raised panel. Level 2: floating control. */
+  --glass-base: rgba(244, 247, 243, 0.82);
+  --glass-raised: rgba(255, 255, 255, 0.72);
+  --glass-panel: rgba(255, 255, 255, 0.58);
+  --glass-floating: rgba(255, 255, 255, 0.88);
+  --glass-stroke: rgba(16, 32, 26, 0.1);
+  --glass-highlight: rgba(255, 255, 255, 0.7);
+  --blur-raised: blur(14px) saturate(1.15);
+  --blur-floating: blur(22px) saturate(1.2);
+  --fallback-raised: #ffffff;
+  --fallback-floating: #f8fbf8;
+
+  /* ---------- Ambient colour meanings ---------- */
+  /* Calm green/blue: national and public-data scope. */
+  --ambient-calm-a: rgba(120, 178, 158, 0.22);
+  --ambient-calm-b: rgba(134, 170, 206, 0.16);
+  /* Warmer amber/peach: provider, trust and ICB views. */
+  --ambient-warm-a: rgba(232, 169, 112, 0.24);
+  --ambient-warm-b: rgba(219, 139, 137, 0.13);
+  /* Status shifts: fresh is calm green, overdue is amber. */
+  --ambient-fresh-a: rgba(94, 164, 128, 0.2);
+  --ambient-overdue-a: rgba(226, 162, 64, 0.3);
+  --ambient-overdue-b: rgba(207, 126, 92, 0.16);
+  /* Insights is a slightly cooler teal field. */
+  --ambient-insight-a: rgba(86, 166, 160, 0.2);
+  --ambient-insight-b: rgba(105, 149, 196, 0.14);
+
+  /* ---------- Borders, radii, shadows, motion ---------- */
   --border: 1px solid var(--rule);
   --border-soft: 1px solid var(--rule-soft);
   --border-strong: 1px solid var(--ink);
-  --radius: 0;
-  --radius-pill: 0;
-  --shadow: none;
+  --radius: 12px;
+  --radius-card: 16px;
+  --radius-panel: 20px;
+  --radius-pill: 999px;
+  --shadow: 0 1px 2px rgba(16, 32, 26, 0.04), 0 8px 24px rgba(16, 32, 26, 0.06);
+  --shadow-floating: 0 2px 6px rgba(16, 32, 26, 0.06), 0 16px 40px rgba(16, 32, 26, 0.1);
   --transition: 120ms ease;
   --sticky-rule-top: 82px;
 }

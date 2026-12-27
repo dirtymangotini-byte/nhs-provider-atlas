@@ -5,7 +5,7 @@
 .changes-baseline-card {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 18px 24px;
+  gap: var(--grid-4) var(--grid-4);
   border-top: 1px solid var(--ink);
   border-bottom: 1px solid var(--rule);
   padding: var(--space-3) 0;
@@ -15,10 +15,10 @@
 .changes-baseline-card b {
   display: block;
   font-family: var(--font-serif);
-  font-size: clamp(22px, 2.5vw, 30px);
+  font-size: var(--type-31);
   font-weight: 400;
   line-height: 1.1;
-  margin-top: 3px;
+  margin-top: var(--grid-1);
 }
 
 .changes-baseline-checksum {
@@ -28,8 +28,8 @@
 .changes-baseline-checksum code,
 .changes-snapshot code {
   display: block;
-  margin-top: 4px;
-  font-size: 11px;
+  margin-top: var(--grid-1);
+  font-size: var(--type-12);
   line-height: 1.45;
   overflow-wrap: anywhere;
   color: var(--ink-3);
@@ -45,15 +45,15 @@
 }
 
 .changes-empty h2 {
-  margin: 0 0 8px;
+  margin: 0 0 var(--grid-2);
   font-family: var(--font-serif);
-  font-size: clamp(20px, 2.4vw, 26px);
+  font-size: var(--type-25);
   font-weight: 400;
   line-height: 1.2;
 }
 
 .changes-empty p {
-  margin: 0 0 9px;
+  margin: 0 0 var(--grid-3);
 }
 
 .changes-empty p:last-child {
@@ -61,14 +61,14 @@
 }
 
 .changes-empty code {
-  font-size: 11px;
+  font-size: var(--type-12);
   overflow-wrap: anywhere;
 }
 
 .changes-snapshot {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px 28px;
+  gap: var(--grid-3) var(--grid-5);
   border-top: 1px solid var(--ink);
   border-bottom: 1px solid var(--rule);
   padding: var(--space-3) 0;
@@ -76,7 +76,7 @@
 }
 
 .changes-snapshot p {
-  margin: 4px 0;
+  margin: var(--grid-1) 0;
 }
 
 .changes-snapshot > .fine {
@@ -92,15 +92,15 @@
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--grid-3);
   border-bottom: 1px solid var(--ink);
-  padding-bottom: 8px;
+  padding-bottom: var(--grid-2);
 }
 
 .changes-results-head h2 {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: clamp(22px, 2.8vw, 30px);
+  font-size: var(--type-31);
   font-weight: 400;
 }
 
@@ -109,9 +109,9 @@
 }
 
 .changes-group > h3 {
-  margin: 0 0 10px;
+  margin: 0 0 var(--grid-3);
   font-family: var(--font-sans);
-  font-size: 11px;
+  font-size: var(--type-12);
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -120,34 +120,34 @@
 .changes-list {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 0 28px;
+  gap: 0 var(--grid-5);
 }
 
 .changes-item {
   border-top: 1px solid var(--rule);
-  padding: 12px 0 16px;
+  padding: var(--grid-3) 0 var(--grid-3);
 }
 
 .changes-item-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: var(--grid-3);
 }
 
 .changes-item h3 {
-  margin: 6px 0 10px;
+  margin: var(--grid-2) 0 var(--grid-3);
   font-family: var(--font-serif);
-  font-size: 20px;
+  font-size: var(--type-20);
   font-weight: 400;
   line-height: 1.2;
 }
 
 .changes-chip {
   display: inline-block;
-  padding: 1px 6px;
+  padding: var(--grid-1) var(--grid-2);
   border: 1px solid var(--rule);
-  font-size: 10.5px;
+  font-size: var(--type-12);
   line-height: 1.6;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -167,12 +167,12 @@
 .changes-compare {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px 18px;
+  gap: var(--grid-2) var(--grid-4);
 }
 
 .changes-field-value {
-  margin: 2px 0 0;
-  font-size: 13px;
+  margin: var(--grid-1) 0 0;
+  font-size: var(--type-14);
   line-height: 1.4;
   overflow-wrap: anywhere;
 }
@@ -185,7 +185,7 @@
 .changes-tables {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px;
+  gap: var(--grid-5);
   margin-top: var(--space-6);
 }
 
@@ -211,7 +211,7 @@
 }
 
 .changes-method p {
-  margin: 0 0 9px;
+  margin: 0 0 var(--grid-3);
 }
 
 @media (max-width: 760px) {

@@ -19,13 +19,13 @@
 }
 
 .download-link {
-  font-size: 10.5px;
+  font-size: var(--type-12);
   white-space: nowrap;
 }
 
 .download-note {
   max-width: 76ch;
-  padding-top: 10px;
+  padding-top: var(--grid-3);
 }
 
 .file-list {
@@ -38,10 +38,10 @@
 .file-list li {
   display: grid;
   grid-template-columns: minmax(220px, 300px) minmax(0, 1fr);
-  gap: 4px 20px;
-  padding: 10px 0;
+  gap: var(--grid-1) var(--grid-4);
+  padding: var(--grid-3) 0;
   border-bottom: 1px solid var(--rule-soft);
-  font-size: 13px;
+  font-size: var(--type-14);
   color: var(--ink-2);
 }
 
@@ -61,7 +61,7 @@
   max-width: 76ch;
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: var(--grid-3);
 }
 
 .directory-download p {
@@ -69,6 +69,6 @@
 }
 
 .directory-download .download-link {
-  font-size: 11px;
+  font-size: var(--type-12);
   white-space: normal;
 }

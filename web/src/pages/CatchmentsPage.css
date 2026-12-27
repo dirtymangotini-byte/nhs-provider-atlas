@@ -23,13 +23,13 @@
 
 .catchment-stat .label {
   display: block;
-  margin-bottom: 4px;
+  margin-bottom: var(--grid-1);
 }
 
 .catchment-stat b {
   display: block;
   font-family: var(--font-serif);
-  font-size: 34px;
+  font-size: var(--type-31);
   font-weight: 400;
   line-height: 1;
   letter-spacing: -0.02em;
@@ -37,7 +37,7 @@
 
 .catchment-stat .fine {
   display: block;
-  margin-top: 6px;
+  margin-top: var(--grid-2);
   max-width: 30ch;
 }
 
@@ -60,14 +60,14 @@
 }
 
 .catchment-method-grid h3 {
-  margin: 0 0 6px;
+  margin: 0 0 var(--grid-2);
   font-family: var(--font-serif);
-  font-size: 22px;
+  font-size: var(--type-20);
   font-weight: 400;
 }
 
 .catchment-method-grid p {
-  margin: 0 0 10px;
+  margin: 0 0 var(--grid-3);
   max-width: 60ch;
 }
 
@@ -101,18 +101,18 @@
 
 .catchment-name .mono {
   display: block;
-  margin-top: 2px;
-  font-size: 11px;
+  margin-top: var(--grid-1);
+  font-size: var(--type-12);
   color: var(--ink-3);
 }
 
 .catchment-tag {
   display: inline-block;
-  margin-top: 4px;
-  padding: 0 5px;
+  margin-top: var(--grid-1);
+  padding: 0 var(--grid-2);
   border: 1px solid var(--rule);
   color: var(--ink-3);
-  font-size: 10px;
+  font-size: var(--type-12);
   line-height: 1.6;
   white-space: nowrap;
 }
@@ -141,22 +141,22 @@
 
 .catchment-limits ul,
 .catchment-tertiary ul {
-  margin: 8px 0 0;
-  padding-left: 20px;
+  margin: var(--grid-2) 0 0;
+  padding-left: var(--grid-4);
   max-width: 86ch;
 }
 
 .catchment-limits li,
 .catchment-tertiary li {
-  margin: 0 0 10px;
+  margin: 0 0 var(--grid-3);
   line-height: 1.55;
 }
 
 .catchment-missing-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 4px 24px;
-  margin: 10px 0 0;
+  gap: var(--grid-1) var(--grid-4);
+  margin: var(--grid-3) 0 0;
   padding: 0;
   list-style: none;
   max-width: 86ch;
@@ -165,13 +165,13 @@
 .catchment-missing-list li {
   min-width: 0;
   border-top: 1px solid var(--rule-soft);
-  padding: 5px 0;
+  padding: var(--grid-2) 0;
   line-height: 1.4;
 }
 
 .catchment-missing-list .mono {
   color: var(--ink-3);
-  font-size: 11px;
+  font-size: var(--type-12);
 }
 
 .catchment-foot {
@@ -199,8 +199,8 @@
   .catchment-equity-table tr {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0 16px;
-    padding: 12px 0;
+    gap: 0 var(--grid-3);
+    padding: var(--grid-3) 0;
     border-bottom: 1px solid var(--rule);
   }
 
@@ -208,7 +208,7 @@
   .catchment-equity-table th[scope='row'] {
     grid-column: 1 / -1;
     min-width: 0;
-    padding-bottom: 8px;
+    padding-bottom: var(--grid-2);
     border-bottom: 1px solid var(--rule-soft);
   }
 
@@ -216,8 +216,8 @@
   .catchment-equity-table td {
     display: flex;
     justify-content: space-between;
-    gap: 12px;
-    padding: 5px 0;
+    gap: var(--grid-3);
+    padding: var(--grid-2) 0;
     text-align: left;
     white-space: normal;
   }
@@ -226,7 +226,7 @@
   .catchment-equity-table td::before {
     content: attr(data-label);
     color: var(--ink-3);
-    font-size: 11px;
+    font-size: var(--type-12);
   }
 
   .catchment-name a {
@@ -235,12 +235,12 @@
 
   .capacity-catchment-table td {
     display: block;
-    padding: 6px 0;
+    padding: var(--grid-2) 0;
   }
 
   .capacity-catchment-table td::before {
     display: block;
-    margin-bottom: 2px;
+    margin-bottom: var(--grid-1);
   }
 }
 
@@ -266,6 +266,6 @@
 
 @media (max-width: 480px) {
   .catchment-stat b {
-    font-size: 30px;
+    font-size: var(--type-31);
   }
 }

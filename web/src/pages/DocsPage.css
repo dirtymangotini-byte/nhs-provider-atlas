@@ -7,15 +7,15 @@
 .docs-nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 20px;
+  gap: var(--grid-2) var(--grid-4);
   border-top: var(--border-strong);
   border-bottom: var(--border);
-  padding: 12px 0;
+  padding: var(--grid-3) 0;
 }
 
 .docs-nav a {
   color: var(--ink);
-  font-size: 13px;
+  font-size: var(--type-14);
 }
 
 .docs-section {
@@ -24,12 +24,12 @@
 }
 
 .docs-section h2 {
-  font-size: clamp(26px, 3vw, 34px);
-  margin: 4px 0 14px;
+  font-size: var(--type-31);
+  margin: var(--grid-1) 0 var(--grid-3);
 }
 
 .docs-section p {
-  margin-bottom: 12px;
+  margin-bottom: var(--grid-3);
 }
 
 .docs-steps,
@@ -37,12 +37,12 @@
   padding-left: 1.2em;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--grid-3);
 }
 
 .docs-steps li,
 .docs-changelog li {
-  padding-left: 4px;
+  padding-left: var(--grid-1);
 }
 
 .docs-changelog {
@@ -54,22 +54,22 @@
 .docs-changelog li {
   display: grid;
   grid-template-columns: 74px minmax(0, 1fr);
-  gap: 14px;
+  gap: var(--grid-3);
   border-bottom: var(--border-soft);
-  padding: 10px 0;
-  font-size: 14px;
+  padding: var(--grid-3) 0;
+  font-size: var(--type-14);
 }
 
 .docs-changelog b {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: var(--type-12);
   font-weight: 500;
 }
 
 @media (max-width: 560px) {
   .docs-changelog li {
     grid-template-columns: minmax(0, 1fr);
-    gap: 2px;
+    gap: var(--grid-1);
   }
 }
 

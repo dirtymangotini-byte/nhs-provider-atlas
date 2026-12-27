@@ -1,6 +1,6 @@
 .trust-programme .tp-intro {
   max-width: 74ch;
-  margin: 4px 0 12px;
+  margin: var(--grid-1) 0 var(--grid-3);
 }
 
 .trust-programme .tp-table {
@@ -11,7 +11,7 @@
   display: block;
   width: 100%;
   text-align: left;
-  padding: 0 0 8px;
+  padding: 0 0 var(--grid-2);
 }
 
 .trust-programme .tp-table td,
@@ -35,7 +35,7 @@
 
 .trust-programme .tp-source {
   max-width: 34ch;
-  font-size: 12px;
+  font-size: var(--type-12);
   line-height: 1.4;
   color: var(--ink-3);
 }
@@ -45,12 +45,12 @@
 }
 
 .trust-programme .tp-notes {
-  margin-top: 12px;
+  margin-top: var(--grid-3);
   max-width: 78ch;
 }
 
 .trust-programme .tp-notes p {
-  margin: 0 0 6px;
+  margin: 0 0 var(--grid-2);
 }
 
 .trust-programme.is-compact {
@@ -63,7 +63,7 @@
   }
 
   .trust-programme .tp-table caption {
-    padding-bottom: 6px;
+    padding-bottom: var(--grid-2);
   }
 
   .trust-programme .tp-table thead {
@@ -81,20 +81,20 @@
 
   .trust-programme .tp-table tr {
     border-bottom: 1px solid var(--rule);
-    padding: 10px 0;
+    padding: var(--grid-3) 0;
   }
 
   .trust-programme .tp-table td {
     display: flex;
     justify-content: space-between;
-    gap: 12px;
+    gap: var(--grid-3);
     white-space: normal;
-    padding: 2px 0;
+    padding: var(--grid-1) 0;
   }
 
   .trust-programme .tp-table td::before {
     content: attr(data-label);
-    font-size: 10px;
+    font-size: var(--type-12);
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--ink-3);
@@ -108,7 +108,7 @@
 @media print {
   .trust-programme .tp-table {
     min-width: 0;
-    font-size: 8.5pt;
+    font-size: var(--type-12);
     table-layout: fixed;
   }
 
@@ -148,7 +148,7 @@
 
   .trust-programme .tp-table .tp-source {
     max-width: none;
-    font-size: 8pt;
+    font-size: var(--type-12);
   }
 
   .trust-programme .tp-table tr {
@@ -156,7 +156,7 @@
   }
 
   .trust-programme .tp-notes .fine {
-    font-size: 8pt;
+    font-size: var(--type-12);
   }
 
   .trust-programme .tp-intro {
