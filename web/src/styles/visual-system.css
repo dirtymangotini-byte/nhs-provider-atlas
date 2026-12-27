@@ -1570,6 +1570,14 @@ main dd a,
   min-height: 24px;
 }
 
+@media (max-width: 720px) {
+  /* Keep the scope bar in flow on phones so it cannot cover controls when scrolled. */
+  .scope-bar {
+    position: relative;
+    top: auto;
+  }
+}
+
 /* Touch targets stay at least 24 px with extra room for phone use. */
 .sitemap-page li a,
 .sitemap-group li a,
