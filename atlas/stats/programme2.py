@@ -42,15 +42,16 @@ DIAGNOSTICS_PUBLISHED = "2026-12-10"
 DIAGNOSTICS_PERIOD = "2026-10"
 
 CANCER_SOURCE = (
-    "NHS England, Cancer waiting times, September 2026 monthly combined "
-    "workbook, provider level"
+    "NHS England, Cancer waiting times, October 2026 monthly combined "
+    "CSV, provider level (provisional)"
 )
 CANCER_URL = (
-    "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/11/"
-    "September-2026-Monthly-Combined-CSV-Provisional.csv"
+    "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/"
+    "October-2026-Monthly-Combined-CSV-Provisional.csv"
 )
-CANCER_PUBLISHED = "2026-11-12"
-CANCER_PERIOD = "2026-09"
+CANCER_PUBLISHED = "2026-12-17"
+CANCER_PERIOD = "2026-10"
+CANCER_PERIOD_LABEL = "October 2026"
 
 HANDOVER_SOURCE = (
     "NHS England, Ambulance collection: hospital handovers, "
@@ -92,7 +93,10 @@ CANCER_STANDARDS: tuple[dict[str, Any], ...] = (
     {
         "key": "cancer_28d",
         "item": "FDS",
-        "label": "28-day faster diagnosis",
+        "label": "28-day faster diagnosis (all routes)",
+        "definition": "All cancers, all referral routes (Faster Diagnosis Standard).",
+        "route": "ALL ROUTES",
+        "modality": "",
         "floor": 80.0,
         "unit": "%",
         "floor_text": "Maintain the 28-day Faster Diagnosis Standard at the new threshold of 80% in 2026/27.",
@@ -100,7 +104,10 @@ CANCER_STANDARDS: tuple[dict[str, Any], ...] = (
     {
         "key": "cancer_31d",
         "item": "31D",
-        "label": "31-day treatment",
+        "label": "31-day treatment (all stages, all modalities)",
+        "definition": "All cancers, all stages (first and subsequent treatment), all treatment modalities.",
+        "route": "ALL STAGES",
+        "modality": "ALL MODALITIES",
         "floor": 94.0,
         "unit": "%",
         "floor_text": "Every trust delivering 94% for the 31-day standard by March 2027.",
@@ -108,7 +115,10 @@ CANCER_STANDARDS: tuple[dict[str, Any], ...] = (
     {
         "key": "cancer_62d",
         "item": "62D",
-        "label": "62-day referral to treatment",
+        "label": "62-day referral to treatment (all routes, all modalities)",
+        "definition": "All cancers, all referral routes, all treatment modalities.",
+        "route": "ALL ROUTES",
+        "modality": "ALL MODALITIES",
         "floor": 80.0,
         "unit": "%",
         "floor_text": "Every trust delivering 80% for the 62-day standard by March 2027.",
@@ -182,6 +192,7 @@ DIAGNOSTICS_LIMITS = (
 
 CANCER_LIMITS = (
     "A trust with no published value for a standard is shown as not held. The row is kept and the value is not zero.",
+    "The headline definition is the published all-cancers headline row: 62-day uses all referral routes and all treatment modalities; 31-day uses all stages and all treatment modalities; 28-day uses the Faster Diagnosis Standard across all referral routes.",
     "The 28-day standard is the Faster Diagnosis Standard. The 31-day and 62-day standards measure treatment after a decision to treat or an urgent referral.",
     "The floors are the 2026/27 planning floors. Performance is a percentage of in-scope patients, and a small denominator can move it sharply.",
     "The data are provisional monthly statistics and can be revised.",

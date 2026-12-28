@@ -378,6 +378,15 @@ export type Glance = {
     all: GlanceTrust[];
   };
   coverage: { dataset: string; periods: number; facts: number; first: string; last: string }[];
+  checked?: GlanceChecked;
+};
+
+export type GlanceChecked = {
+  date: string;
+  period?: string;
+  source?: string;
+  source_url?: string;
+  note?: string;
 };
 
 /* ---------- Trust pages, standards, downloads (static files) ---------- */
@@ -507,6 +516,7 @@ export type SiteSummary = {
 
 export type SiteIndex = {
   generated: string;
+  checked?: GlanceChecked;
   trust_count: number;
   first_period: string;
   last_period: string;

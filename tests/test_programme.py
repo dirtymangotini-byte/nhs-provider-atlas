@@ -22,15 +22,34 @@ def test_gap_and_months_to_close_on_a_small_fixture():
 
 
 def test_not_held_measures_carry_no_value():
+    corridor = load("corridor-care.json")
+    assert all(row["rate_per_100_type1"] is None for row in corridor["rows"])
+
+    discharge = load("discharge-flow.json")
+    assert all(row["days_ready_to_discharge"] is None for row in discharge["rows"])
+    assert all(row["share_out_by_day7"] is None for row in discharge["rows"])
+    assert {item["key"] for item in discharge["not_held"]} >= {
+        "days_ready_to_discharge",
+        "share_out_by_day7",
+        "reason_for_delay",
+    }
+
+
+def test_cancer_31_day_floor_is_held_with_published_values():
     floor = programme.FLOOR_BY_KEY["cancer_31d_94"]
-    assert floor["held"] is False
-    assert floor["why"]
+    assert floor["held"] is True
+    assert floor["why"] is None
 
     standards = load("standards-2027.json")
     summary = {row["floor_key"]: row for row in standards["summary"]}
-    assert summary["cancer_31d_94"]["held"] is False
-    assert summary["cancer_31d_94"]["trusts"] == 0
-    assert not [row for row in standards["rows"] if row["floor_key"] == "cancer_31d_94"]
+    assert summary["cancer_31d_94"]["held"] is True
+    assert summary["cancer_31d_94"]["trusts"] == 133
+    rows = [row for row in standards["rows"] if row["floor_key"] == "cancer_31d_94"]
+    assert len(rows) == 133
+    assert all(row["value"] is not None for row in rows)
+    r0a = next(row for row in rows if row["trust_code"] == "R0A")
+    assert r0a["value"] == 92.9
+    assert r0a["period"] == "2026-10"
 
     corridor = load("corridor-care.json")
     assert all(row["rate_per_100_type1"] is None for row in corridor["rows"])

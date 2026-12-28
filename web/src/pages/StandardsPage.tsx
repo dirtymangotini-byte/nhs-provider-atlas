@@ -520,6 +520,13 @@ export function StandardsPage() {
         )}
       </section>
 
+      {index.data?.checked && (
+        <p className="fine">
+          Last checked {index.data.checked.date} against {index.data.checked.source}; period{' '}
+          {monthLabel(index.data.checked.period ?? index.data.last_period)}. England figures are the
+          published England totals.
+        </p>
+      )}
       <p className="fine std-foot">
         Gap is measured in percentage points against the NHS standard named above each table.
         Values are the latest month the site holds for each trust.

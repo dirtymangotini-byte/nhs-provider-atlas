@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { fetchCancerStandards } from '../api/client';
 import type { CancerRow, CancerStandardValue } from '../api/programme2-types';
 import { EvidenceButton } from '../components/EvidenceButton';
-import { cancerFigure, numberText } from '../lib/programme2';
+import { cancerFigure, monthLabel, numberText } from '../lib/programme2';
 import './CancerStandardsPage.css';
 
 function gapLabel(gap: number | null): string {
@@ -66,8 +66,11 @@ export function CancerStandardsPage() {
         <h1 className="display">Three cancer standards, side by side</h1>
         <p className="lede">
           The 28-day faster diagnosis, 31-day treatment and 62-day referral to treatment
-          standards for every trust in September 2026. Each standard has its own floor. Where a
-          trust has no published value, the row stays in the table and says not held.
+          standards for every trust in {monthLabel(data.period)}. Each standard uses the published
+          all-cancers headline definition: 28-day uses all referral routes; 31-day uses all stages
+          and treatment modalities; 62-day uses all referral routes and treatment modalities. Each
+          standard has its own floor. Where a trust has no published value, the row stays in the
+          table and says not held.
         </p>
       </header>
 
@@ -78,6 +81,9 @@ export function CancerStandardsPage() {
           return (
             <article className="cs-card" key={definition.key}>
               <h2 className="cs-card-title">{definition.label}</h2>
+              {definition.definition && (
+                <p className="fine cs-card-definition">{definition.definition}</p>
+              )}
               <p className="cs-card-value">{numberText(national.value, 1)}%</p>
               <p className="cs-card-line">
                 Floor {numberText(definition.floor, 0)}% · {gapLabel(national.gap)}
@@ -105,8 +111,8 @@ export function CancerStandardsPage() {
         <div className="table-wrap" tabIndex={0}>
           <table className="results-table cs-table">
             <caption className="cs-caption">
-              Cancer standards, September 2026. A positive gap is the number of points a trust
-              is short of the floor.
+              Cancer standards, {monthLabel(data.period)}. A positive gap is the number of
+              points a trust is short of the floor.
             </caption>
             <thead>
               <tr>
@@ -184,7 +190,8 @@ export function CancerStandardsPage() {
         <a href={data.source.url} rel="noreferrer">
           Open the source
         </a>
-        . Period {data.period}. Built {data.generated}.
+        . Period {monthLabel(data.period)}. Last checked {data.checked?.date ?? data.generated} for{' '}
+        {monthLabel(data.period)}. Built {data.generated}.
       </p>
     </div>
   );

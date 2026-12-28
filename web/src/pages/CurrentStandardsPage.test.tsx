@@ -12,7 +12,12 @@ vi.mock('../api/client', () => ({
 }));
 
 const payload: Standards2027 = {
-  generated: '2026-12-13',
+  generated: '2026-12-28',
+  checked: {
+    date: '2026-12-28',
+    period: '2026-10',
+    source: 'NHS England published monthly statistics',
+  },
   target_month: '2027-03',
   target_date: '2027-03-31',
   floors: [
@@ -38,8 +43,8 @@ const payload: Standards2027 = {
       unit: '%',
       higher_is_better: true,
       floor_text: 'Every trust delivering 94% for the 31-day standard by March 2027.',
-      held: false,
-      why: 'The atlas holds the 62-day and 28-day cancer standards, but not the 31-day standard.',
+      held: true,
+      why: null,
       source: 'Medium Term Planning Framework',
       source_url: 'https://example.nhs.uk/planning',
       source_date: '2025-10-27',
@@ -62,11 +67,10 @@ const payload: Standards2027 = {
     {
       floor_key: 'cancer_31d_94',
       label: 'Cancer 31-day',
-      held: false,
-      trusts: 0,
-      meeting: 0,
-      median_gap: null,
-      why: 'The atlas holds the 62-day and 28-day cancer standards, but not the 31-day standard.',
+      held: true,
+      trusts: 2,
+      meeting: 1,
+      median_gap: 2,
     },
   ],
   rows: [
@@ -91,6 +95,30 @@ const payload: Standards2027 = {
       period: '2026-11',
       gap: -8,
       months_left: 4,
+      monthly_needed: 0,
+      met: true,
+    },
+    {
+      floor_key: 'cancer_31d_94',
+      trust_code: 'R01',
+      trust_name: 'Second Trust',
+      provider_type: 'Acute',
+      value: 90.1,
+      period: '2026-10',
+      gap: 3.9,
+      months_left: 5,
+      monthly_needed: 0.78,
+      met: false,
+    },
+    {
+      floor_key: 'cancer_31d_94',
+      trust_code: 'R02',
+      trust_name: 'First Trust',
+      provider_type: 'Acute',
+      value: 96,
+      period: '2026-10',
+      gap: -2,
+      months_left: 5,
       monthly_needed: 0,
       met: true,
     },
@@ -124,14 +152,14 @@ describe('CurrentStandardsPage', () => {
     ).toBe(2);
   });
 
-  it('shows not held, with the reason, for the 31-day floor', async () => {
+  it('shows held values for the 31-day floor and a last checked note', async () => {
     renderPage();
     await screen.findByRole('link', { name: 'Second Trust' });
+    expect(screen.getByText(/Last checked 28 December 2026/)).toBeVisible();
     fireEvent.change(screen.getByLabelText('Floor'), { target: { value: 'cancer_31d_94' } });
-    expect(
-      await screen.findByText(/not the 31-day standard/),
-    ).toBeVisible();
-    expect(screen.getByText('Not held')).toBeVisible();
-    expect(screen.queryByRole('table')).toBeNull();
+    expect(await screen.findByRole('link', { name: 'First Trust' })).toBeVisible();
+    expect(screen.getByText('Met')).toBeVisible();
+    expect(screen.queryByText('Not held')).toBeNull();
+    expect(screen.getByRole('table')).toBeVisible();
   });
 });

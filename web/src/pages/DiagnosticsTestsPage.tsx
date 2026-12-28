@@ -88,9 +88,11 @@ export function DiagnosticsTestsPage() {
                 14% or less
               </p>
               <p className="dt-floor-copy">
-                <b>{data.floor.floor_text}</b> This is a national measure. The page shows each
-                trust&apos;s own six-week share and the share of its gap that each test explains.
-                England was at {shareText(data.national.six_week_share)} in {monthLabel(data.period)}.
+                <b>{data.floor.floor_text}</b>                 This is a national measure. The page shows each
+                trust&apos;s own six-week share and the share of its gap that each test explains. In{' '}
+                {monthLabel(data.period)}, the published England figure was{' '}
+                {shareText(data.national.six_week_share)} ({formatNumber(data.national.six_plus)} of{' '}
+                {formatNumber(data.national.waiting)} patients waiting six weeks or more).
               </p>
             </div>
             <p className="fine dt-floor-source">
@@ -100,6 +102,34 @@ export function DiagnosticsTestsPage() {
               </a>
               , {formatDate(data.floor.source_date)}.
             </p>
+          </section>
+
+          <section className="dt-section" aria-labelledby="dt-national-title">
+            <div className="dt-head">
+              <h2 className="dt-title" id="dt-national-title">
+                England and the trusts held here
+              </h2>
+            </div>
+            <div className="dt-cards">
+              <SummaryCard
+                label={data.national.label}
+                value={`${formatNumber(data.national.waiting)} waiting`}
+                note={`${formatNumber(data.national.six_plus)} waiting 6+ weeks · ${shareText(data.national.six_week_share)}`}
+              />
+              <SummaryCard
+                label={data.held_sum.label}
+                value={`${formatNumber(data.held_sum.waiting)} waiting`}
+                note={`${formatNumber(data.held_sum.six_plus)} waiting 6+ weeks · ${shareText(data.held_sum.six_week_share)} · not England`}
+              />
+            </div>
+            <p className="fine">
+              {data.held_sum.label.charAt(0).toUpperCase() + data.held_sum.label.slice(1)} is not
+              England. It is the sum of the {formatNumber(data.held_sum.trusts)} trust rows in this
+              table. The gap to the published England total is {formatNumber(data.gap.waiting)}{' '}
+              patients on the waiting list and {formatNumber(data.gap.six_plus)} patients waiting
+              six weeks or more.
+            </p>
+            <p className="fine">{data.gap.note}</p>
           </section>
 
           <section className="dt-section" aria-labelledby="dt-trust-title">
@@ -122,6 +152,12 @@ export function DiagnosticsTestsPage() {
               </label>
               <p className="fine dt-source">
                 {data.source.name}. Published {formatDate(data.source.published)}.{' '}
+                {data.checked && (
+                  <>
+                    Last checked {formatDate(data.checked.date)} for{' '}
+                    {monthLabel(data.checked.period ?? data.period)}.{' '}
+                  </>
+                )}
                 <a href={data.source.url} target="_blank" rel="noreferrer">
                   Open the source ↗
                 </a>

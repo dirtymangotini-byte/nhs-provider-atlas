@@ -38,6 +38,7 @@ export type StandardsRow = {
 
 export type Standards2027 = {
   generated: string;
+  checked?: { date: string; period?: string; source?: string; source_url?: string };
   target_month: string;
   target_date: string;
   floors: ProgrammeFloor[];

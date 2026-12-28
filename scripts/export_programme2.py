@@ -364,7 +364,7 @@ def build_diagnostics(cache: Path, tmp: Path, trusts: dict[str, dict[str, Any]])
     column = {name: index for index, name in enumerate(header)}
     tests: dict[int, str] = {}
     per_trust: dict[str, dict[int, dict[str, float | None]]] = {}
-    national: dict[int, dict[str, float | None]] = {}
+    published_tests: dict[int, dict[str, float | None]] = {}
     for index in range(header_index + 1, sheet.nrows):
         row = sheet.row_values(index)
         code = clean_text(row[column["Provider Code"]])
@@ -376,11 +376,39 @@ def build_diagnostics(cache: Path, tmp: Path, trusts: dict[str, dict[str, Any]])
             continue
         tests[test_id] = test_name
         if code == "Total" or (not code and clean_text(row[column["Provider Name"]]).lower() == "total"):
+            published_tests[test_id] = {"waiting": waiting, "six_plus": six_plus}
             continue
         elif CODE_RE.match(code):
             per_trust.setdefault(code, {})[test_id] = {"waiting": waiting, "six_plus": six_plus}
+
+    # The published England total is the Total row of the Provider sheet. It
+    # covers every provider in the collection, not only the R-coded trusts
+    # held in this table.
+    england_waiting: float | None = None
+    england_six: float | None = None
+    if "Provider" in book.sheet_names():
+        provider_sheet = book.sheet_by_name("Provider")
+        provider_header = None
+        provider_columns: dict[str, int] = {}
+        for index in range(min(20, provider_sheet.nrows)):
+            values = [clean_text(value) for value in provider_sheet.row_values(index)]
+            if "Provider Code" in values:
+                provider_header = index
+                provider_columns = {name: pos for pos, name in enumerate(values) if name}
+                break
+        if provider_header is not None:
+            for index in range(provider_header + 1, provider_sheet.nrows):
+                prow = provider_sheet.row_values(index)
+                pcode = clean_text(prow[provider_columns["Provider Code"]])
+                pname = clean_text(prow[provider_columns["Provider Name"]])
+                if pcode == "Total" or pname.lower() == "total":
+                    england_waiting = to_number(prow[provider_columns["Total Waiting List"]])
+                    england_six = to_number(prow[provider_columns["Number waiting 6+ Weeks"]])
+                    break
+    if england_waiting is None or england_six is None:
+        england_waiting = sum((entry["waiting"] or 0) for entry in published_tests.values())
+        england_six = sum((entry["six_plus"] or 0) for entry in published_tests.values())
     book.release_resources()
-    del national
 
     def with_shares(entries: dict[int, dict[str, float | None]]) -> list[dict[str, Any]]:
         total_six = sum((entries[test].get("six_plus") or 0) for test in entries)
@@ -430,15 +458,24 @@ def build_diagnostics(cache: Path, tmp: Path, trusts: dict[str, dict[str, Any]])
             }
         )
     rows.sort(key=lambda row: row["six_plus"], reverse=True)
-    national_entries: dict[int, dict[str, float | None]] = {}
+    held_entries: dict[int, dict[str, float | None]] = {}
     for row in rows:
         for entry in row["tests"]:
-            slot = national_entries.setdefault(entry["id"], {"waiting": 0.0, "six_plus": 0.0})
+            slot = held_entries.setdefault(entry["id"], {"waiting": 0.0, "six_plus": 0.0})
             slot["waiting"] = (slot["waiting"] or 0) + (entry["waiting"] or 0)
             slot["six_plus"] = (slot["six_plus"] or 0) + (entry["six_plus"] or 0)
-    national_rows = with_shares(national_entries)
-    national_six = sum(row["six_plus"] for row in rows)
-    national_waiting = sum(row["waiting"] for row in rows)
+    held_tests = with_shares(held_entries)
+    published_rows = with_shares(published_tests)
+    held_six = sum(row["six_plus"] for row in rows)
+    held_waiting = sum(row["waiting"] for row in rows)
+    held_share = round(programme2.share(held_six, held_waiting), 1) if held_waiting else None
+    national_waiting = round(england_waiting or 0)
+    national_six = round(england_six or 0)
+    national_share = (
+        round(programme2.share(national_six, national_waiting), 1) if national_waiting else None
+    )
+    gap_waiting = national_waiting - round(held_waiting)
+    gap_six = national_six - round(held_six)
     return {
         "generated": date.today().isoformat(),
         "period": programme2.DIAGNOSTICS_PERIOD,
@@ -446,17 +483,40 @@ def build_diagnostics(cache: Path, tmp: Path, trusts: dict[str, dict[str, Any]])
             "name": programme2.DIAGNOSTICS_SOURCE,
             "url": programme2.DIAGNOSTICS_URL,
             "published": programme2.DIAGNOSTICS_PUBLISHED,
-            "fetched": "2026-12-13",
+            "fetched": date.today().isoformat(),
+        },
+        "checked": {
+            "date": date.today().isoformat(),
+            "period": programme2.DIAGNOSTICS_PERIOD,
+            "source": programme2.DIAGNOSTICS_SOURCE,
+            "source_url": programme2.DIAGNOSTICS_URL,
         },
         "floor": dict(programme2.DIAGNOSTICS_FLOOR),
         "tests": [{"id": test_id, "name": tests[test_id]} for test_id in sorted(tests)],
         "national": {
+            "label": "England (published total)",
             "waiting": national_waiting,
             "six_plus": national_six,
-            "six_week_share": round(programme2.share(national_six, national_waiting), 1)
-            if national_waiting
-            else None,
-            "tests": national_rows,
+            "six_week_share": national_share,
+            "tests": published_rows,
+        },
+        "held_sum": {
+            "label": f"sum of the {len(rows)} trusts held (not England)",
+            "trusts": len(rows),
+            "waiting": round(held_waiting),
+            "six_plus": round(held_six),
+            "six_week_share": held_share,
+            "tests": held_tests,
+        },
+        "gap": {
+            "waiting": gap_waiting,
+            "six_plus": gap_six,
+            "note": (
+                f"The published England total includes providers that are not in this "
+                f"table. The {len(rows)} trusts held here are short of England by "
+                f"{gap_waiting:,} patients on the waiting list and {gap_six:,} patients "
+                f"waiting six weeks or more."
+            ),
         },
         "rows": rows,
         "not_held": [
@@ -471,7 +531,7 @@ def build_diagnostics(cache: Path, tmp: Path, trusts: dict[str, dict[str, Any]])
 
 
 def build_cancer(public: Path, cache: Path, tmp: Path, trusts: dict[str, dict[str, Any]]) -> dict[str, Any]:
-    path = find("0241d9d76797*.csv", cache, tmp)
+    path = find("15cb6a0f4ce2*.csv", cache, tmp)
     by_code: dict[str, dict[str, dict[str, float | None]]] = {}
     national: dict[str, dict[str, float | None]] = {}
     with path.open(newline="", encoding="utf-8") as handle:
@@ -482,12 +542,21 @@ def build_cancer(public: Path, cache: Path, tmp: Path, trusts: dict[str, dict[st
             standard = next((std for std in programme2.CANCER_STANDARDS if std["item"] == item), None)
             if standard is None:
                 continue
+            # One headline definition per standard: the all-cancer provider row
+            # for the standard's published route/stage and modality.
+            if (row.get("Referral_Route_or_Stage") or "").strip() != standard["route"]:
+                continue
+            if standard.get("modality") and (
+                row.get("Treatment_Modality") or ""
+            ).strip() != standard["modality"]:
+                continue
             performance = to_number(row.get("Performance"))
             if performance is not None:
                 performance *= 100
             value = {
                 "value": round(performance, 1) if performance is not None else None,
                 "total": to_number(row.get("Total")),
+                "within": to_number(row.get("Within")),
             }
             code = (row.get("Org_Code") or "").strip()
             if code == "Total":
@@ -513,7 +582,7 @@ def build_cancer(public: Path, cache: Path, tmp: Path, trusts: dict[str, dict[st
                     "held": value is not None,
                     "why": None
                     if value is not None
-                    else "No published value for this trust and standard in September 2026; the row is kept.",
+                    else f"No published value for this trust and standard in {programme2.CANCER_PERIOD_LABEL}; the row is kept.",
                     "source": standard["source"],
                     "source_url": standard["source_url"],
                     "source_date": standard["source_date"],
@@ -537,12 +606,19 @@ def build_cancer(public: Path, cache: Path, tmp: Path, trusts: dict[str, dict[st
             "name": programme2.CANCER_SOURCE,
             "url": programme2.CANCER_URL,
             "published": programme2.CANCER_PUBLISHED,
-            "fetched": "2026-12-13",
+            "fetched": date.today().isoformat(),
+        },
+        "checked": {
+            "date": date.today().isoformat(),
+            "period": programme2.CANCER_PERIOD,
+            "source": programme2.CANCER_SOURCE,
+            "source_url": programme2.CANCER_URL,
         },
         "standards": [
             {
                 "key": standard["key"],
                 "label": standard["label"],
+                "definition": standard["definition"],
                 "floor": standard["floor"],
                 "unit": standard["unit"],
                 "floor_text": standard["floor_text"],
@@ -742,7 +818,7 @@ def append_metrics(public: Path) -> dict[str, Any]:
         add(
             {
                 "id": f"programme_{standard['key']}",
-                "name": f"{standard['label']}, September 2026",
+                "name": f"{standard['label']}, {programme2.CANCER_PERIOD_LABEL}",
                 "unit": "%",
                 "numerator": f"Patients within the {standard['label']} standard",
                 "denominator": "Patients in scope for the standard",

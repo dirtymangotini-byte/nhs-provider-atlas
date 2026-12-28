@@ -302,7 +302,7 @@ MEASURES: tuple[dict[str, Any], ...] = (
     },
     {
         "key": "cancer_62d",
-        "label": "Cancer 62-day standard",
+        "label": "Cancer 62-day standard (all routes, all modalities)",
         "short": "Cancer 62 days",
         "unit": "%",
         "higher_is_better": True,
@@ -310,6 +310,10 @@ MEASURES: tuple[dict[str, Any], ...] = (
         "standard_label": "NHS standard: 85% treated within 62 days",
         "dataset": CANCER,
         "comparison": "month",
+        "note": (
+            "All cancers, all referral routes and all treatment modalities (62D). "
+            "The England figure on the standards pages is the published England total."
+        ),
     },
     {
         "key": "diagnostics_waiting_list",
@@ -473,7 +477,7 @@ MEASURES: tuple[dict[str, Any], ...] = (
     },
     {
         "key": "cancer_28_day",
-        "label": "Cancer 28-day faster diagnosis standard",
+        "label": "Cancer 28-day faster diagnosis standard (all routes)",
         "short": "Cancer 28 days",
         "unit": "%",
         "higher_is_better": True,
@@ -482,8 +486,23 @@ MEASURES: tuple[dict[str, Any], ...] = (
         "dataset": CANCER,
         "comparison": "month",
         "note": (
-            "Faster diagnosis standard across all suspected-cancer routes. The "
-            "numerator and denominator are summed over the published FDS rows."
+            "Faster diagnosis standard (FDS) across all suspected-cancer referral routes. "
+            "The England figure on the standards pages is the published England total."
+        ),
+    },
+    {
+        "key": "cancer_31d",
+        "label": "Cancer 31-day treatment standard (all stages, all modalities)",
+        "short": "Cancer 31 days",
+        "unit": "%",
+        "higher_is_better": True,
+        "standard": None,
+        "standard_label": None,
+        "dataset": CANCER,
+        "comparison": "month",
+        "note": (
+            "All cancers, all stages (first and subsequent treatment) and all treatment "
+            "modalities (31D). The 2026/27 planning floor is 94%."
         ),
     },
     {
@@ -651,23 +670,23 @@ STANDARDS: tuple[dict[str, Any], ...] = (
     },
     {
         "key": "cancer_62d",
-        "label": "Cancer 62-day treatment",
+        "label": "Cancer 62-day referral to treatment (all routes, all modalities)",
         "measure": "cancer_62d",
         "threshold": 85.0,
         "unit": "%",
         "basis": "NHS standard: 85% of patients treated within 62 days of an urgent referral.",
-        "england": 70.52,
-        "period": "2026-09-01",
+        "england": 70.77,
+        "period": "2026-10-01",
     },
     {
         "key": "cancer_28_day",
-        "label": "Cancer 28-day faster diagnosis",
+        "label": "Cancer 28-day faster diagnosis (all routes)",
         "measure": "cancer_28_day",
         "threshold": 75.0,
         "unit": "%",
         "basis": "NHS standard: 75% of patients told cancer is ruled out or diagnosed within 28 days.",
-        "england": 76.37,
-        "period": "2026-09-01",
+        "england": 78.19,
+        "period": "2026-10-01",
     },
     {
         "key": "tt_reliable_recovery",
@@ -859,11 +878,51 @@ def build_series(
     rtt52 = _sums(conn, RTT, "rtt_incomplete_pathways", "%Total 52 plus weeks")
     series["rtt_52_share"] = _by_period(_ratios(rtt52, rtt_total), codes)
 
-    cancer_patients = _sums(conn, CANCER, "cancer_patients", "62D | ALL CANCERS")
-    cancer_within = _sums(conn, CANCER, "cancer_within_standard", "62D | ALL CANCERS")
+    def headline_sums(metric: str, *patterns: str) -> dict[str, dict[str, float]]:
+        for pattern in patterns:
+            found = _sums(conn, CANCER, metric, pattern)
+            if found:
+                return found
+        return {}
+
+    cancer_patients = headline_sums(
+        "cancer_patients",
+        "62D | ALL CANCERS | ALL ROUTES | ALL MODALITIES",
+        "62D | ALL CANCERS",
+        "62-day%",
+    )
+    cancer_within = headline_sums(
+        "cancer_within_standard",
+        "62D | ALL CANCERS | ALL ROUTES | ALL MODALITIES",
+        "62D | ALL CANCERS",
+        "62-day%",
+    )
     series["cancer_62d"] = _by_period(_ratios(cancer_within, cancer_patients), codes)
-    cancer28_patients = _sums(conn, CANCER, "cancer_patients", "FDS | ALL CANCERS | %")
-    cancer28_within = _sums(conn, CANCER, "cancer_within_standard", "FDS | ALL CANCERS | %")
+    cancer31_patients = headline_sums(
+        "cancer_patients",
+        "31D | ALL CANCERS | ALL STAGES | ALL MODALITIES",
+        "31D | ALL CANCERS",
+    )
+    cancer31_within = headline_sums(
+        "cancer_within_standard",
+        "31D | ALL CANCERS | ALL STAGES | ALL MODALITIES",
+        "31D | ALL CANCERS",
+    )
+    series["cancer_31d"] = _by_period(_ratios(cancer31_within, cancer31_patients), codes)
+    cancer28_patients = headline_sums(
+        "cancer_patients",
+        "FDS | ALL CANCERS | ALL ROUTES",
+        "FDS | ALL CANCERS | %",
+        "FDS%",
+        "28-day%",
+    )
+    cancer28_within = headline_sums(
+        "cancer_within_standard",
+        "FDS | ALL CANCERS | ALL ROUTES",
+        "FDS | ALL CANCERS | %",
+        "FDS%",
+        "28-day%",
+    )
     series["cancer_28_day"] = _by_period(_ratios(cancer28_within, cancer28_patients), codes)
     series["__cancer_fds"] = cancer28_patients
 

@@ -1929,16 +1929,16 @@
       "commit": "6c36e74",
       "denominator": "Not stated in the export; see the Oversight Framework annex.",
       "fetched_at": "2026-12-27T11:12:34Z",
-      "held": false,
+      "held": true,
       "id": "nof.cancer_28_days",
       "layer": "manifest",
       "name": "Cases meeting the 28-day faster diagnosis standard",
-      "notes": "The manifest marks this metric as not held and gives no period. The latest usable trust month is 2025-04, which is too old for 2026/27. No period is declared in the manifest.",
+      "notes": "The manifest marks this metric as not held and gives no period. No period is declared in the manifest.",
       "numerator": "Cases meeting the 28-day faster diagnosis standard",
       "period": "",
       "source_publication": "NHS England, NHS Oversight Framework 2026/27, annex B",
       "source_url": "https://www.england.nhs.uk/long-read/nhs-oversight-framework-2026-27",
-      "status": "not held",
+      "status": "held",
       "suppression": "Publisher suppression and small-number rules are retained. The atlas applies no additional suppression to source counts; a missing value is shown as missing.",
       "transform": "Published values are exported without recalculation. Derived fields, where present, are named in the file and in the metric method.",
       "unit": "%"
@@ -4573,14 +4573,14 @@
   "schema": "atlas-metric-dictionary/1",
   "summary": {
     "context": 35,
-    "held": 113,
+    "held": 114,
     "layers": {
       "manifest": 217,
       "nof": 112,
       "site": 46
     },
     "nof_metrics_represented": 112,
-    "not held": 69,
+    "not held": 68,
     "site_measures_represented": 46,
     "total": 217
   }

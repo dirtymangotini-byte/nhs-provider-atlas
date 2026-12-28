@@ -129,7 +129,13 @@ export function CurrentStandardsPage() {
               </select>
             </label>
             <p className="fine std27-target">
-              Target date 31 March 2027. The latest value for each trust is used.
+              Target date 31 March 2027. The latest value for each trust is used.{' '}
+              {data.checked && (
+                <>
+                  Last checked {formatDate(data.checked.date)} against {data.checked.source}; period{' '}
+                  {data.checked.period}.
+                </>
+              )}
             </p>
           </section>
 

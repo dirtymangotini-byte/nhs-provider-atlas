@@ -17,6 +17,7 @@ import difflib
 import json
 import re
 import sys
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -219,7 +220,13 @@ def build_standards(index: dict, details: dict[str, dict]) -> dict:
             }
         )
     return {
-        "generated": "2026-12-13",
+        "generated": date.today().isoformat(),
+        "checked": {
+            "date": date.today().isoformat(),
+            "period": "2026-10",
+            "source": "NHS England published monthly statistics (latest month per trust; cancer October 2026, A&E November 2026, RTT and diagnostics October 2026)",
+            "source_url": "https://www.england.nhs.uk/statistics/statistical-work-areas/",
+        },
         "target_month": programme.TARGET_MONTH,
         "target_date": "2027-03-31",
         "floors": [

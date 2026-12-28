@@ -1,0 +1,621 @@
+{
+ "england": {
+  "share_pct": 20.4076112233148,
+  "six_plus": 381746,
+  "waiting": 1870606
+ },
+ "other_providers": 305,
+ "other_six_plus": 23720,
+ "other_waiting": 148387,
+ "period": "2026-10",
+ "rows": {
+  "R0A": {
+   "six_plus": 4613,
+   "waiting": 36860
+  },
+  "R0B": {
+   "six_plus": 2595,
+   "waiting": 14140
+  },
+  "R0D": {
+   "six_plus": 1152,
+   "waiting": 12802
+  },
+  "R1D": {
+   "six_plus": 16,
+   "waiting": 196
+  },
+  "R1F": {
+   "six_plus": 904,
+   "waiting": 4123
+  },
+  "R1H": {
+   "six_plus": 8979,
+   "waiting": 34681
+  },
+  "R1K": {
+   "six_plus": 2291,
+   "waiting": 17057
+  },
+  "RA2": {
+   "six_plus": 938,
+   "waiting": 7223
+  },
+  "RA7": {
+   "six_plus": 1444,
+   "waiting": 25899
+  },
+  "RA9": {
+   "six_plus": 1606,
+   "waiting": 7595
+  },
+  "RAE": {
+   "six_plus": 836,
+   "waiting": 6402
+  },
+  "RAJ": {
+   "six_plus": 11361,
+   "waiting": 32856
+  },
+  "RAL": {
+   "six_plus": 4622,
+   "waiting": 32037
+  },
+  "RAN": {
+   "six_plus": 37,
+   "waiting": 1775
+  },
+  "RAS": {
+   "six_plus": 374,
+   "waiting": 5709
+  },
+  "RAT": {
+   "six_plus": 126,
+   "waiting": 181
+  },
+  "RAX": {
+   "six_plus": 2975,
+   "waiting": 10465
+  },
+  "RBD": {
+   "six_plus": 987,
+   "waiting": 5560
+  },
+  "RBK": {
+   "six_plus": 521,
+   "waiting": 7686
+  },
+  "RBL": {
+   "six_plus": 538,
+   "waiting": 8920
+  },
+  "RBN": {
+   "six_plus": 2134,
+   "waiting": 16773
+  },
+  "RBQ": {
+   "six_plus": 322,
+   "waiting": 3316
+  },
+  "RBS": {
+   "six_plus": 21,
+   "waiting": 421
+  },
+  "RBT": {
+   "six_plus": 1624,
+   "waiting": 10706
+  },
+  "RBV": {
+   "six_plus": 0,
+   "waiting": 998
+  },
+  "RC9": {
+   "six_plus": 6041,
+   "waiting": 17990
+  },
+  "RCB": {
+   "six_plus": 2382,
+   "waiting": 13046
+  },
+  "RCD": {
+   "six_plus": 1354,
+   "waiting": 5145
+  },
+  "RCF": {
+   "six_plus": 195,
+   "waiting": 3949
+  },
+  "RCU": {
+   "six_plus": 201,
+   "waiting": 1454
+  },
+  "RCX": {
+   "six_plus": 2189,
+   "waiting": 7231
+  },
+  "RD1": {
+   "six_plus": 949,
+   "waiting": 8853
+  },
+  "RD8": {
+   "six_plus": 1334,
+   "waiting": 8770
+  },
+  "RDE": {
+   "six_plus": 2265,
+   "waiting": 20210
+  },
+  "RDR": {
+   "six_plus": 292,
+   "waiting": 3045
+  },
+  "RDU": {
+   "six_plus": 1441,
+   "waiting": 17438
+  },
+  "RDY": {
+   "six_plus": 387,
+   "waiting": 2493
+  },
+  "REF": {
+   "six_plus": 1100,
+   "waiting": 8446
+  },
+  "REM": {
+   "six_plus": 1117,
+   "waiting": 16501
+  },
+  "REN": {
+   "six_plus": 3,
+   "waiting": 351
+  },
+  "REP": {
+   "six_plus": 15,
+   "waiting": 532
+  },
+  "RET": {
+   "six_plus": 1,
+   "waiting": 1510
+  },
+  "RF4": {
+   "six_plus": 2660,
+   "waiting": 16479
+  },
+  "RFF": {
+   "six_plus": 97,
+   "waiting": 4312
+  },
+  "RFR": {
+   "six_plus": 102,
+   "waiting": 5605
+  },
+  "RFS": {
+   "six_plus": 2245,
+   "waiting": 9717
+  },
+  "RGM": {
+   "six_plus": 3027,
+   "waiting": 5164
+  },
+  "RGN": {
+   "six_plus": 5294,
+   "waiting": 18703
+  },
+  "RGP": {
+   "six_plus": 1497,
+   "waiting": 7164
+  },
+  "RGR": {
+   "six_plus": 1677,
+   "waiting": 7139
+  },
+  "RGT": {
+   "six_plus": 3790,
+   "waiting": 16612
+  },
+  "RH5": {
+   "six_plus": 2316,
+   "waiting": 12419
+  },
+  "RH8": {
+   "six_plus": 6309,
+   "waiting": 19010
+  },
+  "RHM": {
+   "six_plus": 2232,
+   "waiting": 11167
+  },
+  "RHQ": {
+   "six_plus": 13078,
+   "waiting": 27219
+  },
+  "RHU": {
+   "six_plus": 8980,
+   "waiting": 19294
+  },
+  "RHW": {
+   "six_plus": 780,
+   "waiting": 9070
+  },
+  "RJ1": {
+   "six_plus": 5594,
+   "waiting": 27431
+  },
+  "RJ2": {
+   "six_plus": 5107,
+   "waiting": 17069
+  },
+  "RJ6": {
+   "six_plus": 683,
+   "waiting": 12547
+  },
+  "RJ7": {
+   "six_plus": 2763,
+   "waiting": 16681
+  },
+  "RJ8": {
+   "six_plus": 51,
+   "waiting": 64
+  },
+  "RJC": {
+   "six_plus": 433,
+   "waiting": 8673
+  },
+  "RJE": {
+   "six_plus": 3921,
+   "waiting": 18996
+  },
+  "RJL": {
+   "six_plus": 4808,
+   "waiting": 16505
+  },
+  "RJN": {
+   "six_plus": 891,
+   "waiting": 5908
+  },
+  "RJR": {
+   "six_plus": 882,
+   "waiting": 7058
+  },
+  "RJZ": {
+   "six_plus": 3158,
+   "waiting": 20208
+  },
+  "RK5": {
+   "six_plus": 953,
+   "waiting": 10358
+  },
+  "RK9": {
+   "six_plus": 2486,
+   "waiting": 13753
+  },
+  "RKB": {
+   "six_plus": 865,
+   "waiting": 16166
+  },
+  "RKE": {
+   "six_plus": 1090,
+   "waiting": 8689
+  },
+  "RKL": {
+   "six_plus": 201,
+   "waiting": 386
+  },
+  "RL1": {
+   "six_plus": 95,
+   "waiting": 1567
+  },
+  "RL4": {
+   "six_plus": 632,
+   "waiting": 15018
+  },
+  "RLQ": {
+   "six_plus": 783,
+   "waiting": 5651
+  },
+  "RLT": {
+   "six_plus": 386,
+   "waiting": 4492
+  },
+  "RM1": {
+   "six_plus": 3866,
+   "waiting": 17371
+  },
+  "RM3": {
+   "six_plus": 4520,
+   "waiting": 24970
+  },
+  "RMC": {
+   "six_plus": 568,
+   "waiting": 5266
+  },
+  "RMP": {
+   "six_plus": 60,
+   "waiting": 4161
+  },
+  "RN3": {
+   "six_plus": 719,
+   "waiting": 8618
+  },
+  "RN5": {
+   "six_plus": 2138,
+   "waiting": 12062
+  },
+  "RN7": {
+   "six_plus": 796,
+   "waiting": 12927
+  },
+  "RNA": {
+   "six_plus": 1430,
+   "waiting": 11469
+  },
+  "RNN": {
+   "six_plus": 1404,
+   "waiting": 9357
+  },
+  "RNQ": {
+   "six_plus": 2996,
+   "waiting": 9718
+  },
+  "RNS": {
+   "six_plus": 9152,
+   "waiting": 18615
+  },
+  "RNZ": {
+   "six_plus": 771,
+   "waiting": 5928
+  },
+  "RP4": {
+   "six_plus": 450,
+   "waiting": 2528
+  },
+  "RP5": {
+   "six_plus": 2485,
+   "waiting": 10445
+  },
+  "RP6": {
+   "six_plus": 11,
+   "waiting": 244
+  },
+  "RPA": {
+   "six_plus": 2213,
+   "waiting": 8475
+  },
+  "RPC": {
+   "six_plus": 476,
+   "waiting": 3479
+  },
+  "RPY": {
+   "six_plus": 22,
+   "waiting": 1174
+  },
+  "RQ3": {
+   "six_plus": 1155,
+   "waiting": 4256
+  },
+  "RQM": {
+   "six_plus": 2645,
+   "waiting": 15017
+  },
+  "RQW": {
+   "six_plus": 2929,
+   "waiting": 10189
+  },
+  "RQX": {
+   "six_plus": 277,
+   "waiting": 9396
+  },
+  "RR7": {
+   "six_plus": 647,
+   "waiting": 6485
+  },
+  "RR8": {
+   "six_plus": 1871,
+   "waiting": 18700
+  },
+  "RRE": {
+   "six_plus": 403,
+   "waiting": 994
+  },
+  "RRF": {
+   "six_plus": 2930,
+   "waiting": 10907
+  },
+  "RRJ": {
+   "six_plus": 0,
+   "waiting": 792
+  },
+  "RRK": {
+   "six_plus": 13412,
+   "waiting": 40533
+  },
+  "RRV": {
+   "six_plus": 3270,
+   "waiting": 16204
+  },
+  "RT5": {
+   "six_plus": 502,
+   "waiting": 927
+  },
+  "RTD": {
+   "six_plus": 4880,
+   "waiting": 17562
+  },
+  "RTE": {
+   "six_plus": 2013,
+   "waiting": 15008
+  },
+  "RTF": {
+   "six_plus": 76,
+   "waiting": 15266
+  },
+  "RTG": {
+   "six_plus": 8653,
+   "waiting": 28408
+  },
+  "RTH": {
+   "six_plus": 3240,
+   "waiting": 19192
+  },
+  "RTK": {
+   "six_plus": 2807,
+   "waiting": 12416
+  },
+  "RTP": {
+   "six_plus": 3259,
+   "waiting": 12494
+  },
+  "RTR": {
+   "six_plus": 1664,
+   "waiting": 11268
+  },
+  "RTX": {
+   "six_plus": 676,
+   "waiting": 10065
+  },
+  "RV3": {
+   "six_plus": 251,
+   "waiting": 263
+  },
+  "RV5": {
+   "six_plus": 0,
+   "waiting": 0
+  },
+  "RVR": {
+   "six_plus": 669,
+   "waiting": 14907
+  },
+  "RVV": {
+   "six_plus": 16469,
+   "waiting": 38600
+  },
+  "RVW": {
+   "six_plus": 141,
+   "waiting": 7067
+  },
+  "RW1": {
+   "six_plus": 9,
+   "waiting": 2575
+  },
+  "RW5": {
+   "six_plus": 16,
+   "waiting": 285
+  },
+  "RWA": {
+   "six_plus": 8544,
+   "waiting": 23246
+  },
+  "RWD": {
+   "six_plus": 17608,
+   "waiting": 34808
+  },
+  "RWE": {
+   "six_plus": 2264,
+   "waiting": 27926
+  },
+  "RWF": {
+   "six_plus": 1589,
+   "waiting": 12992
+  },
+  "RWG": {
+   "six_plus": 5009,
+   "waiting": 19476
+  },
+  "RWH": {
+   "six_plus": 9696,
+   "waiting": 20655
+  },
+  "RWJ": {
+   "six_plus": 445,
+   "waiting": 6679
+  },
+  "RWP": {
+   "six_plus": 4732,
+   "waiting": 15013
+  },
+  "RWW": {
+   "six_plus": 280,
+   "waiting": 7548
+  },
+  "RWX": {
+   "six_plus": 11,
+   "waiting": 402
+  },
+  "RWY": {
+   "six_plus": 1752,
+   "waiting": 11274
+  },
+  "RX1": {
+   "six_plus": 10699,
+   "waiting": 25560
+  },
+  "RXC": {
+   "six_plus": 278,
+   "waiting": 8333
+  },
+  "RXF": {
+   "six_plus": 357,
+   "waiting": 9691
+  },
+  "RXG": {
+   "six_plus": 2,
+   "waiting": 88
+  },
+  "RXK": {
+   "six_plus": 5782,
+   "waiting": 19720
+  },
+  "RXL": {
+   "six_plus": 2913,
+   "waiting": 9672
+  },
+  "RXN": {
+   "six_plus": 2137,
+   "waiting": 11384
+  },
+  "RXP": {
+   "six_plus": 3265,
+   "waiting": 16353
+  },
+  "RXQ": {
+   "six_plus": 1034,
+   "waiting": 7182
+  },
+  "RXR": {
+   "six_plus": 100,
+   "waiting": 12718
+  },
+  "RXW": {
+   "six_plus": 3284,
+   "waiting": 15738
+  },
+  "RY3": {
+   "six_plus": 940,
+   "waiting": 1318
+  },
+  "RY4": {
+   "six_plus": 379,
+   "waiting": 591
+  },
+  "RY6": {
+   "six_plus": 0,
+   "waiting": 65
+  },
+  "RY7": {
+   "six_plus": 0,
+   "waiting": 352
+  },
+  "RYJ": {
+   "six_plus": 1238,
+   "waiting": 18336
+  },
+  "RYR": {
+   "six_plus": 2579,
+   "waiting": 20296
+  },
+  "RYY": {
+   "six_plus": 20,
+   "waiting": 581
+  }
+ }
+}

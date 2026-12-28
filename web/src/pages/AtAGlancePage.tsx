@@ -1040,6 +1040,12 @@ export function AtAGlancePage() {
         <p className="fine">
           Source: NHS England statistics, licensed under the Open Government Licence v3.0.
         </p>
+        {data.checked && (
+          <p className="fine">
+            Last checked {data.checked.date} against {data.checked.source} Period{' '}
+            {periodLabel(data.checked.period ?? null)}. {data.checked.note}
+          </p>
+        )}
       </section>
     </div>
   );

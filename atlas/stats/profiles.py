@@ -191,7 +191,14 @@ def cancer_standards(path: Path, context: Context) -> Iterable[Fact]:
     dimension_keys = [
         header
         for header in table.header
-        if header.lower() in {"cancer_type", "stage", "route"}
+        if header.lower()
+        in {
+            "cancer_type",
+            "stage",
+            "route",
+            "referral_route_or_stage",
+            "treatment_modality",
+        }
         or header.lower().startswith("end_reason")
     ]
     facts: list[Fact] = []

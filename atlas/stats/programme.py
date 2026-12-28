@@ -101,11 +101,8 @@ FLOORS: tuple[dict[str, Any], ...] = (
         "unit": "%",
         "higher_is_better": True,
         "floor_text": "Every trust delivering 94% for the 31-day standard by March 2027.",
-        "held": False,
-        "why": (
-            "The atlas holds the 62-day and 28-day cancer standards, but not the "
-            "31-day standard. It is not shown as zero."
-        ),
+        "held": True,
+        "why": None,
     },
     {
         "key": "diagnostics_6w_14",
@@ -137,7 +134,7 @@ STANDARD_LIMITS = (
     "A value is the latest month the atlas holds for that trust. It is not a forecast, and a missing value is not zero.",
     "The monthly improvement needed is a straight line from the latest value to the March 2027 floor. It does not model season, capacity or demand.",
     "A trust with no published value for a measure is shown as not held. The page does not assume it met or missed the floor.",
-    "The 31-day cancer standard is not held, so the page shows no value for it.",
+    "The cancer standards use the published all-cancers headline rows: 62-day uses all referral routes and treatment modalities; 31-day uses all stages and treatment modalities.",
     "Meeting a floor depends on activity, workforce, discharge and social care. The gap alone does not show whether a trust can close it.",
     "Floors apply to the providers in the relevant collection. Community, mental health and ambulance providers are not in the acute collections.",
 )

@@ -18,8 +18,9 @@ const payload: DiagnosticsTests = {
     name: 'NHS England, Monthly diagnostics (DM01)',
     url: 'https://example.nhs.uk/dm01',
     published: '2026-12-10',
-    fetched: '2026-12-13',
+    fetched: '2026-12-28',
   },
+  checked: { date: '2026-12-28', period: '2026-10' },
   floor: {
     key: 'diagnostics_6w_14',
     label: 'Six-week diagnostic wait',
@@ -36,10 +37,24 @@ const payload: DiagnosticsTests = {
     { id: 4, name: 'Barium Enema' },
   ],
   national: {
+    label: 'England (published total)',
+    waiting: 1800,
+    six_plus: 400,
+    six_week_share: 22.2,
+    tests: [],
+  },
+  held_sum: {
+    label: 'sum of the 2 trusts held (not England)',
+    trusts: 2,
     waiting: 1500,
     six_plus: 350,
     six_week_share: 23.3,
     tests: [],
+  },
+  gap: {
+    waiting: 300,
+    six_plus: 50,
+    note: 'The published England total includes providers that are not in this table.',
   },
   rows: [
     {
@@ -129,6 +144,20 @@ describe('DiagnosticsTestsPage', () => {
     expect(
       screen.getAllByRole('button', { name: /Cite: Magnetic Resonance Imaging/ }).length,
     ).toBeGreaterThan(0);
+  });
+
+  it('shows the published England figure and labels the trust sum as not England', async () => {
+    renderPage();
+    await screen.findByRole('heading', { name: 'England and the trusts held here' });
+    expect(screen.getByText('England (published total)')).toBeVisible();
+    expect(screen.getByText('sum of the 2 trusts held (not England)')).toBeVisible();
+    expect(screen.getByText(/the published England figure was/)).toHaveTextContent(
+      '22.2% (400 of 1,800 patients waiting six weeks or more)',
+    );
+    expect(screen.getByText(/It is the sum of the 2 trust rows/)).toHaveTextContent(
+      'The gap to the published England total is 300 patients on the waiting list and 50 patients waiting six weeks or more.',
+    );
+    expect(screen.getAllByText(/not England/).length).toBeGreaterThan(0);
   });
 
   it('says not held for a test with no published value', async () => {

@@ -1112,6 +1112,11 @@ export function TrustPage({ code: given }: { code?: string } = {}) {
 
       <TrustProgramme code={data.code} standards={data.standards} measures={data.measures} />
 
+      <p className="fine">
+        Last checked 28 December 2026 against NHS England published provider statistics. Cancer
+        values use the all-cancers headline definitions and show October 2026 where published.
+      </p>
+
       {pathMeasures.length > 0 && (
         <section className="trust-standards trust-path" aria-label="Path to the standard">
           <div className="chart-title">

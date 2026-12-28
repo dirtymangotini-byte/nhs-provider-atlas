@@ -73,11 +73,22 @@ export type DiagnosticsTests = {
   };
   tests: { id: number; name: string }[];
   national: {
+    label: string;
     waiting: number;
     six_plus: number;
     six_week_share: number | null;
     tests: DiagnosticsTest[];
   };
+  held_sum: {
+    label: string;
+    trusts: number;
+    waiting: number;
+    six_plus: number;
+    six_week_share: number | null;
+    tests: DiagnosticsTest[];
+  };
+  gap: { waiting: number; six_plus: number; note: string };
+  checked?: { date: string; period?: string; source?: string; source_url?: string };
   rows: DiagnosticsRow[];
   not_held: { key: string; label: string; why: string }[];
   limits: string[];
@@ -108,9 +119,11 @@ export type CancerStandards = {
   generated: string;
   period: string;
   source: { name: string; url: string; published: string; fetched: string };
+  checked?: { date: string; period?: string; source?: string; source_url?: string };
   standards: {
     key: string;
     label: string;
+    definition?: string;
     floor: number;
     unit: string;
     floor_text: string;

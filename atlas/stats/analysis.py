@@ -104,9 +104,12 @@ def _sum_series(
     dimension_like: str,
     *,
     trust_only: bool = True,
+    national_only: bool = False,
 ) -> dict[str, float]:
     where = f"dataset = ? AND metric = ? AND dimension LIKE ?"
-    if trust_only:
+    if national_only:
+        where += " AND org_level = 'national'"
+    elif trust_only:
         where += f" AND {TRUST}"
     rows = _rows(
         conn,
@@ -115,6 +118,17 @@ def _sum_series(
         (dataset, metric, dimension_like),
     )
     return {row["period"]: float(row["total"] or 0) for row in rows}
+
+
+def _with_published(
+    trust_series: dict[str, float], published_series: dict[str, float]
+) -> dict[str, float]:
+    """Use the published national row where the source holds one."""
+    merged = dict(trust_series)
+    for period, value in published_series.items():
+        if value:
+            merged[period] = value
+    return merged
 
 
 def _ratio_series(numerator: dict[str, float], denominator: dict[str, float]) -> list[dict[str, Any]]:
@@ -229,15 +243,47 @@ def _cancer_standard(
         patients = _sum_series(conn, "cancer-waiting-times", "cancer_patients", pattern)
         within = _sum_series(conn, "cancer-waiting-times", "cancer_within_standard", pattern)
         if patients:
+            published_patients = _sum_series(
+                conn,
+                "cancer-waiting-times",
+                "cancer_patients",
+                pattern,
+                national_only=True,
+            )
+            published_within = _sum_series(
+                conn,
+                "cancer-waiting-times",
+                "cancer_within_standard",
+                pattern,
+                national_only=True,
+            )
+            shared = {
+                period: value
+                for period, value in published_patients.items()
+                if value and published_within.get(period)
+            }
+            if shared:
+                patients = dict(patients)
+                within = dict(within)
+                for period, value in shared.items():
+                    patients[period] = value
+                    within[period] = published_within[period]
             return patients, within
     return {}, {}
 
 
 def cancer_62_day(conn: sqlite3.Connection) -> Measure:
-    patients, within = _cancer_standard(conn, "62D%", "62-day%", "%62 day%")
+    patients, within = _cancer_standard(
+        conn,
+        "62D | ALL CANCERS | ALL ROUTES | ALL MODALITIES",
+        "62D | ALL CANCERS",
+        "62D%",
+        "62-day%",
+        "%62 day%",
+    )
     return _measure(
         "cancer_62d",
-        "Cancer: 62-day standard",
+        "Cancer: 62-day referral to treatment (all routes, all modalities)",
         "%",
         True,
         _ratio_series(within, patients),
@@ -246,10 +292,16 @@ def cancer_62_day(conn: sqlite3.Connection) -> Measure:
 
 def cancer_28_day(conn: sqlite3.Connection) -> Measure:
     # The 28-day standard is published as the Faster Diagnosis Standard (FDS).
-    patients, within = _cancer_standard(conn, "28-day%", "FDS%")
+    patients, within = _cancer_standard(
+        conn,
+        "FDS | ALL CANCERS | ALL ROUTES",
+        "FDS | ALL CANCERS | %",
+        "FDS%",
+        "28-day%",
+    )
     return _measure(
         "cancer_28d",
-        "Cancer: 28-day standard",
+        "Cancer: 28-day faster diagnosis (all routes)",
         "%",
         True,
         _ratio_series(within, patients),
@@ -257,11 +309,20 @@ def cancer_28_day(conn: sqlite3.Connection) -> Measure:
 
 
 def diagnostic_waiting_list(conn: sqlite3.Connection) -> Measure:
-    waits = _sum_series(
-        conn,
-        "diagnostics-waiting-times-and-activity",
-        "diagnostic_waiting_list",
-        "%Total Waiting List",
+    waits = _with_published(
+        _sum_series(
+            conn,
+            "diagnostics-waiting-times-and-activity",
+            "diagnostic_waiting_list",
+            "%Total Waiting List",
+        ),
+        _sum_series(
+            conn,
+            "diagnostics-waiting-times-and-activity",
+            "diagnostic_waiting_list",
+            "%Total Waiting List",
+            national_only=True,
+        ),
     )
     return _measure(
         "diagnostic_waiting_list",
@@ -278,8 +339,20 @@ def diagnostic_six_weeks(conn: sqlite3.Connection) -> Measure:
         "diagnostics-waiting-times-and-activity",
         "diagnostic_waiting_list",
         "%Number waiting 6+ Weeks",
+        national_only=True,
+    ) or _sum_series(
+        conn,
+        "diagnostics-waiting-times-and-activity",
+        "diagnostic_waiting_list",
+        "%Number waiting 6+ Weeks",
     )
     total = _sum_series(
+        conn,
+        "diagnostics-waiting-times-and-activity",
+        "diagnostic_waiting_list",
+        "%Total Waiting List",
+        national_only=True,
+    ) or _sum_series(
         conn,
         "diagnostics-waiting-times-and-activity",
         "diagnostic_waiting_list",
