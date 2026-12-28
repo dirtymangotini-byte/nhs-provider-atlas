@@ -87,7 +87,7 @@ test.describe('purpose and user journeys at 390px', () => {
     await expect(latest).toContainText('Monthly trust figures');
     await expect(latest).toContainText('November 2026');
     await expect(latest).toContainText('Q2 2026/27 · published 15 Dec 2026');
-    await expect(latest).toContainText('Generated 24 Dec 2026');
+    await expect(latest).toContainText('Generated 28 Dec 2026');
     await expect(latest).toContainText('Site build');
     await expectNoOverflow(page);
 
@@ -159,7 +159,7 @@ test.describe('purpose and user journeys at 390px', () => {
     ).toBeVisible();
     await expect(page.getByText(/Showing 201 of 201 trusts in this view/)).toBeVisible();
     await page.goto('/#/nof/providers');
-    await expect(page.getByText(/Counts the 202 trust records in the atlas directory that appear in a published NOF league table/)).toBeVisible();
+    await expect(page.getByText(/Counts the 201 trust records in the atlas directory that appear in a published NOF league table/)).toBeVisible();
     await expectNoOverflow(page);
   });
 });

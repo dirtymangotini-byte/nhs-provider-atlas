@@ -104,7 +104,9 @@ test('static build serves the trust, standards, postcode, downloads and API page
     timeout: 30_000,
   });
   await expect(page.getByRole('heading', { name: 'RTT pathways within 18 weeks' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Cancer 62-day treatment' })).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: 'Cancer 62-day referral to treatment (all routes, all modalities)' }),
+  ).toBeVisible();
 
   // Postcode check: a real postcode returns the nearest trusts, or the saved table does.
   await page.goto('/#/postcode');

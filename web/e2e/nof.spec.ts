@@ -6,7 +6,7 @@ test('the metric ontology states its coverage and its gaps at 390px', async ({ p
   await expect(page.getByRole('heading', { name: 'What the scores can and cannot say' })).toBeVisible();
   await expect(page.locator('.nof-count').first()).toHaveText('112');
   await expect(page.locator('.nof-domain')).toHaveCount(7);
-  await expect(page.getByText('not hold 75')).toBeVisible();
+  await expect(page.getByText('not hold 74')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Financial Deficit Override' })).toBeVisible();
   await expect(page.getByText('applies the rule from the published deficit flag', { exact: false })).toBeVisible();
 
