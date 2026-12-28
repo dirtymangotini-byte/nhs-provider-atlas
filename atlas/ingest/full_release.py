@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 PINNED = {
     "repository": "dirtymangotini-byte/nhs-public-data",
-    "commit": "47ec89a60e8097b8d1bd048009a3564fe0db8fda",
+    "commit": "f0edb3a21e427dc57e4e8c28479413d419bc3deb",
     "release_tag": "month-2026-12",
     "month": "2026-12",
     "monthly_index_url": "https://github.com/dirtymangotini-byte/nhs-public-data/releases/download/month-2026-12/monthly_index.json",

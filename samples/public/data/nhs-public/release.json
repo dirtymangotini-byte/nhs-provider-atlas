@@ -1,10 +1,10 @@
 {
  "schema": "atlas-full-release/1",
- "generated": "2026-12-27",
+ "generated": "2026-12-28",
  "pinned": {
   "repository": "dirtymangotini-byte/nhs-public-data",
   "repo_url": "https://github.com/dirtymangotini-byte/nhs-public-data",
-  "commit": "47ec89a60e8097b8d1bd048009a3564fe0db8fda",
+  "commit": "f0edb3a21e427dc57e4e8c28479413d419bc3deb",
   "release": "month-2026-12",
   "release_url": "https://github.com/dirtymangotini-byte/nhs-public-data/releases/tag/month-2026-12",
   "month": "2026-12",
