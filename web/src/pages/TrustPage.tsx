@@ -1120,11 +1120,12 @@ export function TrustPage({ code: given }: { code?: string } = {}) {
       {pathMeasures.length > 0 && (
         <section className="trust-standards trust-path" aria-label="Path to the standard">
           <div className="chart-title">
-            <h2 className="label">Path to the standard</h2>
-            <span className="fine">Straight line, not a forecast</span>
+            <h2 className="label">Path to the legacy standard</h2>
+            <span className="fine">Legacy 2025/26 standards · straight line, not a forecast</span>
           </div>
           <p className="fine path-caveat">
-            This is a straight-line calculation on the last six months. It is not a forecast.
+            These are the legacy 2025/26 standards. The 2026/27 floor position is above. This is a
+            straight-line calculation on the last six months. It is not a forecast.
             &ldquo;No improvement&rdquo; or &ldquo;getting worse&rdquo; is a valid answer, and no month
             count is given when the line is flat or moving away.
           </p>

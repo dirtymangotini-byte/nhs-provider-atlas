@@ -82,6 +82,11 @@ export function ValidatePage() {
 
       <DiagnosticStepper current={3} />
 
+      <p className="fine">
+        The exception queue is the detail view for this step.{' '}
+        <Link to={`/exceptions?tier=trust&trust=${code}`}>Open this trust&apos;s queue →</Link>
+      </p>
+
       <section className="journey-picked" aria-label="Chosen trust">
         <label className="field">
           <span>Trust carried from Diagnose</span>

@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { Link, useParams, useSearchParams } from 'react-router-dom';
+import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom';
 import {
   fetchCareHomeBeds,
   fetchParents,
@@ -28,10 +28,11 @@ export function ProviderPage() {
   const [searchParams] = useSearchParams();
   const queryId = Number(searchParams.get('provider'));
   const id = params.id ? Number(params.id) : queryId;
+  const validId = Number.isFinite(id) && id > 0;
   const { data, isPending, error } = useQuery({
     queryKey: ['provider', id],
     queryFn: () => fetchProvider(id),
-    enabled: Number.isFinite(id),
+    enabled: validId,
     retry: false,
   });
   const { data: index } = useQuery({
@@ -59,17 +60,21 @@ export function ProviderPage() {
   const { data: bedsData } = useQuery({
     queryKey: ['care-home-beds'],
     queryFn: fetchCareHomeBeds,
-    enabled: Number.isFinite(id),
+    enabled: validId,
     retry: false,
     staleTime: Infinity,
   });
   const { data: shmiData } = useQuery({
     queryKey: ['site-outcomes'],
     queryFn: fetchSiteOutcomes,
-    enabled: Number.isFinite(id),
+    enabled: validId,
     retry: false,
     staleTime: Infinity,
   });
+
+  if (!validId) {
+    return <Navigate to="/explore" replace />;
+  }
 
   if (isPending) {
     return (

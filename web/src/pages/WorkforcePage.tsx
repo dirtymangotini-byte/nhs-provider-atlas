@@ -162,6 +162,11 @@ export function WorkforcePage() {
         </p>
       </header>
 
+      <p className="fine">
+        This page covers staff numbers, CHPPD, agency and bank. For 2026/27 sickness absence and
+        the staff survey by trust, open <Link to="/staff">Sickness and staff</Link>.
+      </p>
+
       <section className="workforce-summary" aria-label="Workforce summary">
         <div>
           <span className="workforce-number">{staffAvailable}</span>

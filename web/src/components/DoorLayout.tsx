@@ -123,7 +123,7 @@ export function DoorLayout() {
                 Provider Atlas <span>Data door</span>
               </Link>
               <div className="door-header-tags">
-                <span className="atlas-badge">NHS rules · 2025/26</span>
+                <span className="atlas-badge">NHS rules · 2025/26 legacy</span>
                 <DoorSwitch active="data" />
               </div>
             </div>
@@ -150,7 +150,7 @@ export function DoorLayout() {
                 Provider Atlas <span>Insights door</span>
               </Link>
               <div className="door-header-tags">
-                <span className="atlas-badge">NHS rules · 2025/26</span>
+                <span className="atlas-badge">NHS rules · 2025/26 legacy</span>
                 <DoorSwitch active="insights" />
               </div>
             </div>

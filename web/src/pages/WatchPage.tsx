@@ -168,6 +168,11 @@ export function WatchPage() {
         </p>
       </header>
 
+      <p className="fine">
+        This is the atlas watch list of trusts ranked against national figures. For the entries
+        you saved in this browser, open the <Link to="/watchlist">watchlist</Link>.
+      </p>
+
       {scope.kind !== 'national' && (
         <p className="fine watch-scope-note">
           Filtered to {scopedName ?? 'the current scope'}.{' '}

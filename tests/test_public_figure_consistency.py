@@ -5,6 +5,16 @@ rows from the NHS England October 2026 combined CSV, the September 2026
 combined CSV and the October 2026 DM01 provider workbook. They are committed
 so the checks run offline in CI and catch a page or data figure drifting away
 from its published source.
+
+Retired diagnostics headline: the old at-a-glance October 2026 figure
+(1,835,222 waiting; 20.37% waiting 6+ weeks) came from the old analysis.py
+sum over every diagnostics row that orgs.org_level classified as a trust by
+its 3-character code. That set included independent providers with 3-character
+codes (ADW and AY1 in the October DM01 workbook sample), so it is neither the
+152 R-code NHS trust sum (1,722,219; 20.8%) nor published England (1,870,606;
+20.41%). The earlier at-a-glance diagnostics points used the same provider-sum
+method. Every point now uses the published England total from the corrected
+NHS England monthly diagnostics time series. Do not reuse the provider sums.
 """
 
 from __future__ import annotations
@@ -235,6 +245,60 @@ def test_diagnostics_published_england_not_trust_sum() -> None:
     assert "{data.held_sum.label}" in page
     assert "not\n              England" in page or "not England" in page
     assert "Last checked" in page
+
+
+def test_retired_diagnostics_headline_is_not_reused() -> None:
+    glance = load("at-a-glance.json")
+    waiting = next(m for m in glance["measures"] if m["key"] == "diagnostic_waiting_list")
+    six = next(m for m in glance["measures"] if m["key"] == "diagnostic_6_weeks")
+    assert waiting["latest"] == 1870606
+    assert round(six["latest"], 2) == 20.41
+    waiting_by_period = {point["period"]: point["value"] for point in waiting["series"]}
+    six_by_period = {point["period"]: point["value"] for point in six["series"]}
+    assert waiting_by_period["2026-10"] != 1835222
+    assert six_by_period["2026-10"] != 20.37
+    report = (ROOT / "docs" / "nhs-at-a-glance.md").read_text(encoding="utf-8")
+    assert "| 2026-10 | 1,835,222 |" not in report
+    assert "| Diagnostics: patients waiting | 1,835,222 |" not in report
+
+
+def test_diagnostics_all_months_use_published_england_totals() -> None:
+    published = json.loads(
+        (FIXTURES / "diagnostics_england_timeseries.json").read_text(encoding="utf-8")
+    )
+    glance = load("at-a-glance.json")
+    report_copy = json.loads(
+        (ROOT / "samples" / "at-a-glance.json").read_text(encoding="utf-8")
+    )
+    waiting = next(m for m in glance["measures"] if m["key"] == "diagnostic_waiting_list")
+    six = next(m for m in glance["measures"] if m["key"] == "diagnostic_6_weeks")
+    waiting_by_period = {point["period"]: point["value"] for point in waiting["series"]}
+    six_by_period = {point["period"]: point["value"] for point in six["series"]}
+    periods = list(published["waiting"])
+    assert list(waiting_by_period) == periods
+    assert list(six_by_period) == periods
+    for period in periods:
+        assert waiting_by_period[period] == published["waiting"][period], period
+        assert six_by_period[period] == published["six_week_share_pct"][period], period
+
+    report_copy_waiting = next(
+        m for m in report_copy["measures"] if m["key"] == "diagnostic_waiting_list"
+    )
+    report_copy_six = next(
+        m for m in report_copy["measures"] if m["key"] == "diagnostic_6_weeks"
+    )
+    assert report_copy_waiting["series"] == waiting["series"]
+    assert report_copy_six["series"] == six["series"]
+    assert waiting["change"] == -4272
+    assert waiting["direction"] == "improving"
+    assert six["change"] == -2.15
+
+    report = (ROOT / "docs" / "nhs-at-a-glance.md").read_text(encoding="utf-8")
+    assert "| Diagnostics: patients waiting | 1,870,606 | 2026-10 | -4,272 | improving |" in report
+    for period in periods:
+        assert f"| {period} | {published['waiting'][period]:,} |" in report, period
+        share = published["six_week_share_pct"][period]
+        assert f"| {period} | {share:.1f}% |" in report, period
 
 
 def test_no_public_page_labels_a_trust_sum_as_england() -> None:

@@ -15,6 +15,7 @@ vi.mock('../api/client', () => ({
   fetchStaff: vi.fn(() => Promise.reject(new Error('no programme file in test'))),
   fetchFinanceAccounts: vi.fn(() => Promise.reject(new Error('no programme file in test'))),
   fetchEstate: vi.fn(() => Promise.reject(new Error('no programme file in test'))),
+  fetchStandards2027: vi.fn(() => Promise.reject(new Error('no floors file in test'))),
   fetchManifest: vi.fn(),
 }));
 

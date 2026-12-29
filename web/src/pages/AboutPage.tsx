@@ -37,12 +37,16 @@ export function AboutPage() {
 
         <article className="about-card">
           <p className="label">Who it is for</p>
-          <h2>Four roles, and a public record of the work</h2>
+          <h2>Paths for NHS staff and the public, and a public record of the work</h2>
           <p>Each role has a short path on the hub:</p>
           <ul className="about-list">
             <li>Trust CEO or operations director: triage the pressure, then diagnose, validate and simulate.</li>
-            <li>ICB or regional team: open the pressure table for your area and follow the trusts there.</li>
+            <li>Service or clinical director: open diagnostic tests and cancer standards for the pathway.</li>
+            <li>Operational or bed manager: diagnose the flow chain and compare the winter week.</li>
             <li>National team or analyst: read the national picture and check the evidence behind a flag.</li>
+            <li>Matron or ward manager: read staff sickness and site outcomes.</li>
+            <li>ICB or regional team: open the pressure table for your area and follow the trusts there.</li>
+            <li>Clinical governance or QI lead: open the exception queue and the NOF domains.</li>
             <li>Patient or GP: choose a nearby option or find what is near a postcode.</li>
           </ul>
           <p>

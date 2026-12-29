@@ -6,10 +6,12 @@ import {
   fetchSegmentChanges,
   fetchSources,
   fetchStaff,
+  fetchStandards2027,
 } from '../api/client';
 import type { SourceRef } from '../api/programme3-types';
 import { CsvTableButton } from './CsvButton';
 import type { Sources, TrustDetail } from '../api/types';
+import { gapText as floorGapText, monthlyText, valueText as floorValueText } from '../lib/programme';
 import { money, segmentName, valueText } from '../lib/programme3';
 import { gapText, periodLabel } from '../lib/trusts';
 import './TrustProgramme.css';
@@ -137,8 +139,20 @@ export function TrustProgramme({
     staleTime: Infinity,
     retry: false,
   });
+  const standards2027 = useQuery({
+    queryKey: ['standards-2027'],
+    queryFn: fetchStandards2027,
+    staleTime: Infinity,
+    retry: false,
+  });
 
-  if (segment.isPending || staff.isPending || finance.isPending || estate.isPending) {
+  if (
+    segment.isPending ||
+    staff.isPending ||
+    finance.isPending ||
+    estate.isPending ||
+    standards2027.isPending
+  ) {
     return (
       <section
         className={`trust-standards trust-programme${compact ? ' is-compact' : ''}`}
@@ -222,11 +236,11 @@ export function TrustProgramme({
     });
   }
 
-  /* Standards gaps. */
+  /* Legacy standards gaps. */
   for (const standard of standards) {
     rows.push({
       key: `programme_standard_${standard.key}`,
-      item: standard.label,
+      item: `Legacy standard: ${standard.label}`,
       figure: standard.unit === '%' ? `${standard.value.toFixed(1)}%` : `${standard.value}`,
       note: gapText(standard.gap, standard.threshold, standard.unit),
       chip: { tone: standard.met ? 'good' : 'bad', label: standard.met ? 'met' : 'not met' },
@@ -397,8 +411,86 @@ export function TrustProgramme({
         Segment, standards, staff, money and the estate in one frame. The programme pages hold the
         full method and every limit:{' '}
         <Link to="/segment-changes">segment</Link>, <Link to="/staff">sickness and staff</Link>,{' '}
-        <Link to="/finance-accounts">money</Link>, <Link to="/estate">estate</Link>.
+        <Link to="/finance">money</Link>, <Link to="/estate">estate</Link>.
       </p>
+      {standards2027.data && (
+        <section className="tp-floor-section" aria-label="2026/27 floor position">
+          <div className="chart-title">
+            <h2 className="label">2026/27 floor position</h2>
+            <span className="fine">Floors apply by 31 March 2027 · straight line, not a forecast</span>
+          </div>
+          <p className="fine tp-intro">
+            Every 2026/27 planning floor with this trust&apos;s latest position. Open a floor for the full
+            trust table, or see all{' '}
+            <Link to="/standards-2027">2026/27 standards floors</Link>. The 2025/26 standards in
+            the programme table below are labelled legacy.
+          </p>
+          <div className="table-wrap" tabIndex={0}>
+            <table className="results-table tp-table tp-floor-table" id={`trust-floor-table-${code}`}>
+              <caption className="fine">
+                A missing value is not zero and not a pass. Floors apply to the providers in the
+                relevant collection.
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Floor</th>
+                  <th scope="col">This trust</th>
+                  <th scope="col">Floor</th>
+                  <th scope="col">Gap</th>
+                  <th scope="col">Months left</th>
+                  <th scope="col">Monthly need</th>
+                  <th scope="col">Period</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                {standards2027.data.floors.map((floor) => {
+                  const row = standards2027.data.rows.find(
+                    (item) => item.floor_key === floor.key && item.trust_code === code,
+                  );
+                  const missing = !floor.held || !row;
+                  return (
+                    <tr key={floor.key}>
+                      <th scope="row" className="name-cell">
+                        <Link to={`/standards-2027?floor=${floor.key}`}>{floor.label}</Link>
+                      </th>
+                      <td className="tp-figure">
+                        {missing ? 'Not held' : floorValueText(row.value, floor.unit)}
+                      </td>
+                      <td>{floorValueText(floor.floor, floor.unit)}</td>
+                      <td>
+                        {missing
+                          ? '—'
+                          : row.met
+                            ? 'Met'
+                            : floorGapText(row.gap, floor.unit)}
+                      </td>
+                      <td>{missing || row.met ? '—' : String(row.months_left)}</td>
+                      <td>
+                        {missing || row.met
+                          ? '—'
+                          : monthlyText(row.monthly_needed, floor.unit)}
+                      </td>
+                      <td className="tp-period">{missing ? '—' : periodLabel(row.period)}</td>
+                      <td>
+                        <span className={`glance-chip ${missing ? 'flat' : row.met ? 'good' : 'bad'}`}>
+                          {missing ? 'not held' : row.met ? 'met' : 'not met'}
+                        </span>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          <p className="fine">
+            {standards2027.data.checked &&
+              `Last checked ${dayLabel(standards2027.data.checked.date)}. `}
+            The monthly need is the straight line from the latest value to the floor. It does not
+            model season, capacity or demand.
+          </p>
+        </section>
+      )}
       <div className="table-wrap" tabIndex={0}>
         <table className="results-table tp-table" id={`trust-programme-table-${code}`}>
           <caption className="fine">

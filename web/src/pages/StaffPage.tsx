@@ -34,6 +34,11 @@ export function StaffPage() {
         </p>
       </header>
 
+      <p className="fine">
+        This page covers sickness absence and the staff survey. For staff numbers, CHPPD, agency
+        and bank, open <Link to="/workforce">Workforce</Link>.
+      </p>
+
       {isPending && <p className="lede">Loading the staff files…</p>}
       {isError && (
         <p className="lede">The staff file is not available. Rebuild the data and try again.</p>

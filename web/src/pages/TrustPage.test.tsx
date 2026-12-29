@@ -8,6 +8,7 @@ import {
   fetchFinanceAccounts,
   fetchSegmentChanges,
   fetchStaff,
+  fetchStandards2027,
   fetchTrust,
 } from '../api/client';
 import { TrustPage } from './TrustPage';
@@ -21,6 +22,7 @@ vi.mock('../api/client', () => ({
   fetchStaff: vi.fn(),
   fetchFinanceAccounts: vi.fn(),
   fetchEstate: vi.fn(),
+  fetchStandards2027: vi.fn(),
   fetchManifest: vi.fn(),
   fetchChppd: vi.fn(),
   fetchDspt: vi.fn(),
@@ -142,6 +144,46 @@ const estatePayload = {
   ],
   not_held: [],
   limits: [],
+};
+
+const standards2027Payload = {
+  generated: '2026-12-28',
+  checked: { date: '2026-12-28', period: '2026-10', source: 'NHS England monthly statistics' },
+  target_month: '2027-03',
+  target_date: '2027-03-31',
+  floors: [
+    {
+      key: 'ae_4h_82',
+      measure: 'ae_4h',
+      label: 'A&E four-hour',
+      floor: 82,
+      unit: '%',
+      higher_is_better: true,
+      floor_text: 'Every trust to maintain or improve to 82% by March 2027.',
+      held: true,
+      why: null,
+      source: 'Medium Term Planning Framework',
+      source_url: 'https://example.nhs.uk/planning',
+      source_date: '2025-10-27',
+    },
+  ],
+  methods: { gap: 'Gap method.', months: 'Months method.', not_held: 'Not held method.' },
+  summary: [{ floor_key: 'ae_4h_82', label: 'A&E four-hour', held: true, trusts: 1, meeting: 0, median_gap: 12.7 }],
+  rows: [
+    {
+      floor_key: 'ae_4h_82',
+      trust_code: 'R0A',
+      trust_name: 'Manchester University NHS Foundation Trust',
+      provider_type: 'Acute',
+      value: 69.3,
+      period: '2026-11',
+      gap: 12.7,
+      months_left: 4,
+      monthly_needed: 3.2,
+      met: false,
+    },
+  ],
+  limits: ['A missing value is not zero.'],
 };
 
 class ResizeObserverStub {
@@ -302,6 +344,7 @@ describe('TrustPage insight additions', () => {
     vi.mocked(fetchStaff).mockResolvedValue(staffPayload as never);
     vi.mocked(fetchFinanceAccounts).mockResolvedValue(financePayload as never);
     vi.mocked(fetchEstate).mockResolvedValue(estatePayload as never);
+    vi.mocked(fetchStandards2027).mockResolvedValue(standards2027Payload as never);
   });
 
   it('links to the ICB and the region', async () => {
@@ -346,6 +389,20 @@ describe('TrustPage insight additions', () => {
     expect(within(section).getAllByText('Programme test source').length).toBeGreaterThan(0);
     expect(within(section).getAllByText(/published 10 September 2026/).length).toBeGreaterThan(0);
     expect(within(section).getByText(/points below the 92% standard/)).toBeVisible();
+    expect(within(section).getByText(/Legacy standard: A&E seen within 4 hours/)).toBeVisible();
+  });
+
+  it('shows the trust position against every 2026/27 floor', async () => {
+    renderPage();
+    const section = await screen.findByLabelText('2026/27 floor position');
+    expect(within(section).getByRole('link', { name: 'A&E four-hour' })).toHaveAttribute(
+      'href',
+      '/standards-2027?floor=ae_4h_82',
+    );
+    expect(within(section).getByText('69.3%')).toBeVisible();
+    expect(within(section).getByText('+12.7 points')).toBeVisible();
+    expect(within(section).getByText('3.2 points a month')).toBeVisible();
+    expect(within(section).getByText('not met')).toBeVisible();
   });
 
   it('shows a not-held card without a made-up figure', async () => {

@@ -55,7 +55,7 @@ export function AtlasHero() {
           <div className="atlas-hero__badges">
             <span className="atlas-badge atlas-badge--scope">{scopeLabel}</span>
             <span className="atlas-badge">NHS rules</span>
-            <span className="atlas-badge atlas-badge--year">2025/26</span>
+            <span className="atlas-badge atlas-badge--year">2025/26 legacy</span>
             <span className="atlas-badge atlas-badge--fresh">{freshDate}</span>
           </div>
         </div>
@@ -87,7 +87,7 @@ export function AtlasHero() {
             Data freshness: <strong>{freshDate}</strong>
           </span>
           <span>
-            NHS rules: <strong>2025/26 scoring rules, not 2026/27 rules</strong>
+            NHS rules: <strong>2025/26 legacy standards; 2026/27 planning floors are on the floors page</strong>
           </span>
         </p>
       </div>

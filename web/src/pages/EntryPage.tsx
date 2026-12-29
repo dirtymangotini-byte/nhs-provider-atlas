@@ -89,6 +89,8 @@ export function EntryPage() {
       <LatestDataStrip />
 
       <p className="entry-note">
+        The current targets are the 2026/27 planning floors on{' '}
+        <Link to="/standards-2027">Standards floors</Link>. Older standards are labelled legacy.
         Every figure in the Data door keeps its period and source. Where a value is not held, the
         page says so. Looking for the earlier atlas views?{' '}
         <Link to="/hub">Find the path for your role</Link>.{' '}

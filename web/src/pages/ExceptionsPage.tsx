@@ -211,7 +211,7 @@ export function ExceptionsPage() {
   return (
     <div className="container page exceptions-page">
       <header className="page-head">
-        <p className="eyebrow">Validate · step 3 · Exception queue</p>
+        <p className="eyebrow">Validate · detail view · Exception queue</p>
         <h1 className="display">Check the data before you act (exception queue).</h1>
         <p className="lede">
           A national hunch becomes a named trust exception only after the stage 2 signals rank it and

@@ -19,7 +19,11 @@ describe('About this project', () => {
       }),
     ).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'One place to read the published picture' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Four roles, and a public record of the work' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', {
+        name: 'Paths for NHS staff and the public, and a public record of the work',
+      }),
+    ).toBeInTheDocument();
     expect(screen.getByText(/clients and recruiters/)).toBeInTheDocument();
     expect(screen.getAllByText(/Python data pipeline/).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/React and TypeScript front end/).length).toBeGreaterThan(0);

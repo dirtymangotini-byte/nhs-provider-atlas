@@ -66,6 +66,11 @@ export function WatchlistPage() {
         </p>
       </header>
 
+      <p className="fine">
+        This is your saved watchlist. For the atlas ranking of trusts against national figures,
+        open the <Link to="/watch">watch list</Link>.
+      </p>
+
       <section className="watchlist-picker" aria-label="Add to watchlist">
         <div className="watchlist-add">
           <label className="field">

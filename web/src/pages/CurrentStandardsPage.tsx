@@ -1,6 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { fetchStandards2027 } from '../api/client';
 import type { ProgrammeFloor, StandardsRow } from '../api/programme-types';
 import { EvidenceButton } from '../components/EvidenceButton';
@@ -80,14 +79,25 @@ function FloorTable({
 }
 
 export function CurrentStandardsPage() {
-  const [floorKey, setFloorKey] = useState(DEFAULT_FLOOR);
+  const [params, setParams] = useSearchParams();
+  const floorKey = params.get('floor') ?? DEFAULT_FLOOR;
   const { data, isPending, isError } = useQuery({
     queryKey: ['standards-2027'],
     queryFn: fetchStandards2027,
     staleTime: Infinity,
   });
 
-  const floor = data?.floors.find((item) => item.key === floorKey) ?? data?.floors[0];
+  const setFloorKey = (key: string) => {
+    const next = new URLSearchParams(params);
+    if (key === DEFAULT_FLOOR) next.delete('floor');
+    else next.set('floor', key);
+    setParams(next, { replace: true });
+  };
+
+  const floor =
+    data?.floors.find((item) => item.key === floorKey) ??
+    data?.floors.find((item) => item.key === DEFAULT_FLOOR) ??
+    data?.floors[0];
   const summary = data?.summary.find((item) => item.floor_key === floor?.key);
   const rows = data?.rows.filter((row) => row.floor_key === floor?.key) ?? [];
 
@@ -102,6 +112,11 @@ export function CurrentStandardsPage() {
           by March 2027. A positive gap is the amount the trust is short by.
         </p>
       </header>
+
+      <p className="fine">
+        These are the 2026/27 planning floors. Older targets are on the{' '}
+        <Link to="/standards">legacy 2025/26 standards page</Link>.
+      </p>
 
       {isPending && <p className="lede">Loading the floors and trust figures…</p>}
 

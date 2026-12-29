@@ -35,11 +35,24 @@ const ROLES = [
     note: 'The four-step working path starts here: Triage, Diagnose, Validate, Simulate.',
   },
   {
-    id: 'icb',
-    label: 'ICB or region',
-    decision: 'Which trusts in my area need a conversation, and what does the spread hide?',
-    actions: [{ title: 'Open the pressure table', href: '/pressure', primary: true }],
-    note: 'Set your ICB or region in the top scope bar to filter the table to your area.',
+    id: 'clinical',
+    label: 'Service or clinical director',
+    decision: 'Where is my specialty pathway blocked, and what change is needed?',
+    actions: [
+      { title: 'Open diagnostic tests', href: '/diagnostics-tests', primary: true },
+      { title: 'Cancer standards', href: '/cancer-standards', primary: false },
+    ],
+    note: 'Trust totals only: no specialty or treatment-function split.',
+  },
+  {
+    id: 'operations',
+    label: 'Operational or bed manager',
+    decision: 'Where does flow break first, and how does this month compare with last winter?',
+    actions: [
+      { title: 'Diagnose the flow chain', href: '/diagnose', primary: true },
+      { title: 'Winter week', href: '/winter-week', primary: false },
+    ],
+    note: 'Monthly data, not live bed state or a ward view.',
   },
   {
     id: 'national',
@@ -50,6 +63,37 @@ const ROLES = [
       { title: 'Validate the exception', href: '/validate', primary: false },
     ],
     note: null,
+  },
+  {
+    id: 'matron',
+    label: 'Matron or ward manager',
+    decision: 'How is staffing, safety and patient experience at my site?',
+    actions: [
+      { title: 'Sickness and staff', href: '/staff', primary: true },
+      { title: 'Workforce and CHPPD', href: '/workforce', primary: false },
+      { title: 'Site outcomes (SHMI)', href: '/site-outcomes', primary: false },
+    ],
+    note: 'Trust and site level only, not ward level.',
+  },
+  {
+    id: 'icb',
+    label: 'ICB or region',
+    decision: 'Which trusts in my area need a conversation, and what does the spread hide?',
+    actions: [
+      { title: 'Open the pressure table', href: '/pressure', primary: true },
+      { title: 'Compare ICB systems', href: '/systems', primary: false },
+    ],
+    note: 'Set your ICB or region in the top scope bar to filter the table to your area.',
+  },
+  {
+    id: 'governance',
+    label: 'Clinical governance or QI lead',
+    decision: 'Where are the safety and quality risks, and what is real?',
+    actions: [
+      { title: 'Open the exception queue', href: '/exceptions', primary: true },
+      { title: 'NOF domains', href: '/nof', primary: false },
+    ],
+    note: 'No trust-level CQC rating and no ward mortality.',
   },
   {
     id: 'patient',
@@ -213,7 +257,7 @@ export function HubPage() {
       <section className="role-journeys" aria-label="Choose your role">
         <div className="chart-title">
           <h2 className="label">Start with your decision</h2>
-          <span className="fine">Four roles, one working path</span>
+          <span className="fine">Paths for NHS staff and the public</span>
         </div>
         <div className="role-cards">
           {ROLES.map((role) => (

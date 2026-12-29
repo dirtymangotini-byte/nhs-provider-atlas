@@ -195,14 +195,22 @@ export function StandardsPage() {
   return (
     <div className="container page standards-page">
       <header className="page-head">
-        <p className="eyebrow">Distance to standard</p>
+        <p className="eyebrow">Distance to legacy standard</p>
         <h1 className="display">How far is each trust from the NHS standard?</h1>
         <p className="lede">
-          The NHS sets a target for each of these measures. Below, every trust is ranked by how
-          far its latest figure sits from the target. A negative gap means the trust is below
-          standard.
+          The NHS sets a target for each of these legacy 2025/26 measures. Below, every trust is
+          ranked by how far its latest figure sits from the target. A negative gap means the trust
+          is below standard.
         </p>
       </header>
+
+      <div className="std-scope-note" role="note">
+        <p>
+          <strong>These are the legacy 2025/26 standards.</strong> The current targets are the
+          2026/27 planning floors.{' '}
+          <Link to="/standards-2027">Open the 2026/27 standards floors →</Link>
+        </p>
+      </div>
 
       {scopedTrust && (
         <div className="std-scope-note" role="status">

@@ -35,6 +35,28 @@ function normalise(value: string): string {
   return value.toLowerCase().replace(/[^a-z0-9]/g, '');
 }
 
+const ENGLAND_ONLY_PATHS = [
+  '/corridor-care',
+  '/discharge-flow',
+  '/winter-week',
+  '/diagnostics-tests',
+  '/cancer-standards',
+  '/handover-delays',
+  '/segment-changes',
+  '/staff',
+  '/workforce',
+  '/finance',
+  '/estate',
+  '/standards-2027',
+  '/published',
+];
+
+function isEnglandOnly(pathname: string): boolean {
+  return ENGLAND_ONLY_PATHS.some(
+    (path) => pathname === path || pathname.startsWith(`${path}/`),
+  );
+}
+
 export function ScopeBar() {
   const [params] = useSearchParams();
   const scope = readScope(params);
@@ -407,9 +429,11 @@ export function ScopeBar() {
       </div>
       <div className="scope-under">
         <span className="scope-hint">
-          {scope.kind === 'national'
-            ? `England · ${directory ? `${directory.total.toLocaleString('en-GB')} providers` : 'provider directory'}`
-            : 'Scope is part of the address. Copy the URL to return here.'}
+          {scope.kind !== 'national' && isEnglandOnly(pathname)
+            ? 'This page is England-wide. The selected scope does not filter it.'
+            : scope.kind === 'national'
+              ? `England · ${directory ? `${directory.total.toLocaleString('en-GB')} providers` : 'provider directory'}`
+              : 'Scope is part of the address. Copy the URL to return here.'}
         </span>
         <Link className="scope-hub" to={withScope('/', { ...scope })}>
           Home

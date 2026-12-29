@@ -132,7 +132,7 @@ export function ExceptionDetailPage() {
       <Link to={`/exceptions?tier=trust&trust=${code}`} className="back">
         ← {row.name}: trust board queue
       </Link>
-      <p className="eyebrow">Step 3 · data-quality gate and drill-down</p>
+      <p className="eyebrow">Validate · detail view · data-quality gate and drill-down</p>
       <h1 className="display">{row.name}</h1>
       <p className="lede">
         <b>{row.label}</b> at {periodLabel(row.period)}. The latest value is{' '}

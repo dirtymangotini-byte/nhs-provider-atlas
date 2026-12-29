@@ -15,11 +15,11 @@ test.describe('purpose and user journeys at 390px', () => {
     await page.setViewportSize({ width: 390, height: 844 });
   });
 
-  test('the four hub role cards each open their journey', async ({ page }) => {
+  test('the hub role cards each open their journey', async ({ page }) => {
     await page.goto('/#/hub');
     await expect(page.getByRole('heading', { name: 'What do you want to do?' })).toBeVisible();
     const cards = page.locator('.role-card');
-    await expect(cards).toHaveCount(4);
+    await expect(cards).toHaveCount(8);
 
     const ceo = cards.filter({ hasText: 'Trust CEO / ops director' });
     await expect(ceo.getByRole('link', { name: /Triage the pressure/ })).toHaveAttribute('href', /\/triage$/);
@@ -35,6 +35,15 @@ test.describe('purpose and user journeys at 390px', () => {
       /\/at-a-glance\?scope=national$/,
     );
     await expect(national.getByRole('link', { name: /Validate the exception/ })).toHaveAttribute('href', /\/validate$/);
+
+    const clinical = cards.filter({ hasText: 'Service or clinical director' });
+    await expect(clinical.getByRole('link', { name: /Open diagnostic tests/ })).toHaveAttribute(
+      'href',
+      /\/diagnostics-tests$/,
+    );
+
+    const matron = cards.filter({ hasText: 'Matron or ward manager' });
+    await expect(matron.getByRole('link', { name: /Sickness and staff/ })).toHaveAttribute('href', /\/staff$/);
 
     const patient = cards.filter({ hasText: 'Patient or GP' });
     await expect(patient.getByRole('link', { name: /Choose a nearby option/ })).toHaveAttribute('href', /\/choose$/);
@@ -167,7 +176,7 @@ test.describe('purpose and user journeys at 390px', () => {
 test('the hub role cards and latest data strip also work on a desktop', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/#/hub');
-  await expect(page.locator('.role-card')).toHaveCount(4);
+  await expect(page.locator('.role-card')).toHaveCount(8);
   const grid = await page.locator('.role-cards').evaluate((element) => getComputedStyle(element).gridTemplateColumns);
   expect(grid.trim().split(/\s+/)).toHaveLength(4);
   await expect(page.locator('.role-card-button').first()).toBeVisible();

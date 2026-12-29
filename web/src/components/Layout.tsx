@@ -118,7 +118,7 @@ export function Layout() {
         </nav>
 
         <div className="header-meta">
-          <span className="header-rules-tag">NHS rules · 2025/26</span>
+          <span className="header-rules-tag">NHS rules · 2025/26 legacy</span>
           {mode === 'static' && (
             <span className="sample-chip" title={meta?.note}>
               Provider directory{meta ? ` · ${meta.providers.toLocaleString('en-GB')}` : ''}

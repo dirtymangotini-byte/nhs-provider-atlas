@@ -17,7 +17,7 @@ Source: NHS England statistical work areas, licensed under the
 | RTT: pathways within 18 weeks | 64.9% | 2026-10 | -0.1% | worsening |
 | Cancer: 62-day standard | 70.5% | 2026-09 | -1.3% | worsening |
 | Cancer: 28-day standard | 76.4% | 2026-09 | -2.1% | worsening |
-| Diagnostics: patients waiting | 1,835,222 | 2026-10 | -5,267 | improving |
+| Diagnostics: patients waiting | 1,870,606 | 2026-10 | -4,272 | improving |
 | Diagnostics: waiting 6+ weeks | 20.4% | 2026-10 | -2.1% | improving |
 | Adult critical care: occupancy | 75.9% | 2026-11 | 0.4% | worsening |
 | Elective operations cancelled at the last minute, per quarter | 23,018 | 2026-07 | 1,562 | worsening |
@@ -144,23 +144,25 @@ Unit: %. Higher is better.
 
 ### Diagnostics: patients waiting
 
+All months are published England totals from the corrected NHS England monthly diagnostics time series, not sums of provider rows. The retired figure 1,835,222 was a sum of provider rows with 3-character codes, including independent providers, and is not England.
+
 Unit: patients. Higher is worse.
 
 | Period | Value |
 | --- | ---: |
-| 2025-09 | 1,695,204 |
-| 2025-10 | 1,752,383 |
-| 2025-11 | 1,728,713 |
-| 2025-12 | 1,710,587 |
-| 2026-01 | 1,776,376 |
-| 2026-02 | 1,829,184 |
-| 2026-03 | 1,883,858 |
-| 2026-05 | 1,870,068 |
-| 2026-06 | 1,890,098 |
-| 2026-07 | 1,881,117 |
-| 2026-08 | 1,792,994 |
-| 2026-09 | 1,840,489 |
-| 2026-10 | 1,835,222 |
+| 2025-09 | 1,730,645 |
+| 2025-10 | 1,788,461 |
+| 2025-11 | 1,762,468 |
+| 2025-12 | 1,743,760 |
+| 2026-01 | 1,813,200 |
+| 2026-02 | 1,863,059 |
+| 2026-03 | 1,918,184 |
+| 2026-05 | 1,903,874 |
+| 2026-06 | 1,924,581 |
+| 2026-07 | 1,915,281 |
+| 2026-08 | 1,827,219 |
+| 2026-09 | 1,874,878 |
+| 2026-10 | 1,870,606 |
 
 ### Diagnostics: waiting 6+ weeks
 
@@ -170,16 +172,16 @@ Unit: %. Higher is worse.
 | --- | ---: |
 | 2025-09 | 22.4% |
 | 2025-10 | 21.3% |
-| 2025-11 | 21.8% |
+| 2025-11 | 21.7% |
 | 2025-12 | 24.8% |
 | 2026-01 | 24.7% |
-| 2026-02 | 20.2% |
+| 2026-02 | 20.3% |
 | 2026-03 | 21.2% |
 | 2026-05 | 24.0% |
 | 2026-06 | 23.3% |
 | 2026-07 | 23.1% |
 | 2026-08 | 24.7% |
-| 2026-09 | 22.5% |
+| 2026-09 | 22.6% |
 | 2026-10 | 20.4% |
 
 ### Adult critical care: occupancy
