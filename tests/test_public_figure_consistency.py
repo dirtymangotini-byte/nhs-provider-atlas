@@ -346,3 +346,187 @@ def test_no_public_page_labels_a_trust_sum_as_england() -> None:
                     walk(value)
 
         walk(payload)
+
+def _canonical_metric_value(key: str, value: object) -> object:
+    """Round to the published precision so page copies compare fairly."""
+    percent_keys = {
+        "ae_4h",
+        "rtt_18_weeks",
+        "cancer_62d",
+        "cancer_28d",
+        "cancer_31d",
+        "diagnostic_6_weeks",
+    }
+    if key in percent_keys:
+        return round(float(value), 1)
+    return int(round(float(value)))
+
+
+def test_same_metric_same_period_agrees_between_pages() -> None:
+    """Any two pages that show the same metric for the same period must agree."""
+    glance = load("at-a-glance.json")
+    index = load("index.json")
+    cancer = load("cancer-standards.json")
+    diagnostics = load("diagnostics-tests.json")
+    observations: dict[tuple[str, str], dict[str, object]] = {}
+
+    def record(key: str, period: str, page: str, value: object) -> None:
+        canonical = _canonical_metric_value(key, value)
+        bucket = observations.setdefault((key, str(period)[:7]), {})
+        if page in bucket:
+            assert bucket[page] == canonical, (key, period, page)
+        bucket[page] = canonical
+
+    for measure in glance["measures"]:
+        for point in measure.get("series") or []:
+            record(measure["key"], point["period"], "at-a-glance", point["value"])
+
+    standard_keys = {"cancer_28_day": "cancer_28d"}
+    for item in index.get("standards") or []:
+        key = standard_keys.get(item["key"], item["key"])
+        record(key, item["period"], "#/standards", item["england"])
+
+    for item in cancer.get("national") or []:
+        if item.get("held") and item.get("value") is not None:
+            record(item["key"], cancer["period"], "#/cancer-standards", item["value"])
+
+    diagnostics_national = diagnostics["national"]
+    record(
+        "diagnostic_waiting_list",
+        diagnostics["period"],
+        "#/diagnostics-tests",
+        diagnostics_national["waiting"],
+    )
+    record(
+        "diagnostic_6_weeks",
+        diagnostics["period"],
+        "#/diagnostics-tests",
+        diagnostics_national["six_week_share"],
+    )
+
+    for (key, period), pages in observations.items():
+        values = set(pages.values())
+        assert len(values) == 1, (key, period, pages)
+
+    # Trust-level copies of the same metric must also agree per period.
+    trust_observations: dict[tuple[str, str, str], dict[str, object]] = {}
+
+    def trust_record(key: str, period: str, code: str, page: str, value: object) -> None:
+        canonical = _canonical_metric_value(key, value)
+        bucket = trust_observations.setdefault((key, str(period)[:7], code), {})
+        if page in bucket:
+            assert bucket[page] == canonical, (key, period, code, page)
+        bucket[page] = canonical
+
+    trust_keys = {"cancer_28_day": "cancer_28d"}
+    for row in cancer.get("rows") or []:
+        for item in row.get("standards") or []:
+            if item.get("held") and item.get("value") is not None:
+                trust_record(item["key"], cancer["period"], row["code"], "#/cancer-standards", item["value"])
+
+    for row in diagnostics.get("rows") or []:
+        trust_record(
+            "diagnostic_waiting_list",
+            diagnostics["period"],
+            row["code"],
+            "#/diagnostics-tests",
+            row["waiting"],
+        )
+        if row.get("waiting"):
+            trust_record(
+                "diagnostic_6_weeks",
+                diagnostics["period"],
+                row["code"],
+                "#/diagnostics-tests",
+                row["six_week_share"],
+            )
+
+    standards = load("standards-2027.json")
+    floor_keys = {
+        "cancer_62d_80": "cancer_62d",
+        "cancer_31d_94": "cancer_31d",
+        "diagnostics_6w_14": "diagnostic_6_weeks",
+    }
+    for row in standards.get("rows") or []:
+        key = floor_keys.get(row.get("floor_key") or "")
+        if key and row.get("value") is not None and row.get("period"):
+            trust_record(key, row["period"], row["trust_code"], "#/standards-2027", row["value"])
+
+    for (key, period, code), pages in trust_observations.items():
+        values = set(pages.values())
+        assert len(values) == 1, (key, period, code, pages)
+
+    for code in {
+        code
+        for _, _, code in trust_observations
+    }:
+        path = DATA / "trusts" / f"{code}.json"
+        if not path.exists():
+            continue
+        detail = json.loads(path.read_text(encoding="utf-8"))
+        for measure in detail.get("measures") or []:
+            key = trust_keys.get(measure["key"], measure["key"])
+            if key not in {"cancer_62d", "cancer_28d", "cancer_31d", "diagnostic_waiting_list", "diagnostic_6_weeks"}:
+                continue
+            values = dict(measure.get("values") or [])
+            for period, value in values.items():
+                if value is not None:
+                    trust_record(key, period, code, "trust page", value)
+
+
+def test_derived_england_figure_is_not_a_partial_trust_sum() -> None:
+    """A figure labelled England must not be the sum of the trusts held."""
+    fixture = json.loads((FIXTURES / "diagnostics_2026-10.json").read_text(encoding="utf-8"))
+    england = fixture["england"]
+    diagnostics = load("diagnostics-tests.json")
+    rows = diagnostics["rows"]
+    assert len(rows) == 152
+    trust_waiting = sum(row["waiting"] for row in rows)
+    trust_six_plus = sum(row["six_plus"] for row in rows)
+    assert trust_waiting == 1722219
+    assert trust_six_plus == 358026
+
+    national = diagnostics["national"]
+    assert national["waiting"] == england["waiting"] == 1870606
+    assert national["six_plus"] == england["six_plus"] == 381746
+    assert national["waiting"] != trust_waiting
+    assert national["six_plus"] != trust_six_plus
+    assert round(national["six_week_share"], 1) == 20.4
+    assert "published total" in national["label"].lower()
+    assert "england" in national["label"].lower()
+
+    held = diagnostics["held_sum"]
+    assert held["waiting"] == trust_waiting
+    assert held["six_plus"] == trust_six_plus
+    assert held["trusts"] == len(rows)
+    assert "not england" in held["label"].lower()
+
+    glance = load("at-a-glance.json")
+    waiting = next(m for m in glance["measures"] if m["key"] == "diagnostic_waiting_list")
+    six = next(m for m in glance["measures"] if m["key"] == "diagnostic_6_weeks")
+    assert waiting["latest"] == england["waiting"] != trust_waiting
+    assert round(six["latest"], 1) == 20.4
+
+    # No England-labelled summary in the public data files may equal the trust sum.
+    for name in ("at-a-glance.json", "index.json", "diagnostics-tests.json", "cancer-standards.json", "standards-2027.json"):
+        payload = load(name)
+
+        def walk(node: object) -> None:
+            if isinstance(node, dict):
+                label = str(node.get("label", "")).lower()
+                if (
+                    "england" in label
+                    and "not england" not in label
+                    and "waiting" in node
+                    and "six_plus" in node
+                ):
+                    assert node["waiting"] != trust_waiting
+                    assert node["six_plus"] != trust_six_plus
+                    assert (node["waiting"], node["six_plus"]) == (england["waiting"], england["six_plus"])
+                for value in node.values():
+                    walk(value)
+            elif isinstance(node, list):
+                for value in node:
+                    walk(value)
+
+        walk(payload)

@@ -152,6 +152,10 @@ export const CHANGELOG: ChangelogEntry[] = [
     version: '1.34',
     text: 'Visual design pass: a light-only visual system with a seven-step type scale (12, 14, 16, 20, 25, 31, 39 px), an 8 point spacing grid, a full-bleed national summary hero with published rows, datasets, trusts, measures, freshness date and current scope, three translucent glass depth levels with solid fallbacks, and static ambient colour fields tied to scope, door and freshness. NHS rules and 2025/26 labels stay visible in the hero and headers. Every route, figure, table and source is unchanged.',
   },
+  {
+    version: '1.35',
+    text: 'Data trust release: every month of the diagnostics at-a-glance series now uses the published England total, not a trust sum, and the diagnostics page calls the 152-trust sum 20.8% (not England) beside the published England 20.4%. Cancer 62-day, 28-day and 31-day figures agree across every page and at source, the 31-day standard is held where the data is held, and new build checks fail when two pages disagree on the same metric and period or when a derived England figure is a partial trust sum. The NHS England place-name match uses the documented alias and exclusion list (0 unmatched; 39 labels excluded with reasons), the nine empty areas are explained (eight publisher gaps, one collection bug fixed), and the gap monitor installs its test dependencies. RTT was checked on 2 January 2027: October 2026 is still the latest month, November 2026 is not published yet and is due 14 January 2027. The monthly nhs-public-data job now drops stale archive entries and waits for the publish commit before it builds.',
+  },
 ];
 
 export function buildDateLabel(iso: string): string {
