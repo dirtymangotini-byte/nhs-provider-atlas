@@ -1,0 +1,53 @@
+name: Release finalize
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  finalize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Python package
+        run: pip install -e .
+
+      - name: Re-pin nhs-public-data and regenerate the NOF API contract
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+
+          old = "218b68594b45d16bd2788c72f8ea0fdd7f306f44"
+          new = "89604febb79675e283ea3599de0e688231ba4ec0"
+          for name in (
+              "atlas/ingest/full_release.py",
+              "samples/public/data/nhs-public/release.json",
+          ):
+              path = Path(name)
+              text = path.read_text(encoding="utf-8")
+              assert text.count(old) == 1, name
+              path.write_text(text.replace(old, new), encoding="utf-8")
+          PY
+          python scripts/export_nof.py --public samples/public/data --out samples/public
+          python scripts/export_manifest.py --public samples/public/data --downloads samples/public/downloads
+          python scripts/export_api_contract.py
+          python scripts/export_manifest.py --public samples/public/data --downloads samples/public/downloads --keep-atlas
+
+      - name: Commit final release files and remove finalize workflow
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -f .github/workflows/release-finalize.yml
+          git add atlas/ingest/full_release.py samples/public/data/nhs-public/release.json samples/public/data/manifest.json samples/public/api samples/public/downloads
+          git commit -m "Release v1.35.0: re-pin nhs-public-data and refresh NOF API contract"
+          git push origin HEAD:main
